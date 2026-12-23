@@ -997,6 +997,14 @@
         "text": "Named by Bandai as an official One Piece Card Game distributor.",
         "text_he": "Bandai מציינת אותה כמפיצה רשמית של One Piece Card Game.",
         "quote": null
+      },
+      {
+        "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+        "checked_at": "2026-12-23T12:24:00Z",
+        "kind": "supplier_document",
+        "text": "Takes NT-01 pre-orders from shops until 4 January 2027, subject to allocation.",
+        "text_he": "מקבל הזמנות מוקדמות של NT-01 מחנויות עד 4 בינואר 2027, בכפוף להקצאה.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -1007,7 +1015,9 @@
       "digimon",
       "gundam"
     ],
-    "naruto_languages": [],
+    "naruto_languages": [
+      "en"
+    ],
     "sells_cases": null,
     "links": [
       {
@@ -1060,6 +1070,15 @@
         "text_he": "חלק מהמוצרים נמכרים רק לחנויות ולמפיצים, ויש עמוד הרשמת לקוחות.",
         "quote": "Only shops and distributors",
         "topic": "wholesale_account"
+      },
+      {
+        "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+        "checked_at": "2026-12-23T12:24:00Z",
+        "kind": "supplier_document",
+        "text": "Shops that name it as their distributor and plan launch events with it come first. No guaranteed minimum has been confirmed.",
+        "text_he": "עדיפות לחנויות שבוחרות בו כמפיץ ומתכננות איתו אירועי השקה. כמות מינימלית מובטחת עוד לא אושרה.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-23T15:22:00Z",
@@ -10120,5 +10139,1242 @@
     "terms": [],
     "discovered_at": "2026-12-23T17:43:00Z",
     "verified_at": "2026-12-23T20:38:00Z"
+  },
+  {
+    "id": "masterpacks",
+    "name": "MasterPacks",
+    "country": "PT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://masterpacks.pt/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://masterpacks.pt/pt/produto/trading-card-games/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-bandai-3050",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 booster box at €139.90 as a pre-order, sold out.",
+        "text_he": "מציגה את קופסת NT-01 באנגלית ב-139.90 אירו כהזמנה מוקדמת, אזלה.",
+        "quote": "Esgotado"
+      },
+      {
+        "url": "https://masterpacks.pt/pt/produto/trading-card-games/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-bandai-3050",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "A Portuguese company with VAT number PT518332225 and a physical store in Forte da Casa.",
+        "text_he": "חברה פורטוגלית עם מספר מע\"מ PT518332225 וחנות פיזית ב-Forte da Casa.",
+        "quote": null
+      },
+      {
+        "url": "https://masterpacks.pt/pt/produto/trading-card-games/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-bandai-3050",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Offers free delivery to Portugal and Spain from €200. No other countries are named on the page.",
+        "text_he": "מציעה משלוח חינם לפורטוגל ולספרד מ-200 אירו. מדינות אחרות לא מוזכרות בדף.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Forte da Casa",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://masterpacks.pt/pt/produto/trading-card-games/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-bandai-3050",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Payment is taken when the pre-order is placed. Shipping starts at release.",
+        "text_he": "התשלום נגבה בעת ההזמנה המוקדמת. המשלוח מתחיל עם היציאה.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "verified_at": "2026-12-23T20:59:00Z"
+  },
+  {
+    "id": "stalozaidimai",
+    "name": "Stalozaidimai.EU",
+    "country": "LT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.stalozaidimai.eu/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "uzsakymai@stalozaidimai.eu",
+        "source": {
+          "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+          "checked_at": "2026-12-23T12:23:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+370 610 62529",
+        "source": {
+          "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+          "checked_at": "2026-12-23T12:23:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+        "checked_at": "2026-12-23T12:23:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 booster display at €149 as a pre-order, not in stock.",
+        "text_he": "מציגה את קופסת NT-01 באנגלית ב-149 אירו כהזמנה מוקדמת, לא במלאי.",
+        "quote": null
+      },
+      {
+        "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+        "checked_at": "2026-12-23T12:23:00Z",
+        "kind": "retailer_page",
+        "text": "Company: UAB Novastela, code 305363987, VAT number LT100012800013, Konstitucijos pr. 12, Vilnius.",
+        "text_he": "החברה: UAB Novastela, מספר 305363987, מע\"מ LT100012800013, Konstitucijos pr. 12, Vilnius.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Vilnius",
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+          "checked_at": "2026-12-23T12:23:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+        "checked_at": "2026-12-23T12:23:00Z",
+        "kind": "retailer_page",
+        "text": "Orders may be filled in part or cancelled, depending on the allocation.",
+        "text_he": "הזמנות עשויות להתמלא חלקית או להתבטל, לפי ההקצאה.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "verified_at": "2026-12-23T12:23:00Z"
+  },
+  {
+    "id": "brints",
+    "name": "Brints Collectibles",
+    "country": "SG",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://brintsco.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+65 8899 3616",
+        "source": {
+          "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 as a pre-order: SGD 180 for a box and SGD 2,160 for a carton of 12.",
+        "text_he": "מציגה את NT-01 באנגלית בהזמנה מוקדמת: 180 דולר סינגפורי לקופסה ו-2,160 לקרטון של 12.",
+        "quote": null
+      },
+      {
+        "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Company: BRINTS Pte. Ltd., with a store at 11 Lorong 21A Geylang.",
+        "text_he": "החברה: BRINTS Pte. Ltd., עם חנות ב-11 Lorong 21A Geylang.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Singapore",
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "telegram",
+        "url": "https://t.me/BrintsCO"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://brintsco.com/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://brintsco.com/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://brintsco.com/meta.json",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout country list, which has only Singapore.",
+          "text_he": "ישראל לא מופיעה ברשימת המדינות בקופה, שיש בה רק את סינגפור.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are paid in full at checkout and close on 28 December 2026.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה בקופה, ונסגרת ב-28 בדצמבר 2026.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Allocation is not guaranteed. What cannot be supplied is refunded in full.",
+        "text_he": "ההקצאה לא מובטחת. מה שלא יסופק יוחזר במלואו.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "verified_at": "2026-12-23T20:59:00Z"
+  },
+  {
+    "id": "tcg-europe",
+    "name": "TCG Europe",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://tcgeurope.it/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@tcgeurope.it",
+        "source": {
+          "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at €199.90 as a pre-order, one unit left.",
+        "text_he": "מציגה את קופסת NT-01 באנגלית ב-199.90 אירו בהזמנה מוקדמת, נותרה יחידה אחת.",
+        "quote": null
+      },
+      {
+        "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Address: Via S Anguissola 2, Vicenza. VAT number 04615320241.",
+        "text_he": "כתובת: Via S Anguissola 2, Vicenza. מספר מע\"מ 04615320241.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Vicenza",
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://tcgeurope.it/meta.json",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "The checkout country list has a worldwide mark and 45 countries, but does not name Israel.",
+          "text_he": "ברשימת המדינות בקופה יש סימון כלל-עולמי ו-45 מדינות, אבל ישראל לא מוזכרת בשמה.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "verified_at": "2026-12-23T20:59:00Z"
+  },
+  {
+    "id": "the-one-piece-vault",
+    "name": "The One Piece Vault",
+    "country": "RO",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.theonepiecevault.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "crew@theonepiecevault.com",
+        "source": {
+          "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 display as a pre-order at $234, down from $260.",
+        "text_he": "מציגה את קופסת NT-01 באנגלית בהזמנה מוקדמת ב-234 דולר, במקום 260.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Marinesti",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/TheOnePieceVault"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/theonepiecevault/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.theonepiecevault.com/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.theonepiecevault.com/meta.json",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות של החנות.",
+          "quote": null
+        },
+        {
+          "url": "https://www.theonepiecevault.com/policies/shipping-policy",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy says \"most countries\" but does not name Israel, and asks buyers to write if their country is missing at checkout.",
+          "text_he": "מדיניות המשלוחים מדברת על רוב המדינות אבל לא מזכירה את ישראל, ומבקשת לפנות אם המדינה חסרה בקופה.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://www.theonepiecevault.com/policies/shipping-policy",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Calculated at checkout. Import duties are included in the total.",
+        "text_he": "מחושבת בקופה. מסי יבוא כלולים בסכום.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://www.theonepiecevault.com/policies/shipping-policy",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "7 to 21 business days outside Europe, by its own estimate.",
+        "text_he": "7 עד 21 ימי עסקים מחוץ לאירופה, לפי הערכתה.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": {
+        "url": "https://www.theonepiecevault.com/policies/shipping-policy",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Tracking details are sent by email.",
+        "text_he": "פרטי מעקב נשלחים במייל.",
+        "quote": null
+      }
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are paid in full.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "verified_at": "2026-12-23T20:59:00Z"
+  },
+  {
+    "id": "ronin-tcg",
+    "name": "Ronin il Covo dei Samurai",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://ronintcg.it/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+39 375 106 5481",
+        "source": {
+          "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at €249.99. The page shows both sold out and a pre-order button.",
+        "text_he": "מציגה את קופסת NT-01 באנגלית ב-249.99 אירו. בדף מופיעים גם \"אזל\" וגם כפתור להזמנה מוקדמת.",
+        "quote": null
+      },
+      {
+        "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Store at Via G. Sangalli 24, Treviglio. VAT number 13333680968.",
+        "text_he": "חנות ב-Via G. Sangalli 24, Treviglio. מספר מע\"מ 13333680968.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Treviglio",
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://ronintcg.it/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://ronintcg.it/meta.json",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות של החנות.",
+          "quote": null
+        },
+        {
+          "url": "https://ronintcg.it/policies/shipping-policy",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy says addresses outside the EU are served only after an agreement by email. It does not name Israel.",
+          "text_he": "לפי מדיניות המשלוחים, כתובות מחוץ לאיחוד האירופי מקבלות משלוח רק אחרי תיאום במייל. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "BRT"
+      ],
+      "cost": {
+        "url": "https://ronintcg.it/policies/shipping-policy",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Outside the EU from €29.99, quoted by email.",
+        "text_he": "מחוץ לאיחוד האירופי מ-29.99 אירו, לפי הצעה במייל.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": {
+        "url": "https://ronintcg.it/policies/shipping-policy",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "A tracking code is sent by email at dispatch.",
+        "text_he": "קוד מעקב נשלח במייל עם היציאה למשלוח.",
+        "quote": null
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "verified_at": "2026-12-23T20:59:00Z"
+  },
+  {
+    "id": "decks-y-mazos",
+    "name": "Decks y Mazos",
+    "country": "MX",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://decksymazos.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "decksymazos@gmail.com",
+        "source": {
+          "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "8121787390",
+        "source": {
+          "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 display as a pre-order at MXN 4,500, eight left, to ship in August 2027.",
+        "text_he": "מציגה את קופסת NT-01 באנגלית בהזמנה מוקדמת ב-4,500 פסו מקסיקני, נותרו שמונה, למשלוח באוגוסט 2027.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Ciudad Apodaca",
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://decksymazos.com/meta.json",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout country list, which has only Mexico.",
+          "text_he": "ישראל לא מופיעה ברשימת המדינות בקופה, שיש בה רק את מקסיקו.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "FedEx",
+        "DHL",
+        "Paquete Express",
+        "Estafeta"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders and deposits cannot be cancelled, except when the allocation is cut.",
+        "text_he": "אי אפשר לבטל הזמנות מוקדמות ומקדמות, אלא אם ההקצאה קוצצה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "verified_at": "2026-12-23T20:59:00Z"
+  },
+  {
+    "id": "ita-casa",
+    "name": "Ità Casa",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://agingros.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "agingrossrls@gmail.com",
+        "source": {
+          "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "3801061998",
+        "source": {
+          "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at €350. The page shows both 1,500 available and variant sold out or unavailable.",
+        "text_he": "מציגה את קופסת NT-01 באנגלית ב-350 אירו. בדף מופיע גם שיש 1,500 זמינות וגם שהמוצר אזל או לא זמין.",
+        "quote": null
+      },
+      {
+        "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Company: IT HOME SRLS, VAT number IT05394970288, Via dell'ippodromo 20c, Padova.",
+        "text_he": "החברה: IT HOME SRLS, מספר מע\"מ IT05394970288, Via dell'ippodromo 20c, Padova.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Padova",
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://agingros.com/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://agingros.com/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://agingros.com/meta.json",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout country list, which has only Germany, Spain, France and Italy.",
+          "text_he": "ישראל לא מופיעה ברשימת המדינות בקופה, שיש בה רק את גרמניה, ספרד, צרפת ואיטליה.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "verified_at": "2026-12-23T20:59:00Z"
+  },
+  {
+    "id": "opss-market",
+    "name": "OPSS Market",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://opssmarket.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at €350, down from €520. The page does not state its stock.",
+        "text_he": "מציגה את קופסת NT-01 באנגלית ב-350 אירו, במקום 520. מצב המלאי לא מצוין בדף.",
+        "quote": null
+      },
+      {
+        "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Address: Via Del Cavone 5/A, Forlì. VAT number IT02463540399.",
+        "text_he": "כתובת: Via Del Cavone 5/A, Forlì. מספר מע\"מ IT02463540399.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Forlì",
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://opssmarket.com/meta.json",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout country list, which has only eight EU countries.",
+          "text_he": "ישראל לא מופיעה ברשימת המדינות בקופה, שיש בה רק את שמונה מדינות באיחוד האירופי.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "Payment methods shown on the page.",
+          "text_he": "אמצעי התשלום שמופיעים בדף.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "verified_at": "2026-12-23T20:59:00Z"
+  },
+  {
+    "id": "da-card-world",
+    "name": "Dave & Adam's Card World",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.dacardworld.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "1-888-440-9787",
+        "source": {
+          "url": "https://www.dacardworld.com/",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "email",
+        "value": "service@dacardworld.com",
+        "source": {
+          "url": "https://help.dacardworld.com/en/articles/880704",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.dacardworld.com/gaming/bandai-tcgs",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed One Piece, Digimon and Dragon Ball boxes and cases. Naruto did not appear on the first of three pages.",
+        "text_he": "מוכרת קופסאות וקרטונים אטומים של One Piece, Digimon ו-Dragon Ball. נארוטו לא הופיע בעמוד הראשון מתוך שלושה.",
+        "quote": null
+      },
+      {
+        "url": "https://www.dacardworld.com/",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Address: 375 Commerce Drive, Amherst, NY 14228.",
+        "text_he": "כתובת: 375 Commerce Drive, Amherst, NY 14228.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Amherst",
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "digimon"
+    ],
+    "naruto_languages": [],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://help.dacardworld.com/en/articles/880704"
+      },
+      {
+        "kind": "products",
+        "url": "https://www.dacardworld.com/gaming/bandai-tcgs"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://help.dacardworld.com/en/articles/880704",
+          "checked_at": "2026-12-23T20:59:00Z",
+          "kind": "retailer_page",
+          "text": "International orders are possible, but the page does not name Israel.",
+          "text_he": "אפשר להזמין לחו\"ל, אבל הדף לא מזכיר את ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "UPS",
+        "USPS"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://help.dacardworld.com/en/articles/880704",
+        "checked_at": "2026-12-23T20:59:00Z",
+        "kind": "retailer_page",
+        "text": "Customs, duties and brokerage are not included in the shipping price.",
+        "text_he": "מכס, מסים ועמלות שחרור לא כלולים במחיר המשלוח.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "verified_at": "2026-12-23T20:59:00Z"
   }
 ]
