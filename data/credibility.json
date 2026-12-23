@@ -4783,5 +4783,486 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "mythic-vault-gr",
+  "checked_at": "2026-12-23T23:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/mythicvault.com",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 13,
+    "recent_count": 13,
+    "one_star_percent": 15,
+    "invited": false,
+    "replies_percent": 50,
+    "as_of": "2026-12-23T23:32:00Z",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Helpful and friendly staff.",
+      "text_he": "צוות עוזר וידידותי.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Secure packaging and fast shipping.",
+      "text_he": "אריזה בטוחה ומשלוח מהיר.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A pre-order was cancelled about a week before release.",
+      "text_he": "הזמנה מוקדמת בוטלה כשבוע לפני היציאה.",
+      "latest": "2026-10"
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://thecomiccon.gr/exhibitors/mythic-vault/",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "kind": "third_party_report",
+    "text": "A Greek convention lists mythicvault.com with a physical store at Ermou 105, Volos, that holds events and tournaments.",
+    "text_he": "כנס יווני מציג את mythicvault.com עם חנות פיזית ב-Ermou 105, Volos, שמארחת אירועים וטורנירים.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bestprice.gr/m/15345/mythic-vault.html",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "kind": "third_party_report",
+    "text": "A Greek price comparison site lists the store with company registry number 171843444000 and shops in Volos and Thessaloniki. The registry itself bars automated reading, so the number is not confirmed.",
+    "text_he": "אתר השוואת מחירים יווני מציג את החנות עם מספר רישום חברה 171843444000 וסניפים בוולוס ובסלוניקי. המרשם עצמו לא מאפשר קריאה אוטומטית, ולכן המספר לא אומת.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/mythicvault.com",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address mythicvault.com was registered on 2021-03-30.",
+    "text_he": "הכתובת mythicvault.com נרשמה בתאריך 2021-03-30.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-03-30"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "mythic-vault-uk",
+  "checked_at": "2026-12-23T23:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/mythicvault.co.uk",
+    "rating": 4.1,
+    "scale": 5,
+    "count": 10,
+    "recent_count": 3,
+    "one_star_percent": 10,
+    "invited": true,
+    "replies_percent": 100,
+    "as_of": "2026-12-23T23:32:00Z",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good packaging, and cards or packs in good condition.",
+      "text_he": "אריזה טובה, וקלפים או חבילות במצב טוב.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery.",
+      "text_he": "משלוח מהיר.",
+      "latest": "2025-07"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer reports a bad experience. The store answered that it does not know the buyer and may have been mistaken for a store of the same name in Greece.",
+      "text_he": "קונה אחד מדווח על חוויה רעה. החנות ענתה שהיא לא מכירה את הקונה, ושאולי התבלבלו עם חנות באותו שם ביוון.",
+      "latest": "2026-02"
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/13776333",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "kind": "official_statement",
+    "text": "UK Companies House lists NXTGN LTD, 13776333, the company the store names, as active at the same address. Its declared trade is clothing and software, not games.",
+    "text_he": "מרשם החברות הבריטי מציג את NXTGN LTD, ‏13776333, החברה שהחנות מציינת, כפעילה באותה כתובת. תחום העיסוק הרשום הוא ביגוד ותוכנה, לא משחקים.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/13776333",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "kind": "official_statement",
+    "text": "The company was registered on 2021-12-01.",
+    "text_he": "החברה נרשמה בתאריך 2021-12-01.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-12-01"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "athens-collectibles",
+  "checked_at": "2026-12-23T23:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/802323265",
+    "checked_at": "2026-12-23T23:31:34Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for ATHENS COLLECTIBLES in Athens.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם ATHENS COLLECTIBLES באתונה.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "hikaru-distribution",
+  "checked_at": "2026-12-23T23:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/hikarudistribution.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 1558,
+    "recent_count": 713,
+    "one_star_percent": 1,
+    "invited": true,
+    "replies_percent": 100,
+    "as_of": "2026-12-23T23:32:00Z",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A sealed display arrived in five days in excellent condition.",
+      "text_he": "דיספליי סגור הגיע תוך חמישה ימים במצב מצוין.",
+      "latest": "2025-05"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A 3.7% fee was kept on a cancelled pre-order. The store says it covers payment costs.",
+      "text_he": "עמלה של 3.7% נגבתה על ביטול הזמנה מוקדמת. החנות אומרת שזו עלות התשלום.",
+      "latest": "2026-07",
+      "cards": true
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Part of a refund was still missing after a week and a half.",
+      "text_he": "חלק מהחזר כספי עוד היה חסר אחרי שבוע וחצי.",
+      "latest": "2026-07"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A lost parcel was neither replaced nor refunded, and answers were slow.",
+      "text_he": "חבילה שאבדה לא הוחלפה ולא הוחזרה כספית, והמענה היה איטי.",
+      "latest": "2026-01"
+     }
+    ],
+    "caution": {
+     "en": "The store invites its customers to review, which tends to raise the rating.",
+     "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/41982907735",
+    "checked_at": "2026-12-23T23:31:51Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for SAS HIKARU DISTRIBUTION in Saint-Cloud, as the store states.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם SAS HIKARU DISTRIBUTION ב-Saint-Cloud, כמו שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/hikarudistribution.com",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address hikarudistribution.com was registered on 2023-12-29.",
+    "text_he": "הכתובת hikarudistribution.com נרשמה בתאריך 2023-12-29.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-12-29"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "krystalkollectz",
+  "checked_at": "2026-12-23T23:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/krystalkollectz.com",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 529,
+    "recent_count": 148,
+    "one_star_percent": 2,
+    "invited": true,
+    "replies_percent": 100,
+    "as_of": "2026-12-23T23:32:00Z",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping.",
+      "text_he": "משלוח מהיר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Secure packaging.",
+      "text_he": "אריזה בטוחה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A pre-order was sent as soon as it was available.",
+      "text_he": "הזמנה מוקדמת נשלחה מיד כשהמוצר היה זמין.",
+      "latest": "2026-06"
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Boxes with small marks, or items missing from a collection.",
+      "text_he": "קופסאות עם פגמים קטנים, או פריטים חסרים ממארז."
+     }
+    ],
+    "caution": {
+     "en": "The store invites its customers to review, which tends to raise the rating.",
+     "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/krystalkollectz.com",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address krystalkollectz.com was registered on 2020-08-26.",
+    "text_he": "הכתובת krystalkollectz.com נרשמה בתאריך 2020-08-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-08-26"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "retro-gaming-of-denver",
+  "checked_at": "2026-12-23T23:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/retrogamingofdenver.com",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 370,
+    "recent_count": 91,
+    "one_star_percent": 3,
+    "invited": false,
+    "as_of": "2026-12-23T23:32:00Z",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery, well packed and as described.",
+      "text_he": "משלוח מהיר, ארוז היטב ותואם לתיאור."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly and helpful service.",
+      "text_he": "שירות ידידותי ועוזר."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Occasional wrong items and small tracking issues.",
+      "text_he": "מדי פעם פריט לא נכון או בעיות מעקב קטנות."
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/retrogamingofdenver.com",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address retrogamingofdenver.com was registered on 2021-09-26.",
+    "text_he": "הכתובת retrogamingofdenver.com נרשמה בתאריך 2021-09-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-09-26"
+   },
+   {
+    "url": "https://prod.bbb.org/us/co/denver/profile/video-game-dealers/retro-gaming-of-denver-llc-1296-1000129817/customer-reviews",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists it as Retro Gaming of Denver LLC, with 4.78 of 5 from 9 reviews.",
+    "text_he": "לשכת העסקים האמריקאית BBB מציגה אותה כ-Retro Gaming of Denver LLC, עם 4.78 מתוך 5 לפי 9 ביקורות.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "le-coin-des-barons",
+  "checked_at": "2026-12-23T23:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/lecoindesbarons.com",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 2358,
+    "recent_count": 2162,
+    "one_star_percent": 8,
+    "invited": true,
+    "replies_percent": 99,
+    "as_of": "2026-12-23T23:32:00Z",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery.",
+      "text_he": "משלוח מהיר."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good service and smooth communication.",
+      "text_he": "שירות טוב ותקשורת נוחה."
+     }
+    ],
+    "caution": {
+     "en": "The store invites its customers to review, which tends to raise the rating.",
+     "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/lecoindesbarons.com",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address lecoindesbarons.com was registered on 2019-09-25.",
+    "text_he": "הכתובת lecoindesbarons.com נרשמה בתאריך 2019-09-25.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2019-09-25"
+   },
+   {
+    "url": "https://www.pokebip.com/news/6734/un-espace-pokemon-unique-ouvre-ses-portes-chez-le-coin-des-barons",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "kind": "third_party_report",
+    "text": "A Pokémon news site reports a shop at 48 bis rue de Rivoli, Paris, with a space opened together with The Pokémon Company International in March 2025.",
+    "text_he": "אתר חדשות פוקימון מדווח על חנות ב-48 bis rue de Rivoli, פריז, עם מתחם שנפתח יחד עם The Pokémon Company International במרץ 2025.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "destocktcg",
+  "checked_at": "2026-12-23T23:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/destocktcg.fr",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 257,
+    "recent_count": 157,
+    "one_star_percent": 9,
+    "invited": false,
+    "replies_percent": 100,
+    "as_of": "2026-12-23T23:32:00Z",
+    "checked_at": "2026-12-23T23:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A business says two orders from 2023 never arrived and were not refunded. The store answers that it did not exist then. Neither side is confirmed.",
+      "text_he": "עסק אחד טוען ששתי הזמנות מ-2023 לא הגיעו ולא הוחזרו כספית. החנות עונה שהיא עוד לא הייתה קיימת אז. אף צד לא אומת.",
+      "latest": "2026-03",
+      "cards": true
+     }
+    ]
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
  }
 ]
