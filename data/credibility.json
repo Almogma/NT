@@ -2337,7 +2337,7 @@
  },
  {
   "supplier": "nosolomerch",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T22:30:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -2383,6 +2383,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2022-11-25"
+   },
+   {
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "The terms name a registered owner with a tax number and an address in Blanes, Girona.",
+    "text_he": "בתנאים מופיעים בעלים רשום, מספר מס וכתובת ב-Blanes, Girona.",
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -2408,7 +2417,7 @@
  },
  {
   "supplier": "oupi",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T22:30:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -2455,7 +2464,17 @@
     }
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "Registered in Annecy, number 878983766, VAT number FR05878983766.",
+    "text_he": "רשומה ב-Annecy, מספר 878983766, מספר מע\"מ FR05878983766.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
   "risks": [],
   "searched": []
  },
@@ -3872,6 +3891,608 @@
    }
   ],
   "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "da-card-world",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/dacardworld.com",
+    "rating": 2.2,
+    "scale": 5,
+    "count": 91,
+    "recent_count": 32,
+    "one_star_percent": 60,
+    "invited": false,
+    "as_of": "2026-10-27T17:02:00Z",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "After paying by card, buyers were asked for a bank transfer or another method. Some orders were cancelled or returned.",
+      "text_he": "אחרי תשלום בכרטיס, קונים התבקשו לשלם בהעברה בנקאית או בדרך אחרת. חלק מההזמנות בוטלו או הוחזרו."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-07",
+      "text": "A pre-order was cancelled and listed again at a higher price.",
+      "text_he": "הזמנה מוקדמת בוטלה והמוצר פורסם שוב במחיר גבוה יותר."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Two buyers report orders that were not sent.",
+      "text_he": "שני קונים מדווחים על הזמנות שלא נשלחו."
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "One buyer believes packs were opened and sealed again.",
+      "text_he": "קונה אחד סבור שחבילות נפתחו ונאטמו מחדש."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Prices raised while an item was on sale, or seen as too high.",
+      "text_he": "מחירים שעלו בזמן המכירה, או נחשבו גבוהים מדי."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Good shipping and packing.",
+      "text_he": "משלוח ואריזה טובים."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Helpful staff and quick answers.",
+      "text_he": "צוות עוזר ומענה מהיר."
+     }
+    ],
+    "caution": {
+     "en": "The reviews we saw are mostly about sports and collectible cards, not card games.",
+     "he": "הביקורות שראינו עוסקות בעיקר בקלפי ספורט ואספנות, ולא במשחקי קלפים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/dacardworld.com",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "The address dacardworld.com was registered on 2001-03-16.",
+    "text_he": "הכתובת dacardworld.com נרשמה בתאריך 2001-03-16.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2001-03-16"
+   },
+   {
+    "url": "https://sportscollectorsdigest.com/cards/a-whole-new-card-world-dave-adams-to-open-mega-store",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "A collectors' magazine wrote in 2015 that the company started in 1988.",
+    "text_he": "מגזין אספנים כתב ב-2015 שהחברה נוסדה ב-1988.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1988-01-01"
+   },
+   {
+    "url": "https://sportscollectorsdigest.com/cards/a-whole-new-card-world-dave-adams-to-open-mega-store",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "The same article describes its physical stores in the Buffalo area.",
+    "text_he": "אותה כתבה מתארת את החנויות הפיזיות שלה באזור באפלו.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/dacardworld.com",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "Several buyers in 2026 say they were asked to pay by bank transfer after ordering by card.",
+    "text_he": "כמה קונים ב-2026 מספרים שהתבקשו לשלם בהעברה בנקאית אחרי שהזמינו בכרטיס.",
+    "rule": "payment_switch",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "ozzie-collectables",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/ozziecollectables.com",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 541,
+    "recent_count": 34,
+    "one_star_percent": 15,
+    "invited": false,
+    "as_of": "2026-12-23T22:30:00Z",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "themes": [
+     {
+      "topic": "international",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-11",
+      "text": "Reached buyers in the UK in good time, once in eight days.",
+      "text_he": "הגיע לקונים בבריטניה בזמן סביר, פעם אחת תוך שמונה ימים."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Very well packed.",
+      "text_he": "ארוז היטב."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Friendly staff in the store.",
+      "text_he": "צוות אדיב בחנות."
+     }
+    ],
+    "caution": {
+     "en": "Most visible reviews are about figures. We could not read what the 15% who gave one star wrote.",
+     "he": "רוב הביקורות שראינו עוסקות בבובות אספנות. לא הצלחנו לקרוא מה כתבו ה-15% שנתנו כוכב אחד."
+    }
+   },
+   {
+    "platform": "productreview",
+    "url": "https://www.productreview.com.au/listings/ozzie-collectables",
+    "rating": 3.4,
+    "scale": 5,
+    "count": 161,
+    "as_of": "2026-11-26T21:48:00Z",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping.",
+      "text_he": "משלוח מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Careful packing.",
+      "text_he": "אריזה מוקפדת."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Slow or delayed orders and pre-orders.",
+      "text_he": "הזמנות והזמנות מוקדמות איטיות או מאוחרות."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Items shown as in stock were not, and orders were cancelled.",
+      "text_he": "פריטים שהוצגו במלאי לא היו בו, והזמנות בוטלו."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "A 10% fee on refunds or cancellations.",
+      "text_he": "עמלה של 10% על החזר או ביטול."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Emails left without an answer.",
+      "text_he": "מיילים שנותרו בלי מענה."
+     }
+    ],
+    "caution": {
+     "en": "The page gives no exact dates. Many of the reviews are one to four years old.",
+     "he": "העמוד לא מציג תאריכים מדויקים. רבות מהביקורות בנות שנה עד ארבע שנים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/ozziecollectables.com",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "The address ozziecollectables.com was registered on 2016-08-08.",
+    "text_he": "הכתובת ozziecollectables.com נרשמה בתאריך 2016-08-08.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2016-08-08"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "trinity-hobby",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/trinityhobby.com",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "The address trinityhobby.com was registered on 2020-07-15.",
+    "text_he": "הכתובת trinityhobby.com נרשמה בתאריך 2020-07-15.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-07-15"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "many-realms",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/manyrealms.com",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "The address manyrealms.com was registered on 2007-02-24.",
+    "text_he": "הכתובת manyrealms.com נרשמה בתאריך 2007-02-24.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2007-02-24"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "dream-trading-card",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/dreamtradingcard.com",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "The address dreamtradingcard.com was registered on 2025-10-22.",
+    "text_he": "הכתובת dreamtradingcard.com נרשמה בתאריך 2025-10-22.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-10-22"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "opss-market",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/opssmarket.com",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "The address opssmarket.com was registered on 2023-01-10.",
+    "text_he": "הכתובת opssmarket.com נרשמה בתאריך 2023-01-10.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-01-10"
+   },
+   {
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "checked_at": "2026-12-23T20:59:00Z",
+    "kind": "retailer_page",
+    "text": "Address: Via Del Cavone 5/A, Forlì. VAT number IT02463540399.",
+    "text_he": "כתובת: Via Del Cavone 5/A, Forlì. מספר מע\"מ IT02463540399.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T22:30:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "stalozaidimai",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://datreal.com/en/lt/company/305363987",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "UAB Novastela, code 305363987, is active, according to a site that republishes the Lithuanian register. It lists no tax debt.",
+    "text_he": "UAB Novastela, קוד 305363987, פעילה לפי אתר שמפרסם את המרשם הליטאי. לא רשומים בו חובות מס.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://datreal.com/en/lt/company/305363987",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "The company was registered on 2019-11-27.",
+    "text_he": "החברה נרשמה בתאריך 2019-11-27.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2019-11-27"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T22:30:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "decks-y-mazos",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T22:30:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "kitadex-id",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T22:30:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "cherry-collectables",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/cherrycollectables.com.au",
+    "rating": 2.3,
+    "scale": 5,
+    "count": 9,
+    "recent_count": 5,
+    "one_star_percent": 78,
+    "invited": false,
+    "as_of": "2026-12-23T22:30:00Z",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-05",
+      "text": "Orders were cancelled, one because too many were sold, and one buyer disputes the refund.",
+      "text_he": "הזמנות בוטלו, אחת מהן כי נמכר יותר מהמלאי, וקונה אחד חולק על ההחזר.",
+      "cards": true
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-03",
+      "text": "Cards were missing from sealed boxes, and little was replaced.",
+      "text_he": "קלפים היו חסרים בקופסאות סגורות, ורק מעט הוחלף.",
+      "cards": true
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-01",
+      "text": "A booster box arrived with a damaged wrap.",
+      "text_he": "קופסת בוסטרים הגיעה באריזה פגומה.",
+      "cards": true
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2025-04",
+      "text": "Orders not sent, or a cancellation request ignored.",
+      "text_he": "הזמנות שלא נשלחו, או בקשת ביטול שנותרה בלי מענה.",
+      "cards": true
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2025-04",
+      "text": "Single cards arrived in good condition.",
+      "text_he": "קלפים בודדים הגיעו במצב טוב.",
+      "cards": true
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "heavyarm-asia",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://tcgtalk.com/guides/malaysia-tcg-shops",
+    "checked_at": "2026-12-23T22:30:00Z",
+    "kind": "third_party_report",
+    "text": "A Malaysian store guide lists two branches, in Subang Jaya and Kota Kemuning.",
+    "text_he": "מדריך חנויות מלזי מציג שני סניפים, ב-Subang Jaya וב-Kota Kemuning.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://heavyarm-asia.com/product-category/trading-cards/one-piece-card-game/",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "Registered as Heavyarm U Garage Store, number 201103186200, since 2011.",
+    "text_he": "רשומה בשם Heavyarm U Garage Store, מספר 201103186200, מאז 2011.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "pokioh",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://pokioh.shop/",
+    "checked_at": "2026-12-22T21:36:00Z",
+    "kind": "retailer_page",
+    "text": "Operated by Pokioh Inc., 85 Jogyeongdan-ro, Jeonju, Korea.",
+    "text_he": "מופעלת על ידי Pokioh Inc., ‏85 Jogyeongdan-ro, Jeonju, קוריאה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "brints",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "checked_at": "2026-12-23T20:59:00Z",
+    "kind": "retailer_page",
+    "text": "Company: BRINTS Pte. Ltd., with a store at 11 Lorong 21A Geylang.",
+    "text_he": "החברה: BRINTS Pte. Ltd., עם חנות ב-11 Lorong 21A Geylang.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tcg-europe",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+    "checked_at": "2026-12-23T20:59:00Z",
+    "kind": "retailer_page",
+    "text": "Address: Via S Anguissola 2, Vicenza. VAT number 04615320241.",
+    "text_he": "כתובת: Via S Anguissola 2, Vicenza. מספר מע\"מ 04615320241.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "ita-casa",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "checked_at": "2026-12-23T20:59:00Z",
+    "kind": "retailer_page",
+    "text": "Company: IT HOME SRLS, VAT number IT05394970288, Via dell'ippodromo 20c, Padova.",
+    "text_he": "החברה: IT HOME SRLS, מספר מע\"מ IT05394970288, Via dell'ippodromo 20c, Padova.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "battle-city-tw",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.battlecity.com.tw/",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "Company: 盛嘉企業社, tax number 88212556.",
+    "text_he": "החברה: 盛嘉企業社, מספר מס 88212556.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "hypevault",
+  "checked_at": "2026-12-23T22:30:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://hypevault.co/",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "Sells One Piece cards. Company number LLP0016532-LGN.",
+    "text_he": "מוכרת קלפי One Piece. מספר חברה LLP0016532-LGN.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
   "risks": [],
   "searched": []
  }
