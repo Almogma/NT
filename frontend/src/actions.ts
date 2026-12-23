@@ -2,9 +2,9 @@
 import { supplierById } from "./data";
 import { LANGS, lang, setLang, t, type Lang } from "./i18n";
 import { openInquiry } from "./inquiry";
+import { load, save } from "./store";
 import { isFollowed, toggleFollow, type Followed } from "./mine";
-import { save } from "./store";
-import { kept, rerender, toast } from "./view";
+import { kept, rerender, toast, type Layout } from "./view";
 
 export const isDark = (): boolean => {
   const theme = document.documentElement.dataset.theme;
@@ -37,9 +37,15 @@ export async function copy(text: string): Promise<void> {
 
 export function mountActions(): void {
   document.addEventListener("click", (event) => {
-    const button = (event.target as Element).closest<HTMLElement>("[data-follow],[data-copy],[data-inquire]");
+    const button = (event.target as Element).closest<HTMLElement>("[data-follow],[data-copy],[data-inquire],[data-layout]");
     if (!button) return;
-    const { follow, inquire } = button.dataset;
+    const { follow, inquire, layout } = button.dataset;
+    if (layout) {
+      const [page, kind] = layout.split(":") as [string, Layout];
+      kept(save("layouts", { ...load<Record<string, Layout>>("layouts", {}), [page]: kind }));
+      rerender();
+      return;
+    }
     if (follow) {
       const at = follow.indexOf(":");
       const kind = follow.slice(0, at) as Followed;

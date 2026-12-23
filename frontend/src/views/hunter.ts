@@ -1,5 +1,5 @@
 import { landedUnit } from "../assumptions";
-import { leadCard, offerTitle, place } from "../cards";
+import { leadCard, leadTable, offerTitle, place } from "../cards";
 import { offers, products, type Offer } from "../data";
 import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
@@ -13,9 +13,12 @@ import { known, offerPremium, premiumBadge } from "../premiums";
 import { isClosed, postCard } from "../posts";
 import { allPosts } from "../finds";
 import { followsOffer } from "../mine";
-import { empty, header, link, params as current, saveListButton, section, select, tabs, toast, type View } from "../view";
+import { empty, header, layoutOf, link, params as current, resultBar, saveListButton, section, select, tabs, toast, type View } from "../view";
 import { reasonNote } from "./against";
-import { reachesIsrael, shippingStatus } from "./suppliers";
+import { reachesIsrael, shippingStatus, takesPaypal } from "../stores";
+import { checkedOptions, passesChecked } from "../freshness";
+import { credibilityOf } from "../credibility";
+import { bandOptions, passesBand } from "./report";
 
 const TABS = {
   open: isOpen,
@@ -72,7 +75,7 @@ const tabOf = (params: URLSearchParams): Tab => ((params.get("state") ?? "open")
 
 /** Every filter except the tab, so each tab can say how many it holds. */
 function wantedOffers(params: URLSearchParams): Lead[] {
-  const [product, unit, language, country, limit] = ["product", "unit", "language", "country", "premium"].map((k) => params.get(k) ?? "");
+  const [product, unit, language, country, limit, trust, status, checked] = ["product", "unit", "language", "country", "premium", "trust", "status", "checked"].map((k) => params.get(k) ?? "");
   const max = Number(params.get("max"));
   return offers
       .map((o) => toLead(o))
@@ -84,6 +87,10 @@ function wantedOffers(params: URLSearchParams): Lead[] {
           (!country || l.supplier.country === country) &&
           (limit === "" || premiumWithin(l.offer, Number(limit))) &&
           (!(max > 0) || (l.converted !== null && l.converted <= max)) &&
+          (!trust || passesBand(credibilityOf(l.supplier.id), trust)) &&
+          (!status || l.offer.status === status) &&
+          (!checked || passesChecked(l.offer.checked_at, checked)) &&
+          (!params.has("paypal") || takesPaypal(l.supplier) === true) &&
           (!params.has("mine") || followsOffer(l.offer, l.supplier.country)) &&
           (!params.has("israel") || reachesIsrael(l.supplier)),
       )
@@ -98,6 +105,7 @@ export const hunterView: View = {
     const tab = tabOf(params);
     const shown = wanted.filter((l) => TABS[tab](l.offer));
     const picked = chosen(params);
+    const compareButton = (l: Lead) => html`<button type="button" class="small icon-only" data-compare="${offerKey(l.offer)}" aria-pressed="${String(picked.includes(l.offer))}" aria-label="${t("do.compare")}, ${l.supplier.name}" title="${t("do.compare")}">${icon("scale")}</button>`;
     const social = allPosts().filter((p) => (p.price || p.kind === "allocation" || p.kind === "restock") && !isClosed(p) && (!product || p.products.includes(product)) && (!unit || p.unit === unit));
     const all: [string, string] = ["", t("filter.all")];
     const countries = [...new Set(offers.map((o) => toLead(o).supplier.country).filter((c) => c !== null))];
@@ -117,17 +125,18 @@ export const hunterView: View = {
         ${select(t("filter.country"), "country", [all, ...countries.map((c): [string, string] => [c, countryName(c)])], params)}
         ${select(t("msrp.filter"), "premium", [all, ...LIMITS.map((n): [string, string] => [n, t(`msrp.filter.${n}`)])], params)}
         <label>${t("hunter.max", { currency: displayCurrency() })} <input type="number" name="max" min="0" inputmode="decimal" value="${params.get("max")}" /></label>
+        ${select(t("cred.title"), "trust", bandOptions(), params)}
+        ${select(t("filter.seal"), "status", [all, ...(["verified", "corroborated", "unverified"] as const).map((s): [string, string] => [s, t(`seal.${s}`)])], params)}
+        ${select(t("filter.checked"), "checked", checkedOptions(), params)}
+        <label class="toggle"><input type="checkbox" name="paypal" value="1" ${params.has("paypal") && "checked"} /><span>${icon("card")}${t("filter.paypal")}</span></label>
         <label class="toggle"><input type="checkbox" name="mine" value="1" ${params.has("mine") && "checked"} /><span>${icon("star")}${t("hunter.mine")}</span></label>
         <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>
         ${saveListButton()}
       </form>
+      ${resultBar("hunter", shown.length, offers.length)}
       ${picked.length > 0 && compareTable(picked.map((o) => toLead(o)), params)}
       ${shown.length
-        ? html`<ul class="leads">${shown.map((l) => {
-            const key = offerKey(l.offer);
-            const on = picked.includes(l.offer);
-            return leadCard(l, html`<button type="button" class="small" data-compare="${key}" aria-pressed="${String(on)}">${icon("scale")}${t("do.compare")}</button>`);
-          })}</ul>`
+        ? layoutOf("hunter") === "table" ? leadTable(shown, compareButton) : html`<ul class="leads">${shown.map((l) => leadCard(l, compareButton(l)))}</ul>`
         : empty(t("hunter.none"), { text: t("do.clear.filters"), hash: "#/hunter?state=all" })}
       ${reasonNote(shown)}
       <p class="fine">${t("command.best.fine")}</p>

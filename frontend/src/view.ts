@@ -1,9 +1,10 @@
 import type { Source } from "./data";
 import { formatStamp } from "./dates";
 import { href, html, type Html } from "./html";
-import { t, type Key } from "./i18n";
+import { formatNumber, t, type Key } from "./i18n";
 import { icon, type Icon } from "./icons";
 import { isFollowed, type Followed } from "./mine";
+import { load } from "./store";
 
 /** One screen: its markup, and an optional hook that wires up events. */
 export interface View {
@@ -73,6 +74,18 @@ export function followButton(kind: Followed, id: string, name: string, small = f
   const on = isFollowed(kind, id);
   return html`<button type="button" class="follow ${small && "icon-only"}" data-follow="${kind}:${id}" aria-pressed="${String(on)}" aria-label="${t("do.follow.name", { name })}" title="${t("do.follow.name", { name })}">${icon("star")}${!small && html`<span>${t(on ? "do.following" : "do.follow")}</span>`}</button>`;
 }
+
+/** Lists open as cards. Whoever compares many rows can switch a page to a table, and it stays that way. */
+export type Layout = "cards" | "table";
+export const layoutOf = (page: string): Layout => (load<Record<string, Layout>>("layouts", {})[page] === "table" ? "table" : "cards");
+const layoutSwitch = (page: string): Html => html`<div class="switch" role="group" aria-label="${t("layout.label")}">
+  ${(["cards", "table"] as const).map((kind) => html`<button type="button" data-layout="${page}:${kind}" aria-pressed="${String(layoutOf(page) === kind)}" title="${t(`layout.${kind}`)}">${icon(kind === "cards" ? "grid" : "rows")}<span>${t(`layout.${kind}`)}</span></button>`)}
+</div>`;
+
+/** Above a list: how many fit, the filters in use, and cards or a table. The filters are filled in by filters.ts. */
+export const resultBar = (page: string, shown: number, total: number, extra?: Html | null): Html => html`<div class="result-bar">
+  <output>${t("filter.count", { n: formatNumber(shown), total: formatNumber(total) })}</output><div class="chosen" data-chosen></div>${extra}${layoutSwitch(page)}
+</div>`;
 
 /** Saves the page with its filters as a named list. The click is handled in main.ts. */
 export const saveListButton = (): Html => html`<button type="button" data-save-list>${icon("star")}${t("lists.save")}</button>`;

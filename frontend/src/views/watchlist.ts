@@ -1,7 +1,7 @@
 import { changes } from "../activity";
-import { changeRow, productCard, supplierHead } from "../cards";
+import { changeRow, productCard, storeCard } from "../cards";
 import { productById, supplierById, suppliers } from "../data";
-import { html, type Html } from "../html";
+import { html } from "../html";
 import { t, term } from "../i18n";
 import { icon, platformIcon } from "../icons";
 import { countryName, flag } from "../labels";
@@ -27,9 +27,8 @@ export const watchlistView: View = {
     const noted = Object.entries(load<Record<string, string>>("notes", {})).filter(([id, note]) => note.trim() && supplierById.has(id));
     const suggested = ideas();
     const nothing = !products.length && !stores.length && !countries.length && !channels.length;
-    const news = changes.filter((c) => about(c.id)).slice(0, 10).map(changeRow).filter((c) => c !== null);
+    const news = changes.filter((c) => about(c.id)).slice(0, 10).map((c) => changeRow(c)).filter((c) => c !== null);
     const free = [...new Set(suppliers.map((s) => s.country).filter((c) => c !== null))].filter((c) => !countries.includes(c)).toSorted((a, b) => countryName(a).localeCompare(countryName(b)));
-    const store = (s: (typeof stores)[number]): Html => html`<li class="supplier status-edge-${s.status}">${supplierHead(s)}<div class="card-foot">${followButton("supplier", s.id, s.name)}</div></li>`;
     return html`
       ${header(t("nav.watchlist"), t("watch.lead"))}
       ${section(t("lists.title"), html`<p class="muted">${t(lists.length ? "lists.lead" : "lists.none")}</p>
@@ -38,7 +37,7 @@ export const watchlistView: View = {
       <div data-follow-list>
         ${nothing ? empty(t("watch.none"), { text: t("nav.products"), hash: "#/products" }, "star") : section(t("watch.changes"), news.length ? html`<ul class="changes">${news}</ul>` : html`<p class="quiet">${t("watch.changes.none")}</p>`)}
         ${products.length > 0 && section(t("watch.products"), html`<div class="products">${products.map(productCard)}</div>`)}
-        ${stores.length > 0 && section(t("watch.suppliers"), html`<ul class="suppliers">${stores.map(store)}</ul>`)}
+        ${stores.length > 0 && section(t("watch.suppliers"), html`<ul class="suppliers">${stores.map((s) => storeCard(s))}</ul>`)}
         ${section(
           t("watch.countries"),
           html`<p class="muted">${t("watch.countries.lead")}</p>

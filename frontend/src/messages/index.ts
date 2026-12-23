@@ -1,6 +1,7 @@
 import { agent } from "./agent";
 import { alerts } from "./alerts";
 import { calculator } from "./calculator";
+import { cards } from "./cards";
 import { command } from "./command";
 import { common } from "./common";
 import { credibility } from "./credibility";
@@ -15,7 +16,7 @@ import { system } from "./system";
 
 /** Every text of the interface, as [English, Hebrew], so neither can be added without the other. */
 export const messages = {
-  ...common, ...command, ...products, ...suppliers, ...market, ...msrp, ...calculator, ...credibility, ...crm, ...alerts, ...feed, ...system, ...personal, ...agent,
+  ...common, ...cards, ...command, ...products, ...suppliers, ...market, ...msrp, ...calculator, ...credibility, ...crm, ...alerts, ...feed, ...system, ...personal, ...agent,
 } as const;
 
 export type Key = keyof typeof messages;
