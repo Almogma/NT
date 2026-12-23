@@ -106,7 +106,9 @@ The PWA patterns (relative paths, network-first page, safe-area spacing, touch s
 - A Japanese edition is always measured against Japan's price.
 - Tax is compared only when both sides state it. Otherwise the result says it is unknown.
 - 25% above belongs to the lower band. Within 0.5% counts as "at MSRP".
-- Old prices are converted at today's rate, so a chart moves only when the seller changes the price.
+- Every official price that is replaced is kept, with its dates and page. A page that stops showing a price erases nothing.
+- A chart measures each moment against the official price then in force. Asking prices from before the first one are measured against that first price.
+- Old prices are converted at today's rate, so a chart never moves because of the currency.
 
 ## Hosting the backend
 
