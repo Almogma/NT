@@ -1,66 +1,145 @@
-import { products, suppliers } from "./data";
-import { html } from "./html";
-import { countryName, languageName } from "./labels";
+import { isDark, otherLang, setTheme, switchLang } from "./actions";
+import { agenda } from "./agenda";
+import { offerTitle } from "./cards";
+import { offers, products, suppliers } from "./data";
+import { formatRange } from "./dates";
+import { html, type Html } from "./html";
+import { LANGS, pick, t, term, tr, type Key } from "./i18n";
+import { icon } from "./icons";
+import { countryName, countryWords, kindName, languageName, stateName } from "./labels";
+import { deals } from "./mine";
+import { CURRENCIES, formatPrice } from "./money";
+import { displayCurrency, offerKey, toLead } from "./offers";
+import { pages } from "./pages";
+import { channels, posts } from "./social";
+import { load, save } from "./store";
+import { rerender } from "./view";
 
+type Group = "command" | "page" | "product" | "supplier" | "offer" | "event" | "post" | "deal";
 interface Entry {
+  id: string;
+  group: Group;
   label: string;
   detail: string;
-  hash: string;
+  /** Searched but not shown, such as the same words in the other language. */
+  words?: string;
+  hash?: string;
+  run?: () => void;
+}
+const GROUPS: Group[] = ["page", "command", "product", "supplier", "offer", "event", "deal", "post"];
+
+function index(): Entry[] {
+  const other = otherLang();
+  return [
+    ...pages.map((p): Entry => ({ id: `page:${p.path}`, group: "page", label: t(p.title), detail: "", words: p.path, hash: `#/${p.path}` })),
+    { id: "cmd:theme", group: "command", label: t("search.cmd.theme"), detail: "", words: "theme dark light מצב כהה בהיר", run: () => setTheme(isDark() ? "light" : "dark") },
+    { id: "cmd:language", group: "command", label: t("search.cmd.language", { name: LANGS[other] }), detail: "", words: "language hebrew english שפה עברית אנגלית", run: () => switchLang(other) },
+    { id: "cmd:deal", group: "command", label: t("search.cmd.deal"), detail: "", hash: "#/crm?new=1" },
+    { id: "cmd:backup", group: "command", label: t("search.cmd.backup"), detail: "", hash: "#/settings" },
+    ...CURRENCIES.filter((c) => c !== displayCurrency()).map((code): Entry => ({ id: `cmd:${code}`, group: "command", label: t("search.cmd.currency", { code }), detail: "", run: () => { save("currency", code); document.querySelector<HTMLSelectElement>("#currency")!.value = code; rerender(); } })),
+    ...products.map((p): Entry => ({ id: `product:${p.id}`, group: "product", label: `${p.code ? `${p.code} ` : ""}${p.name}`, detail: [languageName(p.language), kindName(p.kind), p.name_ja].filter(Boolean).join(", "), words: `${p.kind.replaceAll("_", " ")} ${p.language === "en" ? "english אנגלית" : "japanese יפנית"} naruto נארוטו ${p.name.includes("Sasuke") ? "סאסקה" : ""} ${p.name.includes("Gaara") ? "גארה" : ""}`, hash: `#/products?id=${p.id}` })),
+    ...suppliers.map((s): Entry => ({ id: `supplier:${s.id}`, group: "supplier", label: s.name, detail: [kindName(s.kind), s.city, s.country ? countryName(s.country) : s.region].filter(Boolean).join(", "), words: `${countryWords(s.country)} ${s.kind}`, hash: `#/suppliers?id=${s.id}` })),
+    ...offers.map((o): Entry => { const l = toLead(o); return { id: `offer:${offerKey(o)}`, group: "offer", label: `${offerTitle(l.product, o.unit)}, ${l.supplier.name}`, detail: [o.price ? formatPrice(o.price) : t("price.none"), stateName(o.state), languageName(l.product.language)].join(", "), words: `${countryWords(l.supplier.country)} ${l.product.name} ${o.unit.replaceAll("_", " ")}`, hash: `#/hunter?product=${o.product}&unit=${o.unit}&state=all` }; }),
+    ...agenda().filter((e) => e.origin !== "personal").map((e): Entry => ({ id: `event:${e.id}`, group: "event", label: tr(e.title), detail: formatRange(e.start, e.end), hash: `#/calendar?view=list&id=${e.id}` })),
+    ...deals.map((d): Entry => ({ id: `deal:${d.id}`, group: "deal", label: d.supplierName, detail: t(`stage.${d.stage}`), words: d.log.map((l) => l.text).join(" "), hash: `#/crm?id=${d.id}` })),
+    ...channels.map((c): Entry => ({ id: `channel:${c.id}`, group: "post", label: c.name, detail: [term("platform", c.platform), c.country && countryName(c.country)].filter(Boolean).join(", "), words: countryWords(c.country), hash: `#/feed?tab=channels&q=${encodeURIComponent(c.name)}` })),
+    ...posts.map((p): Entry => ({ id: `post:${p.id}`, group: "post", label: pick(p.summary), detail: term("post.kind", p.kind), words: `${p.summary.en} ${p.summary.he} ${p.original}`, hash: `#/feed?q=${encodeURIComponent(p.original.slice(0, 40))}` })),
+  ];
 }
 
-let entries: Entry[] = [];
+/** Every word must appear. A match at the start of the name counts most, then inside the name, then elsewhere. */
+export function rank(entry: Pick<Entry, "label" | "detail" | "words">, words: string[]): number {
+  const label = entry.label.toLowerCase();
+  const rest = `${entry.detail} ${entry.words ?? ""}`.toLowerCase();
+  let score = 0;
+  for (const word of words) {
+    if (label.startsWith(word)) score += 5;
+    else if (label.includes(word)) score += 3;
+    else if (rest.includes(word)) score += 1;
+    else return 0;
+  }
+  return score;
+}
 
-export function openPalette(pages: Entry[]): void {
-  entries = [
-    ...pages,
-    ...products.map((p) => ({
-      label: `${p.code ? `${p.code} ` : ""}${p.name}`,
-      detail: `${languageName[p.language]} product ${p.name_ja ?? ""}`,
-      hash: `#/products?language=${p.language}&kind=${p.kind}`,
-    })),
-    ...suppliers.map((s) => ({
-      label: s.name,
-      detail: `Supplier, ${s.country ? countryName(s.country) : (s.region ?? "")}`,
-      hash: `#/suppliers?id=${s.id}`,
-    })),
-  ];
+const RECENT = 6;
+let entries: Entry[] = [];
+let group: Group | "" = "";
+
+export function openPalette(): void {
   const dialog = document.querySelector<HTMLDialogElement>("#palette")!;
   if (dialog.open) return;
+  entries = index();
+  group = "";
   dialog.showModal();
   const input = dialog.querySelector("input")!;
   input.value = "";
-  show("");
+  show();
 }
 
-function show(query: string): void {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const found = entries
-    .filter((e) => words.every((w) => `${e.label} ${e.detail}`.toLowerCase().includes(w)))
-    .slice(0, 12);
-  document.querySelector("#palette-list")!.innerHTML = String(
-    found.length
-      ? html`${found.map((e, i) => html`<li><a href="${e.hash}" class="${i === 0 && "active"}"><b>${e.label}</b><span>${e.detail}</span></a></li>`)}`
-      : html`<li class="empty">Nothing found.</li>`,
-  );
+function show(): void {
+  const dialog = document.querySelector<HTMLDialogElement>("#palette")!;
+  const words = dialog.querySelector("input")!.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const inGroup = entries.filter((e) => !group || e.group === group);
+  const recent = load<string[]>("recent", []);
+  let found: [string, Entry[]][];
+  if (!words.length && !group) {
+    const last = recent.map((id) => entries.find((e) => e.id === id)).filter((e) => e !== undefined);
+    found = [[t("search.recent"), last], [t("search.group.page"), entries.filter((e) => e.group === "page" && !last.includes(e))]];
+  } else {
+    const scored = inGroup.map((e) => ({ e, score: words.length ? rank(e, words) : 1 })).filter((x) => x.score > 0).toSorted((a, b) => b.score - a.score);
+    const best = new Map<Group, number>();
+    for (const { e, score } of scored) best.set(e.group, Math.max(best.get(e.group) ?? 0, score));
+    found = GROUPS.filter((g) => best.has(g)).toSorted((a, b) => best.get(b)! - best.get(a)!)
+      .map((g) => [t(`search.group.${g}`), scored.filter((x) => x.e.group === g).slice(0, group ? 30 : 5).map((x) => x.e)]);
+  }
+  const row = (e: Entry): Html => html`<li><a href="${e.hash ?? "#"}" data-entry="${e.id}"><b>${e.label}</b><span>${e.detail}</span></a></li>`;
+  const some = found.some(([, list]) => list.length);
+  dialog.querySelector("#palette-list")!.innerHTML = String(some ? html`${found.filter(([, list]) => list.length).map(([title, list]) => html`<h3>${title}</h3><ul>${list.map(row)}</ul>`)}` : html`<p class="quiet">${t("search.none")}</p>`);
+  dialog.querySelector("#palette-list a")?.classList.add("active");
+  for (const button of dialog.querySelectorAll<HTMLElement>("[data-group]")) button.setAttribute("aria-pressed", String(button.dataset.group === group));
 }
 
 export function mountPalette(): void {
   const dialog = document.querySelector<HTMLDialogElement>("#palette")!;
+  const names: [Group | "", Key][] = [["", "search.all"], ...GROUPS.map((g): [Group, Key] => [g, `search.group.${g}`])];
+  dialog.innerHTML = String(html`
+    <div class="palette-field">${icon("search")}<input type="search" placeholder="${t("search.placeholder")}" aria-label="${t("search.title")}" autocomplete="off" /></div>
+    <div class="palette-groups" role="group" aria-label="${t("filter.show")}">${names.map(([g, key]) => html`<button type="button" class="small" data-group="${g}">${t(key)}</button>`)}</div>
+    <div id="palette-list"></div>
+    <p class="fine">${t("search.keys")}</p>`);
   const input = dialog.querySelector("input")!;
-  input.addEventListener("input", () => show(input.value));
+  input.addEventListener("input", show);
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog || (event.target as Element).closest("a")) dialog.close();
+    const target = event.target as Element;
+    const button = target.closest<HTMLElement>("[data-group]");
+    if (button) {
+      group = button.dataset.group as Group | "";
+      show();
+      return input.focus();
+    }
+    const chosen = target.closest<HTMLElement>("[data-entry]");
+    if (event.target !== dialog && !chosen) return;
+    if (chosen) {
+      const entry = entries.find((e) => e.id === chosen.dataset.entry)!;
+      save("recent", [entry.id, ...load<string[]>("recent", []).filter((id) => id !== entry.id)].slice(0, RECENT));
+      if (entry.run) {
+        event.preventDefault();
+        dialog.close();
+        return entry.run();
+      }
+    }
+    dialog.close();
   });
   dialog.addEventListener("keydown", (event) => {
-    const links = [...dialog.querySelectorAll("a")];
-    const index = links.findIndex((l) => l.classList.contains("active"));
+    const links = [...dialog.querySelectorAll<HTMLElement>("#palette-list a")];
+    const now = links.findIndex((l) => l.classList.contains("active"));
     if (event.key === "Enter" && event.target === input) {
       event.preventDefault();
-      links[index]?.click();
+      links[now]?.click();
     } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      const next = (index + (event.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
-      links[index]?.classList.remove("active");
+      const next = (now + (event.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
+      links[now]?.classList.remove("active");
       links[next]?.classList.add("active");
       links[next]?.scrollIntoView({ block: "nearest" });
     }

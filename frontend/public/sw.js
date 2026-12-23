@@ -1,9 +1,13 @@
 // Pages come from the network first so data stays current, and from the cache offline.
 // Built assets have hashed names, so a cached copy is always the right one.
-const CACHE = "nt-v1";
+importScripts("./push.js");
+
+// The build fills these in. See vite.config.ts.
+const CACHE = "nt-__BUILD__";
+const FILES = ["__FILES__"].flat();
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./theme.js", "./icon.svg"])));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./theme.js", "./icon.svg", ...FILES])));
 });
 
 self.addEventListener("activate", (event) => {
@@ -29,14 +33,14 @@ self.addEventListener("fetch", (event) => {
 });
 
 async function cacheFirst(request) {
-  return (await caches.match(request)) ?? store(request, await fetch(request));
+  return (await caches.match(request, { ignoreVary: true })) ?? store(request, await fetch(request));
 }
 
 async function networkFirst(request) {
   try {
     return await store(request, await fetch(request, { signal: AbortSignal.timeout(5000) }));
   } catch (error) {
-    const cached = await caches.match(request, { ignoreSearch: true });
+    const cached = await caches.match(request, { ignoreSearch: true, ignoreVary: true });
     if (cached) return cached;
     if (request.mode === "navigate") return caches.match("./");
     throw error;

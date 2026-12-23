@@ -12,13 +12,22 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@fontsource-variable/assistant": "^5.3.1",
     "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/rubik": "^5.3.1",
     "@fontsource/dela-gothic-one": "^5.3.1",
-    "flag-icons": "^7.9.0"
+    "d3-geo": "^3.1.2",
+    "flag-icons": "^7.9.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }

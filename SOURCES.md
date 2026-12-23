@@ -39,6 +39,22 @@ Bandai pages and shops are connected. The rest are not. Details and terms links 
 | Instagram, Facebook pages | Meta review | No keyword search |
 | Facebook groups, trade portals | By hand | No permitted automatic access |
 
+## Social sources and posts
+
+`data/channels.json` lists the pages, accounts, groups and feeds, and `data/posts.json` the real posts found on them.
+
+| Channel status | Meaning |
+|---|---|
+| Confirmed | The owner's own site links to it |
+| Found | Seen in search or on the platform only |
+| Backlog | Still needs checking before you rely on it |
+
+"Automatic" in a channel record means the platform permits it. It does not mean a monitor is running.
+
+- X posts were read in public search results, not on X. Their dates come from the post number.
+- Facebook and Instagram bar automated reading in robots.txt, so their pages were not opened. Reddit could not be reached. Only the addresses were checked, through the owner's site or search.
+- Private sellers are not named. Members-only groups were not entered.
+
 ## Shops reviewed for monitoring
 
 Read on 23 December 2026. The full notes and links are in `data/watch.json`.
@@ -53,5 +69,4 @@ This is a plain reading of the terms, not legal advice.
 ## Not used
 
 - "Naruto Mythos" and Kayou cards: different games.
-- The fan Discord "Naruto Card Game - Bandai": not confirmed as official.
 - hokagetcg.com: a fan site. Quoted only where marked as unofficial.

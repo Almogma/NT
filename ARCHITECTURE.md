@@ -52,18 +52,34 @@ The full schema is `backend/migrations/0001_core.sql`, with later changes in `ba
 | FastAPI | Async, typed, documents itself | Django: its admin and templates would go unused |
 | One worker process that polls `source.next_run_at` | A few hundred checks an hour do not need a broker | Celery with Redis: two more services to run |
 | Server-sent events | The feed flows one way and reconnects by itself | WebSockets: two-way, not needed |
-| Vite and TypeScript without a framework | Seven screens; small and fast on phones | React: more code to ship for the same screens |
+| Vite and TypeScript without a framework | Fourteen screens, each loaded when opened; small and fast on phones | React: more code to ship for the same screens |
 | Hash routes (`#/prices`) | GitHub Pages cannot redirect unknown paths | |
 | GitHub Actions for scheduled monitoring | Free for a public repository and independent of the owner's computer. Runs can be late or dropped, so the site shows the age of the last one. GitHub's [terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) limit hosted runners to work on the repository's own project and rule out heavy or serverless use, so the job stays small and only feeds this site | An always-on server: costs money, and is the next step if minutes matter |
 | Browser push with a key pair for each device | Needs no server to hold subscriptions: the owner saves one line in a secret | A push provider: another account that sees the messages |
 
 ## Frontend
 
-`src/main.ts` routes to one file per screen in `src/views/`. HTML is built with a tagged template (`src/html.ts`) that escapes every value, and the page's security policy blocks inline scripts. The service worker is network-first for the page, so an old copy is shown only when offline or after five seconds without an answer.
+`src/main.ts` draws the frame and routes to one file per screen in `src/views/`, listed in `src/pages.ts`. HTML is built with a tagged template (`src/html.ts`) that escapes every value, and the page's security policy blocks inline scripts. The service worker is network-first for the page, so an old copy is shown only when offline or after five seconds without an answer.
+
+Every interface text is a pair of English and Hebrew in `src/messages/`, and the type checker refuses one without the other. Text in the dataset is translated in `data/he.json`, or in a record's own `text_he`, and a test finds what is missing. The stylesheet uses logical directions, so one set of rules serves both.
+
+Personal data lives in local storage under `nt.`. `src/activity.ts` compares the data with a snapshot from the last visit to say what changed.
 
 Visual identity: warm charcoal and orange, Dela Gothic One headings, and a kanji for each section. The red seal marks Bandai statements and nothing else. No official artwork is copied.
 
 The PWA patterns (relative paths, network-first page, safe-area spacing, touch sizes) are reused from an earlier project by the same owner.
+
+## Official prices and premiums
+
+`data/msrp.json` has one record for each product, unit and regional Bandai site. `frontend/src/msrp.ts` measures asking prices against it for the pages, and `backend/ntintel/msrp.py` does the same for alerts. Both run the cases in `frontend/src/samples/premium_cases.json`, so change them together.
+
+- A missing price stays missing. No price is estimated from another game or product.
+- A price for another size is "calculated", and only with packaging that at least two sources state.
+- The seller's country picks the region: `global` is the /en site, `asia` the two Asian sites. Bandai does not list countries for each site, so the Asian list in the code is our reading of its event and distributor pages. Another region's price is used only when the seller's own has none, and is marked `cross_region`.
+- A Japanese edition is always measured against Japan's price.
+- Tax is compared only when both sides state it. Otherwise the result says it is unknown.
+- 25% above belongs to the lower band. Within 0.5% counts as "at MSRP".
+- Old prices are converted at today's rate, so a chart moves only when the seller changes the price.
 
 ## Hosting the backend
 

@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "./site";
 
 const at = (time: string) => `2026-12-24T${time}:00Z`;
 const item = (id: number, over: object) => ({
@@ -33,8 +34,6 @@ const source = (watch: string, over = {}) => ({
 /** A backend made of fixed answers. Returns the feed, so a test can add to it. */
 async function backend(page: Page, status: object, stream?: string) {
   const feed = [bandai];
-  await page.clock.setFixedTime(new Date(at("09:00")));
-  await page.route("https://api.frankfurter.dev/**", (route) => route.abort());
   await page.route("**/api/status", (route) => route.fulfill({ json: status }));
   await page.route("**/api/feed?*", (route) => route.fulfill({ json: feed }));
   await page.route("**/api/offers", (route) =>
@@ -61,21 +60,21 @@ const running = {
 };
 test.use({ serviceWorkers: "block" });
 
-test("without a backend the feed is not offered", async ({ page }) => {
-  await page.route("https://api.frankfurter.dev/**", (route) => route.abort());
+test("without any monitoring the site says so", async ({ page }) => {
   await page.goto("#/command");
-  await expect(page.getByText("not monitored live")).toBeVisible();
-  await expect(page.locator('[data-path="feed"]')).toBeHidden();
+  await expect(page.getByText("Showing research last checked")).toBeVisible();
+  await page.goto("#/feed");
+  await expect(page.locator(".live-line")).toHaveCount(0);
 });
 
 test("shows, filters and escapes the live feed", async ({ page }) => {
   await backend(page, running);
   await page.goto("#/feed");
-  await expect(page.locator(".feed > li")).toHaveCount(1);
-  await expect(page.locator("blockquote")).toHaveText("<b>Line one</b>\nLine two");
-  await expect(page.locator(".feed .seal-verified")).toBeVisible();
-  await page.locator("[name=kind]").selectOption("restock");
-  await expect(page.getByText("Nothing in the feed matches.")).toBeVisible();
+  await expect(page.locator(".reading")).toHaveCount(1);
+  await expect(page.locator(".reading blockquote")).toHaveText("<b>Line one</b>\nLine two");
+  await expect(page.locator(".reading .seal-verified")).toBeVisible();
+  await page.locator("[name=kind]").selectOption("price_change");
+  await expect(page.locator(".reading")).toHaveCount(0);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
@@ -84,13 +83,13 @@ test("a finished check updates the page and announces news", async ({ page }) =>
   await backend(page, running, "retry: 60000\nevent: change\ndata: 2\n\n");
   await page.goto("#/feed");
   await expect(page.locator(".toast")).toContainText("price down");
-  await expect(page.locator(".feed > li")).toHaveCount(2);
+  await expect(page.locator(".reading")).toHaveCount(2);
 });
 
 test("live readings replace the researched price", async ({ page }) => {
   await backend(page, running);
   await page.goto("#/prices");
-  const row = page.locator("tr", { hasText: "Turol Games" });
+  const row = page.locator(".price-table tr", { hasText: "Turol Games" });
   await expect(row).toContainText("€99.50");
   await expect(row).toContainText("Sold out");
 });
@@ -98,12 +97,12 @@ test("live readings replace the researched price", async ({ page }) => {
 test("source health says what is wrong", async ({ page }) => {
   await backend(page, running);
   await page.goto("#/sources");
-  await expect(page.getByText("2 of 3 pages are being read. 1 is not working.")).toBeVisible();
-  await expect(page.getByText("Not working: the site answered 503. 2 failed in a row")).toBeVisible();
+  await expect(page.getByText("2 of 3 pages are being read. 1 is not working.").first()).toBeVisible();
+  await expect(page.locator(".health-failing")).toContainText("the site answered 503");
 });
 
 test("a stopped worker is not passed off as live", async ({ page }) => {
   await backend(page, { ...running, worker: "stopped" });
   await page.goto("#/feed");
-  await expect(page.getByText("monitoring is not running")).toBeVisible();
+  await expect(page.getByText("The monitoring is not running")).toBeVisible();
 });

@@ -6,13 +6,18 @@ export interface Lead {
   offer: Offer;
   product: Product;
   supplier: Supplier;
-  /** Price of one box in the display currency, when the unit is a box or a case. */
+  /** Price of one box in the display currency, when the unit is a box or a case of known size. */
   perBox: number | null;
   /** Price of the listed unit in the display currency. */
   converted: number | null;
 }
 
 export const displayCurrency = (): string => load("currency", "ILS");
+
+/** Stable across releases of the data, unlike a position in the list. */
+export const offerKey = (o: Pick<Offer, "supplier" | "product" | "unit">): string => `${o.supplier}~${o.product}~${o.unit}`;
+
+export const isOpen = (o: Offer): boolean => o.state === "preorder" || o.state === "in_stock";
 
 export function toLead(offer: Offer, currency = displayCurrency()): Lead {
   const product = productById.get(offer.product)!;
@@ -27,10 +32,21 @@ export function toLead(offer: Offer, currency = displayCurrency()): Lead {
   };
 }
 
-/** Offers someone can act on now, cheapest box first and unpriced last. */
-export function openLeads(all: Offer[]): Lead[] {
-  return all
-    .filter((o) => o.state === "preorder" || o.state === "in_stock")
-    .map((o) => toLead(o))
-    .toSorted((a, b) => (a.perBox ?? Infinity) - (b.perBox ?? Infinity));
+/** Cheapest box first, then other priced units, and listings without a price last. */
+export function byPrice(a: Lead, b: Lead): number {
+  const rank = (l: Lead) => (l.perBox !== null ? 0 : l.converted !== null ? 1 : l.offer.price ? 2 : 3);
+  return rank(a) - rank(b) || (a.perBox ?? a.converted ?? 0) - (b.perBox ?? b.converted ?? 0);
+}
+
+/** Offers someone can act on now. */
+export const openLeads = (all: Offer[]): Lead[] => all.filter(isOpen).map((o) => toLead(o)).toSorted(byPrice);
+
+/** Two listings compare side by side only when they sell the same thing in the same amount. */
+export const comparable = (a: Offer, b: Offer): boolean => a.product === b.product && a.unit === b.unit;
+
+export type Freshness = "fresh" | "aging" | "stale";
+/** Listings move fast before a launch, so a price is old after two days and stale after a week. */
+export function freshness(checkedAt: string, now = Date.now()): Freshness {
+  const hours = (now - Date.parse(checkedAt)) / 3_600_000;
+  return hours <= 48 ? "fresh" : hours <= 168 ? "aging" : "stale";
 }

@@ -19,13 +19,26 @@ The Premium Card Collection vol.00 CHAKRA set is $20 / ¥1,650 and the playmat $
 
 A box holds 24 packs of 12 cards, and a case holds 12 boxes, according to [Gametrade](https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)), an Italian distributor. Bandai has not confirmed this. Gametrade sells to TCG+ stores only and gives an order deadline of "1/5/2027", read here as 5 January.
 
+## Official prices
+
+Checked on 23 December 2026, on each product page of Bandai's English, Japanese and two Asian sites. `data/msrp.json` holds every reading.
+
+| Product | English site | Japanese site | Asian sites |
+|---|---|---|---|
+| NT-01, ST-01, ST-02, ST-03, Limited Starter Set | "Coming soon" | "Coming soon" | No price line |
+| Premium Card Collection vol.00 | 20 USD, tax not stated | ¥1,650 with tax | No price line |
+| Playmat, Naruto vs Sasuke | 40 USD, tax not stated | ¥3,850 with tax | No price line |
+| Playmat, Arriving in 2027 (events) | $35 plus tax | ¥3,850 with tax | Not listed |
+
+Bandai has published no packaging for NT-01. A box price can be worked out from a pack price for the English edition only, because two sources state its box and case sizes. The Double Pack is not on Bandai's site. The Simplified Chinese site is a separate edition and is not tracked.
+
 ## Supply
 
 Bandai [names 16 distributors](https://www.naruto-cardgame.com/en/retailers/) for North America, Europe, Oceania, Latin America and the Middle East. None is named for Israel or Asia. How to become a TCG+ store for this game is still to be announced.
 
 For comparison, Bandai's [One Piece store requirements](https://en.onepiece-cardgame.com/forstore/) include play space for eight, TCG+ membership and ordering about six months ahead. Naruto may differ.
 
-A [fan site](https://hokagetcg.com/shop) says Taiwan, Hong Kong and Korea get the Japanese edition, while Singapore, Thailand, Malaysia, Indonesia and the Philippines get the English one. Not verified with Bandai.
+In Asia, Bandai [sells the Japanese edition](https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php) in Taiwan, Hong Kong and Korea, and the English one in Singapore, Thailand, Malaysia, Indonesia and the Philippines.
 
 ## Importing to Israel
 

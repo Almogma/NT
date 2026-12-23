@@ -1,157 +1,174 @@
-import { events, lastChecked, offers, type CalendarEvent } from "../data";
-import { daysBetween, formatDate, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
-import { href, html, type Html } from "../html";
-import { countryName, flag, kindName, language, seal } from "../labels";
-import { live } from "../live";
-import { formatMoney, formatPrice, rates } from "../money";
+import { officialPrices } from "../msrp";
+import { previousVisit, sinceLastVisit } from "../activity";
+import { heroScene, productArt } from "../art";
+import { changeRow, eventRow, leadCard, offerTitle } from "../cards";
+import { events, lastChecked, offers, productById, products, supplierById, suppliers, type CalendarEvent } from "../data";
+import { addDays, ago, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
+import { html, type Html } from "../html";
+import { formatNumber, pick, t, term, tr } from "../i18n";
+import { flag, kindInText, language, languageName, seal } from "../labels";
+import { live, liveSummary } from "../live";
+import { deals, followed } from "../mine";
+import { formatAbout, rates } from "../money";
 import { displayCurrency, openLeads } from "../offers";
-import type { View } from "../view";
-import { liveSummary } from "./feed";
+import { posts } from "../social";
+import { link, outside, section, type View } from "../view";
 
-const launch = events.find((e) => e.id === "launch-en")!;
-const limitedSet = events.find((e) => e.id === "limited-en")!;
-const launchJa = events.find((e) => e.id === "launch-ja")!;
+const byId = (id: string) => events.find((e) => e.id === id)!;
+const launch = byId("launch-en");
+const launchJa = byId("launch-ja");
+const limitedSet = byId("limited-en");
 
 function road(now: string): Html {
   const ahead = events.filter((e) => (e.end ?? e.start) >= now);
   const last = events.at(-1)!.start;
   const span = Math.max(daysBetween(now, last), 1);
   const at = (date: string) => (Math.max(daysBetween(now, date), 0) / span) * 100;
-
   const months: Html[] = [];
-  for (let d = new Date(`${now.slice(0, 7)}-01T00:00:00Z`); ; ) {
-    d.setUTCMonth(d.getUTCMonth() + 1);
-    const iso = d.toISOString().slice(0, 10);
-    if (iso > last) break;
-    months.push(
-      html`<li style="left:${at(iso)}%">${d.toLocaleString("en", { month: "short", timeZone: "UTC" })}</li>`,
-    );
+  for (let month = `${now.slice(0, 7)}-01`; ; ) {
+    month = `${addDays(month, 32).slice(0, 7)}-01`;
+    if (month > last) break;
+    months.push(html`<li style="inset-inline-start:${at(month)}%">${formatMonth(month, "short")}</li>`);
   }
   const mark = (e: CalendarEvent) =>
-    html`<li
-      class="mark mark-${e.kind} mark-${e.language}"
-      style="left:${at(e.start)}%;width:${e.end ? at(e.end) - at(e.start) : 0}%"
-    >
-      <span class="sr">${languageLabel(e)} ${e.title}, ${formatRange(e.start, e.end)}</span>
+    html`<li class="mark mark-${e.kind} mark-${e.language}" style="inset-inline-start:${at(e.start)}%;width:${e.end ? at(e.end) - at(e.start) : 0}%" title="${tr(e.title)}, ${formatRange(e.start, e.end)}">
+      <span class="sr">${languageName(e.language)}: ${tr(e.title)}, ${formatRange(e.start, e.end)}</span>
     </li>`;
-  const milestone = (e: CalendarEvent, label: string) =>
-    html`<div class="milestone" style="left:${at(e.start)}%"><b>${label}</b> ${formatShortDate(e.start)}</div>`;
-
-  return html`<div class="road" aria-label="Dates between today and the last announced release" role="group">
+  const milestone = (date: string, label: string) =>
+    html`<div class="milestone" style="inset-inline-start:${at(date)}%"><b>${label}</b> ${formatShortDate(date)}</div>`;
+  return html`<div class="road" aria-label="${t("command.road")}" role="group">
     <div class="milestones" aria-hidden="true">
-      <div class="milestone start" style="left:0"><b>Today</b> ${formatShortDate(now)}</div>
-      ${now < limitedSet.start && milestone(limitedSet, "Limited set")}
-      ${now < launch.start && milestone(launch, "Launch")}
+      ${milestone(now, t("command.today"))}
+      ${now < limitedSet.start && milestone(limitedSet.start, t("command.limited"))}
+      ${now < launch.start && milestone(launch.start, t("command.launch"))}
     </div>
-    <ul class="track">
-      ${ahead.map(mark)}
-    </ul>
-    <ol class="months" aria-hidden="true">
-      ${months}
-    </ol>
-    <p class="legend">
-      <span class="key key-release">Release</span><span class="key key-sale">Sale window</span
-      ><span class="key key-event">Demo event</span><span class="key key-deadline">Deadline</span>
-    </p>
+    <ul class="track">${ahead.map(mark)}</ul>
+    <ol class="months" aria-hidden="true">${months}</ol>
+    <p class="legend">${(["release", "sale", "event", "deadline"] as const).map((k) => html`<span class="key key-${k}">${t(`event.${k}`)}</span>`)}</p>
   </div>`;
 }
 
-const languageLabel = (e: CalendarEvent) => (e.language === "en" ? "English:" : "Japanese:");
-
-function countdown(now: string): Html {
-  const days = daysBetween(now, launch.start);
-  if (days < 0) return html`<p class="count"><strong>Out now</strong><span>since ${formatDate(launch.start)}</span></p>`;
-  return html`<p class="count">
-    <strong>${days}</strong>
-    <span>days to the English launch on ${formatDate(launch.start)}. Japan follows on ${formatDate(launchJa.start)}.</span>
+function count(now: string, event: CalendarEvent): Html {
+  const days = daysBetween(now, event.start);
+  return html`<p class="count count-${event.language}">
+    <strong>${days < 0 ? t("command.out") : formatNumber(days)}</strong>
+    <span>${days >= 0 && html`<b>${t("command.days")}</b> `}${t(`command.count.${event.language}`, { date: formatDate(event.start) })}</span>
   </p>`;
 }
 
+/** The one thing worth doing first: a reminder you set, then a closing window, then the best open price. */
+function nextStep(now: string): Html | null {
+  const step = (title: string, why: string, button: string, hash: string) => html`<section class="next-step">
+    <div><p class="eyebrow">${t("command.next")}</p><h2>${title}</h2><p>${why}</p></div>
+    <a class="button primary" href="${hash}">${button}</a>
+  </section>`;
+  const due = deals.filter((d) => d.followUpOn && d.followUpOn <= now && d.stage !== "delivered").toSorted((a, b) => a.followUpOn.localeCompare(b.followUpOn))[0];
+  if (due) return step(t("command.next.followup", { name: due.supplierName }), t("command.next.followup.why", { date: formatDate(due.followUpOn) }), t("command.next.deal"), `#/crm?id=${due.id}`);
+  const closing = events.find((e) => e.kind === "deadline" && e.start >= now && daysBetween(now, e.start) <= 14);
+  if (closing)
+    return step(
+      tr(closing.title),
+      `${t("command.next.deadline.why", { when: relativeDays(now, closing.start), date: formatDate(closing.start) })} ${closing.note ? tr(closing.note) : ""}`,
+      t("command.next.deadline.do"),
+      `#/calendar?month=${closing.start.slice(0, 7)}&id=${closing.id}`,
+    );
+  const best = openLeads(offers).find((l) => l.perBox !== null);
+  if (!best) return null;
+  return step(
+    t("command.next.price"),
+    t("command.next.price.why", { shop: best.supplier.name, price: formatAbout(best.converted!, displayCurrency()), unit: kindInText(best.offer.unit) }),
+    t("command.next.price.do"),
+    "#/hunter",
+  );
+}
+
+const stat = (label: string, value: Html | string, sub: string, hash: string): Html =>
+  html`<a class="stat" href="${hash}"><span>${label}</span><strong>${value}</strong><small>${sub}</small></a>`;
+
+function changesBlock(): Html {
+  const previous = previousVisit();
+  const fresh = sinceLastVisit().map(changeRow).filter((c) => c !== null);
+  if (!previous && !fresh.length) return html`<p class="quiet">${t("command.changes.first")}</p>`;
+  return html`${previous && html`<p class="muted">${t("command.changes.when", { when: ago(previous) })}</p>`}
+    ${fresh.length ? html`<ul class="changes">${fresh.slice(0, 6)}</ul>` : html`<p class="quiet">${t("command.changes.none")}</p>`}`;
+}
+
 export const command: View = {
-  title: "Command Center",
-  render() {
+  render(params) {
     const now = today();
-    const next = events.filter((e) => (e.end ?? e.start) >= now).slice(0, 5);
-    const leads = openLeads(offers).slice(0, 6);
     const currency = displayCurrency();
+    const leads = openLeads(offers);
+    const best = leads.find((l) => l.perBox !== null);
+    const next = events.filter((e) => (e.end ?? e.start) >= now);
+    const toIsrael = suppliers.filter((s) => s.ships_to_israel || s.shipping.status === "confirmed").length;
+    const forwarded = suppliers.filter((s) => s.shipping.status === "forwarder").length;
+    const openDeals = deals.filter((d) => d.stage !== "delivered");
+    const allocated = openDeals.reduce((sum, d) => sum + (d.allocated ?? 0), 0);
+    const followups = openDeals.filter((d) => d.followUpOn).toSorted((a, b) => a.followUpOn.localeCompare(b.followUpOn)).slice(0, 4);
+    const official = live.feed.filter((i) => i.status === "verified").slice(0, 3);
+    const latestPosts = posts.toSorted((a, b) => (b.published_on ?? b.discovered_at).localeCompare(a.published_on ?? a.discovered_at)).slice(0, 4);
+    const watched = [
+      ...followed("product").map((id) => productById.get(id)).filter((p) => p !== undefined).map((p) => html`<a class="chip-link" href="#/products?id=${p.id}">${productArt(p)}<span>${p.code ?? p.name}<small>${languageName(p.language)}</small></span></a>`),
+      ...followed("supplier").map((id) => supplierById.get(id)).filter((s) => s !== undefined).map((s) => html`<a class="chip-link" href="#/suppliers?id=${s.id}">${flag(s.country)}<span>${s.name}</span></a>`),
+    ];
+    const priced = products.filter((p) => officialPrices(p.id).some((r) => r.price)).length;
+    const first = products.filter((p) => p.language === "en" && p.release_date !== null).toSorted((a, b) => a.release_date!.localeCompare(b.release_date!));
 
     return html`
-      <section class="launch">
-        <h1 tabindex="-1" class="sr">Command Center</h1>
-        ${countdown(now)} ${road(now)}
+      <section class="hero">
+        ${heroScene()}
+        <div class="hero-text">
+          <p class="eyebrow">${t("command.eyebrow")}</p>
+          <h1 tabindex="-1">${t("command.headline")}</h1>
+          <div class="counts">${count(now, launch)}${count(now, launchJa)}</div>
+        </div>
       </section>
+      ${nextStep(now)}
+      <div class="stats">
+        ${stat(t("command.stat.open"), formatNumber(leads.length), t("command.stat.open.sub", { n: new Set(leads.map((l) => l.supplier.id)).size }), "#/hunter")}
+        ${stat(t("command.stat.best"), best ? formatAbout(best.perBox!, currency) : "–", best ? best.supplier.name : rates() ? t("command.stat.best.none") : t("price.norates"), "#/prices?only=open")}
+        ${stat(t("command.stat.suppliers"), formatNumber(suppliers.length), t("command.stat.suppliers.sub", { n: suppliers.filter((s) => s.naruto_listed).length }), "#/suppliers")}
+        ${stat(t("command.stat.israel"), formatNumber(toIsrael), t("command.stat.israel.sub", { n: forwarded }), "#/suppliers?israel=1")}
+        ${stat(t("msrp.official.title"), formatNumber(priced), t("command.stat.msrp.sub", { total: products.length }), "#/prices?tab=official")}
+        ${openDeals.length > 0 && stat(t("command.stat.deals"), formatNumber(openDeals.length), t("command.stat.deals.sub", { n: allocated }), "#/crm")}
+      </div>
+
+      ${section(t("command.changes"), changesBlock(), { text: t("command.changes.all"), hash: "#/alerts?tab=history" }, "since")}
 
       <div class="split">
-        <section>
-          <div class="section-head">
-            <h2>Open pre-orders</h2>
-            <a href="#/prices">Compare all prices</a>
-          </div>
-          <ul class="leads">
-            ${leads.map(
-              ({ offer, product, supplier, converted }) => html`<li>
-                <div class="lead-main">
-                  <p><a class="lead-name" href="${href(offer.url)}" target="_blank" rel="noopener noreferrer"
-                    >${product.code ?? product.name} ${kindName(offer.unit).toLowerCase()}</a
-                  >
-                  ${language(product.language)}</p>
-                  <p>
-                    ${flag(supplier.country)}
-                    <a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>, ${countryName(supplier.country)}
-                    ${offer.quantity !== null && html`<span class="qty">${offer.quantity} listed</span>`}
-                  </p>
-                  ${offer.note && html`<p class="note">${offer.note}</p>`}
-                  ${supplier.risks[0] && html`<p class="warn">${supplier.risks[0].text}</p>`}
-                </div>
-                <div class="lead-price">
-                  <strong>${offer.price ? formatPrice(offer.price) : "No price"}</strong>
-                  ${converted !== null &&
-                  offer.price?.currency !== currency &&
-                  html`<span>about ${formatMoney(converted, currency)}</span>`}
-                  <span>checked ${formatStamp(offer.checked_at)}</span>
-                </div>
-              </li>`,
-            )}
-          </ul>
-          <p class="fine">
-            Prices are what each shop showed when it was checked. No shop here has been vetted, and none has confirmed
-            shipping to Israel.
-            ${!rates() && html`Exchange rates are not loaded, so leads are not sorted by converted price.`}
-          </p>
-        </section>
-
-        <section>
-          <div class="section-head">
-            <h2>Next dates</h2>
-            <a href="#/calendar">Full calendar</a>
-          </div>
-          <ol class="next">
-            ${next.map(
-              (e) => html`<li>
-                <time datetime="${e.start}">${e.start < now ? "now" : relativeDays(now, e.start)}</time>
-                <div>
-                  <b>${e.title}</b>
-                  <p>${formatRange(e.start, e.end)} ${language(e.language)} ${seal(e.status)}</p>
-                </div>
-              </li>`,
-            )}
-          </ol>
-          <div class="live-state">
-            <h2>Monitoring</h2>
-            ${live.connected
-              ? html`<p>${liveSummary()} <a href="#/sources">Source health</a></p>
-                  ${live.feed.length > 0 &&
-                  html`<ul class="latest">${live.feed.slice(0, 3).map((i) => html`<li>${i.title} <time>${formatStamp(i.discovered_at)}</time></li>`)}</ul>`}
-                  <p><a href="#/feed">Open the live feed</a></p>`
-              : html`<p>
-                  This copy of the site is not monitored live. It shows research last checked on
-                  ${formatStamp(lastChecked)}, so confirm a price on the shop's page before you act.
-                  <a href="#/sources">See what can be monitored</a>
-                </p>`}
-          </div>
-        </section>
+        ${section(
+          t("command.best"),
+          html`<ul class="leads">${leads.slice(0, 5).map((l) => leadCard(l))}</ul>
+            <p class="fine">${t("command.best.fine")} ${!rates() && `${t("price.norates")}.`}</p>`,
+          { text: t("command.best.all"), hash: "#/hunter" },
+        )}
+        <div>
+          ${section(t("command.dates"), html`<ol class="next">${next.slice(0, 5).map((e) => eventRow(e, now))}</ol>`, { text: t("command.dates.all"), hash: "#/calendar" })}
+          ${followups.length > 0 && section(t("command.followups"), html`<ul class="plain">${followups.map((d) => html`<li><a href="#/crm?id=${d.id}">${d.supplierName}</a> <span class="muted">${offerTitle(productById.get(d.product) ?? products[0]!, d.unit)}, ${relativeDays(now, d.followUpOn)}</span></li>`)}</ul>`)}
+          ${section(
+            t("command.watch"),
+            watched.length ? html`<div class="chip-links">${watched.slice(0, 8)}</div>` : html`<p class="quiet">${t("command.watch.none")}</p>`,
+            { text: t("nav.watchlist"), hash: "#/watchlist" },
+          )}
+          ${section(
+            t("command.monitoring"),
+            html`<p>${live.connected ? liveSummary() : t("command.monitoring.off", { when: formatStamp(lastChecked) })}</p>`,
+            { text: t("command.monitoring.health"), hash: "#/sources" },
+          )}
+        </div>
       </div>
+
+      ${section(t("command.road"), road(now), null, "road-block")}
+
+      ${section(
+        t("command.products"),
+        html`<div class="shelf">${first.map((p) => html`<a class="shelf-item" href="#/products?id=${p.id}">${productArt(p)}<b>${p.code ?? term("kind", p.kind)}</b><span><bdi>${p.name}</bdi></span><small>${formatDate(p.release_date!)}</small></a>`)}</div>
+          <p class="fine">${t("art.note")}</p>`,
+        { text: t("command.products.all"), hash: "#/products" },
+      )}
+
+      ${official.length > 0 && section(t("command.official"), html`<ul class="plain">${official.map((i) => html`<li>${outside(i.url, pick(i.title))} ${seal(i.status)} <time class="muted">${formatStamp(i.discovered_at)}</time></li>`)}</ul>`, { text: t("nav.feed"), hash: "#/feed" })}
+      ${latestPosts.length > 0 && section(t("command.social"), html`<ul class="plain posts-brief">${latestPosts.map((p) => html`<li>${outside(p.url, pick(p.summary))} ${language(p.language === "ja" ? "ja" : "en")}</li>`)}</ul>`, { text: t("nav.feed"), hash: link("feed", params, {}) })}
     `;
   },
 };
-

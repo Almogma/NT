@@ -2,8 +2,18 @@
 
 ## Unreleased
 
+- New design for every page, dark and light, with original illustrations and a layout for phones
+- The whole site in English and Hebrew, right to left where needed
+- Command Center shows the next step and what changed since the last visit
+- New pages: Pre-order Hunter, world map, deals and allocations, watchlist, notifications, settings
+- Inquiry drafts in English and Japanese. Nothing is sent by the site
+- Calculator compares shipping offers, plans a deposit and saves scenarios
+- Backup and restore of everything kept in the browser
+- Official price records for every product and region, with Bandai's page as evidence, and the premium of each asking price over them
+- Added the "Arriving in 2027" playmat, sold at events
 - Scheduled monitoring on GitHub, independent of any computer: Bandai's pages in four regions, prices, and new products in four shops
 - Alerts by Telegram, Discord, email and browser push, in Hebrew or English, with rules, quiet hours, retries and a test
+- Alerts when Bandai publishes or changes an official price, and rules for the gap between an asking price and the official one
 - Reminders before deadlines, sales and releases, and news when research adds a shop or confirms shipping to Israel
 - A list of records that need a second look: old prices, prices that changed, missing pages, passed dates
 - Gameology is no longer followed publicly, because its terms bar publishing

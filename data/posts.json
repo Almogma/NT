@@ -1,0 +1,617 @@
+[
+  {
+    "id": "sg-case-1900",
+    "channel": "mp-carousell-sg",
+    "url": "https://www.carousell.sg/p/naruto-tcg-enter-naruto-uzumaki-booster-box-english-nt-01-1480534330/",
+    "also_at": [],
+    "published_on": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "Naruto TCG Enter: Naruto Uzumaki Booster Box English (NT-01)",
+    "summary": {
+      "en": "A Singapore seller takes pre-orders for a sealed English case at S$1,900 with a S$200 deposit, until 26 December. The number of boxes in the case is not stated. The seller says allocations are not guaranteed.",
+      "he": "מוכר בסינגפור לוקח הזמנות מוקדמות לקרטון אטום באנגלית ב-S$1,900 עם מקדמה של S$200, עד 26 בדצמבר. מספר הקופסאות בקרטון לא מצוין. המוכר מציין שאין הבטחה להקצאה."
+    },
+    "products": [
+      "nt-01-en"
+    ],
+    "kind": "preorder",
+    "price": {
+      "amount": 1900,
+      "currency": "SGD"
+    },
+    "unit": "booster_case",
+    "quantity": null,
+    "deposit": {
+      "amount": 200,
+      "currency": "SGD"
+    },
+    "deadline": "2026-12-26",
+    "status": "unverified"
+  },
+  {
+    "id": "sg-box-165",
+    "channel": "mp-carousell-sg",
+    "url": "https://www.carousell.sg/p/naruto-tcg-enter-naruto-uzumaki-booster-box-english-nt-01-1480534330/",
+    "also_at": [],
+    "published_on": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "Naruto TCG Enter: Naruto Uzumaki Booster Box English (NT-01)",
+    "summary": {
+      "en": "The same seller asks S$165 for one English box, with a S$50 deposit, until 26 December. The seller says allocations are not guaranteed.",
+      "he": "אותו מוכר מבקש S$165 לקופסה אחת באנגלית, עם מקדמה של S$50, עד 26 בדצמבר. המוכר מציין שאין הבטחה להקצאה."
+    },
+    "products": [
+      "nt-01-en"
+    ],
+    "kind": "preorder",
+    "price": {
+      "amount": 165,
+      "currency": "SGD"
+    },
+    "unit": "booster_box",
+    "quantity": null,
+    "deposit": {
+      "amount": 50,
+      "currency": "SGD"
+    },
+    "deadline": "2026-12-26",
+    "status": "unverified"
+  },
+  {
+    "id": "sg-case-2000",
+    "channel": "mp-carousell-sg",
+    "url": "https://www.carousell.sg/p/uen-seller-pre-order-naruto-english-bandai-card-game-enter-naruto-uzumaki-nt-01-boruto-sasuke-gaara-tcg-sakura-kakashi-pokemon-itachi-madara-obito-minato-hinata-kurama-akatsuki-jiraiya-30th-anniversary-one-piece-shikamaru-st-01-st-02-st-03-nt01-1480415911/",
+    "also_at": [],
+    "published_on": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "UEN Seller, pre-order, Naruto English Bandai Card Game Enter: Naruto Uzumaki NT-01",
+    "summary": {
+      "en": "A second Singapore seller, who states a business number, lists an English case at S$2,000. The seller says allocations are not guaranteed.",
+      "he": "מוכר שני בסינגפור, שמציין מספר עוסק, מציע קרטון באנגלית ב-S$2,000. המוכר מציין שאין הבטחה להקצאה."
+    },
+    "products": [
+      "nt-01-en"
+    ],
+    "kind": "preorder",
+    "price": {
+      "amount": 2000,
+      "currency": "SGD"
+    },
+    "unit": "booster_case",
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "unverified"
+  },
+  {
+    "id": "sg-case-ja-1524",
+    "channel": "mp-carousell-sg",
+    "url": "https://www.carousell.sg/p/uen-seller-pre-order-now-naruto-japanese-tcg-nt-01-nt-01-nt01-bandai-30th-anniversary-pokemon-one-piece-riftbound-digimon-union-arena-dragon-ball-sakura-sasuke-itachi-boruto-chakra-gaara-jiraiya-hinata-kakashi-obito-shippuden-delta-reign-aura-seeker-1468139629/",
+    "also_at": [],
+    "published_on": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "UEN Seller, pre-order now, Naruto Japanese TCG NT-01",
+    "summary": {
+      "en": "A Singapore seller, who states a business number, lists a Japanese case at S$1,524 and a box at S$134.",
+      "he": "מוכר בסינגפור, שמציין מספר עוסק, מציע קרטון ביפנית ב-S$1,524 וקופסה ב-S$134."
+    },
+    "products": [
+      "nt-01-ja"
+    ],
+    "kind": "preorder",
+    "price": {
+      "amount": 1524,
+      "currency": "SGD"
+    },
+    "unit": "booster_case",
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "unverified"
+  },
+  {
+    "id": "sg-case-2280",
+    "channel": "mp-carousell-sg",
+    "url": "https://www.carousell.sg/p/po-en-bandai-naruto-card-game-booster-box-nt-01-1480535421/",
+    "also_at": [],
+    "published_on": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "[PO] EN Bandai Naruto Card game Booster box NT-01",
+    "summary": {
+      "en": "A Singapore seller asks S$2,280 for an English case of 12 boxes. The deposit is 30%, which the seller says is refundable if there is no allocation. The closing date given is 28 December 2027, after the release, so ask which date is meant.",
+      "he": "מוכר בסינגפור מבקש S$2,280 לקרטון של 12 קופסאות באנגלית. המקדמה היא 30%, ולדברי המוכר היא מוחזרת אם אין הקצאה. מועד הסגירה שצוין הוא 28 בדצמבר 2027, אחרי ההשקה, ולכן צריך לשאול לאיזה תאריך הכוונה."
+    },
+    "products": [
+      "nt-01-en"
+    ],
+    "kind": "preorder",
+    "price": {
+      "amount": 2280,
+      "currency": "SGD"
+    },
+    "unit": "booster_case",
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "unverified"
+  },
+  {
+    "id": "sg-box-190",
+    "channel": "mp-carousell-sg",
+    "url": "https://www.carousell.sg/p/po-en-bandai-naruto-card-game-booster-box-nt-01-1480535421/",
+    "also_at": [],
+    "published_on": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "[PO] EN Bandai Naruto Card game Booster box NT-01",
+    "summary": {
+      "en": "The same seller asks S$190 for one English box, with a 30% deposit. The seller says allocations are not guaranteed.",
+      "he": "אותו מוכר מבקש S$190 לקופסה אחת באנגלית, עם מקדמה של 30%. המוכר מציין שאין הבטחה להקצאה."
+    },
+    "products": [
+      "nt-01-en"
+    ],
+    "kind": "preorder",
+    "price": {
+      "amount": 190,
+      "currency": "SGD"
+    },
+    "unit": "booster_box",
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "unverified"
+  },
+  {
+    "id": "asia-demo-february",
+    "channel": "web-official-asia-en",
+    "url": "https://www.naruto-cardgame.com/asia-en/news/premier-demo-deck-event.php",
+    "also_at": [],
+    "published_on": "2026-12-22",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "Each customer can purchase only one item. Products on sale at this event are the Japanese version.",
+    "summary": {
+      "en": "Entries for the February demo events in Singapore, the Philippines and Indonesia are open until 17 January. Participants can buy one item, in Japanese. A verified face photo in the app is required.",
+      "he": "ההרשמה לאירועי ההדגמה של פברואר בסינגפור, בפיליפינים ובאינדונזיה פתוחה עד 17 בינואר. כל משתתף יכול לקנות פריט אחד, ביפנית. נדרשת תמונת פנים מאומתת באפליקציה."
+    },
+    "products": [
+      "pcc-00-ja",
+      "playmat-001-ja"
+    ],
+    "kind": "event",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": "2027-01-17",
+    "status": "verified"
+  },
+  {
+    "id": "tw-hk-demo-february",
+    "channel": "web-official-asia-tc",
+    "url": "https://www.naruto-cardgame.com/asia-tc/news/premier-demo-deck-event.php",
+    "also_at": [],
+    "published_on": "2026-12-22",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "zh",
+    "original": "※商品僅限活動參加者購買。 ※每人限購1個。",
+    "summary": {
+      "en": "Entries for the February demo events in Taiwan and Hong Kong are open until 17 January. Participants can buy one item, in Japanese.",
+      "he": "ההרשמה לאירועי ההדגמה של פברואר בטאיוואן ובהונג קונג פתוחה עד 17 בינואר. כל משתתף יכול לקנות פריט אחד, ביפנית."
+    },
+    "products": [
+      "pcc-00-ja",
+      "playmat-001-ja"
+    ],
+    "kind": "event",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": "2027-01-17",
+    "status": "verified"
+  },
+  {
+    "id": "super-pre-release",
+    "channel": "x-official-en",
+    "url": "https://x.com/narutotcg_eng/status/2134212199165878679",
+    "also_at": [
+      "https://x.com/AndyCollectz/status/2134212685000831372"
+    ],
+    "published_on": "2026-12-19",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "Starting April, you'll be able to join the NARUTO CARD GAME \"Super Pre-Release Event\", which starts running before the June 2027 official release!",
+    "summary": {
+      "en": "Bandai opens Super Pre-Release events in April 2027, with the Limited Starter Set.",
+      "he": "Bandai פותחת באפריל 2027 אירועי Super Pre-Release, עם ה-Limited Starter Set."
+    },
+    "products": [
+      "limited-set-en"
+    ],
+    "kind": "event",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  },
+  {
+    "id": "demo-deck-hunt",
+    "channel": "x-official-en",
+    "url": "https://x.com/narutotcg_eng/status/2133955551943909567",
+    "also_at": [],
+    "published_on": "2026-12-18",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "ONE MILLION Naruto & Sasuke Demo Decks will be distributed all around the world, and it's your mission to retrieve them!",
+    "summary": {
+      "en": "Bandai will give out one million free demo decks worldwide.",
+      "he": "Bandai תחלק ברחבי העולם מיליון חפיסות הדגמה בחינם."
+    },
+    "products": [],
+    "kind": "announcement",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  },
+  {
+    "id": "asia-languages",
+    "channel": "web-official-asia-en",
+    "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+    "also_at": [],
+    "published_on": "2026-12-18",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "Japanese: Taiwan, HONG KONG S.A.R, Republic of Korea. English: Singapore, Thailand, Malaysia, Indonesia, Philippines",
+    "summary": {
+      "en": "Bandai sets the edition for each Asian region. Taiwan, Hong Kong and Korea get Japanese. Singapore, Thailand, Malaysia, Indonesia and the Philippines get English.",
+      "he": "Bandai קובעת את השפה לכל אזור באסיה. טאיוואן, הונג קונג וקוריאה יקבלו יפנית. סינגפור, תאילנד, מלזיה, אינדונזיה והפיליפינים יקבלו אנגלית."
+    },
+    "products": [
+      "nt-01-en",
+      "nt-01-ja"
+    ],
+    "kind": "announcement",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  },
+  {
+    "id": "it-jumanji-box",
+    "channel": "tg-jumanji",
+    "url": "https://t.me/jumanjigamesit/2493",
+    "also_at": [],
+    "published_on": "2026-12-10",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "it",
+    "original": "Naruto Card Game - Enter: Naruto Uzumaki! - Booster Box ENG: preordine, uscita prevista a giugno 2027. Massimo 3 box a persona.",
+    "summary": {
+      "en": "Italian shop Jumanji Games takes pre-orders for an English box at €159.99, up to three per person.",
+      "he": "החנות האיטלקית Jumanji Games לוקחת הזמנות מוקדמות לקופסה באנגלית ב-€159.99, עד שלוש לאדם."
+    },
+    "products": [
+      "nt-01-en"
+    ],
+    "kind": "preorder",
+    "price": {
+      "amount": 159.99,
+      "currency": "EUR"
+    },
+    "unit": "booster_box",
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "unverified"
+  },
+  {
+    "id": "it-jumanji-starters",
+    "channel": "tg-jumanji",
+    "url": "https://t.me/jumanjigamesit/2489",
+    "also_at": [
+      "https://t.me/jumanjigamesit/2490",
+      "https://t.me/jumanjigamesit/2491"
+    ],
+    "published_on": "2026-12-10",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "it",
+    "original": "Naruto Card Game - Starter Deck ST-01 Naruto Uzumaki ENG: preordine, uscita prevista a giugno 2027.",
+    "summary": {
+      "en": "Jumanji Games takes pre-orders for each of the three English starter decks at €19.99.",
+      "he": "Jumanji Games לוקחת הזמנות מוקדמות לכל אחת משלוש חפיסות הפתיחה באנגלית ב-€19.99."
+    },
+    "products": [
+      "st-01-en",
+      "st-02-en",
+      "st-03-en"
+    ],
+    "kind": "preorder",
+    "price": {
+      "amount": 19.99,
+      "currency": "EUR"
+    },
+    "unit": "starter_deck",
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "unverified"
+  },
+  {
+    "id": "it-jumanji-double-pack",
+    "channel": "tg-jumanji",
+    "url": "https://t.me/jumanjigamesit/2492",
+    "also_at": [
+      "https://t.me/jumanjigamesit/2513"
+    ],
+    "published_on": "2026-12-10",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "it",
+    "original": "Naruto Card Game - Double Pack ENG: preordine, uscita prevista a giugno 2027.",
+    "summary": {
+      "en": "Jumanji Games takes pre-orders for the Double Pack at €16.99. The post says June 2027, while other shops say 20 August. Bandai has not announced this product.",
+      "he": "Jumanji Games לוקחת הזמנות מוקדמות ל-Double Pack ב-€16.99. בפוסט כתוב יוני 2027, אבל חנויות אחרות מציינות 20 באוגוסט. Bandai לא הכריזה על המוצר."
+    },
+    "products": [
+      "dp-01-en"
+    ],
+    "kind": "preorder",
+    "price": {
+      "amount": 16.99,
+      "currency": "EUR"
+    },
+    "unit": "double_pack",
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "unverified"
+  },
+  {
+    "id": "distributor-info",
+    "channel": "x-orangesamurai",
+    "url": "https://x.com/OrangeSamuraiD/status/2130506215495029082",
+    "also_at": [
+      "https://x.com/PokeHEX5555/status/2130644670917251542",
+      "https://x.com/Pokecop_/status/2130721318509383882"
+    ],
+    "published_on": "2026-12-09",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "The first distributor info for Naruto Card Game has been released! [...] The order deadline for stores is January…",
+    "summary": {
+      "en": "Distributors list NT-01 and the starters for 25 June 2027 and Double Pack Vol.1 for 20 August 2027. Stores must order in January. Bandai has not announced the Double Pack.",
+      "he": "מפיצים מציינים את NT-01 וחפיסות הפתיחה ל-25 ביוני 2027 ואת Double Pack Vol.1 ל-20 באוגוסט 2027. חנויות צריכות להזמין בינואר. Bandai לא הכריזה על ה-Double Pack."
+    },
+    "products": [
+      "nt-01-en",
+      "st-01-en",
+      "st-02-en",
+      "st-03-en",
+      "dp-01-en"
+    ],
+    "kind": "allocation",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "corroborated"
+  },
+  {
+    "id": "demo-exclusives",
+    "channel": "x-official-en",
+    "url": "https://x.com/narutotcg_eng/status/2112035811407655249",
+    "also_at": [],
+    "published_on": "2026-10-19",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "At the Premier Demo Events, there’ll also be some event exclusive products to look forward to.",
+    "summary": {
+      "en": "The CHAKRA set and the Naruto vs. Sasuke playmat will be sold in limited numbers at Premier Demo Events.",
+      "he": "סט CHAKRA ומשטח המשחק Naruto vs. Sasuke יימכרו בכמות מוגבלת באירועי Premier Demo."
+    },
+    "products": [
+      "pcc-00-en",
+      "playmat-001-en"
+    ],
+    "kind": "announcement",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  },
+  {
+    "id": "jp-demo-lottery",
+    "channel": "x-meisy",
+    "url": "https://x.com/Meisy_TCG_News/status/2109953415224967208",
+    "also_at": [
+      "https://x.com/torecamap/status/2110210989035557002"
+    ],
+    "published_on": "2026-10-13",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "ja",
+    "original": "『NARUTOカードゲーム』先行体験会が2027年1月より開催！12月1日から順次抽選応募開始。",
+    "summary": {
+      "en": "Lottery dates for the Japanese demo events. The February round takes entries from 25 December to 11 January.",
+      "he": "מועדי ההגרלות לאירועי ההדגמה ביפן. ההרשמה לסבב פברואר פתוחה מ-25 בדצמבר עד 11 בינואר."
+    },
+    "products": [
+      "pcc-00-ja",
+      "playmat-001-ja"
+    ],
+    "kind": "event",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": "2027-01-11",
+    "status": "corroborated"
+  },
+  {
+    "id": "jp-event-prices",
+    "channel": "x-meisy",
+    "url": "https://x.com/Meisy_TCG_News/status/2109932154604159484",
+    "also_at": [],
+    "published_on": "2026-10-13",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "ja",
+    "original": "「プレミアムカードコレクション vol.00 」 価格：1,650円（税込）",
+    "summary": {
+      "en": "The CHAKRA set costs ¥1,650 at Japanese demo events, with participants served first and a purchase limit.",
+      "he": "סט CHAKRA עולה ¥1,650 באירועי ההדגמה ביפן, עם קדימות למשתתפים והגבלת כמות."
+    },
+    "products": [
+      "pcc-00-ja"
+    ],
+    "kind": "announcement",
+    "price": {
+      "amount": 1650,
+      "currency": "JPY"
+    },
+    "unit": "premium",
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "corroborated"
+  },
+  {
+    "id": "first-starter-decks",
+    "channel": "x-official-en",
+    "url": "https://x.com/narutotcg_eng/status/2109041533236482111",
+    "also_at": [
+      "https://x.com/AndyCollectz/status/2109037203318046742"
+    ],
+    "published_on": "2026-10-10",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "en",
+    "original": "Here are the first 3 NARUTO CARD GAME Starter Decks!",
+    "summary": {
+      "en": "Bandai reveals the first three starter decks: Naruto, Sasuke and Gaara.",
+      "he": "Bandai חושפת את שלוש חפיסות הפתיחה הראשונות: נארוטו, סאסקה וגארה."
+    },
+    "products": [
+      "st-01-en",
+      "st-02-en",
+      "st-03-en"
+    ],
+    "kind": "announcement",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  },
+  {
+    "id": "worldwide-june",
+    "channel": "x-naruto-official",
+    "url": "https://x.com/NARUTO_kousiki/status/2109043948845224250",
+    "also_at": [],
+    "published_on": "2026-10-10",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "ja",
+    "original": "「NARUTOカードゲーム」 2027年6月 世界同時発売決定",
+    "summary": {
+      "en": "The game launches worldwide in June 2027, with three starter decks and the first booster.",
+      "he": "המשחק יושק בכל העולם ביוני 2027, עם שלוש חפיסות פתיחה ומארז הבוסטר הראשון."
+    },
+    "products": [
+      "nt-01-ja",
+      "st-01-ja",
+      "st-02-ja",
+      "st-03-ja"
+    ],
+    "kind": "announcement",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  },
+  {
+    "id": "grim-kayou",
+    "channel": "x-grimshop",
+    "url": "https://x.com/Grim_shop/status/2082184638068658652",
+    "also_at": [
+      "https://x.com/Grim_shop/status/2082300086999273918"
+    ],
+    "published_on": "2026-07-28",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "ja",
+    "original": "【予約開始】NARUTO【海外限定】 ナルト プレミアムコレクターズBOX 〜忍びの時代〜",
+    "summary": {
+      "en": "Not this game. The shop tags this Naruto box as Kayou in another post, and it is easy to confuse with Bandai's.",
+      "he": "לא המשחק הזה. בפוסט אחר החנות מתייגת את מארז הנארוטו הזה כ-Kayou, וקל לבלבל אותו עם זה של Bandai."
+    },
+    "products": [],
+    "kind": "warning",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "unverified"
+  },
+  {
+    "id": "first-reveal",
+    "channel": "x-naruto-official",
+    "url": "https://x.com/NARUTO_kousiki/status/2067609532965195924",
+    "also_at": [
+      "https://x.com/dengekionline/status/2067609109965521211",
+      "https://x.com/AndyCollectz/status/2067607430767550497"
+    ],
+    "published_on": "2026-06-18",
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "checked_at": "2026-12-23T19:11:00Z",
+    "language": "ja",
+    "original": "待望の『NARUTO-ナルト-』トレーディングカードゲームが始動！",
+    "summary": {
+      "en": "The first official announcement of the game.",
+      "he": "ההכרזה הרשמית הראשונה על המשחק."
+    },
+    "products": [],
+    "kind": "announcement",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  }
+]

@@ -1,50 +1,42 @@
-import { expect, test as base, type Page } from "@playwright/test";
+import { cloud, expect, INNER, PAGES, remember, test } from "./site";
 
-/** Every test runs on a fixed day with fixed exchange rates, and fails on any page error. */
-const test = base.extend<{ page: Page }>({
-  page: async ({ page }, use) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(e.message));
-    // A missing backend is a normal state: the site looks for one and goes on without it.
-    page.on("console", (m) => m.type() === "error" && !m.location().url.includes("/api/") && errors.push(m.text()));
-    await page.clock.setFixedTime(new Date("2026-12-24T09:00:00Z"));
-    await page.context().route("https://api.frankfurter.dev/**", (route) =>
-      route.fulfill({
-        headers: { "access-control-allow-origin": "*" },
-        json: ["USD", "EUR", "CAD", "AUD", "JPY"].map((quote) => ({
-          date: "2026-12-23",
-          base: "ILS",
-          quote,
-          rate: { USD: 0.25, EUR: 0.2, CAD: 0.4, AUD: 0.5, JPY: 40 }[quote],
-        })),
-      }),
-    );
-    await use(page);
-    expect(errors).toEqual([]);
-  },
-});
+for (const language of ["en", "he"] as const) {
+  test.describe(language, () => {
+    test.beforeEach(({ page }) => remember(page, { language }));
 
-const PAGES = ["command", "feed", "suppliers", "prices", "calculator", "products", "calendar", "sources"];
-
-for (const path of PAGES) {
-  test(`${path} opens and fits the screen`, async ({ page }) => {
-    await page.goto(`#/${path}`);
-    await expect(page.locator("h1")).toHaveCount(1);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+    for (const path of [...PAGES, ...INNER]) {
+      test(`${path} opens and fits the screen`, async ({ page }) => {
+        await page.goto(`#/${path}`);
+        await expect(page.locator("#main h1")).toHaveCount(1);
+        await expect(page.locator("html")).toHaveAttribute("dir", language === "he" ? "rtl" : "ltr");
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+        // A text key on the screen means a missing translation.
+        expect(await page.locator("#main").innerText()).not.toMatch(/\b(undefined|NaN|null|\[object)\b/);
+      });
+    }
   });
 }
 
-test("counts down to the English launch and sorts open leads by box price", async ({ page }) => {
+test("counts down to the launch and lists the cheapest open box first", async ({ page }) => {
   await page.goto("");
-  await expect(page.locator(".count strong")).toHaveText("183");
+  await expect(page.locator(".count strong").first()).toHaveText("183");
   await expect(page.locator(".leads li").first()).toContainText("NoSoloMerch");
   await expect(page.locator(".leads li").first()).toContainText("about ₪700");
 });
 
+test("switches language and direction, and remembers both", async ({ page }) => {
+  await page.goto("#/suppliers");
+  await page.getByRole("button", { name: "עברית" }).click();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator("h1")).toHaveText("חנויות וספקים");
+  await page.reload();
+  await expect(page.locator("h1")).toHaveText("חנויות וספקים");
+});
+
 test("every internal link leads to a known page", async ({ page }) => {
-  for (const path of PAGES) {
+  for (const path of [...PAGES, ...INNER]) {
     await page.goto(`#/${path}`);
+    await expect(page.locator("#main h1")).toHaveCount(1);
     const links = await page.locator('#main a[href^="#/"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
     for (const link of links) expect(PAGES).toContain(link.slice(2).split("?")[0]);
   }
@@ -52,54 +44,74 @@ test("every internal link leads to a known page", async ({ page }) => {
 
 test("filters suppliers, keeps the filter in the address, and exports them", async ({ page }) => {
   await page.goto("#/suppliers");
-  await page.getByLabel("Search").first().fill("osaka");
-  await expect(page.locator(".supplier")).toHaveCount(1);
-  await expect(page.getByLabel("Search").first()).toBeFocused();
+  const search = page.locator("#main [name=q]");
+  await search.fill("osaka");
+  await expect(page.locator("#main .supplier")).toHaveCount(1);
+  await expect(search).toBeFocused();
   expect(page.url()).toContain("q=osaka");
   const file = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export CSV" }).click();
   expect((await file).suggestedFilename()).toBe("nt-suppliers.csv");
-  await page.getByLabel("Search").first().fill("nobody at all");
-  await expect(page.getByText("No supplier matches")).toBeVisible();
+  await search.fill("nobody at all");
+  await expect(page.locator(".empty")).toBeVisible();
 });
 
-test("saved suppliers and notes survive a reload", async ({ page }) => {
+test("data saved by the first version of the site still works", async ({ page }) => {
+  await remember(page, { bookmarks: ["turol"], notes: { turol: "Ask about cases" } });
+  await page.goto("#/suppliers?only=saved");
+  await expect(page.locator("#main .supplier")).toHaveCount(1);
+  await page.goto("#/watchlist");
+  await expect(page.locator("#main")).toContainText("Turol Games");
+  await expect(page.locator("#main")).toContainText("Ask about cases");
   await page.goto("#/suppliers?id=turol");
-  await page.getByRole("button", { name: "Save supplier" }).click();
-  await page.locator('[data-note="turol"]').fill("Ask about cases");
-  await page.locator('[data-note="turol"]').blur();
-  await page.goto("#/suppliers?only=saved&id=turol");
-  await page.reload();
-  await expect(page.locator(".supplier")).toHaveCount(1);
   await expect(page.locator('[data-note="turol"]')).toHaveValue("Ask about cases");
+});
+
+test("follows a product and shows it on the watchlist after a reload", async ({ page }) => {
+  await page.goto("#/products?id=nt-01-en");
+  await page.locator('[data-follow="product:nt-01-en"]').click();
+  await page.goto("#/watchlist");
+  await page.reload();
+  await expect(page.locator("#main .product")).toHaveCount(1);
+});
+
+test("compares only the same product in the same unit", async ({ page }) => {
+  await page.goto("#/hunter?product=nt-01-en");
+  await page.locator('[data-compare="nosolomerch~nt-01-en~booster_box"]').click();
+  await page.locator('[data-compare="tcghaven~nt-01-en~booster_box"]').click();
+  await expect(page.locator(".compare-block thead th")).toHaveCount(2);
+  await expect(page.locator(".compare-block .best")).toContainText("₪700");
+  await page.locator('[data-compare="universe-tcg~nt-01-en~booster_case"]').click();
+  await expect(page.locator(".toast")).toContainText("Only the same product in the same unit");
+  await expect(page.locator(".compare-block thead th")).toHaveCount(1);
 });
 
 test("calculates a listing's landed cost and says what is missing", async ({ page }) => {
   await page.goto("#/prices?product=nt-01-en&only=open");
   await page.locator("tr", { hasText: "NoSoloMerch" }).getByRole("link", { name: "Calculate" }).click();
-  await page.getByLabel("Quantity").fill("12");
-  await expect(page.locator(".result")).toContainText("₪8,400");
-  await expect(page.locator("aside .warn")).toContainText("shipping, payment fee, currency conversion fee, customs duty");
+  await page.locator("[name=quantity]").fill("12");
+  const result = page.locator("[data-result]");
+  await expect(result).toContainText("₪8,400");
+  await expect(result.locator(".warn")).toContainText("shipping");
   await page.locator("[name=shippingAmount]").fill("100");
-  await page.locator("[name=paymentFeePercent]").fill("0");
-  await page.locator("[name=conversionFeePercent]").fill("0");
-  await page.locator("[name=dutyPercent]").fill("0");
-  await expect(page.locator(".total")).toContainText("₪10,384");
-  await expect(page.locator("aside .warn")).toHaveCount(0);
+  for (const name of ["paymentFeePercent", "conversionFeePercent", "dutyPercent"]) await page.locator(`[name=${name}]`).fill("0");
+  await expect(result.locator(".total")).toContainText("₪10,384");
+  await expect(result.locator(".warn")).toHaveCount(0);
+  await expect(result.locator(".premium")).toHaveText("MSRP unverified");
 
-  await page.getByRole("button", { name: "Save scenario" }).click();
-  await page.getByRole("button", { name: "Clear", exact: true }).click();
-  await expect(page.locator(".result")).toHaveCount(0);
-  await page.getByRole("button", { name: "Open", exact: true }).click();
-  await expect(page.locator(".total")).toContainText("₪10,384");
+  await page.locator("[data-save-scenario]").click();
+  await page.locator("[data-clear]").click();
+  await expect(result.locator(".total")).toHaveCount(0);
+  await page.locator("[data-scenarios] [data-open]").click();
+  await expect(result.locator(".total")).toContainText("₪10,384");
 });
 
 test("warns when the PayPal window closes before delivery", async ({ page }) => {
   await page.goto("#/calculator");
-  await page.getByLabel("You pay on").fill("2026-12-23");
+  await page.locator("[name=payOn]").fill("2026-12-23");
   await expect(page.locator("[data-dispute]")).toContainText("4 days before");
-  await page.getByLabel("You pay on").fill("2027-03-01");
-  await expect(page.locator("[data-dispute]")).toContainText("stays open");
+  await page.locator("[name=payOn]").fill("2027-03-01");
+  await expect(page.locator("[data-dispute] .ok")).toBeVisible();
 });
 
 test("works without exchange rates", async ({ page }) => {
@@ -109,9 +121,123 @@ test("works without exchange rates", async ({ page }) => {
   await expect(page.locator("tbody tr").first()).toBeVisible();
 });
 
+test("shows an official price only where Bandai published one, with its page", async ({ page }) => {
+  await page.goto("#/products?id=nt-01-en");
+  await expect(page.locator(".facts.big")).toContainText("Not announced");
+  await page.goto("#/products?id=pcc-00-ja");
+  await expect(page.locator(".facts.big")).toContainText("¥1,650");
+  await expect(page.locator('.facts.big a[href^="https://www.naruto-cardgame.com/jp/"]')).toBeVisible();
+  await page.goto("#/prices?tab=msrp&product=nt-01-en");
+  await expect(page.locator(".price-table .premium").first()).toHaveText("MSRP unverified");
+  await expect(page.getByText("Bandai has not published a price for NT-01 yet")).toBeVisible();
+  await page.goto("#/prices?tab=msrp&product=nt-01-en&premium=100");
+  await expect(page.locator(".empty")).toBeVisible();
+});
+
+test("rates listings as soon as the monitoring reads an official price", async ({ page }) => {
+  const reading = { product: "nt-01-en", region: "global", unit: "booster_pack", amount_minor: 500, currency: "USD", tax_included: false, url: "https://www.naruto-cardgame.com/en/products/boosters/nt01.php", first_seen_at: "2026-12-24T08:00:00Z", checked_at: "2026-12-24T08:45:00Z" };
+  await cloud(page, { msrp: [reading], offers: [] });
+  await page.goto("#/prices?tab=msrp&product=nt-01-en");
+  // 24 packs at $5 come to $120, or 480 shekels. The box costs 140 euros, or 700.
+  const row = page.locator(".wide-table tr", { has: page.locator('a[href="#/suppliers?id=nosolomerch"]') });
+  await expect(row.locator(".premium")).toHaveText("+46% MSRP");
+  await expect(row).toContainText("1.46x");
+  await row.locator("summary").click();
+  await expect(row).toContainText("Calculated from $5 USD per booster pack");
+  await page.goto("#/hunter?product=nt-01-en&premium=50");
+  await expect(page.locator(".leads")).toContainText("NoSoloMerch");
+  await expect(page.locator(".leads")).not.toContainText("Universe TCG");
+});
+
+test("price colours can be changed, and refuses limits out of order", async ({ page }) => {
+  await page.goto("#/settings");
+  const first = page.locator("[name=edge]").first();
+  await first.fill("30");
+  await first.blur();
+  await expect(page.locator("[data-limits] .legend")).toContainText("30–50%");
+  await page.locator("[name=edge]").first().fill("90");
+  await page.locator("[name=edge]").first().blur();
+  await expect(page.locator(".toast")).toContainText("higher than the one before");
+  await page.reload();
+  await expect(page.locator("[name=edge]").first()).toHaveValue("30");
+});
+
+test("follows a purchase from first contact to payment", async ({ page }) => {
+  await page.goto("#/crm?new=1&supplier=nosolomerch");
+  const sheet = page.locator("#sheet");
+  await sheet.locator("[name=quantity]").fill("10");
+  await sheet.locator("[name=allocated]").fill("4");
+  await sheet.locator("[name=unitPrice]").fill("140");
+  await sheet.locator("[name=deposit]").fill("160");
+  await expect(sheet.locator("[data-totals]")).toContainText("€560");
+  await expect(sheet.locator("[data-totals]")).toContainText("€400");
+  await sheet.locator("[data-save]").click();
+  await expect(page.locator(".deal")).toHaveCount(1);
+  await page.locator("[data-advance]").click();
+  await page.reload();
+  await expect(page.locator(".lane:not(.lane-empty) h2")).toContainText("Verified");
+});
+
+test("drafts an inquiry in Japanese and never sends it", async ({ page }) => {
+  await page.goto("#/suppliers?id=jct");
+  await page.locator('[data-inquire]').first().click();
+  const text = page.locator("#sheet [name=text]");
+  await expect(text).toHaveValue(/NARUTO CARD GAME NT-01/);
+  await expect(text).toHaveValue(/イスラエル/);
+  await page.locator("#sheet [name=language]").selectOption("en");
+  await expect(text).toHaveValue(/Whether you ship to Israel/);
+});
+
+test("reports what changed since the last visit", async ({ page }) => {
+  await page.goto("");
+  await expect(page.locator(".hero")).toBeVisible();
+  await page.evaluate(() => {
+    const seen = JSON.parse(localStorage.getItem("nt.snapshot")!);
+    seen.offers["nosolomerch~nt-01-en~booster_box"] = ["sold_out", 150, "EUR"];
+    localStorage.setItem("nt.snapshot", JSON.stringify(seen));
+    localStorage.setItem("nt.visits", JSON.stringify({ previous: null, start: "2026-12-20T09:00:00Z", last: "2026-12-20T09:05:00Z" }));
+  });
+  await page.reload();
+  await expect(page.locator(".since .change-restock")).toContainText("NoSoloMerch");
+  await expect(page.locator(".since .change-price_down")).toContainText("€140");
+});
+
+test("writes a notification rule and copies it for the scheduled job", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("#/alerts");
+  await page.locator("[data-new]").click();
+  await page.locator("#sheet [name=name]").fill("Cheap boxes");
+  await page.locator("#sheet [name=max]").fill("600");
+  await page.locator("#sheet [name=premium]").fill("0");
+  await page.locator("#sheet [data-save]").click();
+  await expect(page.locator(".rules > li")).toHaveCount(2);
+  await page.getByRole("button", { name: "Copy the rules" }).click();
+  const copied = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
+  expect(copied.rules[1]).toMatchObject({ name: "Cheap boxes", max_price: { amount: 600, currency: "ILS" }, max_premium: 0, min_premium_drop: null });
+});
+
+test("backs up and restores personal data", async ({ page }) => {
+  await remember(page, { notes: { turol: "Ask about cases" } });
+  await page.goto("#/settings");
+  const waiting = page.waitForEvent("download");
+  await page.locator("[data-backup]").click();
+  const file = await (await waiting).path();
+  await page.evaluate(() => localStorage.setItem("nt.notes", "{}"));
+  await page.locator("[data-restore]").setInputFiles({ name: "backup.json", mimeType: "application/json", buffer: await (await import("node:fs/promises")).readFile(file) });
+  await page.locator(".toast button").click();
+  await page.goto("#/suppliers?id=turol");
+  await expect(page.locator('[data-note="turol"]')).toHaveValue("Ask about cases");
+});
+
+test("the map opens a country's stores", async ({ page }) => {
+  await page.goto("#/map");
+  await page.locator('.spots a[href*="country=ES"]').dispatchEvent("click");
+  await expect(page.locator("#main .supplier").first()).toContainText("Spain");
+});
+
 test("calendar moves between months and exports", async ({ page }) => {
   await page.goto("#/calendar?month=2027-06");
-  await expect(page.locator(".chip-release")).toHaveCount(2);
+  await expect(page.locator(".month .chip-release")).toHaveCount(2);
   await page.getByRole("link", { name: "Next month" }).click();
   await expect(page.getByRole("heading", { name: "July 2027" })).toBeVisible();
   const file = page.waitForEvent("download");
@@ -119,12 +245,16 @@ test("calendar moves between months and exports", async ({ page }) => {
   expect((await file).suggestedFilename()).toBe("nt-calendar.ics");
 });
 
-test("search opens from the keyboard and goes to the result", async ({ page }) => {
+test("search opens from the keyboard, finds in both languages and goes to the result", async ({ page }) => {
   await page.goto("");
+  await expect(page.locator(".hero")).toBeVisible();
   await page.keyboard.press("/");
-  await page.getByRole("searchbox", { name: "Search" }).fill("gametrade");
+  const input = page.locator("#palette input");
+  await input.fill("ספרד");
+  await expect(page.locator("#palette-list")).toContainText("NoSoloMerch");
+  await input.fill("gametrade");
   await page.keyboard.press("Enter");
-  await expect(page.locator("#s-gametrade")).toHaveAttribute("open", "");
+  await expect(page.locator("h1")).toContainText("Gametrade");
 });
 
 test("remembers the theme", async ({ page }) => {
@@ -135,6 +265,32 @@ test("remembers the theme", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
 });
 
+test("text keeps enough contrast in both themes", async ({ page }) => {
+  await page.goto("");
+  for (const theme of ["dark", "light"]) {
+    await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
+    const ratios = await page.evaluate(() => {
+      const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+      const light = (name: string) => {
+        const probe = document.createElement("i");
+        probe.style.color = `var(--${name})`;
+        document.body.append(probe);
+        canvas.fillStyle = getComputedStyle(probe).color;
+        probe.remove();
+        canvas.fillRect(0, 0, 1, 1);
+        const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+      };
+      const pairs = [["ink", "ground"], ["ink-2", "surface"], ["ink-3", "surface"], ["ink-3", "raised"], ["accent-text", "surface"], ["accent-ink", "accent"], ["good", "good-soft"], ["warn", "warn-soft"], ["bad", "bad-soft"], ["cool", "cool-soft"], ["violet", "violet-soft"], ["seal", "surface"]];
+      return pairs.map(([a, b]) => {
+        const [x, y] = [light(a!), light(b!)];
+        return { pair: `${a} on ${b}`, ratio: (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) };
+      });
+    });
+    expect(ratios.filter((r) => r.ratio < 4.5).map((r) => `${theme}: ${r.pair} ${r.ratio.toFixed(2)}`)).toEqual([]);
+  }
+});
+
 test("opens offline after the first visit", async ({ page, context }) => {
   await page.goto("");
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -143,5 +299,17 @@ test("opens offline after the first visit", async ({ page, context }) => {
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator(".leads li").first()).toBeVisible();
+  await page.goto("#/map"); // A page that was never opened while online.
+  await expect(page.locator(".map")).toBeVisible();
   await context.setOffline(false);
+});
+
+test("reads the scheduled job, and stops calling it live once checks stop", async ({ page }) => {
+  await cloud(page);
+  await page.goto("#/feed");
+  await expect(page.locator(".live-ok")).toContainText("16 of 16");
+  await cloud(page, { ran_at: "2026-12-23T09:00:00Z" });
+  await page.reload();
+  await expect(page.locator(".live-bad")).toBeVisible();
+  await expect(page.locator(".live-ok")).toHaveCount(0);
 });

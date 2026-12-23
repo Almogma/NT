@@ -3,10 +3,10 @@
 | Phase | Contents | State |
 |---|---|---|
 | **1. Foundation** | Market research, verified dataset, database schema, design system, website, checks and deployment | Done, 23 December 2026 |
-| **2. Intelligence** | API and worker, monitoring of Bandai pages and shops, live feed, source health, sign-in | Monitoring, feed and source health built, 23 December 2026. Runs locally |
+| **2. Intelligence** | API and worker, monitoring of Bandai pages and shops, live feed, source health, sign-in | Monitoring, feed and source health built. Runs on GitHub and locally |
 | **3. Integrations** | Discord, Telegram, push and email alerts, notification rules, marketplace APIs | Scheduled monitoring, alerts and rules built. Reading channels and marketplaces needs accounts and tokens |
-| **4. Management** | Supplier CRM, pre-orders, allocations, orders, deposits, watchlists | Needs Phase 2 sign-in |
-| **5. Advanced** | AI extraction and translation, ranking, chat, supplier map, analytics, inventory | |
+| **4. Management** | Supplier CRM, pre-orders, allocations, orders, deposits, watchlists | Built, kept in the browser with a backup file. Syncing between devices needs sign-in |
+| **5. Advanced** | AI extraction and translation, ranking, chat, supplier map, analytics, inventory | Map and price analytics built |
 | **6. Production quality** | Security review, performance, accessibility, final visual review | |
 
 ## Phase 2, in order

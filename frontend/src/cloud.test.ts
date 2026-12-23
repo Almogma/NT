@@ -2,6 +2,7 @@ import liveSample from "./samples/live.json";
 import rulesSample from "./samples/notify_rules.json";
 import { describe, expect, it } from "vitest";
 import { CHANNELS, ITEM_KINDS, pulse, type Live } from "./cloud";
+import { applyOfficialReadings, msrpRecords } from "./msrp";
 import { makeKeys } from "./push";
 import { defaultSettings, findMistakes, newRule, toSecret, type NotifySettings } from "./rules";
 
@@ -21,6 +22,15 @@ describe("live data", () => {
   });
 });
 
+it("hands official prices to the premium engine", () => {
+  const records = structuredClone(msrpRecords).map((r) => ({ ...r, source: { ...r.source, checked_at: "2026-12-01T00:00:00Z" } }));
+  const reading = { ...(liveSample as Live).msrp[0]!, amount_minor: 4500 };
+  applyOfficialReadings([reading], records);
+  const [record] = records.filter((r) => r.product === reading.product && r.region === reading.region);
+  expect(record!.price).toEqual({ amount: 45, currency: reading.currency });
+  expect(record!.history.at(-1)!.price.amount).toBe(40);
+});
+
 describe("notification settings", () => {
   const full = rulesSample as NotifySettings;
 
@@ -34,9 +44,9 @@ describe("notification settings", () => {
     const wrong: NotifySettings = {
       ...full,
       quiet: { from: "25:00", to: "07:00", urgent_passes: true, timezone: "Nowhere" },
-      rules: [newRule({ max_price: { amount: 0, currency: "EUR" } })],
+      rules: [newRule({ max_price: { amount: 0, currency: "EUR" }, min_premium_drop: 0 })],
     };
-    expect(findMistakes(wrong)).toEqual(["quiet.from", "quiet.timezone", "rules.0.max_price"]);
+    expect(findMistakes(wrong)).toEqual(["quiet.from", "quiet.timezone", "rules.0.max_price", "rules.0.min_premium_drop"]);
     expect(() => toSecret(wrong)).toThrow("quiet.from");
   });
 });

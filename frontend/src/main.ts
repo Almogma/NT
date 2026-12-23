@@ -1,147 +1,175 @@
 import "@fontsource/dela-gothic-one/400.css";
 import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/assistant";
+import "@fontsource-variable/rubik";
 import "./style.css";
+import { isDark, mountActions, otherLang, setTheme, switchLang } from "./actions";
+import { record, sinceLastVisit } from "./activity";
 import { html } from "./html";
+import { applyLang, LANGS, pick, t } from "./i18n";
+import { icon } from "./icons";
+import { connect } from "./live";
 import { CURRENCIES, rates, refreshRates } from "./money";
-import { connect, live } from "./live";
 import { displayCurrency } from "./offers";
+import { ON_BAR, pageAt, pages } from "./pages";
 import { mountPalette, openPalette } from "./palette";
 import { save } from "./store";
-import { options, toast, type View } from "./view";
-import { calculatorView } from "./views/calculator";
-import { calendarView } from "./views/calendar";
-import { command } from "./views/command";
-import { feedView } from "./views/feed";
-import { pricesView } from "./views/prices";
-import { productsView } from "./views/products";
-import { sourcesView } from "./views/sources";
-import { suppliersView } from "./views/suppliers";
+import { options, params, path, rerender, toast } from "./view";
 
-// Each page's kanji: command, report, trade, price, calculate, goods, calendar, source.
-// The feed needs the backend, so the published site does not list it.
-const pages: { path: string; kanji: string; view: View; onBar: boolean; needsBackend?: true }[] = [
-  { path: "command", kanji: "令", view: command, onBar: true },
-  { path: "feed", kanji: "報", view: feedView, onBar: false, needsBackend: true },
-  { path: "suppliers", kanji: "商", view: suppliersView, onBar: true },
-  { path: "prices", kanji: "価", view: pricesView, onBar: true },
-  { path: "calculator", kanji: "算", view: calculatorView, onBar: true },
-  { path: "products", kanji: "品", view: productsView, onBar: false },
-  { path: "calendar", kanji: "暦", view: calendarView, onBar: false },
-  { path: "sources", kanji: "源", view: sourcesView, onBar: false },
-];
-
-document.querySelector("#app")!.innerHTML = String(html`
-  <nav class="rail" aria-label="Main">
-    <a class="brand" href="#/command"><img src="./icon.svg" alt="" width="36" height="36" /><span>NT Command</span></a>
-    ${pages.map(
-      (p) => html`<a class="nav ${!p.onBar && "nav-more"}" href="#/${p.path}" data-path="${p.path}" ${p.needsBackend && "hidden"}><span class="kanji" aria-hidden="true">${p.kanji}</span><span>${p.path === "command" ? html`Command<span class="wide"> Center</span>` : p.view.title}</span></a>`,
-    )}
-    <button type="button" class="nav nav-search" data-search><span class="kanji" aria-hidden="true">探</span><span>Search</span><kbd>/</kbd></button>
-  </nav>
-  <div class="page">
-    <div class="topbar">
-      <label>Show prices in <select id="currency">${options(CURRENCIES.map((c): [string, string] => [c, c]), displayCurrency())}</select></label>
-      <button type="button" id="theme">Switch theme</button>
+function shell(): void {
+  applyLang();
+  const groups = [...new Set(pages.map((p) => p.group))];
+  const item = (p: (typeof pages)[number]) =>
+    html`<a class="nav" href="#/${p.path}" data-path="${p.path}"><span class="kanji" aria-hidden="true">${p.kanji}</span><span>${t(p.title)}</span></a>`;
+  const news = sinceLastVisit().length;
+  document.querySelector("#app")!.innerHTML = String(html`
+    <button type="button" class="skip" data-skip>${t("app.skip")}</button>
+    <nav class="rail" aria-label="${t("nav.main")}">
+      <a class="brand" href="#/command"><img src="./icon.svg" alt="" width="38" height="38" /><span>${t("app.short")}</span></a>
+      ${groups.map(
+        (group) => html`<div class="nav-group">
+          ${group && html`<h2>${t(group)}</h2>`}
+          ${pages.filter((p) => p.group === group).map(item)}
+        </div>`,
+      )}
+    </nav>
+    <div class="page">
+      <div class="topbar">
+        <a class="brand small" href="#/command"><img src="./icon.svg" alt="" width="30" height="30" /><span class="sr">${t("app.name")}</span></a>
+        <button type="button" class="search-open" data-search>${icon("search")}<span>${t("bar.search")}</span><kbd>/</kbd></button>
+        <label class="currency"><span class="sr">${t("bar.currency")}</span><select id="currency">${options(CURRENCIES.map((c): [string, string] => [c, c]), displayCurrency())}</select></label>
+        <button type="button" id="language" lang="${otherLang()}">${LANGS[otherLang()]}</button>
+        <button type="button" id="theme" class="icon-only" aria-label="${t("bar.theme")}" title="${t("bar.theme")}">${icon("sun")}${icon("moon")}</button>
+        <a class="button icon-only bell" href="#/alerts" aria-label="${t("nav.alerts")}" title="${t("nav.alerts")}">${icon("bell")}${news > 0 && html`<b>${news}</b>`}</a>
+      </div>
+      <main id="main"></main>
+      <footer>${t("app.footer")}</footer>
     </div>
-    <main id="main"></main>
-    <footer>Independent fan-made tool, not affiliated with Bandai. Your notes, saved suppliers and scenarios stay in this browser.</footer>
-  </div>
-  <dialog id="palette" aria-label="Search">
-    <input type="search" placeholder="Search pages, products and suppliers" aria-label="Search" />
-    <ul id="palette-list"></ul>
-  </dialog>
-  <div id="toasts" role="status"></div>
-`);
-
-const main = document.querySelector<HTMLElement>("#main")!;
-const route = () => {
-  const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
-  return { page: pages.find((p) => p.path === path) ?? pages[0]!, params: new URLSearchParams(query) };
-};
+    <nav class="bar" aria-label="${t("nav.main")}">
+      ${ON_BAR.map(pageAt).map((p) => html`<a href="#/${p.path}" data-path="${p.path}"><span class="kanji" aria-hidden="true">${p.kanji}</span><span>${t(p.short!)}</span></a>`)}
+      <button type="button" data-more>${icon("menu")}<span>${t("nav.more")}</span></button>
+    </nav>
+    <dialog id="more" class="sheet" aria-label="${t("nav.all")}">
+      <div class="sheet-head"><h2>${t("nav.all")}</h2><button type="button" class="icon-only" data-close aria-label="${t("do.close")}">${icon("cross")}</button></div>
+      <div class="more-grid">${pages.map(item)}</div>
+    </dialog>
+    <dialog id="palette" aria-label="${t("search.title")}"></dialog>
+    <dialog id="sheet" class="sheet"></dialog>
+    <div id="toasts" role="status"></div>
+  `);
+  const more = document.querySelector<HTMLDialogElement>("#more")!;
+  document.querySelector("[data-more]")!.addEventListener("click", () => more.showModal());
+  more.addEventListener("click", (event) => {
+    if (event.target === more || (event.target as Element).closest("a,[data-close]")) more.close();
+  });
+  document.querySelector("[data-skip]")!.addEventListener("click", () => document.querySelector<HTMLElement>("#main h1")?.focus());
+  document.querySelector("[data-search]")!.addEventListener("click", openPalette);
+  document.querySelector("#language")!.addEventListener("click", () => switchLang(otherLang()));
+  document.querySelector("#theme")!.addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
+  document.querySelector<HTMLSelectElement>("#currency")!.addEventListener("change", (event) => {
+    save("currency", (event.target as HTMLSelectElement).value);
+    rerender();
+  });
+  const main = document.querySelector<HTMLElement>("#main")!;
+  main.addEventListener("input", (event) => {
+    const form = (event.target as Element).closest<HTMLFormElement>("[data-filters]");
+    if (form) void applyFilters(form);
+  });
+  main.addEventListener("submit", (event) => event.preventDefault());
+  mountPalette();
+}
 
 let shown = "";
-function render(): void {
-  const { page, params } = route();
+let turn = 0;
+async function render(): Promise<void> {
+  const mine = ++turn;
+  const page = pageAt(path());
+  const main = document.querySelector<HTMLElement>("#main")!;
   // A fresh element each time drops the previous view's listeners with it.
   const root = document.createElement("div");
   root.className = `view view-${page.path}`;
-  root.innerHTML = String(page.view.render(params));
-  main.replaceChildren(root);
-  page.view.mount?.(root);
-  document.title = `${page.view.title} · NT Command Center`;
+  root.dataset.kanji = page.kanji;
+  try {
+    const view = await page.load();
+    if (mine !== turn) return; // The reader has moved on while this page was loading.
+    root.innerHTML = String(view.render(params()));
+    main.replaceChildren(root);
+    view.mount?.(root);
+  } catch (error) {
+    if (mine !== turn) return;
+    console.error(error);
+    root.innerHTML = String(html`<div class="empty"><h1 tabindex="-1">${t("app.failed")}</h1><p>${t("app.failed.help")}</p><button type="button">${t("app.reload")}</button></div>`);
+    root.querySelector("button")!.onclick = () => location.reload();
+    main.replaceChildren(root);
+  }
+  document.title = `${t(page.title)} · ${t("app.name")}`;
   for (const link of document.querySelectorAll<HTMLElement>("[data-path]")) {
     if (link.dataset.path === page.path) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  if (shown && shown !== page.path) {
+  const place = `${page.path}#${params().get("id") ?? ""}`;
+  if (shown && shown !== place) {
     root.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
-    if (!params.has("id")) scrollTo(0, 0);
+    scrollTo(0, 0);
   }
-  shown = page.path;
+  shown = place;
 }
 
 /** Filters live in the address, so a filtered page can be shared and the back button works. */
-function applyFilters(form: HTMLFormElement): void {
-  const params = new URLSearchParams();
-  for (const [key, value] of new FormData(form)) if (value) params.set(key, String(value));
-  history.replaceState(null, "", `#/${route().page.path}${params.size ? `?${params}` : ""}`);
+async function applyFilters(form: HTMLFormElement): Promise<void> {
+  const next = new URLSearchParams();
+  for (const [key, value] of new FormData(form)) if (value) next.append(key, String(value));
+  history.replaceState(null, "", `#/${pageAt(path()).path}${next.size ? `?${next}` : ""}`);
   const active = document.activeElement as HTMLInputElement | null;
-  const { name, selectionStart } = active ?? { name: "", selectionStart: null };
-  render();
-  const again = name ? main.querySelector<HTMLInputElement>(`[data-filters] [name="${name}"]`) : null;
-  again?.focus();
-  if (selectionStart !== null) again?.setSelectionRange?.(selectionStart, selectionStart);
+  const { name, value, type } = active ?? { name: "", value: "", type: "" };
+  const caret = type === "search" ? active!.selectionStart : null;
+  await render();
+  const same = `#main [data-filters] [name="${CSS.escape(name)}"]`;
+  const again = document.querySelector<HTMLInputElement>(type === "checkbox" || type === "radio" ? `${same}[value="${CSS.escape(value)}"]` : same);
+  again?.focus({ preventScroll: true });
+  if (caret !== null) again?.setSelectionRange(caret, caret);
 }
 
-main.addEventListener("input", (event) => {
-  const form = (event.target as Element).closest<HTMLFormElement>("[data-filters]");
-  if (form) applyFilters(form);
-});
-main.addEventListener("submit", (event) => event.preventDefault());
-window.addEventListener("hashchange", render);
+record();
+shell();
+mountActions();
+setTheme((document.documentElement.dataset.theme as "dark" | "light" | undefined) ?? null);
+void render();
 
-const listed = () => pages.filter((p) => !p.needsBackend || live.connected);
-const search = () => openPalette(listed().map((p) => ({ label: p.view.title, detail: "Page", hash: `#/${p.path}` })));
-document.querySelector("[data-search]")!.addEventListener("click", search);
+window.addEventListener("hashchange", () => void render());
+window.addEventListener("nt:language", () => {
+  shell();
+  void render();
+});
 document.addEventListener("keydown", (event) => {
   const typing = (event.target as Element).closest?.("input,textarea,select,dialog");
   if ((event.key === "k" && (event.metaKey || event.ctrlKey)) || (event.key === "/" && !typing)) {
     event.preventDefault();
-    search();
+    openPalette();
   }
 });
 
-document.querySelector<HTMLSelectElement>("#currency")!.addEventListener("change", (event) => {
-  save("currency", (event.target as HTMLSelectElement).value);
-  render();
-});
-document.querySelector("#theme")!.addEventListener("click", () => {
-  const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : !matchMedia("(prefers-color-scheme: light)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
-  save("theme", root.dataset.theme);
-});
+/** A redraw must not take away what someone is typing, or a window they have open. */
+const busy = () =>
+  path() === "calculator" ||
+  Boolean(document.querySelector("dialog[open]")) ||
+  Boolean(document.activeElement?.closest("main input, main textarea, main select"));
 
-mountPalette();
-render();
-
-const typing = () => document.activeElement?.closest("main input, main textarea, main select") !== null;
 connect((news) => {
-  for (const p of pages) {
-    if (p.needsBackend) document.querySelector<HTMLElement>(`[data-path="${p.path}"]`)!.hidden = false;
-  }
-  if (!typing() && route().page.path !== "calculator") render();
+  record();
+  if (!busy()) void render();
   if (news[0]) {
-    const text = news.length === 1 ? news[0].title : `${news.length} new items in the live feed.`;
-    toast(text, { label: "Open feed", run: () => (location.hash = "#/feed") });
+    const text = news.length === 1 ? pick(news[0].title) : t("feed.news", { n: news.length });
+    toast(text, { label: t("feed.open"), run: () => (location.hash = "#/feed") });
   }
 });
 
 const day = 86_400_000;
 if (!rates()?.date || Date.now() - Date.parse(rates()!.date) > day) {
   refreshRates()
-    // Not while someone is typing in the calculator: it has its own button.
-    .then(() => route().page.path !== "calculator" && render())
+    .then(() => {
+      if (!busy()) void render();
+    })
     .catch(() => undefined); // Each page already says when rates are missing or how old they are.
 }
 
@@ -152,7 +180,8 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     const offer = (worker: ServiceWorker | null) =>
       worker &&
       navigator.serviceWorker.controller &&
-      toast("A new version is ready.", { label: "Update", run: () => worker.postMessage("activate") });
+      toast(t("app.update"), { label: t("app.update.do"), run: () => worker.postMessage("activate") });
+    if (!registration) return; // A browser that blocks service workers.
     offer(registration.waiting);
     registration.addEventListener("updatefound", () => {
       const worker = registration.installing;

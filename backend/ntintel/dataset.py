@@ -13,7 +13,9 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, TypeA
 
 DATA_DIR = Path(__file__).parents[2] / "data"
 
-EvidenceKind = Literal["official_statement", "supplier_document", "retailer_page"]
+EvidenceKind = Literal[
+    "official_statement", "supplier_document", "retailer_page", "third_party_report"
+]
 Verification = Literal["unverified", "corroborated", "verified"]
 Language = Literal["en", "ja"]
 Currency = Annotated[str, Field(pattern=r"^[A-Z]{3}$")]
@@ -74,19 +76,121 @@ class Product(Model):
     sources: list[Source] = Field(min_length=1)
 
 
+Region = Literal["global", "japan", "asia"]
+
+
+class PastPrice(Model):
+    price: Money
+    tax_included: bool | None
+    seen_at: AwareDatetime
+    replaced_at: AwareDatetime
+    url: HttpUrl
+
+
+class MsrpRecord(Model):
+    """What one of Bandai's regional sites says about a product's suggested retail price."""
+
+    product: Slug
+    unit: str
+    region: Region
+    # not_shown: the page has no price line at all, unlike one that says "coming soon".
+    state: Literal["published", "coming_soon", "not_shown"]
+    price: Money | None
+    tax_included: bool | None  # None when Bandai does not say
+    quote: str | None = Field(max_length=60)  # the price as printed, never more of the page
+    announced_on: date | None
+    seen_at: AwareDatetime | None
+    source: Source
+    history: list[PastPrice]
+
+
 class Contact(Model):
-    channel: Literal["email", "phone", "whatsapp"]
+    channel: Literal["email", "phone", "whatsapp", "form", "line", "wechat"]
     value: str
     source: Source
 
 
 class Claim(Source):
     text: str
+    text_he: str | None = None
+    quote: str | None = None  # the source's own wording, in its own language
 
 
 class Risk(Claim):
     rule: str
     severity: int = Field(ge=1, le=5)
+
+
+class Link(Model):
+    kind: Literal[
+        "facebook",
+        "instagram",
+        "x",
+        "discord",
+        "telegram",
+        "youtube",
+        "tiktok",
+        "marketplace",
+        "shipping_policy",
+        "refund_policy",
+        "payment_policy",
+        "wholesale",
+        "products",
+    ]
+    url: HttpUrl
+
+
+class Shipping(Model):
+    """Whether goods can reach Israel, and on what terms."""
+
+    status: Literal[
+        "confirmed",
+        "international_unconfirmed",
+        "no",
+        "forwarder",
+        "inquiry",
+        "not_investigated",
+    ] = "not_investigated"
+    evidence: list[Claim] = []
+    carriers: list[str] = []
+    cost: Claim | None = None
+    delivery_time: Claim | None = None
+    minimum_order: Claim | None = None
+    restrictions: Claim | None = None
+    insurance: Claim | None = None
+    tracking: Claim | None = None
+
+
+class Payment(Model):
+    method: Literal[
+        "paypal",
+        "card",
+        "bank_transfer",
+        "wise",
+        "apple_pay",
+        "google_pay",
+        "klarna",
+        "cash_on_delivery",
+        "crypto",
+        "other",
+    ]
+    evidence: Claim
+
+
+class Term(Claim):
+    topic: Literal[
+        "wholesale_account",
+        "bulk_discount",
+        "minimum_quantity",
+        "allocation",
+        "deposit",
+        "preorder",
+        "cancellation",
+        "refund",
+    ]
+
+
+BandaiGame = Literal["one_piece", "dragon_ball", "digimon", "gundam", "union_arena", "other"]
 
 
 class Supplier(Model):
@@ -107,6 +211,44 @@ class Supplier(Model):
     contacts: list[Contact]
     claims: list[Claim] = Field(min_length=1)
     risks: list[Risk]
+    city: str | None = None
+    bandai_games: list[BandaiGame] = []
+    naruto_languages: list[Language] = []
+    sells_cases: bool | None = None
+    links: list[Link] = []
+    shipping: Shipping = Shipping()
+    payments: list[Payment] = []
+    terms: list[Term] = []
+    discovered_at: AwareDatetime | None = None
+    verified_at: AwareDatetime | None = None
+
+
+class Forwarder(Model):
+    """A service that receives parcels abroad and sends them on."""
+
+    id: Slug
+    name: str
+    website: HttpUrl
+    warehouses: list[Country]
+    ships_to_israel: bool | None
+    evidence: list[Claim] = Field(min_length=1)
+    fees: list[Claim] = []
+    restrictions: list[Claim] = []
+    verified_at: AwareDatetime
+
+
+class BacklogEntry(Model):
+    """A store that still needs research before it may join the suppliers."""
+
+    id: Slug
+    name: str
+    country: Country | None
+    website: HttpUrl | None
+    reason: str
+    reason_he: str
+    next_step: str
+    next_step_he: str
+    found_at: AwareDatetime
 
 
 class Offer(Model):
@@ -174,13 +316,105 @@ class Watch(Model):
     publish: bool = True
 
 
+class Bilingual(Model):
+    en: str = Field(min_length=1)
+    he: str = Field(min_length=1)
+
+
+class Audience(Model):
+    count: int = Field(gt=0)
+    as_of: date
+
+
+class ChannelEvidence(Model):
+    text: str = Field(min_length=1)
+    text_he: str = Field(min_length=1)
+    url: HttpUrl
+    checked_at: AwareDatetime
+
+
+SocialLanguage = Annotated[str, Field(pattern=r"^[a-z]{2}$")]
+
+
+class Channel(Model):
+    """A public page, account, group or feed where offers and news appear."""
+
+    id: Slug
+    platform: Literal[
+        "facebook_group",
+        "facebook_page",
+        "instagram",
+        "discord",
+        "telegram",
+        "whatsapp",
+        "reddit",
+        "x",
+        "youtube",
+        "rss",
+        "newsletter",
+        "forum",
+        "marketplace",
+        "website",
+    ]
+    name: str = Field(min_length=1)
+    url: HttpUrl
+    country: Country | None
+    languages: list[SocialLanguage] = Field(min_length=1)
+    owner: Literal["official", "distributor", "retailer", "community", "creator", "marketplace"]
+    supplier: Slug | None
+    topics: list[Literal["naruto", "one_piece", "bandai_tcg", "tcg"]] = Field(min_length=1)
+    uses: list[
+        Literal["announcements", "preorders", "restocks", "buy_sell", "wholesale", "discussion"]
+    ] = Field(min_length=1)
+    # What the platform permits, not what is running. Running monitors are in watch.json.
+    monitoring: Literal["automatic", "authorization", "manual"]
+    monitoring_source: Slug | None
+    access: Literal["public", "join", "unknown"]
+    audience: Audience | None
+    # confirmed: the owner's own site links to it. backlog: not yet worth relying on.
+    status: Literal["confirmed", "found", "backlog"]
+    note: Bilingual | None
+    discovered_at: AwareDatetime
+    evidence: list[ChannelEvidence] = Field(min_length=1)
+
+
+class Post(Model):
+    """One real post. `also_at` holds the same news posted elsewhere."""
+
+    id: Slug
+    channel: Slug
+    url: HttpUrl
+    also_at: list[HttpUrl]
+    published_on: date | None
+    discovered_at: AwareDatetime
+    checked_at: AwareDatetime
+    language: SocialLanguage
+    original: str = Field(min_length=1, max_length=300)  # a short quote, never the full post
+    summary: Bilingual
+    products: list[Slug]
+    kind: Literal[
+        "announcement", "preorder", "interest_list", "allocation", "restock", "event", "warning"
+    ]
+    price: Money | None
+    unit: str | None
+    quantity: int | None = Field(ge=0)
+    deposit: Money | None
+    deadline: date | None
+    status: Verification
+
+
 class Dataset(Model):
     products: list[Product]
+    msrp: list[MsrpRecord]
     suppliers: list[Supplier]
     offers: list[Offer]
     events: list[Event]
     monitoring: list[MonitoringSource]
     watch: list[Watch]
+    forwarders: list[Forwarder]
+    research_backlog: list[BacklogEntry]
+    channels: list[Channel]
+    posts: list[Post]
 
 
 def read_dataset(directory: Path = DATA_DIR) -> Dataset:
@@ -199,7 +433,17 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     now = now or datetime.now(UTC)
     problems: list[str] = []
 
-    for name in ("products", "suppliers", "events", "monitoring", "watch"):
+    for name in (
+        "products",
+        "suppliers",
+        "events",
+        "monitoring",
+        "watch",
+        "forwarders",
+        "research_backlog",
+        "channels",
+        "posts",
+    ):
         ids = [record.id for record in getattr(data, name)]
         problems += [
             f"{name}: duplicate id {i}" for i in sorted({i for i in ids if ids.count(i) > 1})
@@ -222,6 +466,23 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
             problems.append(f"supplier {supplier.id}: verified without an official source")
         if supplier.status == "high_risk" and not supplier.risks:
             problems.append(f"supplier {supplier.id}: high risk without a stated reason")
+        problems += _supplier_conflicts(supplier)
+
+    websites = [_site(s.website) for s in data.suppliers if s.website]
+    problems += [
+        f"suppliers: {site} appears twice"
+        for site in sorted({w for w in websites if websites.count(w) > 1})
+    ]
+    problems += [
+        f"research_backlog {entry.id}: already a supplier"
+        for entry in data.research_backlog
+        if entry.id in supplier_ids or (entry.website and _site(entry.website) in websites)
+    ]
+    problems += [
+        f"forwarder {f.id}: destination stated without evidence"
+        for f in data.forwarders
+        if f.ships_to_israel is not None and not any(_names_israel(c) for c in f.evidence)
+    ]
 
     for offer in data.offers:
         label = f"offer {offer.supplier}/{offer.product}/{offer.unit}"
@@ -250,9 +511,134 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
         if watch.url.scheme != "https":
             problems.append(f"watch {watch.id}: needs https")
 
+    problems += _msrp_problems(data)
+    problems += _social_problems(data)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
     ]
+    return problems
+
+
+def _site(url: HttpUrl) -> str:
+    """The address that identifies a shop. Marketplaces host many shops, so the path counts."""
+    return f"{(url.host or '').removeprefix('www.')}{(url.path or '').rstrip('/')}"
+
+
+def _names_israel(claim: Claim) -> bool:
+    return "israel" in claim.text.lower()
+
+
+def _supplier_conflicts(supplier: Supplier) -> list[str]:
+    """The short yes/no fields must say the same as the detailed records."""
+    label = f"supplier {supplier.id}"
+    status = supplier.shipping.status
+    problems: list[str] = []
+
+    if status == "not_investigated":
+        if supplier.shipping.evidence:
+            problems.append(f"{label}: has shipping evidence but is marked not investigated")
+    else:
+        if not supplier.shipping.evidence:
+            problems.append(f"{label}: shipping status without evidence")
+        expected = {"confirmed": True, "no": False}.get(status)
+        if status != "forwarder" and supplier.ships_to_israel is not expected:
+            problems.append(f"{label}: ships_to_israel disagrees with its shipping status")
+        if expected is not None and not any(map(_names_israel, supplier.shipping.evidence)):
+            problems.append(f"{label}: the evidence never mentions Israel")
+
+    paypal = any(p.method == "paypal" for p in supplier.payments)
+    if paypal and supplier.accepts_paypal is not True:
+        problems.append(f"{label}: accepts_paypal disagrees with its payment methods")
+    return problems
+
+
+OFFICIAL_SITE = "www.naruto-cardgame.com"
+
+
+def _msrp_problems(data: Dataset) -> list[str]:
+    """An official price must come from Bandai's own site, and be filed once."""
+    problems: list[str] = []
+    products = {p.id: p for p in data.products}
+    seen: set[tuple[str, str, str]] = set()
+    home: dict[str, list[Money]] = {}
+    for record in data.msrp:
+        label = f"msrp {record.product}/{record.region}/{record.unit}"
+        product = products.get(record.product)
+        if product is None:
+            problems.append(f"{label}: unknown product")
+            continue
+        if record.unit not in {product.kind, *(u.kind for u in product.units)}:
+            problems.append(f"{label}: unknown unit")
+        if (record.region == "japan") != (product.language == "ja"):
+            problems.append(f"{label}: the region does not sell this language")
+        key = (record.product, record.region, record.unit)
+        if key in seen:
+            problems.append(f"{label}: listed twice")
+        seen.add(key)
+        if record.source.kind != "official_statement" or record.source.url.host != OFFICIAL_SITE:
+            problems.append(f"{label}: needs Bandai's own page as its source")
+        if (record.state == "published") != (record.price is not None):
+            problems.append(f"{label}: state and price disagree")
+        if (record.price is None) != (record.seen_at is None):
+            problems.append(f"{label}: a price needs the time it was first seen")
+        ends = [h.replaced_at for h in record.history]
+        starts = [h.seen_at for h in record.history]
+        if record.seen_at:
+            starts.append(record.seen_at)
+        if starts != sorted(starts) or any(a > b for a, b in zip(ends, starts[1:], strict=False)):
+            problems.append(f"{label}: its history is out of order")
+        if record.price and record.region != "asia":
+            home.setdefault(record.product, []).append(record.price)
+    for product in data.products:
+        prices = home.get(product.id, [])
+        if (product.msrp is None and prices) or (product.msrp and product.msrp not in prices):
+            problems.append(f"product {product.id}: msrp disagrees with msrp.json")
+    return problems
+
+
+def _social_problems(data: Dataset) -> list[str]:
+    problems: list[str] = []
+    suppliers = {s.id for s in data.suppliers}
+    products = {p.id for p in data.products}
+    units = {p.kind for p in data.products} | {u.kind for p in data.products for u in p.units}
+    methods = {m.id for m in data.monitoring}
+    channels = {c.id: c for c in data.channels}
+
+    urls = [str(c.url).rstrip("/").lower() for c in data.channels]
+    problems += [
+        f"channels: listed twice: {u}" for u in sorted({u for u in urls if urls.count(u) > 1})
+    ]
+    for channel in data.channels:
+        label = f"channel {channel.id}"
+        if channel.supplier and channel.supplier not in suppliers:
+            problems.append(f"{label}: unknown supplier")
+        if channel.monitoring_source and channel.monitoring_source not in methods:
+            problems.append(f"{label}: unknown monitoring source")
+
+    seen: dict[tuple[str, str | None], str] = {}
+    for post in data.posts:
+        label = f"post {post.id}"
+        channel = channels.get(post.channel)
+        if channel is None:
+            problems.append(f"{label}: unknown channel")
+        elif post.status == "verified" and (channel.owner, channel.status) != (
+            "official",
+            "confirmed",
+        ):
+            problems.append(f"{label}: verified without an official source")
+        if unknown := set(post.products) - products:
+            problems.append(f"{label}: unknown product {', '.join(sorted(unknown))}")
+        if post.unit and post.unit not in units:
+            problems.append(f"{label}: unknown unit")
+        if (post.price or post.deposit) and not post.unit:
+            problems.append(f"{label}: a price needs a unit")
+        if post.published_on and post.published_on > post.discovered_at.date():
+            problems.append(f"{label}: published after it was found")
+        # One listing may price a box and a case, so the unit is part of the key.
+        for url in (post.url, *post.also_at):
+            first = seen.setdefault((str(url), post.unit), post.id)
+            if first != post.id:
+                problems.append(f"{label}: same post as {first}")
     return problems
 
 
@@ -260,8 +646,12 @@ def _has_primary(sources: list[Source] | list[Claim]) -> bool:
     return any(s.kind == "official_statement" for s in sources)
 
 
-def _all_sources(data: Dataset) -> list[Source]:
-    found: list[Source] = []
+def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
+    found: list[Source | ChannelEvidence | Post] = [
+        *(e for c in data.channels for e in c.evidence),
+        *data.posts,
+        *(r.source for r in data.msrp),
+    ]
     for p in data.products:
         found += [
             *p.sources,
@@ -269,7 +659,26 @@ def _all_sources(data: Dataset) -> list[Source]:
             *(s for u in p.units for s in u.sources),
         ]
     for s in data.suppliers:
-        found += [*s.claims, *s.risks, *(c.source for c in s.contacts)]
+        shipping = s.shipping
+        details = [
+            shipping.cost,
+            shipping.delivery_time,
+            shipping.minimum_order,
+            shipping.restrictions,
+            shipping.insurance,
+            shipping.tracking,
+        ]
+        found += [
+            *s.claims,
+            *s.risks,
+            *(c.source for c in s.contacts),
+            *shipping.evidence,
+            *(d for d in details if d),
+            *(p.evidence for p in s.payments),
+            *s.terms,
+        ]
+    for f in data.forwarders:
+        found += [*f.evidence, *f.fees, *f.restrictions]
     found += [e.source for e in data.events]
     return found
 
