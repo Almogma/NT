@@ -26,6 +26,7 @@ export const feed = {
   "feed.kind.preorder_open": ["Orders opened", "נפתחו הזמנות"],
   "feed.kind.restock": ["Back in stock", "חזר למלאי"],
   "feed.kind.price_change": ["Price changes", "שינויי מחיר"],
+  "feed.kind.msrp": ["Official prices", "מחירים רשמיים"],
   "feed.kind.sold_out": ["Sold out", "אזל"],
   "feed.kind.warnings": ["Warnings", "אזהרות"],
   "feed.none": ["Nothing in the feed matches.", "אין בפיד פריט מתאים."],

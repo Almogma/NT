@@ -78,7 +78,7 @@ test("follows a product and shows it on the watchlist after a reload", async ({ 
 test("compares only the same product in the same unit", async ({ page }) => {
   await page.goto("#/hunter?product=nt-01-en");
   await page.locator('[data-compare="nosolomerch~nt-01-en~booster_box"]').click();
-  await page.locator('[data-compare="tcg-haven~nt-01-en~booster_box"]').click();
+  await page.locator('[data-compare="tcghaven~nt-01-en~booster_box"]').click();
   await expect(page.locator(".compare-block thead th")).toHaveCount(2);
   await expect(page.locator(".compare-block .best")).toContainText("₪700");
   await page.locator('[data-compare="universe-tcg~nt-01-en~booster_case"]').click();
@@ -134,6 +134,21 @@ test("shows an official price only where Bandai published one, with its page", a
   await expect(page.locator(".empty")).toBeVisible();
 });
 
+test("rates listings as soon as the monitoring reads an official price", async ({ page }) => {
+  const reading = { product: "nt-01-en", region: "global", unit: "booster_pack", amount_minor: 500, currency: "USD", tax_included: false, url: "https://www.naruto-cardgame.com/en/products/boosters/nt01.php", first_seen_at: "2026-12-24T08:00:00Z", checked_at: "2026-12-24T08:45:00Z" };
+  await cloud(page, { msrp: [reading], offers: [] });
+  await page.goto("#/prices?tab=msrp&product=nt-01-en");
+  // 24 packs at $5 come to $120, or 480 shekels. The box costs 140 euros, or 700.
+  const row = page.locator(".wide-table tr", { has: page.locator('a[href="#/suppliers?id=nosolomerch"]') });
+  await expect(row.locator(".premium")).toHaveText("+46% MSRP");
+  await expect(row).toContainText("1.46x");
+  await row.locator("summary").click();
+  await expect(row).toContainText("Calculated from $5 USD per booster pack");
+  await page.goto("#/hunter?product=nt-01-en&premium=50");
+  await expect(page.locator(".leads")).toContainText("NoSoloMerch");
+  await expect(page.locator(".leads")).not.toContainText("Universe TCG");
+});
+
 test("price colours can be changed, and refuses limits out of order", async ({ page }) => {
   await page.goto("#/settings");
   const first = page.locator("[name=edge]").first();
@@ -164,7 +179,7 @@ test("follows a purchase from first contact to payment", async ({ page }) => {
 });
 
 test("drafts an inquiry in Japanese and never sends it", async ({ page }) => {
-  await page.goto("#/suppliers?id=jct-store");
+  await page.goto("#/suppliers?id=jct");
   await page.locator('[data-inquire]').first().click();
   const text = page.locator("#sheet [name=text]");
   await expect(text).toHaveValue(/NARUTO CARD GAME NT-01/);
@@ -193,11 +208,12 @@ test("writes a notification rule and copies it for the scheduled job", async ({ 
   await page.locator("[data-new]").click();
   await page.locator("#sheet [name=name]").fill("Cheap boxes");
   await page.locator("#sheet [name=max]").fill("600");
+  await page.locator("#sheet [name=premium]").fill("0");
   await page.locator("#sheet [data-save]").click();
   await expect(page.locator(".rules > li")).toHaveCount(2);
   await page.getByRole("button", { name: "Copy the rules" }).click();
   const copied = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
-  expect(copied.rules[1]).toMatchObject({ name: "Cheap boxes", max_price: { amount: 600, currency: "ILS" } });
+  expect(copied.rules[1]).toMatchObject({ name: "Cheap boxes", max_price: { amount: 600, currency: "ILS" }, max_premium: 0, min_premium_drop: null });
 });
 
 test("backs up and restores personal data", async ({ page }) => {

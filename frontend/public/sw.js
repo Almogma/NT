@@ -33,14 +33,14 @@ self.addEventListener("fetch", (event) => {
 });
 
 async function cacheFirst(request) {
-  return (await caches.match(request)) ?? store(request, await fetch(request));
+  return (await caches.match(request, { ignoreVary: true })) ?? store(request, await fetch(request));
 }
 
 async function networkFirst(request) {
   try {
     return await store(request, await fetch(request, { signal: AbortSignal.timeout(5000) }));
   } catch (error) {
-    const cached = await caches.match(request, { ignoreSearch: true });
+    const cached = await caches.match(request, { ignoreSearch: true, ignoreVary: true });
     if (cached) return cached;
     if (request.mode === "navigate") return caches.match("./");
     throw error;

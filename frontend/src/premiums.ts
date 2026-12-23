@@ -102,7 +102,7 @@ export function postPremiums(post: Post, country: string | null): Html | null {
 }
 
 export const itemPremium = (i: FeedItem): Html | null =>
-  i.product && i.price ? premiumBadge(measure({ product: i.product, unit: i.unit, price: i.price, country: i.country })) : null;
+  i.product && i.price && !i.kind.startsWith("msrp_") ? premiumBadge(measure({ product: i.product, unit: i.unit, price: i.price, country: i.country })) : null;
 
 /** The listing with the lowest premium, or the reason none can be measured. */
 export function bestPremium(product: string): Result | null {

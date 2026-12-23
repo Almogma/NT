@@ -34,6 +34,9 @@ function describe(r: Rule): Html {
     ...r.suppliers.map((id) => suppliers.find((s) => s.id === id)?.name ?? id),
     ...r.countries.map(countryName), ...r.languages.map(languageName), ...r.units.map(kindName),
     ...(r.max_price ? [`${t("alerts.rule.maxprice")} ${formatPrice(r.max_price)}`] : []),
+    ...(r.max_premium != null ? [t("alerts.rule.maxpremium.tag", { n: r.max_premium })] : []),
+    ...(r.min_premium_drop != null ? [t("alerts.rule.drop.tag", { n: r.min_premium_drop })] : []),
+    ...(r.wholesale ? [t("alerts.rule.wholesale")] : []),
     ...r.channels.map((c) => t(`alerts.channel.${c}`)),
   ];
   return html`<p class="tags">${parts.map((p) => html`<span class="tag">${p}</span>`)}</p>`;
@@ -119,6 +122,9 @@ function editRule(rule: Rule, index: number | null): void {
     <div class="fields">
       <label>${t("alerts.rule.priority")}<select name="priority">${options(([1, 2, 3] as const).map((p): [string, string] => [String(p), t(`alerts.rule.priority.${p}`)]), String(rule.priority))}</select></label>
       <label>${t("alerts.rule.maxprice")}<span class="unit"><input type="number" name="max" min="0" step="0.01" inputmode="decimal" value="${rule.max_price?.amount}" /><select name="currency" aria-label="${t("calc.currency")}">${options(CURRENCIES.map((c): [string, string] => [c, c]), rule.max_price?.currency ?? "ILS")}</select></span></label>
+      <label>${t("alerts.rule.maxpremium")}<span class="unit"><input type="number" name="premium" min="0" step="1" inputmode="decimal" value="${rule.max_premium}" />%</span><small>${t("alerts.rule.maxpremium.help")}</small></label>
+      <label>${t("alerts.rule.drop")}<span class="unit"><input type="number" name="drop" min="0" step="1" inputmode="decimal" value="${rule.min_premium_drop}" /></span><small>${t("alerts.rule.drop.help")}</small></label>
+      <label class="check"><input type="checkbox" name="wholesale" ${rule.wholesale && "checked"} />${t("alerts.rule.wholesale")}</label>
     </div>
     <div class="actions sticky"><button type="button" class="primary" data-save>${t("do.save")}</button>${index !== null && html`<button type="button" class="danger" data-delete>${t("do.delete")}</button>`}</div>
   </form>`);
@@ -134,6 +140,10 @@ function editRule(rule: Rule, index: number | null): void {
         kinds: all("kinds") as ItemKind[], products: all("products"), suppliers: all("suppliers"), countries: all("countries"),
         languages: all("languages") as Language[], units: all("units"), channels: all("channels") as ChannelName[],
         priority: Number(data.get("priority")) as 1 | 2 | 3,
+        // An empty field is off, while 0 means at the official price or below.
+        max_premium: data.get("premium") === "" ? null : Number(data.get("premium")),
+        min_premium_drop: Number(data.get("drop")) > 0 ? Number(data.get("drop")) : null,
+        wholesale: data.has("wholesale"),
         max_price: max > 0 ? { amount: max, currency: String(data.get("currency")) } : null,
       };
       if (index === null) now.rules.push(next);

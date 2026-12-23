@@ -181,6 +181,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
       worker &&
       navigator.serviceWorker.controller &&
       toast(t("app.update"), { label: t("app.update.do"), run: () => worker.postMessage("activate") });
+    if (!registration) return; // A browser that blocks service workers.
     offer(registration.waiting);
     registration.addEventListener("updatefound", () => {
       const worker = registration.installing;

@@ -17,6 +17,7 @@ function readingMatches(item: FeedItem, kind: string): boolean {
   // A backend of your own names these two differently from the scheduled job.
   if (kind === "sold_out") return item.kind === kind || (item.kind === "other" && !isOfficial(item));
   if (kind === "price_change") return ["price_change", "price_down", "price_up"].includes(item.kind);
+  if (kind === "msrp") return item.kind.startsWith("msrp_");
   if (kind === "offers") return ["preorder_open", "restock", "price_change", "price_down", "price_up", "new_listing"].includes(item.kind);
   return !kind || item.kind === kind;
 }
@@ -49,7 +50,7 @@ function updates(params: URLSearchParams): Html {
       .filter((p) => postMatches(p, kind) && (!lang || p.language === lang) && `${p.summary.en} ${p.summary.he} ${p.original} ${p.products.join(" ")}`.toLowerCase().includes(words))
       .map((p) => ({ at: p.published_on ?? p.discovered_at, priority: OFFERS.includes(p.kind) ? 2 : 3, card: postCard(p) })),
   ].toSorted((a, b) => (params.get("sort") === "priority" ? a.priority - b.priority : 0) || b.at.localeCompare(a.at));
-  const kinds = ["official", "offers", "preorder_open", "restock", "price_change", "sold_out", "warnings"] as const;
+  const kinds = ["official", "offers", "preorder_open", "restock", "price_change", "msrp", "sold_out", "warnings"] as const;
   return html`
     ${live.connected && html`<p class="live-line ${live.trusted ? "live-ok" : "live-bad"}">${liveSummary()} <a href="#/sources">${t("command.monitoring.health")}</a></p>`}
     <form class="filters" data-filters>

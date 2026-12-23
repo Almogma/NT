@@ -367,7 +367,7 @@ section.pair > :not(:first-child) { margin: 0; }
 .timeline-day .shelf { grid-auto-columns: 180px; }
 
 /* Tables and charts */
-.table-wrap { overflow-x: auto; border-radius: 14px; }
+.table-wrap { position: relative; overflow-x: auto; border-radius: 14px; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 10px 12px; text-align: start; vertical-align: top; border-top: 1px solid var(--line); }
 thead th { border-top: 0; color: var(--ink-3); font-size: 0.88rem; font-weight: 600; vertical-align: bottom; }
