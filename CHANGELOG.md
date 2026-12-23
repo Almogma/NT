@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Official price records for every product and region, with Bandai's page as evidence, and the premium of each asking price over them
+- Added the "Arriving in 2027" playmat, sold at events
+
 ## 0.2.0, 23 December 2026
 
 - Worker that reads Bandai pages and shops whose terms allow it, with robots.txt, pacing and back-off

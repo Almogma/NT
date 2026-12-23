@@ -1,0 +1,546 @@
+{
+ "about": "Invented prices for tests only. Rates are units per shekel.",
+ "rates": {
+  "USD": 0.25,
+  "EUR": 0.2,
+  "JPY": 20,
+  "SGD": 0.5
+ },
+ "records": [
+  {
+   "product": "nt-01-en",
+   "unit": "booster_pack",
+   "region": "global",
+   "state": "published",
+   "price": {
+    "amount": 5,
+    "currency": "USD"
+   },
+   "tax_included": null,
+   "quote": null,
+   "announced_on": null,
+   "seen_at": "2026-12-23T12:00:00Z",
+   "source": {
+    "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
+    "checked_at": "2026-12-23T12:00:00Z",
+    "kind": "official_statement"
+   },
+   "history": []
+  },
+  {
+   "product": "nt-01-ja",
+   "unit": "booster_pack",
+   "region": "japan",
+   "state": "published",
+   "price": {
+    "amount": 220,
+    "currency": "JPY"
+   },
+   "tax_included": true,
+   "quote": null,
+   "announced_on": null,
+   "seen_at": "2026-12-23T12:00:00Z",
+   "source": {
+    "url": "https://www.naruto-cardgame.com/jp/products/boosters/nt01.php",
+    "checked_at": "2026-12-23T12:00:00Z",
+    "kind": "official_statement"
+   },
+   "history": []
+  },
+  {
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "region": "global",
+   "state": "published",
+   "price": {
+    "amount": 12,
+    "currency": "USD"
+   },
+   "tax_included": null,
+   "quote": null,
+   "announced_on": null,
+   "seen_at": "2026-12-23T12:00:00Z",
+   "source": {
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st01.php",
+    "checked_at": "2026-12-23T12:00:00Z",
+    "kind": "official_statement"
+   },
+   "history": []
+  },
+  {
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "region": "asia",
+   "state": "published",
+   "price": {
+    "amount": 20,
+    "currency": "SGD"
+   },
+   "tax_included": true,
+   "quote": null,
+   "announced_on": null,
+   "seen_at": "2026-12-23T12:00:00Z",
+   "source": {
+    "url": "https://www.naruto-cardgame.com/asia-en/products/decks/st01.php",
+    "checked_at": "2026-12-23T12:00:00Z",
+    "kind": "official_statement"
+   },
+   "history": []
+  },
+  {
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "region": "global",
+   "state": "coming_soon",
+   "price": null,
+   "tax_included": null,
+   "quote": null,
+   "announced_on": null,
+   "seen_at": null,
+   "source": {
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st02.php",
+    "checked_at": "2026-12-23T12:00:00Z",
+    "kind": "official_statement"
+   },
+   "history": []
+  },
+  {
+   "product": "pcc-00-ja",
+   "unit": "premium",
+   "region": "japan",
+   "state": "published",
+   "price": {
+    "amount": 1650,
+    "currency": "JPY"
+   },
+   "tax_included": true,
+   "quote": null,
+   "announced_on": null,
+   "seen_at": "2026-12-23T12:00:00Z",
+   "source": {
+    "url": "https://www.naruto-cardgame.com/jp/products/accessories/premium-card-collection.php",
+    "checked_at": "2026-12-23T12:00:00Z",
+    "kind": "official_statement"
+   },
+   "history": []
+  }
+ ],
+ "cases": [
+  {
+   "name": "15% below",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 102,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": -15,
+   "band": "below",
+   "badge": "below 15"
+  },
+  {
+   "name": "exactly MSRP",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 120,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 0,
+   "band": "at",
+   "badge": "at"
+  },
+  {
+   "name": "a rounding step above MSRP",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 120.5,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 0.4167,
+   "band": "at",
+   "badge": "at"
+  },
+  {
+   "name": "just past MSRP",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 121,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 0.8333,
+   "band": "light",
+   "badge": "above 0.8"
+  },
+  {
+   "name": "the 25% edge belongs to the lower band",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 150,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 25,
+   "band": "light",
+   "badge": "above 25"
+  },
+  {
+   "name": "just over 25%",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 150.6,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 25.5,
+   "band": "medium",
+   "badge": "above 26"
+  },
+  {
+   "name": "the 50% edge",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 180,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 50,
+   "band": "medium",
+   "badge": "above 50"
+  },
+  {
+   "name": "75%",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 210,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 75,
+   "band": "high",
+   "badge": "above 75"
+  },
+  {
+   "name": "the 100% edge",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 240,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 100,
+   "band": "high",
+   "badge": "above 100"
+  },
+  {
+   "name": "150%",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 300,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 150,
+   "band": "very_high",
+   "badge": "above 150"
+  },
+  {
+   "name": "the 200% edge",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 360,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 200,
+   "band": "very_high",
+   "badge": "above 200"
+  },
+  {
+   "name": "3.5 times MSRP",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 420,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 250,
+   "band": "extreme",
+   "badge": "multiple 3.5"
+  },
+  {
+   "name": "a case is twelve boxes",
+   "product": "nt-01-en",
+   "unit": "booster_case",
+   "price": {
+    "amount": 1440,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 0,
+   "band": "at",
+   "badge": "at"
+  },
+  {
+   "name": "a single pack",
+   "product": "nt-01-en",
+   "unit": "booster_pack",
+   "price": {
+    "amount": 7.5,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 50,
+   "band": "medium",
+   "badge": "above 50"
+  },
+  {
+   "name": "euros are converted",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 120,
+    "currency": "EUR"
+   },
+   "country": "ES",
+   "tax_included": null,
+   "percent": 25,
+   "band": "light",
+   "badge": "above 25"
+  },
+  {
+   "name": "Asia has no price of its own, so the global one is used",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 300,
+    "currency": "SGD"
+   },
+   "country": "SG",
+   "tax_included": null,
+   "percent": 25,
+   "band": "light",
+   "badge": "above 25",
+   "cross_region": true
+  },
+  {
+   "name": "Asia has its own price",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "price": {
+    "amount": 30,
+    "currency": "SGD"
+   },
+   "country": "SG",
+   "tax_included": null,
+   "percent": 50,
+   "band": "medium",
+   "badge": "above 50",
+   "cross_region": false
+  },
+  {
+   "name": "the global price of the same deck",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "price": {
+    "amount": 12,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": 0,
+   "band": "at",
+   "badge": "at",
+   "cross_region": false
+  },
+  {
+   "name": "unknown country uses the edition's home region",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "price": {
+    "amount": 24,
+    "currency": "USD"
+   },
+   "country": null,
+   "tax_included": null,
+   "percent": 100,
+   "band": "high",
+   "badge": "above 100",
+   "cross_region": null
+  },
+  {
+   "name": "yen price with tax, seller with tax",
+   "product": "pcc-00-ja",
+   "unit": "premium",
+   "price": {
+    "amount": 1650,
+    "currency": "JPY"
+   },
+   "country": "JP",
+   "tax_included": true,
+   "percent": 0,
+   "band": "at",
+   "badge": "at",
+   "cross_region": false
+  },
+  {
+   "name": "yen price with tax, seller without tax",
+   "product": "pcc-00-ja",
+   "unit": "premium",
+   "price": {
+    "amount": 1500,
+    "currency": "JPY"
+   },
+   "country": "JP",
+   "tax_included": false,
+   "percent": 0,
+   "band": "at",
+   "badge": "at",
+   "cross_region": false
+  },
+  {
+   "name": "a Japanese item sold in Europe",
+   "product": "pcc-00-ja",
+   "unit": "premium",
+   "price": {
+    "amount": 33,
+    "currency": "EUR"
+   },
+   "country": "DE",
+   "tax_included": null,
+   "percent": 100,
+   "band": "high",
+   "badge": "above 100",
+   "cross_region": true
+  },
+  {
+   "name": "one Japanese pack",
+   "product": "nt-01-ja",
+   "unit": "booster_pack",
+   "price": {
+    "amount": 330,
+    "currency": "JPY"
+   },
+   "country": "JP",
+   "tax_included": null,
+   "percent": 50,
+   "band": "medium",
+   "badge": "above 50"
+  },
+  {
+   "name": "Japanese box size is not published",
+   "product": "nt-01-ja",
+   "unit": "booster_box",
+   "price": {
+    "amount": 8000,
+    "currency": "JPY"
+   },
+   "country": "JP",
+   "tax_included": null,
+   "percent": null,
+   "band": "unavailable",
+   "badge": "unverified",
+   "reason": "packaging_unconfirmed"
+  },
+  {
+   "name": "one source is not enough for a display of decks",
+   "product": "st-01-en",
+   "unit": "starter_display",
+   "price": {
+    "amount": 72,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": null,
+   "band": "unavailable",
+   "badge": "unverified",
+   "reason": "packaging_unconfirmed"
+  },
+  {
+   "name": "coming soon",
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "price": {
+    "amount": 20,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": null,
+   "band": "unavailable",
+   "badge": "unverified",
+   "reason": "msrp_unpublished"
+  },
+  {
+   "name": "not on Bandai's site",
+   "product": "dp-01-en",
+   "unit": "double_pack",
+   "price": {
+    "amount": 20,
+    "currency": "USD"
+   },
+   "country": "US",
+   "tax_included": null,
+   "percent": null,
+   "band": "unavailable",
+   "badge": "unverified",
+   "reason": "msrp_unpublished"
+  },
+  {
+   "name": "only a deposit is known",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": null,
+   "country": "SG",
+   "tax_included": null,
+   "percent": null,
+   "band": "unavailable",
+   "badge": "unverified",
+   "reason": "no_price"
+  },
+  {
+   "name": "no rate for this currency",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "price": {
+    "amount": 5000,
+    "currency": "THB"
+   },
+   "country": "TH",
+   "tax_included": null,
+   "percent": null,
+   "band": "unavailable",
+   "badge": "unverified",
+   "reason": "no_rate"
+  }
+ ]
+}
