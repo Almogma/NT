@@ -28,7 +28,6 @@ test("the map narrows by country, product, status, type and credibility, and kee
   await page.locator("#main [name=product]").selectOption("nt-01-en");
   await expect.poll(shown).toBeLessThan(all);
   const some = await shown();
-  await openFilters(page);
   await page.locator("#main [name=kind]").selectOption("retailer");
   await expect.poll(shown).toBeLessThanOrEqual(some);
   await page.locator('.spots a[href*="country=ES"]').dispatchEvent("click");
