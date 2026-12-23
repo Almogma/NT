@@ -120,7 +120,7 @@ async function render(): Promise<void> {
     if (link.dataset.path === page.path) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  const place = `${page.path}#${params().get("id") ?? ""}`;
+  const place = `${page.path}#${params().get("id") ?? params().get("report") ?? ""}`;
   if (shown && shown !== place) {
     root.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
     scrollTo(0, 0);

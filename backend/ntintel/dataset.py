@@ -411,6 +411,112 @@ class Post(Model):
     status: Verification
 
 
+ReviewTopic = Literal[
+    "delivery",
+    "international",
+    "packaging",
+    "sealed",
+    "preorder",
+    "refund",
+    "cancellation",
+    "authenticity",
+    "price",
+    "service",
+]
+
+
+class ReviewTheme(Model):
+    """What reviewers say about one subject, in our words. Never a copied review or a name."""
+
+    topic: ReviewTopic
+    direction: Literal["positive", "negative"]
+    reports: Literal["one", "several"]
+    # The month it was last reported. None when the page gives no date.
+    latest: Annotated[str, Field(pattern=r"^\d{4}-(0[1-9]|1[0-2])$")] | None = None
+    text: str = Field(min_length=1)
+    text_he: str = Field(min_length=1)
+
+
+class ReviewProfile(Model):
+    platform: Literal[
+        "trustpilot",
+        "google",
+        "facebook",
+        "ebay",
+        "productreview",
+        "judge_me",
+        "cardmarket",
+        "trusted_shops",
+        "other",
+    ]
+    url: HttpUrl
+    rating: float = Field(ge=0)
+    scale: Literal[5, 10, 100]
+    count: int = Field(gt=0)
+    recent_count: int | None = Field(default=None, ge=0)  # in the 12 months before as_of
+    one_star_percent: int | None = Field(default=None, ge=0, le=100)
+    invited: bool | None = None  # the store asks its customers for reviews
+    replies_percent: int | None = Field(default=None, ge=0, le=100)  # of negative reviews
+    as_of: (
+        AwareDatetime  # when the page looked like this. A stored copy can be older than the check.
+    )
+    checked_at: AwareDatetime
+    themes: list[ReviewTheme] = []
+    # Something that calls for care when reading the score, such as few or invited reviews.
+    caution: Bilingual | None = None
+
+
+class Finding(Claim):
+    """One result of a background check."""
+
+    text_he: str = Field(min_length=1)
+    topic: Literal[
+        "registration",  # a public business register or tax number check
+        "legal_notice",  # the store names the company behind it
+        "address",
+        "premises",  # somebody else confirms the physical store
+        "domain",  # the address was registered on `since`
+        "trading",  # in business since `since`
+        "bandai_history",  # sold Bandai card games before
+        "fulfilment",  # orders or pre-orders that did or did not arrive
+        "community",
+        "fraud_report",
+    ]
+    direction: Literal["supports", "against", "neutral"]
+    since: date | None = None
+
+
+class Searched(Model):
+    """A place that was looked at and gave nothing, so a gap can be told from a check not made."""
+
+    place: Literal[
+        "trustpilot",
+        "google",
+        "facebook",
+        "instagram",
+        "reddit",
+        "discord",
+        "telegram",
+        "ebay",
+        "forums",
+        "registry",
+        "domain",
+    ]
+    result: Literal["nothing", "barred"]
+    checked_at: AwareDatetime
+
+
+class Credibility(Model):
+    """The independent research behind one supplier's score. The rules are in credibility.py."""
+
+    supplier: Slug
+    checked_at: AwareDatetime
+    reviews: list[ReviewProfile] = []
+    findings: list[Finding] = []
+    risks: list[Risk] = []
+    searched: list[Searched] = []
+
+
 class Dataset(Model):
     products: list[Product]
     msrp: list[MsrpRecord]
@@ -423,6 +529,7 @@ class Dataset(Model):
     research_backlog: list[BacklogEntry]
     channels: list[Channel]
     posts: list[Post]
+    credibility: list[Credibility] = []
 
 
 def read_dataset(directory: Path = DATA_DIR) -> Dataset:
@@ -521,6 +628,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
 
     problems += _msrp_problems(data)
     problems += _social_problems(data)
+    problems += _credibility_problems(data, now)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
     ]
@@ -558,6 +666,60 @@ def _supplier_conflicts(supplier: Supplier) -> list[str]:
     if paypal and supplier.accepts_paypal is not True:
         problems.append(f"{label}: accepts_paypal disagrees with its payment methods")
     return problems
+
+
+INDEPENDENT = {"official_statement", "third_party_report"}
+
+
+def _credibility_problems(data: Dataset, now: datetime) -> list[str]:
+    """Independent evidence must really be independent, and dated."""
+    problems: list[str] = []
+    suppliers = {s.id: s for s in data.suppliers}
+    ids = [c.supplier for c in data.credibility]
+    problems += [
+        f"credibility {i}: listed twice" for i in sorted({i for i in ids if ids.count(i) > 1})
+    ]
+    for record in data.credibility:
+        label = f"credibility {record.supplier}"
+        supplier = suppliers.get(record.supplier)
+        if supplier is None:
+            problems.append(f"{label}: unknown supplier")
+            continue
+        own = _host(supplier.website)
+        if not (record.reviews or record.findings or record.risks or record.searched):
+            problems.append(f"{label}: holds no research")
+        pages = [str(r.url) for r in record.reviews]
+        if len(pages) != len(set(pages)):
+            problems.append(f"{label}: a review page is listed twice")
+        for review in record.reviews:
+            if review.rating > review.scale:
+                problems.append(f"{label}: rating above its scale")
+            if review.checked_at > now:
+                problems.append(f"{label}: checked in the future")
+            if review.as_of > review.checked_at:
+                problems.append(f"{label}: a review page is newer than its check")
+            if own and _host(review.url) == own:
+                problems.append(f"{label}: reviews on the store's own site are not independent")
+        for item in [*record.findings, *record.risks]:
+            if item.kind in INDEPENDENT and own and _host(item.url) == own:
+                problems.append(f"{label}: the store's own page is called independent")
+        for finding in record.findings:
+            if finding.topic in {"domain", "trading"} and finding.since is None:
+                problems.append(f"{label}: {finding.topic} needs a date")
+            if finding.topic == "registration" and finding.kind not in INDEPENDENT:
+                problems.append(f"{label}: a registration needs the register as its source")
+            if finding.since and finding.since > now.date():
+                problems.append(f"{label}: {finding.topic} starts in the future")
+        for risk in record.risks:
+            if risk.severity >= 4 and risk.kind not in INDEPENDENT:
+                problems.append(f"{label}: a severe risk needs an independent source")
+            if not risk.text_he:
+                problems.append(f"{label}: a risk has no Hebrew text")
+    return problems
+
+
+def _host(url: HttpUrl | None) -> str:
+    return (url.host or "").removeprefix("www.") if url else ""
 
 
 OFFICIAL_SITE = "www.naruto-cardgame.com"
@@ -688,6 +850,8 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
         ]
     for f in data.forwarders:
         found += [*f.evidence, *f.fees, *f.restrictions]
+    for c in data.credibility:
+        found += [*c.findings, *c.risks]
     found += [e.source for e in data.events]
     return found
 

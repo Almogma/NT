@@ -1,6 +1,7 @@
 import { FACTORS, TIERS, VERIFY_GATES, reasons, type FactorId, type FactorScore, type GateId, type Opportunity, type Tier } from "../agent";
 import { productArt } from "../art";
 import { offerTitle } from "../cards";
+import { credibilityOf } from "../credibility";
 import { offers, productById, supplierById } from "../data";
 import { formatDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
@@ -10,6 +11,7 @@ import { countryName, flag, kindInText, language, languageName, seal, state } fr
 import { formatPrice } from "../money";
 import { offerKey } from "../offers";
 import { measure, premiumBadge } from "../premiums";
+import { credibilityBadge } from "./report";
 import { research } from "../research";
 import { empty, header, link, outside, section, select, tabs, type View } from "../view";
 
@@ -52,7 +54,7 @@ const factor = (item: Opportunity, f: FactorScore): Html => html`<li class="${f.
 </li>`;
 
 /** A score never stands alone: next to it is how much of it is known. */
-const score = (item: Opportunity): Html => html`<div class="score tier-${item.tier}">
+const score = (item: Opportunity): Html => html`<div class="opp-score tier-${item.tier}">
   <strong>${formatNumber(item.score)}</strong><span class="sr">${t("opp.outof")}</span>
   <small>${t("opp.coverage", { n: item.coverage })}</small>
 </div>`;
@@ -71,7 +73,7 @@ export function opportunityCard(item: Opportunity, now = today()): Html {
     ${product && html`<div class="lead-art">${productArt(product, item.unit ?? undefined)}</div>`}
     <div class="lead-main">
       <p class="lead-title">${outside(item.url, title, "lead-name")} ${language(item.language)} <span class="tier tier-${item.tier}">${t(`opp.tier.${item.tier}`)}</span></p>
-      <p class="lead-shop">${flag(item.country)} ${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${item.supplier_name}</bdi>`}<span class="muted">${countryName(item.country)}</span></p>
+      <p class="lead-shop">${flag(item.country)} ${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a> <a class="cred-link" href="#/suppliers?report=${supplier.id}">${credibilityBadge(credibilityOf(supplier.id))}<span class="sr">${t("cred.report")}, ${supplier.name}</span></a>` : html`<bdi>${item.supplier_name}</bdi>`}<span class="muted">${countryName(item.country)}</span></p>
       <p class="tags"><strong>${asked ? formatPrice(asked) : t("price.none")}</strong>
         ${asked && premiumBadge(measure({ product: item.product, unit: item.unit, price: asked, country: item.country }))}
         ${state(item.state)}${seal(item.status)}

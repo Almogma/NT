@@ -5,7 +5,7 @@ export const NOW = "2026-12-24T09:00:00Z";
 export const PAGES = ["command", "hunter", "opportunities", "feed", "reports", "calendar", "map", "products", "prices", "calculator", "suppliers", "crm", "watchlist", "alerts", "agents", "sources", "settings"];
 /** Pages one step further in. */
 export const INNER = [
-  "products?id=nt-01-en", "products?id=pcc-00-ja", "products?view=compare", "products?view=timeline", "suppliers?id=nosolomerch", "suppliers?compare=nosolomerch,tcghaven",
+  "products?id=nt-01-en", "products?id=pcc-00-ja", "products?view=compare", "products?view=timeline", "suppliers?id=nosolomerch", "suppliers?report=jumpichiban", "suppliers?report=gts", "suppliers?sort=trust", "suppliers?compare=nosolomerch,tcghaven",
   "prices?tab=countries", "prices?tab=editions", "prices?tab=msrp", "prices?tab=official", "prices?tab=history", "calendar?view=list", "calendar?view=timeline",
   "map?tab=forwarders", "map?country=ES", "feed?tab=channels", "feed?country=SG&when=30", "map?layer=israel", "hunter?mine=1", "alerts?tab=channels", "alerts?tab=history", "sources?tab=quality", "sources?tab=backlog", "sources?tab=platforms",
   "opportunities?view=check", "opportunities?view=expired", "agents?tab=history", "agents?tab=changes", "agents?tab=settings",

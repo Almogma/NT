@@ -3,6 +3,7 @@ import { alerts } from "./alerts";
 import { calculator } from "./calculator";
 import { command } from "./command";
 import { common } from "./common";
+import { credibility } from "./credibility";
 import { crm } from "./crm";
 import { feed } from "./feed";
 import { market } from "./market";
@@ -14,7 +15,7 @@ import { system } from "./system";
 
 /** Every text of the interface, as [English, Hebrew], so neither can be added without the other. */
 export const messages = {
-  ...common, ...command, ...products, ...suppliers, ...market, ...msrp, ...calculator, ...crm, ...alerts, ...feed, ...system, ...personal, ...agent,
+  ...common, ...command, ...products, ...suppliers, ...market, ...msrp, ...calculator, ...credibility, ...crm, ...alerts, ...feed, ...system, ...personal, ...agent,
 } as const;
 
 export type Key = keyof typeof messages;

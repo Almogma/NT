@@ -1,5 +1,6 @@
 import { leadCard, place, supplierHead } from "../cards";
 import { forwarders, offers, supplierById, suppliers, type Claim, type Supplier } from "../data";
+import { credibilityOf } from "../credibility";
 import { ago, formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { list, own, pick, t, term } from "../i18n";
@@ -10,6 +11,7 @@ import { live } from "../live";
 import { balance, deals } from "../mine";
 import { bookmarks, load, save } from "../store";
 import { historyOf } from "./history";
+import { bandOptions, credibilityBadge, credibilitySummary, passesBand, report } from "./report";
 import { byPrice, displayCurrency, toLead } from "../offers";
 import { channels, posts } from "../social";
 import { offerPremium, premiumBadge } from "../premiums";
@@ -30,7 +32,7 @@ export function cheapestBox(s: Supplier): number | null {
 
 export function filterSuppliers(params: URLSearchParams): Supplier[] {
   const words = (params.get("q") ?? "").toLowerCase().split(/\s+/).filter(Boolean);
-  const [country, kind, only, pay, edition, sort] = ["country", "kind", "only", "pay", "edition", "sort"].map((k) => params.get(k));
+  const [country, kind, only, pay, edition, trust, sort] = ["country", "kind", "only", "pay", "edition", "trust", "sort"].map((k) => params.get(k));
   return suppliers
     .filter((s) => {
       const text = `${s.name} ${countryWords(s.country)} ${s.city ?? ""} ${s.region ?? ""} ${s.claims.map((c) => `${c.text} ${c.text_he ?? ""}`).join(" ")}`;
@@ -40,6 +42,7 @@ export function filterSuppliers(params: URLSearchParams): Supplier[] {
         (!kind || s.kind === kind) &&
         (!pay || s.payments.some((p) => p.method === pay) || (pay === "paypal" && s.accepts_paypal === true)) &&
         (!edition || (s.naruto_languages as string[]).includes(edition) || offers.some((o) => o.supplier === s.id && o.product.endsWith(`-${edition}`))) &&
+        (!trust || passesBand(credibilityOf(s.id), trust)) &&
         (!params.has("israel") || reachesIsrael(s)) &&
         (only !== "naruto" || s.naruto_listed) &&
         (only !== "candidates" || !s.naruto_listed) &&
@@ -52,6 +55,10 @@ export function filterSuppliers(params: URLSearchParams): Supplier[] {
       const byName = a.name.localeCompare(b.name);
       if (sort === "country") return countryName(a.country).localeCompare(countryName(b.country)) || byName;
       if (sort === "name") return byName;
+      if (sort === "trust") {
+        const [x, y] = [credibilityOf(a.id), credibilityOf(b.id)];
+        return (y.score ?? -1) - (x.score ?? -1) || y.coverage - x.coverage || byName;
+      }
       if (sort === "price") return (cheapestBox(a) ?? Infinity) - (cheapestBox(b) ?? Infinity) || byName;
       return STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) || byName;
     });
@@ -78,6 +85,7 @@ function card(s: Supplier, picked: string[]): Html {
   const on = picked.includes(s.id);
   return html`<li class="supplier status-edge-${s.status}">
     ${supplierHead(s)}
+    <p><a class="cred-link" href="#/suppliers?report=${s.id}">${credibilityBadge(credibilityOf(s.id))}<span class="sr">${t("cred.report")}, ${s.name}</span></a></p>
     <p class="supplier-naruto">${narutoText(s)}${s.naruto_languages.map((l) => html` ${language(l)}`)}</p>
     <ul class="traits">
       <li>${shippingTag(s)}</li>
@@ -155,6 +163,7 @@ function profile(s: Supplier): Html {
         ${s.verified_at && html`<div><dt>${t("supplier.verified")}</dt><dd>${formatStamp(s.verified_at)}</dd></div>`}
       </dl>
     </article>
+    ${credibilitySummary(s)}
     ${s.risks.length > 0 && section(t("supplier.risks"), html`<ul class="claims risks">${s.risks.map((r) => html`<li>${own(r)} ${sourceLink(r)}</li>`)}</ul>`)}
     ${relation(s)}
     ${leads.length > 0 && section(t("supplier.listings"), html`<ul class="leads">${leads.map((l) => leadCard(l))}</ul>`)}
@@ -202,6 +211,8 @@ function compareTable(picked: Supplier[], params: URLSearchParams): Html {
         ${row(t("filter.country"), (s) => html`${flag(s.country)} ${place(s)}`)}
         ${row(t("filter.type"), (s) => kindName(s.kind))}
         ${row(t("csv.status"), (s) => supplierStatusName(s.status))}
+        ${row(t("cred.title"), (s) => html`<a class="cred-link" href="#/suppliers?report=${s.id}">${credibilityBadge(credibilityOf(s.id))}</a>`)}
+        ${row(t("cred.coverage"), (s) => t("cred.coverage.value", { n: credibilityOf(s.id).coverage }))}
         ${row(t("supplier.israel"), shippingTag)}
         ${row(t("ship.cost"), (s) => (s.shipping.cost ? own(s.shipping.cost) : t("unknown")))}
         ${row(t("supplier.payment"), (s) => paymentNames(s).join(", ") || t("unknown"))}
@@ -224,6 +235,11 @@ const GROUPS = [
 
 export const suppliersView: View = {
   render(params) {
+    const reported = params.get("report");
+    if (reported !== null) {
+      const supplier = supplierById.get(reported);
+      return supplier ? report(supplier) : empty(t("suppliers.missing"), { text: t("nav.suppliers"), hash: "#/suppliers" });
+    }
     const id = params.get("id");
     if (id !== null) {
       const supplier = supplierById.get(id);
@@ -245,7 +261,8 @@ export const suppliersView: View = {
         ${select(t("filter.show"), "only", [["", t("suppliers.only.all")], ...(["naruto", "candidates", "wholesale", "paypal", "saved"] as const).map((k): [string, string] => [k, t(`suppliers.only.${k}`)])], params)}
         ${select(t("suppliers.pay"), "pay", [all, ...methods.map((m): [string, string] => [m, term("pay", m)])], params)}
         ${select(t("suppliers.edition"), "edition", [all, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
-        ${select(t("filter.sort"), "sort", [["", t("suppliers.sort.status")], ["price", t("suppliers.sort.price")], ["country", t("suppliers.sort.country")], ["name", t("suppliers.sort.name")]], params)}
+        ${select(t("cred.filter"), "trust", bandOptions(), params)}
+        ${select(t("filter.sort"), "sort", [["", t("suppliers.sort.status")], ["trust", t("cred.sort")], ["price", t("suppliers.sort.price")], ["country", t("suppliers.sort.country")], ["name", t("suppliers.sort.name")]], params)}
         <output>${t("filter.count", { n: shown.length, total: suppliers.length })}</output>
         ${saveListButton()}
         <button type="button" data-export>${t("do.export")}</button>
@@ -272,12 +289,12 @@ export const suppliersView: View = {
       }
       if (button && "export" in button.dataset) {
         const rows = filterSuppliers(current()).map((s) => [
-          s.name, countryName(s.country), kindName(s.kind), supplierStatusName(s.status), s.website,
+          s.name, countryName(s.country), kindName(s.kind), supplierStatusName(s.status), credibilityOf(s.id).score, credibilityOf(s.id).coverage, s.website,
           t(`ship.${shippingStatus(s)}`), yesNo(s.accepts_paypal), yesNo(s.wholesale),
           s.contacts.map((c) => `${term("contact", c.channel)}: ${c.value}`).join("; "),
           s.claims.map(own).join(" | "), s.risks.map(own).join(" | "), s.claims.map((c) => c.url).join(" "),
         ]);
-        const head = [t("product.name"), t("filter.country"), t("filter.type"), t("csv.status"), t("supplier.website"), t("supplier.israel"), t("supplier.paypal"), t("supplier.wholesale"), t("csv.contacts"), t("supplier.known"), t("supplier.risks"), t("csv.sources")];
+        const head = [t("product.name"), t("filter.country"), t("filter.type"), t("csv.status"), t("cred.score"), t("cred.coverage"), t("supplier.website"), t("supplier.israel"), t("supplier.paypal"), t("supplier.wholesale"), t("csv.contacts"), t("supplier.known"), t("supplier.risks"), t("csv.sources")];
         download("nt-suppliers.csv", "text/csv", toCsv([head, ...rows]));
       }
     });

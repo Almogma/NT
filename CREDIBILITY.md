@@ -1,0 +1,50 @@
+# Supplier credibility
+
+Every supplier has a verification report at `#/suppliers?report=<id>`. The score sums up evidence. It is never a guarantee.
+
+## Where things are
+
+| What | Where |
+| --- | --- |
+| Independent research, one record per supplier | `data/credibility.json` |
+| Weights, bands, penalties and limits | `data/scoring.json` |
+| The method, in Python for the scheduled jobs | `backend/ntintel/credibility.py` |
+| The same method in the browser | `frontend/src/credibility.ts` |
+| Cases both must agree on | `frontend/src/samples/credibility_cases.json` |
+| The report, the badge and the weights form | `frontend/src/views/report.ts` |
+
+What the shop itself says about shipping, payments, terms and contacts stays in `data/suppliers.json` and counts too.
+
+## How the score works
+
+- Seven parts, with the weights 15 identity, 25 independent reviews, 20 trading history, 15 orders delivered, 10 payment protection, 10 published policies, 5 contact details.
+- Each part has a value and a confidence. A part with no evidence is left out of the score and lowers the **coverage** instead. Missing is never counted as bad.
+- No score is given below 50% coverage, or when nothing comes from an independent source. A domain date alone is not enough.
+- "Highly credible" needs 75% coverage. Without it the score stops at 89.
+- Risks take off 1 to 25 points each by severity, 40 at most. A risk of severity 4 or 5 keeps the score at 59 or below.
+- A high price is not a credibility risk.
+- Reviews that a store asked for weigh half. Complaints older than 12 months, or with no date, weigh half.
+
+## Adding evidence
+
+1. Open the source and read it. A search result that you did not open is not evidence.
+2. Add it to the supplier's record in `data/credibility.json`:
+   - `reviews`: one entry per review page. Copy the rating and count. Put the date of the copy you read in `as_of`. Sum up themes in your own words, in both languages. `reports` is `several` only for two or more buyers. Leave out `latest` when the page gives no date.
+   - `findings`: one background fact. Use `third_party_report` or `official_statement` only when the source is not the store. `registration` needs the register, or a site that republishes it.
+   - `risks`: a pattern that a buyer should weigh. Severity 4 and up needs an independent source. One unproven accusation is 3 at most, and the text must say it is unconfirmed.
+   - `searched`: places that gave nothing (`nothing`) or do not allow reading (`barred`).
+3. Never copy a review's text, and never name a reviewer or a private person.
+4. Set `checked_at` to the time you really looked.
+5. Run `uv run python -m ntintel.dataset` and `uv run pytest` in `backend`, then `npm test` in `frontend`.
+
+If you change the method, change both languages and add a case to the shared file.
+
+## Keeping it fresh
+
+- Domain dates can be read automatically. `domain_since()` reads a registry's RDAP answer, such as `https://rdap.verisign.com/com/v1/domain/<name>`.
+- Trustpilot, Google, Facebook, Instagram and Reddit restrict automated reading. A scheduled job must use their official APIs. Until those are connected, reviews are refreshed in research sessions.
+
+## Not covered yet
+
+- Google, Facebook, Instagram, Reddit, and closed Discord and Telegram groups. The report links to a search on each.
+- Company numbers in the Japanese and Australian registers. Both bar automated reading, so the report shows those numbers as the store's own statement.
