@@ -165,6 +165,7 @@ class Watch(Model):
     url: HttpUrl
     every_minutes: int = Field(ge=15)
     offer: WatchedOffer | None
+    status_reliable: bool  # false where the structured data contradicts the page
     terms_url: HttpUrl
     terms_checked_at: AwareDatetime
     terms_note: str = Field(min_length=1)

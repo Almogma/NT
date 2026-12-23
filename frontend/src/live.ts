@@ -60,7 +60,7 @@ async function refresh(): Promise<FeedItem[]> {
     if (!offer || Date.parse(now.checked_at) <= Date.parse(offer.checked_at)) continue;
     const digits = now.currency === "JPY" || now.currency === "KRW" ? 1 : 100;
     offer.price = now.price_minor && now.currency ? { amount: now.price_minor / digits, currency: now.currency } : null;
-    if (offer.state !== now.state) offer.quantity = null; // The old count belonged to the old state.
+    offer.quantity = null; // Not read by the monitoring, so the old count would look freshly checked.
     offer.state = now.state;
     offer.checked_at = now.checked_at;
   }

@@ -42,6 +42,7 @@ Bandai pages and shops are connected. The rest are not. Details and terms links 
 ## Shops reviewed for monitoring
 
 Read on 23 December 2026. The full notes and links are in `data/watch.json`.
+At Turol Games only the price is followed, because its status data contradicts the page.
 
 | Monitored | Not monitored, their terms rule it out |
 |---|---|

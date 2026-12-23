@@ -89,6 +89,22 @@ def test_a_shop_going_out_of_stock_and_back(site, client):
     assert (offer["state"], offer["price_minor"], offer["currency"]) == ("preorder", 14550, "EUR")
 
 
+def test_out_of_stock_before_orders_open_is_not_sold_out(site, client):
+    url = shop("gameology")  # listed in the dataset as announced
+    site({url: shop_page("280", "schema.org/OutOfStock")})
+    offer = next(o for o in client.get("/api/offers").json() if o["supplier"] == "gameology")
+    assert offer["state"] == "announced"
+    site({url: shop_page("280", "schema.org/InStock")})
+    [item] = client.get("/api/feed").json()
+    assert item["title"].endswith("orders are open, EUR 280.00")
+
+
+def test_a_misleading_stock_status_is_left_out(site, client):
+    site({shop("turol"): shop_page("125", "schema.org/InStock")})
+    offer = next(o for o in client.get("/api/offers").json() if o["supplier"] == "turol")
+    assert (offer["state"], offer["price_minor"]) == ("unknown", 12500)
+
+
 def test_new_lines_on_an_official_page_become_verified_news(site, client):
     site({NEWS: "<main><p>First article</p></main>"})
     assert client.get("/api/feed").json() == []

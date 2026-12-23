@@ -4,7 +4,7 @@ import hashlib
 import json
 import random
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import Connection, Engine, RowMapping, text
@@ -39,7 +39,7 @@ def sync_sources(connection: Connection, data: Dataset) -> None:
         {"urls": [str(w.url) for w in allowed]},
     )
     for watch in allowed:
-        config: dict = {"watch": watch.id}
+        config: dict = {"watch": watch.id, "status_reliable": watch.status_reliable}
         if watch.offer:
             config["offer"] = watch.offer.model_dump()
             config["offer_id"] = connection.scalar(
@@ -184,6 +184,11 @@ def _save_listing(connection: Connection, source: RowMapping, page: str) -> int:
         .first()
     )
     before = Listing(row["state"], row["price_minor"], row["currency"]) if row else None
+    if not source["config"]["status_reliable"]:
+        now = replace(now, state=before.state if before else "unknown")
+    if before and before.state in ("announced", "interest_list") and now.state == "sold_out":
+        # Shops also mark a listing "out of stock" before its orders open.
+        now = replace(now, state=before.state)
     if now == before:
         return 0
 

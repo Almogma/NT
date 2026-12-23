@@ -13,7 +13,7 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 | Landed-cost calculator with VAT, card fee and PayPal window warning | Working |
 | Saved suppliers and private notes | Working, stored only in your browser |
 | Install as an app, open offline | Working |
-| Monitoring of Bandai pages and five shops, live feed, source health | Built and tested against sample pages. Runs on your computer, not on the public site |
+| Monitoring of Bandai pages and five shops, live feed, source health | Built, and checked against the real pages on 23 December 2026. Runs on your computer, not on the public site |
 | Alerts, Discord, Telegram, orders | **Not built.** See [ROADMAP.md](ROADMAP.md) |
 
 The public site does not update by itself. Its prices and stock are as old as the "checked" time beside them.

@@ -10,7 +10,8 @@
     "terms_url": "https://www.bandai.co.jp/en/site/notice/",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "The card game site links to no terms of its own. Bandai's corporate terms allow personal use and say nothing about automated reading. Page text stays in your private database.",
-    "allowed": true
+    "allowed": true,
+    "status_reliable": true
   },
   {
     "id": "bandai-products",
@@ -23,7 +24,8 @@
     "terms_url": "https://www.bandai.co.jp/en/site/notice/",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "The card game site links to no terms of its own. Bandai's corporate terms allow personal use and say nothing about automated reading. Page text stays in your private database.",
-    "allowed": true
+    "allowed": true,
+    "status_reliable": true
   },
   {
     "id": "bandai-retailers",
@@ -36,7 +38,8 @@
     "terms_url": "https://www.bandai.co.jp/en/site/notice/",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "The card game site links to no terms of its own. Bandai's corporate terms allow personal use and say nothing about automated reading. Page text stays in your private database.",
-    "allowed": true
+    "allowed": true,
+    "status_reliable": true
   },
   {
     "id": "shop-nosolomerch",
@@ -53,7 +56,8 @@
     "terms_url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Legal notice, terms and robots.txt say nothing against automated reading.",
-    "allowed": true
+    "allowed": true,
+    "status_reliable": true
   },
   {
     "id": "shop-turol",
@@ -69,8 +73,9 @@
     },
     "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
     "terms_checked_at": "2026-12-23T18:10:00Z",
-    "terms_note": "Legal notice and terms say nothing against automated reading. robots.txt is checked on every run.",
-    "allowed": true
+    "terms_note": "Legal notice and terms say nothing against automated reading. Only the price is followed: the page's data says it can be ordered while the page itself says it is waiting for stock.",
+    "allowed": true,
+    "status_reliable": false
   },
   {
     "id": "shop-fantasiacards",
@@ -87,7 +92,8 @@
     "terms_url": "https://fantasiacards.de/policies/terms-of-service",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
-    "allowed": true
+    "allowed": true,
+    "status_reliable": true
   },
   {
     "id": "shop-universe-tcg",
@@ -104,7 +110,8 @@
     "terms_url": "https://www.universetcg.com/policies/terms-of-service",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
-    "allowed": true
+    "allowed": true,
+    "status_reliable": true
   },
   {
     "id": "shop-gameology",
@@ -121,7 +128,8 @@
     "terms_url": "https://www.gameology.com.au/policies/terms-of-service",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Terms allow storing content for personal use only and do not mention automated reading.",
-    "allowed": true
+    "allowed": true,
+    "status_reliable": true
   },
   {
     "id": "shop-tcghaven",
@@ -138,7 +146,8 @@
     "terms_url": "https://tcghaven.nl/policies/terms-of-service",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Not monitored. Terms bar any use of the content without written permission.",
-    "allowed": false
+    "allowed": false,
+    "status_reliable": true
   },
   {
     "id": "shop-jumanji",
@@ -155,7 +164,8 @@
     "terms_url": "https://www.jumanjigames.it/page/termini-e-condizioni",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Not monitored. Terms bar any use of the content without written consent.",
-    "allowed": false
+    "allowed": false,
+    "status_reliable": true
   },
   {
     "id": "shop-arcane",
@@ -172,7 +182,8 @@
     "terms_url": "https://arcanecafe.com/terms-and-conditions/",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Not monitored. Terms bar robots and any automated system.",
-    "allowed": false
+    "allowed": false,
+    "status_reliable": true
   },
   {
     "id": "shop-skyfox",
@@ -189,7 +200,8 @@
     "terms_url": "https://skyfoxgames.com/policies/terms-of-service",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Not monitored. Terms bar crawling and scraping.",
-    "allowed": false
+    "allowed": false,
+    "status_reliable": true
   },
   {
     "id": "shop-teostore",
@@ -206,7 +218,8 @@
     "terms_url": "https://teostore.it/policies/terms-of-service",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Not monitored. Terms bar crawling and scraping.",
-    "allowed": false
+    "allowed": false,
+    "status_reliable": true
   },
   {
     "id": "shop-401-games",
@@ -223,6 +236,7 @@
     "terms_url": "https://store.401games.ca/policies/terms-of-service",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Not monitored. Terms bar crawling and scraping.",
-    "allowed": false
+    "allowed": false,
+    "status_reliable": true
   }
 ]
