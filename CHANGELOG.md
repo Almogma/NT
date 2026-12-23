@@ -22,6 +22,7 @@
 - Alerts when Bandai publishes or changes an official price, and rules for the gap between an asking price and the official one
 - Reminders before deadlines, sales and releases, and news when research adds a shop or confirms shipping to Israel
 - A list of records that need a second look: old prices, prices that changed, missing pages, passed dates
+- A credibility score with its evidence coverage for every supplier, and a verification report with review summaries, background facts, risks and questions to ask. Method in [CREDIBILITY.md](CREDIBILITY.md)
 - Gameology is no longer followed publicly, because its terms bar publishing
 
 ## 0.2.0, 23 December 2026

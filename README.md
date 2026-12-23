@@ -11,6 +11,7 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 | Command Center with a countdown, the next step, and what changed since your last visit | Working |
 | Products, timeline, calendar with export, world map | Working |
 | Suppliers and prices, with filters, comparison, search and CSV export | Working, from a dataset checked by hand in December 2026 |
+| Supplier verification reports and credibility scores ([method](CREDIBILITY.md)) | Working. Most stores have too little independent evidence for a score yet |
 | Asking prices measured against Bandai's official price | Working where Bandai has published one. Boosters and starter decks are still "coming soon" |
 | Social posts and channels | Working from research. Channels are not read automatically without a key |
 | Landed-cost calculator with VAT, card fee and PayPal window warning | Working |
