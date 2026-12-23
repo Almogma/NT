@@ -26,7 +26,10 @@
 - Alerts when Bandai publishes or changes an official price, and rules for the gap between an asking price and the official one
 - Reminders before deadlines, sales and releases, and news when research adds a shop or confirms shipping to Israel
 - A list of records that need a second look: old prices, prices that changed, missing pages, passed dates
-- Opportunity score from thirteen weighted parts, with what is unknown shown as unknown, and a separate group for what still needs verification
+- Hot opportunities have to earn it: eleven checks with their proof, seven weighted parts, a reason and the limitations of every offer, and a message when an offer is hot no longer
+- An estimated price from One Piece launch prices plus 15%, until Bandai publishes one, always shown as an estimate
+- Alert rules by class, seller credibility, reviews, quantity, PayPal and confirmed shipping to Israel
+- Opportunity score, with what is unknown shown as unknown, and a separate group for what still needs verification
 - Daily report with an archive, a public change history, and a log of every run of both agents, failures included
 - An agent counts as running on schedule only after a planned run, not after one started by hand
 - Full history of every change, with source, evidence and importance; freshness and next check of every record; a daily count of what was checked, failed and is waiting

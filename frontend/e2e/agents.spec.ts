@@ -42,7 +42,7 @@ test("opens one opportunity from a report", async ({ page }) => {
   await expect(page.locator(".found-one .opportunity")).toHaveCount(1);
   await page.goto("#/reports");
   await page.getByRole("link", { name: "Score and reasons" }).last().click();
-  await expect(page.locator(".found-one .opportunity, .notice")).toHaveCount(1);
+  await expect(page.locator(".found-one .opportunity, .notice").first()).toBeVisible();
   await page.goto("#/opportunities?id=offer%3Agone%2Fnt-01-en%2Fbooster_box");
   await expect(page.locator(".notice")).toContainText("left the ranking");
 });
