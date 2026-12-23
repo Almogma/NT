@@ -41,7 +41,7 @@ A gate can outrank the score. An offer goes to **needs verification**, however c
 ### The daily research
 
 ```
-Claude, daily ──> claude/research-* branch ──> Check and deploy ──> Publish research ──> default branch ──> site
+Claude, daily ──> its own claude/ branch ──> Check and deploy ──> Publish research ──> default branch ──> site
                                                                           └──> run log, through a Monitor pass
 ```
 
