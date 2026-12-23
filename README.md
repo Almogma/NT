@@ -1,6 +1,6 @@
 # NT Command Center
 
-A sourcing command center for the Bandai Naruto Card Game (launching June 2027), covering the English and Japanese editions. It shows official releases and deadlines, shops and distributors, asking prices, and what a box costs once it lands in Israel. Every record links to its source and shows when it was checked.
+A sourcing command center for the Bandai Naruto Card Game (launching June 2027), covering the English and Japanese editions, in English and Hebrew. It shows official releases and deadlines, shops and distributors, asking prices, and what a box costs once it lands in Israel. Every record links to its source and shows when it was checked.
 
 **Site:** https://almogma.github.io/NT/
 
@@ -8,15 +8,18 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 
 | Area | State |
 |---|---|
-| Release countdown, timeline and calendar, with calendar export | Working |
-| Products, suppliers and prices, with filters, search and CSV export | Working, from a dataset checked by hand on 23 December 2026 |
+| Command Center with a countdown, the next step, and what changed since your last visit | Working |
+| Products, timeline, calendar with export, world map | Working |
+| Suppliers and prices, with filters, comparison, search and CSV export | Working, from a dataset checked by hand in December 2026 |
+| Asking prices measured against Bandai's official price | Working where Bandai has published one. Boosters and starter decks are still "coming soon" |
+| Social posts and channels | Working from research. Channels are not read automatically without a key |
 | Landed-cost calculator with VAT, card fee and PayPal window warning | Working |
-| Saved suppliers and private notes | Working, stored only in your browser |
+| Watchlist, deals and allocations, private notes, inquiry drafts, backup | Working, stored only in your browser |
 | Install as an app, open offline | Working |
 | Scheduled monitoring of Bandai's pages in four regions and four shops | Built. Runs on GitHub about every 30 minutes, with no server |
 | Alerts by Telegram, Discord, email and browser push, with rules and quiet hours | Built. Each needs a key from you: [setup, in Hebrew](ALERTS.md) |
 | The same monitoring in a private database, plus one more shop | Working, on your computer |
-| Reading Discord and Telegram channels, orders | **Not built.** See [ROADMAP.md](ROADMAP.md) |
+| Reading Discord and Telegram channels, syncing between devices | **Not built.** See [ROADMAP.md](ROADMAP.md) |
 
 Scheduled checks are not real time: shops are read every 3 hours, and GitHub can start a run late or skip one.
 

@@ -51,11 +51,11 @@ export function stepLine(points: Reading[], format: (value: number) => string, n
   const y = (value: number) => 10 + (1 - (value - low) / (high - low)) * (H - bottom - 10);
   const line = points.map((p, i) => (i === 0 ? `M${x(times[0]!)} ${y(p.value)}` : `H${x(times[i]!)}V${y(p.value)}`)).join("");
   // Time runs left to right in both languages, as on every price chart.
-  return html`<svg class="line-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}" direction="ltr">
+  return html`<div class="chart-scroll" tabindex="0" role="region" aria-label="${name}"><svg class="line-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}" direction="ltr">
     ${axis.map((v) => html`<path class="grid" d="M${left} ${y(v)}H${W - 20}" /><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${format(v)}</text>`)}
     <text x="${left}" y="${H - 6}">${formatShortDate(points[0]!.at)}</text><text x="${W - 20}" y="${H - 6}" text-anchor="end">${formatShortDate(points.at(-1)!.at)}</text>
     ${level && html`<path class="level" d="M${left} ${y(level.value)}H${W - 20}" /><text x="${W - 20}" y="${y(level.value) - 6}" text-anchor="end">${level.label}</text>`}
     <path class="line" d="${line}" />
     ${points.map((p, i) => html`<g class="point"><title>${formatDate(p.at)}: ${format(p.value)}</title><circle class="hit" cx="${x(times[i]!)}" cy="${y(p.value)}" r="14" /><circle cx="${x(times[i]!)}" cy="${y(p.value)}" r="4.5" /></g>`)}
-  </svg>`;
+  </svg></div>`;
 }

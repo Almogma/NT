@@ -163,6 +163,7 @@ footer { padding: 20px clamp(16px, 3vw, 40px) 28px; color: var(--ink-3); font-si
 }
 .page-head { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
 .page-head p { color: var(--ink-2); max-width: 72ch; margin-top: 8px; }
+.view > p, .view > .legend, .view > .table-wrap { margin-bottom: 16px; }
 section.block, aside.block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); }
 section.block > :not(:first-child):not(.sr) { margin-top: 12px; }
 .section-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
@@ -388,8 +389,9 @@ tbody tr:hover, tr.on { background: var(--raised); }
 .bar-value { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; margin-inline-end: -86px; }
 .swatch { display: inline-flex; align-items: center; gap: 7px; }
 .swatch::before { content: ""; width: 14px; height: 11px; border-radius: 3px; background: var(--bar); }
-.line-chart { width: 100%; max-width: 860px; }
-.line-chart text { fill: var(--ink-3); font: 12px var(--text); }
+.chart-scroll { overflow-x: auto; }
+.line-chart { width: 100%; min-width: 580px; max-width: 860px; }
+.line-chart text { fill: var(--ink-3); font: 13px var(--text); }
 .line-chart .grid { stroke: var(--line); fill: none; }
 .line-chart .line { stroke: var(--bar); stroke-width: 2; fill: none; }
 .line-chart circle { fill: var(--bar); stroke: var(--surface); stroke-width: 2; }

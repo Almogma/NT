@@ -8,9 +8,9 @@ The dataset holds only what shops and distributors publish on their own pages, i
 
 ## In place now
 
-- The site has no server, account or secret. Notes and saved suppliers stay in the browser's local storage and are never sent. Anyone using the same browser profile can read them, and clearing site data deletes them.
+- The site has no server, account or secret. Notes, deals, rules and saved suppliers stay in the browser's local storage and are never sent. Anyone using the same browser profile can read them, and clearing site data deletes them.
 - Every value placed in a page is escaped, and links to outside pages must use `https`.
-- A content security policy allows scripts from the site itself only, and connections only to the exchange-rate service.
+- A content security policy allows scripts from the site itself only, and connections only to the exchange-rate service and to GitHub, for the published readings.
 - That service (`api.frankfurter.dev`) receives currency codes and the visitor's IP address, as with any web request.
 - The local API is read-only and has no sign-in. It listens on this computer only and refuses requests made under any other host name. The database has no open port. Do not put it on a network before adding sign-in.
 - The scheduled job gets the alert channels' secrets from GitHub, only in the step that sends. It never runs for pull requests. Errors name the channel and the reason, never an address or a key. What it publishes shows which channels are set up and when they last worked.
