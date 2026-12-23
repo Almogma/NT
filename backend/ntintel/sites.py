@@ -512,6 +512,7 @@ def _payment(supplier: Supplier, now: datetime) -> Check:
 def _conditions(
     supplier: Supplier,
     record: Credibility | None,
+    audience: str | None,
     flagged: bool,
     site: Result,
     now: datetime,
@@ -531,6 +532,10 @@ def _conditions(
         for r in reviews
     )
     risky = any(r.severity >= LIMITS["risk_from"] for r in open_risks(supplier, record))
+
+    anyone = audience != "business" and (
+        supplier.kind == "retailer" or (supplier.kind == "wholesaler" and audience == "anyone")
+    )
 
     def settle(known: object, good: bool) -> Result:
         return "unknown" if not known else "passed" if good else "failed"
@@ -558,7 +563,7 @@ def _conditions(
             if risky or flagged or supplier.status in ("high_risk", "blacklisted")
             else settle(record, True),
         ),
-        Condition(id="consumer", result="passed" if supplier.kind == "retailer" else "failed"),
+        Condition(id="consumer", result="passed" if anyone else "failed"),
         Condition(id="site", result=site),
     ]
 
@@ -616,6 +621,7 @@ def update(
     clock: Callable[[], float] = time.monotonic,
 ) -> Sites:
     records = {c.supplier: c for c in data.credibility}
+    audiences = {a.supplier: a.audience for a in data.accounts}
     old = before.suppliers if before else {}
     addresses = {s.id: str(s.website) for s in data.suppliers if s.website}
     known = {domain_of(a) for a in addresses.values()} | BRANDS
@@ -668,7 +674,7 @@ def update(
         watched = trust.suppliers.get(supplier.id) if trust else None
         # Without the history of a store nobody can say that nothing in it calls for a look.
         flagged = watched is None or bool(watched.flags)
-        conditions = _conditions(supplier, record, flagged, site, now)
+        conditions = _conditions(supplier, record, audiences.get(supplier.id), flagged, site, now)
         result[supplier.id] = SiteRecord(
             url=url,
             checked_at=now if visited else seen.checked_at if seen else None,

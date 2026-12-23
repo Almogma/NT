@@ -105,6 +105,13 @@ def test_a_store_without_a_register_or_not_for_consumers_is_not(data, history):
     assert not result.suppliers["gametrade"].listed
 
 
+def test_a_store_that_sells_only_to_businesses_is_not_listed(data, history):
+    account = data.accounts[0].model_copy(update={"supplier": STORE, "audience": "business"})
+    result = run(data.model_copy(update={"accounts": [account]}), history)
+    assert conditions(result)["consumer"] == "failed"
+    assert not result.suppliers[STORE].listed
+
+
 @pytest.mark.parametrize("listed", [HOST, "com.example", f"www.{HOST}"])
 def test_the_warning_list_covers_the_domain_and_what_is_under_it(data, history, listed):
     result = run(data, history, World(warned=[listed]))
