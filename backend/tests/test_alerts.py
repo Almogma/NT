@@ -256,3 +256,29 @@ def test_web_push_failures_are_told_without_the_address(monkeypatch, status, rea
 def test_a_channel_with_half_its_secrets_is_not_set_up():
     env = {"TELEGRAM_BOT_TOKEN": "t", "EMAIL_ADDRESS": "a@b.c", "WEB_PUSH": "  "}
     assert alerts.configured(env, httpx.Client()) == {}
+
+
+@pytest.mark.parametrize(
+    ("rule", "news", "expected"),
+    [
+        ({"max_premium": 25}, {"premium": 24.9}, True),
+        ({"max_premium": 25}, {"premium": 25}, False),
+        ({"max_premium": 0}, {"premium": 0.4}, True),  # as good as at the official price
+        ({"max_premium": -0.5}, {"premium": 0}, False),
+        ({"max_premium": 25}, {}, False),  # unknown is not cheap
+        ({"min_premium_drop": 10}, {"premium": 20, "previous_premium": 31}, True),
+        ({"min_premium_drop": 10}, {"premium": 20, "previous_premium": 29}, False),
+        ({"min_premium_drop": 10}, {"premium": 20}, False),
+        ({"wholesale": True, "max_premium": -0.5}, {"premium": -30, "wholesale": True}, True),
+        ({"wholesale": True}, {}, False),
+    ],
+)
+def test_rules_about_the_official_price(rule, news, expected):
+    assert fits(item(**news), Rule.model_validate(rule), "telegram", rates) is expected
+
+
+def test_messages_say_how_the_price_compares():
+    assert compose([item(premium=12.4)], "he", {}).body == "12% מעל המחיר הרשמי"
+    many = compose([item(premium=-8), item(premium=0.2)], "en", {}).body
+    assert "8% below the official price" in many and "at the official price" in many
+    assert compose([item()], "en", {}).body == ""

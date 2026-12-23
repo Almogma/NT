@@ -31,6 +31,7 @@ class Site:
         self.live: Live | None = None
         self.state = State()
         self.now = START
+        self.rates: dict[str, float] = {}
 
     def check(self, pages: dict[str, str], hours: float = 200) -> Pass:
         wanted = {self.urls[name]: page for name, page in pages.items()}
@@ -44,7 +45,7 @@ class Site:
                     return wanted[url]
                 raise FetchError("the site answered 503", 503)
 
-        run = Pass(self.data, self.live, self.state, Pages(), self.now)
+        run = Pass(self.data, self.live, self.state, Pages(), self.now, lambda: self.rates)
         run.asked = Pages.asked
         run.run()
         self.live, self.state, self.last = run.live, run.state, run
@@ -247,3 +248,76 @@ def test_broken_settings_do_not_silence_the_alerts(site):
     notify(run, env, service.client, test=False, problems=problems)
     assert len(service.titles) == 1
     assert problems == ["NOTIFY_RULES is not valid: rules.0.max_price.currency"]
+
+
+# ---------- Official prices ----------
+
+LIST = "bandai-products"
+
+
+def product_list(price: str) -> str:
+    return (
+        '<main><a href="/en/products/boosters/nt01.php"><p class="cardTitle">NT-01</p>'
+        f"<dl><dt>MSRP</dt><dd>{price}</dd></dl></a></main>"
+    )
+
+
+def official(run: Pass) -> list:
+    return [i for i in run.found if i.kind.startswith("msrp_")]
+
+
+def test_a_new_official_price_is_told_once_and_measures_the_listings(site):
+    site.rates = {"EUR": 0.25, "USD": 0.3}
+    shop = {"shop-nosolomerch": shop_page("140", "PreOrder")}
+    assert official(site.check({LIST: product_list("COMING SOON"), **shop})) == []
+    assert site.live.msrp == []
+
+    # 24 packs at 5 dollars are 120 dollars, or 100 euros at these rates.
+    [item] = official(site.check({LIST: product_list("5 USD / pack"), **shop}))
+    assert (item.kind, item.priority, item.product) == ("msrp_published", 1, "nt-01-en")
+    assert "published: USD 5.00" in item.title.en and "Lowest open listing" in item.title.en
+    assert "המחיר הרשמי" in item.title.he
+    assert item.premium is not None and item.premium <= 40
+
+    cheaper = {"shop-nosolomerch": shop_page("110", "PreOrder")}
+    run = site.check({LIST: product_list("5 USD / pack"), **cheaper})
+    assert official(run) == []
+    [drop] = [i for i in run.found if i.kind == "price_down"]
+    assert (drop.premium, drop.previous_premium) == (10, 40)
+
+    [changed] = official(site.check({LIST: product_list("6 USD / pack"), **cheaper}))
+    assert (changed.kind, changed.previous_price_minor) == ("msrp_changed", 500)
+    [reading] = site.live.msrp
+    assert (reading.amount_minor, reading.unit, reading.region) == (600, "booster_pack", "global")
+
+
+def test_an_official_price_without_a_unit_is_told_but_not_used(site):
+    site.check({LIST: product_list("COMING SOON")})
+    [item] = official(site.check({LIST: product_list("5 USD")}))
+    assert "unit not stated" in item.title.en and "היחידה לא צוינה" in item.title.he
+    assert (item.unit, item.premium) == (None, None)
+    run = site.check({"shop-nosolomerch": shop_page("110", "PreOrder")})
+    assert [i.premium for i in run.found if i.kind == "price_down"] == [None]
+
+
+def test_prices_already_in_the_research_are_no_news(site):
+    page = (
+        '<main><a href="/en/products/accessories/playmat001.php"><p class="cardTitle">Mat</p>'
+        "<dl><dt>MSRP</dt><dd>40 USD</dd></dl></a></main>"
+    )
+    assert official(site.check({LIST: page})) == []
+    record = next(
+        r for r in site.data.msrp if (r.product, r.region) == ("playmat-001-en", "global")
+    )
+    [reading] = site.live.msrp
+    assert reading.first_seen_at == record.seen_at
+
+
+def test_wholesale_suppliers_are_marked(site):
+    site.check({})
+    raw = site.data.model_dump()
+    shop = next(s for s in raw["suppliers"] if s["kind"] == "distributor")
+    raw["suppliers"].append({**shop, "id": "new-wholesaler", "name": "New"})
+    site.data = type(site.data).model_validate(raw)
+    [item] = [i for i in site.check({}).found if i.kind == "new_supplier"]
+    assert item.wholesale

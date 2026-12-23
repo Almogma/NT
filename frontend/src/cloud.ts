@@ -1,3 +1,4 @@
+import type { OfficialReading } from "./msrp";
 import type { Language, OfferState, Verification } from "./data";
 
 /** What the scheduled monitoring last published. Written by backend/ntintel/cloud.py. */
@@ -12,6 +13,8 @@ export interface Live {
   feed: CloudItem[];
   channels: CloudChannel[];
   problems: CloudProblem[];
+  /** Prices read on Bandai's own product lists. */
+  msrp: OfficialReading[];
 }
 export interface CloudSource {
   watch: string;
@@ -53,6 +56,8 @@ export const ITEM_KINDS = [
   "deadline",
   "new_supplier",
   "israel_shipping",
+  "msrp_published",
+  "msrp_changed",
   "source_problem",
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
@@ -79,6 +84,11 @@ export interface CloudItem {
   currency: string | null;
   /** Set on deadlines, as YYYY-MM-DD. */
   due: string | null;
+  /** Percent above Bandai's price. On msrp_ items: that of the cheapest open listing. */
+  premium: number | null;
+  previous_premium: number | null;
+  /** The supplier sells wholesale. */
+  wholesale: boolean;
 }
 export const CHANNELS = ["telegram", "discord", "email", "web_push"] as const;
 export type ChannelName = (typeof CHANNELS)[number];
@@ -112,6 +122,7 @@ export async function fetchLive(url = LIVE_URL): Promise<Live | null> {
   if (!response.ok) throw new Error(`Live data answered ${response.status}`);
   const live = (await response.json()) as Live;
   if (live.version !== 1) throw new Error("Live data has a newer format than this page");
+  live.msrp ??= []; // Absent from files published before official prices were followed.
   return live;
 }
 

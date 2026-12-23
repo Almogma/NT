@@ -20,7 +20,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from pywebpush import WebPushException, webpush
 
 from ntintel.connectors import ZERO_DECIMAL
-from ntintel.items import Item, Kind, Text
+from ntintel.items import Item, Kind, Text, premium_text
+from ntintel.msrp import within_premium
 
 CHANNELS = ("telegram", "discord", "email", "web_push")
 SITE = "https://almogma.github.io/NT/"
@@ -60,6 +61,9 @@ class Rule(Model):
     languages: list[Literal["en", "ja"]] = []
     units: list[str] = []
     max_price: MaxPrice | None = None
+    max_premium: float | None = None  # percent above Bandai's price; 0 is at or below it
+    min_premium_drop: float | None = Field(default=None, gt=0)  # percentage points
+    wholesale: bool = False  # only suppliers that sell wholesale
     priority: int = Field(default=3, ge=1, le=3)  # the least urgent level that still passes
     channels: list[Literal["telegram", "discord", "email", "web_push"]] = []
 
@@ -125,7 +129,20 @@ def fits(item: Item, rule: Rule, channel: str, rates: Callable[[], Rates]) -> bo
     )
     if any(allowed and value not in allowed for allowed, value in filters):
         return False
+    if rule.wholesale and not item.wholesale:
+        return False
+    if rule.max_premium is not None and not within_premium(item.premium, rule.max_premium):
+        return False
+    if rule.min_premium_drop is not None and _drop(item) < rule.min_premium_drop:
+        return False
     return rule.max_price is None or _within(item, rule.max_price, rates)
+
+
+def _drop(item: Item) -> float:
+    """Percentage points the premium fell by. Nothing when either side is unknown."""
+    if item.premium is None or item.previous_premium is None:
+        return 0
+    return item.previous_premium - item.premium
 
 
 def _within(item: Item, limit: MaxPrice, rates: Callable[[], Rates]) -> bool:
@@ -165,15 +182,21 @@ def compose(items: list[Item], language: str, quotes: Mapping[str, str]) -> Mess
     items = sorted(items, key=lambda i: i.priority)
     if len(items) == 1:
         [item] = items
-        return Message(getattr(item.title, language), quotes.get(item.id, ""), item.url)
+        body = "\n".join(filter(None, (_premium(item, language), quotes.get(item.id))))
+        return Message(getattr(item.title, language), body, item.url)
     lines = []
     for item in items[:MAX_LISTED]:
         lines += [f"• {getattr(item.title, language)}", item.url]
-        if quote := quotes.get(item.id):
-            lines.append(quote)
+        lines += filter(None, (_premium(item, language), quotes.get(item.id)))
     if len(items) > MAX_LISTED:
         lines.append(WORDS[language]["more"].format(n=len(items) - MAX_LISTED))
     return Message(WORDS[language]["many"].format(n=len(items)), "\n".join(lines), SITE)
+
+
+def _premium(item: Item, language: str) -> str | None:
+    if item.premium is None or item.kind.startswith("msrp_"):  # those say it in the title
+        return None
+    return getattr(premium_text(item.premium), language)
 
 
 def test_message(language: str) -> Message:

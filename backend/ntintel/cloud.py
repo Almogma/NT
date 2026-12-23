@@ -10,6 +10,7 @@ import logging
 import os
 import re
 import sys
+from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Literal
@@ -20,6 +21,8 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel import alerts
 from ntintel.connectors import (
+    OPEN,
+    ZERO_DECIMAL,
     Listing,
     Unreadable,
     read_codes,
@@ -28,10 +31,19 @@ from ntintel.connectors import (
     read_product_links,
     read_site_links,
 )
-from ntintel.dataset import Dataset, Event, Watch, find_problems, read_dataset
+from ntintel.dataset import (
+    Dataset,
+    Event,
+    Money,
+    MsrpRecord,
+    Watch,
+    find_problems,
+    read_dataset,
+)
 from ntintel.fetch import Fetcher, FetchError
-from ntintel.items import Item, Text, days_left, listing_title, money
+from ntintel.items import UNITS, Item, Text, days_left, listing_title, money, premium_text
 from ntintel.monitor import describe_change, settle
+from ntintel.msrp import OfficialPrice, premium, read_official_prices
 
 EVERY_MINUTES = 30  # keep in step with .github/workflows/monitor.yml
 EARLY = timedelta(minutes=10)  # a pass may come a little early; do not skip a whole turn for it
@@ -49,7 +61,7 @@ log = logging.getLogger("ntintel.cloud")
 
 
 class Model(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="ignore")  # an older version must be able to read newer files
 
 
 class SourceHealth(Model):
@@ -89,6 +101,20 @@ class History(Model):
     points: list[Point]
 
 
+class OfficialReading(Model):
+    """A price read on one of Bandai's product lists."""
+
+    product: str
+    region: str
+    unit: str | None  # None when the page does not say what the price buys
+    amount_minor: int
+    currency: str
+    tax_included: bool | None
+    url: str
+    first_seen_at: AwareDatetime
+    checked_at: AwareDatetime
+
+
 class Channel(Model):
     channel: str
     configured: bool
@@ -116,6 +142,7 @@ class Live(Model):
     feed: list[Item] = []  # newest first
     channels: list[Channel] = []
     problems: list[Problem] = []
+    msrp: list[OfficialReading] = []
 
 
 class SourceState(Model):
@@ -173,11 +200,18 @@ def store(directory: Path, live: Live, state: State) -> None:
 
 class Pass:
     def __init__(
-        self, data: Dataset, live: Live | None, state: State, fetcher: Fetcher, now: datetime
+        self,
+        data: Dataset,
+        live: Live | None,
+        state: State,
+        fetcher: Fetcher,
+        now: datetime,
+        rates: Callable[[], alerts.Rates] = dict,
     ) -> None:
         self.data = data
         self.state = state
         self.fetcher = fetcher
+        self.rates = rates
         self.now = now
         self.live = live.model_copy(deep=True) if live else Live(ran_at=now)
         self.live.ran_at = now
@@ -198,6 +232,7 @@ class Pass:
         self._compare_dataset()
         self._remind()
         self._publish()
+        self._measure()
 
     def _check(self, watch: Watch, source: SourceState) -> None:
         retry_after = 0
@@ -205,7 +240,7 @@ class Pass:
             page = self.fetcher.get(str(watch.url))
             read = {
                 "product_page": self._read_offer,
-                "official_page": self._read_official,
+                "official_page": self._read_bandai,
                 "collection_page": self._read_collection,
             }[watch.connector]
             read(watch, source, page)
@@ -359,6 +394,159 @@ class Pass:
             )
 
     # ---------- Bandai ----------
+
+    def _read_bandai(self, watch: Watch, source: SourceState, page: str) -> None:
+        self._read_official(watch, source, page)
+        if (watch.url.path or "").endswith("/products/"):
+            for price in read_official_prices(page, str(watch.url), self.data):
+                self._read_msrp(watch, price)
+
+    def _read_msrp(self, watch: Watch, now: OfficialPrice) -> None:
+        def same(record: OfficialReading | MsrpRecord) -> bool:
+            return (record.product, record.region, record.unit) == (
+                now.product,
+                now.region,
+                now.unit,
+            )
+
+        reading = next((r for r in self.live.msrp if same(r)), None)
+        record = next((r for r in self.data.msrp if same(r) and r.price), None)
+        before = None
+        if reading:
+            before = (reading.amount_minor, reading.currency)
+        elif record and record.price:
+            before = (record.price.minor, record.price.currency)
+        amount = (now.amount_minor, now.currency)
+        if reading and before == amount:
+            reading.checked_at, reading.tax_included = self.now, now.tax_included
+            return
+        first_seen = record.seen_at if record and before == amount else None
+        fresh = OfficialReading(
+            **vars(now), first_seen_at=first_seen or self.now, checked_at=self.now
+        )
+        self.live.msrp = [*(r for r in self.live.msrp if not same(r)), fresh]
+        if before == amount:
+            return
+        product = self.products[now.product]
+        label = f"{product.code or product.name}"
+        region = {
+            "global": Text(en="global", he="עולמי"),
+            "japan": Text(en="Japan", he="יפן"),
+            "asia": Text(en="Asia", he="אסיה"),
+        }[now.region]
+        plain = (now.unit or "").replace("_", " ")
+        unit = UNITS.get(now.unit or "", Text(en=plain, he=plain))
+        if now.unit is None:
+            unit = Text(en="unit not stated", he="היחידה לא צוינה")
+        price = money(*amount)
+        if before:
+            en, he = (
+                f"changed from {money(*before)} to {price}",
+                (f"השתנה מ-{money(*before)} ל-{price}"),
+            )
+        else:
+            en, he = f"published: {price}", f"פורסם: {price}"
+        self._add(
+            f"msrp:{now.product}:{now.region}:{now.unit}",
+            kind="msrp_changed" if before else "msrp_published",
+            title=Text(
+                en=f"Official price of {label} ({region.en}, {unit.en}) {en}",
+                he=f"המחיר הרשמי של {label} ({region.he}, {unit.he}) {he}",
+            ),
+            url=now.url,
+            source=watch.id,
+            status="verified",
+            priority=1,
+            product=now.product,
+            unit=now.unit,
+            language=product.language,
+            codes=[product.code] if product.code else [],
+            price_minor=now.amount_minor,
+            previous_price_minor=before[0] if before and before[1] == now.currency else None,
+            currency=now.currency,
+        )
+
+    def _measure(self) -> None:
+        """Compare what was found with Bandai's prices, once every page has been read."""
+        for item in self.found:
+            supplier = self.suppliers.get(item.supplier or "")
+            if supplier:
+                item.wholesale = bool(supplier.wholesale) or supplier.kind in (
+                    "distributor",
+                    "wholesaler",
+                )
+        records = self._official_prices()
+        priced = {r.product for r in records if r.price}
+        if not any(item.product in priced for item in self.found):
+            return  # Nothing to compare, so no exchange rates are needed.
+        data = self.data.model_copy(update={"msrp": records})
+        rates = self.rates()
+
+        def percent(product, unit, minor, currency, country) -> float | None:
+            return premium(data, product, unit, minor, currency, country, rates)
+
+        for item in self.found:
+            if item.product not in priced:
+                continue
+            if item.kind.startswith("msrp_"):
+                self._add_cheapest(item, percent)
+            elif item.price_minor:
+                where = (item.currency, item.country)
+                item.premium = percent(item.product, item.unit, item.price_minor, *where)
+                item.previous_premium = percent(
+                    item.product, item.unit, item.previous_price_minor, *where
+                )
+
+    def _add_cheapest(self, item: Item, percent: Callable) -> None:
+        """A new official price can turn a listing that did not change into a good one."""
+        live = {(o.supplier, o.product, o.unit): o for o in self.live.offers}
+        best: tuple[float, str] | None = None
+        for offer in self.data.offers:
+            if offer.product != item.product:
+                continue
+            current = live.get((offer.supplier, offer.product, offer.unit))
+            state = current.state if current else offer.state
+            minor = current.price_minor if current else offer.price and offer.price.minor
+            currency = current.currency if current else offer.price and offer.price.currency
+            shop = self.suppliers[offer.supplier]
+            above = percent(offer.product, offer.unit, minor, currency, shop.country)
+            if state in OPEN and above is not None and (best is None or above < best[0]):
+                best = (above, shop.name)
+        if best:
+            item.premium = best[0]
+            words = premium_text(best[0])
+            item.title = Text(
+                en=f"{item.title.en}. Lowest open listing: {best[1]}, {words.en}",
+                he=f"{item.title.he}. ההצעה הפתוחה הזולה ביותר: {best[1]}, {words.he}",
+            )
+
+    def _official_prices(self) -> list[MsrpRecord]:
+        """The researched prices, with the newer ones that monitoring read."""
+        records = list(self.data.msrp)
+        for reading in self.live.msrp:
+            if reading.unit is None:
+                continue  # Nobody knows what it buys, so nothing is measured against it.
+            place = [
+                i
+                for i, r in enumerate(records)
+                if (r.product, r.region) == (reading.product, reading.region)
+                and (r.unit == reading.unit or r.price is None)
+            ]
+            if not place:
+                continue
+            index = next((i for i in place if records[i].unit == reading.unit), place[0])
+            if records[index].source.checked_at > reading.checked_at:
+                continue
+            per = 1 if reading.currency in ZERO_DECIMAL else 100
+            records[index] = records[index].model_copy(
+                update={
+                    "unit": reading.unit,
+                    "state": "published",
+                    "price": Money(amount=reading.amount_minor / per, currency=reading.currency),
+                    "tax_included": reading.tax_included,
+                }
+            )
+        return records
 
     def _read_official(self, watch: Watch, source: SourceState, page: str) -> None:
         lines = read_lines(page)
@@ -685,7 +873,7 @@ def notify(
         problems.append(str(error))
         settings = alerts.Settings()
 
-    rates = _rates_once(client)
+    rates = run.rates
     by_id = {item.id: item for item in run.live.feed}
     for name, send in senders.items():
         channel = channels[name]
@@ -743,7 +931,9 @@ def main() -> int:
     hosts = {w.url.host for w in data.watch if w.allowed and w.publish and w.url.host}
     problems: list[str] = []
     with httpx.Client(timeout=20, follow_redirects=False) as client:
-        run = Pass(data, live, state, Fetcher(client, hosts), datetime.now(UTC))
+        run = Pass(
+            data, live, state, Fetcher(client, hosts), datetime.now(UTC), _rates_once(client)
+        )
         run.run()
         test = os.environ.get("TEST_NOTIFICATION") == "true"
         notify(run, alerts.environment(), client, test=test, problems=problems)

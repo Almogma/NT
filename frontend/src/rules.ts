@@ -14,6 +14,12 @@ export interface Rule {
   units: string[];
   /** Only items with a known price at or under this. Other currencies are converted. */
   max_price: { amount: number; currency: string } | null;
+  /** Percent above Bandai's price: 25 for under 25% above, 0 for at or below it. */
+  max_premium: number | null;
+  /** Only when the premium fell by at least this many percentage points. */
+  min_premium_drop: number | null;
+  /** Only suppliers that sell wholesale. */
+  wholesale: boolean;
   /** The least urgent level that still passes: 1 for urgent only, 3 for everything. */
   priority: 1 | 2 | 3;
   /** Empty for every channel that is set up. */
@@ -52,6 +58,9 @@ export const newRule = (values: Partial<Rule> = {}): Rule => ({
   languages: [],
   units: [],
   max_price: null,
+  max_premium: null,
+  min_premium_drop: null,
+  wholesale: false,
   priority: 3,
   channels: [],
   ...values,
@@ -77,6 +86,8 @@ export function findMistakes({ version, language, quiet, rules }: NotifySettings
     check([1, 2, 3].includes(rule.priority), `${at}.priority`);
     const limit = rule.max_price;
     check(!limit || (limit.amount > 0 && /^[A-Z]{3}$/.test(limit.currency)), `${at}.max_price`);
+    check(rule.max_premium == null || Number.isFinite(rule.max_premium), `${at}.max_premium`);
+    check(rule.min_premium_drop == null || rule.min_premium_drop > 0, `${at}.min_premium_drop`);
   });
   return wrong;
 }

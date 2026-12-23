@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.connectors import ZERO_DECIMAL
+from ntintel.msrp import AT
 
 Kind = Literal[
     "preorder_open",
@@ -19,6 +20,8 @@ Kind = Literal[
     "deadline",
     "new_supplier",
     "israel_shipping",
+    "msrp_published",
+    "msrp_changed",
     "source_problem",
 ]
 LANGUAGES = ("en", "he")
@@ -32,7 +35,7 @@ class Text(BaseModel):
 class Item(BaseModel):
     """Public: it may state facts and link to their source, but never quote a page."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="ignore")  # an older version must be able to read newer files
 
     id: str
     kind: Kind
@@ -53,6 +56,10 @@ class Item(BaseModel):
     previous_price_minor: int | None = None
     currency: str | None = None
     due: date | None = None
+    # Percent above Bandai's own price. On a new official price: that of the cheapest open listing.
+    premium: float | None = None
+    previous_premium: float | None = None
+    wholesale: bool = False  # the supplier sells wholesale
 
 
 UNITS = {
@@ -95,6 +102,15 @@ def listing_title(
         en=f"{label} {name.en} at {shop}: {change.en}{en}",
         he=f"{label} {name.he} ב-{shop}: {change.he}{he}",
     )
+
+
+def premium_text(percent: float) -> Text:
+    if abs(percent) <= AT:
+        return Text(en="at the official price", he="במחיר הרשמי")
+    size = f"{abs(percent):.0f}%" if abs(percent) >= 1 else f"{abs(percent):.1f}%"
+    if percent > 0:
+        return Text(en=f"{size} above the official price", he=f"{size} מעל המחיר הרשמי")
+    return Text(en=f"{size} below the official price", he=f"{size} מתחת למחיר הרשמי")
 
 
 def days_left(days: int) -> Text:
