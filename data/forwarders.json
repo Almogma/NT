@@ -1,1 +1,114 @@
-[]
+[
+  {
+    "id": "myus",
+    "name": "MyUS",
+    "website": "https://www.myus.com/",
+    "warehouses": [
+      "US"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://www.myus.com/where-we-ship/israel/",
+        "checked_at": "2026-12-23T19:00:00Z",
+        "kind": "retailer_page",
+        "text": "MyUS says it ships to any city within Israel.",
+        "text_he": "לפי MyUS, היא שולחת לכל עיר בישראל.",
+        "quote": "can ship to any city within Israel"
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://www.myus.com/where-we-ship/israel/",
+        "checked_at": "2026-12-23T19:00:00Z",
+        "kind": "retailer_page",
+        "text": "Free sign-up and up to 30 days of free package storage.",
+        "text_he": "הרשמה חינם ואחסון חבילות חינם עד 30 יום.",
+        "quote": "Get up to 30 days of free package storage"
+      }
+    ],
+    "restrictions": [
+      {
+        "url": "https://www.myus.com/where-we-ship/israel/",
+        "checked_at": "2026-12-23T19:00:00Z",
+        "kind": "retailer_page",
+        "text": "Some items cannot legally be exported to Israel; the page does not mention trading cards or value limits.",
+        "text_he": "יש פריטים שאסור לייצא לישראל; העמוד לא מזכיר קלפי אספנות או מגבלות ערך.",
+        "quote": "MyUS cannot legally export some items to Israel due to customs laws"
+      }
+    ],
+    "verified_at": "2026-12-23T19:00:00Z"
+  },
+  {
+    "id": "shipmycards",
+    "name": "ShipMyCards",
+    "website": "https://www.shipmycards.com/",
+    "warehouses": [
+      "US"
+    ],
+    "ships_to_israel": null,
+    "evidence": [
+      {
+        "url": "https://www.shipmycards.com/services/shipping-addresses-instructions/",
+        "checked_at": "2026-12-23T19:10:35Z",
+        "kind": "retailer_page",
+        "text": "Gives US receiving addresses in Litchfield Park, Arizona and Lafayette, Oregon; the page read does not say which countries it ships to.",
+        "text_he": "נותנת כתובות קבלה בארה\"ב, ב-Litchfield Park באריזונה וב-Lafayette באורגון; העמוד שנקרא לא מציין לאילו מדינות היא שולחת.",
+        "quote": "591 E Plaza Cir, Unit 2294, Litchfield Park, AZ 85340, United States"
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-23T20:04:00Z",
+        "kind": "retailer_page",
+        "text": "Ships abroad by FedEx, ePost and ePacket to eligible destinations. The page names no countries, so ask about yours.",
+        "text_he": "שולחת לחו\"ל ב-FedEx, ‏ePost ו-ePacket ליעדים מתאימים. הדף לא מציין מדינות, ולכן צריך לשאול על ישראל.",
+        "quote": "eligible destinations"
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-23T20:04:00Z",
+        "kind": "retailer_page",
+        "text": "Accepts sealed packs, boxes and cases.",
+        "text_he": "מקבלת חבילות, קופסאות וקרטונים אטומים.",
+        "quote": "sealed packs, boxes and cases"
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-23T20:04:00Z",
+        "kind": "retailer_page",
+        "text": "Outgoing shipments carry a $3 processing fee plus postage.",
+        "text_he": "על כל משלוח יוצא יש דמי טיפול של 3 דולר, ומעליהם דמי המשלוח.",
+        "quote": null
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-23T20:04:00Z",
+        "kind": "retailer_page",
+        "text": "Insurance costs $1.50 per $100 of coverage. FedEx cover is limited to $5,000 on the standard plan.",
+        "text_he": "ביטוח עולה 1.50 דולר לכל 100 דולר כיסוי. ב-FedEx הכיסוי מוגבל ל-5,000 דולר בתוכנית הרגילה.",
+        "quote": "$1.50 per $100 of coverage"
+      }
+    ],
+    "restrictions": [
+      {
+        "url": "https://www.shipmycards.com/services/shipping-addresses-instructions/",
+        "checked_at": "2026-12-23T19:10:35Z",
+        "kind": "retailer_page",
+        "text": "Tracking devices such as AirTags are not permitted in incoming shipments.",
+        "text_he": "אסור לכלול במשלוחים נכנסים מכשירי מעקב כמו AirTag.",
+        "quote": "Tracking devices such as Apple AirTags are not permitted in incoming shipments."
+      },
+      {
+        "url": "https://www.shipmycards.com/services/shipping-addresses-instructions/",
+        "checked_at": "2026-12-23T19:10:35Z",
+        "kind": "retailer_page",
+        "text": "Contact ShipMyCards before sending unusual, oversized or heavy items.",
+        "text_he": "יש לפנות ל-ShipMyCards לפני שליחת פריטים חריגים, גדולים או כבדים.",
+        "quote": null
+      }
+    ],
+    "verified_at": "2026-12-23T20:04:00Z"
+  }
+]
