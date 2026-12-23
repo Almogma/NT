@@ -1,6 +1,6 @@
 import { offerTitle } from "../cards";
 import { stepLine } from "../charts";
-import { productById, supplierById } from "../data";
+import { offers, productById, supplierById } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { t } from "../i18n";
@@ -33,11 +33,12 @@ export function historyOf(fits: (h: History) => boolean): Html {
     const name = `${offerTitle(p, h.unit)}, ${s.name}`;
     const readings = over.points.flatMap((x) => (x.amount === null ? [] : [{ at: x.at, value: x.amount }]));
     const percents = over.points.flatMap((x) => (x.percent === null ? [] : [{ at: x.at, value: x.percent }]));
+    const read = offers.find((o) => o.supplier === h.supplier && o.product === h.product && o.unit === h.unit)?.checked_at ?? null;
     const show = (value: number) => formatMoney(value, currency);
     return section(name, html`<p class="tags">${flag(s.country)} ${language(p.language)} ${premiumBadge(now)}</p>
       ${readings.length > 1
-        ? html`${stepLine(readings, show, name, over.msrp === null ? null : { steps: over.msrp_line, label: t(official.at(-1)?.reference.basis === "calculated" ? "msrp.line.calculated" : "msrp.line", { price: show(over.msrp) }) })}
-            ${percents.length > 1 && html`<h3>${t("msrp.history.percent")}</h3>${stepLine(percents, (v) => `${v > 0 ? "+" : ""}${Math.round(v)}%`, t("msrp.history.percent"), { steps: [{ from: null, amount: 0 }], label: t("msrp.at") })}`}
+        ? html`${stepLine(readings, show, name, over.msrp === null ? null : { steps: over.msrp_line, label: t(official.at(-1)?.reference.basis === "calculated" ? "msrp.line.calculated" : "msrp.line", { price: show(over.msrp) }) }, read)}
+            ${percents.length > 1 && html`<h3>${t("msrp.history.percent")}</h3>${stepLine(percents, (v) => `${v > 0 ? "+" : ""}${Math.round(v)}%`, t("msrp.history.percent"), { steps: [{ from: null, amount: 0 }], label: t("msrp.at") }, read)}`}
             <dl class="facts big">
               <div><dt>${t("msrp.lowest")}</dt><dd>${show(over.lowest!)}</dd></div>
               <div><dt>${t("msrp.average")}</dt><dd>${show(over.average!)}</dd></div>

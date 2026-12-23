@@ -12,7 +12,7 @@ export const TOPICS = ["new", "cheaper", "dearer", "stock", "closed", "trust", "
 export type Topic = (typeof TOPICS)[number];
 export const TOPIC_ICON: Record<Topic, Icon> = { new: "sparkle", cheaper: "down", dearer: "up", stock: "box", closed: "cross", trust: "shield", shipping: "plane", policy: "card", official: "tag", other: "note" };
 
-export type News = { at: string; topic: Topic; importance: Importance; mine: boolean } & (
+export type News = { at: string; topic: Topic; importance: Importance; mine: boolean; supplier: string | null; product: string | null } & (
   | { published: Published; seen?: never }
   | { seen: Seen; published?: never }
 );
@@ -81,7 +81,7 @@ function fromSeen(c: Seen): News {
   const product = offer ? second : c.kind.startsWith("product") || c.kind === "date_changed" ? first! : null;
   const topic = SEEN[c.kind];
   const mine = concernsMe(supplier, product);
-  return { at: c.seenAt, topic, mine, importance: mine ? raise(USUAL[topic]) : USUAL[topic], seen: c };
+  return { at: c.seenAt, topic, mine, supplier, product: product ?? null, importance: mine ? raise(USUAL[topic]) : USUAL[topic], seen: c };
 }
 
 /** Two notes of one change, from the monitoring and from this browser, are told once. */
@@ -99,7 +99,7 @@ export function allNews(): News[] {
       const topic = topicOf(p);
       const mine = concernsMe(p.supplier, p.product);
       const level = p.importance ?? USUAL[topic];
-      return { at: p.at, topic, mine, importance: mine ? raise(level) : level, published: p };
+      return { at: p.at, topic, mine, supplier: p.supplier, product: p.product, importance: mine ? raise(level) : level, published: p };
     }),
     ...changes.filter((c) => !published.some((p) => sameThing(c, p))).map(fromSeen),
   ].toSorted((a, b) => b.at.localeCompare(a.at));
@@ -112,5 +112,8 @@ export function startOf(period: Period): string {
   if (period === "today") return new Date(`${today()}T00:00:00`).toISOString();
   return new Date(Date.now() - Number(period) * 86_400_000).toISOString();
 }
-export const newsSince = (period: Period): News[] => allNews().filter((n) => n.at >= startOf(period));
+export function newsSince(period: Period | "all"): News[] {
+  const start = period === "all" ? "" : startOf(period);
+  return allNews().filter((n) => n.at >= start);
+}
 export const periodName = (period: Period): string => t(`news.period.${period}`);

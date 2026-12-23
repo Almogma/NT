@@ -168,7 +168,8 @@ export interface AgentRun {
   records_updated: number;
   duplicates_prevented: number;
   /** Empty for runs from before they were counted. */
-  workers: Worker[];
+  /** Missing in a copy published before runs listed them. */
+  workers?: Worker[];
   /** Research only: whether its changes reached the site. */
   published: boolean | null;
   note: Bilingual | null;
@@ -260,7 +261,8 @@ export interface Change {
   url: string;
   supplier: string | null;
   product: string | null;
-  method: "monitoring" | "research" | "calculation";
+  /** Missing in a copy published before changes said how they were found, which a browser may still hold. */
+  method?: "monitoring" | "research" | "calculation";
   evidence: Verification | null;
   /** What it means to anyone. Raise it for records the user follows. */
   importance: Importance;

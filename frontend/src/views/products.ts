@@ -6,13 +6,16 @@ import { html, type Html } from "../html";
 import { pick, t, tn, tr } from "../i18n";
 import { icon } from "../icons";
 import { live } from "../live";
+import { needFreshness, recordsOf } from "../lifecycle";
+import { freshSection } from "./fresh";
 import { historyOf } from "./history";
+import { historySection } from "./news";
 import { countOf, countryName, flag, kindName, language, languageName, seal } from "../labels";
 import { formatAbout } from "../money";
 import { byPrice, displayCurrency, toLead } from "../offers";
 import { bestPremium, officialPrice, officialTable, premiumBadge } from "../premiums";
 import { allPosts } from "../finds";
-import { empty, followButton, header, layoutOf, link, outside, resultBar, saveListButton, section, select, sourceLink, tabs, type View } from "../view";
+import { empty, followButton, header, layoutOf, link, outside, params as current, resultBar, saveListButton, section, select, sourceLink, tabs, type View } from "../view";
 
 /** The same product in the other language shares an id apart from its ending. */
 const family = (p: Product): string => p.id.replace(/-(en|ja)$/, "");
@@ -94,6 +97,8 @@ function detail(p: Product, params: URLSearchParams): Html {
     ${section(t("msrp.official.title"), officialTable([p]), { text: t("msrp.tab"), hash: `#/prices?tab=msrp&product=${p.id}` })}
     ${section(t("product.listings.title"), leads.length ? html`<ul class="leads">${leads.map((l) => leadCard(l))}</ul>` : html`<p class="quiet">${t("product.nolistings")}</p>`, leads.length ? { text: t("nav.prices"), hash: `#/prices?product=${p.id}` } : null)}
     ${live.history.some((h) => h.product === p.id) && section(t("supplier.history"), historyOf((h) => h.product === p.id))}
+    ${historySection({ product: p.id })}
+    ${freshSection(recordsOf(["product", "msrp"], p.id))}
     ${section(t("product.editions"), html`${!other && html`<p class="quiet">${t("product.edition.none", { language: languageName(missing) })}</p>`}${compareTable([edition(p, "en"), edition(p, "ja")])}`)}
     ${about.length > 0 && section(t("product.posts"), html`<ul class="claims">${about.map((post) => html`<li>${pick(post.summary)} ${post.url && sourceLink(post)}</li>`)}</ul>`)}
     ${dates.length > 0 && section(t("product.dates"), html`<ul class="claims">${dates.map((e) => html`<li>${tr(e.title)}, ${formatRange(e.start, e.end)} ${sourceLink(e.source)}</li>`)}</ul>`)}
@@ -169,5 +174,8 @@ export const productsView: View = {
             : layoutOf("products") === "table" ? table(ordered) : html`<div class="products">${ordered.map(productCard)}</div>`}
       <p class="fine">${t("art.note")}.</p>
     `;
+  },
+  mount(root) {
+    if (current().has("id")) needFreshness(root);
   },
 };

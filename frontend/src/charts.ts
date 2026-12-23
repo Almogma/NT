@@ -38,10 +38,11 @@ export function ticks(low: number, high: number, count = 4): number[] {
  * A shop's price over time. A price holds until the next reading, so the line moves in steps.
  * The dashed line is a fixed level to compare with, such as the official price.
  */
-export function stepLine(points: Reading[], format: (value: number) => string, name: string, level: { steps: { from: string | null; amount: number }[]; label: string } | null = null): Html {
+export function stepLine(points: Reading[], format: (value: number) => string, name: string, level: { steps: { from: string | null; amount: number }[]; label: string } | null = null, until: string | null = null): Html {
   const [W, H, left, bottom] = [640, 220, 64, 28];
   const times = points.map((p) => Date.parse(p.at));
-  const [from, to] = [times[0]!, times.at(-1)!];
+  // The last value stands until the last time it was read.
+  const [from, to] = [times[0]!, Math.max(times.at(-1)!, until ? Date.parse(until) : 0)];
   const values = [...points.map((p) => p.value), ...(level?.steps.map((s) => s.amount) ?? [])];
   const [least, most] = [Math.min(...values), Math.max(...values)];
   const pad = Math.max((most - least) * 0.15, Math.abs(most) * 0.03);
@@ -58,9 +59,9 @@ export function stepLine(points: Reading[], format: (value: number) => string, n
   // Time runs left to right in both languages, as on every price chart.
   return html`<div class="chart-scroll" tabindex="0" role="region" aria-label="${name}"><svg class="line-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}" direction="ltr">
     ${axis.map((v) => html`<path class="grid" d="M${left} ${y(v)}H${W - 20}" /><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${format(v)}</text>`)}
-    <text x="${left}" y="${H - 6}">${formatShortDate(points[0]!.at)}</text><text x="${W - 20}" y="${H - 6}" text-anchor="end">${formatShortDate(points.at(-1)!.at)}</text>
+    <text x="${left}" y="${H - 6}">${formatShortDate(points[0]!.at)}</text><text x="${W - 20}" y="${H - 6}" text-anchor="end">${formatShortDate(new Date(to).toISOString())}</text>
     ${level && html`<path class="level" d="${standard}H${W - 20}" /><text x="${W - 20}" y="${y(level.steps.at(-1)!.amount) - 6}" text-anchor="end">${level.label}</text>`}
-    <path class="line" d="${line}" />
+    <path class="line" d="${line}H${x(to)}" />
     ${points.map((p, i) => html`<g class="point"><title>${formatDate(p.at)}: ${format(p.value)}</title><circle class="hit" cx="${x(times[i]!)}" cy="${y(p.value)}" r="14" /><circle cx="${x(times[i]!)}" cy="${y(p.value)}" r="4.5" /></g>`)}
   </svg></div>`;
 }

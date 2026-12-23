@@ -2,13 +2,13 @@ import { readFileSync } from "node:fs";
 import { expect, test as base, type Page } from "@playwright/test";
 
 export const NOW = "2026-12-24T09:00:00Z";
-export const PAGES = ["command", "hunter", "opportunities", "feed", "reports", "calendar", "map", "products", "prices", "calculator", "suppliers", "crm", "watchlist", "alerts", "agents", "sources", "settings"];
+export const PAGES = ["command", "changes", "hunter", "opportunities", "feed", "reports", "calendar", "map", "products", "prices", "calculator", "suppliers", "crm", "watchlist", "alerts", "agents", "sources", "settings"];
 /** Pages one step further in. */
 export const INNER = [
   "products?id=nt-01-en", "products?id=pcc-00-ja", "products?view=compare", "products?view=timeline", "suppliers?id=nosolomerch", "suppliers?report=jumpichiban", "suppliers?report=gts", "suppliers?sort=trust", "suppliers?compare=nosolomerch,tcghaven",
   "prices?tab=countries", "prices?tab=editions", "prices?tab=msrp", "prices?tab=official", "prices?tab=history", "calendar?view=list", "calendar?view=timeline",
   "map?tab=forwarders", "map?country=ES", "feed?tab=channels", "feed?country=SG&when=30", "map?layer=israel", "hunter?mine=1", "alerts?tab=channels", "alerts?tab=history", "sources?tab=quality", "sources?tab=backlog", "sources?tab=platforms",
-  "opportunities?view=check", "opportunities?view=expired", "agents?tab=history", "agents?tab=changes", "agents?tab=settings",
+  "opportunities?view=check", "opportunities?view=expired", "agents?tab=history", "agents?tab=coverage", "changes?since=30", "reports?week=2026-W52", "agents?tab=changes", "agents?tab=settings",
 ];
 
 const sample = (name: string) => JSON.parse(readFileSync(new URL(`../src/samples/${name}.json`, import.meta.url), "utf8"));
@@ -18,7 +18,7 @@ export const pass = sample("live");
 /** What the agents publish. Samples, so they are used here and never on the site. */
 export const agentFiles: Record<string, unknown> = {
   "opportunities.json": sample("opportunities"), "runs.json": sample("runs"), "changes.json": sample("changes"),
-  "trust.json": sample("trust"), "reports/index.json": sample("report_index"), [`reports/${sample("report").date}.json`]: sample("report"),
+  "trust.json": sample("trust"), "freshness.json": sample("freshness"), "reports/index.json": { ...sample("report_index"), weekly: [{ week: sample("weekly").week, since: sample("weekly").since, generated_at: sample("weekly").generated_at }] }, [`reports/weekly-${sample("weekly").week}.json`]: sample("weekly"), [`reports/${sample("report").date}.json`]: sample("report"),
 };
 
 /** Every test runs on a fixed day with fixed exchange rates and no live readings, and fails on any page error. */

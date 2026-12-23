@@ -1,6 +1,6 @@
 import settingsFile from "../../../data/agent.json";
 import {
-  AGENTS, FACTORS, MONITOR_URL, RESEARCH_URL, SETTINGS_EDIT_URL, SOURCE_KINDS, TOPICS, agentHealth, settingsProblems, settingsText, total,
+  AGENTS, FACTORS, WORKERS, MONITOR_URL, RESEARCH_URL, SETTINGS_EDIT_URL, SOURCE_KINDS, TOPICS, agentHealth, settingsProblems, settingsText, total,
   type AgentId, type AgentInfo, type AgentRun, type AgentSettings, type FactorId,
 } from "../agent";
 import { copy } from "../actions";
@@ -10,10 +10,12 @@ import { formatNumber, pick, t, tn } from "../i18n";
 import { icon } from "../icons";
 import { countryName, languageName } from "../labels";
 import { changeLog } from "./changes";
+import { coverage } from "./coverage";
 import { opportunityName } from "./opportunities";
+import { needFreshness } from "../lifecycle";
 import { research } from "../research";
 import { load, save } from "../store";
-import { empty, header, kept, link, outside, rerender, section, tabs, type View } from "../view";
+import { empty, header, kept, link, outside, params as current, rerender, section, tabs, type View } from "../view";
 
 const saved = settingsFile as AgentSettings;
 const URLS: Record<AgentId, string> = { monitor: MONITOR_URL, research: RESEARCH_URL };
@@ -54,9 +56,23 @@ function agentCard(info: AgentInfo, runs: AgentRun[]): Html {
   </li>`;
 }
 
+const DONE = ["verified", "new", "updated", "unchanged", "failed", "skipped"] as const;
+/** What each part did in the last run that had work for it. */
+function workers(runs: AgentRun[]): Html {
+  return section(t("worker.title"), html`<p class="muted">${t("worker.lead")}</p><ul class="workers">${WORKERS.map((id) => {
+    const run = runs.find((r) => r.workers?.some((w) => w.id === id));
+    const work = run?.workers?.find((w) => w.id === id);
+    return html`<li class="worker ${!work && "worker-idle"}"><h3>${t(`worker.${id}`)}</h3>
+      ${run && work ? html`<p class="worker-count"><strong>${formatNumber(work.checked)}</strong> ${t("worker.checked")}</p>
+        <p class="tags">${DONE.filter((k) => work[k] > 0).map((k) => html`<span class="tag ${k === "failed" && "tag-bad"}">${t(`worker.${k}`)}: ${formatNumber(work[k])}</span>`)}</p>
+        <p class="fine">${t(`agent.${run.agent}`)}. ${t("worker.last", { when: ago(run.finished_at) })}${work.seconds !== null && work.seconds >= 1 && `, ${tn("agent.seconds", Math.round(work.seconds))}`}</p>` : html`<p class="fine">${t("worker.never")}</p>`}</li>`;
+  })}</ul><p class="fine">${t("worker.cost")}</p>`, { text: t("cover.title"), hash: "#/agents?tab=coverage" });
+}
+
 function overview(): Html {
   const file = research.runs!;
   return html`<ul class="agents">${file.agents.map((a) => agentCard(a, file.runs))}</ul>
+    ${workers(file.runs)}
     ${section(t("agent.where"), html`<p>${t("agent.where.text")}</p><p>${t("agent.where.missing")} <a href="#/sources?tab=methods">${t("sources.tab.methods")}</a></p>`)}`;
 }
 
@@ -77,7 +93,7 @@ function history(params: URLSearchParams): Html {
 
 const changeTab = (): Html => {
   const items = research.changes?.items ?? [];
-  return items.length ? html`<p class="muted">${t("agent.changes.lead")}</p>${changeLog(items.slice(0, 100))}` : html`<p class="quiet">${t("agent.changes.none")}</p>`;
+  return items.length ? html`<p class="muted">${t("agent.changes.lead")}</p>${changeLog(items.slice(0, 100))}<p><a class="button" href="#/changes?since=30">${t("nav.changes")}</a></p>` : html`<p class="quiet">${t("agent.changes.none")}</p>`;
 };
 
 // ---------- Settings ----------
@@ -164,11 +180,12 @@ export const agentsView: View = {
     const waiting = (): Html => empty(t(!research.loaded ? "agent.loading" : research.failed ? "agent.failed" : "agent.none"), { text: t("agent.control"), hash: MONITOR_URL });
     return html`
       ${header(t("nav.agents"), t("agent.lead"))}
-      ${tabs(t("agent.tabs"), [view("", t("agent.tab.overview")), view("history", t("agent.tab.history")), view("changes", t("agent.tab.changes")), view("settings", t("agent.tab.settings"))])}
-      ${tab === "settings" ? settings() : tab === "changes" ? changeTab() : !research.runs ? waiting() : tab === "history" ? history(params) : overview()}
+      ${tabs(t("agent.tabs"), [view("", t("agent.tab.overview")), view("coverage", t("cover.title")), view("history", t("agent.tab.history")), view("changes", t("agent.tab.changes")), view("settings", t("agent.tab.settings"))])}
+      ${tab === "coverage" ? coverage(params) : tab === "settings" ? settings() : tab === "changes" ? changeTab() : !research.runs ? waiting() : tab === "history" ? history(params) : overview()}
     `;
   },
   mount(root) {
+    if (current().get("tab") === "coverage") needFreshness(root);
     const form = root.querySelector<HTMLFormElement>(".agent-settings");
     if (!form) return;
     form.addEventListener("input", () => {

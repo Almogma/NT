@@ -178,9 +178,9 @@ export const command: View = {
       <h2 class="group-title">${t("home.today")}</h2>
       <div class="tiles">
         ${tile("sparkle", t("home.new"), got((n) => n.topic === "new" && (n.published ? n.published.record === "opportunity" : n.seen.kind === "offer_new")), "#/opportunities")}
-        ${tile("down", t("home.drops"), got((n) => n.topic === "cheaper"), "#/command?since=1")}
+        ${tile("down", t("home.drops"), got((n) => n.topic === "cheaper"), "#/changes?since=1&topic=cheaper")}
         ${tile("store", t("home.stores"), got((n) => (n.published ? n.published.record === "supplier" && (n.published.field === "added" || n.published.field === "status") : n.seen.kind === "supplier_new")), "#/suppliers?sort=trust")}
-        ${tile("box", t("home.restocks"), got((n) => n.topic === "stock"), "#/command?since=1")}
+        ${tile("box", t("home.restocks"), got((n) => n.topic === "stock"), "#/changes?since=1&topic=stock")}
         ${tile("clock", t("home.deadlines"), closing, "#/calendar?view=list")}
       </div>
 
@@ -191,7 +191,7 @@ export const command: View = {
         <p class="fine">${t("command.best.fine")} ${!rates() && `${t("price.norates")}.`}</p>`, { text: t("command.best.all"), hash: "#/hunter" }, "open-block")}
 
       <div class="split">
-        ${section("changes", t("command.changes"), newsBlock(params), { text: t("command.changes.all"), hash: "#/agents?tab=changes" }, "since")}
+        ${section("changes", t("command.changes"), newsBlock(params), { text: t("command.changes.all"), hash: "#/changes" }, "since")}
         <div>
           ${report && section("report", t("command.report"), html`<p><a href="#/reports?date=${report.date}"><b>${t("report.title", { date: formatDate(report.date) })}</b></a></p>
             ${reported.length ? html`<ul class="plain">${reported.slice(0, 5).map((s) => html`<li>${t(`report.${s}`)} <b>${formatNumber(report.counts[s])}</b></li>`)}</ul>` : html`<p class="quiet">${t("report.quiet")}</p>`}`, { text: t("report.archive"), hash: "#/reports" })}

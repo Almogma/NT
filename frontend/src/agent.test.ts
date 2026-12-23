@@ -84,7 +84,7 @@ it("knows every agent, report section and changed field of the samples", () => {
   const changes = (changesSample as Changes).items;
   expect(changes.length).toBeGreaterThan(0);
   expect(changes.filter((c) => !CHANGE_FIELDS.includes(c.field) || !IMPORTANCES.includes(c.importance))).toEqual([]);
-  const workers = (runsSample as Runs).runs.flatMap((r) => r.workers);
+  const workers = (runsSample as Runs).runs.flatMap((r) => r.workers ?? []);
   expect(workers.length).toBeGreaterThan(0);
   expect(workers.filter((w) => !WORKERS.includes(w.id))).toEqual([]);
   const fresh = freshnessSample as Freshness;

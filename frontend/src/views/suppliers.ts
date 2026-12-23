@@ -2,6 +2,11 @@ import { leadCard, place, reviewLine, storeCard, storeSigns, supplierHead } from
 import { forwarders, offers, supplierById, suppliers, type Claim, type Supplier } from "../data";
 import { credibilityOf } from "../credibility";
 import { ago, formatDate, formatStamp } from "../dates";
+import { needFreshness, recordsOf } from "../lifecycle";
+import { freshSection } from "./fresh";
+import { historySection } from "./news";
+import { trustFlags } from "./trust";
+import { openWatch } from "../watchform";
 import { html, type Html } from "../html";
 import { list, own, pick, t, term } from "../i18n";
 import { icon, platformIcon } from "../icons";
@@ -144,6 +149,7 @@ function profile(s: Supplier): Html {
           <a class="button" href="#/alerts?supplier=${s.id}">${icon("bell")}${t("do.alert")}</a>
           <a class="button" href="#/suppliers?compare=${s.id}">${icon("scale")}${t("do.compare")}</a>
           ${followButton("supplier", s.id, s.name)}
+          <button type="button" data-watch="${s.id}">${icon("sliders")}${t("watch.settings")}</button>
         </div>
       </div>
       <dl class="facts big">
@@ -161,6 +167,9 @@ function profile(s: Supplier): Html {
     ${relation(s)}
     ${leads.length > 0 && section(t("supplier.listings"), html`<ul class="leads">${leads.map((l) => leadCard(l))}</ul>`)}
     ${live.history.some((h) => h.supplier === s.id) && section(t("supplier.history"), historyOf((h) => h.supplier === s.id))}
+    ${historySection({ supplier: s.id })}
+    ${trustFlags(s.id)}
+    ${freshSection(recordsOf("supplier", s.id))}
     <div class="split even">
       <div>
         ${section(t("supplier.known"), claimList(s.claims))}
@@ -278,8 +287,10 @@ export const suppliersView: View = {
     `;
   },
   mount(root) {
+    if (current().has("id")) needFreshness(root);
     root.addEventListener("click", (event) => {
       const button = (event.target as Element).closest<HTMLButtonElement>("button");
+      if (button?.dataset.watch) openWatch(button.dataset.watch);
       if (button?.dataset.compare) {
         const id = button.dataset.compare;
         const now = chosen(current());

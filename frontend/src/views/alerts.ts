@@ -1,3 +1,7 @@
+import { followed } from "../mine";
+import { newsSince } from "../news";
+import { wanted } from "../watches";
+import { newsCard } from "./news";
 import { copy } from "../actions";
 import { changes } from "../activity";
 import { changeRow } from "../cards";
@@ -97,8 +101,11 @@ const channelsTab = (): Html => html`
 `;
 
 function history(): Html {
+  const mine = newsSince("30").filter(wanted).slice(0, 30).map(newsCard).filter((c) => c !== null);
+  const follows = followed("supplier").length + followed("product").length + followed("country").length > 0;
   const rows = changes.slice(0, 100).map((c) => changeRow(c)).filter((c) => c !== null);
   return html`
+    ${section(t("alerts.mine"), mine.length ? html`<ul class="news-cards">${mine}</ul>` : html`<p class="quiet">${t(follows ? "alerts.mine.none" : "alerts.mine.follow")}</p>`, { text: t("nav.changes"), hash: "#/changes?since=30&mine=1" }, "open-block")}
     ${section(t("command.changes"), html`<p class="muted">${t("alerts.history.lead")}</p>${rows.length ? html`<ul class="changes">${rows}</ul>` : html`<p class="quiet">${t("alerts.history.none")}</p>`}`)}
     ${live.feed.length > 0 && section(t("alerts.history.found"), html`<ul class="changes">${live.feed.slice(0, 50).map((i) => html`<li class="change"><span class="change-art">${icon("bell")}</span><div><b>${term("item", i.kind)}</b>${outside(i.url, pick(i.title))}</div><time>${formatStamp(i.discovered_at)}</time></li>`)}</ul>`)}
   `;

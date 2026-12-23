@@ -19,11 +19,13 @@ function value(field: Change["field"], raw: string | null): string {
 const side = (field: Change["field"], raw: string | null, hebrew?: string | null) =>
   value(field, (lang() === "he" && hebrew) || raw);
 
+export const sides = (c: Pick<Change, "field" | "before" | "after"> & Partial<Change>): { before: string; after: string } =>
+  ({ before: side(c.field, c.before, c.before_he), after: side(c.field, c.after, c.after_he) });
 export const changeText = (c: Pick<Change, "field" | "before" | "after"> & Partial<Change>): string =>
   c.field === "flag" ? `${t("log.field.flag")}: ${value("flag", c.after)}` :
   c.field === "added" || c.field === "removed"
     ? t(`log.field.${c.field}`)
-    : `${t(`log.field.${c.field}`)}: ${t("change.fromto", { before: side(c.field, c.before, c.before_he), after: side(c.field, c.after, c.after_he) })}`;
+    : `${t(`log.field.${c.field}`)}: ${t("change.fromto", sides(c))}`;
 
 export const changeLog = (items: Change[]): Html => html`<ul class="claims">${items.map((c) => html`<li>
   <b>${c.url ? outside(c.url, pick(c.title)) : pick(c.title)}</b> <time class="muted">${formatStamp(c.at)}</time>

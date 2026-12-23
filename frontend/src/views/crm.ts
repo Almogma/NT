@@ -28,6 +28,7 @@ function card(d: Deal): Html {
   return html`<li class="deal">
     <a class="deal-name" href="${link("crm", current(), { id: d.id })}">${flag(supplierById.get(d.supplier ?? "")?.country ?? null)} ${d.supplierName}</a>
     <p>${d.quantity !== null && `${formatNumber(d.quantity)} × `}${offerTitle(product, d.unit)} ${language(product.language)}</p>
+    ${d.allocated !== null && d.quantity !== null && d.quantity > 0 && html`<p class="muted small-text">${t("crm.allocated")}: ${formatNumber(d.allocated)} / ${formatNumber(d.quantity)}</p><span class="meter" aria-hidden="true"><i style="width:${Math.min(100, Math.round((100 * d.allocated) / d.quantity))}%"></i></span>`}
     ${d.allocated !== null && d.quantity !== null && d.allocated < d.quantity && html`<p class="warn">${t("crm.short", { got: formatNumber(d.allocated), asked: formatNumber(d.quantity) })}</p>`}
     ${total !== null && html`<p class="muted">${t("crm.total")} ${amount(total, d)}${due !== null && due > 0 && html`, ${t("crm.due")} <b>${amount(due, d)}</b>`}</p>`}
     <div class="deal-foot">${reminder(d)}${next && html`<button type="button" class="small" data-advance="${d.id}" aria-label="${t("crm.stage.next", { name: d.supplierName, stage: t(`stage.${next}`) })}">${t(`stage.${next}`)}<span class="arrow"></span></button>`}</div>
