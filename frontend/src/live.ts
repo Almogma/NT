@@ -2,6 +2,7 @@ import { fetchLive, pulse, type CloudChannel, type CloudHistory, type CloudOffer
 import { offers, type Money, type OfferState } from "./data";
 import { ago } from "./dates";
 import { t, tn } from "./i18n";
+import { applyOfficialReadings } from "./msrp";
 
 export interface SourceHealth {
   watch: string;
@@ -25,6 +26,10 @@ export interface FeedItem {
   unit: string | null;
   country: string | null;
   price: Money | null;
+  /** Percent above Bandai's price. On a new official price: that of the cheapest open listing. */
+  premium: number | null;
+  previous_premium: number | null;
+  wholesale: boolean;
 }
 export interface History {
   supplier: string;
@@ -103,7 +108,7 @@ async function refreshLocal(): Promise<FeedItem[]> {
     get<LocalItem[]>("feed?limit=100"),
     get<CloudOffer[]>("offers"),
   ]);
-  const news = takeFeed(items.map((i) => ({ ...i, id: String(i.id), title: { en: i.title, he: i.title }, product: null, supplier: null, unit: null, country: null, price: null })));
+  const news = takeFeed(items.map((i) => ({ ...i, id: String(i.id), title: { en: i.title, he: i.title }, product: null, supplier: null, unit: null, country: null, price: null, premium: null, previous_premium: null, wholesale: false })));
   Object.assign(live, { connected: true, from: "local", worker: status.worker, trusted: status.worker === "running", sources: status.sources });
   applyReadings(current);
   return news;
@@ -112,7 +117,9 @@ async function refreshLocal(): Promise<FeedItem[]> {
 async function refreshCloud(): Promise<FeedItem[]> {
   const pass = await fetchLive();
   if (!pass) return []; // Nothing published yet.
-  const news = takeFeed(pass.feed.map((i) => ({ ...i, summary: null, discovered_at: i.found_at, price: money(i.price_minor, i.currency) })));
+  const news = takeFeed(pass.feed.map((i) => ({ ...i, summary: null, discovered_at: i.found_at, price: money(i.price_minor, i.currency),
+    // Absent from items found before official prices were followed.
+    premium: i.premium ?? null, previous_premium: i.previous_premium ?? null, wholesale: i.wholesale ?? false })));
   const worker = pulse(pass);
   Object.assign(live, {
     connected: true, from: "cloud", worker, trusted: worker === "running", ranAt: pass.ran_at, everyMinutes: pass.every_minutes,
@@ -120,6 +127,7 @@ async function refreshCloud(): Promise<FeedItem[]> {
     history: pass.history.map((h: CloudHistory): History => ({ ...h, points: h.points.map((p) => ({ at: p.at, state: p.state, price: money(p.price_minor, p.currency) })) })),
   });
   applyReadings(pass.offers);
+  applyOfficialReadings(pass.msrp);
   return news;
 }
 

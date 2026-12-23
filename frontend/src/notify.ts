@@ -2,6 +2,7 @@
 import { lang } from "./i18n";
 import type { FeedItem } from "./live";
 import { convert } from "./money";
+import { BANDS, withinPremium } from "./msrp";
 import { defaultSettings, type NotifySettings, type Rule } from "./rules";
 import { load, save } from "./store";
 
@@ -15,6 +16,12 @@ export function fits(item: FeedItem, rule: Rule): boolean {
     [rule.countries, item.country], [rule.languages, item.language], [rule.units, item.unit],
   ];
   if (filters.some(([allowed, value]) => allowed.length > 0 && (value === null || !allowed.includes(value)))) return false;
+  if (rule.wholesale && !item.wholesale) return false;
+  if (rule.max_premium != null && !withinPremium(item.premium, rule.max_premium, BANDS.at)) return false;
+  if (rule.min_premium_drop != null) {
+    if (item.premium === null || item.previous_premium === null) return false;
+    if (item.previous_premium - item.premium < rule.min_premium_drop) return false;
+  }
   if (!rule.max_price) return true;
   if (!item.price) return false;
   const amount = convert(item.price, rule.max_price.currency);

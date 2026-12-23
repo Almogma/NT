@@ -46,6 +46,8 @@ export const feed = {
   "item.deadline": ["Date coming up", "תאריך מתקרב"],
   "item.new_supplier": ["New store", "חנות חדשה"],
   "item.israel_shipping": ["Ships to Israel", "שולחת לישראל"],
+  "item.msrp_published": ["Official price published", "פורסם מחיר רשמי"],
+  "item.msrp_changed": ["Official price changed", "המחיר הרשמי השתנה"],
   "item.source_problem": ["Source problem", "תקלה במקור"],
   "item.other": ["Update", "עדכון"],
 
