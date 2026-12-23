@@ -1,6 +1,7 @@
 import { AGENTS, REPORT_SECTIONS, agentHealth } from "../agent";
 import { officialPrices } from "../msrp";
 import { heroScene, productArt } from "../art";
+import { cover } from "../cover";
 import { eventRow, leadCard, productCard, storeCard } from "../cards";
 import { credibilityOf } from "../credibility";
 import { events, lastChecked, offers, productById, products, supplierById, suppliers, type CalendarEvent } from "../data";
@@ -160,16 +161,19 @@ export const command: View = {
     const stores = radar();
 
     return html`
-      <section class="hero">
-        ${heroScene()}
+      <section class="hero ${cover && "has-cover"}">
+        ${!cover && heroScene()}
         <div class="hero-text">
-          <p class="eyebrow">${t("command.eyebrow")}</p>
-          <h1 tabindex="-1">${t("command.headline")}</h1>
-          <div class="counts">${count(now, launch)}${count(now, launchJa)}</div>
-          <p class="hero-actions"><a class="button primary" href="#/products?id=${main.id}">${icon("cards")}${t("home.view")}</a><a class="button" href="#/alerts?product=${main.id}">${icon("bell")}${t("home.alert")}</a></p>
+          <div class="hero-head"><p class="eyebrow">${t("command.eyebrow")}</p>
+          <h1 tabindex="-1">${t("command.headline")}</h1></div>
+          <div class="hero-body"><div class="counts">${count(now, launch)}${count(now, launchJa)}</div>
+          <p class="hero-actions"><a class="button primary" href="#/products?id=${main.id}">${icon("cards")}${t("home.view")}</a><a class="button" href="#/alerts?product=${main.id}">${icon("bell")}${t("home.alert")}</a></p></div>
         </div>
-        <div class="hero-art" aria-hidden="true">${productArt(main, "booster_box")}${productArt(main)}</div>
+        ${cover
+          ? html`<img class="cover" src="${cover.src}" width="${cover.width}" height="${cover.height}" alt="${t("home.cover.alt")}" fetchpriority="high" />`
+          : html`<div class="hero-art" aria-hidden="true">${productArt(main, "booster_box")}${productArt(main)}</div>`}
       </section>
+      ${cover && html`<p class="cover-credit">${t("home.cover.credit")} <bdi lang="ja" dir="ltr">${cover.credit}</bdi></p>`}
       ${nextStep(now)}
       ${!hidden().includes("top") && hotZone()}
 

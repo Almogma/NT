@@ -29,5 +29,19 @@
     "burst_least": 20,
     "complaint_months": 3,
     "score_drop": 10
+  },
+  "listing": {
+    "score": 75,
+    "reviews": 25,
+    "rating": 4,
+    "recent_reviews": 5,
+    "risk_from": 3,
+    "domain_years": 2,
+    "research_days": 45,
+    "site_days": 3,
+    "domain_days": 30,
+    "site_hours": 20,
+    "sites_per_pass": 40,
+    "seconds_per_pass": 150
   }
 }

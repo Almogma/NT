@@ -12,6 +12,7 @@ Every supplier has a verification report at `#/suppliers?report=<id>`. The score
 | The same method in the browser | `frontend/src/credibility.ts` |
 | Cases both must agree on | `frontend/src/samples/credibility_cases.json` |
 | How scores and reviews change over time | `backend/ntintel/trust.py` |
+| Who may be shown as verified, and the website checks | `backend/ntintel/sites.py`, `frontend/src/sites.ts` |
 | The report, the badge and the weights form | `frontend/src/views/report.ts` |
 
 What the shop itself says about shipping, payments, terms and contacts stays in `data/suppliers.json` and counts too.
@@ -62,7 +63,31 @@ It also raises flags for a person to look at, with the limits in `watch` in `dat
 
 In a review theme, `cards` is true when the buyers write about card games and false when they write only about other goods. Leave it out when the page does not say.
 
+## Verified stores
+
+A score is not enough to be shown as a verified store. `sites.update()` applies one strict rule and writes `sites.json` to the `live-data` branch. The limits are `listing` in `data/scoring.json`. A store is listed only when all six hold:
+
+1. A credibility score of 75 or more.
+2. The company is confirmed by a business register or a site that republishes one. The store's own statement does not count.
+3. At least 25 independent reviews, 4 of 5 on average, some of them from the last year.
+4. No open risk of severity 3 or more, and no flag.
+5. It sells to regular customers.
+6. The website passed all seven safety checks:
+   - It is not on the phishing and malware lists of CERT Polska, Quad9 and Cloudflare. All three must answer.
+   - Its certificate is valid.
+   - The address is at least two years old, by the domain register or the Internet Archive.
+   - The address does not imitate a known brand or another store.
+   - An independent page names this very address.
+   - The review pages we read lately hold no report of fraud.
+   - It takes a payment method with buyer protection.
+
+What could not be checked is "not checked". It never counts as passed, and keeps the store off the page. The website checks are repeated about once a day. An answer is kept for three days when a source is silent, and then it lapses. A failed check is a suspicion with its source, not a verdict.
+
+Quad9 and Cloudflare are first asked about one good name and one test name that they block, because some networks answer in their place. OpenPhish is left out: its terms bar showing its data to others. No page of a store is opened for these checks, so they do not see a store that was taken over without being reported.
+
+`registration` with the direction `neutral` records a register entry that may belong to someone else. It does not count.
+
 ## Not covered yet
 
 - Google, Facebook, Instagram, Reddit, and closed Discord and Telegram groups. The report links to a search on each.
-- Company numbers in the Japanese and Australian registers. Both bar automated reading, so the report shows those numbers as the store's own statement.
+- Company numbers in the Australian register, which bars automated reading. Japanese numbers can be read in the government's gBizINFO, and EU VAT numbers in VIES.

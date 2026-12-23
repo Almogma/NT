@@ -1082,6 +1082,7 @@ def _rates_once(client: httpx.Client):
 
 
 def main() -> int:
+    from ntintel import sites
     from ntintel.review import review  # it builds on this module
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -1118,6 +1119,12 @@ def main() -> int:
         run.run()
         ratings = credibility_ratings(data, run.now)
         record = review(run, files, settings, ratings, report_now=env.get("REPORT_NOW") == "true")
+        try:
+            outside = sites.Outside(client)
+            files.sites = sites.update(files.sites, data, files.trust, outside, run.now)
+        except Exception:  # the pages were read already, and that must not be lost
+            log.exception("the store websites were not checked")
+            problems.append("The store websites were not checked in this pass.")
         files.runs.add(record.model_copy(update=run_log.identity(env)))
         files.runs.describe(settings, datetime.now(UTC))
         test = os.environ.get("TEST_NOTIFICATION") == "true"

@@ -33,7 +33,8 @@ from ntintel.dataset import (
 KEEP_ENTRIES = 100  # of one supplier
 METHOD = hashlib.sha256(
     json.dumps(
-        {k: v for k, v in RULES.items() if k not in ("recheck_days", "watch")}, sort_keys=True
+        {k: v for k, v in RULES.items() if k not in ("recheck_days", "watch", "listing")},
+        sort_keys=True,
     ).encode()
 ).hexdigest()[:12]
 COMPLAINTS = ("refund", "cancellation", "allocation", "preorder")

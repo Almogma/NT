@@ -18,7 +18,7 @@ export const pass = sample("live");
 /** What the agents publish. Samples, so they are used here and never on the site. */
 export const agentFiles: Record<string, unknown> = {
   "opportunities.json": sample("opportunities"), "runs.json": sample("runs"), "changes.json": sample("changes"),
-  "trust.json": sample("trust"), "freshness.json": sample("freshness"), "reports/index.json": { ...sample("report_index"), weekly: [{ week: sample("weekly").week, since: sample("weekly").since, generated_at: sample("weekly").generated_at }] }, [`reports/weekly-${sample("weekly").week}.json`]: sample("weekly"), [`reports/${sample("report").date}.json`]: sample("report"),
+  "trust.json": sample("trust"), "sites.json": sample("sites"), "freshness.json": sample("freshness"), "reports/index.json": { ...sample("report_index"), weekly: [{ week: sample("weekly").week, since: sample("weekly").since, generated_at: sample("weekly").generated_at }] }, [`reports/weekly-${sample("weekly").week}.json`]: sample("weekly"), [`reports/${sample("report").date}.json`]: sample("report"),
 };
 
 /** Every test runs on a fixed day with fixed exchange rates and no live readings, and fails on any page error. */
