@@ -8,8 +8,8 @@
     "every_minutes": 30,
     "offer": null,
     "terms_url": "https://www.bandai.co.jp/en/site/notice/",
-    "terms_checked_at": "2026-12-23T18:10:00Z",
-    "terms_note": "The card game site links to no terms of its own. Bandai's corporate terms allow personal use and say nothing about automated reading. Page text stays in your private database.",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. The public site shows only that a page changed, the product codes and the link, never the text.",
     "allowed": true,
     "status_reliable": true
   },
@@ -22,8 +22,8 @@
     "every_minutes": 30,
     "offer": null,
     "terms_url": "https://www.bandai.co.jp/en/site/notice/",
-    "terms_checked_at": "2026-12-23T18:10:00Z",
-    "terms_note": "The card game site links to no terms of its own. Bandai's corporate terms allow personal use and say nothing about automated reading. Page text stays in your private database.",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. The public site shows only that a page changed, the product codes and the link, never the text.",
     "allowed": true,
     "status_reliable": true
   },
@@ -36,8 +36,78 @@
     "every_minutes": 60,
     "offer": null,
     "terms_url": "https://www.bandai.co.jp/en/site/notice/",
-    "terms_checked_at": "2026-12-23T18:10:00Z",
-    "terms_note": "The card game site links to no terms of its own. Bandai's corporate terms allow personal use and say nothing about automated reading. Page text stays in your private database.",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. The public site shows only that a page changed, the product codes and the link, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "bandai-jp-news",
+    "name": "Bandai news (Japan)",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://www.naruto-cardgame.com/jp/news/article-list.php",
+    "every_minutes": 30,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. The public site shows only that a page changed, the product codes and the link, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "bandai-jp-products",
+    "name": "Bandai products (Japan)",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://www.naruto-cardgame.com/jp/products/",
+    "every_minutes": 30,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. The public site shows only that a page changed, the product codes and the link, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "bandai-asia-news",
+    "name": "Bandai news (Asia)",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://www.naruto-cardgame.com/asia-en/news/article-list.php",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. The public site shows only that a page changed, the product codes and the link, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "bandai-tc-news",
+    "name": "Bandai news (Hong Kong and Taiwan)",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://www.naruto-cardgame.com/asia-tc/news/article-list.php",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. The public site shows only that a page changed, the product codes and the link, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "bandai-asia-products",
+    "name": "Bandai products (Asia)",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://www.naruto-cardgame.com/asia-en/products/",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. The public site shows only that a page changed, the product codes and the link, never the text.",
     "allowed": true,
     "status_reliable": true
   },
@@ -60,6 +130,20 @@
     "status_reliable": true
   },
   {
+    "id": "list-nosolomerch",
+    "name": "NoSoloMerch, all listings",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://nosolomerch.com/334-naruto-card-game",
+    "every_minutes": 180,
+    "offer": null,
+    "terms_url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "Same shop and terms as its product page. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
     "id": "shop-turol",
     "name": "Turol Games",
     "kind": "retailer",
@@ -78,6 +162,20 @@
     "status_reliable": false
   },
   {
+    "id": "list-turol",
+    "name": "Turol Games, all listings",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://www.turolgames.com/en/748-naruto-tcg",
+    "every_minutes": 180,
+    "offer": null,
+    "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "Same shop and terms as its product page. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
     "id": "shop-fantasiacards",
     "name": "FantasiaCards",
     "kind": "retailer",
@@ -92,6 +190,20 @@
     "terms_url": "https://fantasiacards.de/policies/terms-of-service",
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "list-fantasiacards",
+    "name": "FantasiaCards, all listings",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://fantasiacards.de/en/collections/naruto",
+    "every_minutes": 180,
+    "offer": null,
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "Same shop and terms as its product page. Only the addresses of its Naruto Card Game products are kept.",
     "allowed": true,
     "status_reliable": true
   },
@@ -114,6 +226,20 @@
     "status_reliable": true
   },
   {
+    "id": "list-universe-tcg",
+    "name": "Universe TCG, all listings",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://www.universetcg.com/collections/naruto-card-game",
+    "every_minutes": 180,
+    "offer": null,
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "Same shop and terms as its product page. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
     "id": "shop-gameology",
     "name": "Gameology",
     "kind": "retailer",
@@ -126,10 +252,11 @@
       "unit": "booster_box"
     },
     "terms_url": "https://www.gameology.com.au/policies/terms-of-service",
-    "terms_checked_at": "2026-12-23T18:10:00Z",
-    "terms_note": "Terms allow storing content for personal use only and do not mention automated reading.",
+    "terms_checked_at": "2026-12-23T19:05:00Z",
+    "terms_note": "Terms allow storing content for personal use only and bar publishing it, so the public site does not follow this page. Only the copy on your own computer does.",
     "allowed": true,
-    "status_reliable": true
+    "status_reliable": true,
+    "publish": false
   },
   {
     "id": "shop-tcghaven",
