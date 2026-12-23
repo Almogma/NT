@@ -117,7 +117,10 @@ async function refreshLocal(): Promise<FeedItem[]> {
 async function refreshCloud(): Promise<FeedItem[]> {
   const pass = await fetchLive();
   if (!pass) return []; // Nothing published yet.
-  const news = takeFeed(pass.feed.map((i) => ({ ...i, summary: null, discovered_at: i.found_at, price: money(i.price_minor, i.currency),
+  const news = takeFeed(pass.feed
+    // Posts are shown from the site's own data, with more detail.
+    .filter((i) => i.kind !== "social_post")
+    .map((i) => ({ ...i, summary: null, discovered_at: i.found_at, price: money(i.price_minor, i.currency),
     // Absent from items found before official prices were followed.
     premium: i.premium ?? null, previous_premium: i.previous_premium ?? null, wholesale: i.wholesale ?? false })));
   const worker = pulse(pass);

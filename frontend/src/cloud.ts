@@ -58,6 +58,7 @@ export const ITEM_KINDS = [
   "israel_shipping",
   "msrp_published",
   "msrp_changed",
+  "social_post",
   "source_problem",
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
