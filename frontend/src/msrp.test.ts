@@ -3,7 +3,7 @@ import sample from "./samples/premium_cases.json";
 import { productById } from "./data";
 import type { Rates } from "./money";
 import {
-  applyOfficialReadings, badge, BANDS, byPremium, classify, equivalents, market, msrpRecords, premium, premiumByLanguage, premiumHistory,
+  applyOfficialReadings, badge, BANDS, byPremium, classify, equivalents, market, msrpRecords, msrpSteps, premium, premiumByLanguage, premiumHistory,
   reference, validBands, withinPremium, type MsrpRecord, type OfferLike, type OfficialReading, type Premium, type SellerOffer,
 } from "./msrp";
 
@@ -161,5 +161,28 @@ describe("a new official price", () => {
     applyOfficialReadings([reading(599, "2027-03-01"), reading(499, "2027-02-15")], own);
     const at = (day: string) => reference(box, "booster_pack", "global", { records: own, at: `${day}T12:00:00Z` })?.amount ?? null;
     expect([at("2027-01-01"), at("2027-02-10"), at("2027-03-02")]).toEqual([null, 4.99, 5.99]);
+  });
+
+  const past = (minor: number, day: string) => ({ ...reading(minor, day) });
+  it("keeps prices replaced while the page was closed, and gives the same result when applied again", () => {
+    const own = structuredClone(msrpRecords);
+    const latest = { ...reading(600, "2027-04-01"), history: [past(500, "2027-02-01"), past(550, "2027-03-01")] };
+    applyOfficialReadings([latest], own);
+    const once = structuredClone(own);
+    applyOfficialReadings([latest], own);
+    expect(own).toEqual(once);
+    expect(msrpSteps(box, "booster_box", "global", own).map((s) => [s.from?.slice(0, 10) ?? null, s.reference.amount])).toEqual([
+      [null, 120], ["2027-03-01", 132], ["2027-04-01", 144],
+    ]);
+  });
+
+  it("measures each moment against the price in force", () => {
+    const own = structuredClone(msrpRecords);
+    applyOfficialReadings([{ ...reading(600, "2027-04-01"), history: [past(500, "2027-02-01")] }], own);
+    const asked = [{ at: "2027-01-01T00:00:00Z", price_minor: 18000, currency: "USD" }];
+    const history = premiumHistory(asked, msrpSteps(box, "booster_box", "global", own), { table: rates, until: "2027-06-30T00:00:00Z" });
+    expect(history.points.map((p) => [p.at.slice(0, 10), p.amount, p.percent])).toEqual([["2027-01-01", 180, 50], ["2027-04-01", 180, 25]]);
+    expect(history.average_percent).toBeCloseTo(37.5, 6);
+    expect(history).toMatchObject({ msrp: 144, average: 180, msrp_line: [{ from: null, amount: 120 }, { from: "2027-04-01T00:00:00Z", amount: 144 }] });
   });
 });

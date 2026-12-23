@@ -5,14 +5,17 @@ so an alert and the badge on the site cannot disagree. No network and no databas
 """
 
 import re
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from datetime import UTC, datetime, time, timedelta
+from typing import Literal
 from urllib.parse import urljoin, urlsplit
 
+from pydantic import AwareDatetime, BaseModel, ConfigDict
 from selectolax.parser import HTMLParser
 
 from ntintel.connectors import ZERO_DECIMAL, Unreadable
-from ntintel.dataset import Dataset, Money, MsrpRecord, Product, Region
+from ntintel.dataset import Dataset, Money, MsrpRecord, PastPrice, Product, Region, Source
 
 AT = 0.5  # within this many percent counts as "at MSRP"
 JAPAN_TAX = 10  # Japan's standard consumption tax, which Bandai's yen prices state they include
@@ -89,10 +92,12 @@ def premium(
     rates: Mapping[str, float],
     *,
     tax_included: bool | None = None,
+    at: datetime | None = None,
 ) -> float | None:
     """Percent above MSRP, negative when below. None when it cannot be known.
 
     `rates` holds units of each currency for one shekel. A deposit is not a price.
+    `at` measures against the official price in force at that time instead of the current one.
     """
     item = next((p for p in data.products if p.id == product), None)
     if item is None or not unit or not price_minor or not currency:
@@ -100,8 +105,9 @@ def premium(
     home: Region = "japan" if item.language == "ja" else "global"
     # A Japanese edition has one official price wherever it is sold: Japan's.
     first = home if item.language == "ja" or not country else region_of(country)
+    records = data.msrp if at is None else records_at(data.msrp, at)
     order: list[Region] = [first, *(r for r in ("global", "asia", "japan") if r != first)]
-    found = next((f for r in order if (f := reference(data.msrp, item, unit, r))), None)
+    found = next((f for r in order if (f := reference(records, item, unit, r))), None)
     if found is None:
         return None
     amount = found.price.amount
@@ -226,3 +232,238 @@ def _unit(text: str, product: Product) -> str | None:
         return product.kind
     named = [unit for pattern, unit in UNITS if re.search(pattern, text, re.IGNORECASE)]
     return named[0] if len(named) == 1 else None
+
+
+# ---------- Following a price over time ----------
+
+
+class PastReading(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    amount_minor: int
+    currency: str
+    tax_included: bool | None
+    url: str
+    first_seen_at: AwareDatetime
+    replaced_at: AwareDatetime
+
+
+class OfficialReading(BaseModel):
+    """A price read on one of Bandai's product lists, with those it replaced, oldest first."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    product: str
+    region: Region
+    unit: str | None  # None when the page does not say what the price buys
+    amount_minor: int
+    currency: str
+    tax_included: bool | None
+    url: str
+    first_seen_at: AwareDatetime
+    checked_at: AwareDatetime
+    history: list[PastReading] = []
+
+
+@dataclass(frozen=True)
+class OfficialChange:
+    # price: published for the first time (no `before`) or changed, whatever happened to the tax.
+    # tax: the same amount, but the page now says something else about tax.
+    field: Literal["price", "tax"]
+    before: PastReading | None
+    after: OfficialReading
+
+    @property
+    def ref(self) -> str:
+        return f"{self.after.product}/{self.after.region}/{self.after.unit}"
+
+    @property
+    def at(self) -> datetime:
+        return self.after.first_seen_at
+
+    @property
+    def url(self) -> str:
+        return self.after.url
+
+
+def _began(record: MsrpRecord) -> datetime | None:
+    """When the current price took effect, as far as anyone knows."""
+    if record.announced_on:
+        return datetime.combine(record.announced_on, time(), UTC)
+    return record.seen_at
+
+
+def note_reading(
+    readings: list[OfficialReading], price: OfficialPrice, records: list[MsrpRecord], at: datetime
+) -> tuple[list[OfficialReading], OfficialChange | None]:
+    """Take in a price just read. A page without a price is no reading, so it erases nothing."""
+
+    def same(r: OfficialReading | MsrpRecord) -> bool:
+        return (r.product, r.region, r.unit) == (price.product, price.region, price.unit)
+
+    now = (price.amount_minor, price.currency, price.tax_included)
+    old = next((r for r in readings if same(r)), None)
+    if old is None:
+        record = next((r for r in records if same(r) and r.price), None)
+        began = _began(record) if record else None
+        if record and record.price and began:
+            old = OfficialReading(
+                product=record.product,
+                region=record.region,
+                unit=record.unit,
+                amount_minor=record.price.minor,
+                currency=record.price.currency,
+                tax_included=record.tax_included,
+                url=str(record.source.url),
+                first_seen_at=began,
+                checked_at=record.source.checked_at,
+            )
+    if old and (old.amount_minor, old.currency, old.tax_included) == now:
+        fresh = old.model_copy(update={"checked_at": at, "url": price.url})
+        return [*(r for r in readings if not same(r)), fresh], None
+
+    previous = old and PastReading(
+        amount_minor=old.amount_minor,
+        currency=old.currency,
+        tax_included=old.tax_included,
+        url=old.url,
+        first_seen_at=old.first_seen_at,
+        replaced_at=at,
+    )
+    fresh = OfficialReading(
+        **vars(price),
+        first_seen_at=at,
+        checked_at=at,
+        history=[*old.history, previous] if old and previous else [],
+    )
+    same_amount = previous and (previous.amount_minor, previous.currency) == now[:2]
+    change = OfficialChange("tax" if same_amount else "price", previous or None, fresh)
+    return [*(r for r in readings if not same(r)), fresh], change
+
+
+def merge_readings(
+    records: list[MsrpRecord], readings: Iterable[OfficialReading]
+) -> list[MsrpRecord]:
+    """The researched prices with the newer ones monitoring read. Replaced prices are kept."""
+    merged = list(records)
+    for reading in readings:
+        if reading.unit is None:
+            continue  # Nobody knows what it buys, so nothing is measured against it.
+        place = [
+            i
+            for i, r in enumerate(merged)
+            if (r.product, r.region) == (reading.product, reading.region)
+            and (r.unit == reading.unit or r.price is None)
+        ]
+        if not place:
+            continue
+        index = next((i for i in place if merged[i].unit == reading.unit), place[0])
+        if merged[index].source.checked_at >= reading.checked_at:
+            continue
+        for step in (*reading.history, reading):
+            merged[index] = _replace(merged[index], step, reading)
+    return merged
+
+
+def _replace(
+    record: MsrpRecord, step: PastReading | OfficialReading, reading: OfficialReading
+) -> MsrpRecord:
+    per = _per_major(step.currency)
+    price = Money(amount=step.amount_minor / per, currency=step.currency)
+    source = Source(url=step.url, checked_at=reading.checked_at, kind="official_statement")
+    if (record.price, record.tax_included) == (price, step.tax_included):
+        return record.model_copy(update={"source": source})
+    began, start = _began(record), step.first_seen_at
+    if record.price and began and start <= began:
+        if step is not reading:
+            return record  # Research already knows a newer price.
+        # The latest look at the page disagrees with research, so it wins from then on.
+        start = reading.checked_at
+    history = list(record.history)
+    if record.price and began:
+        history.append(
+            PastPrice(
+                price=record.price,
+                tax_included=record.tax_included,
+                seen_at=began,
+                replaced_at=start,
+                url=record.source.url,
+            )
+        )
+    return record.model_copy(
+        update={
+            "unit": reading.unit,
+            "state": "published",
+            "price": price,
+            "tax_included": step.tax_included,
+            "quote": None,
+            "announced_on": None,
+            "seen_at": start,
+            "source": source,
+            "history": history,
+        }
+    )
+
+
+def records_at(records: list[MsrpRecord], at: datetime) -> list[MsrpRecord]:
+    """The records as they stood at a moment: the price then in force, or none."""
+
+    def then(record: MsrpRecord) -> MsrpRecord:
+        old = next((h for h in record.history if h.seen_at <= at < h.replaced_at), None)
+        if old:
+            return record.model_copy(update={"price": old.price, "tax_included": old.tax_included})
+        began = _began(record)
+        return record if began and began <= at else record.model_copy(update={"price": None})
+
+    return [then(r) for r in records]
+
+
+@dataclass(frozen=True)
+class AskingPrice:
+    supplier: str
+    product: str
+    unit: str
+    price_minor: int | None
+    currency: str | None
+    country: str | None
+
+
+@dataclass(frozen=True)
+class Recalculated:
+    listing: AskingPrice
+    before: float | None  # None when there was no official price to measure against
+    after: float | None
+
+
+def recalculate(
+    data: Dataset,
+    change: OfficialChange,
+    listings: Iterable[AskingPrice],
+    rates: Mapping[str, float],
+) -> list[Recalculated]:
+    """The premium of every listing the change touches, before and after it.
+
+    `data` must already hold the merged records. Asking prices and exchange rates are the same
+    on both sides, so the whole difference comes from the official price.
+    """
+    moments = (change.at - timedelta(microseconds=1), change.at)
+    found = []
+    for listing in listings:
+        if listing.product != change.after.product:
+            continue
+        before, after = (
+            premium(
+                data,
+                listing.product,
+                listing.unit,
+                listing.price_minor,
+                listing.currency,
+                listing.country,
+                rates,
+                at=moment,
+            )
+            for moment in moments
+        )
+        if before != after:
+            found.append(Recalculated(listing, before, after))
+    return found
