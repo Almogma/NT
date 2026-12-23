@@ -1,9 +1,11 @@
+import { accountOf } from "../accounts";
 import { leadCard, place, reviewLine, storeCard, storeSigns, supplierHead } from "../cards";
 import { forwarders, offers, supplierById, suppliers, type Claim, type Supplier } from "../data";
 import { credibilityOf } from "../credibility";
 import { ago, formatDate, formatStamp } from "../dates";
 import { needFreshness, recordsOf } from "../lifecycle";
 import { freshSection } from "./fresh";
+import { accountSection } from "./accounts";
 import { historySection } from "./news";
 import { trustFlags } from "./trust";
 import { openWatch } from "../watchform";
@@ -187,6 +189,7 @@ function profile(s: Supplier): Html {
             </dl>
             ${(ship.status === "forwarder" || ship.status === "no") && html`<p><a href="#/map?tab=forwarders">${t("ship.forwarders")}</a></p>`}`,
         )}
+        ${accountSection(s)}
         ${s.payments.length > 0 && section(t("supplier.payment"), html`<ul class="claims">${s.payments.map((p) => html`<li><b>${term("pay", p.method)}</b>. ${own(p.evidence)} ${sourceLink(p.evidence)}</li>`)}</ul>`)}
         ${section(
           t("supplier.contact"),
@@ -218,6 +221,7 @@ function compareTable(picked: Supplier[], params: URLSearchParams): Html {
         ${row(t("supplier.israel"), shippingTag)}
         ${row(t("ship.cost"), (s) => (s.shipping.cost ? own(s.shipping.cost) : t("unknown")))}
         ${row(t("supplier.payment"), (s) => paymentNames(s).join(", ") || t("unknown"))}
+        ${row(t("accounts.title"), (s) => t(`accounts.buy.${accountOf(s.id)?.to_buy ?? "unknown"}`))}
         ${row(t("supplier.wholesale"), (s) => yesNo(s.wholesale))}
         ${row(t("supplier.cases"), (s) => yesNo(s.sells_cases))}
         ${row(t("supplier.listings"), (s) => html`${offers.filter((o) => o.supplier === s.id).map((o) => { const l = toLead(o); return html`<span class="block">${l.product.code ?? l.product.name} ${kindName(o.unit)}: ${o.price ? formatPrice(o.price) : t("price.none")} ${o.price && premiumBadge(offerPremium(o))}</span>`; })}`)}

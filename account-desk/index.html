@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>חשבונות ספקים</title>
+<meta name="claude:search" content="A private desk for customer accounts at trading card stores. It holds a registration queue with store cards and statuses, delivery addresses to copy into forms, member prices next to guest prices, a comparison of two shipping routes, and a log. Hebrew and English, charcoal and orange. Also: supplier accounts, account manager, registration tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#0b0b0d);--card:light-dark(#fff,#141417);--up:light-dark(#f0ede8,#1e1e23);--line:light-dark(#e3ded7,#2a2a31);--ink:light-dark(#1b1714,#f5f3f0);--ink2:light-dark(#5b534c,#b9b4ae);--acc:light-dark(#c24e00,#ff7a1f);--on:light-dark(#fff,#1d0f04);--soft:light-dark(#fde6d5,#33200f);--good:light-dark(#1e6b3f,#7fd1a0);--goods:light-dark(#dcf0e2,#16301f);--warn:light-dark(#7d5200,#f0c063);--warns:light-dark(#f9ebc8,#33270f);--bad:light-dark(#a3211c,#ff9d90);--bads:light-dark(#f9dedb,#3b1814)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800}h2{font-size:26px}h3{font-size:19px}
+p,dl,dd,ul{margin:0}ul{padding:0;list-style:none}
+.band{padding:clamp(22px,3vw,40px) max(4vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:18px}
+.top{background:#e06410;color:#160a02}.top p{max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:8px}
+.counts button{display:grid;justify-items:start;text-align:start;gap:0;background:#160a02;color:#fff;border:2px solid #160a02;padding:10px 14px}
+.counts b{font:800 30px/1.1 Rubik,sans-serif}.counts span{font-size:15px;line-height:1.25}
+.counts [aria-pressed=true]{background:#fff;color:#160a02}
+button,.btn,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+.go{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.top :focus-visible{outline-color:#160a02}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+label{display:grid;gap:3px;font-size:15px;color:var(--ink2)}label.check{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.id{display:flex;gap:12px;align-items:center}.id>div{flex:1}.mono{width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font:800 18px Rubik,sans-serif;flex:none}
+.score{font:700 15px Rubik,sans-serif;padding:3px 9px;border-radius:9px;background:var(--up)}
+.pill{font-size:14.5px;font-weight:600;border-radius:8px;padding:2px 9px;background:var(--up)}
+.good{background:var(--goods);color:var(--good)}.warn{background:var(--warns);color:var(--warn)}.bad{background:var(--bads);color:var(--bad)}
+.note{border-radius:10px;padding:8px 12px;font-size:15.5px}
+.muted{color:var(--ink2)}small,.small{font-size:14.5px}
+dl.f{display:grid;gap:4px}dl.f>div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:5px}dl.f>div:first-child{border:0}dt{color:var(--ink2);flex:none}dd{text-align:end;overflow-wrap:anywhere}
+.foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+summary{cursor:pointer;font-weight:600;min-height:32px}details li{padding:6px 0;border-top:1px solid var(--line)}
+a{color:var(--acc)}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;align-items:start}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-top:1px solid var(--line);text-align:start}th{font-size:15px;color:var(--ink2);border:0}
+.copy{display:grid;grid-template-columns:minmax(90px,.7fr) 1.6fr auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.copy button{min-height:40px;padding:4px 12px}
+dialog{width:min(620px,calc(100vw - 24px));max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:22px}dialog::backdrop{background:#000a}
+form{display:grid;gap:12px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+#say{position:fixed;inset-inline:16px;bottom:16px;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 18px;z-index:9}#say:empty{display:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <div class="row between"><h1 id="title"></h1><button id="lang" type="button"></button></div>
+  <p id="lead"></p>
+  <div class="counts" id="counts"></div>
+</div></header>
+<main>
+  <section class="band"><div class="in">
+    <div class="row between"><h2 id="h-stores"></h2><input id="find" type="search" style="max-width:320px"></div>
+    <p id="wait" role="status" class="note warn"></p>
+    <div class="row" id="batch" hidden></div>
+    <div class="cards" id="stores"></div>
+  </div></section>
+  <section class="band"><div class="in"><h2 id="h-ship"></h2><p class="muted" id="ship-lead"></p><div class="two" id="addresses"></div><div class="card" id="routes"></div></div></section>
+  <section class="band"><div class="in"><div class="row between"><h2 id="h-prices"></h2><button id="add-price" type="button"></button></div><p class="muted" id="prices-lead"></p><div id="prices"></div></div></section>
+  <section class="band"><div class="in"><h2 id="h-log"></h2><div id="log"></div></div></section>
+</main>
+<dialog id="box"></dialog><div id="say" role="status"></div>
+<script>
+{
+const T={
+title:["חשבונות ספקים","Supplier accounts"],lead:["איפה יש לך חשבון, איפה כדאי לפתוח, ומה מחכה לך. העמוד פרטי, ואין בו סיסמאות.","Where you have an account, where one is worth opening, and what waits for you. This page is private and holds no passwords."],
+stores:["חנויות","Stores"],find:["חיפוש חנות או מדינה","Find a store or country"],loading:["טוען את הנתונים…","Loading…"],offline:["לא הצלחתי להגיע לנתונים השמורים. כדאי לרענן את העמוד.","The saved data could not be reached. Reload the page."],empty:["עוד לא נוספו חנויות.","No stores were added yet."],nothing:["אין חנות מתאימה.","No store matches."],
+"c.all":["חנויות רלוונטיות","Relevant stores"],"c.register":["כדאי להירשם","Worth registering"],"c.approval":["מחכות לאישור","Awaiting approval"],"c.created":["חשבונות שנפתחו","Accounts created"],"c.active":["פעילים","Active"],"c.email":["אימות אימייל","Email verification"],"c.sms":["אימות SMS","SMS verification"],"c.manual":["נדרשת פעולה שלך","Needs you"],"c.barred":["אוסרות אוטומציה","Bar automation"],"c.paid":["חברות בתשלום","Paid membership"],"c.business":["דורשות עסק","Business only"],"c.stale":["זמן לבדוק","Check is due"],
+"s.not_required":["לא נדרשת הרשמה","Registration not required"],"s.available":["אפשר להירשם","Registration available"],"s.awaiting_approval":["מחכה לאישור","Awaiting approval"],"s.created":["החשבון נפתח","Account created"],"s.email":["נדרש אימות אימייל","Email verification required"],"s.sms":["נדרש אימות SMS","SMS verification required"],"s.manual":["נדרשת פעולה ידנית","Manual action required"],"s.active":["פעיל","Active"],"s.expired":["פג תוקף ההתחברות","Session expired"],"s.failed":["ההתחברות נכשלה","Login failed"],"s.restricted":["הגישה מוגבלת","Access restricted"],
+"a.register":["כדאי להירשם","Worth registering"],"a.optional":["יתרון קטן","Small benefit"],"a.business":["לעסקים בלבד","Business only"],"a.unreachable":["לא שולחת אליך","Cannot reach you"],"a.guest":["אין צורך בחשבון","No account needed"],
+"r.israel":["ישירות לישראל","Straight to Israel"],"r.either":["ישראל או המחסן בארה״ב, לפי העלות","Israel or the US warehouse, by cost"],"r.forwarder":["המחסן בארה״ב, אחרי שהחנות מאשרת","US warehouse, once the store agrees"],"r.other_forwarder":["רק דרך שילוח אחר, באישורך","Another forwarder only, with your approval"],"r.ask":["לשאול את החנות","Ask the store"],
+"b.buying":["הזמנה באתר","Ordering"],"b.prices":["מחירי חברים","Member prices"],"b.early_access":["גישה מוקדמת","Early access"],"b.invitations":["מכירות בהזמנה","Sales by invitation"],"b.wholesale":["סיטונאות","Wholesale"],"b.cases":["קייסים","Cases"],"b.coupons":["קופונים","Coupons"],"b.points":["נקודות","Points"],
+"q.required":["חובה כדי לקנות","Required to buy"],"q.optional":["רשות","Optional"],"q.unknown":["לא צוין","Not stated"],
+need:["חשבון","Account"],route:["לאן לשלוח","Send to"],email:["אימות אימייל","Email verified"],signin:["התחברות","Sign-in"],code:["קוד באימייל","Email code"],password:["סיסמה","Password"],lastlogin:["התחברות אחרונה","Last sign-in"],lastcheck:["בדיקה אחרונה כחבר","Last member check"],autom:["ניטור כשמחוברים","Signed-in monitoring"],"m.barred":["התנאים אוסרים","Terms bar it"],"m.not_stated":["התנאים לא אוסרים","Terms do not bar it"],"m.unchecked":["התנאים לא נבדקו","Terms unchecked"],
+yes:["כן","Yes"],no:["לא","No"],unknown:["לא ידוע","Unknown"],never:["עוד לא","Not yet"],approved:["אישרת הרשמה","You approved"],approve:["אישור","Approve"],unapprove:["ביטול האישור","Withdraw approval"],pick:["לבחור לאישור","Pick for approval"],"batch.go":["אישור {n} חנויות","Approve {n} stores"],"batch.note":["אישור כאן רק נשמר בעמוד. ההרשמה מתחילה אחרי שכותבים בשיחה עם Claude.","Approval is only saved here. Registration starts once you say so in the chat with Claude."],
+open:["דף ההרשמה","Registration page"],site:["לחנות","Store"],manage:["עדכון","Update"],more:["מה ידוע ומאיפה","What is known, and from where"],paidnote:["חברות בתשלום","Paid membership"],source:["מקור","source"],
+status:["סטטוס","Status"],dest:["כתובת שנרשמה בחשבון","Address on the account"],"d.none":["עוד לא נרשמה","None yet"],"d.israel":["ישראל","Israel"],"d.us":["המחסן בארה״ב","US warehouse"],loginref:["איפה הסיסמה שמורה (שם הרשומה במנהל הסיסמאות, לא הסיסמה)","Where the password is kept (the entry's name in your password manager, not the password)"],opened:["תאריך פתיחה","Opened on"],limits:["הגבלות בחשבון","Account restrictions"],save:["שמירה","Save"],cancel:["ביטול","Cancel"],saved:["נשמר","Saved"],savefail:["השמירה נכשלה, ולא נשמר דבר","Saving failed, nothing was kept"],now:["עכשיו","Now"],gen:["יצירת סיסמה חזקה והעתקה","Create a strong password and copy it"],gennote:["הסיסמה נוצרת במכשיר שלך ומועתקת. היא לא נשמרת כאן, אז צריך להדביק אותה מיד במנהל הסיסמאות.","It is made on your device and copied. It is not kept here, so paste it into your password manager at once."],gencopied:["סיסמה חדשה הועתקה","A new password was copied"],genfail:["הדפדפן חסם העתקה","The browser refused to copy"],
+ship:["כתובות ומשלוח","Addresses and shipping"],shiplead:["קודם ישירות לישראל. אם אי אפשר, למחסן בארה״ב, רק בחנות שמסכימה לכתובת של חברת שילוח.","Israel first. If that is not possible, the US warehouse, only at a store that accepts a forwarding address."],"addr.israel":["ישראל","Israel"],"addr.us":["מחסן השילוח בארה״ב","US forwarding warehouse"],"addr.usnote":["זו לא כתובת מגורים או חיוב. הטלפון מיועד למשלוחים בלבד, לא לאימות זהות. חנות שדורשת תושב ארה״ב מסומנת לבדיקה ידנית.","Not a home or billing address. Its phone is for deliveries only, never for verifying identity. A store that needs a US resident is marked for manual review."],addrempty:["הכתובת עוד לא הוזנה.","This address was not entered yet."],enter:["הזנת כתובת","Enter address"],edit:["עריכה","Edit"],copy:["העתקה","Copy"],copied:["הועתק","Copied"],
+"f.name":["שם מלא","Full name"],"f.line1":["שורה 1","Line 1"],"f.line2":["שורה 2","Line 2"],"f.city":["עיר","City"],"f.state":["מדינה (State)","State"],"f.zip":["מיקוד","Postal code"],"f.country":["ארץ","Country"],"f.phone":["טלפון","Phone"],"f.email":["אימייל","Email"],
+cmp:["השוואת שתי הדרכים","Compare the two routes"],cmplead:["לחנות אמריקאית ששולחת גם לישראל. כל הסכומים בדולרים, לפני מע״מ ומכס.","For a US store that also ships to Israel. All amounts in US dollars, before VAT and customs."],goods:["מחיר המוצרים","Goods"],direct:["משלוח ישיר לישראל","Shipping straight to Israel"],domestic:["משלוח מהחנות למחסן","Store to warehouse"],onward:["דואר מהמחסן לישראל","Warehouse to Israel postage"],boxes:["קופסאות","Boxes"],cases:["קייסים אטומים","Sealed cases"],fees:["עמלות המחסן: 2 דולר לחבילה, 5 לקופסת קלפים, 20 לקייס אטום, ו-3 ליציאה. קופסת מוצר אטומה חושבה כקופסת קלפים.","Warehouse fees: $2 a parcel, $5 a box of cards, $20 a sealed case, and $3 to send out. A sealed booster box is counted as a box of cards."],fill:["צריך את שלושת מחירי המשלוח כדי להשוות.","All three shipping prices are needed to compare."],better:["{a} זולה ב-{n}","{a} is cheaper by {n}"],same:["אותה עלות","Same cost"],"w.israel":["הדרך הישירה","The direct route"],"w.us":["הדרך דרך המחסן","The warehouse route"],
+prices:["מחיר אורח מול מחיר חבר","Guest price and member price"],priceslead:["כל קריאה נשמרת, כך שלכל סוג מחיר יש היסטוריה משלו. מחירי חברים נשארים בעמוד הזה ולא עולים לאתר הציבורי.","Every reading is kept, so each kind of price has its own history. Member prices stay on this page and never reach the public site."],addprice:["הוספת מחיר","Add a price"],noprices:["עוד אין מחירי חברים. אחרי שחשבון פעיל, אפשר להוסיף כאן את המחיר שרואים כשמחוברים.","No member prices yet. Once an account is active, add the price you see when signed in."],
+"t.guest":["אורח","Guest"],"t.registered":["לקוח רשום","Registered"],"t.membership":["חברות בתשלום","Paid membership"],"t.wholesale":["סיטונאות","Wholesale"],"t.quantity":["הנחת כמות","Quantity discount"],store:["חנות","Store"],product:["מוצר","Product"],tier:["סוג מחיר","Kind of price"],price:["מחיר","Price"],currency:["מטבע","Currency"],shipping:["משלוח","Shipping"],total:["סך הכול","Total"],saving:["חיסכון מול אורח","Saved against guest"],msrp:["מול מחיר רשמי","Against official price"],nomsrp:["אין מחיר רשמי","No official price"],when:["נקרא","Read on"],earlier:["{n} קריאות קודמות","{n} earlier readings"],official:["מחיר רשמי של בנדאי, אם פורסם","Bandai's official price, if published"],
+log:["יומן","Log"],nolog:["עוד לא קרה כלום.","Nothing happened yet."],"l.approved":["אישרת הרשמה","You approved registration"],"l.withdrawn":["ביטלת את האישור","You withdrew approval"],"l.status":["הסטטוס השתנה ל: {s}","Status changed to: {s}"],"l.price":["נוסף מחיר","A price was added"]};
+let L=0,view="all",q="",db=null,ready={},picked=new Set(),dlg=null;
+try{L=localStorage.getItem("desk.lang")==="en"?1:0}catch{}
+const D={stores:[],accounts:{},addresses:{},readings:[],log:[]};
+const $=i=>document.getElementById(i),t=(k,v={})=>(T[k]?.[L]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??"");
+const e=x=>String(x??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const link=u=>/^https:\/\//.test(u??"")?e(u):"";
+const day=d=>{const x=new Date(d);return d&&!isNaN(x)?x.toLocaleDateString(L?"en-GB":"he-IL",{day:"numeric",month:"short",year:"numeric"}):null};
+const money=(n,c)=>{try{return new Intl.NumberFormat(L?"en":"he",{style:"currency",currency:c}).format(n)}catch{return `${n} ${c}`}};
+const country=c=>{try{return c?new Intl.DisplayNames([L?"en":"he"],{type:"region"}).of(c):""}catch{return c}};
+const own=c=>c?(L?c.en:c.he||c.en):"";
+let hush;const say=m=>{$("say").textContent=m;clearTimeout(hush);hush=setTimeout(()=>$("say").textContent="",3500)};
+const copy=async(x,m)=>{try{await navigator.clipboard.writeText(x);say(m);return true}catch{say(t("genfail"));return false}};
+const WORK={email:1,sms:1,manual:1,expired:1,failed:1};
+const OPENED=["created","email","sms","active","expired","failed","restricted"];
+const acc=id=>D.accounts[id]??{};
+const stat=s=>acc(s.id).status??(s.advice==="guest"?"not_required":"available");
+const stale=s=>stat(s)==="active"&&(!acc(s.id).last_check||Date.now()-new Date(acc(s.id).last_check)>7*864e5);
+const F={all:()=>true,register:s=>s.advice==="register"&&!OPENED.includes(stat(s)),approval:s=>stat(s)==="awaiting_approval",created:s=>OPENED.includes(stat(s)),active:s=>stat(s)==="active",email:s=>stat(s)==="email",sms:s=>stat(s)==="sms",manual:s=>!!WORK[stat(s)],stale,barred:s=>s.automation==="barred",paid:s=>!!s.paid,business:s=>s.advice==="business"};
+const tone=s=>s==="active"?"good":WORK[s]?"warn":s==="restricted"?"bad":"";
+const ORDER=["register","optional","business","guest","unreachable"];
+function card(s){
+  const a=acc(s.id),st=stat(s),can=["register","optional"].includes(s.advice)&&["available","awaiting_approval"].includes(st);
+  const row=(k,v)=>`<div><dt>${t(k)}</dt><dd>${e(v)}</dd></div>`,src=c=>`<li>${e(own(c))} ${link(c.url)&&`<a href="${link(c.url)}" target="_blank" rel="noopener">${t("source")}</a>`}</li>`;
+  return `<article class="card"><div class="id"><span class="mono" aria-hidden="true">${e(s.name.slice(0,2).toUpperCase())}</span><div><h3><bdi>${e(s.name)}</bdi></h3><span class="muted small">${e(country(s.country))}</span></div>${s.score==null?"":`<span class="score">${s.score}/100</span>`}</div>
+  <div class="row"><span class="pill ${tone(st)}">${t("s."+st)}</span><span class="pill">${t("a."+s.advice)}</span>${a.approved?`<span class="pill good">${t("approved")}</span>`:""}${stale(s)?`<span class="pill warn">${t("c.stale")}</span>`:""}</div>
+  ${s.benefits[0]?`<p>${e(own(s.benefits[0]))}</p>`:""}${s.limits[0]?`<p class="note warn">${e(own(s.limits[0]))}</p>`:""}${a.restrictions?`<p class="note bad">${e(a.restrictions)}</p>`:""}
+  <dl class="f">${row("need",t("q."+s.to_buy))}${row("route",a.destination?t("d."+a.destination):t("r."+s.route))}${row("signin",s.sign_in==="email_code"?t("code"):s.sign_in?t("password"):t("unknown"))}${OPENED.includes(st)?row("email",a.email_verified===true?t("yes"):a.email_verified===false?t("no"):t("unknown"))+row("lastlogin",day(a.last_login)??t("never"))+row("lastcheck",day(a.last_check)??t("never")):""}${row("autom",t("m."+s.automation))}</dl>
+  <details><summary>${t("more")}</summary><ul>${s.evidence.map(src).join("")}${s.benefits.slice(1).map(src).join("")}${s.limits.slice(1).map(src).join("")}${s.paid?src(s.paid):""}</ul></details>
+  <div class="foot">${can&&!a.approved?`<label class="check"><input type="checkbox" data-pick="${e(s.id)}" ${picked.has(s.id)?"checked":""}>${t("pick")}</label>`:""}${a.approved&&!OPENED.includes(st)?`<button data-un="${e(s.id)}">${t("unapprove")}</button>`:""}<button data-edit="${e(s.id)}">${t("manage")}</button>${link(s.register_url||s.website)&&`<a class="btn" href="${link(s.register_url||s.website)}" target="_blank" rel="noopener">${t(s.register_url?"open":"site")}</a>`}</div></article>`;
+}
+function draw(){
+  document.documentElement.lang=L?"en":"he";document.documentElement.dir=L?"ltr":"rtl";
+  for(const[i,k]of[["title","title"],["lead","lead"],["h-stores","stores"],["h-ship","ship"],["ship-lead","shiplead"],["h-prices","prices"],["prices-lead","priceslead"],["add-price","addprice"],["h-log","log"]])$(i).textContent=t(k);
+  $("lang").textContent=L?"עברית":"English";$("find").placeholder=t("find");$("find").setAttribute("aria-label",t("find"));
+  $("counts").innerHTML=["all","register","approval","created","active","manual","email","sms","stale","barred","paid","business"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}"><b>${ready.stores?D.stores.filter(F[k]).length:"–"}</b><span>${t("c."+k)}</span></button>`).join("");
+  $("wait").hidden=!!ready.stores&&D.stores.length>0;$("wait").textContent=t(ready.failed?"offline":ready.stores?"empty":"loading");
+  drawStores();drawAddresses();drawPrices();
+  $("log").innerHTML=D.log.length?`<ul>${D.log.slice(0,40).map(l=>`<li class="row" style="border-top:1px solid var(--line);padding:8px 0"><span class="muted">${e(day(l.at))}</span><b><bdi>${e(D.stores.find(s=>s.id===l.store)?.name??l.store)}</bdi></b><span>${e(l.kind==="status"?t("l.status",{s:t("s."+l.to)}):t("l."+l.kind))}</span></li>`).join("")}</ul>`:`<p class="muted">${t("nolog")}</p>`;
+}
+function drawStores(){
+  const w=q.toLowerCase().split(/\s+/).filter(Boolean),show=D.stores.filter(s=>F[view](s)&&w.every(x=>`${s.name} ${country(s.country)} ${s.country}`.toLowerCase().includes(x)))
+    .sort((a,b)=>(WORK[stat(b)]?1:0)-(WORK[stat(a)]?1:0)||ORDER.indexOf(a.advice)-ORDER.indexOf(b.advice)||(b.score??-1)-(a.score??-1)||a.name.localeCompare(b.name));
+  $("stores").innerHTML=show.map(card).join("")||(D.stores.length?`<p class="muted">${t("nothing")}</p>`:"");
+  $("batch").hidden=!picked.size;$("batch").innerHTML=`<button class="go" data-batch>${t("batch.go",{n:picked.size})}</button><span class="muted">${t("batch.note")}</span>`;
+}
+const FIELDS=["name","line1","line2","city","state","zip","country","phone","email"];
+function drawAddresses(){
+  $("addresses").innerHTML=["israel","us"].map(k=>{const a=D.addresses[k];return `<div class="card"><div class="row between"><h3>${t("addr."+k)}</h3><button data-addr="${k}">${t(a?"edit":"enter")}</button></div>${a?`<div>${FIELDS.filter(f=>a[f]).map(f=>`<div class="copy"><span class="muted">${t("f."+f)}</span><bdi dir="ltr">${e(a[f])}</bdi><button data-copy="${e(a[f])}">${t("copy")}</button></div>`).join("")}</div>`:`<p class="muted">${t("addrempty")}</p>`}${k==="us"?`<p class="small muted">${t("addr.usnote")}</p>`:""}</div>`}).join("");
+  if(!$("cmp")){$("routes").innerHTML=`<h3></h3><p class="muted"></p><form id="cmp" class="pair">${["goods","direct","domestic","onward","boxes","cases"].map(k=>`<label><span data-t="${k}"></span><input id="c-${k}" type="number" min="0" step="any" inputmode="decimal"></label>`).join("")}</form><p id="cmp-out" class="note" role="status"></p><p class="small muted" id="cmp-fees"></p>`;$("cmp").addEventListener("input",compare);$("cmp").addEventListener("submit",x=>x.preventDefault())}
+  $("routes").querySelector("h3").textContent=t("cmp");$("routes").querySelector("p").textContent=t("cmplead");$("cmp-fees").textContent=t("fees");$("cmp").querySelectorAll("[data-t]").forEach(x=>x.textContent=t(x.dataset.t));compare();
+}
+/** Totals of both routes, or null until every shipping price is known. */
+function routes(v){if([v.direct,v.domestic,v.onward].some(x=>x===null))return null;const g=v.goods??0;return{israel:g+v.direct,us:g+v.domestic+2+5*(v.boxes??0)+20*(v.cases??0)+3+v.onward}}
+function compare(){
+  const v={};for(const k of["goods","direct","domestic","onward","boxes","cases"]){const x=$("c-"+k).value;v[k]=x===""||!(+x>=0)?null:+x}
+  const r=routes(v);if(!r){$("cmp-out").textContent=t("fill");$("cmp-out").className="note";return}
+  const d=r.us-r.israel,b=d>0?"israel":"us";$("cmp-out").className="note good";
+  $("cmp-out").textContent=`${t("w.israel")}: ${money(r.israel,"USD")}. ${t("w.us")}: ${money(r.us,"USD")}. ${Math.abs(d)<.005?t("same"):t("better",{a:t("w."+b),n:money(Math.abs(d),"USD")})}.`;
+}
+const TIERS=["guest","registered","membership","wholesale","quantity"];
+/** The newest reading of each tier, with what it saves against the newest guest price in the same currency. */
+function tiers(list){
+  const sorted=[...list].sort((a,b)=>b.at.localeCompare(a.at)),guest=sorted.find(r=>r.tier==="guest");
+  return TIERS.flatMap(k=>{const of=sorted.filter(r=>r.tier===k),r=of[0];if(!r)return[];
+    const saving=k!=="guest"&&guest&&guest.currency===r.currency?guest.price-r.price:null,msrp=r.msrp>0?Math.round((r.price/r.msrp-1)*100):null;
+    return[{...r,saving,premium:msrp,total:r.shipping==null?null:r.price+r.shipping,earlier:of.length-1}]});
+}
+function drawPrices(){
+  $("add-price").disabled=!D.stores.length;
+  const groups=Object.entries(Object.groupBy(D.readings,r=>r.store+"\n"+r.product));
+  $("prices").innerHTML=groups.length?groups.map(([k,list])=>{const[id,p]=k.split("\n"),s=D.stores.find(x=>x.id===id);return `<div class="card" style="margin-bottom:14px"><h3><bdi>${e(s?.name??id)}</bdi>, <bdi>${e(p)}</bdi></h3><div class="scroll"><table><thead><tr>${["tier","price","saving","msrp","shipping","total","when"].map(h=>`<th>${t(h)}</th>`).join("")}</tr></thead><tbody>${tiers(list).map(r=>`<tr><td><b>${t("t."+r.tier)}</b></td><td>${e(money(r.price,r.currency))}</td><td>${r.saving==null?"–":e(money(r.saving,r.currency))}</td><td>${r.premium==null?t("nomsrp"):`<bdi dir="ltr">${r.premium>0?"+":""}${r.premium}%</bdi>`}</td><td>${r.shipping==null?t("unknown"):e(money(r.shipping,r.currency))}</td><td>${r.total==null?"–":e(money(r.total,r.currency))}</td><td>${e(day(r.at))}${r.earlier?`<br><small class="muted">${t("earlier",{n:r.earlier})}</small>`:""}</td></tr>`).join("")}</tbody></table></div></div>`}).join(""):`<p class="muted">${t("noprices")}</p>`;
+}
+const opt=(all,now,name)=>all.map(k=>`<option value="${e(k)}" ${k===now?"selected":""}>${e(name(k))}</option>`).join("");
+const stamp=x=>x?new Date(new Date(x)-new Date(x).getTimezoneOffset()*6e4).toISOString().slice(0,16):"";
+const field=(n,label,v="",type="text",more="")=>`<label>${label}<input id="d-${n}" name="${n}" type="${type}" value="${e(v)}" ${more}></label>`;
+function show(kind,id,values){
+  const buttons=`<div class="row"><button class="go">${t("save")}</button><button type="button" data-close>${t("cancel")}</button></div>`;let h="";
+  if(kind==="account"){const s=D.stores.find(x=>x.id===id),a=acc(id);if(!s)return;
+    h=`<h2><bdi>${e(s.name)}</bdi></h2><div class="pair"><label>${t("status")}<select id="d-status" name="status">${opt(Object.keys(T).filter(k=>k.startsWith("s.")).map(k=>k.slice(2)),stat(s),k=>t("s."+k))}</select></label><label>${t("dest")}<select id="d-destination" name="destination">${opt(["","israel","us"],a.destination??"",k=>t("d."+(k||"none")))}</select></label><label>${t("email")}<select id="d-email_verified" name="email_verified">${opt(["","yes","no"],a.email_verified===true?"yes":a.email_verified===false?"no":"",k=>t(k||"unknown"))}</select></label>${field("opened",t("opened"),a.opened,"date")}${field("last_login",t("lastlogin"),stamp(a.last_login),"datetime-local")}${field("last_check",t("lastcheck"),stamp(a.last_check),"datetime-local")}</div>${field("login_ref",t("loginref"),a.login_ref,"text","maxlength=80 autocomplete=off")}${field("restrictions",t("limits"),a.restrictions,"text","maxlength=300")}${s.sign_in==="email_code"?"":`<div><button type="button" data-gen>${t("gen")}</button><p class="small muted">${t("gennote")}</p></div>`}`}
+  if(kind==="address"){const a=D.addresses[id]??{};h=`<h2>${t("addr."+id)}</h2><div class="pair">${FIELDS.map(f=>field(f,t("f."+f),a[f],"text","maxlength=120 autocomplete=off dir=ltr")).join("")}</div>`}
+  if(kind==="price")h=`<h2>${t("addprice")}</h2><div class="pair"><label>${t("store")}<select id="d-store" name="store">${opt(D.stores.map(s=>s.id).sort(),"",k=>D.stores.find(s=>s.id===k).name)}</select></label><label>${t("tier")}<select id="d-tier" name="tier">${opt(TIERS,"registered",k=>t("t."+k))}</select></label>${field("product",t("product"),"NT-01 booster box","text","required maxlength=80 dir=ltr")}${field("price",t("price"),"","number","required min=0.01 step=any")}${field("currency",t("currency"),"USD","text","required pattern=[A-Za-z]{3} maxlength=3 dir=ltr")}${field("shipping",t("shipping"),"","number","min=0 step=any")}${field("msrp",t("official"),"","number","min=0 step=any")}</div>`;
+  $("box").innerHTML=`<form id="form">${h}${buttons}</form>`;if(values)for(const[k,v]of Object.entries(values)){const f=$("d-"+k);if(f)f.value=v}
+  dlg={kind,id};if(!$("box").open)$("box").showModal();
+}
+const values=()=>Object.fromEntries(new FormData($("form")));
+const iso=x=>x?new Date(x).toISOString():null,num=x=>x===""?null:+x;
+async function write(path,data){if(!db)throw Error("no store");await db.doc(path).set(data)}
+const note=(store,kind,to=null)=>write(`log/${Date.now()}-${Math.random().toString(36).slice(2,8)}`,{at:new Date().toISOString(),store,kind,to});
+async function guard(work){try{await work();say(t("saved"));return true}catch(x){console.error(x);say(t("savefail"));return false}}
+async function submit(){
+  const v=values(),{kind,id}=dlg;let done;
+  if(kind==="account"){const s=D.stores.find(x=>x.id===id),was=stat(s),a={...acc(id)};
+    Object.assign(a,{status:v.status,destination:v.destination||null,email_verified:v.email_verified?v.email_verified==="yes":null,opened:v.opened||null,last_login:iso(v.last_login),last_check:iso(v.last_check),login_ref:v.login_ref.trim()||null,restrictions:v.restrictions.trim()||null,updated_at:new Date().toISOString()});
+    done=await guard(async()=>{await write("accounts/"+id,a);if(was!==v.status)await note(id,"status",v.status)})}
+  if(kind==="address")done=await guard(()=>write("addresses/"+id,Object.fromEntries(FIELDS.map(f=>[f,v[f].trim()]))));
+  if(kind==="price")done=await guard(async()=>{await write(`readings/${Date.now()}-${Math.random().toString(36).slice(2,8)}`,{at:new Date().toISOString(),store:v.store,product:v.product.trim(),tier:v.tier,price:+v.price,currency:v.currency.toUpperCase(),shipping:num(v.shipping),msrp:num(v.msrp)});await note(v.store,"price")});
+  if(done){$("box").close();dlg=null}
+}
+const approve=(id,yes)=>{const s=D.stores.find(x=>x.id===id),a={...acc(id)};return[`accounts/${id}`,{...a,approved:yes?new Date().toISOString():null,status:a.status==="awaiting_approval"?"available":a.status??stat(s),updated_at:new Date().toISOString()}]};
+function password(){const c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!#%+:=?@-_",top=256-256%c.length;let r="";while(r.length<24)for(const b of crypto.getRandomValues(new Uint8Array(48)))if(b<top&&r.length<24)r+=c[b%c.length];return r}
+document.addEventListener("click",async x=>{const b=x.target.closest("button");if(!b)return;const d=b.dataset;
+  if(b.id==="lang"){L=1-L;try{localStorage.setItem("desk.lang",L?"en":"he")}catch{}draw()}
+  if(d.view){view=view===d.view?"all":d.view;draw()}
+  if(d.edit)show("account",d.edit);if(d.addr)show("address",d.addr);if(b.id==="add-price")show("price");
+  if("close"in d){$("box").close();dlg=null}
+  if(d.copy)copy(d.copy,t("copied"));if("gen"in d)copy(password(),t("gencopied"));
+  if(d.un)guard(async()=>{await write(...approve(d.un,false));await note(d.un,"withdrawn")});
+  if("batch"in d){b.disabled=true;const ok=await guard(async()=>{for(const id of[...picked]){await write(...approve(id,true));await note(id,"approved");picked.delete(id)}});b.disabled=false;if(ok)drawStores()}});
+document.addEventListener("change",x=>{const p=x.target.dataset?.pick;if(p){x.target.checked?picked.add(p):picked.delete(p);drawStores()}});
+document.addEventListener("submit",x=>{if(x.target.id==="form"){x.preventDefault();submit()}});
+$("box").addEventListener("close",()=>dlg=null);
+$("find").addEventListener("input",x=>{q=x.target.value;drawStores()});
+async function listen(){
+  const timer=setTimeout(()=>{if(!ready.stores){ready.failed=true;draw()}},15000);
+  db=await window.claude?.use?.("db")??null;if(!db){clearTimeout(timer);ready.failed=true;draw();return}
+  const on=(name,put)=>db.collection(name).onSnapshot(s=>{put(s.docs.map(d=>[d.id,d.data()]));ready[name]=true;if(name==="stores"){ready.failed=false;clearTimeout(timer)}draw()},x=>{console.error(x);if(name==="stores"){ready.failed=true;draw()}});
+  on("stores",r=>D.stores=r.map(x=>x[1]));on("accounts",r=>D.accounts=Object.fromEntries(r));on("addresses",r=>D.addresses=Object.fromEntries(r));
+  on("readings",r=>D.readings=r.map(x=>x[1]));on("log",r=>D.log=r.map(x=>x[1]).sort((a,b)=>b.at.localeCompare(a.at)));
+}
+const start=s=>{if(s?.view in F)view=s.view;if(s?.q)q=$("find").value=s.q;draw();if(s?.cmp)for(const[k,v]of Object.entries(s.cmp))$("c-"+k).value=v;compare();listen();
+  if(s?.dlg)setTimeout(()=>show(s.dlg.kind,s.dlg.id,s.values),1200)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({view,q,cmp:Object.fromEntries(["goods","direct","domestic","onward","boxes","cases"].map(k=>[k,$("c-"+k)?.value??""])),dlg,values:dlg&&dlg.kind!=="address"?values():null}));
+h?.ready?h.ready(start):start(h?.data??{});
+window.desk={routes,tiers,password};
+}
+</script>
+</body>
+</html>

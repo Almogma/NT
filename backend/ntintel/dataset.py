@@ -541,6 +541,44 @@ class Credibility(Model):
     searched: list[Searched] = []
 
 
+class Benefit(Model):
+    """Something a customer account opens that a guest does not get."""
+
+    kind: Literal[
+        "buying",
+        "prices",
+        "early_access",
+        "invitations",
+        "wholesale",
+        "cases",
+        "coupons",
+        "points",
+    ]
+    free: bool | None  # None when the store does not say
+    evidence: Claim
+
+
+class AccountAccess(Model):
+    """What a store says about customer accounts. Public facts only.
+
+    Whether the owner has an account, and every address, name or password, is private and is
+    never kept in this repository. See ACCOUNTS.md.
+    """
+
+    supplier: Slug
+    to_buy: Literal["required", "optional", "unknown"]
+    audience: Literal["anyone", "business"] | None
+    register_url: HttpUrl | None
+    sign_in: Literal["password", "email_code"] | None
+    evidence: list[Claim] = Field(min_length=1)
+    benefits: list[Benefit]
+    paid_membership: Claim | None
+    limits: list[Claim]
+    # What the terms say about reading the site by a program, signed in or not.
+    automation: Literal["barred", "not_stated", "unchecked"]
+    automation_evidence: Claim | None
+
+
 Topic = Literal[
     "listing",
     "shipping",
@@ -587,6 +625,7 @@ class Dataset(Model):
     posts: list[Post]
     credibility: list[Credibility] = []
     checks: list[Check] = []
+    accounts: list[AccountAccess] = []
 
 
 def read_dataset(directory: Path = DATA_DIR) -> Dataset:
@@ -687,6 +726,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _social_problems(data)
     problems += _credibility_problems(data, now)
     problems += _check_problems(data, now)
+    problems += _account_problems(data)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
     ]
@@ -804,6 +844,37 @@ def _check_problems(data: Dataset, now: datetime) -> list[str]:
         f"check {c.topic} {c.ref}: in the future" for c in data.checks if c.attempted_at > now
     ]
     return problems
+
+
+def _account_problems(data: Dataset) -> list[str]:
+    problems: list[str] = []
+    suppliers = {s.id for s in data.suppliers}
+    ids = [a.supplier for a in data.accounts]
+    problems += [f"account {i}: listed twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    barred = {w.offer.supplier for w in data.watch if w.offer and not w.allowed}
+    for record in data.accounts:
+        label = f"account {record.supplier}"
+        if record.supplier not in suppliers:
+            problems.append(f"{label}: unknown supplier")
+        if (record.automation == "unchecked") != (record.automation_evidence is None):
+            problems.append(f"{label}: its stance on automated reading needs a source")
+        if record.supplier in barred and record.automation == "not_stated":
+            problems.append(f"{label}: watch.json says its terms bar automated reading")
+        if any(b.free is False for b in record.benefits) and not record.paid_membership:
+            problems.append(f"{label}: a paid benefit needs the price of the membership")
+        if any(not c.text_he for c in _account_claims(record)):
+            problems.append(f"{label}: a claim has no Hebrew text")
+    return problems
+
+
+def _account_claims(record: AccountAccess) -> list[Claim]:
+    single = [record.paid_membership, record.automation_evidence]
+    return [
+        *record.evidence,
+        *(b.evidence for b in record.benefits),
+        *record.limits,
+        *(c for c in single if c),
+    ]
 
 
 def _host(url: HttpUrl | None) -> str:
@@ -940,6 +1011,8 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
         found += [*f.evidence, *f.fees, *f.restrictions]
     for c in data.credibility:
         found += [*c.findings, *c.risks]
+    for a in data.accounts:
+        found += _account_claims(a)
     found += [e.source for e in data.events]
     return found
 

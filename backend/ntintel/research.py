@@ -49,6 +49,7 @@ MAY_CHANGE = {
         "research_backlog",
         "credibility",
         "checks",
+        "accounts",
         "he",
     )
 }
@@ -64,6 +65,7 @@ KEPT = (
     "msrp",
     "credibility",
     "checks",
+    "accounts",
 )
 MOST_ADDED = 60  # of one kind in one day; more than this means something went wrong
 MOST_CHANGED = 150
@@ -80,7 +82,7 @@ def key(name: str, record) -> str:
         return f"{record.supplier}/{record.product}/{record.unit}"
     if name == "msrp":
         return f"{record.product}/{record.region}/{record.unit}"
-    if name == "credibility":
+    if name in ("credibility", "accounts"):
         return record.supplier
     if name == "checks":
         return f"{record.topic}:{record.ref}"

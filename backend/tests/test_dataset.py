@@ -34,6 +34,24 @@ def test_retailer_cannot_be_called_verified(data):
     assert problems == ["supplier turol: verified without an official source"]
 
 
+def test_account_facts_need_their_sources(data):
+    index = next(i for i, a in enumerate(data.accounts) if a.supplier == "lorenzone")
+    assert find_problems(altered(data, "accounts", index, paid_membership=None)) == [
+        "account lorenzone: a paid benefit needs the price of the membership"
+    ]
+    assert find_problems(altered(data, "accounts", index, automation="unchecked")) == [
+        "account lorenzone: its stance on automated reading needs a source"
+    ]
+    assert find_problems(altered(data, "accounts", index, supplier="nobody")) == [
+        "account nobody: unknown supplier"
+    ]
+
+
+def test_accounts_have_no_place_for_private_details(data):
+    with pytest.raises(ValidationError):
+        altered(data, "accounts", 0, password="secret")
+
+
 def test_offer_must_point_at_known_records(data):
     problems = find_problems(altered(data, "offers", 0, supplier="nobody", unit="pallet"))
     assert "offer nobody/nt-01-en/pallet: unknown supplier" in problems
