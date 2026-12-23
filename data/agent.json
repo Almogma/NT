@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "monitor": { "paused": false },
+  "research": { "paused": false, "daily_at": "06:30" },
+  "report": { "daily_at": "08:00", "send": true },
+  "weights": {
+    "premium": 25,
+    "market": 12,
+    "credibility": 20,
+    "evidence": 8,
+    "sealed_case": 8,
+    "quantity": 4,
+    "allocation": 4,
+    "israel": 7,
+    "international": 2,
+    "forwarder": 2,
+    "paypal": 4,
+    "deadline": 2,
+    "landed": 2
+  },
+  "thresholds": { "hot": 70, "good": 55, "min_credibility": 60, "min_coverage": 50, "stale_days": 7 },
+  "countries": ["IL", "JP", "US", "CA", "GB", "DE", "FR", "ES", "IT", "NL", "BE", "PL", "SE", "MY", "SG", "TH", "PH", "ID", "HK", "TW", "KR", "AU", "NZ"],
+  "languages": ["en", "ja", "zh", "ms", "th", "ko", "he", "es", "fr", "de", "it"],
+  "keywords": [
+    "Naruto Card Game pre-order",
+    "Naruto TCG NT-01 booster box",
+    "Naruto TCG booster case wholesale",
+    "Bandai Naruto TCG distributor allocation",
+    "NARUTO カードゲーム NT-01 予約",
+    "NARUTO カードゲーム カートン 予約",
+    "火影忍者 卡牌 NT-01 預購",
+    "火影忍者 集換式卡牌 原箱",
+    "Naruto TCG prapesan kotak booster",
+    "การ์ดเกม นารูโตะ NT-01 พรีออเดอร์",
+    "나루토 카드게임 NT-01 예약",
+    "נארוטו קלפים Bandai הזמנה מוקדמת"
+  ],
+  "sources": ["supplier_site", "distributor", "marketplace", "facebook", "instagram", "discord", "telegram", "reddit", "x", "official_site"]
+}

@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "agents": [
+  {
+   "id": "monitor",
+   "paused": false,
+   "every_minutes": 30,
+   "daily_at": null,
+   "next_run_at": "2026-12-23T20:41:00Z"
+  },
+  {
+   "id": "research",
+   "paused": false,
+   "every_minutes": null,
+   "daily_at": "06:30",
+   "next_run_at": "2026-12-24T06:30:00+02:00"
+  }
+ ],
+ "runs": [
+  {
+   "id": "local:20261223T203052",
+   "agent": "monitor",
+   "started_at": "2026-12-23T20:30:52.571349Z",
+   "finished_at": "2026-12-23T20:30:52.895794Z",
+   "status": "ok",
+   "trigger": "manual",
+   "sources_checked": 0,
+   "sources_failed": 0,
+   "searches": 0,
+   "new_suppliers": 0,
+   "new_opportunities": 0,
+   "records_updated": 0,
+   "duplicates_prevented": 0,
+   "published": null,
+   "note": null,
+   "errors": [],
+   "url": null
+  },
+  {
+   "id": "local:20261223T203051",
+   "agent": "monitor",
+   "started_at": "2026-12-23T20:30:51.356268Z",
+   "finished_at": "2026-12-23T20:30:51.615116Z",
+   "status": "ok",
+   "trigger": "manual",
+   "sources_checked": 0,
+   "sources_failed": 0,
+   "searches": 0,
+   "new_suppliers": 0,
+   "new_opportunities": 0,
+   "records_updated": 0,
+   "duplicates_prevented": 0,
+   "published": null,
+   "note": null,
+   "errors": [],
+   "url": null
+  }
+ ]
+}

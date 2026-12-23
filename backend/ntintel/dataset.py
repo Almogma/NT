@@ -39,8 +39,8 @@ class Money(Model):
 
     @property
     def minor(self) -> int:
-        """Amount in the currency's smallest unit (yen has no cents)."""
-        return round(self.amount * (1 if self.currency == "JPY" else 100))
+        """Amount in the currency's smallest unit (yen and won have no cents)."""
+        return round(self.amount * (1 if self.currency in ("JPY", "KRW") else 100))
 
 
 class Fact(Model):
@@ -140,6 +140,13 @@ class Link(Model):
     url: HttpUrl
 
 
+class IsraelRate(Model):
+    """What a shop charges to send one order to Israel, read from its own page or checkout."""
+
+    price: Money
+    source: Source
+
+
 class Shipping(Model):
     """Whether goods can reach Israel, and on what terms."""
 
@@ -154,6 +161,7 @@ class Shipping(Model):
     evidence: list[Claim] = []
     carriers: list[str] = []
     cost: Claim | None = None
+    israel_rate: IsraelRate | None = None
     delivery_time: Claim | None = None
     minimum_order: Claim | None = None
     restrictions: Claim | None = None
@@ -674,6 +682,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
             *(c.source for c in s.contacts),
             *shipping.evidence,
             *(d for d in details if d),
+            *([shipping.israel_rate.source] if shipping.israel_rate else []),
             *(p.evidence for p in s.payments),
             *s.terms,
         ]

@@ -1,7 +1,8 @@
 """One monitoring pass without a database, for a scheduled job: `python -m ntintel.cloud DIR`.
 
-DIR keeps two files between passes. Both end up in a public repository.
+DIR keeps these files between passes. All of them end up in a public repository.
 `live.json` is what the website shows. `state.json` is what the next pass needs.
+`opportunities.json`, `changes.json`, `runs.json` and `reports/` come from daily.py and runs.py.
 Pages themselves are never kept: only prices, stock status, addresses and line fingerprints.
 """
 
@@ -22,7 +23,9 @@ from zoneinfo import ZoneInfo
 import httpx
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
-from ntintel import alerts
+from ntintel import alerts, daily
+from ntintel import runs as run_log
+from ntintel.agent import ZONE, AgentSettings, Factor, read_settings
 from ntintel.connectors import (
     OPEN,
     ZERO_DECIMAL,
@@ -52,8 +55,9 @@ from ntintel.fetch import Fetcher, FetchError
 from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
 from ntintel.monitor import describe_change, settle
 from ntintel.msrp import OfficialPrice, premium, read_official_prices
+from ntintel.opportunities import Opportunity, Ranking, Rating, reasons
+from ntintel.runs import EVERY_MINUTES
 
-EVERY_MINUTES = 30  # keep in step with .github/workflows/monitor.yml
 EARLY = timedelta(minutes=10)  # a pass may come a little early; do not skip a whole turn for it
 MAX_BACKOFF = timedelta(hours=24)
 FEED_SIZE = 300
@@ -64,6 +68,22 @@ STALE_AFTER = timedelta(days=7)
 PROBLEM_AFTER = 5  # failures in a row
 DEADLINE_DAYS = (14, 3, 1, 0)
 BULK = 5  # more new records of one kind than this become one line
+
+WHY: dict[Factor, Text] = {
+    "premium": Text(en="price near or below official", he="מחיר קרוב למחיר הרשמי או מתחתיו"),
+    "market": Text(en="cheaper than other sellers", he="זול ממוכרים אחרים"),
+    "credibility": Text(en="credible seller", he="מוכר אמין"),
+    "evidence": Text(en="well evidenced", he="ראיות טובות"),
+    "sealed_case": Text(en="sealed case", he="קרטון סגור"),
+    "quantity": Text(en="large quantity", he="כמות גדולה"),
+    "allocation": Text(en="in stock", he="במלאי"),
+    "israel": Text(en="ships to Israel", he="משלוח לישראל"),
+    "international": Text(en="ships abroad", he="משלוח בינלאומי"),
+    "forwarder": Text(en="reachable by a forwarder", he="אפשר דרך חברת שילוח"),
+    "paypal": Text(en="accepts PayPal", he="מקבל PayPal"),
+    "deadline": Text(en="closes soon", he="נסגר בקרוב"),
+    "landed": Text(en="low cost to Israel", he="עלות נמוכה עד ישראל"),
+}
 
 log = logging.getLogger("ntintel.cloud")
 
@@ -180,6 +200,9 @@ class State(Model):
     dataset: Seen | None = None
     reminded: list[str] = []
     pending: dict[str, list[str]] = {}
+    snapshot: daily.Snapshot | None = None  # None before opportunities were ranked
+    rates: dict[str, float] = {}  # the last ones received, for when the service is down
+    research_missed: date | None = None  # the last day its absence was reported
 
 
 # ---------- Keeping state ----------
@@ -230,6 +253,7 @@ class Pass:
         self.products = {p.id: p for p in data.products}
         self.suppliers = {s.id: s for s in data.suppliers}
         self.watched = [w for w in data.watch if w.allowed and w.publish]
+        self.read: list[Watch] = []  # tried in this pass
 
     def run(self) -> None:
         for watch in _alternate(self.watched):
@@ -245,6 +269,7 @@ class Pass:
 
     def _check(self, watch: Watch, source: SourceState) -> None:
         retry_after = 0
+        self.read.append(watch)
         try:
             page = self.fetcher.get(str(watch.url))
             read = {
@@ -853,6 +878,144 @@ class Pass:
             due=day,
         )
 
+    # ---------- Opportunities and the daily report ----------
+
+    def review(
+        self,
+        files: daily.Files,
+        settings: AgentSettings,
+        ratings: dict[str, Rating],
+        *,
+        report_now: bool = False,
+    ) -> run_log.Run:
+        """Rank what is open, log what changed, and write the report when its hour has come."""
+        told = len(self.found)
+        self.state.rates = dict(self.rates()) or self.state.rates
+        data = self.data.model_copy(update={"msrp": self._official_prices()})
+        ranking = Ranking(
+            data,
+            settings,
+            self.now,
+            current=daily.current_offers(self.live.offers),
+            ratings=ratings,
+            rates=self.state.rates,
+            before=files.opportunities,
+        )
+        ranked = ranking.rank()
+        before, now = self.state.snapshot, daily.snapshot(data, ranked, ratings)
+        changes = daily.compare(before, now, data, ranked, self.now) if before else []
+        files.opportunities, self.state.snapshot = ranked, now
+        files.changes.items = [*changes, *files.changes.items][: daily.KEEP_CHANGES]
+
+        for item in ranked.items if before else []:
+            was = before.opportunities.get(item.id) if before else None
+            if item.tier == "hot" and (was is None or was.tier != "hot"):
+                self._add_opportunity(item)
+        self._miss_research(files.runs, settings)
+
+        clock = settings.report.daily_at
+        if before and (report_now or daily.report_due(files.index, clock, self.now)):
+            feed = [*self.found, *self.live.feed]
+            since = daily.report_since(files.index, self.now)
+            report = daily.build_report(
+                data, ranked, files.changes.items, feed, files.runs, settings, since, self.now
+            )
+            daily.file_report(files, report)
+            if settings.report.send:
+                self._add_report(report)
+        self.live.feed = [*reversed(self.found[told:]), *self.live.feed][:FEED_SIZE]
+
+        failed = [w for w in self.read if self.state.sources[w.id].last_error]
+        fresh = [c for c in changes if c.field == "added"]
+        return run_log.Run(
+            id="pending",
+            agent="monitor",
+            started_at=self.now,
+            finished_at=max(self.now, datetime.now(UTC)),
+            status="partial" if failed else "ok",
+            trigger="manual",
+            sources_checked=len(self.read),
+            sources_failed=len(failed),
+            new_suppliers=sum(c.record == "supplier" for c in fresh),
+            new_opportunities=sum(c.record == "opportunity" for c in fresh),
+            records_updated=len({(c.record, c.ref) for c in changes if c.field != "added"}),
+            duplicates_prevented=sum(
+                max(0, state.also_at - before.opportunities[ref].also_at)
+                for ref, state in now.opportunities.items()
+                if ref in before.opportunities
+            )
+            if before
+            else 0,
+            errors=[
+                run_log.Failure(
+                    source=w.name,
+                    message=(self.state.sources[w.id].last_error or "")[:300],
+                    url=str(w.url),
+                )
+                for w in failed
+            ],
+        )
+
+    def _add_opportunity(self, item: Opportunity) -> None:
+        name = daily.label(item, self.data)
+        why = ", ".join(WHY[factor].en for factor in reasons(item)[:4])
+        why_he = ", ".join(WHY[factor].he for factor in reasons(item)[:4])
+        supplier = self.suppliers.get(item.supplier or "")
+        self._add(
+            f"opportunity:{item.id}",
+            kind="opportunity",
+            title=Text(
+                en=f"Strong opportunity, {item.score} of 100: {name.en} ({why})",
+                he=f"הזדמנות חזקה, {item.score} מתוך 100: {name.he} ({why_he})",
+            ),
+            url=item.url,
+            source="dataset",
+            status=item.status,
+            priority=1,
+            product=item.product,
+            supplier=item.supplier,
+            unit=item.unit,
+            language=item.language,
+            country=item.country,
+            state=item.state,
+            price_minor=item.price_minor,
+            currency=item.currency,
+            premium=item.premium,
+            due=item.deadline,
+            wholesale=bool(supplier and supplier.wholesale),
+        )
+
+    def _add_report(self, report: daily.Report) -> None:
+        self._add(
+            f"report:{report.date}",
+            kind="daily_report",
+            title=daily.report_text(report),
+            url=f"{alerts.SITE}#/reports",
+            source="dataset",
+            status="verified",
+            priority=2,
+        )
+
+    def _miss_research(self, runs: run_log.Runs, settings: AgentSettings) -> None:
+        """Say once a day that the daily research did not run. It cannot say so itself."""
+        last, today = runs.latest("research"), self.now.astimezone(ZONE).date()
+        if settings.research.paused or last is None or self.state.research_missed == today:
+            return
+        if self.now - last.started_at > run_log.RESEARCH_LATE:
+            self.state.research_missed = today
+            self._add(
+                f"research:{today}",
+                kind="source_problem",
+                title=Text(
+                    en="The daily research did not run on time",
+                    he="המחקר היומי לא רץ בזמן",
+                ),
+                url=f"{alerts.SITE}#/agents",
+                source="research",
+                status="verified",
+                priority=2,
+            )
+
     # ---------- Results ----------
 
     def _publish(self) -> None:
@@ -1085,6 +1248,17 @@ def main() -> int:
     if found := find_problems(data):
         raise SystemExit("\n".join(found))
     live, state = load(directory)
+    settings, files, env = read_settings(), daily.Files.load(directory), dict(os.environ)
+    if told := env.get("RESEARCH_RUN", "").strip():
+        research = run_log.Run.model_validate_json(told)
+        if research.agent != "research":
+            raise SystemExit("RESEARCH_RUN must describe a run of the research agent")
+        files.runs.add(research)
+    if settings.monitor.paused:
+        files.runs.describe(settings, datetime.now(UTC))
+        files.store()
+        log.info("paused in data/agent.json: no page was read")
+        return 0
     hosts = {w.url.host for w in data.watch if w.allowed and w.publish and w.url.host}
     problems: list[str] = []
     with httpx.Client(timeout=20, follow_redirects=False) as client:
@@ -1092,9 +1266,13 @@ def main() -> int:
             data, live, state, Fetcher(client, hosts), datetime.now(UTC), _rates_once(client)
         )
         run.run()
+        record = run.review(files, settings, {}, report_now=env.get("REPORT_NOW") == "true")
+        files.runs.add(record.model_copy(update=run_log.identity(env)))
+        files.runs.describe(settings, datetime.now(UTC))
         test = os.environ.get("TEST_NOTIFICATION") == "true"
         notify(run, alerts.environment(), client, test=test, problems=problems)
     store(directory, run.live, run.state)
+    files.store()
     ok = sum(s.health == "ok" for s in run.live.sources)
     log.info("%d of %d pages read, %d new", ok, len(run.live.sources), len(run.found))
     for problem in problems:

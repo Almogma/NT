@@ -60,6 +60,8 @@ export const ITEM_KINDS = [
   "msrp_changed",
   "social_post",
   "source_problem",
+  "opportunity",
+  "daily_report",
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 export interface CloudItem {

@@ -1,0 +1,1561 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-23T20:30:53.381735Z",
+ "items": [
+  {
+   "id": "post:sg-case-1900",
+   "origin": "post",
+   "url": "https://www.carousell.sg/p/naruto-tcg-enter-naruto-uzumaki-booster-box-english-nt-01-1480534330/",
+   "also_at": [],
+   "supplier": null,
+   "supplier_name": "Carousell Singapore, Naruto TCG",
+   "country": "SG",
+   "product": "nt-01-en",
+   "language": "en",
+   "unit": "booster_case",
+   "state": "preorder",
+   "price_minor": 190000,
+   "currency": "SGD",
+   "quantity": null,
+   "deposit_minor": 20000,
+   "deposit_currency": "SGD",
+   "premium": null,
+   "market_gap": -17.7,
+   "credibility": null,
+   "ships_to_israel": "not_investigated",
+   "paypal": null,
+   "deadline": "2026-12-26",
+   "status": "unverified",
+   "discovered_at": "2026-12-23T19:11:00Z",
+   "verified_at": "2026-12-23T19:11:00Z",
+   "closed_at": null,
+   "score": 77,
+   "coverage": 32,
+   "tier": "needs_verification",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": 11.31
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 8.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": null
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": 0.0
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": 2.0
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unknown",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "offer:universe-tcg/nt-01-en/booster_case",
+   "origin": "offer",
+   "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+   "also_at": [],
+   "supplier": "universe-tcg",
+   "supplier_name": "Universe TCG",
+   "country": "ES",
+   "product": "nt-01-en",
+   "language": "en",
+   "unit": "booster_case",
+   "state": "preorder",
+   "price_minor": 432000,
+   "currency": "EUR",
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": 180.8,
+   "credibility": null,
+   "ships_to_israel": "confirmed",
+   "paypal": true,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-22T19:41:00Z",
+   "verified_at": "2026-12-22T19:41:00Z",
+   "closed_at": null,
+   "score": 59,
+   "coverage": 41,
+   "tier": "needs_verification",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": 0.0
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 8.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": 7.0
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": 2.0
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": 4.0
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "offer:universe-tcg/dp-01-en/double_pack",
+   "origin": "offer",
+   "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+   "also_at": [],
+   "supplier": "universe-tcg",
+   "supplier_name": "Universe TCG",
+   "country": "ES",
+   "product": "dp-01-en",
+   "language": "en",
+   "unit": "double_pack",
+   "state": "preorder",
+   "price_minor": 3490,
+   "currency": "EUR",
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "confirmed",
+   "paypal": true,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-22T22:07:00Z",
+   "verified_at": "2026-12-22T22:07:00Z",
+   "closed_at": null,
+   "score": 56,
+   "coverage": 29,
+   "tier": "needs_verification",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": null
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 0.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": 7.0
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": 2.0
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": 4.0
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "price_unmeasured",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "offer:universe-tcg/st-01-en/starter_deck",
+   "origin": "offer",
+   "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+   "also_at": [],
+   "supplier": "universe-tcg",
+   "supplier_name": "Universe TCG",
+   "country": "ES",
+   "product": "st-01-en",
+   "language": "en",
+   "unit": "starter_deck",
+   "state": "preorder",
+   "price_minor": 2490,
+   "currency": "EUR",
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "confirmed",
+   "paypal": true,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-22T22:07:00Z",
+   "verified_at": "2026-12-22T22:07:00Z",
+   "closed_at": null,
+   "score": 56,
+   "coverage": 29,
+   "tier": "needs_verification",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": null
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 0.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": 7.0
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": 2.0
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": 4.0
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "price_unmeasured",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "post:sg-box-165",
+   "origin": "post",
+   "url": "https://www.carousell.sg/p/naruto-tcg-enter-naruto-uzumaki-booster-box-english-nt-01-1480534330/",
+   "also_at": [],
+   "supplier": null,
+   "supplier_name": "Carousell Singapore, Naruto TCG",
+   "country": "SG",
+   "product": "nt-01-en",
+   "language": "en",
+   "unit": "booster_box",
+   "state": "preorder",
+   "price_minor": 16500,
+   "currency": "SGD",
+   "quantity": null,
+   "deposit_minor": 5000,
+   "deposit_currency": "SGD",
+   "premium": null,
+   "market_gap": -15.5,
+   "credibility": null,
+   "ships_to_israel": "not_investigated",
+   "paypal": null,
+   "deadline": "2026-12-26",
+   "status": "unverified",
+   "discovered_at": "2026-12-23T19:11:00Z",
+   "verified_at": "2026-12-23T19:11:00Z",
+   "closed_at": null,
+   "score": 50,
+   "coverage": 32,
+   "tier": "needs_verification",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": 10.65
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 0.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": null
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": 0.0
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": 2.0
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unknown",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "post:distributor-info/dp-01-en",
+   "origin": "post",
+   "url": "https://x.com/OrangeSamuraiD/status/2130506215495029082",
+   "also_at": [
+    "https://x.com/PokeHEX5555/status/2130644670917251542",
+    "https://x.com/Pokecop_/status/2130721318509383882"
+   ],
+   "supplier": null,
+   "supplier_name": "OrangeSamuraiD",
+   "country": null,
+   "product": "dp-01-en",
+   "language": "en",
+   "unit": null,
+   "state": "announced",
+   "price_minor": null,
+   "currency": null,
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "not_investigated",
+   "paypal": null,
+   "deadline": null,
+   "status": "corroborated",
+   "discovered_at": "2026-12-23T19:11:00Z",
+   "verified_at": "2026-12-23T19:11:00Z",
+   "closed_at": null,
+   "score": 50,
+   "coverage": 12,
+   "tier": "needs_verification",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": null
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 6.0
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": null
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": 0.0
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": null
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unknown",
+    "no_price",
+    "not_orderable",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "offer:turol/nt-01-en/booster_box",
+   "origin": "offer",
+   "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+   "also_at": [],
+   "supplier": "turol",
+   "supplier_name": "Turol Games",
+   "country": "ES",
+   "product": "nt-01-en",
+   "language": "en",
+   "unit": "booster_box",
+   "state": "unknown",
+   "price_minor": 12000,
+   "currency": "EUR",
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": -14.6,
+   "credibility": null,
+   "ships_to_israel": "not_investigated",
+   "paypal": null,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-23T17:43:00Z",
+   "verified_at": "2026-12-23T17:43:00Z",
+   "closed_at": null,
+   "score": 45,
+   "coverage": 30,
+   "tier": "needs_verification",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": 10.38
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 0.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": null
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": 0.0
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "state_unknown",
+    "not_orderable",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "post:it-jumanji-double-pack",
+   "origin": "post",
+   "url": "https://t.me/jumanjigamesit/2492",
+   "also_at": [
+    "https://t.me/jumanjigamesit/2513"
+   ],
+   "supplier": "jumanji",
+   "supplier_name": "Jumanji Games",
+   "country": "IT",
+   "product": "dp-01-en",
+   "language": "en",
+   "unit": "double_pack",
+   "state": "preorder",
+   "price_minor": 1699,
+   "currency": "EUR",
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "not_investigated",
+   "paypal": true,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-23T19:11:00Z",
+   "verified_at": "2026-12-23T19:11:00Z",
+   "closed_at": null,
+   "score": 33,
+   "coverage": 22,
+   "tier": "needs_verification",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": null
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 0.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": null
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": 0.0
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": 4.0
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "price_unmeasured",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "post:it-jumanji-starters/st-01-en",
+   "origin": "post",
+   "url": "https://t.me/jumanjigamesit/2489",
+   "also_at": [
+    "https://t.me/jumanjigamesit/2490",
+    "https://t.me/jumanjigamesit/2491"
+   ],
+   "supplier": "jumanji",
+   "supplier_name": "Jumanji Games",
+   "country": "IT",
+   "product": "st-01-en",
+   "language": "en",
+   "unit": "starter_deck",
+   "state": "preorder",
+   "price_minor": 1999,
+   "currency": "EUR",
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "not_investigated",
+   "paypal": true,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-23T19:11:00Z",
+   "verified_at": "2026-12-23T19:11:00Z",
+   "closed_at": null,
+   "score": 33,
+   "coverage": 22,
+   "tier": "needs_verification",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": null
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 0.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": null
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": 0.0
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": 4.0
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "price_unmeasured",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "offer:jct/pcc-00-ja/premium",
+   "origin": "offer",
+   "url": "https://jctstore.jp/en",
+   "also_at": [],
+   "supplier": "jct",
+   "supplier_name": "JCT Store",
+   "country": "JP",
+   "product": "pcc-00-ja",
+   "language": "ja",
+   "unit": "premium",
+   "state": "announced",
+   "price_minor": null,
+   "currency": null,
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "international_unconfirmed",
+   "paypal": null,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-23T03:07:00Z",
+   "verified_at": "2026-12-23T03:07:00Z",
+   "closed_at": null,
+   "score": 26,
+   "coverage": 31,
+   "tier": "needs_verification",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": null
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 0.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": 0.0
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": 2.8
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": 2.0
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": 0.0
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "no_price",
+    "not_orderable",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "offer:brodepot/nt-01-ja/booster_pack",
+   "origin": "offer",
+   "url": "https://www.ebay.com/itm/801059201802",
+   "also_at": [],
+   "supplier": "brodepot",
+   "supplier_name": "Brodepot Official Outlet (eBay)",
+   "country": "HK",
+   "product": "nt-01-ja",
+   "language": "ja",
+   "unit": "booster_pack",
+   "state": "preorder",
+   "price_minor": null,
+   "currency": null,
+   "quantity": 10,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "not_investigated",
+   "paypal": null,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-21T01:57:00Z",
+   "verified_at": "2026-12-21T01:57:00Z",
+   "closed_at": null,
+   "score": 18,
+   "coverage": 22,
+   "tier": "needs_verification",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": null
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 0.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": 0.83
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": null
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": 0.0
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "no_price",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "offer:oupi/nt-01-en/booster_case",
+   "origin": "offer",
+   "url": "https://oupi.eu/en/566-naruto-card-game",
+   "also_at": [],
+   "supplier": "oupi",
+   "supplier_name": "Oupi",
+   "country": "FR",
+   "product": "nt-01-en",
+   "language": "en",
+   "unit": "booster_case",
+   "state": "sold_out",
+   "price_minor": 167988,
+   "currency": "EUR",
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": 9.2,
+   "credibility": null,
+   "ships_to_israel": "not_investigated",
+   "paypal": null,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-23T17:43:00Z",
+   "verified_at": "2026-12-23T17:43:00Z",
+   "closed_at": "2026-12-23T17:43:00Z",
+   "score": 48,
+   "coverage": 30,
+   "tier": "expired",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": 3.24
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 8.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": null
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": 0.0
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "not_orderable",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "offer:the-uncommon-shop/nt-01-en/booster_box",
+   "origin": "offer",
+   "url": "https://theuncommonshop.ch/product/naruto-card-game-enter-naruto-uzumaki-nt01-booster-display/",
+   "also_at": [],
+   "supplier": "the-uncommon-shop",
+   "supplier_name": "The Uncommon Shop",
+   "country": "CH",
+   "product": "nt-01-en",
+   "language": "en",
+   "unit": "booster_box",
+   "state": "sold_out",
+   "price_minor": 12995,
+   "currency": "CHF",
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": 0.3,
+   "credibility": null,
+   "ships_to_israel": "inquiry",
+   "paypal": true,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-23T19:00:00Z",
+   "verified_at": "2026-12-23T19:00:00Z",
+   "closed_at": "2026-12-23T19:00:00Z",
+   "score": 39,
+   "coverage": 41,
+   "tier": "expired",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": 5.91
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 0.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": 2.8
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": 0.0
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": 4.0
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "not_orderable",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "offer:oupi/dp-01-en/double_pack",
+   "origin": "offer",
+   "url": "https://oupi.eu/en/566-naruto-card-game",
+   "also_at": [],
+   "supplier": "oupi",
+   "supplier_name": "Oupi",
+   "country": "FR",
+   "product": "dp-01-en",
+   "language": "en",
+   "unit": "double_pack",
+   "state": "sold_out",
+   "price_minor": 1625,
+   "currency": "EUR",
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "not_investigated",
+   "paypal": null,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-23T17:43:00Z",
+   "verified_at": "2026-12-23T17:43:00Z",
+   "closed_at": "2026-12-23T17:43:00Z",
+   "score": 18,
+   "coverage": 18,
+   "tier": "expired",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": null
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 0.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": null
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": 0.0
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "price_unmeasured",
+    "not_orderable",
+    "low_coverage"
+   ]
+  },
+  {
+   "id": "offer:oupi/st-01-en/starter_deck",
+   "origin": "offer",
+   "url": "https://oupi.eu/en/566-naruto-card-game",
+   "also_at": [],
+   "supplier": "oupi",
+   "supplier_name": "Oupi",
+   "country": "FR",
+   "product": "st-01-en",
+   "language": "en",
+   "unit": "starter_deck",
+   "state": "sold_out",
+   "price_minor": 2333,
+   "currency": "EUR",
+   "quantity": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "not_investigated",
+   "paypal": null,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-23T17:43:00Z",
+   "verified_at": "2026-12-23T17:43:00Z",
+   "closed_at": "2026-12-23T17:43:00Z",
+   "score": 18,
+   "coverage": 18,
+   "tier": "expired",
+   "factors": [
+    {
+     "id": "premium",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "market",
+     "weight": 12,
+     "earned": null
+    },
+    {
+     "id": "credibility",
+     "weight": 20,
+     "earned": null
+    },
+    {
+     "id": "evidence",
+     "weight": 8,
+     "earned": 3.2
+    },
+    {
+     "id": "sealed_case",
+     "weight": 8,
+     "earned": 0.0
+    },
+    {
+     "id": "quantity",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "allocation",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "israel",
+     "weight": 7,
+     "earned": null
+    },
+    {
+     "id": "international",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "forwarder",
+     "weight": 2,
+     "earned": 0.0
+    },
+    {
+     "id": "paypal",
+     "weight": 4,
+     "earned": null
+    },
+    {
+     "id": "deadline",
+     "weight": 2,
+     "earned": null
+    },
+    {
+     "id": "landed",
+     "weight": 2,
+     "earned": null
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "price_unmeasured",
+    "not_orderable",
+    "low_coverage"
+   ]
+  }
+ ]
+}

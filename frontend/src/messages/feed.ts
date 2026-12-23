@@ -51,6 +51,8 @@ export const feed = {
   "item.msrp_changed": ["Official price changed", "המחיר הרשמי השתנה"],
   "item.social_post": ["Social media post", "פוסט ברשת חברתית"],
   "item.source_problem": ["Source problem", "תקלה במקור"],
+  "item.opportunity": ["Strong opportunity", "הזדמנות חזקה"],
+  "item.daily_report": ["Daily report", "דוח יומי"],
   "item.other": ["Update", "עדכון"],
 
   "live.off": ["No live monitoring is connected to this copy of the site.", "לא מחובר ניטור חי לעותק הזה של האתר."],
