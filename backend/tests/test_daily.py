@@ -11,6 +11,7 @@ from ntintel.agent import FACTORS, AgentSettings, next_daily
 from ntintel.cloud import Pass, State, credibility_ratings
 from ntintel.dataset import read_dataset
 from ntintel.fetch import FetchError
+from ntintel.freshness import Freshness
 from ntintel.history import Changes
 from ntintel.opportunities import Current, FactorScore, Opportunities, Ranking, Rating, total
 from ntintel.review import review
@@ -374,6 +375,8 @@ def test_the_samples_the_website_is_tested_with_are_valid():
         "runs": runs.Runs,
         "report": daily.Report,
         "report_index": daily.ReportIndex,
+        "freshness": Freshness,
+        "weekly": daily.Weekly,
     }.items():
         text = (SAMPLES / f"{name}.json").read_text()
         assert json.loads(model.model_validate_json(text).model_dump_json()) == json.loads(text)

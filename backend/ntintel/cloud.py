@@ -73,6 +73,7 @@ KNOWN_LINES = 3000
 PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
 FASTEST = {"official_site": 30, "retailer": 60}  # minutes between two readings of one page
+READ_WHOLE = timedelta(hours=24)
 PROBLEM_AFTER = 5  # failures in a row
 DEADLINE_DAYS = (14, 3, 1, 0)
 BULK = 5  # more new records of one kind than this become one line
@@ -155,6 +156,7 @@ class SourceState(Model):
     next_run_at: AwareDatetime | None = None
     last_attempt_at: AwareDatetime | None = None
     last_checked_at: AwareDatetime | None = None
+    read_whole_at: AwareDatetime | None = None
     last_error: str | None = None
     last_status: int | None = None
     failures: int = 0
@@ -253,6 +255,9 @@ class Pass:
         retry_after = 0
         self.read.append(watch)
         started = time.monotonic()
+        # Once a day a page is read whole even if it did not change, in case its reader did.
+        if source.read_whole_at is None or self.now - source.read_whole_at > READ_WHOLE:
+            self.state.etags.pop(str(watch.url), None)
         try:
             page = self.fetcher.get(str(watch.url))
             read = {
@@ -275,7 +280,7 @@ class Pass:
             source.last_status = None
         else:
             source.last_error, source.last_status, source.failures = None, 200, 0
-            source.last_checked_at = self.now
+            source.last_checked_at = source.read_whole_at = self.now
         self.seconds[watch.id] = time.monotonic() - started
         source.last_attempt_at = self.now
         every = timedelta(minutes=self.minutes(watch))

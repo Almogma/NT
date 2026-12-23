@@ -1,0 +1,276 @@
+{
+ "version": 1,
+ "week": "2026-W52",
+ "since": "2026-12-16T20:43:55.637115Z",
+ "generated_at": "2026-12-23T21:07:08.780163Z",
+ "runs": {
+  "monitor": 3,
+  "research": 0,
+  "failed": 0
+ },
+ "markets": {
+  "en": {
+   "listings": 65,
+   "orderable": 22,
+   "average_premium": null,
+   "measured": 0
+  },
+  "ja": {
+   "listings": 4,
+   "orderable": 2,
+   "average_premium": 120.7,
+   "measured": 1
+  }
+ },
+ "countries": [
+  [
+   "SG",
+   8
+  ],
+  [
+   "ES",
+   5
+  ],
+  [
+   "IT",
+   5
+  ],
+  [
+   "CA",
+   1
+  ],
+  [
+   "HK",
+   1
+  ],
+  [
+   "MX",
+   1
+  ],
+  [
+   "NL",
+   1
+  ],
+  [
+   "RO",
+   1
+  ],
+  [
+   "US",
+   1
+  ]
+ ],
+ "opened": 0,
+ "restocked": 0,
+ "closed": 0,
+ "price_moves": [],
+ "new_suppliers": [
+  {
+   "title": {
+    "en": "MasterPacks",
+    "he": "MasterPacks"
+   },
+   "url": "https://masterpacks.pt/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "masterpacks",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Stalozaidimai.EU",
+    "he": "Stalozaidimai.EU"
+   },
+   "url": "https://www.stalozaidimai.eu/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "stalozaidimai",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Brints Collectibles",
+    "he": "Brints Collectibles"
+   },
+   "url": "https://brintsco.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "brints",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "TCG Europe",
+    "he": "TCG Europe"
+   },
+   "url": "https://tcgeurope.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "tcg-europe",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "The One Piece Vault",
+    "he": "The One Piece Vault"
+   },
+   "url": "https://www.theonepiecevault.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "the-one-piece-vault",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Ronin il Covo dei Samurai",
+    "he": "Ronin il Covo dei Samurai"
+   },
+   "url": "https://ronintcg.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "ronin-tcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Decks y Mazos",
+    "he": "Decks y Mazos"
+   },
+   "url": "https://decksymazos.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "decks-y-mazos",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Ità Casa",
+    "he": "Ità Casa"
+   },
+   "url": "https://agingros.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "ita-casa",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "OPSS Market",
+    "he": "OPSS Market"
+   },
+   "url": "https://opssmarket.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "opss-market",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dave & Adam's Card World",
+    "he": "Dave & Adam's Card World"
+   },
+   "url": "https://www.dacardworld.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "da-card-world",
+   "product": null,
+   "opportunity": null
+  }
+ ],
+ "credibility": [],
+ "launches": [
+  {
+   "title": {
+    "en": "Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha",
+    "he": "Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha"
+   },
+   "url": "https://www.naruto-cardgame.com/en/products/decks/starter-set.php",
+   "date": "2027-04-09",
+   "product": "limited-set-en"
+  },
+  {
+   "title": {
+    "en": "Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha",
+    "he": "Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha"
+   },
+   "url": "https://www.naruto-cardgame.com/jp/products/decks/starter-set.php",
+   "date": "2027-04-10",
+   "product": "limited-set-ja"
+  },
+  {
+   "title": {
+    "en": "NT-01 Booster Pack ENTER: Naruto Uzumaki",
+    "he": "NT-01 Booster Pack ENTER: Naruto Uzumaki"
+   },
+   "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
+   "date": "2027-06-25",
+   "product": "nt-01-en"
+  },
+  {
+   "title": {
+    "en": "ST-01 Starter Deck Naruto Uzumaki",
+    "he": "ST-01 Starter Deck Naruto Uzumaki"
+   },
+   "url": "https://www.naruto-cardgame.com/en/products/decks/st01.php",
+   "date": "2027-06-25",
+   "product": "st-01-en"
+  },
+  {
+   "title": {
+    "en": "ST-02 Starter Deck Sasuke Uchiha",
+    "he": "ST-02 Starter Deck Sasuke Uchiha"
+   },
+   "url": "https://www.naruto-cardgame.com/en/products/decks/st02.php",
+   "date": "2027-06-25",
+   "product": "st-02-en"
+  },
+  {
+   "title": {
+    "en": "ST-03 Starter Deck Gaara",
+    "he": "ST-03 Starter Deck Gaara"
+   },
+   "url": "https://www.naruto-cardgame.com/en/products/decks/st03.php",
+   "date": "2027-06-25",
+   "product": "st-03-en"
+  },
+  {
+   "title": {
+    "en": "NT-01 Booster Pack Enter: Naruto Uzumaki!",
+    "he": "NT-01 Booster Pack Enter: Naruto Uzumaki!"
+   },
+   "url": "https://www.naruto-cardgame.com/jp/products/boosters/nt01.php",
+   "date": "2027-06-26",
+   "product": "nt-01-ja"
+  },
+  {
+   "title": {
+    "en": "ST-01 Starter Deck Naruto Uzumaki",
+    "he": "ST-01 Starter Deck Naruto Uzumaki"
+   },
+   "url": "https://www.naruto-cardgame.com/jp/products/decks/st01.php",
+   "date": "2027-06-26",
+   "product": "st-01-ja"
+  }
+ ],
+ "days_measured": 0,
+ "coverage": {
+  "listing": null,
+  "shipping": null,
+  "payments": null,
+  "reviews": null,
+  "contact": null,
+  "product": null,
+  "msrp": null,
+  "event": null,
+  "channel": null
+ }
+}

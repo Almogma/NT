@@ -6,41 +6,142 @@
    "paused": false,
    "every_minutes": 30,
    "daily_at": null,
-   "next_run_at": "2026-12-23T20:41:00Z"
+   "next_run_at": "2026-12-23T21:11:00Z"
   },
   {
    "id": "research",
    "paused": false,
    "every_minutes": null,
-   "daily_at": "06:30",
-   "next_run_at": "2026-12-24T06:30:00+02:00"
+   "daily_at": "06:23",
+   "next_run_at": "2026-12-24T06:23:00+02:00"
   }
  ],
  "runs": [
   {
-   "id": "local:20261223T203052",
+   "id": "local:20261223T210708",
    "agent": "monitor",
-   "started_at": "2026-12-23T20:30:52.571349Z",
-   "finished_at": "2026-12-23T20:30:52.895794Z",
+   "started_at": "2026-12-23T21:07:08.733008Z",
+   "finished_at": "2026-12-23T21:07:08.754869Z",
    "status": "ok",
    "trigger": "manual",
    "sources_checked": 0,
    "sources_failed": 0,
    "searches": 0,
-   "new_suppliers": 0,
-   "new_opportunities": 0,
-   "records_updated": 0,
+   "new_suppliers": 10,
+   "new_opportunities": 15,
+   "records_updated": 6,
    "duplicates_prevented": 0,
+   "workers": [
+    {
+     "id": "official",
+     "checked": 0,
+     "verified": 0,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 0,
+     "failed": 0,
+     "skipped": 8,
+     "seconds": 0.0
+    },
+    {
+     "id": "price",
+     "checked": 0,
+     "verified": 0,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 0,
+     "failed": 0,
+     "skipped": 4,
+     "seconds": 0.0
+    },
+    {
+     "id": "availability",
+     "checked": 0,
+     "verified": 0,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 0,
+     "failed": 0,
+     "skipped": 4,
+     "seconds": 0.0
+    },
+    {
+     "id": "discovery",
+     "checked": 0,
+     "verified": 0,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 0,
+     "failed": 0,
+     "skipped": 4,
+     "seconds": 0.0
+    },
+    {
+     "id": "trust",
+     "checked": 104,
+     "verified": 104,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 104,
+     "failed": 0,
+     "skipped": 0,
+     "seconds": null
+    },
+    {
+     "id": "ranking",
+     "checked": 69,
+     "verified": 69,
+     "new": 15,
+     "updated": 22,
+     "unchanged": 32,
+     "failed": 0,
+     "skipped": 0,
+     "seconds": 0.01
+    },
+    {
+     "id": "quality",
+     "checked": 686,
+     "verified": 686,
+     "new": 0,
+     "updated": 33,
+     "unchanged": 653,
+     "failed": 0,
+     "skipped": 0,
+     "seconds": null
+    },
+    {
+     "id": "reporting",
+     "checked": 1,
+     "verified": 1,
+     "new": 1,
+     "updated": 0,
+     "unchanged": 0,
+     "failed": 0,
+     "skipped": 0,
+     "seconds": 0.0
+    },
+    {
+     "id": "health",
+     "checked": 16,
+     "verified": 16,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 16,
+     "failed": 0,
+     "skipped": 0,
+     "seconds": null
+    }
+   ],
    "published": null,
    "note": null,
    "errors": [],
    "url": null
   },
   {
-   "id": "local:20261223T203051",
+   "id": "local:20261223T204455",
    "agent": "monitor",
-   "started_at": "2026-12-23T20:30:51.356268Z",
-   "finished_at": "2026-12-23T20:30:51.615116Z",
+   "started_at": "2026-12-23T20:44:55.637115Z",
+   "finished_at": "2026-12-23T21:07:08.709391Z",
    "status": "ok",
    "trigger": "manual",
    "sources_checked": 0,
@@ -50,10 +151,120 @@
    "new_opportunities": 0,
    "records_updated": 0,
    "duplicates_prevented": 0,
+   "workers": [
+    {
+     "id": "official",
+     "checked": 0,
+     "verified": 0,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 0,
+     "failed": 0,
+     "skipped": 8,
+     "seconds": 0.0
+    },
+    {
+     "id": "price",
+     "checked": 0,
+     "verified": 0,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 0,
+     "failed": 0,
+     "skipped": 4,
+     "seconds": 0.0
+    },
+    {
+     "id": "availability",
+     "checked": 0,
+     "verified": 0,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 0,
+     "failed": 0,
+     "skipped": 4,
+     "seconds": 0.0
+    },
+    {
+     "id": "discovery",
+     "checked": 0,
+     "verified": 0,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 0,
+     "failed": 0,
+     "skipped": 4,
+     "seconds": 0.0
+    },
+    {
+     "id": "trust",
+     "checked": 94,
+     "verified": 94,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 94,
+     "failed": 0,
+     "skipped": 0,
+     "seconds": null
+    },
+    {
+     "id": "ranking",
+     "checked": 54,
+     "verified": 54,
+     "new": 1,
+     "updated": 10,
+     "unchanged": 43,
+     "failed": 0,
+     "skipped": 0,
+     "seconds": 0.01
+    },
+    {
+     "id": "quality",
+     "checked": 628,
+     "verified": 628,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 628,
+     "failed": 0,
+     "skipped": 0,
+     "seconds": null
+    },
+    {
+     "id": "health",
+     "checked": 16,
+     "verified": 16,
+     "new": 0,
+     "updated": 0,
+     "unchanged": 16,
+     "failed": 0,
+     "skipped": 0,
+     "seconds": null
+    }
+   ],
    "published": null,
    "note": null,
    "errors": [],
    "url": null
+  },
+  {
+   "id": "github:51433812833.1",
+   "agent": "monitor",
+   "started_at": "2026-12-23T20:43:55.637115Z",
+   "finished_at": "2026-12-23T20:44:17.775157Z",
+   "status": "ok",
+   "trigger": "manual",
+   "sources_checked": 4,
+   "sources_failed": 0,
+   "searches": 0,
+   "new_suppliers": 0,
+   "new_opportunities": 0,
+   "records_updated": 0,
+   "duplicates_prevented": 0,
+   "workers": [],
+   "published": null,
+   "note": null,
+   "errors": [],
+   "url": "https://github.com/Almogma/NT/actions/runs/51433812833"
   }
  ]
 }

@@ -1,6 +1,6 @@
 import settingsFile from "../../../data/agent.json";
 import {
-  AGENTS, FACTORS, MONITOR_URL, RESEARCH_URL, SETTINGS_EDIT_URL, SOURCE_KINDS, agentHealth, settingsProblems, settingsText, total,
+  AGENTS, FACTORS, MONITOR_URL, RESEARCH_URL, SETTINGS_EDIT_URL, SOURCE_KINDS, TOPICS, agentHealth, settingsProblems, settingsText, total,
   type AgentId, type AgentInfo, type AgentRun, type AgentSettings, type FactorId,
 } from "../agent";
 import { copy } from "../actions";
@@ -83,7 +83,8 @@ const changeTab = (): Html => {
 // ---------- Settings ----------
 
 /** Kept in this browser until the owner saves it in the repository, and dropped once the two match. */
-const draft = (): AgentSettings => load<AgentSettings | null>("agentDraft", null) ?? structuredClone(saved);
+// A draft kept by an older version of this page may lack what was added since.
+const draft = (): AgentSettings => ({ ...structuredClone(saved), ...load<AgentSettings | null>("agentDraft", null) });
 const lines = (text: string): string[] => [...new Set(text.split("\n").map((l) => l.trim()).filter(Boolean))];
 const codes = (text: string): string[] => [...new Set(text.split(/[\s,]+/).filter(Boolean))];
 
@@ -95,7 +96,7 @@ function preview(now: AgentSettings): Html {
 }
 
 const NAMES: Record<string, () => string> = {
-  weights: () => t("agent.weights"), thresholds: () => t("agent.thresholds"), countries: () => t("agent.countries"), languages: () => t("agent.languages"),
+  weights: () => t("agent.weights"), thresholds: () => t("agent.thresholds"), freshness: () => t("agent.freshness"), countries: () => t("agent.countries"), languages: () => t("agent.languages"),
   keywords: () => t("agent.keywords"), sources: () => t("agent.kinds"), research: () => t("agent.research.time"), report: () => t("agent.report.time"),
 };
 
@@ -122,6 +123,7 @@ function settings(): Html {
     ${section(t("agent.weights"), html`<p class="muted">${t("agent.weights.help")}</p><div class="fields">${FACTORS.map((id) => number(`weight.${id}`, t(`opp.factor.${id}`), now.weights[id], 100))}</div>
       <h3>${t("agent.preview")}</h3><div data-preview>${preview(now)}</div>`)}
     ${section(t("agent.thresholds"), html`<div class="fields">${(["hot", "good", "min_credibility", "min_coverage", "stale_days"] as const).map((k) => number(`threshold.${k}`, t(`agent.threshold.${k}`), now.thresholds[k], k === "stale_days" ? 60 : 100))}</div>`)}
+    ${section(t("agent.freshness"), html`<p class="muted">${t("agent.freshness.help")}</p><div class="fields">${TOPICS.map((k) => number(`freshness.${k}`, t(`topic.${k}`), now.freshness[k], 8760))}</div>`)}
     ${section(t("agent.search"), html`
       <label>${t("agent.keywords")}<textarea name="keywords" rows="8" dir="auto">${now.keywords.join("\n")}</textarea></label>
       <label>${t("agent.countries")}<input name="countries" dir="ltr" value="${now.countries.join(", ")}" /><small>${now.countries.filter((c) => /^[A-Z]{2}$/.test(c)).map(countryName).join(", ")}</small></label>
@@ -147,6 +149,7 @@ function read(form: HTMLFormElement): AgentSettings {
       hot: number("threshold.hot"), good: number("threshold.good"), min_credibility: number("threshold.min_credibility"),
       min_coverage: number("threshold.min_coverage"), stale_days: number("threshold.stale_days"),
     },
+    freshness: Object.fromEntries(TOPICS.map((k) => [k, number(`freshness.${k}`)])) as AgentSettings["freshness"],
     countries: codes(text("countries").toUpperCase()),
     languages: codes(text("languages").toLowerCase()),
     keywords: lines(text("keywords")),

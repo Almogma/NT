@@ -19,7 +19,7 @@ from ntintel.opportunities import Attempt, Opportunities
 KEEP_DAYS = 180
 EXPIRING = 0.75  # of the time a record stays fresh
 RETRY = timedelta(hours=6)  # after a first failure, twice as long after each next one
-ARCHIVED_EVERY = timedelta(days=60)
+CLOSED_EVERY, ARCHIVED_EVERY = timedelta(days=7), timedelta(days=60)
 TOPICS: tuple[Topic, ...] = get_args(Topic)
 
 Status = Literal["fresh", "expiring", "stale", "unreachable", "manual", "archived"]
@@ -129,6 +129,7 @@ class Survey:
         page: Reading | None = None,
         check_ref: str | None = None,
         discovered: datetime | None = None,
+        closed: bool = False,
         archived: bool = False,
         by: By = "research",
     ) -> None:
@@ -149,6 +150,8 @@ class Survey:
         lasts = timedelta(hours=self.settings.freshness[topic])
         if archived:
             lasts = max(lasts, ARCHIVED_EVERY)
+        elif closed:  # It may open again, so it is still looked at.
+            lasts = max(lasts, CLOSED_EVERY)
 
         if failures and attempted:
             next_check = attempted + min(RETRY * 2 ** min(failures - 1, 6), max(lasts, RETRY))
@@ -205,6 +208,7 @@ class Survey:
                 page=pages.get(item.id),
                 check_ref=item.id.split("/")[0] if item.origin == "post" else item.id,
                 discovered=item.discovered_at,
+                closed=item.stage in ("expired", "unavailable"),
                 archived=item.stage == "archived",
             )
 

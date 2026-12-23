@@ -56,7 +56,7 @@ class Failure(Model):
 
 
 class Worker(Model):
-    """What one specialised part of a run did. A part that did not run is left out."""
+    """What one specialised part of a run did. `checked: 0` with `skipped` means none was due."""
 
     id: WorkerId
     checked: Count = 0

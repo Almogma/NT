@@ -3,24 +3,29 @@
  "reports": [
   {
    "date": "2026-12-23",
-   "since": "2026-12-22T20:33:44.853045Z",
-   "generated_at": "2026-12-23T20:33:44.853045Z",
+   "since": "2026-12-22T21:07:08.733008Z",
+   "generated_at": "2026-12-23T21:07:08.733008Z",
    "counts": {
     "top": 0,
-    "new_suppliers": 42,
+    "new_suppliers": 10,
     "verified_suppliers": 0,
-    "preorders": 0,
-    "cases": 0,
+    "preorders": 5,
+    "cases": 1,
     "products": 0,
     "price_drops": 0,
+    "price_rises": 0,
     "restocks": 0,
-    "expired": 1,
+    "expired": 0,
+    "updated": 1,
+    "recheck": 0,
     "credibility": 0,
-    "israel": 4,
-    "policies": 25,
-    "official": 0,
-    "deadlines": 2
+    "israel": 0,
+    "policies": 1,
+    "official": 2,
+    "deadlines": 2,
+    "issues": 0
    }
   }
- ]
+ ],
+ "weekly": []
 }

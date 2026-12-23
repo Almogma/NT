@@ -1,24 +1,28 @@
 import type { Change } from "../agent";
 import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
-import { pick, t, term } from "../i18n";
+import { lang, pick, t, term } from "../i18n";
 import { outside } from "../view";
 
-const GROUP: Partial<Record<Change["field"], string>> = { israel: "ship", status: "vendor", state: "state", tier: "opp.tier" };
+const GROUP: Partial<Record<Change["field"], string>> = { israel: "ship", status: "vendor", state: "state", tier: "opp.tier", stage: "opp.stage", health: "log.health" };
 
 /** A value as the site calls it elsewhere. Prices and scores come written out. */
 function value(field: Change["field"], raw: string | null): string {
   if (raw === null || raw === "") return t("unknown");
-  if (field === "paypal") return t(["true", "yes"].includes(raw.toLowerCase()) ? "yes" : "no");
+  if (field === "paypal" || field === "tax") return t(["true", "yes"].includes(raw.toLowerCase()) ? "yes" : "no");
   if (field === "payments") return raw.split(/,\s*/).map((p) => term("pay", p)).join(", ");
   const group = GROUP[field];
   return group ? term(group, raw) : raw;
 }
 
-export const changeText = (c: Pick<Change, "field" | "before" | "after">): string =>
+/** The reader's language where the text has both. Changes from before both were kept have only one. */
+const side = (field: Change["field"], raw: string | null, hebrew?: string | null) =>
+  value(field, (lang() === "he" && hebrew) || raw);
+
+export const changeText = (c: Pick<Change, "field" | "before" | "after"> & Partial<Change>): string =>
   c.field === "added" || c.field === "removed"
     ? t(`log.field.${c.field}`)
-    : `${t(`log.field.${c.field}`)}: ${t("change.fromto", { before: value(c.field, c.before), after: value(c.field, c.after) })}`;
+    : `${t(`log.field.${c.field}`)}: ${t("change.fromto", { before: side(c.field, c.before, c.before_he), after: side(c.field, c.after, c.after_he) })}`;
 
 export const changeLog = (items: Change[]): Html => html`<ul class="claims">${items.map((c) => html`<li>
   <b>${c.url ? outside(c.url, pick(c.title)) : pick(c.title)}</b> <time class="muted">${formatStamp(c.at)}</time>
