@@ -6,6 +6,7 @@
    "paused": false,
    "every_minutes": 30,
    "daily_at": null,
+   "every_hours": null,
    "next_run_at": "2026-12-23T23:11:00Z"
   },
   {
@@ -13,15 +14,16 @@
    "paused": false,
    "every_minutes": null,
    "daily_at": "06:23",
+   "every_hours": 6,
    "next_run_at": "2026-12-24T06:23:00+02:00"
   }
  ],
  "runs": [
   {
-   "id": "local:20261223T224456",
+   "id": "local:20261223T230749",
    "agent": "monitor",
-   "started_at": "2026-12-23T22:44:56.774767Z",
-   "finished_at": "2026-12-23T22:44:56.840053Z",
+   "started_at": "2026-12-23T23:07:49.104559Z",
+   "finished_at": "2026-12-23T23:07:49.145281Z",
    "status": "ok",
    "trigger": "manual",
    "sources_checked": 0,
@@ -96,7 +98,7 @@
      "unchanged": 17,
      "failed": 0,
      "skipped": 0,
-     "seconds": 0.05
+     "seconds": 0.03
     },
     {
      "id": "quality",
@@ -141,7 +143,7 @@
    "id": "local:20261223T214549",
    "agent": "monitor",
    "started_at": "2026-12-23T21:45:49.514205Z",
-   "finished_at": "2026-12-23T22:44:56.736972Z",
+   "finished_at": "2026-12-23T23:07:49.075312Z",
    "status": "ok",
    "trigger": "manual",
    "sources_checked": 0,
@@ -216,7 +218,7 @@
      "unchanged": 2,
      "failed": 0,
      "skipped": 0,
-     "seconds": 0.03
+     "seconds": 0.02
     },
     {
      "id": "quality",

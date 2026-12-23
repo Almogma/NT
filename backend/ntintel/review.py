@@ -416,18 +416,19 @@ class Review:
                     setattr(news, name, value)
 
     def _miss_research(self) -> None:
-        """Say once a day that the daily research did not run. It cannot say so itself."""
+        """Say once a day that a planned research did not run. It cannot say so itself."""
         last, today = self.files.runs.latest("research"), self.now.astimezone(ZONE).date()
         if self.settings.research.paused or last is None or self.state.research_missed == today:
             return
-        if self.now - last.started_at > run_log.RESEARCH_LATE:
+        wait = timedelta(hours=self.settings.research.every_hours) + run_log.RESEARCH_GRACE
+        if self.now - last.started_at > wait:
             self.state.research_missed = today
             self.pass_._add(
                 f"research:{today}",
                 kind="source_problem",
                 title=Text(
-                    en="The daily research did not run on time",
-                    he="המחקר היומי לא רץ בזמן",
+                    en="The web research did not run on time",
+                    he="החיפוש ברשת לא רץ בזמן",
                 ),
                 url=f"{alerts.SITE}#/agents",
                 source="research",

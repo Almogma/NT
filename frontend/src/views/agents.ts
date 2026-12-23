@@ -30,6 +30,13 @@ function duration(run: AgentRun): string {
 const errors = (run: AgentRun): Html | null =>
   run.errors.length > 0 ? html`<details class="run-errors"><summary>${tn("agent.errors", run.errors.length)}</summary><ul class="claims">${run.errors.map((e) => html`<li>${e.url ? outside(e.url, e.source) : html`<b>${e.source}</b>`} <bdi>${e.message}</bdi></li>`)}</ul></details>` : null;
 
+/** "Every day at 00:23, 06:23, 12:23, 18:23, Israel time". */
+function planned(clock: string, every: number): string {
+  const [hour, minute] = clock.split(":");
+  const times = Array.from({ length: 24 / every }, (_, i) => `${String((Number(hour) % every) + i * every).padStart(2, "0")}:${minute}`);
+  return t("agent.daily", { time: times.join(", ") });
+}
+
 function agentCard(info: AgentInfo, runs: AgentRun[]): Html {
   const mine = runs.filter((r) => r.agent === info.id);
   const last = mine[0];
@@ -44,7 +51,7 @@ function agentCard(info: AgentInfo, runs: AgentRun[]): Html {
     <dl class="facts">
       ${fact(t("agent.last"), success ? html`${formatStamp(success.finished_at)} <small class="muted">${ago(success.finished_at)}</small>` : t("agent.never"))}
       ${fact(t("agent.next"), info.paused ? t("agent.health.paused") : info.next_run_at ? formatStamp(info.next_run_at) : t("unknown"))}
-      ${fact(t("agent.schedule"), info.every_minutes ? t("agent.every", { n: info.every_minutes }) : info.daily_at ? t("agent.daily", { time: info.daily_at }) : t("unknown"))}
+      ${fact(t("agent.schedule"), info.every_minutes ? t("agent.every", { n: info.every_minutes }) : info.daily_at ? planned(info.daily_at, info.every_hours ?? 24) : t("unknown"))}
       ${last && fact(t("agent.duration"), duration(last))}
     </dl>
     ${last && last.errors.length > 0 && html`<p class="muted">${t("agent.lastrun")}</p>${errors(last)}`}
@@ -104,7 +111,7 @@ const draft = (): AgentSettings => {
   const kept = load<Partial<AgentSettings> | null>("agentDraft", null);
   // One made for the weights before 24 December 2026 means nothing for these.
   if (!kept?.thresholds || !("super_hot" in kept.thresholds)) return structuredClone(saved);
-  return { ...structuredClone(saved), ...kept, thresholds: { ...saved.thresholds, ...kept.thresholds } };
+  return { ...structuredClone(saved), ...kept, thresholds: { ...saved.thresholds, ...kept.thresholds }, research: { ...saved.research, ...kept.research } };
 };
 const LIMITS = { super_hot: 100, hot: 100, interesting: 100, min_credibility: 100, min_reviews: 10_000, min_rating: 5, max_premium: 500, max_age_hours: 720, min_coverage: 100, stale_days: 60 } as const;
 type Limit = keyof typeof LIMITS;
@@ -140,6 +147,7 @@ function settings(): Html {
     <p>${t("agent.settings.lead")}</p>
     ${section(t("agent.schedule"), html`<div class="fields">
       <label>${t("agent.research.time")}<input type="time" name="research.daily_at" value="${now.research.daily_at}" /></label>
+      <label>${t("agent.research.every")}<select name="research.every_hours">${[6, 8, 12, 24].map((n) => html`<option value="${n}" ${now.research.every_hours === n && "selected"}>${t("agent.hours", { n })}</option>`)}</select></label>
       <label>${t("agent.report.time")}<input type="time" name="report.daily_at" value="${now.report.daily_at}" /></label></div>
       <label class="check"><input type="checkbox" name="monitor.paused" ${now.monitor.paused && "checked"} />${t("agent.pause.monitor")}</label>
       <label class="check"><input type="checkbox" name="research.paused" ${now.research.paused && "checked"} />${t("agent.pause.research")}</label>
@@ -168,7 +176,7 @@ function read(form: HTMLFormElement): AgentSettings {
   return {
     version: 1,
     monitor: { paused: data.has("monitor.paused") },
-    research: { paused: data.has("research.paused"), daily_at: text("research.daily_at") },
+    research: { paused: data.has("research.paused"), daily_at: text("research.daily_at"), every_hours: number("research.every_hours") as AgentSettings["research"]["every_hours"] },
     report: { daily_at: text("report.daily_at"), send: data.has("report.send") },
     weights: Object.fromEntries(FACTORS.map((id) => [id, number(`weight.${id}`)])) as Record<FactorId, number>,
     thresholds: {

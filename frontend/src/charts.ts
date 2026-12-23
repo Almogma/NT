@@ -10,9 +10,9 @@ export interface Bar {
   title: string;
 }
 
-/** Horizontal bars from zero, with the value at the tip. The full numbers are in the table beside it. */
-export function bars(rows: Bar[], label: string): Html {
-  const max = Math.max(...rows.map((r) => r.value));
+/** Horizontal bars from zero, with the value at the tip. Pass `most` so charts side by side share a scale. */
+export function bars(rows: Bar[], label: string, most = 0): Html {
+  const max = Math.max(most, ...rows.map((r) => r.value)) || 1;
   return html`<ul class="bars" aria-label="${label}">
     ${rows.map((r) => html`<li class="${r.quiet && "quiet-bar"}" title="${r.title}"><span class="bar-label">${r.label}</span><span class="bar-track"><span class="bar-fill" style="width:${(r.value / max) * 100}%"></span><span class="bar-value">${r.text}</span></span></li>`)}
   </ul>`;

@@ -259,7 +259,7 @@ def test_a_missing_daily_research_is_reported_once_a_day(days):
             update={"id": "r1", "agent": "research", "started_at": NOW, "finished_at": NOW}
         )
     )
-    days.now = NOW + timedelta(hours=20)
+    days.now = NOW + timedelta(hours=20)  # the test settings ask for one run a day
     assert told(days.check(hours=8)) == []
     assert len(told(days.check(hours=1))) == 1
     assert told(days.check(hours=24)) == []
@@ -331,6 +331,11 @@ def test_the_next_runs_are_the_ones_in_the_schedule():
     # Israel moves its clocks on 26 March 2027, and the hour stays the same for the owner.
     before = datetime(2027, 3, 25, 12, tzinfo=UTC)
     assert next_daily("06:30", before).astimezone(UTC).hour == 3
+    turns, moment = [], NOW
+    for _ in range(4):
+        moment = next_daily("06:23", moment, 6)
+        turns.append(f"{moment:%H:%M}")
+    assert sorted(turns) == ["00:23", "06:23", "12:23", "18:23"]
     assert next_daily("06:30", before - timedelta(days=1)).astimezone(UTC).hour == 4
 
 

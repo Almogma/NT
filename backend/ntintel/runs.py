@@ -17,10 +17,10 @@ from ntintel.agent import AgentSettings, next_daily, read_settings
 from ntintel.items import Text
 
 AgentId = Literal["monitor", "research"]
-KEEP = {"monitor": 300, "research": 180}
+KEEP = {"monitor": 300, "research": 360}
 EVERY_MINUTES = 30  # keep in step with .github/workflows/monitor.yml
 MINUTES = (11, 41)  # the same
-RESEARCH_LATE = timedelta(hours=27)
+RESEARCH_GRACE = timedelta(hours=3)  # beyond the time between two turns
 
 WorkerId = Literal[
     "discovery",
@@ -101,6 +101,7 @@ class Agent(Model):
     paused: bool
     every_minutes: int | None = None
     daily_at: str | None = None  # Israel time
+    every_hours: int | None = None  # counted from daily_at
     next_run_at: AwareDatetime | None  # when it is due; GitHub and Claude may start it later
 
 
@@ -135,9 +136,10 @@ class Runs(Model):
                 id="research",
                 paused=settings.research.paused,
                 daily_at=settings.research.daily_at,
+                every_hours=settings.research.every_hours,
                 next_run_at=None
                 if settings.research.paused
-                else next_daily(settings.research.daily_at, now),
+                else next_daily(settings.research.daily_at, now, settings.research.every_hours),
             ),
         ]
 

@@ -17,6 +17,9 @@
 - Store pages show the user's own deals with the store and its price history
 - Blocks of the Command Center can be switched off
 - New pages: ranked opportunities with a score, its reasons and a separate place for what still needs verification; daily reports with an archive; the agents, their runs, their failures and their settings
+- A collection of sealed products, singles and graded cards: what each cost, what it may be worth and why, sales and gains, value over time, export
+- Verified stores: only shops that sell to regular customers, whose business an outside source confirms, whose site passed a phishing and fraud check and whose record is good, with the proof on each card and what is still missing for the ones that came close
+- Analytics that open with a sentence: stores by country and credibility, English against Japanese, asking prices by country, daily finds, restocks and price changes, coverage of the research, and the user's own answers, allocations and payments
 - Calculator compares shipping offers, plans a deposit and saves scenarios
 - Backup and restore of everything kept in the browser
 - Official price records for every product and region, with Bandai's page as evidence, and the premium of each asking price over them
@@ -30,6 +33,7 @@
 - A Hot Opportunities section at the top of the Command Center, a page for each offer with its proof, whole cost and price history, personal rules, target prices and saved offers. When nothing passes, it says so and shows what comes closest
 - An estimated price from One Piece launch prices plus 15%, until Bandai publishes one, always shown as an estimate
 - Alert rules by class, seller credibility, reviews, quantity, PayPal and confirmed shipping to Israel
+- The web research runs every six hours, day and night, and rotates between marketplaces, regions and languages
 - Opportunity score, with what is unknown shown as unknown, and a separate group for what still needs verification
 - Daily report with an archive, a public change history, and a log of every run of both agents, failures included
 - An agent counts as running on schedule only after a planned run, not after one started by hand

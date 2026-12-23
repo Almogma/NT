@@ -970,3 +970,62 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
   .ghost i { animation: breathe 1.4s ease-in-out infinite alternate; }
   @keyframes breathe { to { opacity: 0.45; } }
 }
+
+/* The collection */
+.holdings { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.holding.gone { opacity: 0.72; }
+.count-badge { padding: 4px 12px; border-radius: 999px; background: #0f0d0ce0; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.basis { margin: 0; color: var(--ink-3); font-size: 0.9rem; }
+.basis-sold, .basis-sold a { color: var(--good); }
+.basis-asking, .basis-asking a { color: var(--warn); }
+.facts.tight { margin: 0; }
+.facts.tight > div { padding: 6px 0; }
+.arrived { display: grid; gap: 10px; }
+.arrived li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.arrived small { display: block; }
+.lines { display: grid; gap: 0; }
+.lines:empty { display: none; }
+.lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.lines small { font-weight: 400; }
+.lines time { color: var(--ink-3); }
+.adder { padding: 14px; border-radius: 14px; background: var(--ground); align-items: end; }
+.bad-text { color: var(--bad); }
+
+/* Analytics: a sentence, then the chart behind it. */
+.insights { columns: 2 420px; column-gap: 16px; }
+.insights + .insights { margin-top: 16px; }
+.insight { break-inside: avoid; margin-bottom: 16px; display: grid; gap: 14px; padding: 22px; align-content: start; min-width: 0; }
+.insight h2 { font-size: 1.15rem; margin: 0; }
+.insight h3 { font-size: 0.95rem; margin: 4px 0 -6px; color: var(--ink-2); }
+.insight p { margin: 0; }
+.insight .filters { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.insight-say { font-size: 1.02rem; color: var(--ink-2); }
+.day-columns { margin: 0; }
+.day-columns figcaption { color: var(--ink-2); font-size: 0.93rem; }
+.day-columns ol { display: flex; gap: 2px; align-items: end; direction: ltr; list-style: none; margin: 0; padding: 0; min-height: 116px; }
+.day-columns li { flex: 1 1 0; max-width: 64px; min-width: 0; display: grid; justify-items: center; align-content: end; }
+.day-value { font-size: 0.85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.day-fill { width: min(100%, 24px); border-radius: 4px 4px 0 0; background: var(--bar); }
+.day-columns small { width: 100%; text-align: center; white-space: nowrap; font-size: 0.78rem; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 4px; }
+.day-columns small.between { color: transparent; }
+.meters { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.meters li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 0.93rem; }
+.meters .meter { display: block; grid-column: 1 / -1; grid-row: 2; }
+.meters b { font-variant-numeric: tabular-nums; }
+@media (forced-colors: active) { .day-fill, .meter i { forced-color-adjust: none; } }
+
+/* Verified stores. */
+.proof { padding: 12px 14px; border-radius: 12px; background: var(--raised); font-size: 0.95rem; }
+.proof b { display: flex; align-items: center; gap: 8px; color: var(--good); }
+.proof p { margin: 4px 0 10px; }
+.how { padding: 16px 20px; margin-bottom: 16px; }
+.how summary { font-weight: 600; cursor: pointer; }
+.how .checks { list-style: none; padding: 0; margin: 14px 0 8px; display: grid; gap: 10px; }
+.how .checks li { display: flex; gap: 10px; }
+.how .checks svg { color: var(--good); flex: none; margin-top: 3px; }
+.verified + section, .empty + section { margin-top: 20px; }
+.to-verify li { grid-template-columns: minmax(150px, 1fr) 2fr auto; }
+@media (max-width: 700px) {
+  .to-verify li { grid-template-columns: 1fr auto; gap: 2px 10px; }
+  .to-verify li .muted { grid-column: 1 / -1; grid-row: 2; }
+}

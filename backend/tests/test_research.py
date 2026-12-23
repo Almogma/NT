@@ -33,7 +33,14 @@ def data():
 
 def test_the_daily_list_gives_every_keyword_and_backlog_entry_a_turn(data):
     settings = read_settings()
-    days = [due(data, settings, None, [], NOW + timedelta(days=n)) for n in range(30)]
+    days = [due(data, settings, None, [], NOW + timedelta(hours=6 * n)) for n in range(60)]
+    places = json.loads((ROOT / "research/places.json").read_text())
+    one_day = "\n".join(days[:4])
+    assert all(f"- {place['id']}: " in one_day for place in places)
+    assert "ebay: eBay" in one_day
+    assert all("do not open its pages" in line for line in one_day.splitlines() if "ebay:" in line)
+    # A run that starts late has the same turn, and the next one another.
+    assert due(data, settings, None, [], NOW + timedelta(hours=1)) == days[0] != days[1]
     everything = "\n".join(days)
     assert all(word in everything for word in settings.keywords)
     assert all(f"- {entry.id} (" in everything for entry in data.research_backlog)
