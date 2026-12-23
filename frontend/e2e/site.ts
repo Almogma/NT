@@ -59,3 +59,10 @@ export const remember = (page: Page, data: Record<string, unknown>) =>
   }, data);
 
 export { expect };
+
+/** On a phone the filters are folded behind a button. */
+export async function openFilters(page: Page): Promise<void> {
+  await page.locator("#main h1").waitFor();
+  const fold = page.locator(".filters-fold");
+  if (await fold.isVisible()) await fold.click();
+}

@@ -75,6 +75,7 @@ export const msrp = {
   "msrp.bylanguage.none": ["No listing of this edition can be measured yet.", "עוד אי אפשר למדוד אף מודעה של המהדורה הזאת."],
   "msrp.history.percent": ["Distance from the official price", "המרחק מהמחיר הרשמי"],
   "msrp.history.none": ["No official price to draw beside this line.", "אין מחיר רשמי להציג לצד הקו הזה."],
+  "msrp.history.before": ["Prices from before {date} are measured against the first price Bandai gave.", "מחירים מלפני {date} נמדדים מול המחיר הראשון שבנדאי פרסמה."],
   "msrp.official.calculated": ["Calculated from the official price", "חושב מהמחיר הרשמי"],
   "msrp.line.calculated": ["Calculated from the official price, {price}", "חושב מהמחיר הרשמי, {price}"],
   "msrp.line": ["Official price, {price}", "מחיר רשמי, {price}"],

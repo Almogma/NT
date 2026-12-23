@@ -11,7 +11,7 @@ import { byPremium, market, premiumByLanguage, withinPremium } from "../msrp";
 import { displayCurrency, offerKey, type Lead } from "../offers";
 import { asOfferLike, bandLegend, crossRegion, known, offerPremium, premiumBadge, premiumDetails, type Result } from "../premiums";
 import { empty, outside, section, select } from "../view";
-import { shippingStatus } from "./suppliers";
+import { shippingStatus } from "../stores";
 
 interface Row {
   lead: Lead;

@@ -1,41 +1,33 @@
-import { leadCard, place, supplierHead } from "../cards";
+import { leadCard, place, reviewLine, storeCard, storeSigns, supplierHead } from "../cards";
 import { forwarders, offers, supplierById, suppliers, type Claim, type Supplier } from "../data";
 import { credibilityOf } from "../credibility";
 import { ago, formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { list, own, pick, t, term } from "../i18n";
 import { icon, platformIcon } from "../icons";
-import { countryName, countryWords, flag, kindName, language, supplierStatusName, yesNo } from "../labels";
+import { countryName, countryWords, flag, kindName, supplierStatus, supplierStatusName, yesNo } from "../labels";
 import { formatAbout, formatMoney, formatPrice } from "../money";
 import { live } from "../live";
+import { cheapestBox, mainReview, outOfFive, reachesIsrael, shippingStatus, storeChecked, takesPaypal } from "../stores";
 import { balance, deals } from "../mine";
 import { bookmarks, load, save } from "../store";
 import { historyOf } from "./history";
 import { bandOptions, credibilityBadge, credibilitySummary, passesBand, report } from "./report";
 import { byPrice, displayCurrency, toLead } from "../offers";
+import { checkedOptions, passesChecked } from "../freshness";
 import { channels, posts } from "../social";
 import { offerPremium, premiumBadge } from "../premiums";
-import { download, empty, followButton, header, kept, link, outside, params as current, saveListButton, section, select, sourceLink, toCsv, type View } from "../view";
+import { download, empty, followButton, header, kept, layoutOf, link, outside, params as current, resultBar, saveListButton, section, select, sourceLink, toCsv, type View } from "../view";
 
 const STATUS_ORDER = ["verified_supplier", "trusted_candidate", "needs_verification", "high_risk", "blacklisted"];
 
-export const reachesIsrael = (s: Supplier): boolean =>
-  s.ships_to_israel === true || s.shipping.status === "confirmed" || s.shipping.status === "forwarder";
-/** Older records only say yes or no. */
-export const shippingStatus = (s: Supplier) =>
-  s.shipping.status !== "not_investigated" ? s.shipping.status : s.ships_to_israel === true ? "confirmed" : s.ships_to_israel === false ? "no" : "not_investigated";
-
-export function cheapestBox(s: Supplier): number | null {
-  const boxes = offers.filter((o) => o.supplier === s.id).map((o) => toLead(o).perBox).filter((x) => x !== null);
-  return boxes.length ? Math.min(...boxes) : null;
-}
-
 export function filterSuppliers(params: URLSearchParams): Supplier[] {
   const words = (params.get("q") ?? "").toLowerCase().split(/\s+/).filter(Boolean);
-  const [country, kind, only, pay, edition, trust, sort] = ["country", "kind", "only", "pay", "edition", "trust", "sort"].map((k) => params.get(k));
+  const [country, kind, only, pay, edition, trust, sort, rating, checked] = ["country", "kind", "only", "pay", "edition", "trust", "sort", "rating", "checked"].map((k) => params.get(k));
   return suppliers
     .filter((s) => {
       const text = `${s.name} ${countryWords(s.country)} ${s.city ?? ""} ${s.region ?? ""} ${s.claims.map((c) => `${c.text} ${c.text_he ?? ""}`).join(" ")}`;
+      const review = mainReview(s.id);
       return (
         words.every((w) => text.toLowerCase().includes(w)) &&
         (!country || s.country === country) &&
@@ -44,6 +36,9 @@ export function filterSuppliers(params: URLSearchParams): Supplier[] {
         (!edition || (s.naruto_languages as string[]).includes(edition) || offers.some((o) => o.supplier === s.id && o.product.endsWith(`-${edition}`))) &&
         (!trust || passesBand(credibilityOf(s.id), trust)) &&
         (!params.has("israel") || reachesIsrael(s)) &&
+        (!params.has("cases") || s.sells_cases === true) &&
+        (!rating || (review !== undefined && outOfFive(review) >= Number(rating))) &&
+        (!checked || passesChecked(storeChecked(s), checked)) &&
         (only !== "naruto" || s.naruto_listed) &&
         (only !== "candidates" || !s.naruto_listed) &&
         (only !== "wholesale" || s.wholesale === true) &&
@@ -70,39 +65,34 @@ const shippingTag = (s: Supplier): Html => {
   return html`<span class="ship ship-${status}">${icon(sign)}${t(`ship.${status}`)}</span>`;
 };
 
-const narutoText = (s: Supplier): string =>
-  t(!s.naruto_listed ? "supplier.naruto.no" : s.kind === "distributor" ? "supplier.naruto.distributor" : "supplier.naruto.yes");
-
 const paymentNames = (s: Supplier): string[] =>
   s.payments.length ? s.payments.map((p) => term("pay", p.method)) : s.accepts_paypal ? [t("pay.paypal")] : [];
 
 const chosen = (params: URLSearchParams): string[] => (params.get("compare") ?? "").split(",").filter((id) => supplierById.has(id));
 
-function card(s: Supplier, picked: string[]): Html {
-  const box = cheapestBox(s);
-  const pays = paymentNames(s);
-  const priced = offers.filter((o) => o.supplier === s.id && o.price).toSorted((a, b) => Number(b.unit === "booster_box") - Number(a.unit === "booster_box"))[0];
-  const on = picked.includes(s.id);
-  return html`<li class="supplier status-edge-${s.status}">
-    ${supplierHead(s)}
-    <p><a class="cred-link" href="#/suppliers?report=${s.id}">${credibilityBadge(credibilityOf(s.id))}<span class="sr">${t("cred.report")}, ${s.name}</span></a></p>
-    <p class="supplier-naruto">${narutoText(s)}${s.naruto_languages.map((l) => html` ${language(l)}`)}</p>
-    <ul class="traits">
-      <li>${shippingTag(s)}</li>
-      ${pays.length > 0 && html`<li><span class="ship">${icon("card")}${list(pays.slice(0, 3))}</span></li>`}
-      ${s.wholesale && html`<li><span class="ship">${icon("box")}${t("supplier.wholesale")}</span></li>`}
-      ${box !== null && html`<li><span class="ship">${icon("tag")}${t("price.perbox", { price: formatAbout(box, displayCurrency()) })}</span></li>`}
-      ${priced && html`<li>${premiumBadge(offerPremium(priced))}</li>`}
-    </ul>
-    ${s.risks[0] && html`<p class="warn">${icon("question")}<span>${own(s.risks[0])}</span></p>`}
-    <div class="card-foot">
-      <a class="button small" href="#/suppliers?id=${s.id}">${t("do.open")}</a>
-      ${s.website && outside(s.website, html`${icon("link")}<span class="sr">${t("supplier.visit")} ${s.name}</span>`, "button icon-only")}
-      <button type="button" class="icon-only" data-compare="${s.id}" aria-pressed="${String(on)}" aria-label="${t("suppliers.compare.add", { name: s.name })}" title="${t("suppliers.compare.add", { name: s.name })}">${icon("scale")}</button>
-      ${followButton("supplier", s.id, s.name, true)}
-    </div>
-  </li>`;
-}
+const compareButton = (s: Supplier, picked: string[]): Html =>
+  html`<button type="button" class="small icon-only" data-compare="${s.id}" aria-pressed="${String(picked.includes(s.id))}" aria-label="${t("suppliers.compare.add", { name: s.name })}" title="${t("suppliers.compare.add", { name: s.name })}">${icon("scale")}</button>`;
+const card = (s: Supplier, picked: string[]): Html => storeCard(s, compareButton(s, picked));
+
+const table = (shown: Supplier[], picked: string[]): Html => html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("nav.suppliers")}"><table class="price-table">
+  <thead><tr><th>${t("product.name")}</th><th>${t("filter.type")}</th><th>${t("cred.title")}</th><th class="num">${t("cred.coverage")}</th><th>${t("filter.rating")}</th><th>${t("card.israel")}</th><th>${t("card.paypal")}</th><th>${t("card.wholesale")}</th><th>${t("card.cases")}</th><th>${t("suppliers.sort.price")}</th><th>${t("hunter.checked")}</th><th><span class="sr">${t("do.compare")}</span></th></tr></thead>
+  <tbody>${shown.map((s) => {
+    const [box, checked] = [cheapestBox(s), storeChecked(s)];
+    return html`<tr class="supplier-row">
+      <td>${flag(s.country)} <a href="#/suppliers?id=${s.id}">${s.name}</a><small class="block muted">${place(s)}</small></td>
+      <td data-label="${t("filter.type")}">${kindName(s.kind)}</td>
+      <td data-label="${t("cred.title")}"><a class="cred-link" href="#/suppliers?report=${s.id}">${credibilityBadge(credibilityOf(s.id))}</a></td>
+      <td class="num" data-label="${t("cred.coverage")}">${t("cred.coverage.value", { n: credibilityOf(s.id).coverage })}</td>
+      <td data-label="${t("filter.rating")}">${reviewLine(s)}</td>
+      <td data-label="${t("card.israel")}">${t(`ship.${shippingStatus(s)}`)}</td>
+      <td data-label="${t("card.paypal")}">${yesNo(takesPaypal(s))}</td>
+      <td data-label="${t("card.wholesale")}">${yesNo(s.wholesale)}</td>
+      <td data-label="${t("card.cases")}">${yesNo(s.sells_cases)}</td>
+      <td class="num" data-label="${t("suppliers.sort.price")}">${box === null ? "–" : formatAbout(box, displayCurrency())}</td>
+      <td class="checked">${checked && formatStamp(checked)}</td>
+      <td>${compareButton(s, picked)}</td></tr>`;
+  })}</tbody>
+</table></div>`;
 
 const claimList = (claims: Claim[]): Html =>
   claims.length
@@ -142,6 +132,9 @@ function profile(s: Supplier): Html {
     <article class="profile status-edge-${s.status}">
       <div class="profile-head">
         ${supplierHead(s, "h1")}
+        <p class="tags">${supplierStatus(s.status)}</p>
+        ${reviewLine(s)}
+        ${storeSigns(s)}
         <div class="actions">
           ${s.website && outside(s.website, html`${icon("link")}${t("supplier.visit")}`, "button primary")}
           ${shop && outside(shop.url, html`${icon("box")}${t("site.products")}`, "button")}
@@ -262,14 +255,19 @@ export const suppliersView: View = {
         ${select(t("suppliers.pay"), "pay", [all, ...methods.map((m): [string, string] => [m, term("pay", m)])], params)}
         ${select(t("suppliers.edition"), "edition", [all, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
         ${select(t("cred.filter"), "trust", bandOptions(), params)}
+        ${select(t("filter.rating"), "rating", [all, ["0", t("filter.rating.any")], ...["3", "4", "4.5"].map((n): [string, string] => [n, t("filter.rating.min", { n })])], params)}
+        ${select(t("filter.checked"), "checked", checkedOptions(), params)}
+        <label class="toggle"><input type="checkbox" name="cases" value="1" ${params.has("cases") && "checked"} /><span>${icon("box")}${t("filter.cases")}</span></label>
         ${select(t("filter.sort"), "sort", [["", t("suppliers.sort.status")], ["trust", t("cred.sort")], ["price", t("suppliers.sort.price")], ["country", t("suppliers.sort.country")], ["name", t("suppliers.sort.name")]], params)}
-        <output>${t("filter.count", { n: shown.length, total: suppliers.length })}</output>
         ${saveListButton()}
         <button type="button" data-export>${t("do.export")}</button>
       </form>
+      ${resultBar("suppliers", shown.length, suppliers.length)}
       ${picked.length > 0 && compareTable(picked.map((x) => supplierById.get(x)!), params)}
       ${!shown.length
         ? empty(t("suppliers.none"), { text: t("do.clear.filters"), hash: "#/suppliers" })
+        : layoutOf("suppliers") === "table"
+          ? table(shown, picked)
         : params.get("sort")
           ? html`<ul class="suppliers">${shown.map((s) => card(s, picked))}</ul>`
           : GROUPS.map(([key, test]) => {

@@ -1,12 +1,12 @@
-import { REPORT_SECTIONS } from "../agent";
+import { AGENTS, REPORT_SECTIONS, agentHealth } from "../agent";
 import { officialPrices } from "../msrp";
-import { previousVisit, sinceLastVisit } from "../activity";
 import { heroScene, productArt } from "../art";
-import { changeRow, eventRow, leadCard } from "../cards";
+import { eventRow, leadCard, productCard, storeCard } from "../cards";
+import { credibilityOf } from "../credibility";
 import { events, lastChecked, offers, productById, products, supplierById, suppliers, type CalendarEvent } from "../data";
-import { addDays, ago, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
+import { addDays, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
-import { formatNumber, pick, t, term, tn, tr, type Key } from "../i18n";
+import { formatNumber, pick, t, tn, tr, type Key } from "../i18n";
 import { flag, kindInText, language, languageName, seal } from "../labels";
 import { live, liveSummary } from "../live";
 import { deals, followed } from "../mine";
@@ -14,14 +14,17 @@ import { formatAbout, rates } from "../money";
 import { displayCurrency, openLeads } from "../offers";
 import { agenda } from "../agenda";
 import { allPosts } from "../finds";
-import { icon } from "../icons";
+import { icon, type Icon } from "../icons";
 import { lists } from "../lists";
+import { newsSince } from "../news";
+import { shippingStatus } from "../stores";
 import { research } from "../research";
 import { openSheet } from "../sheet";
 import { load, save } from "../store";
 import { listRow } from "./listrow";
+import { newsBlock } from "./news";
 import { opportunityCard } from "./opportunities";
-import { kept, link, outside, rerender, section as plainSection, type View } from "../view";
+import { kept, outside, rerender, section as plainSection, type View } from "../view";
 
 const byId = (id: string) => events.find((e) => e.id === id)!;
 const launch = byId("launch-en");
@@ -66,6 +69,9 @@ function count(now: string, event: CalendarEvent): Html {
 }
 
 /** The one thing worth doing first: a reminder you set, then a closing window, then the best open price. */
+const host = (url: string): string => new URL(url).host.replace(/^www\./, "");
+const staysHome = (url: string): boolean => suppliers.some((s) => s.website !== null && host(s.website) === host(url) && shippingStatus(s) === "no");
+
 function nextStep(now: string): Html | null {
   const step = (title: string, why: string, button: string, hash: string) => html`<section class="next-step">
     <div><p class="eyebrow">${t("command.next")}</p><h2>${title.split(/(NT\w*-\d+)/).map((part, i) => (i % 2 ? html`<span class="nowrap">${part}</span>` : part))}</h2><p>${why}</p></div>
@@ -73,7 +79,8 @@ function nextStep(now: string): Html | null {
   </section>`;
   const due = deals.filter((d) => d.followUpOn && d.followUpOn <= now && d.stage !== "delivered").toSorted((a, b) => a.followUpOn.localeCompare(b.followUpOn))[0];
   if (due) return step(t("command.next.followup", { name: due.supplierName }), t("command.next.followup.why", { date: formatDate(due.followUpOn) }), t("command.next.deal"), `#/crm?id=${due.id}`);
-  const closing = events.find((e) => e.kind === "deadline" && e.start >= now && daysBetween(now, e.start) <= 14);
+  // A shop that does not ship to Israel is no next step, though its deadline stays on the calendar.
+  const closing = events.find((e) => e.kind === "deadline" && !staysHome(e.source.url) && e.start >= now && daysBetween(now, e.start) <= 14);
   if (closing)
     return step(
       tr(closing.title),
@@ -91,19 +98,23 @@ function nextStep(now: string): Html | null {
   );
 }
 
+/** The stores found in the last month, those with the most behind them first. */
+const radar = (): Html[] => suppliers
+  .filter((s) => s.discovered_at !== null && Date.now() - Date.parse(s.discovered_at) < 30 * 86_400_000)
+  .map((s) => ({ s, trust: credibilityOf(s.id) }))
+  .filter((x) => x.trust.score !== null)
+  .toSorted((a, b) => b.trust.score! - a.trust.score! || b.trust.coverage - a.trust.coverage)
+  .slice(0, 8)
+  .map(({ s }) => storeCard(s));
+
+const tile = (name: Icon, label: string, value: number, hash: string): Html =>
+  html`<a class="tile ${value > 0 && "tile-on"}" href="${hash}">${icon(name)}<strong>${formatNumber(value)}</strong><span>${label}</span></a>`;
+
 const stat = (label: string, value: Html | string, sub: string, hash: string): Html =>
   html`<a class="stat" href="${hash}"><span>${label}</span><strong>${value}</strong><small>${sub}</small></a>`;
 
-function changesBlock(): Html {
-  const previous = previousVisit();
-  const fresh = sinceLastVisit().map(changeRow).filter((c) => c !== null);
-  if (!previous && !fresh.length) return html`<p class="quiet">${t("command.changes.first")}</p>`;
-  return html`${previous && html`<p class="muted">${t("command.changes.when", { when: ago(previous) })}</p>`}
-    ${fresh.length ? html`<ul class="changes">${fresh.slice(0, 6)}</ul>` : html`<p class="quiet">${t("command.changes.none")}</p>`}`;
-}
-
 /** The blocks a reader can switch off, in the order they appear. */
-const BLOCKS = { changes: "command.changes", top: "command.top", report: "command.report", best: "command.best", dates: "command.dates", mine: "home.mine", lists: "lists.title", watch: "command.watch", monitoring: "command.monitoring", road: "command.road", products: "command.products", official: "command.official", social: "command.social" } as const satisfies Record<string, Key>;
+const BLOCKS = { changes: "command.changes", top: "command.top", report: "command.report", best: "command.best", radar: "home.radar", dates: "command.dates", mine: "home.mine", lists: "lists.title", watch: "command.watch", monitoring: "command.monitoring", road: "command.road", products: "command.products", official: "command.official", social: "command.social" } as const satisfies Record<string, Key>;
 type Block = keyof typeof BLOCKS;
 const hidden = (): string[] => load("homeHidden", []);
 
@@ -145,6 +156,12 @@ export const command: View = {
     const priced = products.filter((p) => officialPrices(p.id).some((r) => r.price)).length;
     const first = products.filter((p) => p.language === "en" && p.release_date !== null).toSorted((a, b) => a.release_date!.localeCompare(b.release_date!));
 
+    const fresh = newsSince("1");
+    const got = (test: (n: (typeof fresh)[number]) => boolean) => fresh.filter(test).length;
+    const closing = events.filter((e) => e.kind === "deadline" && e.start >= now && daysBetween(now, e.start) <= 14).length;
+    const main = productById.get("nt-01-en")!;
+    const stores = radar();
+
     return html`
       <section class="hero">
         ${heroScene()}
@@ -152,9 +169,47 @@ export const command: View = {
           <p class="eyebrow">${t("command.eyebrow")}</p>
           <h1 tabindex="-1">${t("command.headline")}</h1>
           <div class="counts">${count(now, launch)}${count(now, launchJa)}</div>
+          <p class="hero-actions"><a class="button primary" href="#/products?id=${main.id}">${icon("cards")}${t("home.view")}</a><a class="button" href="#/alerts?product=${main.id}">${icon("bell")}${t("home.alert")}</a></p>
         </div>
+        <div class="hero-art" aria-hidden="true">${productArt(main, "booster_box")}${productArt(main)}</div>
       </section>
       ${nextStep(now)}
+
+      <h2 class="group-title">${t("home.today")}</h2>
+      <div class="tiles">
+        ${tile("sparkle", t("home.new"), got((n) => n.topic === "new" && (n.published ? n.published.record === "opportunity" : n.seen.kind === "offer_new")), "#/opportunities")}
+        ${tile("down", t("home.drops"), got((n) => n.topic === "cheaper"), "#/command?since=1")}
+        ${tile("store", t("home.stores"), got((n) => (n.published ? n.published.record === "supplier" && (n.published.field === "added" || n.published.field === "status") : n.seen.kind === "supplier_new")), "#/suppliers?sort=trust")}
+        ${tile("box", t("home.restocks"), got((n) => n.topic === "stock"), "#/command?since=1")}
+        ${tile("clock", t("home.deadlines"), closing, "#/calendar?view=list")}
+      </div>
+
+      ${ranking && section("top", t("command.top"), html`${ranked.length ? html`<ul class="opportunities row-scroll">${ranked.slice(0, 6).map((i) => opportunityCard(i, now))}</ul>` : html`<p class="quiet">${t("command.top.none")}</p>`}
+        ${unverified > 0 && html`<p><a href="#/opportunities?view=check">${tn("command.top.waiting", unverified)}</a></p>`}`, { text: t("nav.opportunities"), hash: "#/opportunities" }, "open-block")}
+
+      ${section("best", t("command.best"), html`<ul class="leads row-scroll">${leads.slice(0, 8).map((l) => leadCard(l))}</ul>
+        <p class="fine">${t("command.best.fine")} ${!rates() && `${t("price.norates")}.`}</p>`, { text: t("command.best.all"), hash: "#/hunter" }, "open-block")}
+
+      <div class="split">
+        ${section("changes", t("command.changes"), newsBlock(params), { text: t("command.changes.all"), hash: "#/agents?tab=changes" }, "since")}
+        <div>
+          ${report && section("report", t("command.report"), html`<p><a href="#/reports?date=${report.date}"><b>${t("report.title", { date: formatDate(report.date) })}</b></a></p>
+            ${reported.length ? html`<ul class="plain">${reported.slice(0, 5).map((s) => html`<li>${t(`report.${s}`)} <b>${formatNumber(report.counts[s])}</b></li>`)}</ul>` : html`<p class="quiet">${t("report.quiet")}</p>`}`, { text: t("report.archive"), hash: "#/reports" })}
+          ${section("dates", t("command.dates"), html`<ol class="next">${next.slice(0, 5).map((e) => eventRow(e, now))}</ol>`, { text: t("command.dates.all"), hash: "#/calendar" })}
+          ${section("monitoring", t("home.agents"), html`
+            <p>${live.connected ? liveSummary() : t("command.monitoring.off", { when: formatStamp(lastChecked) })}</p>
+            ${research.runs && html`<ul class="plain">${AGENTS.map((id) => research.runs!.agents.find((a) => a.id === id)).filter((a) => a !== undefined).map((a) => {
+              const health = agentHealth(a, research.runs!.runs);
+              return html`<li><b>${t(`agent.${a.id}`)}</b><p class="live-line ${health === "running" ? "live-ok" : health === "never" || health === "manual" ? "" : "live-bad"}">${t(`agent.health.${health}`)}</p></li>`;
+            })}</ul>`}`, { text: t("nav.agents"), hash: "#/agents" })}
+        </div>
+      </div>
+
+      ${section("products", t("command.products"), html`<div class="products row-scroll">${first.map(productCard)}</div><p class="fine">${t("art.note")}.</p>`, { text: t("command.products.all"), hash: "#/products" }, "open-block")}
+
+      ${stores.length > 0 && section("radar", t("home.radar"), html`<p class="muted">${t("home.radar.lead")}</p><ul class="suppliers row-scroll">${stores}</ul>`, { text: t("nav.suppliers"), hash: "#/suppliers" }, "open-block")}
+
+      <h2 class="group-title">${t("home.market")}</h2>
       <div class="stats">
         ${stat(t("command.stat.open"), formatNumber(leads.length), t("command.stat.open.sub", { n: new Set(leads.map((l) => l.supplier.id)).size }), "#/hunter")}
         ${stat(t("command.stat.best"), best ? formatAbout(best.perBox!, currency) : "–", best ? best.supplier.name : rates() ? t("command.stat.best.none") : t("price.norates"), "#/prices?only=open")}
@@ -164,52 +219,19 @@ export const command: View = {
         ${openDeals.length > 0 && stat(t("command.stat.deals"), formatNumber(openDeals.length), t("command.stat.deals.sub", { n: allocated }), "#/crm")}
       </div>
 
-      ${section("changes", t("command.changes"), changesBlock(), { text: t("command.changes.all"), hash: "#/alerts?tab=history" }, "since")}
-
-      ${ranking && section("top", t("command.top"), html`${ranked.length ? html`<ul class="opportunities">${ranked.slice(0, 3).map((i) => opportunityCard(i, now))}</ul>` : html`<p class="quiet">${t("command.top.none")}</p>`}
-        ${unverified > 0 && html`<p><a href="#/opportunities?view=check">${tn("command.top.waiting", unverified)}</a></p>`}`, { text: t("nav.opportunities"), hash: "#/opportunities" })}
-
-      <div class="split">
-        ${section(
-          "best",
-          t("command.best"),
-          html`<ul class="leads">${leads.slice(0, 5).map((l) => leadCard(l))}</ul>
-            <p class="fine">${t("command.best.fine")} ${!rates() && `${t("price.norates")}.`}</p>`,
-          { text: t("command.best.all"), hash: "#/hunter" },
-        )}
-        <div>
-          ${report && section("report", t("command.report"), html`<p><a href="#/reports?date=${report.date}"><b>${t("report.title", { date: formatDate(report.date) })}</b></a></p>
-            ${reported.length ? html`<ul class="plain">${reported.slice(0, 5).map((s) => html`<li>${t(`report.${s}`)} <b>${formatNumber(report.counts[s])}</b></li>`)}</ul>` : html`<p class="quiet">${t("report.quiet")}</p>`}`, { text: t("report.archive"), hash: "#/reports" })}
-          ${section("dates", t("command.dates"), html`<ol class="next">${next.slice(0, 5).map((e) => eventRow(e, now))}</ol>`, { text: t("command.dates.all"), hash: "#/calendar" })}
-          ${mine.length > 0 && section("mine", t("home.mine"), html`<ul class="plain">${mine.map((e) => html`<li><a href="${e.hash ?? "#/calendar"}">${e.title}</a> <span class="${e.start < now ? "tag urgent" : "muted"}">${relativeDays(now, e.start)}${e.start < now && `, ${t("home.late")}`}</span></li>`)}</ul>`, { text: t("command.dates.all"), hash: "#/calendar?origin=personal" })}
-          ${lists.length > 0 && section("lists", t("lists.title"), html`<ul class="lists">${lists.slice(0, 6).map((l) => listRow(l))}</ul>`, { text: t("lists.all"), hash: "#/watchlist" })}
-          ${section(
-            "watch",
-            t("command.watch"),
-            watched.length ? html`<div class="chip-links">${watched.slice(0, 8)}</div>` : html`<p class="quiet">${t("command.watch.none")}</p>`,
-            { text: t("nav.watchlist"), hash: "#/watchlist" },
-          )}
-          ${section(
-            "monitoring",
-            t("command.monitoring"),
-            html`<p>${live.connected ? liveSummary() : t("command.monitoring.off", { when: formatStamp(lastChecked) })}</p>`,
-            { text: t("command.monitoring.health"), hash: "#/sources" },
-          )}
-        </div>
-      </div>
-
       ${section("road", t("command.road"), road(now), null, "road-block")}
 
-      ${section(
-        "products",
-        t("command.products"),
-        html`<div class="shelf">${first.map((p) => html`<a class="shelf-item" href="#/products?id=${p.id}">${productArt(p)}<b>${p.code ?? term("kind", p.kind)}</b><span><bdi>${p.name}</bdi></span><small>${formatDate(p.release_date!)}</small></a>`)}</div>
-          <p class="fine">${t("art.note")}</p>`,
-        { text: t("command.products.all"), hash: "#/products" },
-      )}
-
+      <div class="split even">
+        <div>
+          ${mine.length > 0 && section("mine", t("home.mine"), html`<ul class="plain">${mine.map((e) => html`<li><a href="${e.hash ?? "#/calendar"}">${e.title}</a> <span class="${e.start < now ? "tag urgent" : "muted"}">${relativeDays(now, e.start)}${e.start < now && `, ${t("home.late")}`}</span></li>`)}</ul>`, { text: t("command.dates.all"), hash: "#/calendar?origin=personal" })}
+          ${lists.length > 0 && section("lists", t("lists.title"), html`<ul class="lists">${lists.slice(0, 6).map((l) => listRow(l))}</ul>`, { text: t("lists.all"), hash: "#/watchlist" })}
+          ${section("watch", t("command.watch"), watched.length ? html`<div class="chip-links">${watched.slice(0, 8)}</div>` : html`<p class="quiet">${t("command.watch.none")}</p>`, { text: t("nav.watchlist"), hash: "#/watchlist" })}
+        </div>
+        <div>
       ${official.length > 0 && section("official", t("command.official"), html`<ul class="plain">${official.map((i) => html`<li>${outside(i.url, pick(i.title))} ${seal(i.status)} <time class="muted">${formatStamp(i.discovered_at)}</time></li>`)}</ul>`, { text: t("nav.feed"), hash: "#/feed" })}
-      ${latestPosts.length > 0 && section("social", t("command.social"), html`<ul class="plain posts-brief">${latestPosts.map((p) => html`<li>${p.url ? outside(p.url, pick(p.summary)) : pick(p.summary)} ${language(p.language)}</li>`)}</ul>`, { text: t("nav.feed"), hash: link("feed", params, {}) })}
+      ${latestPosts.length > 0 && section("social", t("command.social"), html`<ul class="plain posts-brief">${latestPosts.map((p) => html`<li>${p.url ? outside(p.url, pick(p.summary)) : pick(p.summary)} ${language(p.language)}</li>`)}</ul>`, { text: t("nav.feed"), hash: "#/feed" })}
+        </div>
+      </div>
       <p class="home-edit"><button type="button" data-customise>${icon("menu")}${t("home.edit")}</button></p>
     `;
   },

@@ -11,7 +11,7 @@ import { formatAbout } from "../money";
 import { displayCurrency, isOpen, toLead, type Lead } from "../offers";
 import { known, offerPremium, premiumBadge } from "../premiums";
 import { empty, header, link, outside, section, select, sourceLink, tabs, type View } from "../view";
-import { reachesIsrael } from "./suppliers";
+import { reachesIsrael } from "../stores";
 
 const [WIDTH, HEIGHT] = [960, 470];
 const topology = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;

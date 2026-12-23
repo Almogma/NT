@@ -97,7 +97,7 @@ const channelsTab = (): Html => html`
 `;
 
 function history(): Html {
-  const rows = changes.slice(0, 100).map(changeRow).filter((c) => c !== null);
+  const rows = changes.slice(0, 100).map((c) => changeRow(c)).filter((c) => c !== null);
   return html`
     ${section(t("command.changes"), html`<p class="muted">${t("alerts.history.lead")}</p>${rows.length ? html`<ul class="changes">${rows}</ul>` : html`<p class="quiet">${t("alerts.history.none")}</p>`}`)}
     ${live.feed.length > 0 && section(t("alerts.history.found"), html`<ul class="changes">${live.feed.slice(0, 50).map((i) => html`<li class="change"><span class="change-art">${icon("bell")}</span><div><b>${term("item", i.kind)}</b>${outside(i.url, pick(i.title))}</div><time>${formatStamp(i.discovered_at)}</time></li>`)}</ul>`)}

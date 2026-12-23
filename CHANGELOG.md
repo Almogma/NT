@@ -54,3 +54,6 @@ First version: Phase 1.
 - Search, keyboard shortcuts, dark and light themes, phone layout, offline use
 - PostgreSQL schema with evidence rules, dataset checks and a repeatable loader
 - Automatic checks and deployment to GitHub Pages
+- Card-based design: products, stores, offers, opportunities and posts as cards with drawings, credibility rings and price moves, or as tables; menu in four groups that folds away; filters as chips that can be removed one by one
+- Command Center with what happened in the last 24 hours, stores found lately, and what changed by period
+- Price charts show every official price as a step, and say when a price is older than the first one

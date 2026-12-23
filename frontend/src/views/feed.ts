@@ -4,7 +4,7 @@ import { editFind } from "../findform";
 import { allPosts, findOf, finds } from "../finds";
 import { html, type Html } from "../html";
 import { formatNumber, own, pick, t, term } from "../i18n";
-import { icon, platformIcon } from "../icons";
+import { icon, platformIcon, type Icon } from "../icons";
 import { countryName, countryWords, flag, language, languageName, seal } from "../labels";
 import { live, liveSummary, type FeedItem } from "../live";
 import { itemPremium } from "../premiums";
@@ -32,12 +32,13 @@ function postMatches(p: Post, kind: string): boolean {
   return !kind || p.kind === kind;
 }
 
-const reading = (item: FeedItem): Html => html`<li class="post reading ${item.priority === 1 && "urgent-post"}">
-  <div class="post-head"><span class="post-channel">${platformIcon("rss")}<b>${term("item", item.kind)}</b></span>${item.language && language(item.language)} ${seal(item.status)}</div>
+const READING: Record<string, Icon> = { price_change: "chart", price_down: "down", price_up: "up", restock: "box", preorder_open: "check", new_listing: "tag", sold_out: "cross", new_product: "cards", msrp_published: "tag", msrp_changed: "tag", new_supplier: "store", israel_shipping: "plane", deadline: "clock" };
+const reading = (item: FeedItem): Html => html`<li class="post card reading ${item.priority === 1 && "urgent-post"}">
+  <div class="post-head"><span class="avatar">${icon(READING[item.kind] ?? "rss")}</span><div class="post-channel"><b>${term("item", item.kind)}</b><time class="muted" datetime="${item.discovered_at}">${formatStamp(item.discovered_at)}</time></div>${item.language && language(item.language)}</div>
+  <p class="tags">${seal(item.status)}</p>
   <h2>${outside(item.url, pick(item.title))}</h2>
   ${itemPremium(item)}
   ${item.summary && html`<blockquote dir="auto">${item.summary}</blockquote>`}
-  <p class="post-foot"><time class="muted" datetime="${item.discovered_at}">${formatStamp(item.discovered_at)}</time></p>
 </li>`;
 
 interface Entry {
@@ -151,7 +152,8 @@ export const feedView: View = {
       ])}
       ${tab === "channels" ? directory(params) : updates(params)}
     `;
-  },  mount() {
+  },
+  mount() {
     const params = current();
     if (!params.has("add")) return;
     // A post shared from another app arrives in these three, in whichever the app chose to fill.

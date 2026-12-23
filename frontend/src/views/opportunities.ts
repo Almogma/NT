@@ -1,19 +1,22 @@
 import { FACTORS, TIERS, VERIFY_GATES, reasons, type FactorId, type FactorScore, type GateId, type Opportunity, type Tier } from "../agent";
 import { productArt } from "../art";
-import { offerTitle } from "../cards";
+import { moveBadge, offerTitle, trustLink } from "../cards";
 import { credibilityOf } from "../credibility";
 import { offers, productById, supplierById } from "../data";
 import { formatDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, list, t, tn } from "../i18n";
 import { icon } from "../icons";
-import { countryName, flag, kindInText, language, languageName, seal, state } from "../labels";
-import { formatPrice } from "../money";
-import { offerKey } from "../offers";
+import { countryName, flag, kindInText, language, languageName, seal, state, yesNo } from "../labels";
+import { convert, formatAbout, formatPrice } from "../money";
+import { displayCurrency, offerKey } from "../offers";
+import { sign, stage, toneOf } from "../signs";
+import { shippingTone } from "../stores";
+import { withinPremium } from "../msrp";
 import { measure, premiumBadge } from "../premiums";
-import { credibilityBadge } from "./report";
+import { bandOptions, passesBand } from "./report";
 import { research } from "../research";
-import { empty, header, link, outside, section, select, tabs, type View } from "../view";
+import { empty, header, layoutOf, link, outside, resultBar, select, tabs, type View } from "../view";
 
 const price = (minor: number | null, currency: string | null) =>
   minor === null || !currency ? null : { amount: minor / (currency === "JPY" || currency === "KRW" ? 1 : 100), currency };
@@ -65,34 +68,53 @@ export function opportunityCard(item: Opportunity, now = today()): Html {
   const title = product ? (item.unit ? offerTitle(product, item.unit) : (product.code ?? product.name)) : item.product;
   const asked = price(item.price_minor, item.currency);
   const deposit = price(item.deposit_minor, item.deposit_currency);
+  const about = asked && asked.currency !== displayCurrency() ? convert(asked, displayCurrency()) : null;
   const why = reasons(item).map((id) => t(`opp.factor.${id}`));
   const checks = item.gates.filter(needsChecking);
   const caps = item.gates.filter((g) => !needsChecking(g));
   const listing = supplier && offers.find((o) => o.supplier === supplier.id && o.product === item.product && o.unit === item.unit);
-  return html`<li class="opportunity" id="${item.id}">
-    ${product && html`<div class="lead-art">${productArt(product, item.unit ?? undefined)}</div>`}
-    <div class="lead-main">
-      <p class="lead-title">${outside(item.url, title, "lead-name")} ${language(item.language)} <span class="tier tier-${item.tier}">${t(`opp.tier.${item.tier}`)}</span></p>
-      <p class="lead-shop">${flag(item.country)} ${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a> <a class="cred-link" href="#/suppliers?report=${supplier.id}">${credibilityBadge(credibilityOf(supplier.id))}<span class="sr">${t("cred.report")}, ${supplier.name}</span></a>` : html`<bdi>${item.supplier_name}</bdi>`}<span class="muted">${countryName(item.country)}</span></p>
-      <p class="tags"><strong>${asked ? formatPrice(asked) : t("price.none")}</strong>
-        ${asked && premiumBadge(measure({ product: item.product, unit: item.unit, price: asked, country: item.country }))}
-        ${state(item.state)}${seal(item.status)}
+  return html`<li class="opportunity card" id="${item.id}">
+    ${product && stage(item.language, html`<span class="lead-art">${productArt(product, item.unit ?? undefined)}</span>`, { start: language(item.language), end: score(item) })}
+    <div class="card-body">
+      <p class="tags"><span class="tier tier-${item.tier}">${t(`opp.tier.${item.tier}`)}</span>${state(item.state)}${item.deadline && html`<span class="tag ${item.deadline >= now && "urgent"}">${icon("clock")}${t("opp.deadline", { when: relativeDays(now, item.deadline) })}</span>`}</p>
+      <h3 class="card-title">${outside(item.url, title, "lead-name")}</h3>
+      <div class="card-store"><div>${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${item.supplier_name}</bdi>`}<p class="muted">${flag(item.country)} ${countryName(item.country)}</p></div>${supplier && trustLink(supplier)}</div>
+      <div class="card-price"><strong>${asked ? formatPrice(asked) : t("price.none")}</strong>${about !== null && html`<span>${t("price.about", { price: formatAbout(about, displayCurrency()) })}</span>`}</div>
+      <p class="tags">${asked && premiumBadge(measure({ product: item.product, unit: item.unit, price: asked, country: item.country }))}${listing && moveBadge(listing)}${seal(item.status)}
+        ${item.unit === "booster_case" && html`<span class="tag">${icon("box")}${t("card.sealed")}</span>`}
         ${item.quantity !== null && html`<span class="tag">${tn("offer.listed", item.quantity)}</span>`}
-        ${deposit && html`<span class="tag">${t("opp.deposit", { price: formatPrice(deposit) })}</span>`}
-        ${item.deadline && html`<span class="tag ${item.deadline >= now && "urgent"}">${t("opp.deadline", { when: relativeDays(now, item.deadline) })}</span>`}
-        <span class="ship ship-${item.ships_to_israel}">${icon("plane")}${item.ships_to_israel === "not_investigated" && `${t("log.field.israel")}: `}${t(`ship.${item.ships_to_israel}`)}</span></p>
-      ${why.length > 0 && html`<p><b>${t("opp.why")}</b> ${list(why)}</p>`}
+        ${deposit && html`<span class="tag">${t("opp.deposit", { price: formatPrice(deposit) })}</span>`}</p>
+      <ul class="signs">${sign("plane", t("card.israel"), shippingTone(item.ships_to_israel), t(`ship.${item.ships_to_israel}`))}${sign("card", t("card.paypal"), toneOf(item.paypal), `${t("supplier.paypal")}: ${yesNo(item.paypal)}`)}</ul>
+      ${why.length > 0 && html`<p class="why"><b>${t("opp.why")}</b> ${list(why)}</p>`}
       ${checks.length > 0 && html`<div class="warn">${icon("question")}<ul>${checks.map((g) => html`<li>${t(`opp.gate.${g}`)}</li>`)}</ul></div>`}
-      ${caps.length > 0 && item.tier !== "expired" && html`<p class="fine">${t("opp.nothot")} ${list(caps.map((g) => t(`opp.gate.${g}`)))}</p>`}
-      <details><summary>${t("opp.breakdown")}</summary>
+      <details class="card-details"><summary>${t("opp.breakdown")}</summary>
         <ul class="factors">${FACTORS.map((id) => item.factors.find((f) => f.id === id)).filter((f) => f !== undefined).map((f) => factor(item, f))}</ul>
-        <p class="fine">${t("opp.breakdown.help")}</p></details>
-      <p class="fine">${t("opp.found", { when: formatStamp(item.discovered_at) })}. ${t("opp.read", { when: formatStamp(item.verified_at) })}.${item.closed_at && ` ${t("opp.closed", { when: formatStamp(item.closed_at) })}.`}
-        ${item.also_at.map((url) => html`${outside(url, `${t("opp.also")}: ${new URL(url).hostname.replace(/^www\./, "")}`, "source")} `)}</p>
+        ${caps.length > 0 && item.tier !== "expired" && html`<p class="fine">${t("opp.nothot")} ${list(caps.map((g) => t(`opp.gate.${g}`)))}</p>`}
+        <p class="fine">${t("opp.breakdown.help")}</p>
+        <p class="fine">${t("opp.found", { when: formatStamp(item.discovered_at) })}.${item.closed_at && ` ${t("opp.closed", { when: formatStamp(item.closed_at) })}.`}
+          ${item.also_at.map((url) => html`${outside(url, `${t("opp.also")}: ${new URL(url).hostname.replace(/^www\./, "")}`, "source")} `)}</p></details>
+      <div class="card-foot">
+        ${outside(item.url, html`${icon("link")}${t(item.origin === "post" ? "card.open.post" : "card.open")}`, "button small primary")}
+        ${listing?.price && html`<a class="button small icon-only" href="#/calculator?add=${offerKey(listing)}" aria-label="${t("do.calculate")}" title="${t("do.calculate")}">${icon("calculator")}</a>`}
+        <span class="card-checked">${t("opp.read", { when: formatStamp(item.verified_at) })}</span>
+      </div>
     </div>
-    <div class="opportunity-side">${score(item)}${listing?.price && html`<a class="button small" href="#/calculator?add=${offerKey(listing)}">${t("do.calculate")}</a>`}</div>
   </li>`;
 }
+
+const table = (items: Opportunity[]): Html => html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("nav.opportunities")}"><table class="price-table">
+  <thead><tr><th class="num">${t("card.rank")}</th><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("cred.title")}</th><th class="num">${t("hunter.price")}</th><th>${t("msrp.official")}</th><th>${t("hunter.state")}</th><th>${t("card.israel")}</th><th>${t("event.deadline")}</th><th>${t("hunter.checked")}</th></tr></thead>
+  <tbody>${items.map((i) => {
+    const asked = price(i.price_minor, i.currency);
+    const supplier = i.supplier ? supplierById.get(i.supplier) : undefined;
+    return html`<tr class="opportunity"><td class="num" data-label="${t("card.rank")}"><b>${formatNumber(i.score)}</b><small class="block muted">${t("opp.coverage", { n: i.coverage })}</small></td>
+      <td>${outside(i.url, opportunityName(i))} ${language(i.language)}</td>
+      <td>${flag(i.country)} ${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${i.supplier_name}</bdi>`}</td>
+      <td data-label="${t("cred.title")}">${supplier ? trustLink(supplier) : t("unknown")}</td>
+      <td class="num" data-label="${t("hunter.price")}">${asked ? formatPrice(asked) : "–"}</td>
+      <td data-label="${t("msrp.official")}">${asked && premiumBadge(measure({ product: i.product, unit: i.unit, price: asked, country: i.country }))}</td>
+      <td>${state(i.state)}</td><td data-label="${t("card.israel")}">${t(`ship.${i.ships_to_israel}`)}</td><td data-label="${t("event.deadline")}">${i.deadline ? formatDate(i.deadline) : "–"}</td><td class="checked">${formatStamp(i.verified_at)}</td></tr>`;
+  })}</tbody></table></div>`;
 
 const VIEWS = {
   verified: ["hot", "good", "watch"],
@@ -107,9 +129,10 @@ export const opportunitiesView: View = {
     const head = header(t("nav.opportunities"), t("opp.lead"));
     const file = research.opportunities;
     if (!file) return html`${head}${empty(t(!research.loaded ? "agent.loading" : research.failed ? "agent.failed" : "opp.none.yet"), { text: t("nav.hunter"), hash: "#/hunter" })}`;
-    const [product, country, lang] = ["product", "country", "language"].map((k) => params.get(k) ?? "");
+    const [product, country, lang, trust, limit] = ["product", "country", "language", "trust", "premium"].map((k) => params.get(k) ?? "");
     const wanted = file.items.filter((i) => (!product || i.product === product) && (!country || i.country === country) && (!lang || i.language === lang)
-      && (!params.has("israel") || i.ships_to_israel === "confirmed" || i.ships_to_israel === "forwarder") && (!params.has("cases") || i.unit === "booster_case"));
+      && (!params.has("israel") || i.ships_to_israel === "confirmed" || i.ships_to_israel === "forwarder") && (!params.has("cases") || i.unit === "booster_case") && (!params.has("paypal") || i.paypal === true)
+      && (!trust || (i.supplier !== null && supplierById.has(i.supplier) && passesBand(credibilityOf(i.supplier), trust))) && (!limit || withinPremium(i.premium, Number(limit))));
     const id = params.get("id");
     const target = id ? file.items.find((i) => i.id === id) : undefined;
     const asked = params.get("view") ?? "";
@@ -130,16 +153,21 @@ export const opportunitiesView: View = {
         ${select(t("filter.product"), "product", [all, ...codes.map((x): [string, string] => { const p = productById.get(x)!; return [x, `${p.code ?? p.name}, ${languageName(p.language)}`]; })], params)}
         ${select(t("filter.language"), "language", [all, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
         ${select(t("filter.country"), "country", [all, ...places.map((c): [string, string] => [c, countryName(c)])], params)}
+        ${select(t("cred.title"), "trust", bandOptions(), params)}
+        ${select(t("msrp.filter"), "premium", [all, ...(["0", "25", "50", "100"] as const).map((n): [string, string] => [n, t(`msrp.filter.${n}`)])], params)}
         <label class="toggle"><input type="checkbox" name="cases" value="1" ${params.has("cases") && "checked"} /><span>${icon("box")}${t("opp.cases")}</span></label>
         <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>
+        <label class="toggle"><input type="checkbox" name="paypal" value="1" ${params.has("paypal") && "checked"} /><span>${icon("card")}${t("filter.paypal")}</span></label>
       </form>
+      ${resultBar("opportunities", shown.length, file.items.length)}
       ${tab === "check" && html`<p class="notice">${t("opp.check.lead")}</p>`}
       ${id && !target && html`<p class="notice">${t("opp.gone")}</p>`}
       ${target && html`<ul class="opportunities found-one">${opportunityCard(target)}</ul>`}
       ${shown.length
         ? TIERS.filter((tier) => shown.some((i) => i.tier === tier)).map((tier) => {
-            const cards = html`<ul class="opportunities">${shown.filter((i) => i.tier === tier && i !== target).map((i) => opportunityCard(i))}</ul>`;
-            return tab === "verified" ? section(t(`opp.tier.${tier}`), cards) : cards;
+            const items = shown.filter((i) => i.tier === tier && i !== target);
+            const cards = layoutOf("opportunities") === "table" ? table(items) : html`<ul class="opportunities">${items.map((i) => opportunityCard(i))}</ul>`;
+            return tab === "verified" ? html`<h2 class="group-title">${t(`opp.tier.${tier}`)}</h2>${cards}` : cards;
           })
         : !target && empty(t(tab === "verified" && waiting ? "opp.none.verified" : "opp.none"), tab === "verified" && waiting ? { text: `${t("opp.tab.check")} (${waiting})`, hash: link("opportunities", params, { view: "check" }) } : { text: t("do.clear.filters"), hash: "#/opportunities" })}
       <p class="fine">${t("opp.updated", { when: formatStamp(file.generated_at) })} <a href="#/agents?tab=settings">${t("opp.tune")}</a></p>

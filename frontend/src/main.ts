@@ -5,6 +5,7 @@ import "@fontsource-variable/rubik";
 import "./style.css";
 import { isDark, mountActions, otherLang, setTheme, switchLang } from "./actions";
 import { record, sinceLastVisit } from "./activity";
+import { dressFilters } from "./filters";
 import { finds } from "./finds";
 import { html } from "./html";
 import { applyLang, LANGS, pick, t } from "./i18n";
@@ -21,15 +22,17 @@ function shell(): void {
   applyLang();
   const groups = [...new Set(pages.map((p) => p.group))];
   const item = (p: (typeof pages)[number]) =>
-    html`<a class="nav" href="#/${p.path}" data-path="${p.path}"><span class="kanji" aria-hidden="true">${p.kanji}</span><span>${t(p.title)}</span></a>`;
+    html`<a class="nav" href="#/${p.path}" data-path="${p.path}" title="${t(p.title)}">${icon(p.icon)}<span>${t(p.title)}</span></a>`;
+  const slim = load("railSlim", false);
   const news = sinceLastVisit().length;
   document.querySelector("#app")!.innerHTML = String(html`
     <button type="button" class="skip" data-skip>${t("app.skip")}</button>
     <nav class="rail" aria-label="${t("nav.main")}">
-      <a class="brand" href="#/command"><img src="./icon.svg" alt="" width="38" height="38" /><span>${t("app.short")}</span></a>
+      <div class="rail-head"><a class="brand" href="#/command" aria-label="${t("app.short")}"><img src="./icon.svg" alt="" width="36" height="36" /><span>${t("app.short")}</span></a>
+        <button type="button" class="icon-only fold" data-fold aria-expanded="${String(!slim)}" aria-label="${t(slim ? "nav.unfold" : "nav.fold")}" title="${t(slim ? "nav.unfold" : "nav.fold")}">${icon("sidebar")}</button></div>
       ${groups.map(
         (group) => html`<div class="nav-group">
-          ${group && html`<h2>${t(group)}</h2>`}
+          <h2>${t(group)}</h2>
           ${pages.filter((p) => p.group === group).map(item)}
         </div>`,
       )}
@@ -47,17 +50,24 @@ function shell(): void {
       <footer>${t("app.footer")}</footer>
     </div>
     <nav class="bar" aria-label="${t("nav.main")}">
-      ${ON_BAR.map(pageAt).map((p) => html`<a href="#/${p.path}" data-path="${p.path}"><span class="kanji" aria-hidden="true">${p.kanji}</span><span>${t(p.short!)}</span></a>`)}
+      ${ON_BAR.map(pageAt).map((p) => html`<a href="#/${p.path}" data-path="${p.path}">${icon(p.icon)}<span>${t(p.short!)}</span></a>`)}
       <button type="button" data-more>${icon("menu")}<span>${t("nav.more")}</span></button>
     </nav>
     <dialog id="more" class="sheet" aria-label="${t("nav.all")}">
       <div class="sheet-head"><h2>${t("nav.all")}</h2><button type="button" class="icon-only" data-close aria-label="${t("do.close")}">${icon("cross")}</button></div>
-      <div class="more-grid">${pages.map(item)}</div>
+      ${groups.map((group) => html`<div class="more-group"><h3>${t(group)}</h3><div class="more-grid">${pages.filter((p) => p.group === group).map(item)}</div></div>`)}
     </dialog>
     <dialog id="palette" aria-label="${t("search.title")}"></dialog>
     <dialog id="sheet" class="sheet"></dialog>
     <div id="toasts" role="status"></div>
   `);
+  document.querySelector("#app")!.classList.toggle("slim", slim);
+  document.querySelector("[data-fold]")!.addEventListener("click", () => {
+    save("railSlim", !slim);
+    shell();
+    void render();
+    document.querySelector<HTMLElement>("[data-fold]")!.focus();
+  });
   const more = document.querySelector<HTMLDialogElement>("#more")!;
   document.querySelector("[data-more]")!.addEventListener("click", () => more.showModal());
   more.addEventListener("click", (event) => {
@@ -99,11 +109,11 @@ async function render(): Promise<void> {
   // A fresh element each time drops the previous view's listeners with it.
   const root = document.createElement("div");
   root.className = `view view-${page.path}`;
-  root.dataset.kanji = page.kanji;
   try {
     const view = await page.load();
     if (mine !== turn) return; // The reader has moved on while this page was loading.
     root.innerHTML = String(view.render(params()));
+    dressFilters(root);
     main.replaceChildren(root);
     view.mount?.(root);
     const opened = params();

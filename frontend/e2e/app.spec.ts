@@ -1,4 +1,4 @@
-import { agents, cloud, expect, INNER, PAGES, remember, test } from "./site";
+import { agents, cloud, expect, INNER, openFilters, PAGES, remember, test } from "./site";
 
 for (const language of ["en", "he"] as const) {
   test.describe(language, () => {
@@ -49,6 +49,7 @@ test("filters suppliers, keeps the filter in the address, and exports them", asy
   await expect(page.locator("#main .supplier")).toHaveCount(1);
   await expect(search).toBeFocused();
   expect(page.url()).toContain("q=jct+osaka");
+  await openFilters(page);
   const file = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export CSV" }).click();
   expect((await file).suggestedFilename()).toBe("nt-suppliers.csv");
@@ -316,6 +317,7 @@ test("reads the scheduled job, and stops calling it live once checks stop", asyn
 
 test("saves a filtered page as a list and says what is new in it", async ({ page }) => {
   await page.goto("#/hunter?product=nt-01-en&unit=booster_box");
+  await openFilters(page);
   await page.locator("[data-save-list]").click();
   await expect(page.locator("#sheet [name=name]")).toHaveValue(/NT-01, English, Booster box/);
   await page.locator("#sheet [name=name]").fill("My boxes");

@@ -7,7 +7,7 @@ import { age, countryName, flag } from "../labels";
 import { live, liveSummary } from "../live";
 import { freshness, toLead, type Freshness } from "../offers";
 import { header, link, outside, section, sourceLink, tabs, type View } from "../view";
-import { shippingStatus } from "./suppliers";
+import { shippingStatus } from "../stores";
 
 const GROUPS = ["ready", "permission", "paid", "manual"] as const;
 
