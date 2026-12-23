@@ -16,7 +16,7 @@ import { displayCurrency } from "./offers";
 import { ON_BAR, pageAt, pages } from "./pages";
 import { mountPalette, openPalette } from "./palette";
 import { load, save } from "./store";
-import { options, params, path, rerender, toast } from "./view";
+import { options, params, path, rerender, toast, waiting } from "./view";
 
 function shell(): void {
   applyLang();
@@ -117,8 +117,10 @@ async function render(): Promise<void> {
   // A fresh element each time drops the previous view's listeners with it.
   const root = document.createElement("div");
   root.className = `view view-${page.path}`;
+  // A page whose code is still on its way shows shapes, but only if it takes long enough to notice.
+  const slow = setTimeout(() => mine === turn && main.replaceChildren(document.createRange().createContextualFragment(String(waiting(t("app.loading"))))), 200);
   try {
-    const view = await page.load();
+    const view = await page.load().finally(() => clearTimeout(slow));
     if (mine !== turn) return; // The reader has moved on while this page was loading.
     root.innerHTML = String(view.render(params()));
     dressFilters(root);

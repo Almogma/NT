@@ -6,6 +6,7 @@ export const common = {
     "Independent fan-made tool, not affiliated with Bandai. Product pictures are our own illustrations. What you save stays in this browser.",
     "כלי עצמאי של מעריצים, ללא קשר לבנדאי. תמונות המוצרים הן איורים שלנו. מה ששמרת נשאר בדפדפן הזה.",
   ],
+  "app.loading": ["Loading the page", "העמוד נטען"],
   "app.failed": ["This page could not be shown", "לא ניתן להציג את העמוד"],
   "app.failed.help": ["Your saved data was not touched. Reload to try again.", "הנתונים השמורים שלך לא נפגעו. אפשר לטעון מחדש ולנסות שוב."],
   "app.reload": ["Reload", "טעינה מחדש"],

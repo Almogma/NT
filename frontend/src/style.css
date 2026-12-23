@@ -582,13 +582,16 @@ summary { cursor: pointer; font-weight: 600; color: var(--ink-2); padding: 4px 0
 .outside { background: var(--ground); }
 .now > span { align-self: flex-start; padding: 0 8px !important; border-radius: 8px; background: var(--accent); color: var(--accent-ink) !important; font-weight: 700; }
 .chip { display: block; min-height: 22px; padding: 2px 7px; border-radius: 6px; font-size: 0.8rem; line-height: 1.35; text-decoration: none; color: var(--ink); background: color-mix(in oklab, var(--k) 26%, var(--surface)); border-inline-start: 3px solid var(--k); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.agenda { display: grid; }
-.agenda li { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 16px 12px; border-top: 1px solid var(--line); }
-.agenda li > div { display: grid; gap: 5px; justify-items: start; }
-.agenda time { font-weight: 650; }
-.agenda time small { display: block; color: var(--ink-3); font-weight: 400; }
+.agenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.date-card { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.date-card > div { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+.date-tile { display: grid; justify-items: center; padding: 10px 4px; border-radius: 14px; background: color-mix(in oklab, var(--k) 16%, var(--surface)); border-block-start: 4px solid var(--k); font-size: 0.8rem; line-height: 1.3; text-align: center; }
+.date-tile b { font: 760 1.8rem/1.1 var(--display); }
+.date-when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--ink-2); font-weight: 600; }
+.date-when .countdown { background: var(--raised); }
+.date-card .countdown .icon { width: 15px; height: 15px; }
 .past { opacity: 0.62; }
-.found { background: var(--accent-soft); border-radius: 12px; }
+.found { background: var(--accent-soft); border-color: var(--accent); }
 .lanes { display: grid; }
 .lanes > li { display: grid; grid-template-columns: 130px repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
 .lanes h2 { font-size: 1rem; }
@@ -801,7 +804,6 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
   .price-table td[data-label]:empty { display: none; }
   .price-table td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 0.82rem; }
   .bars li { grid-template-columns: 1fr; gap: 2px; padding-bottom: 6px; }
-  .agenda li { grid-template-columns: 1fr; gap: 6px; padding-inline: 4px; }
   .days li { min-height: 62px; padding: 3px; }
   .days .chip { font-size: 0; min-height: 9px; padding: 0; border: 0; background: var(--k); }
   .weekdays li { padding: 8px 2px; text-align: center; font-size: 0.78rem; }
@@ -859,3 +861,15 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 .deal .meter { display: block; }
 .workers { margin-block: 14px; }
 .checks-one { grid-template-columns: 1fr; }
+
+/* While something loads */
+.waiting { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+.ghost { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+.ghost i { height: 14px; border-radius: 7px; background: var(--raised); }
+.ghost i:first-child { height: 96px; border-radius: 14px; }
+.ghost i:nth-child(3) { width: 70%; }
+.ghost i:last-child { width: 45%; }
+@media (prefers-reduced-motion: no-preference) {
+  .ghost i { animation: breathe 1.4s ease-in-out infinite alternate; }
+  @keyframes breathe { to { opacity: 0.45; } }
+}

@@ -1,4 +1,4 @@
-import { agents, expect, openFilters, remember, test } from "./site";
+import { agentFiles, agents, expect, openFilters, remember, test } from "./site";
 
 for (const [path, card] of [["hunter", ".lead"], ["suppliers", ".supplier"], ["products", ".product"], ["opportunities?view=check", ".opportunity"]] as const) {
   test(`${path} switches between cards and a table, and remembers it`, async ({ page }) => {
@@ -53,4 +53,50 @@ test("what changed can be read by period", async ({ page }) => {
   await expect(page.locator('.segments [aria-current="true"]')).toHaveText("Last 30 days");
   await expect(page.locator(".since .change").first()).toBeVisible();
   await expect(page.locator(".since .change a").first()).toHaveAttribute("href", /.+/);
+});
+
+test("opportunities can be saved as a list, which says what is new in it", async ({ page }) => {
+  const file = structuredClone(agentFiles["opportunities.json"]) as { items: { id: string; tier: string; unit: string }[] };
+  const cases = file.items.filter((i) => i.tier === "needs_verification" && i.unit === "booster_case");
+  expect(cases.length).toBeGreaterThan(0);
+  await agents(page);
+  await page.goto("#/opportunities?view=check&cases=1");
+  await openFilters(page);
+  await page.getByRole("button", { name: "Save as a list" }).click();
+  await page.locator("#sheet input[name=name]").fill("Cases to check");
+  await page.locator("#sheet button[type=submit]").click();
+  await page.goto("#/watchlist");
+  const row = page.locator(".list-row", { hasText: "Cases to check" });
+  await expect(row).toContainText(String(cases.length));
+  await expect(row.locator(".tag.urgent")).toHaveCount(0);
+});
+
+test("what is still loading shows shapes, not an empty page", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((done) => (release = done));
+  await agents(page);
+  await page.context().route("https://raw.githubusercontent.com/**/opportunities.json", async (route) => {
+    await held;
+    await route.fulfill({ headers: { "access-control-allow-origin": "*" }, json: agentFiles["opportunities.json"] });
+  });
+  await page.goto("#/opportunities?view=check");
+  await expect(page.locator("#main .ghost").first()).toBeVisible();
+  await expect(page.locator("#main .waiting")).toContainText("Reading what the agents published");
+  release();
+  await expect(page.locator("#main .opportunity").first()).toBeVisible();
+  await expect(page.locator("#main .ghost")).toHaveCount(0);
+});
+
+test("a supplier's score is drawn once it was recorded twice", async ({ page }) => {
+  const entry = (at: string, score: number) => ({ at, score, coverage: 80, band: "high", reasons: [] });
+  const trust = { version: 1, generated_at: "2026-12-24T08:00:00Z", suppliers: { nosolomerch: { entries: [entry("2026-12-24T08:00:00Z", 71), entry("2026-12-20T08:00:00Z", 64)], flags: [] } } };
+  await agents(page, { "trust.json": trust });
+  await page.goto("#/suppliers?report=nosolomerch");
+  await expect(page.locator("#main .line-chart .point")).toHaveCount(2);
+});
+
+test("Hebrew dates in two days read naturally", async ({ page }) => {
+  await remember(page, { language: "he" });
+  await page.goto("#/calendar?view=list");
+  await expect(page.locator(".date-card .countdown", { hasText: "בעוד יומיים" }).first()).toHaveText("בעוד יומיים");
 });

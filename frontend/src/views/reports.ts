@@ -7,7 +7,7 @@ import { countryName, flag } from "../labels";
 import { changeText } from "./changes";
 import { dayChecks } from "./coverage";
 import { research } from "../research";
-import { empty, header, outside, section, tabs, type View } from "../view";
+import { empty, header, outside, section, tabs, type View, waiting } from "../view";
 
 /** Reports never change once their day has passed, so each is read once. */
 const read = new Map<string, Report | null | "failed">();
@@ -63,20 +63,20 @@ function weekBody(w: Weekly): Html {
 function week(id: string): Html {
   const w = weeks.get(id);
   if (w === "failed") return html`<p class="warn">${t("agent.failed")}</p>`;
-  return w ? weekBody(w) : html`<p class="quiet">${t(w === undefined ? "agent.loading" : "report.missing")}</p>`;
+  return w ? weekBody(w) : w === undefined ? waiting(t("agent.loading")) : html`<p class="quiet">${t("report.missing")}</p>`;
 }
 
 function shown(date: string): Html {
   const report = read.get(date);
   if (report === "failed") return html`<p class="warn">${t("agent.failed")}</p>`;
-  return report ? body(report) : html`<p class="quiet">${t(report === undefined ? "agent.loading" : "report.missing")}</p>`;
+  return report ? body(report) : report === undefined ? waiting(t("agent.loading")) : html`<p class="quiet">${t("report.missing")}</p>`;
 }
 
 export const reportsView: View = {
   render(params) {
     const head = header(t("nav.reports"), t("report.lead"));
     const reports = research.reports?.reports ?? [];
-    if (!reports.length) return html`${head}${empty(t(!research.loaded ? "agent.loading" : research.failed ? "agent.failed" : "report.none"), { text: t("nav.agents"), hash: "#/agents" })}`;
+    if (!reports.length) return html`${head}${!research.loaded ? waiting(t("agent.loading")) : empty(t(research.failed ? "agent.failed" : "report.none"), { text: t("nav.agents"), hash: "#/agents" })}`;
     const weekly = research.reports?.weekly ?? [];
     const views = tabs(t("report.archive"), [{ text: t("report.daily"), hash: "#/reports", on: !params.has("week") }, { text: t("report.weekly"), hash: `#/reports?week=${weekly[0]?.week ?? "latest"}`, on: params.has("week"), count: weekly.length }]);
     if (params.has("week")) {

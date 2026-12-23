@@ -19,7 +19,7 @@ import { needFreshness, recordsOf } from "../lifecycle";
 import { conflictBox, freshSection } from "./fresh";
 import { historySection } from "./news";
 import { research } from "../research";
-import { empty, header, layoutOf, link, outside, params as current, resultBar, select, tabs, type View } from "../view";
+import { empty, header, layoutOf, link, outside, params as current, resultBar, saveListButton, select, tabs, waiting, type View } from "../view";
 
 const price = (minor: number | null, currency: string | null) =>
   minor === null || !currency ? null : { amount: minor / (currency === "JPY" || currency === "KRW" ? 1 : 100), currency };
@@ -129,21 +129,32 @@ const VIEWS = {
 type Tab = keyof typeof VIEWS;
 const inTab = (item: Opportunity, tab: Tab): boolean => (VIEWS[tab] as readonly Tier[]).includes(item.tier);
 
+/** What the filters let through, on every tab. */
+function wantedBy(params: URLSearchParams, items: Opportunity[]): Opportunity[] {
+  const [product, country, lang, trust, limit] = ["product", "country", "language", "trust", "premium"].map((k) => params.get(k) ?? "");
+  return items.filter((i) => (!product || i.product === product) && (!country || i.country === country) && (!lang || i.language === lang)
+    && (!params.has("israel") || i.ships_to_israel === "confirmed" || i.ships_to_israel === "forwarder") && (!params.has("cases") || i.unit === "booster_case") && (!params.has("paypal") || i.paypal === true)
+    && (!trust || (i.supplier !== null && supplierById.has(i.supplier) && passesBand(credibilityOf(i.supplier), trust))) && (!limit || withinPremium(i.premium, Number(limit))));
+}
+const tabAsked = (params: URLSearchParams): Tab => {
+  const asked = params.get("view") ?? "";
+  return asked in VIEWS ? (asked as Tab) : "verified";
+};
+/** The opportunities a saved list holds. Null until the agents' file has been read. */
+export const matchOpportunities = (params: URLSearchParams): string[] | null =>
+  research.opportunities && wantedBy(params, research.opportunities.items).filter((i) => inTab(i, tabAsked(params))).map((i) => i.id);
+
 export const opportunitiesView: View = {
   render(params) {
     const head = header(t("nav.opportunities"), t("opp.lead"));
     const file = research.opportunities;
-    if (!file) return html`${head}${empty(t(!research.loaded ? "agent.loading" : research.failed ? "agent.failed" : "opp.none.yet"), { text: t("nav.hunter"), hash: "#/hunter" })}`;
-    const [product, country, lang, trust, limit] = ["product", "country", "language", "trust", "premium"].map((k) => params.get(k) ?? "");
-    const wanted = file.items.filter((i) => (!product || i.product === product) && (!country || i.country === country) && (!lang || i.language === lang)
-      && (!params.has("israel") || i.ships_to_israel === "confirmed" || i.ships_to_israel === "forwarder") && (!params.has("cases") || i.unit === "booster_case") && (!params.has("paypal") || i.paypal === true)
-      && (!trust || (i.supplier !== null && supplierById.has(i.supplier) && passesBand(credibilityOf(i.supplier), trust))) && (!limit || withinPremium(i.premium, Number(limit))));
+    if (!file) return html`${head}${!research.loaded ? waiting(t("agent.loading")) : empty(t(research.failed ? "agent.failed" : "opp.none.yet"), { text: t("nav.hunter"), hash: "#/hunter" })}`;
+    const wanted = wantedBy(params, file.items);
     const id = params.get("id");
     const target = id ? file.items.find((i) => i.id === id) : undefined;
-    const asked = params.get("view") ?? "";
-    const tab: Tab = target ? (Object.keys(VIEWS) as Tab[]).find((k) => inTab(target, k))! : asked in VIEWS ? (asked as Tab) : "verified";
+    const tab: Tab = target ? (Object.keys(VIEWS) as Tab[]).find((k) => inTab(target, k))! : tabAsked(params);
     const shown = wanted.filter((i) => inTab(i, tab));
-    const waiting = wanted.filter((i) => inTab(i, "check")).length;
+    const unverified = wanted.filter((i) => inTab(i, "check")).length;
     const all: [string, string] = ["", t("filter.all")];
     const codes = [...new Set(file.items.map((i) => i.product))].filter((x) => productById.has(x));
     const places = [...new Set(file.items.map((i) => i.country).filter((c) => c !== null))];
@@ -163,6 +174,7 @@ export const opportunitiesView: View = {
         <label class="toggle"><input type="checkbox" name="cases" value="1" ${params.has("cases") && "checked"} /><span>${icon("box")}${t("opp.cases")}</span></label>
         <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>
         <label class="toggle"><input type="checkbox" name="paypal" value="1" ${params.has("paypal") && "checked"} /><span>${icon("card")}${t("filter.paypal")}</span></label>
+        ${saveListButton()}
       </form>
       ${resultBar("opportunities", shown.length, file.items.length)}
       ${tab === "check" && html`<p class="notice">${t("opp.check.lead")}</p>`}
@@ -174,7 +186,7 @@ export const opportunitiesView: View = {
             const cards = layoutOf("opportunities") === "table" ? table(items) : html`<ul class="opportunities">${items.map((i) => opportunityCard(i))}</ul>`;
             return tab === "verified" ? html`<h2 class="group-title">${t(`opp.tier.${tier}`)}</h2>${cards}` : cards;
           })
-        : !target && empty(t(tab === "verified" && waiting ? "opp.none.verified" : "opp.none"), tab === "verified" && waiting ? { text: `${t("opp.tab.check")} (${waiting})`, hash: link("opportunities", params, { view: "check" }) } : { text: t("do.clear.filters"), hash: "#/opportunities" })}
+        : !target && empty(t(tab === "verified" && unverified ? "opp.none.verified" : "opp.none"), tab === "verified" && unverified ? { text: `${t("opp.tab.check")} (${unverified})`, hash: link("opportunities", params, { view: "check" }) } : { text: t("do.clear.filters"), hash: "#/opportunities" })}
       <p class="fine">${t("opp.updated", { when: formatStamp(file.generated_at) })} <a href="#/agents?tab=settings">${t("opp.tune")}</a></p>
     `;
   },

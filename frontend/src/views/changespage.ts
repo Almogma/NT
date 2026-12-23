@@ -9,7 +9,7 @@ import { icon } from "../icons";
 import { newsSince, periodName, PERIODS, TOPICS, type News, type Period } from "../news";
 import { research } from "../research";
 import { wanted } from "../watches";
-import { empty, header, layoutOf, link, resultBar, select, type View } from "../view";
+import { empty, header, layoutOf, link, resultBar, select, type View, waiting } from "../view";
 import { factsOf, newsCard, newsTable } from "./news";
 
 const localDay = (at: string): string => today(new Date(at));
@@ -43,7 +43,7 @@ export const changesView: View = {
       </form>
       ${resultBar("changes", shown.length, pool.length)}
       ${!shown.length
-        ? empty(t(!research.loaded ? "agent.loading" : research.failed && !pool.length ? "agent.failed" : "news.none"), { text: t("news.wider"), hash: "#/changes?since=30" }, "clock")
+        ? !research.loaded ? waiting(t("agent.loading")) : empty(t(research.failed && !pool.length ? "agent.failed" : "news.none"), { text: t("news.wider"), hash: "#/changes?since=30" }, "clock")
         : layoutOf("changes") === "table"
           ? newsTable(shown.slice(0, params.has("all") ? undefined : DAILY).map((x) => x.n))
           : days.map(([day, items]) => html`<h2 class="group-title">${day === today() ? t("news.period.today") : formatDate(day)} <span class="tab-count">${formatNumber(items!.length)}</span></h2><ul class="news-cards">${items!.map(({ n }) => newsCard(n))}</ul>`)}

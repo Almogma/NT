@@ -2,6 +2,7 @@ import { agenda, type Dated, type DateKind } from "../agenda";
 import { addDays, formatMonth, formatRange, formatShortDate, formatWeekday, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
 import { t } from "../i18n";
+import { icon } from "../icons";
 import { language, languageName, seal } from "../labels";
 import { download, empty, header, link, params as current, select, sourceLink, tabs, type View } from "../view";
 
@@ -25,10 +26,11 @@ function monthGrid(month: string, shown: Dated[], now: string): Html {
   </div>`;
 }
 
-const row = (e: Dated, now: string): Html => html`<li id="e-${e.id}" class="origin-${e.origin} ${(e.end ?? e.start) < now && "past"}">
-  <time datetime="${e.start}">${formatRange(e.start, e.end)}<small>${relativeDays(now, e.start)}</small></time>
+const row = (e: Dated, now: string): Html => html`<li id="e-${e.id}" class="date-card chip-${e.kind} ${(e.end ?? e.start) < now && "past"}">
+  <time class="date-tile" datetime="${e.start}" aria-hidden="true"><b>${Number(e.start.slice(8))}</b>${formatMonth(e.start, "short")}</time>
   <div>
-    <b>${e.hash ? html`<a href="${e.hash}">${e.title}</a>` : e.title}</b>
+    <p class="date-when"><time datetime="${e.start}">${formatRange(e.start, e.end)}</time> <span class="countdown">${icon("clock")}${relativeDays(now, e.start)}</span></p>
+    <h3 class="card-title">${e.hash ? html`<a href="${e.hash}">${e.title}</a>` : e.title}</h3>
     <p class="tags"><span class="key key-${e.kind}">${t(`event.${e.kind}`)}</span> <span class="tag">${t("calendar.origin")}: ${t(`calendar.origin.${e.origin}`)}</span> ${e.language && language(e.language)} ${e.status && seal(e.status)}</p>
     ${e.note && html`<p class="note">${e.note}</p>`}
     ${e.source && sourceLink(e.source)}
