@@ -47,3 +47,53 @@ def test_check_dates_cannot_be_in_the_future(data):
 def test_placeholder_price_of_zero_is_rejected(data):
     with pytest.raises(ValidationError):
         altered(data, "offers", 0, price={"amount": 0, "currency": "EUR"})
+
+
+def shipping(status: str, *texts: str) -> dict:
+    page = {"url": "https://shop.example/shipping", "checked_at": "2026-12-23T12:00:00Z"}
+    return {
+        "status": status,
+        "evidence": [{**page, "kind": "retailer_page", "text": text} for text in texts],
+    }
+
+
+def shipping_problems(data: Dataset, israel: bool | None, record: dict) -> list[str]:
+    index = next(i for i, s in enumerate(data.suppliers) if s.id == "turol")
+    changed = altered(data, "suppliers", index, ships_to_israel=israel, shipping=record)
+    return find_problems(changed)
+
+
+def test_shipping_status_needs_evidence_about_israel(data):
+    assert shipping_problems(data, True, shipping("confirmed", "Ships to Israel.")) == []
+    assert shipping_problems(data, True, shipping("confirmed", "Ships worldwide.")) == [
+        "supplier turol: the evidence never mentions Israel"
+    ]
+    assert "supplier turol: shipping status without evidence" in shipping_problems(
+        data, True, shipping("confirmed")
+    )
+
+
+def test_worldwide_shipping_does_not_count_as_israel(data):
+    record = shipping("international_unconfirmed", "Ships worldwide.")
+    assert shipping_problems(data, None, record) == []
+    assert shipping_problems(data, True, record) == [
+        "supplier turol: ships_to_israel disagrees with its shipping status"
+    ]
+
+
+def test_backlog_does_not_repeat_a_supplier(data):
+    raw = data.model_dump()
+    entry = {"reason": "r", "reason_he": "r", "next_step": "n", "next_step_he": "n"}
+    raw["research_backlog"] = [
+        {
+            **entry,
+            "id": "turol-again",
+            "name": "Turol Games",
+            "country": "ES",
+            "website": "https://turolgames.com",
+            "found_at": "2026-12-23T12:00:00Z",
+        }
+    ]
+    assert find_problems(Dataset.model_validate(raw)) == [
+        "research_backlog turol-again: already a supplier"
+    ]

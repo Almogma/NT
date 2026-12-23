@@ -13,7 +13,9 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, TypeA
 
 DATA_DIR = Path(__file__).parents[2] / "data"
 
-EvidenceKind = Literal["official_statement", "supplier_document", "retailer_page"]
+EvidenceKind = Literal[
+    "official_statement", "supplier_document", "retailer_page", "third_party_report"
+]
 Verification = Literal["unverified", "corroborated", "verified"]
 Language = Literal["en", "ja"]
 Currency = Annotated[str, Field(pattern=r"^[A-Z]{3}$")]
@@ -75,18 +77,92 @@ class Product(Model):
 
 
 class Contact(Model):
-    channel: Literal["email", "phone", "whatsapp"]
+    channel: Literal["email", "phone", "whatsapp", "form", "line", "wechat"]
     value: str
     source: Source
 
 
 class Claim(Source):
     text: str
+    text_he: str | None = None
+    quote: str | None = None  # the source's own wording, in its own language
 
 
 class Risk(Claim):
     rule: str
     severity: int = Field(ge=1, le=5)
+
+
+class Link(Model):
+    kind: Literal[
+        "facebook",
+        "instagram",
+        "x",
+        "discord",
+        "telegram",
+        "youtube",
+        "tiktok",
+        "marketplace",
+        "shipping_policy",
+        "refund_policy",
+        "payment_policy",
+        "wholesale",
+        "products",
+    ]
+    url: HttpUrl
+
+
+class Shipping(Model):
+    """Whether goods can reach Israel, and on what terms."""
+
+    status: Literal[
+        "confirmed",
+        "international_unconfirmed",
+        "no",
+        "forwarder",
+        "inquiry",
+        "not_investigated",
+    ] = "not_investigated"
+    evidence: list[Claim] = []
+    carriers: list[str] = []
+    cost: Claim | None = None
+    delivery_time: Claim | None = None
+    minimum_order: Claim | None = None
+    restrictions: Claim | None = None
+    insurance: Claim | None = None
+    tracking: Claim | None = None
+
+
+class Payment(Model):
+    method: Literal[
+        "paypal",
+        "card",
+        "bank_transfer",
+        "wise",
+        "apple_pay",
+        "google_pay",
+        "klarna",
+        "cash_on_delivery",
+        "crypto",
+        "other",
+    ]
+    evidence: Claim
+
+
+class Term(Claim):
+    topic: Literal[
+        "wholesale_account",
+        "bulk_discount",
+        "minimum_quantity",
+        "allocation",
+        "deposit",
+        "preorder",
+        "cancellation",
+        "refund",
+    ]
+
+
+BandaiGame = Literal["one_piece", "dragon_ball", "digimon", "gundam", "union_arena", "other"]
 
 
 class Supplier(Model):
@@ -107,6 +183,44 @@ class Supplier(Model):
     contacts: list[Contact]
     claims: list[Claim] = Field(min_length=1)
     risks: list[Risk]
+    city: str | None = None
+    bandai_games: list[BandaiGame] = []
+    naruto_languages: list[Language] = []
+    sells_cases: bool | None = None
+    links: list[Link] = []
+    shipping: Shipping = Shipping()
+    payments: list[Payment] = []
+    terms: list[Term] = []
+    discovered_at: AwareDatetime | None = None
+    verified_at: AwareDatetime | None = None
+
+
+class Forwarder(Model):
+    """A service that receives parcels abroad and sends them on."""
+
+    id: Slug
+    name: str
+    website: HttpUrl
+    warehouses: list[Country]
+    ships_to_israel: bool | None
+    evidence: list[Claim] = Field(min_length=1)
+    fees: list[Claim] = []
+    restrictions: list[Claim] = []
+    verified_at: AwareDatetime
+
+
+class BacklogEntry(Model):
+    """A store that still needs research before it may join the suppliers."""
+
+    id: Slug
+    name: str
+    country: Country | None
+    website: HttpUrl | None
+    reason: str
+    reason_he: str
+    next_step: str
+    next_step_he: str
+    found_at: AwareDatetime
 
 
 class Offer(Model):
@@ -179,6 +293,8 @@ class Dataset(Model):
     events: list[Event]
     monitoring: list[MonitoringSource]
     watch: list[Watch]
+    forwarders: list[Forwarder]
+    research_backlog: list[BacklogEntry]
 
 
 def read_dataset(directory: Path = DATA_DIR) -> Dataset:
@@ -197,7 +313,15 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     now = now or datetime.now(UTC)
     problems: list[str] = []
 
-    for name in ("products", "suppliers", "events", "monitoring", "watch"):
+    for name in (
+        "products",
+        "suppliers",
+        "events",
+        "monitoring",
+        "watch",
+        "forwarders",
+        "research_backlog",
+    ):
         ids = [record.id for record in getattr(data, name)]
         problems += [
             f"{name}: duplicate id {i}" for i in sorted({i for i in ids if ids.count(i) > 1})
@@ -220,6 +344,23 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
             problems.append(f"supplier {supplier.id}: verified without an official source")
         if supplier.status == "high_risk" and not supplier.risks:
             problems.append(f"supplier {supplier.id}: high risk without a stated reason")
+        problems += _supplier_conflicts(supplier)
+
+    websites = [_site(s.website) for s in data.suppliers if s.website]
+    problems += [
+        f"suppliers: {site} appears twice"
+        for site in sorted({w for w in websites if websites.count(w) > 1})
+    ]
+    problems += [
+        f"research_backlog {entry.id}: already a supplier"
+        for entry in data.research_backlog
+        if entry.id in supplier_ids or (entry.website and _site(entry.website) in websites)
+    ]
+    problems += [
+        f"forwarder {f.id}: destination stated without evidence"
+        for f in data.forwarders
+        if f.ships_to_israel is not None and not any(_names_israel(c) for c in f.evidence)
+    ]
 
     for offer in data.offers:
         label = f"offer {offer.supplier}/{offer.product}/{offer.unit}"
@@ -254,6 +395,39 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     return problems
 
 
+def _site(url: HttpUrl) -> str:
+    """The address that identifies a shop. Marketplaces host many shops, so the path counts."""
+    return f"{(url.host or '').removeprefix('www.')}{(url.path or '').rstrip('/')}"
+
+
+def _names_israel(claim: Claim) -> bool:
+    return "israel" in claim.text.lower()
+
+
+def _supplier_conflicts(supplier: Supplier) -> list[str]:
+    """The short yes/no fields must say the same as the detailed records."""
+    label = f"supplier {supplier.id}"
+    status = supplier.shipping.status
+    problems: list[str] = []
+
+    if status == "not_investigated":
+        if supplier.shipping.evidence:
+            problems.append(f"{label}: has shipping evidence but is marked not investigated")
+    else:
+        if not supplier.shipping.evidence:
+            problems.append(f"{label}: shipping status without evidence")
+        expected = {"confirmed": True, "no": False}.get(status)
+        if status != "forwarder" and supplier.ships_to_israel is not expected:
+            problems.append(f"{label}: ships_to_israel disagrees with its shipping status")
+        if expected is not None and not any(map(_names_israel, supplier.shipping.evidence)):
+            problems.append(f"{label}: the evidence never mentions Israel")
+
+    paypal = any(p.method == "paypal" for p in supplier.payments)
+    if paypal and supplier.accepts_paypal is not True:
+        problems.append(f"{label}: accepts_paypal disagrees with its payment methods")
+    return problems
+
+
 def _has_primary(sources: list[Source] | list[Claim]) -> bool:
     return any(s.kind == "official_statement" for s in sources)
 
@@ -267,7 +441,26 @@ def _all_sources(data: Dataset) -> list[Source]:
             *(s for u in p.units for s in u.sources),
         ]
     for s in data.suppliers:
-        found += [*s.claims, *s.risks, *(c.source for c in s.contacts)]
+        shipping = s.shipping
+        details = [
+            shipping.cost,
+            shipping.delivery_time,
+            shipping.minimum_order,
+            shipping.restrictions,
+            shipping.insurance,
+            shipping.tracking,
+        ]
+        found += [
+            *s.claims,
+            *s.risks,
+            *(c.source for c in s.contacts),
+            *shipping.evidence,
+            *(d for d in details if d),
+            *(p.evidence for p in s.payments),
+            *s.terms,
+        ]
+    for f in data.forwarders:
+        found += [*f.evidence, *f.fees, *f.restrictions]
     found += [e.source for e in data.events]
     return found
 
