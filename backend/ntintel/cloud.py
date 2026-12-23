@@ -6,12 +6,15 @@ Pages themselves are never kept: only prices, stock status, addresses and line f
 """
 
 import hashlib
+import json
 import logging
 import os
 import re
 import sys
 from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
+from functools import cache
 from pathlib import Path
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -32,10 +35,12 @@ from ntintel.connectors import (
     read_site_links,
 )
 from ntintel.dataset import (
+    DATA_DIR,
     Dataset,
     Event,
     Money,
     MsrpRecord,
+    Post,
     Watch,
     find_problems,
     read_dataset,
@@ -163,6 +168,7 @@ class Seen(Model):
     suppliers: list[str] = []
     to_israel: list[str] = []
     offers: list[str] = []
+    posts: list[str] | None = None  # None in files from before posts were followed
 
 
 class State(Model):
@@ -563,11 +569,18 @@ class Pass:
         if not added:
             return
         new_links = [link for link in links if link not in known_links]
-        new_codes = [code for code in codes if code not in known_codes]
         about = read_codes("\n".join(added), official=True)
-        # The site is regional. English in Asia is the English edition too.
-        path = watch.url.path or ""
-        language = "ja" if path.startswith("/jp/") else "en" if "en/" in path else None
+        language = _edition(watch)
+        # News and product pages of one edition tell the same story: only the first is urgent.
+        elsewhere = {
+            code
+            for other in self.watched
+            if other.id != watch.id
+            and other.connector == "official_page"
+            and language in (None, _edition(other))
+            for code in self.state.sources.get(other.id, SourceState()).codes
+        }
+        new_codes = [c for c in codes if c not in known_codes and c not in elsewhere]
         if new_codes:
             names = ", ".join(new_codes)
             title = Text(
@@ -602,6 +615,7 @@ class Pass:
             suppliers=sorted(self.suppliers),
             to_israel=sorted(s.id for s in self.data.suppliers if s.ships_to_israel),
             offers=sorted(listings),
+            posts=sorted(p.id for p in self.data.posts),
         )
         before, self.state.dataset = self.state.dataset, now
         if before is None:
@@ -692,23 +706,73 @@ class Pass:
                 currency=offer.price.currency if offer.price else None,
             )
 
+        if before.posts is not None:
+            for post in self.data.posts:
+                if post.id not in before.posts:
+                    self._add_post(post)
+
+    def _add_post(self, post: Post) -> None:
+        """A post research collected. The title is our own summary, never the post's text."""
+        product = self.products.get(post.products[0]) if len(post.products) == 1 else None
+        channel = next(c for c in self.data.channels if c.id == post.channel)
+        buyable = post.kind in ("preorder", "interest_list", "allocation", "restock")
+        soon = post.deadline is not None and 0 <= (post.deadline - self.now.date()).days <= 3
+        self._add(
+            f"post:{post.id}",
+            kind="social_post",
+            title=Text(en=post.summary.en, he=post.summary.he),
+            url=str(post.url),
+            source="dataset",
+            status=post.status,
+            priority=1 if buyable and (soon or post.unit == "booster_case") else 2,
+            product=product.id if product else None,
+            supplier=channel.supplier,
+            unit=post.unit,
+            language=product.language if product else None,
+            country=channel.country,
+            codes=[c for i in post.products if (c := self.products[i].code)],
+            price_minor=post.price.minor if post.price else None,
+            currency=post.price.currency if post.price else None,
+            due=post.deadline,
+        )
+
     def _remind(self) -> None:
         today = self.now.astimezone(ZoneInfo("Asia/Jerusalem")).date()
         keep: list[str] = []
-        for event in self.data.events:
-            for moment, day in _moments(event):
+        for dated in [*map(_from_event, self.data.events), *map(self._from_post, self.data.posts)]:
+            for moment, day in dated.moments:
                 left = (day - today).days
                 stage = min((d for d in DEADLINE_DAYS if left <= d), default=None)
                 if left < 0 or stage is None:
                     continue
-                keys = [f"{event.id}:{moment}:{day}:{d}" for d in DEADLINE_DAYS if d >= stage]
+                keys = [f"{dated.id}:{moment}:{day}:{d}" for d in DEADLINE_DAYS if d >= stage]
                 due = keys[-1] not in self.state.reminded
                 keep += keys
                 if due:
-                    self._remind_of(event, moment, day, left)
+                    self._remind_of(dated, moment, day, left)
         self.state.reminded = keep
 
-    def _remind_of(self, event: Event, moment: str, day: date, left: int) -> None:
+    def _from_post(self, post: Post) -> "Dated":
+        names = ", ".join(self.products[i].code or self.products[i].name for i in post.products)
+        plain = (post.unit or "").replace("_", " ")
+        unit = UNITS.get(post.unit or "", Text(en=plain, he=plain))
+        channel = next(c.name for c in self.data.channels if c.id == post.channel)
+        product = self.products[post.products[0]] if len(post.products) == 1 else None
+        return Dated(
+            id=f"post:{post.id}",
+            title=Text(
+                en=" ".join(filter(None, (names, unit.en, f"({channel})"))),
+                he=" ".join(filter(None, (names, unit.he, f"({channel})"))),
+            ),
+            url=str(post.url),
+            status=post.status,
+            language=product.language if product else None,
+            moments=[("deadline", post.deadline)] if post.deadline else [],
+            product=product.id if product else None,
+            unit=post.unit,
+        )
+
+    def _remind_of(self, dated: "Dated", moment: str, day: date, left: int) -> None:
         when = days_left(left)
         verb = {
             "opens": Text(en="opens", he="נפתח"),
@@ -717,16 +781,19 @@ class Pass:
             "release": Text(en="release", he="יציאה"),
         }[moment]
         self._add(
-            f"event:{event.id}:{moment}:{left}",
+            f"event:{dated.id}:{moment}:{left}",
             kind="deadline",
             title=Text(
-                en=f"{event.title}: {verb.en} {when.en}", he=f"{event.title}: {verb.he} {when.he}"
+                en=f"{dated.title.en}: {verb.en} {when.en}",
+                he=f"{dated.title.he}: {verb.he} {when.he}",
             ),
-            url=str(event.source.url),
+            url=dated.url,
             source="dataset",
-            status=event.status,
+            status=dated.status,
             priority=1 if left <= 3 and moment != "release" else 2,
-            language=event.language,
+            product=dated.product,
+            unit=dated.unit,
+            language=dated.language,
             due=day,
         )
 
@@ -823,12 +890,46 @@ def _alternate(watched: list[Watch]) -> list[Watch]:
     return [watch for _, watch in sorted(order, key=lambda pair: pair[0])]
 
 
-def _moments(event: Event) -> list[tuple[str, date]]:
+def _edition(watch: Watch) -> Literal["en", "ja"] | None:
+    """The edition a Bandai page is about. English in Asia is the English edition too."""
+    path = watch.url.path or ""
+    return "ja" if path.startswith("/jp/") else "en" if "en/" in path else None
+
+
+@dataclass(frozen=True)
+class Dated:
+    """Anything with a day worth a reminder."""
+
+    id: str
+    title: Text
+    url: str
+    status: str
+    language: str | None
+    moments: list[tuple[str, date]]
+    product: str | None = None
+    unit: str | None = None
+
+
+def _from_event(event: Event) -> Dated:
+    moments = []
     if event.kind == "sale":
-        return [("opens", event.start), *([("closes", event.end)] if event.end else [])]
-    if event.kind in ("deadline", "release"):
-        return [(event.kind, event.start)]
-    return []
+        moments = [("opens", event.start), *([("closes", event.end)] if event.end else [])]
+    elif event.kind in ("deadline", "release"):
+        moments = [(event.kind, event.start)]
+    return Dated(
+        id=event.id,
+        title=Text(en=event.title, he=_hebrew().get(event.title, event.title)),
+        url=str(event.source.url),
+        status=event.status,
+        language=event.language,
+        moments=moments,
+    )
+
+
+@cache
+def _hebrew() -> dict[str, str]:
+    """The site's translations of the dataset's own English."""
+    return json.loads((DATA_DIR / "he.json").read_text(encoding="utf-8"))
 
 
 def _same_site(website, url) -> bool:

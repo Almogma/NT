@@ -49,6 +49,7 @@ export const feed = {
   "item.israel_shipping": ["Ships to Israel", "שולחת לישראל"],
   "item.msrp_published": ["Official price published", "פורסם מחיר רשמי"],
   "item.msrp_changed": ["Official price changed", "המחיר הרשמי השתנה"],
+  "item.social_post": ["Social media post", "פוסט ברשת חברתית"],
   "item.source_problem": ["Source problem", "תקלה במקור"],
   "item.other": ["Update", "עדכון"],
 
