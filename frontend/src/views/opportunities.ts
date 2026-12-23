@@ -22,7 +22,7 @@ import { mountOpportunity, opportunityPage } from "./opportunity";
 import { bandOptions, passesBand } from "./report";
 
 const table = (items: Opportunity[]): Html => html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("nav.opportunities")}"><table class="price-table">
-  <thead><tr><th class="num">${t("card.rank")}</th><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("cred.title")}</th><th class="num">${t("hunter.price")}</th><th>${t("msrp.official")}</th><th>${t("hunter.state")}</th><th>${t("card.israel")}</th><th>${t("event.deadline")}</th><th>${t("hunter.checked")}</th></tr></thead>
+  <thead><tr><th class="num">${t("card.rank")}</th><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("cred.title")}</th><th class="num">${t("hunter.price")}</th><th>${t("msrp.against")}</th><th>${t("hunter.state")}</th><th>${t("card.israel")}</th><th>${t("event.deadline")}</th><th>${t("hunter.checked")}</th></tr></thead>
   <tbody>${items.map((i) => {
     const asked = priceOf(i);
     const against = measured(i);
@@ -32,7 +32,7 @@ const table = (items: Opportunity[]): Html => html`<div class="table-wrap" tabin
       <td>${flag(i.country)} ${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${i.supplier_name}</bdi>`}</td>
       <td data-label="${t("cred.title")}">${supplier ? trustLink(supplier) : t("unknown")}</td>
       <td class="num" data-label="${t("hunter.price")}">${asked ? formatPrice(asked) : "–"}</td>
-      <td data-label="${t("msrp.official")}">${against && premiumBadge(against)}</td>
+      <td data-label="${t("msrp.against")}">${against && premiumBadge(against)}</td>
       <td>${state(i.state)}</td><td data-label="${t("card.israel")}">${t(`hot.route.${i.route}`)}</td><td data-label="${t("event.deadline")}">${i.deadline ? formatDate(i.deadline) : "–"}</td><td class="checked">${formatStamp(i.verified_at)}</td></tr>`;
   })}</tbody></table></div>`;
 
