@@ -1959,6 +1959,15 @@
           "checked_at": "2026-12-22T19:41:00Z",
           "kind": "retailer_page"
         }
+      },
+      {
+        "channel": "phone",
+        "value": "+34 603 97 27 47",
+        "source": {
+          "url": "https://www.universetcg.com/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page"
+        }
       }
     ],
     "claims": [
@@ -2083,6 +2092,7 @@
       ],
       "carriers": [],
       "cost": null,
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -2153,10 +2163,19 @@
         "text_he": "אם Universe TCG מבטלת, הסכום מוחזר במלואו לאמצעי התשלום המקורי.",
         "quote": "the affected amount is refunded in full to the original payment method",
         "topic": "refund"
+      },
+      {
+        "url": "https://www.universetcg.com/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders do not guarantee supply. Orders of several units may be reduced, and what is missing is refunded.",
+        "text_he": "הזמנה מוקדמת לא מבטיחה אספקה. הזמנה של כמה יחידות עשויה להצטמצם, ומה שחסר מוחזר.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-22T19:41:00Z",
-    "verified_at": "2026-12-23T19:53:06Z"
+    "verified_at": "2026-12-23T21:12:00Z"
   },
   {
     "id": "teostore",
@@ -3142,7 +3161,26 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "contactus@gameology.com.au",
+        "source": {
+          "url": "https://www.gameology.com.au/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "(03) 9068 6040",
+        "source": {
+          "url": "https://www.gameology.com.au/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
@@ -3150,6 +3188,14 @@
         "kind": "retailer_page",
         "text": "Pre-orders not open yet. Opening will be announced by newsletter and social media.",
         "text_he": "ההזמנות המוקדמות עוד לא נפתחו. הפתיחה תפורסם בניוזלטר וברשתות החברתיות.",
+        "quote": null
+      },
+      {
+        "url": "https://www.gameology.com.au/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Three stores in Victoria: Clayton South, Brunswick and Box Hill.",
+        "text_he": "שלוש חנויות בוויקטוריה: Clayton South, ‏Brunswick ו-Box Hill.",
         "quote": null
       }
     ],
@@ -3164,6 +3210,10 @@
       {
         "kind": "products",
         "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.gameology.com.au/policies/refund-policy"
       }
     ],
     "shipping": {
@@ -3180,6 +3230,7 @@
       ],
       "carriers": [],
       "cost": null,
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -3187,9 +3238,19 @@
       "tracking": null
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.gameology.com.au/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Once an order is being processed, it is very hard to cancel or change.",
+        "text_he": "אחרי שהטיפול בהזמנה מתחיל, קשה מאוד לבטל או לשנות אותה.",
+        "quote": "it is very difficult to cancel or amend an order",
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-23T05:19:00Z",
-    "verified_at": "2026-12-23T20:01:29Z"
+    "verified_at": "2026-12-23T21:12:00Z"
   },
   {
     "id": "brodepot",
@@ -3724,6 +3785,15 @@
           "checked_at": "2026-12-23T17:43:00Z",
           "kind": "retailer_page"
         }
+      },
+      {
+        "channel": "email",
+        "value": "hello@sc-collection.sg",
+        "source": {
+          "url": "https://www.sc-collection.sg/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page"
+        }
       }
     ],
     "claims": [
@@ -3750,6 +3820,14 @@
         "text": "Site header offers international shipping. Destinations not checked.",
         "text_he": "בכותרת האתר מוצע משלוח בינלאומי. היעדים לא נבדקו.",
         "quote": null
+      },
+      {
+        "url": "https://www.sc-collection.sg/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Address: Orchard Towers, #04-13, Singapore 238875.",
+        "text_he": "כתובת: Orchard Towers, #04-13, Singapore 238875.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -3759,7 +3837,12 @@
     ],
     "naruto_languages": [],
     "sells_cases": true,
-    "links": [],
+    "links": [
+      {
+        "kind": "refund_policy",
+        "url": "https://www.sc-collection.sg/policies/refund-policy"
+      }
+    ],
     "shipping": {
       "status": "confirmed",
       "evidence": [
@@ -3782,16 +3865,61 @@
       ],
       "carriers": [],
       "cost": null,
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.sc-collection.sg/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.sc-collection.sg/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.sc-collection.sg/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.sc-collection.sg/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "If a pre-order cannot be supplied, the deposit is refunded in full. There are no change-of-mind returns.",
+        "text_he": "אם אי אפשר לספק הזמנה מוקדמת, המקדמה מוחזרת במלואה. אין החזרה בגלל חרטה.",
+        "quote": "If SC Collection can't fulfil your preorder, we'll refund your deposit in full.",
+        "topic": "deposit"
+      }
+    ],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-23T19:53:06Z"
+    "verified_at": "2026-12-23T21:12:00Z"
   },
   {
     "id": "hobbytown-my",
@@ -4134,7 +4262,18 @@
         "quote": null
       }
     ],
-    "risks": [],
+    "risks": [
+      {
+        "url": "https://ktcg.kr/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "The return policy still has an unfilled template line in place of a return address.",
+        "text_he": "במדיניות ההחזרות נשארה שורת תבנית ריקה במקום כתובת להחזרה.",
+        "quote": "[INSERT RETURN ADDRESS]",
+        "rule": "unfinished_policy",
+        "severity": 2
+      }
+    ],
     "city": null,
     "bandai_games": [
       "one_piece"
@@ -4165,6 +4304,7 @@
       ],
       "carriers": [],
       "cost": null,
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -4172,9 +4312,19 @@
       "tracking": null
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://ktcg.kr/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Returns can be requested within 30 days of delivery. Refunds are paid within 10 business days.",
+        "text_he": "אפשר לבקש החזרה תוך 30 יום מהמסירה. ההחזר משולם תוך 10 ימי עסקים.",
+        "quote": "We have a 30-day return policy",
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-23T20:01:55Z"
+    "verified_at": "2026-12-23T21:12:00Z"
   },
   {
     "id": "carta",
@@ -5930,7 +6080,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "sales@game-academia.com",
+        "source": {
+          "url": "https://game-academia.com/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://game-academia.myshopify.com/products/one-piece-card-game-op-13-japanese-booster-box",
@@ -5981,6 +6141,10 @@
       {
         "kind": "payment_policy",
         "url": "https://www.game-academia.com/pages/payment-methods"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://game-academia.com/policies/refund-policy"
       }
     ],
     "shipping": {
@@ -6005,6 +6169,7 @@
       ],
       "carriers": [],
       "cost": null,
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -6012,9 +6177,19 @@
       "tracking": null
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://game-academia.com/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "If stock falls short, a pre-order can be cancelled for a refund. A delay by the distributor is not refunded.",
+        "text_he": "אם המלאי לא מספיק, אפשר לבטל הזמנה מוקדמת ולקבל החזר. על עיכוב של המפיץ אין החזר.",
+        "quote": "there will be no refunds if a product is delayed by our distributors",
+        "topic": "preorder"
+      }
+    ],
     "discovered_at": "2026-12-23T19:00:00Z",
-    "verified_at": "2026-12-23T19:07:45Z"
+    "verified_at": "2026-12-23T21:12:00Z"
   },
   {
     "id": "flagship-games-sg",
@@ -6393,7 +6568,7 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": true,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": true,
     "requires_tcg_plus": null,
     "contacts": [
@@ -6403,6 +6578,24 @@
         "source": {
           "url": "https://www.tcghobby.com/pages/contact",
           "checked_at": "2026-12-23T19:07:30Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "email",
+        "value": "info@tcghobby.com",
+        "source": {
+          "url": "https://www.tcghobby.com/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+886 968 478 372",
+        "source": {
+          "url": "https://www.tcghobby.com/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
           "kind": "retailer_page"
         }
       }
@@ -6423,9 +6616,28 @@
         "text": "The site lists One Piece, Dragon Ball and Union Arena products.",
         "text_he": "באתר מוצעים מוצרי One Piece, Dragon Ball ו-Union Arena.",
         "quote": null
+      },
+      {
+        "url": "https://www.tcghobby.com/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Company name: TCGHOBBY CO. LTD.",
+        "text_he": "שם החברה: TCGHOBBY CO. LTD.",
+        "quote": null
       }
     ],
-    "risks": [],
+    "risks": [
+      {
+        "url": "https://www.tcghobby.com/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders cannot be cancelled or refunded.",
+        "text_he": "אי אפשר לבטל הזמנה מוקדמת או לקבל עליה החזר.",
+        "quote": "cannot be canceled, changed, or refunded",
+        "rule": "one_sided_cancellation",
+        "severity": 3
+      }
+    ],
     "city": "Taipei",
     "bandai_games": [
       "one_piece",
@@ -6442,6 +6654,10 @@
       {
         "kind": "products",
         "url": "https://www.tcghobby.com/en-hk/collections/one-piece-cases"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.tcghobby.com/policies/refund-policy"
       }
     ],
     "shipping": {
@@ -6458,16 +6674,81 @@
       ],
       "carriers": [],
       "cost": null,
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.tcghobby.com/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.tcghobby.com/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.tcghobby.com/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.tcghobby.com/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.tcghobby.com/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders and backorders are final sale and cannot be cancelled or refunded.",
+        "text_he": "הזמנות מוקדמות והזמנות מלאי עתידי הן סופיות, בלי ביטול ובלי החזר.",
+        "quote": "These items are final sale and cannot be canceled, changed, or refunded once an order has been placed.",
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.tcghobby.com/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Other orders can be cancelled within 24 hours, less a 10% fee.",
+        "text_he": "הזמנות אחרות אפשר לבטל תוך 24 שעות, בניכוי 10% עמלה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-23T19:00:00Z",
-    "verified_at": "2026-12-23T19:07:30Z"
+    "verified_at": "2026-12-23T21:12:00Z"
   },
   {
     "id": "tcg-corner",
@@ -6482,7 +6763,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@tcg-corner.com",
+        "source": {
+          "url": "https://tcg-corner.com/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://tcg-corner.com/zh/pages/preorder",
@@ -6501,7 +6792,18 @@
         "quote": "union arena case box"
       }
     ],
-    "risks": [],
+    "risks": [
+      {
+        "url": "https://tcg-corner.com/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "The return policy still has an unfilled template line in place of a return address.",
+        "text_he": "במדיניות ההחזרות נשארה שורת תבנית ריקה במקום כתובת להחזרה.",
+        "quote": "[INSERT RETURN ADDRESS]",
+        "rule": "unfinished_policy",
+        "severity": 2
+      }
+    ],
     "city": "Mong Kok",
     "bandai_games": [
       "one_piece",
@@ -6535,6 +6837,7 @@
       ],
       "carriers": [],
       "cost": null,
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -6565,9 +6868,19 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://tcg-corner.com/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Returns can be requested within 30 days of delivery. Refunds are paid within 10 business days.",
+        "text_he": "אפשר לבקש החזרה תוך 30 יום מהמסירה. ההחזר משולם תוך 10 ימי עסקים.",
+        "quote": "We have a 30-day return policy",
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T19:00:00Z",
-    "verified_at": "2026-12-23T19:07:30Z"
+    "verified_at": "2026-12-23T21:12:00Z"
   },
   {
     "id": "tcg-korea",
@@ -7636,10 +7949,20 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": true,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@baruzcard.it",
+        "source": {
+          "url": "https://baruzcard.it/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://baruzcard.it/collections/booster-box-one-piece",
@@ -7647,6 +7970,14 @@
         "kind": "retailer_page",
         "text": "Has a One Piece booster box collection.",
         "text_he": "יש בה קטגוריה של קופסאות בוסטרים של One Piece.",
+        "quote": null
+      },
+      {
+        "url": "https://baruzcard.it/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Operated by CRYLUX S.r.l., VAT number 01614260113, Via Larga 31, Luni, Italy.",
+        "text_he": "מופעלת על ידי CRYLUX S.r.l., מספר מע\"מ 01614260113, Via Larga 31, Luni, איטליה.",
         "quote": null
       }
     ],
@@ -7661,6 +7992,10 @@
       {
         "kind": "products",
         "url": "https://baruzcard.it/collections/booster-box-one-piece"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://baruzcard.it/policies/refund-policy"
       }
     ],
     "shipping": {
@@ -7677,16 +8012,48 @@
       ],
       "carriers": [],
       "cost": null,
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://baruzcard.it/policies/refund-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://baruzcard.it/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Buyers may withdraw within 14 days of delivery. Refunds are paid within 14 days of the notice.",
+        "text_he": "אפשר לבטל תוך 14 יום מהמסירה. ההחזר משולם תוך 14 יום מההודעה.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://baruzcard.it/policies/refund-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "The 10% whitelist deposit is refundable. A pre-order that cannot be supplied is refunded in full.",
+        "text_he": "מקדמת הרשימה, 10%, ניתנת להחזר. הזמנה מוקדמת שלא ניתן לספק מוחזרת במלואה.",
+        "quote": null,
+        "topic": "deposit"
+      }
+    ],
     "discovered_at": "2026-12-23T18:59:56Z",
-    "verified_at": "2026-12-23T19:12:00Z"
+    "verified_at": "2026-12-23T21:12:00Z"
   },
   {
     "id": "metamorph-center",
@@ -8281,7 +8648,12 @@
     ],
     "naruto_languages": [],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://newrealmgames.com/policies/shipping-policy"
+      }
+    ],
     "shipping": {
       "status": "confirmed",
       "evidence": [
@@ -8294,8 +8666,18 @@
           "quote": null
         }
       ],
-      "carriers": [],
-      "cost": null,
+      "carriers": [
+        "Canada Post"
+      ],
+      "cost": {
+        "url": "https://newrealmgames.com/policies/shipping-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "International shipping is calculated at checkout.",
+        "text_he": "עלות המשלוח לחו\"ל מחושבת בקופה.",
+        "quote": "International Shipping is calculated at checkout"
+      },
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -8317,7 +8699,7 @@
     ],
     "terms": [],
     "discovered_at": "2026-12-23T02:57:00Z",
-    "verified_at": "2026-12-23T20:38:00Z"
+    "verified_at": "2026-12-23T21:12:00Z"
   },
   {
     "id": "toywiz",
@@ -10605,7 +10987,7 @@
     "website": "https://www.theonepiecevault.com/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": true,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -10627,6 +11009,14 @@
         "kind": "retailer_page",
         "text": "Lists the English NT-01 display as a pre-order at $234, down from $260.",
         "text_he": "מציגה את קופסת NT-01 באנגלית בהזמנה מוקדמת ב-234 דולר, במקום 260.",
+        "quote": null
+      },
+      {
+        "url": "https://www.theonepiecevault.com/policies/contact-information",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Trade number J2010000006306, VAT number 26390136, Marinesti, Romania.",
+        "text_he": "מספר מסחרי J2010000006306, מספר מע\"מ 26390136, Marinesti, רומניה.",
         "quote": null
       }
     ],
@@ -10654,7 +11044,7 @@
       }
     ],
     "shipping": {
-      "status": "inquiry",
+      "status": "confirmed",
       "evidence": [
         {
           "url": "https://www.theonepiecevault.com/meta.json",
@@ -10682,6 +11072,7 @@
         "text_he": "מחושבת בקופה. מסי יבוא כלולים בסכום.",
         "quote": null
       },
+      "israel_rate": null,
       "delivery_time": {
         "url": "https://www.theonepiecevault.com/policies/shipping-policy",
         "checked_at": "2026-12-23T20:59:00Z",
@@ -10712,10 +11103,28 @@
         "text_he": "הזמנה מוקדמת משולמת במלואה.",
         "quote": null,
         "topic": "preorder"
+      },
+      {
+        "url": "https://www.theonepiecevault.com/policies/refund-policy",
+        "checked_at": "2026-12-23T17:42:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders can be cancelled up to 48 hours before shipment, with a full refund.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת עד 48 שעות לפני המשלוח, עם החזר מלא.",
+        "quote": "Pre-orders may be cancelled or modified up to 48 hours before shipment",
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.theonepiecevault.com/policies/refund-policy",
+        "checked_at": "2026-12-23T17:42:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders depend on allocation. If it is cut, the buyer gets a full refund.",
+        "text_he": "ההזמנות המוקדמות תלויות בהקצאה. אם היא מקוצצת, הקונה מקבל החזר מלא.",
+        "quote": "If we cannot fulfill your pre-order due to reduced allocations, you will receive a full refund.",
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-23T20:59:00Z",
-    "verified_at": "2026-12-23T20:59:00Z"
+    "verified_at": "2026-12-23T21:12:00Z"
   },
   {
     "id": "ronin-tcg",
@@ -11376,5 +11785,1164 @@
     "terms": [],
     "discovered_at": "2026-12-23T20:59:00Z",
     "verified_at": "2026-12-23T20:59:00Z"
+  },
+  {
+    "id": "trinity-hobby",
+    "name": "Trinity Hobby",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://trinityhobby.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@trinityhobby.com",
+        "source": {
+          "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+        "checked_at": "2026-12-23T02:57:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 booster box at CA$269.99, sold out.",
+        "text_he": "מציגה את קופסת NT-01 ב-CA$269.99, אזלה.",
+        "quote": null
+      },
+      {
+        "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+        "checked_at": "2026-12-23T02:57:00Z",
+        "kind": "retailer_page",
+        "text": "Says a case holds 12 boxes of 24 packs.",
+        "text_he": "מציינת שקרטון מכיל 12 קופסאות של 24 חבילות.",
+        "quote": null
+      },
+      {
+        "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+        "checked_at": "2026-12-23T02:57:00Z",
+        "kind": "retailer_page",
+        "text": "Address: B-1320 Carling Ave, Ottawa, Ontario K1Z 7K8.",
+        "text_he": "כתובת: B-1320 Carling Ave, Ottawa, Ontario K1Z 7K8.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Ottawa",
+    "bandai_games": [
+      "digimon",
+      "other"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/trinityhobbyottawa"
+      },
+      {
+        "kind": "x",
+        "url": "https://twitter.com/TrinityHobbyOtt"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/trinityhobbyottawa"
+      },
+      {
+        "kind": "discord",
+        "url": "https://discord.com/invite/qgfeTHwR3G"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://trinityhobby.com/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://trinityhobby.com/pages/return-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://trinityhobby.com/meta.json",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        },
+        {
+          "url": "https://trinityhobby.com/policies/shipping-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy covers international orders but does not name Israel.",
+          "text_he": "מדיניות המשלוחים כוללת הזמנות לחו\"ל אבל לא מזכירה את ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "UPS",
+        "Canada Post"
+      ],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://trinityhobby.com/policies/shipping-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Customs duties are not included in the price.",
+        "text_he": "מכס לא כלול במחיר.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+        "checked_at": "2026-12-23T02:57:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders cannot be cancelled in the two weeks before release.",
+        "text_he": "אי אפשר לבטל הזמנה מוקדמת בשבועיים שלפני ההשקה.",
+        "quote": "Pre-Orders may not be cancelled 2 weeks before release.",
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+        "checked_at": "2026-12-23T02:57:00Z",
+        "kind": "retailer_page",
+        "text": "Refunds are given only for heavily damaged items.",
+        "text_he": "החזר ניתן רק על פריט שנפגע קשות.",
+        "quote": "To be eligible for a refund, the item must be heavily damaged.",
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-23T02:57:00Z",
+    "verified_at": "2026-12-23T21:12:00Z"
+  },
+  {
+    "id": "dragon-eye-gaming",
+    "name": "Dragon Eye Gaming",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://dragoneyegaming.net/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://dragoneyegaming.net/products/naruto-tcg-enter-naruto-uzumaki-nt-01",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 booster box at $150, sold out.",
+        "text_he": "מציגה את קופסת NT-01 ב-$150, אזלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Paramus",
+    "bandai_games": [
+      "dragon_ball",
+      "digimon",
+      "gundam",
+      "union_arena",
+      "other"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://dragoneyegaming.net/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://dragoneyegaming.net/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://dragoneyegaming.net/policies/shipping-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy names Israel among its destinations.",
+          "text_he": "מדיניות המשלוחים מציינת את ישראל בין היעדים.",
+          "quote": "Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Jamaica"
+        },
+        {
+          "url": "https://dragoneyegaming.net/meta.json",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://dragoneyegaming.net/policies/shipping-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Calculated at checkout by destination and weight.",
+        "text_he": "מחושב בקופה לפי היעד והמשקל.",
+        "quote": null
+      },
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://dragoneyegaming.net/policies/shipping-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "International orders may carry customs duties and taxes.",
+        "text_he": "על הזמנות לחו\"ל עשויים לחול מכס ומסים.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://dragoneyegaming.net/products/naruto-tcg-enter-naruto-uzumaki-nt-01",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://dragoneyegaming.net/products/naruto-tcg-enter-naruto-uzumaki-nt-01",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://dragoneyegaming.net/products/naruto-tcg-enter-naruto-uzumaki-nt-01",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://dragoneyegaming.net/products/naruto-tcg-enter-naruto-uzumaki-nt-01",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://dragoneyegaming.net/policies/shipping-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders ship once every item in the order is in stock.",
+        "text_he": "הזמנה מוקדמת נשלחת רק כשכל הפריטים שבה במלאי.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-23T21:12:00Z",
+    "verified_at": "2026-12-23T21:12:00Z"
+  },
+  {
+    "id": "punkouter-games",
+    "name": "PunkOuter Games",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://punkouter.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 booster box at $179.99, sold out.",
+        "text_he": "מציגה את קופסת NT-01 ב-$179.99, אזלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Gainesville",
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "digimon",
+      "gundam",
+      "other"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/PunkOuterGames"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/punkoutergames/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://punkouter.com/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://punkouter.com/meta.json",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        },
+        {
+          "url": "https://punkouter.com/policies/shipping-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy does not mention Israel.",
+          "text_he": "מדיניות המשלוחים לא מזכירה את ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "USPS"
+      ],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://punkouter.com/policies/shipping-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Economy shipping has no tracking, and delivery is not guaranteed.",
+        "text_he": "למשלוח החסכוני אין מעקב, והמסירה לא מובטחת.",
+        "quote": "We will not guarantee delivery for any order where economy shipping is selected"
+      },
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "crypto",
+        "evidence": {
+          "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "USDC appears among the payment methods.",
+          "text_he": "USDC מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Cancellations and returns may carry a restocking fee.",
+        "text_he": "על ביטול או החזרה עשויה לחול עמלה.",
+        "quote": "including any restocking fee for cancellations and returns",
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-23T21:12:00Z",
+    "verified_at": "2026-12-23T21:12:00Z"
+  },
+  {
+    "id": "avacyn-tcg",
+    "name": "Avacyn's TCG",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.avacynstcg.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.avacynstcg.com/products/preorder-naruto-tcg-enter-naruto-uzumaki",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 booster box at $159.99, sold out.",
+        "text_he": "מציגה את קופסת NT-01 ב-$159.99, אזלה.",
+        "quote": null
+      },
+      {
+        "url": "https://www.avacynstcg.com/products/preorder-naruto-tcg-enter-naruto-uzumaki",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "The shop removes the seal from every box before shipping, so no sealed box can be bought here.",
+        "text_he": "החנות מסירה את האטימה מכל קופסה לפני המשלוח, ולכן אי אפשר לקנות כאן קופסה אטומה.",
+        "quote": "ALL SEALS WILL BE REMOVED PRIOR TO SHIPPING OR AT PICKUP. NO EXCEPTIONS."
+      }
+    ],
+    "risks": [],
+    "city": "Richmond",
+    "bandai_games": [
+      "other"
+    ],
+    "naruto_languages": [],
+    "sells_cases": false,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/profile.php?id=61561233135279"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.avacynstcg.com/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.avacynstcg.com/meta.json",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        },
+        {
+          "url": "https://www.avacynstcg.com/policies/shipping-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy covers international orders but does not name Israel.",
+          "text_he": "מדיניות המשלוחים כוללת הזמנות לחו\"ל אבל לא מזכירה את ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "USPS",
+        "UPS",
+        "FedEx"
+      ],
+      "cost": {
+        "url": "https://www.avacynstcg.com/policies/shipping-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Calculated at checkout and not refundable.",
+        "text_he": "מחושב בקופה ולא ניתן להחזר.",
+        "quote": null
+      },
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://www.avacynstcg.com/products/preorder-naruto-tcg-enter-naruto-uzumaki",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "The shop removes the seal from every box before shipping, so no sealed box can be bought here.",
+        "text_he": "החנות מסירה את האטימה מכל קופסה לפני המשלוח, ולכן אי אפשר לקנות כאן קופסה אטומה.",
+        "quote": "ALL SEALS WILL BE REMOVED PRIOR TO SHIPPING OR AT PICKUP. NO EXCEPTIONS."
+      },
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-23T21:12:00Z",
+    "verified_at": "2026-12-23T21:12:00Z"
+  },
+  {
+    "id": "thesix-tcgs-markham",
+    "name": "TheSix TCGs Markham",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://thesixtcgsmarkham.ca/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+        "checked_at": "2026-12-23T02:57:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 booster box at CA$259.99, sold out.",
+        "text_he": "מציגה את קופסת NT-01 ב-CA$259.99, אזלה.",
+        "quote": null
+      },
+      {
+        "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+        "checked_at": "2026-12-23T02:57:00Z",
+        "kind": "retailer_page",
+        "text": "Address: 242 Copper Creek Drive, Markham, ON L6B 1N6.",
+        "text_he": "כתובת: 242 Copper Creek Drive, Markham, ON L6B 1N6.",
+        "quote": null
+      },
+      {
+        "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+        "checked_at": "2026-12-23T02:57:00Z",
+        "kind": "retailer_page",
+        "text": "Says it was broken into on 30 November, and warns of shipping delays.",
+        "text_he": "מדווחת על פריצה לחנות ב-30 בנובמבר ומזהירה מעיכובים במשלוחים.",
+        "quote": "We were broken into on November 30th so expect a delay in shipping."
+      }
+    ],
+    "risks": [],
+    "city": "Markham",
+    "bandai_games": [
+      "dragon_ball",
+      "gundam",
+      "other"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/thesixtcgsmarkham/"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@thesixtcgsmarkham"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://thesixtcgsmarkham.ca/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://thesixtcgsmarkham.ca/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://thesixtcgsmarkham.ca/meta.json",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        },
+        {
+          "url": "https://thesixtcgsmarkham.ca/policies/shipping-policy",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy offers only Canada and the United States.",
+          "text_he": "מדיניות המשלוחים מציעה רק את קנדה וארה\"ב.",
+          "quote": "We currently offer shipping to Canada and the United States for eligible products"
+        }
+      ],
+      "carriers": [
+        "FedEx",
+        "UPS",
+        "DHL",
+        "USPS"
+      ],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T02:57:00Z",
+    "verified_at": "2026-12-23T21:12:00Z"
+  },
+  {
+    "id": "p-rex-hobby",
+    "name": "P-Rex Hobby",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.prexhobby.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+        "checked_at": "2026-12-23T02:54:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 at an estimated CA$183, which may change at release.",
+        "text_he": "מציגה את NT-01 באנגלית במחיר משוער של CA$183, שעשוי להשתנות בהשקה.",
+        "quote": "It may be adjusted at release to match the supplier's price."
+      }
+    ],
+    "risks": [],
+    "city": "Richmond",
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "digimon",
+      "gundam",
+      "union_arena",
+      "other"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/prex_hobby/"
+      },
+      {
+        "kind": "youtube",
+        "url": "https://www.youtube.com/@PrexHobby"
+      },
+      {
+        "kind": "discord",
+        "url": "https://discord.com/invite/vQXWd7Bua8"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.prexhobby.com/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.prexhobby.com/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.prexhobby.com/meta.json",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout country list, which has Canada, the US and Indonesia.",
+          "text_he": "ישראל לא מופיעה ברשימת המדינות בקופה, שיש בה קנדה, ארה\"ב ואינדונזיה.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+          "checked_at": "2026-12-23T02:54:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+          "checked_at": "2026-12-23T02:54:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+          "checked_at": "2026-12-23T02:54:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+          "checked_at": "2026-12-23T02:54:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.prexhobby.com/pages/pre-order-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Most card releases take a 5% deposit, with the balance charged on arrival.",
+        "text_he": "ברוב השקות הקלפים משלמים מקדמה של 5%, והיתרה נגבית כשהמוצר מגיע.",
+        "quote": null,
+        "topic": "deposit"
+      },
+      {
+        "url": "https://www.prexhobby.com/pages/pre-order-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Subscribers get the purchase link by email, and units go to whoever pays first.",
+        "text_he": "הקישור לרכישה נשלח למנויים במייל, והיחידות הולכות למי שמשלם ראשון.",
+        "quote": "units go to whoever completes checkout first",
+        "topic": "allocation"
+      },
+      {
+        "url": "https://www.prexhobby.com/pages/pre-order-policy",
+        "checked_at": "2026-12-23T21:12:00Z",
+        "kind": "retailer_page",
+        "text": "Card pre-orders are final sale. If supply falls short, everything is refunded.",
+        "text_he": "הזמנה מוקדמת של קלפים היא סופית. אם האספקה לא מספיקה, הכול מוחזר.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-23T02:54:00Z",
+    "verified_at": "2026-12-23T21:12:00Z"
+  },
+  {
+    "id": "many-realms",
+    "name": "Many Realms",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://manyrealms.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "form",
+        "value": "https://manyrealms.com/pages/contact",
+        "source": {
+          "url": "https://manyrealms.com/products/naruto-tcg-enter-naruto-uzumaki-booster-box-nt-01",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://manyrealms.com/products/naruto-tcg-enter-naruto-uzumaki-booster-box-nt-01",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 booster box at $99.99, sold out.",
+        "text_he": "מציגה את קופסת NT-01 ב-$99.99, אזלה.",
+        "quote": null
+      },
+      {
+        "url": "https://manyrealms.com/products/naruto-tcg-enter-naruto-uzumaki-booster-box-nt-01",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page",
+        "text": "Has four stores in Las Vegas.",
+        "text_he": "יש לה ארבע חנויות בלאס וגאס.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Las Vegas",
+    "bandai_games": [
+      "other"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/ManyRealms"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/manyrealmsgames"
+      },
+      {
+        "kind": "youtube",
+        "url": "https://www.youtube.com/@ManyRealmsHub"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@manyrealms"
+      },
+      {
+        "kind": "discord",
+        "url": "https://discord.com/invite/manyrealms"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://manyrealms.com/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://manyrealms.com/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://manyrealms.com/meta.json",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout list of 42 countries.",
+          "text_he": "ישראל לא מופיעה ברשימת 42 המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-23T17:43:00Z",
+    "verified_at": "2026-12-23T21:12:00Z"
+  },
+  {
+    "id": "hope-club",
+    "name": "Hope Club",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://hopeclubshop.ca/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "(647) 721-HOPE",
+        "source": {
+          "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+        "checked_at": "2026-12-23T02:57:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 booster box, sold out. The page shows a placeholder price of CA$1.25.",
+        "text_he": "מציגה את קופסת NT-01, אזלה. המחיר בדף, CA$1.25, הוא זמני ולא אמיתי.",
+        "quote": null
+      },
+      {
+        "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+        "checked_at": "2026-12-23T02:57:00Z",
+        "kind": "retailer_page",
+        "text": "Store in Albion Mall, Etobicoke.",
+        "text_he": "חנות ב-Albion Mall, Etobicoke.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Etobicoke",
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "digimon",
+      "gundam",
+      "union_arena",
+      "other"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/hopeclubcollectibles"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/hopeclubcollectibles/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://hopeclubshop.ca/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://hopeclubshop.ca/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://hopeclubshop.ca/meta.json",
+          "checked_at": "2026-12-23T21:12:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout country list, which has only Canada and the US.",
+          "text_he": "ישראל לא מופיעה ברשימת המדינות בקופה, שיש בה רק את קנדה וארה\"ב.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+          "checked_at": "2026-12-23T02:57:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T02:57:00Z",
+    "verified_at": "2026-12-23T21:12:00Z"
   }
 ]

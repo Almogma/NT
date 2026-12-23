@@ -814,5 +814,130 @@
     "url": "https://lorenzone.fr/products/double-pack-naruto-card-game-dp-01-anglais",
     "checked_at": "2026-12-23T18:25:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "trinity-hobby",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 269.99,
+      "currency": "CAD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": null,
+    "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+    "checked_at": "2026-12-23T02:57:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "dragon-eye-gaming",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 150,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://dragoneyegaming.net/products/naruto-tcg-enter-naruto-uzumaki-nt-01",
+    "checked_at": "2026-12-23T21:12:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "punkouter-games",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 179.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "checked_at": "2026-12-23T21:12:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "avacyn-tcg",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 159.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop removes the seal before shipping.",
+    "url": "https://www.avacynstcg.com/products/preorder-naruto-tcg-enter-naruto-uzumaki",
+    "checked_at": "2026-12-23T21:12:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "thesix-tcgs-markham",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 259.99,
+      "currency": "CAD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "checked_at": "2026-12-23T02:57:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "p-rex-hobby",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 183,
+      "currency": "CAD"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Estimated price. It may change at release.",
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "checked_at": "2026-12-23T02:54:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "many-realms",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 99.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://manyrealms.com/products/naruto-tcg-enter-naruto-uzumaki-booster-box-nt-01",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "hope-club",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": null,
+    "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+    "checked_at": "2026-12-23T02:57:00Z",
+    "status": "unverified"
   }
 ]
