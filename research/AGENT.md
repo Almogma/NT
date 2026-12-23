@@ -105,7 +105,8 @@ every page that failed.
 ```
 
 `status` is `partial` when a step was cut short or some pages failed, `failed` when nothing could be done.
-`trigger` is `manual` when the owner started the run. `duplicates_prevented` counts results that `known`
+`trigger` is `schedule` only when the run started within about two hours of `research.daily_at` in
+`data/agent.json`. At any other hour somebody started it by hand, and it is `manual`. `duplicates_prevented` counts results that `known`
 had already seen, or that told of an offer already recorded.
 
 ```sh

@@ -42,7 +42,7 @@ class MonitorSettings(Model):
 
 class ResearchSettings(Model):
     paused: bool = False
-    daily_at: Clock = "06:30"  # the scheduled research corrects its own schedule to match
+    daily_at: Clock = "06:23"  # the scheduled research corrects its own schedule to match
 
 
 class ReportSettings(Model):
