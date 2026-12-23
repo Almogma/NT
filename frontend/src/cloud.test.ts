@@ -1,5 +1,5 @@
-import liveSample from "../../backend/tests/samples/live.json";
-import rulesSample from "../../backend/tests/samples/notify_rules.json";
+import liveSample from "./samples/live.json";
+import rulesSample from "./samples/notify_rules.json";
 import { describe, expect, it } from "vitest";
 import { CHANNELS, ITEM_KINDS, pulse, type Live } from "./cloud";
 import { makeKeys } from "./push";
