@@ -37,7 +37,7 @@ test("opens one opportunity from a report", async ({ page }) => {
   await expect(page.locator(".opp-page h1")).toBeVisible();
   await expect(page.locator(".check-row")).toHaveCount(11);
   await page.goto("#/opportunities?id=offer:gone/nt-01-en/booster_box");
-  await expect(page.locator(".notice")).toContainText("left the ranking");
+  await expect(page.getByText("left the ranking")).toBeVisible();
 });
 
 test("says there is nothing yet instead of showing samples", async ({ page }) => {

@@ -114,7 +114,7 @@ export const fitsPrefs = (item: Opportunity): boolean => wishes(item).every((w) 
 /** The target an offer has reached. Null when it has none, costs more, or has no rate to compare by. */
 export function reached(item: Opportunity): Target | null {
   const price = priceOf(item);
-  if (!price || item.stage !== "active") return null;
+  if (!price || (item.stage !== "active" && item.stage !== "pending")) return null;
   return targets().find((x) => {
     if (x.product !== item.product || x.unit !== item.unit) return false;
     const asked = convert(price, x.price.currency);

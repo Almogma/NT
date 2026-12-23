@@ -79,7 +79,7 @@ test("an offer at a target price is marked", async ({ page }) => {
   await remember(page, { hotTargets: [{ id: "t", product: item.product, unit: item.unit, price: { amount: 999999, currency: "ILS" } }] });
   await agents(page);
   await page.goto("#/opportunities?view=check&show=targets");
-  await expect(page.locator(".opportunity").first()).toContainText("Reached your target");
+  await expect(page.locator(".opportunity").first()).toContainText("At your target");
 });
 
 test("the ranking sorts, filters and saves an offer to the watchlist", async ({ page }) => {
