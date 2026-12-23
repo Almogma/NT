@@ -11,17 +11,6 @@
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
-    "id": "avacyn-tcg",
-    "name": "Avacyn TCG",
-    "country": "US",
-    "website": "https://www.avacynstcg.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
-  },
-  {
     "id": "bangkok-tcg",
     "name": "Bangkok TCG",
     "country": "TH",
@@ -88,17 +77,6 @@
     "found_at": "2026-12-23T18:59:30Z"
   },
   {
-    "id": "dragon-eye-gaming",
-    "name": "Dragon Eye Gaming",
-    "country": "US",
-    "website": "https://dragoneyegaming.net/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
-  },
-  {
     "id": "dxcollection-sg",
     "name": "DXCOLLECTION",
     "country": "SG",
@@ -136,11 +114,11 @@
     "name": "Games Portal",
     "country": "AU",
     "website": "https://gamesportal.com.au/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:10:00Z"
+    "reason": "Its checkout country list has only Australia. Its Bandai products were not checked.",
+    "reason_he": "רשימת המדינות בקופה כוללת רק את אוסטרליה. מוצרי Bandai שלה לא נבדקו.",
+    "next_step": "Confirm that it sells Bandai card games before adding it.",
+    "next_step_he": "לוודא שהיא מוכרת משחקי קלפים של Bandai לפני שמוסיפים אותה.",
+    "found_at": "2026-12-23T19:00:00Z"
   },
   {
     "id": "gamextreme-ph",
@@ -180,22 +158,22 @@
     "name": "Get Those Mons",
     "country": "NZ",
     "website": "https://getthosemons.co.nz/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:10:00Z"
+    "reason": "Its checkout country list has five countries, without Israel. Its Bandai products were not checked.",
+    "reason_he": "רשימת המדינות בקופה כוללת חמש מדינות, בלי ישראל. מוצרי Bandai שלה לא נבדקו.",
+    "next_step": "Confirm that it sells Bandai card games before adding it.",
+    "next_step_he": "לוודא שהיא מוכרת משחקי קלפים של Bandai לפני שמוסיפים אותה.",
+    "found_at": "2026-12-23T19:00:00Z"
   },
   {
     "id": "goodgames-au",
     "name": "Good Games",
     "country": "AU",
     "website": "https://www.goodgames.com.au/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:10:00Z"
+    "reason": "Its checkout country list has a catch-all entry but does not name Israel. Its Bandai products were not checked.",
+    "reason_he": "רשימת המדינות בקופה כוללת אפשרות כללית, אבל לא מזכירה את ישראל. מוצרי Bandai שלה לא נבדקו.",
+    "next_step": "Confirm that it sells Bandai card games before adding it.",
+    "next_step_he": "לוודא שהיא מוכרת משחקי קלפים של Bandai לפני שמוסיפים אותה.",
+    "found_at": "2026-12-23T19:00:00Z"
   },
   {
     "id": "grosnor-distribution",
@@ -224,22 +202,11 @@
     "name": "Holo Horse Games",
     "country": "US",
     "website": "https://www.holohorsegames.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
-  },
-  {
-    "id": "hope-club",
-    "name": "Hope Club",
-    "country": "CA",
-    "website": "https://hopeclubshop.ca/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
+    "reason": "Lists NT-01 with no real price, filed under Kayou cards, and its refund link leads to another shop. Israel is not in its checkout list.",
+    "reason_he": "מציגה את NT-01 בלי מחיר אמיתי, תחת קלפי Kayou, וקישור ההחזרים מוביל לחנות אחרת. ישראל לא ברשימת הקופה.",
+    "next_step": "Read the listing again once it has a price.",
+    "next_step_he": "לקרוא שוב את הדף כשיופיע בו מחיר.",
+    "found_at": "2026-12-23T19:00:00Z"
   },
   {
     "id": "i-gamez",
@@ -257,11 +224,11 @@
     "name": "Isle of Games",
     "country": "US",
     "website": "https://isleofgamesaz.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
+    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. Its checkout ships only within the US.",
+    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. הקופה שלה שולחת רק בתוך ארה\"ב.",
+    "next_step": "Low priority. Add it only for use with a US forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מארה\"ב.",
+    "found_at": "2026-12-23T19:00:00Z"
   },
   {
     "id": "jpstr-ph",
@@ -306,17 +273,6 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:00:00Z"
-  },
-  {
-    "id": "many-realms",
-    "name": "Many Realms",
-    "country": "US",
-    "website": "https://manyrealms.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
   },
   {
     "id": "maxsoft-sg",
@@ -407,17 +363,6 @@
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
-    "id": "p-rex-hobby",
-    "name": "P-Rex Hobby",
-    "country": "CA",
-    "website": "https://www.prexhobby.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
-  },
-  {
     "id": "packratt",
     "name": "Packratt",
     "country": "GB",
@@ -440,17 +385,6 @@
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
-    "id": "punkouter-games",
-    "name": "PunkOuter Games",
-    "country": "US",
-    "website": "https://punkouter.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
-  },
-  {
     "id": "pushas-au",
     "name": "Pushas",
     "country": "AU",
@@ -460,6 +394,17 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:10:00Z"
+  },
+  {
+    "id": "rgfk",
+    "name": "RGFK",
+    "country": "PL",
+    "website": "https://rgfk.pl/",
+    "reason": "A comparison page shows an NT-01 English display at PLN 840 as a pre-order. The shop page could not be read.",
+    "reason_he": "אתר השוואה מציג קופסת NT-01 באנגלית ב-840 זלוטי בהזמנה מוקדמת. דף החנות לא נקרא.",
+    "next_step": "Open the shop in a browser and check the listing, stock and shipping countries.",
+    "next_step_he": "לפתוח את החנות בדפדפן ולבדוק את המוצר, המלאי ומדינות המשלוח.",
+    "found_at": "2026-12-23T20:59:00Z"
   },
   {
     "id": "sasom-th",
@@ -495,6 +440,17 @@
     "found_at": "2026-12-23T19:00:09Z"
   },
   {
+    "id": "talonsong-gaming",
+    "name": "TalonSong Gaming",
+    "country": "US",
+    "website": null,
+    "reason": "A comparison page says it takes orders for starter decks at $17.99. Its own site was not found by search.",
+    "reason_he": "לפי אתר השוואה היא מקבלת הזמנות לחפיסות התחלה ב-17.99 דולר. האתר שלה לא נמצא בחיפוש.",
+    "next_step": "Find its own site and read the listing.",
+    "next_step_he": "למצוא את האתר שלה ולקרוא את דף המוצר.",
+    "found_at": "2026-12-23T20:59:00Z"
+  },
+  {
     "id": "tcg-seoul",
     "name": "TCG Seoul (티씨지서울 주식회사)",
     "country": "KR",
@@ -528,17 +484,6 @@
     "found_at": "2026-12-23T19:19:00Z"
   },
   {
-    "id": "thesix-tcgs-markham",
-    "name": "TheSix TCGs Markham",
-    "country": "CA",
-    "website": "https://thesixtcgsmarkham.ca/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
-  },
-  {
     "id": "toymate-au",
     "name": "Toymate",
     "country": "AU",
@@ -550,37 +495,26 @@
     "found_at": "2026-12-23T19:10:00Z"
   },
   {
-    "id": "trinity-hobby",
-    "name": "Trinity Hobby",
-    "country": "CA",
-    "website": "https://trinityhobby.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
-  },
-  {
     "id": "vaultgames-au",
     "name": "Vault Games",
     "country": "AU",
     "website": "https://vaultgames.com.au/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:10:00Z"
+    "reason": "Its checkout country list has only Australia, New Zealand and the US. Its Bandai products were not checked.",
+    "reason_he": "רשימת המדינות בקופה כוללת רק את אוסטרליה, ניו זילנד וארה\"ב. מוצרי Bandai שלה לא נבדקו.",
+    "next_step": "Confirm that it sells Bandai card games before adding it.",
+    "next_step_he": "לוודא שהיא מוכרת משחקי קלפים של Bandai לפני שמוסיפים אותה.",
+    "found_at": "2026-12-23T19:00:00Z"
   },
   {
     "id": "victory-road-collections",
     "name": "Victory Road Collections",
     "country": "US",
     "website": "https://victoryroadcollections.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
+    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. Its checkout ships only within the US.",
+    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. הקופה שלה שולחת רק בתוך ארה\"ב.",
+    "next_step": "Low priority. Add it only for use with a US forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מארה\"ב.",
+    "found_at": "2026-12-23T19:00:00Z"
   },
   {
     "id": "wayland-games",
@@ -592,27 +526,5 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:00:00Z"
-  },
-  {
-    "id": "rgfk",
-    "name": "RGFK",
-    "country": "PL",
-    "website": "https://rgfk.pl/",
-    "reason": "A comparison page shows an NT-01 English display at PLN 840 as a pre-order. The shop page could not be read.",
-    "reason_he": "אתר השוואה מציג קופסת NT-01 באנגלית ב-840 זלוטי בהזמנה מוקדמת. דף החנות לא נקרא.",
-    "next_step": "Open the shop in a browser and check the listing, stock and shipping countries.",
-    "next_step_he": "לפתוח את החנות בדפדפן ולבדוק את המוצר, המלאי ומדינות המשלוח.",
-    "found_at": "2026-12-23T20:59:00Z"
-  },
-  {
-    "id": "talonsong-gaming",
-    "name": "TalonSong Gaming",
-    "country": "US",
-    "website": null,
-    "reason": "A comparison page says it takes orders for starter decks at $17.99. Its own site was not found by search.",
-    "reason_he": "לפי אתר השוואה היא מקבלת הזמנות לחפיסות התחלה ב-17.99 דולר. האתר שלה לא נמצא בחיפוש.",
-    "next_step": "Find its own site and read the listing.",
-    "next_step_he": "למצוא את האתר שלה ולקרוא את דף המוצר.",
-    "found_at": "2026-12-23T20:59:00Z"
   }
 ]
