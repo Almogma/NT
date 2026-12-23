@@ -163,5 +163,35 @@
       "checked_at": "2026-12-22T22:07:00Z",
       "kind": "retailer_page"
     }
+  },
+  {
+    "id": "tcg-factory-deadline",
+    "title": "TCG Factory order deadline for NT-01",
+    "start": "2027-01-04",
+    "end": null,
+    "kind": "deadline",
+    "language": "en",
+    "status": "corroborated",
+    "note": "Shops and distributors only.",
+    "source": {
+      "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+      "checked_at": "2026-12-23T12:24:00Z",
+      "kind": "supplier_document"
+    }
+  },
+  {
+    "id": "brints-deadline",
+    "title": "Brints Collectibles pre-order deadline for NT-01",
+    "start": "2026-12-28",
+    "end": null,
+    "kind": "deadline",
+    "language": "en",
+    "status": "unverified",
+    "note": "Singapore shop. Its checkout ships only within Singapore.",
+    "source": {
+      "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+      "checked_at": "2026-12-23T20:59:00Z",
+      "kind": "retailer_page"
+    }
   }
 ]

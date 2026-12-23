@@ -3479,7 +3479,7 @@
       "en"
     ],
     "owner": "retailer",
-    "supplier": null,
+    "supplier": "the-one-piece-vault",
     "topics": [
       "naruto",
       "tcg"
@@ -3513,7 +3513,7 @@
       "en"
     ],
     "owner": "retailer",
-    "supplier": null,
+    "supplier": "the-one-piece-vault",
     "topics": [
       "naruto",
       "tcg"
@@ -5174,6 +5174,40 @@
         "text_he": "העמוד מופיע בחיפוש אך לא היה אפשר לקרוא אותו",
         "url": "https://www.carousell.com.hk/%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%92%AD/q/",
         "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "tg-brints",
+    "platform": "telegram",
+    "name": "Brints Collectibles",
+    "url": "https://t.me/BrintsCO",
+    "country": "SG",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "brints",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "telegram",
+    "access": "unknown",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+        "checked_at": "2026-12-23T20:59:00Z"
       }
     ]
   }

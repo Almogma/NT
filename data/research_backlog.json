@@ -88,17 +88,6 @@
     "found_at": "2026-12-23T18:59:30Z"
   },
   {
-    "id": "da-card-world",
-    "name": "DA Card World",
-    "country": "US",
-    "website": "https://www.dacardworld.com/",
-    "reason": "Search shows a Bandai manufacturer filter (https://www.dacardworld.com/sports-cards/dacw-live-personal-breaks?manufacturer=Bandai); not opened.",
-    "reason_he": "בחיפוש נמצא סינון לפי היצרן Bandai; הדף לא נפתח.",
-    "next_step": "Check Bandai card game boxes and international shipping policy.",
-    "next_step_he": "לבדוק קופסאות משחקי קלפים של Bandai ומדיניות משלוח בינלאומי.",
-    "found_at": "2026-12-23T19:00:09Z"
-  },
-  {
     "id": "dragon-eye-gaming",
     "name": "Dragon Eye Gaming",
     "country": "US",
@@ -433,10 +422,10 @@
     "name": "Packratt",
     "country": "GB",
     "website": "https://packratt.co.uk/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "reason": "Its own site says it ships to the UK and Europe and quotes other orders one by one. Israel is not named.",
+    "reason_he": "לפי האתר שלה היא שולחת לבריטניה ולאירופה, ומתמחרת הזמנות אחרות בנפרד. ישראל לא מוזכרת.",
+    "next_step": "Read its Bandai products and payment methods.",
+    "next_step_he": "לקרוא את מוצרי Bandai ואת אמצעי התשלום.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -603,5 +592,27 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:00:00Z"
+  },
+  {
+    "id": "rgfk",
+    "name": "RGFK",
+    "country": "PL",
+    "website": "https://rgfk.pl/",
+    "reason": "A comparison page shows an NT-01 English display at PLN 840 as a pre-order. The shop page could not be read.",
+    "reason_he": "אתר השוואה מציג קופסת NT-01 באנגלית ב-840 זלוטי בהזמנה מוקדמת. דף החנות לא נקרא.",
+    "next_step": "Open the shop in a browser and check the listing, stock and shipping countries.",
+    "next_step_he": "לפתוח את החנות בדפדפן ולבדוק את המוצר, המלאי ומדינות המשלוח.",
+    "found_at": "2026-12-23T20:59:00Z"
+  },
+  {
+    "id": "talonsong-gaming",
+    "name": "TalonSong Gaming",
+    "country": "US",
+    "website": null,
+    "reason": "A comparison page says it takes orders for starter decks at $17.99. Its own site was not found by search.",
+    "reason_he": "לפי אתר השוואה היא מקבלת הזמנות לחפיסות התחלה ב-17.99 דולר. האתר שלה לא נמצא בחיפוש.",
+    "next_step": "Find its own site and read the listing.",
+    "next_step_he": "למצוא את האתר שלה ולקרוא את דף המוצר.",
+    "found_at": "2026-12-23T20:59:00Z"
   }
 ]
