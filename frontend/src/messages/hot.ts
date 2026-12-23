@@ -64,6 +64,7 @@ export const hot = {
   "hot.route.us": ["Via US", "דרך ארה״ב"],
   "hot.msrp.published": ["MSRP {price}", "מחיר רשמי {price}"],
   "hot.msrp.calculated": ["Calculated from MSRP: {price}", "מחושב מהמחיר הרשמי: {price}"],
+  "hot.msrp.estimate": ["Estimated reference {price}, not official", "ייחוס משוער {price}, לא רשמי"],
   "hot.back": ["All opportunities", "כל ההזדמנויות"],
   "hot.alert": ["Price alert", "התראת מחיר"],
   "hot.compare": ["Compare similar offers", "השוואה להצעות דומות"],

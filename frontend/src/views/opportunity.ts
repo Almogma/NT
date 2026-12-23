@@ -123,8 +123,8 @@ export function opportunityPage(i: Opportunity, all: Opportunity[]): Html {
     </article>
     ${conflictBox(i)}
     <div class="split even">
-      ${section(t("hot.why"), i.reasons.length ? pointList("reason", i.reasons) : html`<p class="quiet">${t("hot.why.none")}</p>`)}
-      ${section(t("hot.limits"), i.limits.length ? pointList("limit", i.limits) : html`<p class="quiet">${t("hot.limits.none")}</p>`)}
+      ${section(t("hot.why"), pointList("reason", i.reasons) || html`<p class="quiet">${t("hot.why.none")}</p>`)}
+      ${section(t("hot.limits"), pointList("limit", i.limits) || html`<p class="quiet">${t("hot.limits.none")}</p>`)}
     </div>
     ${section(t("hot.checks"), html`<p class="muted">${t("hot.checks.lead")}</p><ul class="check-list">${CHECKS.map((id) => checkRow(i, i.checks.find((c) => c.id === id), id))}</ul>
       ${changed && html`<p class="notice">${t("hot.changed", { when: formatStamp(changed.at), before: t(`opp.tier.${changed.before}`), after: t(`opp.tier.${changed.after}`) })} ${changed.because.map((x) => (x === "score" ? t("hot.changed.score") : term("opp.gate", x))).join(" ")}</p>`}`)}

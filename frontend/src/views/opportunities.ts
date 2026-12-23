@@ -15,7 +15,7 @@ import { withinPremium } from "../msrp";
 import { premiumBadge } from "../premiums";
 import { research } from "../research";
 import { onShelf, SHELVES, type Shelf } from "../shelves";
-import { empty, header, layoutOf, link, outside, params as current, resultBar, saveListButton, select, tabs, waiting, type View } from "../view";
+import { empty, header, layoutOf, link, params as current, resultBar, saveListButton, select, tabs, waiting, type View } from "../view";
 import { mountPrefs, prefsTab } from "./hotprefs";
 import { measured, opportunityCard, opportunityHash, opportunityName, tierTag } from "./oppcard";
 import { mountOpportunity, opportunityPage } from "./opportunity";

@@ -10,7 +10,7 @@ import { formatNumber, t, term, tn } from "../i18n";
 import { icon } from "../icons";
 import { countryName, flag, language, state, yesNo } from "../labels";
 import { convert, formatAbout, formatMoney, formatPrice } from "../money";
-import { known, measure, premiumBadge, type Result } from "../premiums";
+import { estimateOf, known, measure, premiumBadge, type Result } from "../premiums";
 import { displayCurrency } from "../offers";
 import { ring, sign, stage, stars, toneOf, type Tone } from "../signs";
 import { followButton, outside } from "../view";
@@ -72,10 +72,11 @@ export function priceBlock(i: Opportunity): Html {
   const old = i.prices.previous;
   const before = old && asked && minorToMoney(old.minor, asked.currency);
   const against = measured(i);
+  const estimate = against && estimateOf(against);
   return html`<div class="card-price"><strong>${asked ? formatPrice(asked) : t("price.none")}</strong>${about !== null && html`<span>${t("price.about", { price: formatAbout(about, currency) })}</span>`}
       ${before && html`<s><span class="sr">${t("card.previous")}: </span>${formatPrice(before)}</s>`}
       ${old && Math.round(old.percent) !== 0 && html`<span class="move move-${old.percent < 0 ? "down" : "up"}">${icon(old.percent < 0 ? "down" : "up")}${formatNumber(Math.abs(Math.round(old.percent)))}%</span>`}</div>
-    ${against && html`<p class="msrp-line">${premiumBadge(against)}${known(against) && html`<span class="muted">${t(`hot.msrp.${against.reference.basis}`, { price: formatPrice(against.reference) })}</span>`}</p>`}`;
+    ${against && html`<p class="msrp-line">${premiumBadge(against)}${known(against) && html`<span class="muted">${t(`hot.msrp.${against.reference.basis}`, { price: formatPrice(against.reference) })}</span>`}${estimate && html`<span class="muted">${t("hot.msrp.estimate", { price: formatPrice(estimate.estimate) })}</span>`}</p>`}`;
 }
 
 /** Hot by the evidence, but not by what this reader asked for. */

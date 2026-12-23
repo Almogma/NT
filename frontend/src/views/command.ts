@@ -6,7 +6,7 @@ import { credibilityOf } from "../credibility";
 import { events, lastChecked, offers, productById, products, supplierById, suppliers, type CalendarEvent } from "../data";
 import { addDays, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
-import { formatNumber, pick, t, tn, tr, type Key } from "../i18n";
+import { formatNumber, pick, t, tr, type Key } from "../i18n";
 import { flag, kindInText, language, languageName, seal } from "../labels";
 import { live, liveSummary } from "../live";
 import { deals, followed } from "../mine";

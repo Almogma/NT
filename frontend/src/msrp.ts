@@ -5,6 +5,7 @@
  * not published is never filled in. The backend twin is backend/ntintel/msrp.py, and both
  * are tested against frontend/src/samples/premium_cases.json.
  */
+import estimatesJson from "../../data/estimates.json";
 import msrpJson from "../../data/msrp.json";
 import { productById, type Language, type Money, type Product, type Source, type Unit } from "./data";
 import { convert, rates, type Rates } from "./money";
@@ -364,6 +365,26 @@ export function premium(offer: OfferLike, options: Options = {}): Premium | NoPr
     found = elsewhere;
   }
 
+  const over = distance({ ...offer, price: offer.price }, found, options, table);
+  if (!over) return no("no_rate");
+  const { reference: msrp, ...rest } = over;
+  return { ...rest, difference: { offer: over.difference.offer, msrp: over.difference.reference }, msrp, reference: found };
+}
+
+interface Distance extends Pick<Premium, "band" | "percent" | "multiplier" | "cross_region" | "tax_mismatch" | "tax_adjusted" | "rate_date"> {
+  difference: { offer: Money; reference: Money };
+  /** The reference in the seller's currency. */
+  reference: Money;
+}
+
+/** How far a price is from a reference. null without an exchange rate. */
+function distance(
+  offer: OfferLike & { price: Money },
+  found: Money & { region: Region; tax_included: boolean | null },
+  options: Options,
+  table: Rates | null,
+): Distance | null {
+  const local = offer.country ? regionOf(offer.country) : null;
   const adjust = offer.tax_included === false && found.tax_included === true && found.region === "japan";
   const official: Money = {
     amount: adjust ? round(found.amount / (1 + JAPAN_TAX / 100), found.currency) : found.amount,
@@ -371,7 +392,7 @@ export function premium(offer: OfferLike, options: Options = {}): Premium | NoPr
   };
   const msrp = convert(official, offer.price.currency, table);
   const asked = convert(offer.price, official.currency, table);
-  if (msrp === null || asked === null) return no("no_rate");
+  if (msrp === null || asked === null) return null;
   const multiplier = offer.price.amount / msrp;
   const percent = tidy((multiplier - 1) * 100);
   const taxes = [offer.tax_included ?? null, found.tax_included];
@@ -381,15 +402,86 @@ export function premium(offer: OfferLike, options: Options = {}): Premium | NoPr
     multiplier: tidy(multiplier),
     difference: {
       offer: { amount: round(offer.price.amount - msrp, offer.price.currency), currency: offer.price.currency },
-      msrp: { amount: round(asked - official.amount, official.currency), currency: official.currency },
+      reference: { amount: round(asked - official.amount, official.currency), currency: official.currency },
     },
-    msrp: { amount: round(msrp, offer.price.currency), currency: offer.price.currency },
-    reference: found,
+    reference: { amount: round(msrp, offer.price.currency), currency: offer.price.currency },
     cross_region: local && local !== found.region,
     tax_mismatch: taxes.includes(null) ? null : !adjust && taxes[0] !== taxes[1],
     tax_adjusted: adjust,
     rate_date: offer.price.currency === official.currency ? null : (table?.date ?? null),
   };
+}
+
+// ---------- The estimate that stands in until Bandai publishes a price ----------
+
+/** Another Bandai game's launch price with the owner's markup. Kept apart from every official price. */
+export interface EstimateRecord {
+  id: string;
+  products: string[];
+  unit: string;
+  region: Region;
+  markup_percent: number;
+  based_on: {
+    name: string;
+    code: string;
+    released_on: string;
+    price: Money;
+    tax_included: boolean | null;
+    quote: string;
+    source: Source;
+    confirmed_by: Source[];
+    units: Unit[];
+    note: string | null;
+  };
+}
+export const estimateRecords = estimatesJson as EstimateRecord[];
+
+export interface Estimate extends Money {
+  kind: "estimate";
+  unit: string;
+  region: Region;
+  tax_included: boolean | null;
+  /** What it rests on, for the page to show. */
+  record: EstimateRecord;
+  /** Naruto packaging the box or case was worked out from. */
+  packaging: Unit[];
+}
+
+/** null once Bandai publishes any price for the product, or when the packaging is not confirmed. */
+export function estimate(product: Product, unit: string, records = msrpRecords, estimates = estimateRecords): Estimate | null {
+  const record = estimates.find((e) => e.products.includes(product.id));
+  if (!record || officialPrices(product.id, records).some((r) => r.price)) return null;
+  const size = sizeOf(unit, product);
+  if (!size?.confirmed) return null;
+  const { price, tax_included } = record.based_on;
+  return {
+    kind: "estimate",
+    amount: round((price.amount * (100 + record.markup_percent) * size.count) / 100, price.currency),
+    currency: price.currency,
+    unit,
+    region: record.region,
+    tax_included,
+    record,
+    packaging: size.packaging,
+  };
+}
+
+/** Like Premium, but with no `msrp` and no `reference`, so it cannot be shown as a distance from an official price. */
+export interface EstimatedPremium extends Omit<Distance, "reference" | "difference"> {
+  estimate: Estimate;
+  /** The estimate in the seller's currency. */
+  converted: Money;
+  difference: { offer: Money; estimate: Money };
+}
+
+export function estimatedPremium(offer: OfferLike, options: Options = {}): EstimatedPremium | null {
+  const product = productById.get(offer.product);
+  const found = product && offer.unit ? estimate(product, offer.unit, options.records) : null;
+  if (!found || !offer.price) return null;
+  const over = distance({ ...offer, price: offer.price }, found, options, options.rates === undefined ? rates() : options.rates);
+  if (!over) return null;
+  const { reference: converted, difference, ...rest } = over;
+  return { ...rest, estimate: found, converted, difference: { offer: difference.offer, estimate: difference.reference } };
 }
 
 export type Badge =
@@ -398,7 +490,7 @@ export type Badge =
   | { key: "at" | "unverified" };
 
 /** What the badge says: "15% below", "at", "+25%", and above +200% a multiple such as "3.5x". */
-export function badge(result: Premium | NoPremium): Badge {
+export function badge(result: Pick<Premium, "band" | "percent" | "multiplier"> | NoPremium): Badge {
   if (result.band === "unavailable") return { key: "unverified" };
   if (result.band === "at") return { key: "at" };
   // Small steps keep a decimal, so that a price just past "at MSRP" never reads as 0%.
