@@ -1,7 +1,7 @@
 {
   "version": 1,
   "monitor": { "paused": false },
-  "research": { "paused": false, "daily_at": "06:30" },
+  "research": { "paused": false, "daily_at": "06:23" },
   "report": { "daily_at": "08:00", "send": true },
   "weights": {
     "premium": 25,
