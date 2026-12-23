@@ -18,6 +18,8 @@ export interface Scenario {
   vatPercent: number | null;
 }
 
+export type Part = "shipping" | "payment_fee" | "conversion_fee" | "duty" | "vat";
+
 export interface LandedCost {
   goods: number;
   shipping: number | null;
@@ -27,7 +29,7 @@ export interface LandedCost {
   /** Sum of the known parts, in shekels. */
   total: number;
   /** Parts the total leaves out. */
-  missing: string[];
+  missing: Part[];
 }
 
 /** Returns null when a line's currency has no exchange rate. */
@@ -38,8 +40,8 @@ export function landedCost(scenario: Scenario, rates: Rates | null): LandedCost 
     if (each === null) return null;
     goods += each * quantity;
   }
-  const missing: string[] = [];
-  const known = (value: number | null, name: string): number => {
+  const missing: Part[] = [];
+  const known = (value: number | null, name: Part): number => {
     if (value === null) missing.push(name);
     return value ?? 0;
   };
@@ -48,18 +50,18 @@ export function landedCost(scenario: Scenario, rates: Rates | null): LandedCost 
   const shippingKnown = known(shipping, "shipping");
   const paid = goods + shippingKnown;
 
-  const paymentFee = known(scenario.paymentFeePercent, "payment fee");
-  const conversionFee = known(scenario.conversionFeePercent, "currency conversion fee");
+  const paymentFee = known(scenario.paymentFeePercent, "payment_fee");
+  const conversionFee = known(scenario.conversionFeePercent, "conversion_fee");
   const fees =
     scenario.paymentFeePercent === null && scenario.conversionFeePercent === null
       ? null
       : (paid * (paymentFee + conversionFee)) / 100;
 
   const duty = scenario.dutyPercent === null ? null : (paid * scenario.dutyPercent) / 100;
-  known(duty, "customs duty");
+  known(duty, "duty");
   // Import VAT applies to goods, shipping and duty together.
   const vat = scenario.vatPercent === null ? null : ((paid + (duty ?? 0)) * scenario.vatPercent) / 100;
-  known(vat, "VAT");
+  known(vat, "vat");
 
   return { goods, shipping, fees, duty, vat, total: paid + (fees ?? 0) + (duty ?? 0) + (vat ?? 0), missing };
 }
@@ -70,4 +72,17 @@ export const PAYPAL_DISPUTE_DAYS = 180;
 export function disputeWindow(paidOn: string, expectedOn: string): { endsOn: string; spareDays: number } {
   const endsOn = addDays(paidOn, PAYPAL_DISPUTE_DAYS);
   return { endsOn, spareDays: daysBetween(expectedOn, endsOn) };
+}
+
+export interface PaymentPlan {
+  deposit: number;
+  balance: number;
+  /** The balance if exchange rates move against the buyer by the given share before it is due. */
+  worst: number;
+}
+/** Splits an order into what is paid now and what is paid later, in shekels. */
+export function paymentPlan(goods: number, depositPercent: number, rateShiftPercent: number): PaymentPlan {
+  const deposit = (goods * depositPercent) / 100;
+  const balance = goods - deposit;
+  return { deposit, balance, worst: balance * (1 + rateShiftPercent / 100) };
 }

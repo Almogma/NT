@@ -84,8 +84,8 @@ export function balance(deal: Deal): Balance {
 }
 
 const PREFIX = "nt.";
-/** Exchange rates are public and reload by themselves, so a backup leaves them out. */
-const NOT_BACKED_UP = ["nt.rates", "nt.snapshot"];
+/** Exchange rates are public and reload by themselves, so a backup leaves them out. The push key belongs to one device. */
+const NOT_BACKED_UP = ["nt.rates", "nt.snapshot", "nt.webPushLine"];
 
 export function backup(): string {
   const data: Record<string, unknown> = {};

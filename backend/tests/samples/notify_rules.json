@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "language": "he",
+  "quiet": { "from": "23:00", "to": "07:30", "urgent_passes": true, "timezone": "Asia/Jerusalem" },
+  "rules": [
+    {
+      "id": "cases",
+      "name": "Sealed cases",
+      "enabled": true,
+      "kinds": ["preorder_open", "restock", "new_listing"],
+      "products": [],
+      "suppliers": [],
+      "countries": ["ES", "DE"],
+      "languages": ["en"],
+      "units": ["booster_case"],
+      "max_price": { "amount": 1700, "currency": "EUR" },
+      "priority": 3,
+      "channels": ["telegram", "web_push"]
+    }
+  ]
+}

@@ -1,0 +1,759 @@
+"""One monitoring pass without a database, for a scheduled job: `python -m ntintel.cloud DIR`.
+
+DIR keeps two files between passes. Both end up in a public repository.
+`live.json` is what the website shows. `state.json` is what the next pass needs.
+Pages themselves are never kept: only prices, stock status, addresses and line fingerprints.
+"""
+
+import hashlib
+import logging
+import os
+import re
+import sys
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from typing import Literal
+from zoneinfo import ZoneInfo
+
+import httpx
+from pydantic import AwareDatetime, BaseModel, ConfigDict
+
+from ntintel import alerts
+from ntintel.connectors import (
+    Listing,
+    Unreadable,
+    read_codes,
+    read_lines,
+    read_listing,
+    read_product_links,
+    read_site_links,
+)
+from ntintel.dataset import Dataset, Event, Watch, find_problems, read_dataset
+from ntintel.fetch import Fetcher, FetchError
+from ntintel.items import Item, Text, days_left, listing_title, money
+from ntintel.monitor import describe_change, settle
+
+EVERY_MINUTES = 30  # keep in step with .github/workflows/monitor.yml
+EARLY = timedelta(minutes=10)  # a pass may come a little early; do not skip a whole turn for it
+MAX_BACKOFF = timedelta(hours=24)
+FEED_SIZE = 300
+HISTORY_POINTS = 500
+KNOWN_LINES = 3000
+PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
+STALE_AFTER = timedelta(days=7)
+PROBLEM_AFTER = 5  # failures in a row
+DEADLINE_DAYS = (14, 3, 1, 0)
+BULK = 5  # more new shops than this in one pass become one line
+
+log = logging.getLogger("ntintel.cloud")
+
+
+class Model(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class SourceHealth(Model):
+    watch: str
+    name: str
+    kind: str
+    url: str
+    every_minutes: int
+    health: Literal["ok", "failing", "waiting"]
+    last_checked_at: AwareDatetime | None
+    last_error: str | None
+    failures: int
+    next_run_at: AwareDatetime | None
+
+
+class CurrentOffer(Model):
+    supplier: str
+    product: str
+    unit: str
+    state: str
+    price_minor: int | None
+    currency: str | None
+    checked_at: AwareDatetime
+
+
+class Point(Model):
+    at: AwareDatetime
+    state: str
+    price_minor: int | None
+    currency: str | None
+
+
+class History(Model):
+    supplier: str
+    product: str
+    unit: str
+    points: list[Point]
+
+
+class Channel(Model):
+    channel: str
+    configured: bool
+    last_sent_at: AwareDatetime | None = None
+    last_test_at: AwareDatetime | None = None
+    last_error: str | None = None
+
+
+class Problem(Model):
+    """Something in the data that needs a second look."""
+
+    kind: Literal["stale_price", "price_differs", "page_gone", "event_passed"]
+    record: str
+    url: str
+    since: AwareDatetime
+
+
+class Live(Model):
+    version: Literal[1] = 1
+    ran_at: AwareDatetime
+    every_minutes: int = EVERY_MINUTES
+    sources: list[SourceHealth] = []
+    offers: list[CurrentOffer] = []
+    history: list[History] = []
+    feed: list[Item] = []  # newest first
+    channels: list[Channel] = []
+    problems: list[Problem] = []
+
+
+class SourceState(Model):
+    next_run_at: AwareDatetime | None = None
+    last_checked_at: AwareDatetime | None = None
+    last_error: str | None = None
+    last_status: int | None = None
+    failures: int = 0
+    known: list[str] | None = None  # fingerprints or slugs; None before the first reading
+    links: list[str] = []
+    codes: list[str] = []
+
+
+class Seen(Model):
+    """The dataset as the last pass saw it, to notice what research added."""
+
+    products: list[str] = []
+    suppliers: list[str] = []
+    to_israel: list[str] = []
+    offers: list[str] = []
+
+
+class State(Model):
+    version: Literal[1] = 1
+    sources: dict[str, SourceState] = {}
+    dataset: Seen | None = None
+    reminded: list[str] = []
+    pending: dict[str, list[str]] = {}
+
+
+# ---------- Keeping state ----------
+
+
+def load(directory: Path) -> tuple[Live | None, State]:
+    """The last pass. A damaged file raises: starting over would lose the price history."""
+    live, state = directory / "live.json", directory / "state.json"
+    if not live.exists() and not state.exists():
+        return None, State()
+    return (
+        Live.model_validate_json(live.read_text(encoding="utf-8")),
+        State.model_validate_json(state.read_text(encoding="utf-8")),
+    )
+
+
+def store(directory: Path, live: Live, state: State) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, record in (("live.json", live), ("state.json", state)):
+        temporary = directory / f"{name}.new"
+        temporary.write_text(record.model_dump_json(indent=1) + "\n", encoding="utf-8")
+        temporary.replace(directory / name)
+
+
+# ---------- One pass ----------
+
+
+class Pass:
+    def __init__(
+        self, data: Dataset, live: Live | None, state: State, fetcher: Fetcher, now: datetime
+    ) -> None:
+        self.data = data
+        self.state = state
+        self.fetcher = fetcher
+        self.now = now
+        self.live = live.model_copy(deep=True) if live else Live(ran_at=now)
+        self.live.ran_at = now
+        self.live.every_minutes = EVERY_MINUTES
+        self.found: list[Item] = []
+        self.quotes: dict[str, str] = {}  # private: goes into messages, never into a file
+        self.products = {p.id: p for p in data.products}
+        self.suppliers = {s.id: s for s in data.suppliers}
+        self.watched = [w for w in data.watch if w.allowed and w.publish]
+
+    def run(self) -> None:
+        for watch in _alternate(self.watched):
+            source = self.state.sources.setdefault(watch.id, SourceState())
+            if source.next_run_at is None or source.next_run_at <= self.now + EARLY:
+                self._check(watch, source)
+        ids = {w.id for w in self.watched}
+        self.state.sources = {k: v for k, v in self.state.sources.items() if k in ids}
+        self._compare_dataset()
+        self._remind()
+        self._publish()
+
+    def _check(self, watch: Watch, source: SourceState) -> None:
+        retry_after = 0
+        try:
+            page = self.fetcher.get(str(watch.url))
+            read = {
+                "product_page": self._read_offer,
+                "official_page": self._read_official,
+                "collection_page": self._read_collection,
+            }[watch.connector]
+            read(watch, source, page)
+        except FetchError as failure:
+            source.last_error, source.last_status = str(failure), failure.status
+            retry_after = failure.retry_after or 0
+        except Unreadable as failure:
+            source.last_error, source.last_status = str(failure), 200
+        except Exception as failure:  # One broken page must not stop the others.
+            log.exception("reading %s", watch.id)
+            source.last_error = f"unexpected {type(failure).__name__}"
+            source.last_status = None
+        else:
+            source.last_error, source.last_status, source.failures = None, 200, 0
+            source.last_checked_at = self.now
+        every = timedelta(minutes=watch.every_minutes)
+        if source.last_error:
+            source.failures += 1
+            log.warning("%s: %s", watch.id, source.last_error)
+            if source.failures == PROBLEM_AFTER:
+                self._report_problem(watch)
+        wait = min(every * 2 ** min(source.failures, 10), max(MAX_BACKOFF, every))
+        source.next_run_at = self.now + max(wait, timedelta(seconds=min(retry_after, 7 * 86_400)))
+
+    def _add(self, key: str, **fields) -> Item:
+        digest = hashlib.sha256(f"{key}|{self.now.isoformat()}".encode()).hexdigest()
+        item = Item(id=digest[:16], found_at=self.now, **fields)
+        self.found.append(item)
+        return item
+
+    def _report_problem(self, watch: Watch) -> None:
+        self._add(
+            f"problem:{watch.id}",
+            kind="source_problem",
+            title=Text(
+                en=f"{watch.name}: the page cannot be read, checks are slowing down",
+                he=f"{watch.name}: לא ניתן לקרוא את הדף, הבדיקות מואטות",
+            ),
+            url=str(watch.url),
+            source=watch.id,
+            status="verified",
+            priority=2,
+        )
+
+    # ---------- Shops ----------
+
+    def _read_offer(self, watch: Watch, source: SourceState, page: str) -> None:
+        ref = watch.offer
+        assert ref is not None
+        product = self.products[ref.product]
+        released = bool(product.release_date and product.release_date <= self.now.date())
+        now = read_listing(page, released=released)
+        history = self._history(watch)
+        last = history.points[-1]
+        before = Listing(last.state, last.price_minor, last.currency)
+        now = settle(before, now, watch.status_reliable)
+        if now == before:
+            return
+        history.points.append(Point(at=self.now, **vars(now)))
+        del history.points[:-HISTORY_POINTS]
+        change = describe_change(before, now)
+        if change is None:
+            return
+        kind = {"other": "sold_out"}.get(change.kind, change.kind)
+        if kind == "price_change":
+            down = (now.price_minor or 0) < (before.price_minor or 0)
+            kind = "price_down" if down else "price_up"
+        supplier = self.suppliers[ref.supplier]
+        self._add(
+            f"offer:{watch.id}",
+            kind=kind,
+            title=listing_title(
+                kind,
+                product.code or product.name,
+                ref.unit,
+                supplier.name,
+                money(now.price_minor, now.currency),
+                money(before.price_minor, before.currency),
+            ),
+            url=str(watch.url),
+            source=watch.id,
+            status="unverified",
+            priority=change.priority,
+            product=ref.product,
+            supplier=ref.supplier,
+            unit=ref.unit,
+            language=product.language,
+            country=supplier.country,
+            codes=[product.code] if product.code else [],
+            state=now.state,
+            price_minor=now.price_minor,
+            previous_price_minor=before.price_minor if kind.startswith("price_") else None,
+            currency=now.currency,
+        )
+
+    def _history(self, watch: Watch) -> History:
+        """The listing's readings so far. They begin with the one in the dataset."""
+        ref = watch.offer
+        assert ref is not None
+        for history in self.live.history:
+            if (history.supplier, history.product, history.unit) == (
+                ref.supplier,
+                ref.product,
+                ref.unit,
+            ):
+                return history
+        offer = next(
+            o
+            for o in self.data.offers
+            if (o.supplier, o.product, o.unit, o.url)
+            == (ref.supplier, ref.product, ref.unit, watch.url)
+        )
+        first = Point(
+            at=offer.checked_at,
+            state=offer.state,
+            price_minor=offer.price.minor if offer.price else None,
+            currency=offer.price.currency if offer.price else None,
+        )
+        history = History(**ref.model_dump(), points=[first])
+        self.live.history.append(history)
+        return history
+
+    def _read_collection(self, watch: Watch, source: SourceState, page: str) -> None:
+        links = read_product_links(page, str(watch.url))
+        known = source.known
+        source.known = [*dict.fromkeys([*(known or []), *links])][-KNOWN_LINES:]
+        if known is None:
+            return  # The first reading is the starting point, not news.
+        shop = next((s for s in self.data.suppliers if _same_site(s.website, watch.url)), None)
+        for slug, url in links.items():
+            if slug in known:
+                continue
+            words = re.sub(r"^\d+ |-", " ", slug).strip()
+            case = re.search(r"\b(case|carton|cajon|karton|cartone)\b", words) is not None
+            name = shop.name if shop else watch.name
+            self._add(
+                f"listing:{url}",
+                kind="new_listing",
+                title=Text(
+                    en=f"New at {name}: {words}",
+                    he=f"מוצר חדש ב-{name}: {words}",
+                ),
+                url=url,
+                source=watch.id,
+                status="unverified",
+                priority=1 if case else 2,
+                supplier=shop.id if shop else None,
+                country=shop.country if shop else None,
+                unit="booster_case" if case else None,
+                codes=read_codes(words),
+            )
+
+    # ---------- Bandai ----------
+
+    def _read_official(self, watch: Watch, source: SourceState, page: str) -> None:
+        lines = read_lines(page)
+        prints = {_fingerprint(line): line for line in lines}
+        links = read_site_links(page, str(watch.url))
+        codes = read_codes("\n".join(lines), official=True)
+        known, known_links, known_codes = source.known, source.links, source.codes
+        source.known = [*dict.fromkeys([*(known or []), *prints])][-KNOWN_LINES:]
+        source.links = [*dict.fromkeys([*known_links, *links])][-KNOWN_LINES:]
+        source.codes = [*dict.fromkeys([*known_codes, *codes])]
+        if known is None:
+            return
+        added = [line for key, line in prints.items() if key not in known]
+        if not added:
+            return
+        new_links = [link for link in links if link not in known_links]
+        new_codes = [code for code in codes if code not in known_codes]
+        about = read_codes("\n".join(added), official=True)
+        # The site is regional. English in Asia is the English edition too.
+        path = watch.url.path or ""
+        language = "ja" if path.startswith("/jp/") else "en" if "en/" in path else None
+        if new_codes:
+            names = ", ".join(new_codes)
+            title = Text(
+                en=f"{watch.name}: {names} appeared for the first time",
+                he=f"{watch.name}: {names} הופיע לראשונה",
+            )
+        else:
+            suffix = f" ({', '.join(about)})" if about else ""
+            title = Text(
+                en=f"{watch.name}: page updated{suffix}", he=f"{watch.name}: הדף עודכן{suffix}"
+            )
+        item = self._add(
+            f"official:{watch.id}",
+            kind="new_product" if new_codes else "official_update",
+            title=title,
+            url=new_links[0] if new_links else str(watch.url),
+            source=watch.id,
+            status="verified",
+            priority=1 if new_codes else 2,
+            language=language,
+            codes=new_codes or about,
+        )
+        self.quotes[item.id] = "\n".join(added[:6])[: alerts.QUOTE_LIMIT]
+
+    # ---------- Research ----------
+
+    def _compare_dataset(self) -> None:
+        """Turn what research added to the dataset since the last pass into news."""
+        listings = {f"{o.supplier}/{o.product}/{o.unit}": o for o in self.data.offers}
+        now = Seen(
+            products=sorted(self.products),
+            suppliers=sorted(self.suppliers),
+            to_israel=sorted(s.id for s in self.data.suppliers if s.ships_to_israel),
+            offers=sorted(listings),
+        )
+        before, self.state.dataset = self.state.dataset, now
+        if before is None:
+            return
+        for product_id in set(now.products) - set(before.products):
+            product = self.products[product_id]
+            label = " ".join(filter(None, (product.code, product.name)))
+            self._add(
+                f"product:{product_id}",
+                kind="new_product",
+                title=Text(en=f"New in the catalog: {label}", he=f"חדש בקטלוג: {label}"),
+                url=str(product.official_url or product.sources[0].url),
+                source="dataset",
+                status=product.status,
+                priority=2,
+                product=product_id,
+                language=product.language,
+                codes=[product.code] if product.code else [],
+            )
+        fresh = [self.suppliers[i] for i in now.suppliers if i not in before.suppliers]
+        if len(fresh) > BULK:
+            self._add(
+                "suppliers",
+                kind="new_supplier",
+                title=Text(
+                    en=f"{len(fresh)} shops and distributors were added",
+                    he=f"נוספו {len(fresh)} חנויות ומפיצים",
+                ),
+                url=f"{alerts.SITE}#/suppliers",
+                source="dataset",
+                status="unverified",
+                priority=2,
+            )
+        else:
+            for supplier in fresh:
+                self._add(
+                    f"supplier:{supplier.id}",
+                    kind="new_supplier",
+                    title=Text(en=f"New shop: {supplier.name}", he=f"חנות חדשה: {supplier.name}"),
+                    url=str(supplier.website or supplier.claims[0].url),
+                    source="dataset",
+                    status="unverified",
+                    priority=2 if supplier.naruto_listed else 3,
+                    supplier=supplier.id,
+                    country=supplier.country,
+                )
+        for supplier_id in set(now.to_israel) - set(before.to_israel):
+            supplier = self.suppliers[supplier_id]
+            self._add(
+                f"israel:{supplier_id}",
+                kind="israel_shipping",
+                title=Text(
+                    en=f"{supplier.name} is confirmed to ship to Israel",
+                    he=f"{supplier.name}: אושר משלוח לישראל",
+                ),
+                url=str(supplier.website or supplier.claims[0].url),
+                source="dataset",
+                status="unverified",
+                priority=2,
+                supplier=supplier_id,
+                country=supplier.country,
+            )
+        new_shops = {s.id for s in fresh}
+        added = [listings[k] for k in now.offers if k not in before.offers]
+        for offer in [o for o in added if o.supplier not in new_shops][:BULK]:
+            product, supplier = self.products[offer.product], self.suppliers[offer.supplier]
+            price = money(offer.price.minor, offer.price.currency) if offer.price else None
+            suffix = f", {price}" if price else ""
+            label = f"{product.code or product.name} {offer.unit.replace('_', ' ')}"
+            self._add(
+                f"found:{offer.supplier}/{offer.product}/{offer.unit}",
+                kind="new_listing",
+                title=Text(
+                    en=f"New listing at {supplier.name}: {label}{suffix}",
+                    he=f"הצעה חדשה ב-{supplier.name}: {label}{suffix}",
+                ),
+                url=str(offer.url),
+                source="dataset",
+                status=offer.status,
+                priority=1 if offer.unit == "booster_case" else 2,
+                product=offer.product,
+                supplier=offer.supplier,
+                unit=offer.unit,
+                language=product.language,
+                country=supplier.country,
+                state=offer.state,
+                price_minor=offer.price.minor if offer.price else None,
+                currency=offer.price.currency if offer.price else None,
+            )
+
+    def _remind(self) -> None:
+        today = self.now.astimezone(ZoneInfo("Asia/Jerusalem")).date()
+        keep: list[str] = []
+        for event in self.data.events:
+            for moment, day in _moments(event):
+                left = (day - today).days
+                stage = min((d for d in DEADLINE_DAYS if left <= d), default=None)
+                if left < 0 or stage is None:
+                    continue
+                keys = [f"{event.id}:{moment}:{day}:{d}" for d in DEADLINE_DAYS if d >= stage]
+                due = keys[-1] not in self.state.reminded
+                keep += keys
+                if due:
+                    self._remind_of(event, moment, day, left)
+        self.state.reminded = keep
+
+    def _remind_of(self, event: Event, moment: str, day: date, left: int) -> None:
+        when = days_left(left)
+        verb = {
+            "opens": Text(en="opens", he="נפתח"),
+            "closes": Text(en="closes", he="נסגר"),
+            "deadline": Text(en="deadline", he="מועד אחרון"),
+            "release": Text(en="release", he="יציאה"),
+        }[moment]
+        self._add(
+            f"event:{event.id}:{moment}:{left}",
+            kind="deadline",
+            title=Text(
+                en=f"{event.title}: {verb.en} {when.en}", he=f"{event.title}: {verb.he} {when.he}"
+            ),
+            url=str(event.source.url),
+            source="dataset",
+            status=event.status,
+            priority=1 if left <= 3 and moment != "release" else 2,
+            language=event.language,
+            due=day,
+        )
+
+    # ---------- Results ----------
+
+    def _publish(self) -> None:
+        watched = {
+            (w.offer.supplier, w.offer.product, w.offer.unit): w for w in self.watched if w.offer
+        }
+        self.live.history = [
+            h for h in self.live.history if (h.supplier, h.product, h.unit) in watched
+        ]
+        self.live.offers = []
+        for history in self.live.history:
+            source = self.state.sources[watched[history.supplier, history.product, history.unit].id]
+            if source.last_checked_at:
+                last = history.points[-1].model_dump(exclude={"at"})
+                self.live.offers.append(
+                    CurrentOffer(
+                        **history.model_dump(exclude={"points"}),
+                        **last,
+                        checked_at=source.last_checked_at,
+                    )
+                )
+        self.live.sources = [
+            SourceHealth(
+                watch=watch.id,
+                name=watch.name,
+                kind=watch.kind,
+                url=str(watch.url),
+                every_minutes=watch.every_minutes,
+                health="failing"
+                if source.failures
+                else "ok"
+                if source.last_checked_at
+                else "waiting",
+                **source.model_dump(
+                    include={"last_checked_at", "last_error", "failures", "next_run_at"}
+                ),
+            )
+            for watch in self.watched
+            for source in [self.state.sources[watch.id]]
+        ]
+        self.live.feed = [*reversed(self.found), *self.live.feed][:FEED_SIZE]
+        self.live.problems = self._problems(watched)
+
+    def _problems(self, watched: dict[tuple[str, str, str], Watch]) -> list[Problem]:
+        problems = []
+        for offer in self.data.offers:
+            key = (offer.supplier, offer.product, offer.unit)
+            record = "/".join(key)
+            url = str(offer.url)
+            current = next(
+                (o for o in self.live.offers if (o.supplier, o.product, o.unit) == key), None
+            )
+            if current and offer.url == watched[key].url:
+                price = (offer.price.minor, offer.price.currency) if offer.price else (None, None)
+                if current.price_minor and price != (current.price_minor, current.currency):
+                    problems.append(
+                        Problem(
+                            kind="price_differs", record=record, url=url, since=current.checked_at
+                        )
+                    )
+            elif self.now - offer.checked_at > STALE_AFTER:
+                problems.append(
+                    Problem(kind="stale_price", record=record, url=url, since=offer.checked_at)
+                )
+        for watch in self.watched:
+            source = self.state.sources[watch.id]
+            if source.last_status in (404, 410):
+                since = source.last_checked_at or self.now
+                problems.append(
+                    Problem(kind="page_gone", record=watch.id, url=str(watch.url), since=since)
+                )
+        for event in self.data.events:
+            end = event.end or event.start
+            if end < self.now.date():
+                since = datetime(end.year, end.month, end.day, tzinfo=UTC)
+                problems.append(
+                    Problem(
+                        kind="event_passed", record=event.id, url=str(event.source.url), since=since
+                    )
+                )
+        return problems
+
+
+def _alternate(watched: list[Watch]) -> list[Watch]:
+    """Take sites in turn, so the pause between two requests to one is spent on the others."""
+    turns: dict[str, int] = {}
+    order = []
+    for watch in watched:
+        turn = turns[watch.url.host or ""] = turns.get(watch.url.host or "", 0) + 1
+        order.append((turn, watch))
+    return [watch for _, watch in sorted(order, key=lambda pair: pair[0])]
+
+
+def _moments(event: Event) -> list[tuple[str, date]]:
+    if event.kind == "sale":
+        return [("opens", event.start), *([("closes", event.end)] if event.end else [])]
+    if event.kind in ("deadline", "release"):
+        return [(event.kind, event.start)]
+    return []
+
+
+def _same_site(website, url) -> bool:
+    return website is not None and (website.host or "").removeprefix("www.") == (
+        url.host or ""
+    ).removeprefix("www.")
+
+
+def _fingerprint(line: str) -> str:
+    return hashlib.sha256(line.encode()).hexdigest()[:12]
+
+
+# ---------- Notifications ----------
+
+
+def notify(
+    run: Pass, env: dict[str, str], client: httpx.Client, *, test: bool, problems: list[str]
+) -> None:
+    """Send to each channel that has its secrets, and record honestly what happened."""
+    senders = alerts.configured(env, client)
+    earlier = {c.channel: c for c in run.live.channels}
+    channels = {
+        name: earlier.get(name, Channel(channel=name, configured=False)) for name in alerts.CHANNELS
+    }
+    for name, channel in channels.items():
+        channel.configured = name in senders
+        if not channel.configured:
+            channel.last_error = None
+    run.live.channels = [*channels.values()]
+    run.state.pending = {k: v for k, v in run.state.pending.items() if k in senders}
+
+    if test and "telegram" not in senders:
+        try:
+            if alerts.answer_telegram_newcomers(env, client):
+                log.info("telegram: the bot sent each chat its id; save yours as TELEGRAM_CHAT_ID")
+        except alerts.AlertError as error:
+            problems.append(f"telegram: {error}")
+    try:
+        settings = alerts.read_settings(env)
+    except alerts.AlertError as error:
+        # Alerts matter more than their settings, so fall back to the defaults.
+        problems.append(str(error))
+        settings = alerts.Settings()
+
+    rates = _rates_once(client)
+    by_id = {item.id: item for item in run.live.feed}
+    for name, send in senders.items():
+        channel = channels[name]
+        if test:
+            channel.last_test_at = run.now
+            try:
+                send(alerts.test_message(settings.language))
+                channel.last_error = None
+                log.info("%s: test message sent", name)
+            except alerts.AlertError as error:
+                channel.last_error = str(error)
+                problems.append(f"{name}: {error}")
+                continue
+        waiting = [*run.state.pending.get(name, []), *(item.id for item in run.found)]
+        items = [
+            by_id[i] for i in waiting if i in by_id and run.now - by_id[i].found_at < PENDING_FOR
+        ]
+        outcome = alerts.deliver(name, send, items, settings, run.quotes, rates, run.now)
+        run.state.pending[name] = outcome.pending
+        if outcome.error:
+            channel.last_error = outcome.error
+            problems.append(f"{name}: {outcome.error}")
+        elif outcome.sent:
+            channel.last_error, channel.last_sent_at = None, run.now
+            log.info("%s: sent", name)
+
+
+def _rates_once(client: httpx.Client):
+    """Exchange rates, asked for only when a price limit needs them."""
+    table: dict[str, float] | None = None
+
+    def rates() -> dict[str, float]:
+        nonlocal table
+        if table is None:
+            try:
+                rows = client.get("https://api.frankfurter.dev/v2/rates?base=ILS").json()
+                table = {row["quote"]: float(row["rate"]) for row in rows}
+            except (httpx.HTTPError, ValueError, KeyError, TypeError):
+                table = {}
+        return table
+
+    return rates
+
+
+def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    # These log full addresses, and some addresses hold a token.
+    for name in ("httpx", "httpcore", "urllib3", "pywebpush"):
+        logging.getLogger(name).setLevel(logging.ERROR)
+    directory = Path(sys.argv[1])
+    data = read_dataset()
+    if found := find_problems(data):
+        raise SystemExit("\n".join(found))
+    live, state = load(directory)
+    hosts = {w.url.host for w in data.watch if w.allowed and w.publish and w.url.host}
+    problems: list[str] = []
+    with httpx.Client(timeout=20, follow_redirects=False) as client:
+        run = Pass(data, live, state, Fetcher(client, hosts), datetime.now(UTC))
+        run.run()
+        test = os.environ.get("TEST_NOTIFICATION") == "true"
+        notify(run, alerts.environment(), client, test=test, problems=problems)
+    store(directory, run.live, run.state)
+    ok = sum(s.health == "ok" for s in run.live.sources)
+    log.info("%d of %d pages read, %d new", ok, len(run.live.sources), len(run.found))
+    for problem in problems:
+        print(f"::warning::{problem}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

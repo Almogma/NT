@@ -1,163 +1,193 @@
-import { offers, productById, products, supplierById, type Money } from "../data";
-import { events } from "../data";
-import { formatDate, today } from "../dates";
+import { blank, draft, setDraft, type Draft } from "../assumptions";
+import { offerTitle } from "../cards";
+import { offers, productById, supplierById, type Money, type Offer } from "../data";
+import { formatDate } from "../dates";
 import { html, type Html } from "../html";
-import { kindName } from "../labels";
-import { disputeWindow, landedCost, type Line, type Scenario } from "../landed";
-import { convert, CURRENCIES, formatMoney, overrides, rates, refreshRates, setOverride } from "../money";
+import { formatNumber, list, locale, t, tn, type Key } from "../i18n";
+import { icon } from "../icons";
+import { languageName } from "../labels";
+import { disputeWindow, landedCost, paymentPlan, type Line, type Part } from "../landed";
+import { convert, CURRENCIES, formatMoney, formatPrice, overrides, rates, refreshRates, setOverride } from "../money";
+import { offerKey } from "../offers";
 import { load, save } from "../store";
-import { download, header, options, toast, toCsv, type View } from "../view";
+import { download, header, kept, options, outside, params as current, rerender, toast, toCsv, type View } from "../view";
 
-interface Draft extends Scenario {
-  payOn: string;
-  expectedOn: string;
-}
+const scenarios = (): Record<string, Partial<Draft>> => load("scenarios", {});
+const units = (d: Pick<Draft, "lines">): number => d.lines.reduce((sum, l) => sum + l.quantity, 0);
+const parts = (missing: Part[]): string => list(missing.map((m) => t(`cost.${m}`)));
 
-const launch = events.find((e) => e.id === "launch-en")!.start;
-
-const blank = (): Draft => ({
-  lines: [],
-  shipping: null,
-  paymentFeePercent: null,
-  conversionFeePercent: null,
-  dutyPercent: null,
-  vatPercent: 18,
-  payOn: today(),
-  expectedOn: launch,
-});
-
-let draft: Draft = { ...blank(), ...load<Partial<Draft>>("draft", {}) };
-const scenarios = (): Record<string, Draft> => load("scenarios", {});
-
-function lineFromOffer(index: number): Line | null {
-  const offer = offers[index];
+function lineFromOffer(offer: Offer | undefined): Line | null {
   if (!offer?.price) return null;
-  const product = productById.get(offer.product)!;
-  const label = `${product.code ?? product.name} ${kindName(offer.unit).toLowerCase()}, ${supplierById.get(offer.supplier)!.name}`;
-  return { label, quantity: 1, price: offer.price };
+  return { label: `${offerTitle(productById.get(offer.product)!, offer.unit)}, ${supplierById.get(offer.supplier)!.name}`, quantity: 1, price: offer.price };
 }
 
 const currencyOptions = (selected: string) => options(CURRENCIES.map((c): [string, string] => [c, c]), selected);
 
 function result(): Html {
-  if (!draft.lines.length) return html`<p class="empty">Add a product to see its cost.</p>`;
+  if (!draft.lines.length) return html`<p class="quiet">${t("calc.empty")}</p>`;
   const table = rates();
   const cost = landedCost(draft, table);
-  if (!cost)
-    return html`<p class="warn">A currency in your list has no exchange rate. Load rates or enter one below.</p>`;
+  if (!cost) return html`<p class="warn">${t("calc.norate")}</p>`;
   const usd = (ils: number) => convert({ amount: ils, currency: "ILS" }, "USD", table);
-  const line = (label: string, value: number | null, strong = false) => {
+  const line = (label: string, value: number | null, className = "") => {
     const dollars = value === null ? null : usd(value);
-    return html`<tr class="${strong && "total"}">
+    return html`<tr class="${className}">
       <th scope="row">${label}</th>
-      <td class="num">${value === null ? "Not known" : formatMoney(value, "ILS")}</td>
+      <td class="num">${value === null ? t("unknown") : formatMoney(value, "ILS")}</td>
       <td class="num">${dollars === null ? "" : formatMoney(dollars, "USD")}</td>
     </tr>`;
   };
+  const n = units(draft);
   const byCurrency = Object.entries(Object.groupBy(draft.lines, (l) => l.price.currency)).map(([currency, group]) =>
     formatMoney(group!.reduce((sum, l) => sum + l.price.amount * l.quantity, 0), currency),
   );
+  const plan = draft.depositPercent !== null && paymentPlan(cost.goods, draft.depositPercent, draft.rateShiftPercent);
   return html`
     <table class="result">
-      <thead><tr><th><span class="sr">Part</span></th><th class="num">ILS</th><th class="num">USD</th></tr></thead>
+      <thead><tr><th><span class="sr">${t("calc.part")}</span></th><th class="num">ILS</th><th class="num">USD</th></tr></thead>
       <tbody>
-        ${line("Goods", cost.goods)} ${line("Shipping", cost.shipping)} ${line("Payment and conversion fees", cost.fees)}
-        ${line("Customs duty", cost.duty)} ${line("Import VAT", cost.vat)}
-        ${line(cost.missing.length ? "Total so far" : "Estimated total", cost.total, true)}
+        ${line(t("calc.goods"), cost.goods)} ${line(t("calc.shipping"), cost.shipping)} ${line(t("calc.fees"), cost.fees)}
+        ${line(t("calc.duty"), cost.duty)} ${line(t("calc.vat"), cost.vat)}
+        ${line(t(cost.missing.length ? "calc.total.sofar" : "calc.total"), cost.total, "total")}
+        ${n > 1 && line(t("calc.each"), cost.total / n)}
       </tbody>
     </table>
-    <p class="fine">Goods in original currency: ${byCurrency.join(" + ")}.</p>
-    ${cost.missing.length > 0 && html`<p class="warn">Not included: ${cost.missing.join(", ")}. Fill them in for a full estimate, or enter 0 if there is none.</p>`}
+    <p class="fine">${t("calc.original", { amounts: byCurrency.join(" + ") })}</p>
+    ${plan && html`<table class="result plan"><caption>${t("calc.deposit")}</caption><tbody>${line(t("calc.deposit.now"), plan.deposit)}${line(t("calc.deposit.later"), plan.balance)}${line(t("calc.deposit.worst", { n: draft.rateShiftPercent }), plan.worst)}</tbody></table>`}
+    ${cost.missing.length > 0 && html`<p class="warn">${t("calc.missing", { parts: parts(cost.missing) })}</p>`}
   `;
 }
 
 function dispute(): Html {
   const { endsOn, spareDays } = disputeWindow(draft.payOn, draft.expectedOn);
   return spareDays < 0
-    ? html`<p class="warn">The window closes on ${formatDate(endsOn)}, ${-spareDays} days before you expect the goods. You could not open an "item not received" dispute by then.</p>`
-    : html`<p class="ok">The window stays open until ${formatDate(endsOn)}, ${spareDays} days after you expect the goods.</p>`;
+    ? html`<p class="warn">${t("calc.dispute.closes", { date: formatDate(endsOn), n: -spareDays })}</p>`
+    : html`<p class="ok">${t("calc.dispute.open", { date: formatDate(endsOn), n: spareDays })}</p>`;
 }
 
-const percent = (name: keyof Draft, label: string, hint: string) =>
-  html`<label>${label}<span class="unit"><input type="number" inputmode="decimal" min="0" step="0.1" name="${name}" value="${draft[name] as number | null}" placeholder="Not known" />%</span><small>${hint}</small></label>`;
+const percent = (name: "paymentFeePercent" | "conversionFeePercent" | "dutyPercent" | "vatPercent" | "depositPercent" | "rateShiftPercent", label: Key, hint: Key) =>
+  html`<label>${t(label)}<span class="unit"><input type="number" inputmode="decimal" min="0" step="0.1" name="${name}" value="${draft[name]}" placeholder="${t("unknown")}" />%</span><small>${t(hint)}</small></label>`;
 
-function lines(): Html {
-  return html`${draft.lines.map(
-    (l, i) => html`<li>
-      <label>Item<input name="label" data-line="${i}" value="${l.label}" /></label>
-      <label>Quantity<input type="number" inputmode="numeric" min="1" step="1" name="quantity" data-line="${i}" value="${l.quantity}" /></label>
-      <label>Unit price<input type="number" inputmode="decimal" min="0" step="0.01" name="amount" data-line="${i}" value="${l.price.amount}" /></label>
-      <label>Currency<select name="currency" data-line="${i}">${currencyOptions(l.price.currency)}</select></label>
-      <button type="button" data-remove="${i}" aria-label="Remove ${l.label}">Remove</button>
-    </li>`,
-  )}`;
+const lines = (): Html => html`${draft.lines.map(
+  (l, i) => html`<li>
+    <label>${t("calc.item")}<input name="label" data-line="${i}" value="${l.label}" /></label>
+    <label>${t("calc.quantity")}<input type="number" inputmode="numeric" min="1" step="1" name="quantity" data-line="${i}" value="${l.quantity}" /></label>
+    <label>${t("calc.unitprice")}<input type="number" inputmode="decimal" min="0" step="0.01" name="amount" data-line="${i}" value="${l.price.amount}" /></label>
+    <label>${t("calc.currency")}<select name="currency" data-line="${i}">${currencyOptions(l.price.currency)}</select></label>
+    <button type="button" data-remove="${i}" aria-label="${t("calc.remove", { name: l.label })}">${t("do.remove")}</button>
+  </li>`,
+)}`;
+
+const shippingRows = (): Html => html`${draft.shippingOptions.map(
+  (o, i) => html`<li>
+    <label>${t("calc.options.name")}<input name="name" data-option="${i}" value="${o.name}" /></label>
+    <label>${t("calc.options.price")}<input type="number" inputmode="decimal" min="0" step="0.01" name="amount" data-option="${i}" value="${o.price.amount}" /></label>
+    <label>${t("calc.currency")}<select name="currency" data-option="${i}">${currencyOptions(o.price.currency)}</select></label>
+    <output data-option-total="${i}">${optionTotal(i)}</output>
+    <button type="button" data-use="${i}">${t("calc.options.use")}</button>
+    <button type="button" data-drop="${i}" class="icon-only" aria-label="${t("calc.remove", { name: o.name })}">${icon("cross")}</button>
+  </li>`,
+)}`;
+
+function optionTotal(index: number): string {
+  const cost = draft.lines.length ? landedCost({ ...draft, shipping: draft.shippingOptions[index]!.price }, rates()) : null;
+  return cost ? formatMoney(Math.round(cost.total), "ILS") : "–";
 }
 
 function rateRows(): Html {
   const table = rates();
-  const used = new Set(["USD", ...draft.lines.map((l) => l.price.currency), draft.shipping?.currency ?? "USD"]);
+  const used = new Set(["USD", ...draft.lines.map((l) => l.price.currency), ...draft.shippingOptions.map((o) => o.price.currency), draft.shipping?.currency ?? "USD"]);
   used.delete("ILS");
   return html`${[...used].map(
-    (c) => html`<label>1 ${c} in shekels<input type="number" inputmode="decimal" min="0" step="any" data-rate="${c}" value="${overrides[c]}" placeholder="${table?.ilsPer[c]?.toFixed(4) ?? "No rate"}" /></label>`,
+    (c) => html`<label>${t("calc.rates.one", { code: c })}<input type="number" inputmode="decimal" min="0" step="any" data-rate="${c}" value="${overrides[c]}" placeholder="${table?.ilsPer[c]?.toFixed(4) ?? t("calc.rates.norate")}" /></label>`,
   )}`;
 }
 
-function rateNote(): Html {
+function rateNote(): string {
   const table = rates();
-  return table?.date
-    ? html`Rates from ${table.source}, dated ${table.date}. Type a number to use your own.`
-    : html`No rates loaded. Load them or type your own.`;
+  return table?.date ? t("calc.rates.note", { source: table.source, date: formatDate(table.date) }) : t("calc.rates.none");
+}
+
+function saved(): Html | null {
+  const entries = Object.entries(scenarios());
+  if (!entries.length) return null;
+  const rows = entries.map(([name, stored]) => {
+    const scenario = { ...blank(), ...stored };
+    const cost = landedCost(scenario, rates());
+    return { name, cost, each: cost ? cost.total / Math.max(units(scenario), 1) : null };
+  });
+  const best = Math.min(...rows.map((r) => r.each ?? Infinity));
+  return html`<h2>${t("calc.saved.title")}</h2>
+    <ul class="scenarios">${rows.map(
+      ({ name, cost, each }) => html`<li>
+        <div><b>${name}</b><span>${cost ? formatMoney(cost.total, "ILS") : t("calc.rates.norate")}${each !== null && html` (${t("calc.each")}: ${formatMoney(Math.round(each), "ILS")})`}</span>
+          ${cost && cost.missing.length > 0 && html`<span class="muted">${t("calc.saved.missing", { parts: parts(cost.missing) })}</span>`}
+          ${rows.length > 1 && each === best && html`<span class="tag strong">${t("calc.saved.best")}</span>`}</div>
+        <button type="button" class="small" data-open="${name}">${t("do.open")}</button>
+        <button type="button" class="small" data-delete="${name}" aria-label="${t("calc.delete", { name })}">${t("do.delete")}</button>
+      </li>`,
+    )}</ul>`;
 }
 
 export const calculatorView: View = {
-  title: "Calculator",
   render() {
-    const listed = offers.map((o, i) => ({ o, i })).filter(({ o }) => o.price);
+    const listed = offers.filter((o) => o.price);
     return html`
-      ${header("Purchase calculator", "Estimate what an order costs once it reaches Israel. Anything you leave empty is reported as missing, never counted as zero.")}
+      ${header(t("calc.title"), t("calc.lead"))}
       <div class="calculator">
         <div>
-          <section>
-            <h2>Items</h2>
+          <section class="block">
+            <h2>${t("calc.items")}</h2>
             <ul class="lines" data-lines>${lines()}</ul>
             <div class="add">
-              <label>Add a listing<select data-add-offer>${options([["", "Choose a listing"], ...listed.map(({ o, i }): [string, string] => [String(i), `${lineFromOffer(i)!.label}, ${formatMoney(o.price!.amount, o.price!.currency)}`])], "")}</select></label>
-              <button type="button" data-add-blank>Add my own item</button>
+              <label>${t("calc.add")}<select data-add-offer>${options([["", t("calc.add.choose")], ...listed.map((o): [string, string] => [offerKey(o), `${lineFromOffer(o)!.label}, ${languageName(productById.get(o.product)!.language)}, ${formatPrice(o.price!)}`])], "")}</select></label>
+              <button type="button" data-add-blank>${icon("plus")}${t("calc.add.own")}</button>
             </div>
           </section>
-          <section>
-            <h2>Shipping, fees and tax</h2>
+          <section class="block">
+            <h2>${t("calc.costs")}</h2>
             <form class="fields" data-fields>
-              <label>Shipping<span class="unit"><input type="number" inputmode="decimal" min="0" step="0.01" name="shippingAmount" value="${draft.shipping?.amount}" placeholder="Not known" /><select name="shippingCurrency" aria-label="Shipping currency">${currencyOptions(draft.shipping?.currency ?? "USD")}</select></span><small>Include any forwarding warehouse.</small></label>
-              ${percent("paymentFeePercent", "Payment fee", "Charged by the seller or service.")}
-              ${percent("conversionFeePercent", "Currency conversion fee", "Charged by PayPal or your card.")}
-              ${percent("dutyPercent", "Customs duty", "Ask a customs broker for the class of trading cards.")}
-              ${percent("vatPercent", "Import VAT", "18% is the Israeli rate. Goods for resale count as a commercial import.")}
+              <label>${t("calc.shipping")}<span class="unit"><input type="number" inputmode="decimal" min="0" step="0.01" name="shippingAmount" value="${draft.shipping?.amount}" placeholder="${t("unknown")}" /><select name="shippingCurrency" aria-label="${t("calc.shipping.currency")}">${currencyOptions(draft.shipping?.currency ?? "USD")}</select></span><small>${t("calc.shipping.hint")}</small></label>
+              ${percent("paymentFeePercent", "calc.payment", "calc.payment.hint")}
+              ${percent("conversionFeePercent", "calc.conversion", "calc.conversion.hint")}
+              ${percent("dutyPercent", "calc.duty", "calc.duty.hint")}
+              ${percent("vatPercent", "calc.vat", "calc.vat.hint")}
+            </form>
+            <h3>${t("calc.options")}</h3>
+            <p class="fine">${t("calc.options.hint")}</p>
+            <ul class="lines options" data-options>${shippingRows()}</ul>
+            <button type="button" data-add-option>${icon("plus")}${t("calc.options.add")}</button>
+          </section>
+          <section class="block">
+            <h2>${t("calc.deposit")}</h2>
+            <form class="fields" data-fields>
+              ${percent("depositPercent", "calc.deposit.percent", "calc.deposit.hint")}
+              ${percent("rateShiftPercent", "calc.shift", "calc.shift.hint")}
             </form>
           </section>
-          <section>
-            <h2>PayPal dispute window</h2>
-            <p>An "item not received" dispute must be opened within 180 days of paying. PayPal also excludes items bought for resale. <a href="https://www.paypal.com/il/legalhub/paypal/buyer-protection" target="_blank" rel="noopener noreferrer">PayPal's terms for Israel</a></p>
+          <section class="block">
+            <h2>${t("calc.dispute")}</h2>
+            <p>${t("calc.dispute.text")} ${outside("https://www.paypal.com/il/legalhub/paypal/buyer-protection", t("calc.dispute.terms"))}</p>
             <form class="fields" data-fields>
-              <label>You pay on<input type="date" name="payOn" value="${draft.payOn}" /></label>
-              <label>You expect the goods on<input type="date" name="expectedOn" value="${draft.expectedOn}" /></label>
+              <label>${t("calc.payon")}<input type="date" name="payOn" value="${draft.payOn}" /></label>
+              <label>${t("calc.expected")}<input type="date" name="expectedOn" value="${draft.expectedOn}" /></label>
             </form>
             <div data-dispute aria-live="polite">${dispute()}</div>
           </section>
-          <section>
-            <h2>Exchange rates</h2>
+          <section class="block">
+            <h2>${t("calc.rates")}</h2>
             <p class="fine" data-rate-note>${rateNote()}</p>
             <div class="fields" data-rates>${rateRows()}</div>
-            <button type="button" data-refresh>Load latest rates</button>
+            <button type="button" data-refresh>${t("calc.rates.load")}</button>
           </section>
         </div>
-        <aside>
-          <h2>Estimate</h2>
+        <aside class="block">
+          <h2>${t("calc.estimate")}</h2>
           <div data-result aria-live="polite">${result()}</div>
           <div class="actions">
-            <button type="button" data-save-scenario>Save scenario</button>
-            <button type="button" data-csv>Export CSV</button>
-            <button type="button" data-clear>Clear</button>
+            <button type="button" class="primary" data-save-scenario>${t("calc.save")}</button>
+            <button type="button" data-csv>${t("do.export")}</button>
+            <button type="button" data-clear>${t("do.clear")}</button>
           </div>
           <div data-scenarios>${saved()}</div>
         </aside>
@@ -166,28 +196,36 @@ export const calculatorView: View = {
   },
   mount(root) {
     const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
-    const update = (withLines = false) => {
-      if (!save("draft", draft)) toast("This browser is blocking storage, so your work will not be kept.");
-      if (withLines) $("[data-lines]").innerHTML = String(lines());
+    const update = (withRows = false) => {
+      kept(setDraft(draft));
+      if (withRows) {
+        $("[data-lines]").innerHTML = String(lines());
+        $("[data-options]").innerHTML = String(shippingRows());
+        $("[data-rates]").innerHTML = String(rateRows());
+        $("[data-rate-note]").innerHTML = String(rateNote());
+      }
       $("[data-result]").innerHTML = String(result());
       $("[data-dispute]").innerHTML = String(dispute());
-    };
-    const updateRates = () => {
-      $("[data-rates]").innerHTML = String(rateRows());
-      $("[data-rate-note]").innerHTML = String(rateNote());
+      for (const cell of root.querySelectorAll<HTMLElement>("[data-option-total]")) cell.textContent = optionTotal(Number(cell.dataset.optionTotal));
     };
     const addLine = (line: Line) => {
       draft.lines.push(line);
       update(true);
-      updateRates();
     };
 
-    const params = new URLSearchParams(location.hash.split("?")[1]);
-    const added = params.has("add") && lineFromOffer(Number(params.get("add")));
+    // Links from before listings had keys name a position in the list.
+    const wanted = current().get("add");
+    const added = wanted !== null && lineFromOffer(offers.find((o) => offerKey(o) === wanted) ?? offers[Number(wanted)]);
     if (added) {
       history.replaceState(null, "", "#/calculator");
       addLine(added);
     }
+
+    const edit = (price: Money, field: HTMLInputElement, number: number | null): Money =>
+      field.name === "amount" ? { ...price, amount: number ?? 0 } : field.name === "currency" ? { ...price, currency: field.value } : price;
+    const rateFields = () => {
+      $("[data-rates]").innerHTML = String(rateRows());
+    };
 
     root.addEventListener("input", (event) => {
       const field = event.target as HTMLInputElement;
@@ -200,11 +238,15 @@ export const calculatorView: View = {
         const line = draft.lines[Number(field.dataset.line)]!;
         if (field.name === "label") line.label = field.value;
         if (field.name === "quantity") line.quantity = Math.max(Math.round(number ?? 1), 1);
-        if (field.name === "amount") line.price = { ...line.price, amount: number ?? 0 };
-        if (field.name === "currency") {
-          line.price = { ...line.price, currency: field.value };
-          updateRates();
-        }
+        line.price = edit(line.price, field, number);
+        if (field.name === "currency") rateFields();
+        return update();
+      }
+      if (field.dataset.option) {
+        const option = draft.shippingOptions[Number(field.dataset.option)]!;
+        if (field.name === "name") option.name = field.value;
+        option.price = edit(option.price, field, number);
+        if (field.name === "currency") rateFields();
         return update();
       }
       switch (field.name) {
@@ -212,8 +254,8 @@ export const calculatorView: View = {
         case "shippingCurrency": {
           const amount = $<HTMLInputElement>("[name=shippingAmount]").value;
           const currency = $<HTMLSelectElement>("[name=shippingCurrency]").value;
-          draft.shipping = amount === "" ? null : ({ amount: Math.max(Number(amount), 0), currency } satisfies Money);
-          updateRates();
+          draft.shipping = amount === "" ? null : { amount: Math.max(Number(amount), 0), currency };
+          rateFields();
           break;
         }
         case "paymentFeePercent":
@@ -221,6 +263,12 @@ export const calculatorView: View = {
         case "dutyPercent":
         case "vatPercent":
           draft[field.name] = number;
+          break;
+        case "depositPercent":
+          draft.depositPercent = number === null ? null : Math.min(number, 100);
+          break;
+        case "rateShiftPercent":
+          draft.rateShiftPercent = number ?? 0;
           break;
         case "payOn":
         case "expectedOn":
@@ -236,7 +284,7 @@ export const calculatorView: View = {
     root.addEventListener("change", (event) => {
       const field = event.target as HTMLSelectElement;
       if (!("addOffer" in field.dataset) || field.value === "") return;
-      addLine(lineFromOffer(Number(field.value))!);
+      addLine(lineFromOffer(offers.find((o) => offerKey(o) === field.value))!);
       field.value = "";
     });
 
@@ -247,70 +295,57 @@ export const calculatorView: View = {
       if (data.remove) {
         draft.lines.splice(Number(data.remove), 1);
         update(true);
+      } else if (data.drop) {
+        draft.shippingOptions.splice(Number(data.drop), 1);
+        update(true);
+      } else if (data.use) {
+        draft.shipping = { ...draft.shippingOptions[Number(data.use)]!.price };
+        kept(setDraft(draft));
+        rerender();
+      } else if ("addOption" in data) {
+        draft.shippingOptions.push({ name: t("calc.options.new", { n: formatNumber(draft.shippingOptions.length + 1) }), price: { amount: 0, currency: draft.shipping?.currency ?? "USD" } });
+        update(true);
       } else if ("addBlank" in data) {
-        addLine({ label: products[0]!.code!, quantity: 1, price: { amount: 0, currency: "USD" } });
+        addLine({ label: "NT-01", quantity: 1, price: { amount: 0, currency: "USD" } });
       } else if ("clear" in data) {
         const before = draft;
-        draft = blank();
-        save("draft", draft);
+        setDraft(blank());
         rerender();
-        toast("Calculator cleared.", { label: "Undo", run: () => { draft = before; save("draft", draft); rerender(); } });
+        toast(t("calc.cleared"), { label: t("do.undo"), run: () => { setDraft(before); rerender(); } });
       } else if ("saveScenario" in data) {
-        if (!draft.lines.length) return toast("Add an item first.");
-        const name = `${draft.lines.length === 1 ? draft.lines[0]!.label : `${draft.lines.length} items`}, ${new Date().toLocaleString("en-GB", { dateStyle: "short", timeStyle: "short" })}`;
-        toast(save("scenarios", { ...scenarios(), [name]: draft }) ? "Scenario saved in this browser." : "This browser is blocking storage.");
-        $("[data-scenarios]").innerHTML = String(saved());
+        if (!draft.lines.length) return toast(t("calc.first"));
+        const name = `${draft.lines.length === 1 ? draft.lines[0]!.label : tn("calc.items", draft.lines.length)}, ${new Date().toLocaleString(locale(), { dateStyle: "short", timeStyle: "short" })}`;
+        kept(save("scenarios", { ...scenarios(), [name]: draft }), "calc.saved");
+        $("[data-scenarios]").innerHTML = String(saved() ?? "");
       } else if (data.open) {
-        draft = structuredClone(scenarios()[data.open]!);
-        save("draft", draft);
+        kept(setDraft(scenarios()[data.open]!));
         rerender();
       } else if (data.delete) {
         const rest = scenarios();
         delete rest[data.delete];
         save("scenarios", rest);
-        $("[data-scenarios]").innerHTML = String(saved());
+        $("[data-scenarios]").innerHTML = String(saved() ?? "");
       } else if ("csv" in data) {
         const cost = landedCost(draft, rates());
-        if (!draft.lines.length || !cost) return toast("Add an item and its exchange rate first.");
-        const rows = [
-          ["Item", "Quantity", "Unit price", "Currency"],
+        if (!draft.lines.length || !cost) return toast(t("calc.first.rate"));
+        download("nt-estimate.csv", "text/csv", toCsv([
+          [t("calc.item"), t("calc.quantity"), t("calc.unitprice"), t("calc.currency")],
           ...draft.lines.map((l) => [l.label, l.quantity, l.price.amount, l.price.currency]),
           [],
-          ["Part", "ILS"],
-          ["Goods", cost.goods], ["Shipping", cost.shipping], ["Fees", cost.fees], ["Customs duty", cost.duty], ["Import VAT", cost.vat], ["Total", cost.total],
-          ["Not included", cost.missing.join(", ") || "Nothing"],
-        ];
-        download("nt-estimate.csv", "text/csv", toCsv(rows));
+          [t("calc.part"), "ILS"],
+          [t("calc.goods"), cost.goods], [t("calc.shipping"), cost.shipping], [t("calc.fees"), cost.fees], [t("calc.duty"), cost.duty], [t("calc.vat"), cost.vat], [t("calc.total"), cost.total],
+          [t("calc.csv.missing"), parts(cost.missing) || t("calc.csv.nothing")],
+        ]));
       } else if ("refresh" in data) {
         button.disabled = true;
         try {
           await refreshRates();
-          updateRates();
-          update();
+          update(true);
         } catch {
-          toast("Could not load exchange rates. Type your own, or try again later.");
+          toast(t("calc.rates.failed"));
         }
         button.disabled = false;
       }
     });
   },
 };
-
-const rerender = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
-
-function saved(): Html | null {
-  const entries = Object.entries(scenarios());
-  if (!entries.length) return null;
-  const table = rates();
-  return html`<h2>Saved scenarios</h2>
-    <ul class="scenarios">
-      ${entries.map(([name, s]) => {
-        const cost = landedCost(s, table);
-        return html`<li>
-          <div><b>${name}</b><span>${cost ? formatMoney(cost.total, "ILS") : "No rate"}${cost && cost.missing.length > 0 && ` without ${cost.missing.join(", ")}`}</span></div>
-          <button type="button" data-open="${name}">Open</button>
-          <button type="button" data-delete="${name}" aria-label="Delete ${name}">Delete</button>
-        </li>`;
-      })}
-    </ul>`;
-}

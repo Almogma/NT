@@ -1,9 +1,11 @@
 """Turn a page into facts. Rules only: anything a page does not state stays unknown."""
 
 import json
+import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
+from urllib.parse import urljoin, urlsplit
 
 from selectolax.parser import HTMLParser
 
@@ -152,3 +154,66 @@ def read_lines(html: str) -> list[str]:
     if not found:
         raise Unreadable("the page has no readable text")
     return found
+
+
+PRODUCT_PATH = re.compile(r"/products/[^/]+$|/(?![a-z]{2}/)[^/]+/\d+-[^/]+$")
+CODE = re.compile(r"(?<![A-Z0-9])([A-Z]{2,3})[- ]?(\d{2})(?![0-9])", re.IGNORECASE)
+BRACKETED_CODE = re.compile(r"[\[【]([A-Z]{1,4})-?(\d{2})[\]】]")
+CODE_PREFIXES = {"NT", "ST", "DP", "EB", "PB", "PRB"}
+OTHER_GAMES = re.compile(r"kayou|mythos|boruto-card-game")
+
+
+def read_product_links(html: str, base_url: str) -> dict[str, str]:
+    """Bandai Naruto products a shop's category page links to: address by product slug."""
+    links: dict[str, str] = {}
+    products = 0
+    for node in HTMLParser(html).css("a[href]"):
+        parts = urlsplit(urljoin(base_url, (node.attributes.get("href") or "").strip()))
+        if parts.scheme != "https" or parts.hostname != urlsplit(base_url).hostname:
+            continue
+        if not PRODUCT_PATH.search(parts.path):
+            continue
+        products += 1
+        slug = parts.path.rsplit("/", 1)[-1].removesuffix(".html").lower()
+        if "naruto" not in slug or OTHER_GAMES.search(slug):
+            continue
+        if re.search(r"card-game|tcg", slug) or read_codes(slug.replace("-", " ")):
+            links.setdefault(slug, f"https://{parts.hostname}{parts.path}")
+    if not products:
+        raise Unreadable("the page lists no products")
+    return links
+
+
+def read_codes(text: str, official: bool = False) -> list[str]:
+    """Product codes such as NT-01, in order of appearance.
+
+    Bandai puts codes in brackets, so on its own pages a bracketed code counts even
+    when its prefix is new.
+    """
+    found = (
+        f"{prefix.upper()}-{number}"
+        for prefix, number in CODE.findall(text)
+        if prefix.upper() in CODE_PREFIXES
+    )
+    bracketed = (f"{prefix}-{number}" for prefix, number in BRACKETED_CODE.findall(text))
+    return list(dict.fromkeys([*found, *(bracketed if official else ())]))
+
+
+def read_site_links(html: str, base_url: str) -> list[str]:
+    """Articles and products an official page links to, on its own site."""
+    host = urlsplit(base_url).hostname
+    links = (
+        urljoin(base_url, (node.attributes.get("href") or "").strip()).split("#")[0]
+        for node in HTMLParser(html).css("a[href]")
+    )
+    return list(
+        dict.fromkeys(
+            link
+            for link in links
+            if urlsplit(link).scheme == "https"
+            and urlsplit(link).hostname == host
+            and "?" not in link
+            and re.search(r"/(news|products)/.+\.php$", link)
+            and not link.endswith("/article-list.php")
+        )
+    )

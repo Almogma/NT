@@ -1,0 +1,249 @@
+import json
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+
+import httpx
+import pytest
+
+from ntintel.alerts import Settings
+from ntintel.cloud import Live, Pass, State, load, notify, store
+from ntintel.dataset import read_dataset
+from ntintel.fetch import FetchError
+
+SAMPLES = Path(__file__).parent / "samples"
+START = datetime(2026, 12, 24, 10, 0, tzinfo=UTC)
+NEWS = "bandai-news"
+
+
+def shop_page(price: str, availability: str) -> str:
+    offer = {"price": price, "priceCurrency": "EUR", "availability": availability}
+    product = json.dumps({"@type": "Product", "offers": offer})
+    return f'<script type="application/ld+json">{product}</script>'
+
+
+class Site:
+    """Passes in a row over the pages given. Any other page is unreachable."""
+
+    def __init__(self) -> None:
+        full = read_dataset()
+        self.data = full.model_copy(update={"events": []})
+        self.urls = {w.id: str(w.url) for w in full.watch}
+        self.live: Live | None = None
+        self.state = State()
+        self.now = START
+
+    def check(self, pages: dict[str, str], hours: float = 200) -> Pass:
+        wanted = {self.urls[name]: page for name, page in pages.items()}
+
+        class Pages:
+            asked: list[str] = []
+
+            def get(self, url: str) -> str:
+                self.asked.append(url)
+                if url in wanted:
+                    return wanted[url]
+                raise FetchError("the site answered 503", 503)
+
+        run = Pass(self.data, self.live, self.state, Pages(), self.now)
+        run.asked = Pages.asked
+        run.run()
+        self.live, self.state, self.last = run.live, run.state, run
+        self.now += timedelta(hours=hours)
+        return run
+
+
+@pytest.fixture
+def site() -> Site:
+    return Site()
+
+
+def news(run: Pass) -> list[tuple[str, str]]:
+    """What was found, without the reports about the pages a test left out."""
+    return [(i.kind, i.title.en) for i in run.found if i.kind != "source_problem"]
+
+
+def test_a_listing_through_its_changes(site):
+    def pass_with(price, availability):
+        return site.check({"shop-nosolomerch": shop_page(price, availability)})
+
+    assert news(pass_with("140", "PreOrder")) == []  # as in the dataset
+    sold = pass_with("140", "OutOfStock")
+    back = pass_with("150", "PreOrder")
+    assert news(pass_with("150", "PreOrder")) == []
+    down = pass_with("145.50", "PreOrder")
+    label = "NT-01 booster box at NoSoloMerch"
+    assert news(sold)[0] == ("sold_out", f"{label}: sold out")
+    assert news(back)[0] == ("restock", f"{label}: available again, EUR 150.00")
+    assert news(down)[0] == ("price_down", f"{label}: price down from EUR 150.00 to EUR 145.50")
+
+    [item] = [i for i in down.found if i.kind == "price_down"]
+    assert (item.price_minor, item.previous_price_minor, item.currency) == (14550, 15000, "EUR")
+    assert (item.country, item.language, item.status) == ("ES", "en", "unverified")
+    assert "המחיר ירד" in item.title.he
+    [history] = [h for h in site.live.history if h.supplier == "nosolomerch"]
+    assert [p.price_minor for p in history.points] == [14000, 14000, 15000, 14550]
+    [offer] = site.live.offers
+    assert (offer.state, offer.price_minor, offer.checked_at) == ("preorder", 14550, down.now)
+    assert ("price_differs", "nosolomerch/nt-01-en/booster_box") in [
+        (p.kind, p.record) for p in site.live.problems
+    ]
+
+
+def test_official_news_is_announced_but_its_text_is_never_published(site):
+    page = "<main><p>First article [NT-01]</p>{}</main>"
+    assert news(site.check({NEWS: page.format("")})) == []
+    link = '<a href="/en/products/boosters/nt02.php">BOOSTER PACK Secret Subtitle [NT-02]</a>'
+    run = site.check({NEWS: page.format(link)})
+    [item] = [i for i in run.found if i.source == NEWS]
+    assert (item.kind, item.priority, item.codes) == ("new_product", 1, ["NT-02"])
+    assert item.url == "https://www.naruto-cardgame.com/en/products/boosters/nt02.php"
+    assert "Secret Subtitle" in run.quotes[item.id]
+    published = run.live.model_dump_json() + run.state.model_dump_json()
+    assert "Secret Subtitle" not in published and "First article" not in published
+
+    assert news(site.check({NEWS: page.format("")})) == []  # a line leaving is not news
+    assert news(site.check({NEWS: page.format(link)})) == []  # nor is one coming back
+
+
+def test_a_new_product_in_a_shop(site):
+    def pass_with(*slugs):
+        links = "".join(f'<a href="/products/{slug}">x</a>' for slug in slugs)
+        return site.check({"list-universe-tcg": links})
+
+    box = "naruto-card-game-booster-box"
+    assert news(pass_with(box)) == []
+    run = pass_with(box, "naruto-card-game-nt-02-case-12-boxes", "naruto-kayou-box", "pikachu")
+    [item] = [i for i in run.found if i.kind == "new_listing"]
+    assert (item.unit, item.priority, item.codes) == ("booster_case", 1, ["NT-02"])
+    assert (item.supplier, item.country) == ("universe-tcg", "ES")
+    assert item.url == "https://www.universetcg.com/products/naruto-card-game-nt-02-case-12-boxes"
+
+
+def test_failures_slow_down_and_are_reported_once(site):
+    kinds = []
+    for _ in range(7):
+        run = site.check({})
+        kinds += [i.kind for i in run.found if i.source == NEWS]
+    assert kinds == ["source_problem"]
+    [health] = [s for s in site.live.sources if s.watch == NEWS]
+    assert (health.health, health.failures, health.last_error) == (
+        "failing",
+        7,
+        "the site answered 503",
+    )
+    assert health.next_run_at - run.now == timedelta(hours=24)
+
+
+def test_pages_are_read_only_when_due_and_only_where_allowed(site):
+    first = site.check({}, hours=0.4)
+    allowed = {str(w.url) for w in site.data.watch if w.allowed and w.publish}
+    assert set(first.asked) == allowed
+    assert site.urls["shop-gameology"] not in allowed
+    page = {NEWS: "<main><p>First article</p></main>"}
+    site = Site()
+    site.check(page, hours=0.4)  # 24 minutes: early, but close enough to its 30
+    second = site.check(page)
+    assert site.urls[NEWS] in second.asked
+    assert site.urls["shop-turol"] not in second.asked
+
+
+def test_research_becomes_news(site):
+    site.check({})
+    raw = site.data.model_dump()
+    raw["suppliers"][0]["ships_to_israel"] = True
+    raw["suppliers"].append({**raw["suppliers"][1], "id": "new-shop", "name": "New Shop"})
+    site.data = type(site.data).model_validate(raw)
+    run = site.check({})
+    kinds = {i.kind: i.supplier for i in run.found if i.source == "dataset"}
+    assert kinds == {"new_supplier": "new-shop", "israel_shipping": raw["suppliers"][0]["id"]}
+    assert not [i for i in site.check({}).found if i.source == "dataset"]
+
+
+def test_deadline_reminders_come_once_for_each_stage(site):
+    event = next(e for e in read_dataset().events if e.id == "gametrade-deadline")
+    site.data = site.data.model_copy(update={"events": [event]})
+    titles = []
+    for _ in range(int((date(2027, 1, 8) - START.date()).days)):
+        titles += [i.title.en.rsplit(": ")[-1] for i in site.check({}, 24).found if i.due]
+    assert titles == [f"deadline {w}" for w in ("in 12 days", "in 3 days", "tomorrow", "today")]
+    assert [p.kind for p in site.live.problems if p.record == event.id] == ["event_passed"]
+
+
+def test_state_survives_a_round_trip_and_damage_is_not_ignored(site, tmp_path):
+    site.check({"shop-nosolomerch": shop_page("140", "OutOfStock")})
+    store(tmp_path, site.live, site.state)
+    assert load(tmp_path) == (site.live, site.state)
+    (tmp_path / "state.json").write_text("{")
+    with pytest.raises(ValueError):
+        load(tmp_path)
+
+
+def test_the_sample_the_website_is_tested_with_is_valid():
+    Live.model_validate_json((SAMPLES / "live.json").read_text())
+    Settings.model_validate_json((SAMPLES / "notify_rules.json").read_text())
+
+
+# ---------- Notifications in a whole pass ----------
+
+DISCORD = {"DISCORD_WEBHOOK_URL": "https://discord.com/api/webhooks/1/secret"}
+
+
+class Service:
+    """Discord's side of the conversation."""
+
+    def __init__(self) -> None:
+        self.status = 204
+        self.titles: list[str] = []
+        self.client = httpx.Client(transport=httpx.MockTransport(self.answer))
+
+    def answer(self, request: httpx.Request) -> httpx.Response:
+        if self.status < 400:
+            self.titles.append(json.loads(request.content)["embeds"][0]["title"])
+        return httpx.Response(self.status)
+
+
+def test_a_failed_message_is_kept_for_the_next_pass(site):
+    service, problems = Service(), []
+
+    def send(run, env=DISCORD):
+        notify(run, env, service.client, test=False, problems=problems)
+        return next(c for c in run.live.channels if c.channel == "discord")
+
+    send(site.check({"shop-nosolomerch": shop_page("140", "PreOrder")}))
+    service.status = 500
+    channel = send(site.check({"shop-nosolomerch": shop_page("130", "PreOrder")}, hours=3))
+    assert (channel.last_sent_at, channel.last_error) == (None, "the service answered 500")
+    assert "secret" not in str(problems)
+    service.status = 204
+    run = site.check({})
+    channel = send(run)
+    assert (channel.last_sent_at, channel.last_error) == (run.now, None)
+    assert "price down" not in service.titles and len(service.titles) == 1
+    send(site.check({}))
+    assert len(service.titles) == 1
+
+
+def test_a_channel_without_secrets_is_shown_as_not_set_up(site):
+    service = Service()
+    notify(site.check({}), {}, service.client, test=True, problems=[])
+    assert not any(c.configured or c.last_test_at for c in site.live.channels)
+    assert service.titles == []
+
+
+def test_a_test_message_is_recorded(site):
+    service = Service()
+    run = site.check({})
+    notify(run, DISCORD, service.client, test=True, problems=[])
+    channel = next(c for c in run.live.channels if c.channel == "discord")
+    assert channel.last_test_at == run.now
+    assert service.titles == ["NT: הודעת בדיקה"]
+
+
+def test_broken_settings_do_not_silence_the_alerts(site):
+    service, problems = Service(), []
+    site.check({"shop-nosolomerch": shop_page("140", "PreOrder")})
+    run = site.check({"shop-nosolomerch": shop_page("130", "PreOrder")})
+    env = {**DISCORD, "NOTIFY_RULES": '{"rules": [{"max_price": {"amount": 987}}]}'}
+    notify(run, env, service.client, test=False, problems=problems)
+    assert len(service.titles) == 1
+    assert problems == ["NOTIFY_RULES is not valid: rules.0.max_price.currency"]

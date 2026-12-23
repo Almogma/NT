@@ -1,4 +1,7 @@
-import { offers, type OfferState } from "./data";
+import { fetchLive, pulse, type CloudChannel, type CloudHistory, type CloudOffer, type CloudProblem } from "./cloud";
+import { offers, type Money, type OfferState } from "./data";
+import { ago } from "./dates";
+import { t, tn } from "./i18n";
 
 export interface SourceHealth {
   watch: string;
@@ -8,37 +11,80 @@ export interface SourceHealth {
   failures: number;
 }
 export interface FeedItem {
-  id: number;
+  id: string;
   kind: string;
-  title: string;
+  title: { en: string; he: string };
   summary: string | null;
   url: string;
   language: "en" | "ja" | null;
   status: "unverified" | "corroborated" | "verified";
   priority: number;
   discovered_at: string;
+  product: string | null;
+  supplier: string | null;
+  unit: string | null;
+  country: string | null;
+  price: Money | null;
 }
-interface CurrentOffer {
+export interface History {
   supplier: string;
   product: string;
   unit: string;
-  state: OfferState;
-  price_minor: number | null;
-  currency: string | null;
-  checked_at: string;
+  points: { at: string; state: OfferState; price: Money | null }[];
 }
 
-/** What the backend last said. Stays empty on the published site, which has no backend. */
+/** What the monitoring last said: the scheduled job on the public site, or a backend that serves this page itself. */
 export const live = {
   connected: false,
-  /** False once the backend stops answering, so old readings are not taken for live ones. */
-  reachable: false,
-  worker: "stopped" as "running" | "stopped",
+  /** False once checks stop arriving, so old readings are not taken for live ones. */
+  trusted: false,
+  from: null as "cloud" | "local" | null,
+  ranAt: null as string | null,
+  everyMinutes: null as number | null,
+  worker: "stopped" as "running" | "late" | "stopped" | "lost",
   sources: [] as SourceHealth[],
   feed: [] as FeedItem[],
+  history: [] as History[],
+  channels: [] as CloudChannel[],
+  problems: [] as CloudProblem[],
 };
 
-const FEED_SIZE = 100;
+/** One sentence on whether the monitoring can be relied on right now. */
+export function liveSummary(): string {
+  if (!live.connected) return t("live.off");
+  if (live.worker === "lost") return t("live.lost");
+  if (live.worker === "stopped" && live.from === "local") return t("live.stopped");
+  const count = (health: string) => live.sources.filter((s) => s.health === health).length;
+  const [failing, waiting] = [count("failing"), count("waiting")];
+  const parts = [t("live.ok", { n: count("ok"), total: live.sources.length })];
+  if (failing) parts.push(tn("live.failing", failing));
+  if (waiting) parts.push(tn("live.waiting", waiting));
+  if (live.ranAt) parts.unshift(t(live.trusted ? "live.ran" : "live.late", { when: ago(live.ranAt) }));
+  return parts.join(" ");
+}
+
+function money(minor: number | null, currency: string | null): Money | null {
+  if (!minor || !currency) return null;
+  return { amount: minor / (currency === "JPY" || currency === "KRW" ? 1 : 100), currency };
+}
+
+function applyReadings(current: CloudOffer[]): void {
+  for (const now of current) {
+    const offer = offers.find((o) => o.supplier === now.supplier && o.product === now.product && o.unit === now.unit);
+    if (!offer || Date.parse(now.checked_at) <= Date.parse(offer.checked_at)) continue;
+    offer.price = money(now.price_minor, now.currency);
+    offer.quantity = null; // Not read by the monitoring, so the old count would look freshly checked.
+    offer.state = now.state;
+    offer.checked_at = now.checked_at;
+  }
+}
+
+function takeFeed(feed: FeedItem[]): FeedItem[] {
+  const known = new Set(live.feed.map((i) => i.id));
+  const news = live.connected ? feed.filter((i) => !known.has(i.id)) : [];
+  live.feed = feed;
+  return news;
+}
 
 async function get<T>(path: string): Promise<T> {
   const response = await fetch(`./api/${path}`);
@@ -46,43 +92,68 @@ async function get<T>(path: string): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-async function refresh(): Promise<FeedItem[]> {
-  const [status, feed, current] = await Promise.all([
+interface LocalItem extends Pick<FeedItem, "kind" | "summary" | "url" | "language" | "status" | "priority" | "discovered_at"> {
+  id: number;
+  title: string;
+}
+
+async function refreshLocal(): Promise<FeedItem[]> {
+  const [status, items, current] = await Promise.all([
     get<{ worker: "running" | "stopped"; sources: SourceHealth[] }>("status"),
-    get<FeedItem[]>(`feed?limit=${FEED_SIZE}`),
-    get<CurrentOffer[]>("offers"),
+    get<LocalItem[]>("feed?limit=100"),
+    get<CloudOffer[]>("offers"),
   ]);
-  const newest = live.feed[0]?.id ?? 0;
-  const news = live.connected ? feed.filter((item) => item.id > newest) : [];
-  Object.assign(live, { connected: true, reachable: true, worker: status.worker, sources: status.sources, feed });
-  for (const now of current) {
-    const offer = offers.find((o) => o.supplier === now.supplier && o.product === now.product && o.unit === now.unit);
-    if (!offer || Date.parse(now.checked_at) <= Date.parse(offer.checked_at)) continue;
-    const digits = now.currency === "JPY" || now.currency === "KRW" ? 1 : 100;
-    offer.price = now.price_minor && now.currency ? { amount: now.price_minor / digits, currency: now.currency } : null;
-    offer.quantity = null; // Not read by the monitoring, so the old count would look freshly checked.
-    offer.state = now.state;
-    offer.checked_at = now.checked_at;
-  }
+  const news = takeFeed(items.map((i) => ({ ...i, id: String(i.id), title: { en: i.title, he: i.title }, product: null, supplier: null, unit: null, country: null, price: null })));
+  Object.assign(live, { connected: true, from: "local", worker: status.worker, trusted: status.worker === "running", sources: status.sources });
+  applyReadings(current);
   return news;
 }
 
-/** Follows the backend when this page is served by one. */
+async function refreshCloud(): Promise<FeedItem[]> {
+  const pass = await fetchLive();
+  if (!pass) return []; // Nothing published yet.
+  const news = takeFeed(pass.feed.map((i) => ({ ...i, summary: null, discovered_at: i.found_at, price: money(i.price_minor, i.currency) })));
+  const worker = pulse(pass);
+  Object.assign(live, {
+    connected: true, from: "cloud", worker, trusted: worker === "running", ranAt: pass.ran_at, everyMinutes: pass.every_minutes,
+    sources: pass.sources, channels: pass.channels, problems: pass.problems,
+    history: pass.history.map((h: CloudHistory): History => ({ ...h, points: h.points.map((p) => ({ at: p.at, state: p.state, price: money(p.price_minor, p.currency) })) })),
+  });
+  applyReadings(pass.offers);
+  return news;
+}
+
+const CLOUD_EVERY = 5 * 60_000;
+
+/** Follows a backend that serves this page, and otherwise what the scheduled job publishes. */
 export function connect(onChange: (news: FeedItem[]) => void): void {
-  if (location.hostname.endsWith(".github.io")) return;
-  const update = () => refresh().then(onChange);
-  update().then(
-    () => {
-      const stream = new EventSource("./api/stream");
-      stream.addEventListener("change", () => void update().catch(lost));
-      stream.addEventListener("open", () => !live.reachable && void update().catch(lost));
-      stream.addEventListener("error", lost);
-    },
-    () => undefined, // No backend here: the site shows its built-in research.
-  );
   function lost(): void {
-    if (!live.reachable) return;
-    live.reachable = false;
+    if (live.worker === "lost") return;
+    Object.assign(live, { worker: "lost", trusted: false });
     onChange([]);
   }
+  function followLocal(): void {
+    const update = () => void refreshLocal().then(onChange).catch(lost);
+    const stream = new EventSource("./api/stream");
+    stream.addEventListener("change", update);
+    stream.addEventListener("open", () => live.worker === "lost" && update());
+    stream.addEventListener("error", lost);
+  }
+  function followCloud(): void {
+    const update = () => {
+      if (document.visibilityState !== "visible") return;
+      // Offline or unreachable: what was read before stays, and its age says how old it is.
+      refreshCloud().then((news) => live.connected && onChange(news)).catch(() => {
+        if (live.connected && live.trusted && live.ranAt && pulse({ ran_at: live.ranAt, every_minutes: live.everyMinutes! }) !== "running") {
+          Object.assign(live, { worker: "late", trusted: false });
+          onChange([]);
+        }
+      });
+    };
+    update();
+    setInterval(update, CLOUD_EVERY);
+    document.addEventListener("visibilitychange", update);
+  }
+  if (location.hostname.endsWith(".github.io")) return followCloud();
+  refreshLocal().then((news) => { onChange(news); followLocal(); }, followCloud);
 }
