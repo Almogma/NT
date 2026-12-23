@@ -1,4 +1,4 @@
-import { AGENTS, REPORT_SECTIONS, agentHealth } from "../agent";
+import { HOT_TIERS, AGENTS, REPORT_SECTIONS, agentHealth } from "../agent";
 import { officialPrices } from "../msrp";
 import { heroScene, productArt } from "../art";
 import { eventRow, leadCard, productCard, storeCard } from "../cards";
@@ -149,7 +149,7 @@ export const command: View = {
       ...followed("supplier").map((id) => supplierById.get(id)).filter((s) => s !== undefined).map((s) => html`<a class="chip-link" href="#/suppliers?id=${s.id}">${flag(s.country)}<span>${s.name}</span></a>`),
     ];
     const ranking = research.opportunities;
-    const ranked = ranking?.items.filter((i) => i.tier === "hot" || i.tier === "good") ?? [];
+    const ranked = ranking?.items.filter((i) => i.tier === "interesting" || HOT_TIERS.includes(i.tier)) ?? [];
     const unverified = ranking?.items.filter((i) => i.tier === "needs_verification").length ?? 0;
     const report = research.reports?.reports[0];
     const reported = report ? REPORT_SECTIONS.filter((s) => report.counts[s] > 0) : [];

@@ -20,6 +20,16 @@ export interface Rule {
   min_premium_drop: number | null;
   /** Only suppliers that sell wholesale. */
   wholesale: boolean;
+  /** Only offers of these classes. For this and all below, what is not known does not pass. */
+  tiers: ("super_hot" | "hot" | "hot_forwarding")[];
+  min_credibility: number | null;
+  min_reviews: number | null;
+  /** Out of 5. */
+  min_rating: number | null;
+  min_quantity: number | null;
+  /** Only where direct shipping is confirmed. */
+  ships_to_israel: boolean;
+  paypal: boolean;
   /** The least urgent level that still passes: 1 for urgent only, 3 for everything. */
   priority: 1 | 2 | 3;
   /** Empty for every channel that is set up. */
@@ -61,6 +71,13 @@ export const newRule = (values: Partial<Rule> = {}): Rule => ({
   max_premium: null,
   min_premium_drop: null,
   wholesale: false,
+  tiers: [],
+  min_credibility: null,
+  min_reviews: null,
+  min_rating: null,
+  min_quantity: null,
+  ships_to_israel: false,
+  paypal: false,
   priority: 3,
   channels: [],
   ...values,
@@ -87,6 +104,14 @@ export function findMistakes({ version, language, quiet, rules }: NotifySettings
     const limit = rule.max_price;
     check(!limit || (limit.amount > 0 && /^[A-Z]{3}$/.test(limit.currency)), `${at}.max_price`);
     check(rule.max_premium == null || Number.isFinite(rule.max_premium), `${at}.max_premium`);
+    // A rule saved by an older version of this page lacks these.
+    const within = (value: number | null | undefined, least: number, most: number) => value == null || (value >= least && value <= most);
+    const count = (value: number | null | undefined, least: number, most = Infinity) => within(value, least, most) && (value == null || Number.isInteger(value));
+    check((rule.tiers ?? []).every((x) => ["super_hot", "hot", "hot_forwarding"].includes(x)), `${at}.tiers`);
+    check(count(rule.min_credibility, 0, 100), `${at}.min_credibility`);
+    check(count(rule.min_reviews, 1), `${at}.min_reviews`);
+    check(within(rule.min_rating, 1, 5), `${at}.min_rating`);
+    check(count(rule.min_quantity, 1), `${at}.min_quantity`);
     check(rule.min_premium_drop == null || rule.min_premium_drop > 0, `${at}.min_premium_drop`);
   });
   return wrong;

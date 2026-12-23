@@ -17,6 +17,10 @@ import {
   TOPICS,
   WORKERS,
   CAP_GATES,
+  CHECKS,
+  LIMITS,
+  REASONS,
+  upgradeOpportunities,
   FACTORS,
   REPORT_SECTIONS,
   TIERS,
@@ -24,7 +28,6 @@ import {
   agentHealth,
   fetchReport,
   fetchWeekly,
-  reasons,
   settingsProblems,
   settingsText,
   total,
@@ -41,7 +44,7 @@ import {
 } from "./agent";
 
 // The samples are checked against the backend's own models in backend/tests/test_daily.py.
-const { items } = opportunitiesSample as Opportunities;
+const { items } = opportunitiesSample as unknown as Opportunities;
 const settings = settingsFile as AgentSettings;
 
 describe("opportunities", () => {
@@ -50,6 +53,9 @@ describe("opportunities", () => {
     expect(items.flatMap((i) => i.gates).filter((g) => !gates.includes(g))).toEqual([]);
     expect(items.filter((i) => !STAGES.includes(i.stage) || i.flags.some((f) => !FLAGS.includes(f)))).toEqual([]);
     expect(items.filter((i) => !TIERS.includes(i.tier))).toEqual([]);
+    expect(items.flatMap((i) => i.reasons).filter((r) => !REASONS.includes(r.id))).toEqual([]);
+    expect(items.flatMap((i) => i.limits).filter((r) => !LIMITS.includes(r.id))).toEqual([]);
+    expect(items.map((i) => i.checks.map((c) => c.id))).toEqual(items.map(() => [...CHECKS]));
     expect(items.map((i) => i.factors.map((f) => f.id))).toEqual(items.map(() => [...FACTORS]));
   });
 
@@ -67,14 +73,20 @@ describe("opportunities", () => {
   it("follows other weights, and leaves out what is not known", () => {
     const none = Object.fromEntries(FACTORS.map((id) => [id, 0])) as AgentSettings["weights"];
     const factors = [
-      { id: "premium", weight: 25, earned: null },
-      { id: "israel", weight: 7, earned: 7 },
-      { id: "sealed_case", weight: 8, earned: 0 },
+      { id: "price", weight: 25, earned: null },
+      { id: "shipping", weight: 7, earned: 7 },
+      { id: "quantity", weight: 8, earned: 0 },
     ] as const;
-    expect(total([...factors], { ...none, premium: 50, israel: 30, sealed_case: 20 })).toEqual({ score: 60, coverage: 50 });
+    expect(total([...factors], { ...none, price: 50, shipping: 30, quantity: 20 })).toEqual({ score: 60, coverage: 50 });
     expect(total([...factors], none)).toEqual({ score: 0, coverage: 0 });
-    expect(reasons({ factors: [...factors] })).toEqual(["israel"]);
   });
+});
+
+it("reads a file from before the classes changed", () => {
+  const { checks, reasons, limits, prices, ...old } = items[0]!;
+  const file = { version: 1, generated_at: "2026-12-23T20:00:00Z", items: [{ ...old, tier: "watch", gates: ["supplier_unrated", "gone"] }] };
+  const [item] = upgradeOpportunities(file as unknown as Opportunities).items;
+  expect(item).toMatchObject({ tier: "standard", gates: ["supplier_unrated"], checks: [], factors: [], prices: { msrp: null } });
 });
 
 it("knows every agent, report section and changed field of the samples", () => {
@@ -118,9 +130,9 @@ it("accepts the settings in use and names what is wrong with others", () => {
   expect(JSON.parse(settingsText(settings))).toEqual(settingsFile);
   const wrong = structuredClone(settings);
   wrong.research.daily_at = "6:30";
-  wrong.weights.market = 101;
-  wrong.thresholds.good = 90;
+  wrong.weights.quantity = 101;
+  wrong.thresholds.interesting = 90;
   wrong.thresholds.hot = 80;
   wrong.keywords = [];
-  expect(settingsProblems(wrong)).toEqual(["research.daily_at", "weights.market", "thresholds.good", "keywords"]);
+  expect(settingsProblems(wrong)).toEqual(["research.daily_at", "weights.quantity", "thresholds.interesting", "keywords"]);
 });

@@ -1,11 +1,11 @@
-import { FACTORS, TIERS, VERIFY_GATES, reasons, type FactorId, type FactorScore, type GateId, type Opportunity, type Tier } from "../agent";
+import { FACTORS, TIERS, VERIFY_GATES, type FactorId, type FactorScore, type GateId, type HotCheck, type Opportunity, type Said, type Tier } from "../agent";
 import { productArt } from "../art";
 import { moveBadge, offerTitle, trustLink } from "../cards";
 import { credibilityOf } from "../credibility";
 import { offers, productById, supplierById } from "../data";
 import { formatDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
-import { formatNumber, list, t, tn } from "../i18n";
+import { formatNumber, list, t, term, tn } from "../i18n";
 import { icon } from "../icons";
 import { countryName, flag, kindInText, language, languageName, seal, state, yesNo } from "../labels";
 import { convert, formatAbout, formatPrice } from "../money";
@@ -28,29 +28,38 @@ const needsChecking = (gate: GateId): boolean => (VERIFY_GATES as readonly strin
 
 /** What is known behind one criterion, in a few words. */
 function known(item: Opportunity, id: FactorId): string {
-  const percent = (n: number) => `${formatNumber(Math.abs(Math.round(n)))}%`;
-  const gap = (n: number, of: "premium" | "market") => t(`opp.why.${of}.${n > 0 ? "above" : "below"}`, { n: percent(n) });
   switch (id) {
-    case "premium":
-      return item.premium === null ? "" : gap(item.premium, "premium");
-    case "market":
-      return item.market_gap === null ? "" : gap(item.market_gap, "market");
+    case "price": {
+      const said = [...item.reasons, ...item.limits].find((r) => /_(msrp|estimate)$/.test(r.id));
+      return said ? saidText(item.reasons.some((r) => r === said) ? "reason" : "limit", said) : "";
+    }
     case "credibility":
       return item.credibility === null ? "" : t("opp.why.credibility", { n: formatNumber(item.credibility) });
-    case "evidence":
-      return t(`seal.${item.status}`);
+    case "shipping":
+      return t(`ship.${item.ships_to_israel}`);
+    case "reviews":
+      return item.reviews ? t("opp.why.reviews", { n: formatNumber(item.reviews.rating), count: formatNumber(item.reviews.count) }) : "";
+    case "availability":
+      return t(`state.${item.state}`);
+    case "payment":
+      return item.paypal === null ? "" : `PayPal: ${t(item.paypal ? "yes" : "no")}`;
     case "quantity":
       return item.quantity === null ? "" : formatNumber(item.quantity);
-    case "israel":
-      return t(`ship.${item.ships_to_israel}`);
-    case "paypal":
-      return item.paypal === null ? "" : t(item.paypal ? "yes" : "no");
-    case "deadline":
-      return item.deadline ? formatDate(item.deadline) : "";
-    default:
-      return "";
   }
 }
+
+/** One reason or limitation in words. The deposit itself stands elsewhere on the card. */
+function saidText(group: "reason" | "limit", said: Said<string>): string {
+  const n = said.value === null ? "" : typeof said.value === "number" ? formatNumber(Math.round(said.value * 10) / 10) : formatDate(said.value);
+  return term(`opp.${group}`, said.id).replace("{n}", n);
+}
+const saidLine = (group: "reason" | "limit", said: Said<string>): Html => html`<li>${said.url ? outside(said.url, saidText(group, said)) : saidText(group, said)}</li>`;
+
+const VERDICT = { true: ["check", "opp.check.passed"], false: ["cross", "opp.check.failed"], null: ["question", "opp.check.open"] } as const;
+const checkLine = (check: HotCheck): Html => {
+  const [mark, words] = VERDICT[`${check.passed}`];
+  return html`<li>${icon(mark)}<span>${check.url ? outside(check.url, t(`opp.check.${check.id}`)) : t(`opp.check.${check.id}`)} <small>${t(words)}${check.at && `, ${formatStamp(check.at)}`}</small></span></li>`;
+};
 
 const factor = (item: Opportunity, f: FactorScore): Html => html`<li class="${f.earned === null && "unknown"}">
   <span>${t(`opp.factor.${f.id}`)}${known(item, f.id) && html`<small>${known(item, f.id)}</small>`}</span>
@@ -72,7 +81,6 @@ export function opportunityCard(item: Opportunity, now = today()): Html {
   const asked = price(item.price_minor, item.currency);
   const deposit = price(item.deposit_minor, item.deposit_currency);
   const about = asked && asked.currency !== displayCurrency() ? convert(asked, displayCurrency()) : null;
-  const why = reasons(item).map((id) => t(`opp.factor.${id}`));
   const checks = item.gates.filter(needsChecking);
   const caps = item.gates.filter((g) => !needsChecking(g));
   const listing = supplier && offers.find((o) => o.supplier === supplier.id && o.product === item.product && o.unit === item.unit);
@@ -89,11 +97,13 @@ export function opportunityCard(item: Opportunity, now = today()): Html {
         ${item.quantity !== null && html`<span class="tag">${tn("offer.listed", item.quantity)}</span>`}
         ${deposit && html`<span class="tag">${t("opp.deposit", { price: formatPrice(deposit) })}</span>`}</p>
       <ul class="signs">${sign("plane", t("card.israel"), shippingTone(item.ships_to_israel), t(`ship.${item.ships_to_israel}`))}${sign("card", t("card.paypal"), toneOf(item.paypal), `${t("supplier.paypal")}: ${yesNo(item.paypal)}`)}</ul>
-      ${why.length > 0 && html`<p class="why"><b>${t("opp.why")}</b> ${list(why)}</p>`}
+      ${item.reasons.length > 0 && html`<p class="why"><b>${t("opp.why")}</b></p><ul class="claims">${item.reasons.slice(0, 5).map((r) => saidLine("reason", r))}</ul>`}
+      ${item.limits.length > 0 && html`<p class="why"><b>${t("opp.limits")}</b></p><ul class="claims">${item.limits.map((r) => saidLine("limit", r))}</ul>`}
       ${checks.length > 0 && html`<div class="warn">${icon("question")}<ul>${checks.map((g) => html`<li>${t(`opp.gate.${g}`)}</li>`)}</ul></div>`}
       ${conflictBox(item)}
       <details class="card-details"><summary>${t("opp.breakdown")}</summary>
         <ul class="factors">${FACTORS.map((id) => item.factors.find((f) => f.id === id)).filter((f) => f !== undefined).map((f) => factor(item, f))}</ul>
+        ${item.checks.length > 0 && html`<h4>${t("opp.checks", { n: item.checks.filter((c) => c.passed).length, of: item.checks.length })}</h4><ul class="claims">${item.checks.map(checkLine)}</ul>`}
         ${caps.length > 0 && item.tier !== "expired" && html`<p class="fine">${t("opp.nothot")} ${list(caps.map((g) => t(`opp.gate.${g}`)))}</p>`}
         <p class="fine">${t("opp.breakdown.help")}</p>
         <p class="fine">${t("opp.found", { when: formatStamp(item.discovered_at) })}.${item.closed_at && ` ${t("opp.closed", { when: formatStamp(item.closed_at) })}.`}${item.reopened_at && ` ${t("opp.reopened", { when: formatStamp(item.reopened_at) })}.`}${item.changed_at && ` ${t("opp.changed", { when: formatStamp(item.changed_at) })}.`} ${t("opp.stage")}: ${t(`opp.stage.${item.stage}`)}.
@@ -122,7 +132,7 @@ const table = (items: Opportunity[]): Html => html`<div class="table-wrap" tabin
   })}</tbody></table></div>`;
 
 const VIEWS = {
-  verified: ["hot", "good", "watch"],
+  verified: ["super_hot", "hot", "hot_forwarding", "interesting", "standard"],
   check: ["needs_verification"],
   expired: ["expired"],
 } as const satisfies Record<string, readonly Tier[]>;

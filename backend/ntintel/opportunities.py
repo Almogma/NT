@@ -223,6 +223,13 @@ def _post_id(post: Post, product: str) -> str:
     return f"post:{post.id}" if len(post.products) == 1 else f"post:{post.id}/{product}"
 
 
+def _firmness(item: Opportunity) -> float:
+    """What sorts offers of one class: a high score of which little is known is not a high score."""
+    if item.tier != "needs_verification":
+        return item.score + item.coverage / 1000
+    return item.score * item.coverage / 100 + (100 if item.promising else 0)
+
+
 class Ranking:
     def __init__(
         self,
@@ -264,8 +271,10 @@ class Ranking:
         }
         for item in found:
             self._score(item, market, credible)
-        found.sort(key=lambda o: (TIERS.index(o.tier), -o.score, -o.coverage, o.id))
+        found.sort(key=lambda o: (TIERS.index(o.tier), -_firmness(o), o.id))
         blocked = Counter(g for o in found if o.tier not in (*HOT, "expired") for g in o.gates)
+        if self.settings.thresholds.estimate_allows != "interesting":
+            del blocked["msrp_estimated"]  # it only keeps an offer from being super hot
         return Opportunities(
             generated_at=self.now,
             counts={tier: sum(o.tier == tier for o in found) for tier in TIERS},
