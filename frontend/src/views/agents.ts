@@ -11,7 +11,7 @@ import { icon } from "../icons";
 import { countryName, languageName } from "../labels";
 import { changeLog } from "./changes";
 import { coverage } from "./coverage";
-import { opportunityName } from "./opportunities";
+import { opportunityName } from "./oppcard";
 import { needFreshness } from "../lifecycle";
 import { research } from "../research";
 import { load, save } from "../store";

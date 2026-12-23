@@ -1,0 +1,70 @@
+/** The hot section of the home page. When nothing earns the name, it says what is missing and what comes closest. */
+import { TIERS, type Opportunity } from "../agent";
+import { ago, formatStamp, today } from "../dates";
+import { fitsPrefs, generalPrefs, productsWithPrefs } from "../hotprefs";
+import { html, type Html } from "../html";
+import { formatNumber, t, term, tn, type CountKey } from "../i18n";
+import { icon, type Icon } from "../icons";
+import { live } from "../live";
+import { research } from "../research";
+import { onShelf, SHELVES, type Shelf } from "../shelves";
+import { empty, waiting } from "../view";
+import { rulesSet } from "./hotprefs";
+import { evidenceStrip, HOT, isHot, opportunityCard, opportunityHash, opportunityName, opportunityRow, passedCount, tierTag } from "./oppcard";
+
+export const SHELF_ICON: Record<Shelf, Icon> = { drops: "down", restocks: "box", cases: "layers", preorders: "clock", targets: "target", saved: "star", promising: "shield" };
+/** Always shown, also when empty. The rest appear when they hold something. */
+const FIXED: Shelf[] = ["drops", "restocks", "cases", "preorders"];
+
+const all = (query: string): string => `#/opportunities${query && `?${query}`}`;
+
+/** Says the monitoring is active only while its checks really arrive. */
+const monitoring = (): Html => live.trusted && live.ranAt !== null
+  ? html`<p class="live-line live-ok">${t("hot.live.on", { when: ago(live.ranAt) })}</p>`
+  : html`<p class="live-line live-bad">${live.ranAt ? t("hot.live.late", { when: ago(live.ranAt) }) : t("hot.live.off")}</p>`;
+
+const count = (n: number, tier: (typeof HOT)[number]): Html => html`<a class="hot-count tier-${tier} ${n > 0 && "on"}" href="${all(`tier=${tier}`)}"><strong>${formatNumber(n)}</strong><span>${t(`opp.tier.${tier}`)}</span></a>`;
+
+const shelf = (id: Shelf, items: Opportunity[]): Html => html`<section class="shelf ${!items.length && "shelf-empty"}">
+  <h3>${icon(SHELF_ICON[id])}<span>${t(`hot.shelf.${id}`)}</span><b class="tab-count">${formatNumber(items.length)}</b></h3>
+  ${items.length ? html`<ul class="rows">${items.slice(0, 3).map(opportunityRow)}</ul>${items.length > 3 && html`<a href="${all(`show=${id}${id === "promising" ? "&view=check" : ""}`)}">${t("filter.all")}</a>`}` : html`<p>${t(`hot.shelf.${id}.none`)}</p>`}
+</section>`;
+
+/** The offers that pass the most checks, whatever their score. */
+const nearest = (items: Opportunity[]): Opportunity[] =>
+  items.filter((i) => i.tier !== "expired" && !isHot(i) && i.checks.length > 0).toSorted((a, b) => passedCount(b) - passedCount(a) || b.score - a.score).slice(0, 3);
+
+function nothingHot(items: Opportunity[], hiddenByRules: number): Html {
+  const blockers = (research.opportunities!.blockers ?? []).slice(0, 4);
+  const most = blockers[0]?.count ?? 1;
+  const near = nearest(items);
+  return html`<div class="hot-none">
+    <div class="hot-none-text"><h3>${t("hot.none")}</h3><p>${t("hot.none.why")}</p>
+      ${hiddenByRules > 0 && html`<p><a href="${all("view=rules")}">${tn("hot.none.rules", hiddenByRules)}</a></p>`}
+      ${blockers.length > 0 && html`<h4>${t("hot.blockers")}</h4><ul class="blockers">${blockers.map((b) => html`<li><span>${term("hot.block", b.gate)}</span><b>${formatNumber(b.count)}</b><i aria-hidden="true"><i style="width:${Math.round((100 * b.count) / most)}%"></i></i></li>`)}</ul>`}</div>
+    ${near.length > 0 && html`<div><h4>${t("hot.near")}</h4><ul class="near">${near.map((i) => html`<li>
+      <p class="tags">${tierTag(i)}</p><a href="${opportunityHash(i)}"><b>${opportunityName(i)}</b></a><span class="muted">${i.supplier_name}</span>
+      ${evidenceStrip(i)}
+      <p class="fine">${t("hot.missing")} ${i.checks.filter((c) => c.passed !== true).slice(0, 3).map((c) => t(`hot.check.${c.id}`)).join(", ")}</p></li>`)}</ul></div>`}
+  </div>`;
+}
+
+export function hotZone(): Html {
+  const file = research.opportunities;
+  const rules = rulesSet(generalPrefs()) + productsWithPrefs().length;
+  const head = html`<div class="hot-head">
+    <div><h2 id="hot-title">${icon("flame")}${t("hot.title")}</h2><p>${t("hot.lead")}</p></div>
+    <div class="actions"><a class="button" href="${all("view=rules")}">${icon("sliders")}${t("hot.prefs")}${rules > 0 && html`<span class="tab-count">${formatNumber(rules)}</span>`}</a><a class="button primary" href="${all("")}">${t("hot.all")}</a></div>
+  </div>`;
+  const frame = (body: Html) => html`<section class="hot-zone" aria-labelledby="hot-title">${head}${body}</section>`;
+  if (!file) return frame(!research.loaded ? waiting(t("agent.loading"), 2) : empty(t(research.failed ? "agent.failed" : "opp.none.yet"), { text: t("nav.hunter"), hash: "#/hunter" }));
+  const earned = file.items.filter(isHot);
+  const mine = earned.filter(fitsPrefs).toSorted((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || b.score - a.score);
+  const [first, ...others] = mine;
+  const now = today();
+  const shelves = SHELVES.map((id) => [id, file.items.filter(onShelf[id])] as const).filter(([id, items]) => FIXED.includes(id) || items.length > 0);
+  return frame(html`
+    <div class="hot-bar"><div class="hot-counts">${HOT.map((tier) => count(mine.filter((i) => i.tier === tier).length, tier))}</div><div>${monitoring()}<p class="fine">${t("opp.updated", { when: formatStamp(file.generated_at) })}</p></div></div>
+    ${first ? html`<ul class="opportunities hot-grid">${opportunityCard(first, now, true)}${others.slice(0, 6).map((i) => opportunityCard(i, now))}</ul>${earned.length > mine.length && html`<p class="fine"><a href="${all("view=rules")}">${tn("hot.none.rules" satisfies CountKey, earned.length - mine.length)}</a></p>`}` : nothingHot(file.items, earned.length)}
+    <div class="shelves">${shelves.map(([id, items]) => shelf(id, items))}</div>`);
+}

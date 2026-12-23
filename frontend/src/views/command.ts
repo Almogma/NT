@@ -23,7 +23,7 @@ import { openSheet } from "../sheet";
 import { load, save } from "../store";
 import { listRow } from "./listrow";
 import { newsBlock } from "./news";
-import { opportunityCard } from "./opportunities";
+import { hotZone } from "./hotzone";
 import { kept, outside, rerender, section as plainSection, type View } from "../view";
 
 const byId = (id: string) => events.find((e) => e.id === id)!;
@@ -114,7 +114,7 @@ const stat = (label: string, value: Html | string, sub: string, hash: string): H
   html`<a class="stat" href="${hash}"><span>${label}</span><strong>${value}</strong><small>${sub}</small></a>`;
 
 /** The blocks a reader can switch off, in the order they appear. */
-const BLOCKS = { changes: "command.changes", top: "command.top", report: "command.report", best: "command.best", radar: "home.radar", dates: "command.dates", mine: "home.mine", lists: "lists.title", watch: "command.watch", monitoring: "command.monitoring", road: "command.road", products: "command.products", official: "command.official", social: "command.social" } as const satisfies Record<string, Key>;
+const BLOCKS = { top: "hot.title", changes: "command.changes", report: "command.report", best: "command.best", radar: "home.radar", dates: "command.dates", mine: "home.mine", lists: "lists.title", watch: "command.watch", monitoring: "command.monitoring", road: "command.road", products: "command.products", official: "command.official", social: "command.social" } as const satisfies Record<string, Key>;
 type Block = keyof typeof BLOCKS;
 const hidden = (): string[] => load("homeHidden", []);
 
@@ -148,9 +148,6 @@ export const command: View = {
       ...followed("product").map((id) => productById.get(id)).filter((p) => p !== undefined).map((p) => html`<a class="chip-link" href="#/products?id=${p.id}">${productArt(p)}<span>${p.code ?? p.name}<small>${languageName(p.language)}</small></span></a>`),
       ...followed("supplier").map((id) => supplierById.get(id)).filter((s) => s !== undefined).map((s) => html`<a class="chip-link" href="#/suppliers?id=${s.id}">${flag(s.country)}<span>${s.name}</span></a>`),
     ];
-    const ranking = research.opportunities;
-    const ranked = ranking?.items.filter((i) => i.tier === "hot" || i.tier === "good") ?? [];
-    const unverified = ranking?.items.filter((i) => i.tier === "needs_verification").length ?? 0;
     const report = research.reports?.reports[0];
     const reported = report ? REPORT_SECTIONS.filter((s) => report.counts[s] > 0) : [];
     const priced = products.filter((p) => officialPrices(p.id).some((r) => r.price)).length;
@@ -174,6 +171,7 @@ export const command: View = {
         <div class="hero-art" aria-hidden="true">${productArt(main, "booster_box")}${productArt(main)}</div>
       </section>
       ${nextStep(now)}
+      ${!hidden().includes("top") && hotZone()}
 
       <h2 class="group-title">${t("home.today")}</h2>
       <div class="tiles">
@@ -183,9 +181,6 @@ export const command: View = {
         ${tile("box", t("home.restocks"), got((n) => n.topic === "stock"), "#/changes?since=1&topic=stock")}
         ${tile("clock", t("home.deadlines"), closing, "#/calendar?view=list")}
       </div>
-
-      ${ranking && section("top", t("command.top"), html`${ranked.length ? html`<ul class="opportunities row-scroll">${ranked.slice(0, 6).map((i) => opportunityCard(i, now))}</ul>` : html`<p class="quiet">${t("command.top.none")}</p>`}
-        ${unverified > 0 && html`<p><a href="#/opportunities?view=check">${tn("command.top.waiting", unverified)}</a></p>`}`, { text: t("nav.opportunities"), hash: "#/opportunities" }, "open-block")}
 
       ${section("best", t("command.best"), html`<ul class="leads row-scroll">${leads.slice(0, 8).map((l) => leadCard(l))}</ul>
         <p class="fine">${t("command.best.fine")} ${!rates() && `${t("price.norates")}.`}</p>`, { text: t("command.best.all"), hash: "#/hunter" }, "open-block")}

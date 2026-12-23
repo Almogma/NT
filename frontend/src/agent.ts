@@ -36,7 +36,7 @@ export const VERIFY_GATES = [
 export const CAP_GATES = ["no_price", "price_unmeasured", "not_orderable", "low_coverage"] as const;
 export type GateId = (typeof VERIFY_GATES)[number] | (typeof CAP_GATES)[number];
 
-export const TIERS = ["hot", "good", "watch", "needs_verification", "expired"] as const;
+export const TIERS = ["super_hot", "hot", "hot_forwarding", "interesting", "standard", "needs_verification", "expired"] as const;
 export type Tier = (typeof TIERS)[number];
 
 /** Where an opportunity is in its life. Nothing is deleted: a closed one ends up archived, and may come back. */
@@ -46,6 +46,28 @@ export type Stage = (typeof STAGES)[number];
 export const FLAGS = ["restocked", "updated", "unreachable", "stale", "conflicting"] as const;
 export type Flag = (typeof FLAGS)[number];
 
+/** What every hot offer must pass, whatever its score. Null when it is not known. */
+export const CHECKS = ["supplier", "credibility", "reviews", "listing", "availability", "price", "msrp", "attractive", "israel", "risk", "recent"] as const;
+export type CheckId = (typeof CHECKS)[number];
+export interface Check {
+  id: CheckId;
+  passed: boolean | null;
+  url: string | null;
+  at: string | null;
+}
+export interface Point {
+  id: string;
+  value: number | string | null;
+  url: string | null;
+}
+export interface Prices {
+  msrp: { minor: number; currency: string; kind: "official" | "calculated" | "estimated"; url: string | null } | null;
+  multiplier: number | null;
+  previous: { minor: number; at: string; percent: number } | null;
+  lowest_minor: number | null;
+  comparable: { count: number; lowest_ils: number; median_ils: number; gap: number } | null;
+  landed: { goods_ils: number; shipping_ils: number | null; unknown: string[] } | null;
+}
 export interface FactorScore {
   id: FactorId;
   weight: number;
@@ -102,12 +124,24 @@ export interface Opportunity {
   tier: Tier;
   factors: FactorScore[];
   gates: GateId[];
+  checks: Check[];
+  prices: Prices;
+  reviews: { rating: number; count: number; url: string } | null;
+  route: "direct" | "us_forwarding" | "none" | "unknown";
+  reasons: Point[];
+  limits: Point[];
+  tier_changed: { at: string; before: Tier; after: Tier; because: string[] } | null;
+  /** A price that looks good from a seller who still has to be verified. */
+  promising: boolean;
 }
 export interface Opportunities {
   version: 1;
   generated_at: string;
   /** Hot first, expired last, the higher score first within each. */
   items: Opportunity[];
+  counts?: Partial<Record<Tier, number>>;
+  /** What keeps offers from being hot, the most common first. */
+  blockers?: { gate: string; count: number }[];
 }
 
 export const AGENTS = ["monitor", "research"] as const;

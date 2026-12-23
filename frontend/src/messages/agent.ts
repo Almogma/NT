@@ -7,7 +7,11 @@ export const agent = {
   "opp.tab.verified": ["Verified enough", "מאומתות מספיק"],
   "opp.tab.check": ["Needs verification", "דורש אימות"],
   "opp.tab.expired": ["Expired", "הסתיימו"],
+  "opp.tier.super_hot": ["Super Hot", "סופר חמה"],
   "opp.tier.hot": ["Hot", "חמה"],
+  "opp.tier.hot_forwarding": ["Hot, US forwarding", "חמה, דרך ארה״ב"],
+  "opp.tier.interesting": ["Interesting", "מעניינת"],
+  "opp.tier.standard": ["Standard", "רגילה"],
   "opp.tier.good": ["Good", "טובה"],
   "opp.tier.watch": ["Worth watching", "שווה מעקב"],
   "opp.tier.needs_verification": ["Needs verification", "דורש אימות"],
@@ -282,10 +286,5 @@ export const agent = {
   "agent.apply.open": ["Open the file on GitHub", "פתיחת הקובץ ב-GitHub"],
   "agent.apply.discard": ["Discard my changes", "ביטול השינויים שלי"],
 
-  "command.top": ["Best verified opportunities", "ההזדמנויות המאומתות הטובות ביותר"],
-  "command.top.none": ["No open offer is verified well enough yet.", "עדיין אין הצעה פתוחה שמאומתת מספיק."],
-  "command.top.waiting.one": ["{n} lead is waiting for verification", "ממצא אחד מחכה לאימות"],
-  "command.top.waiting.two": ["{n} leads are waiting for verification", "שני ממצאים מחכים לאימות"],
-  "command.top.waiting.other": ["{n} leads are waiting for verification", "{n} ממצאים מחכים לאימות"],
   "command.report": ["Latest daily report", "הדוח היומי האחרון"],
 } as const satisfies Record<string, readonly [string, string]>;
