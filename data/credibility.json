@@ -3752,5 +3752,112 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "masterpacks",
+  "checked_at": "2026-12-23T20:59:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.deco.proteste.pt/reclamar/todas-as-reclamacoes/v-C3-A1rias-encomendas-masterpacks-/129d46007a06761f2b",
+    "checked_at": "2026-12-23T20:59:00Z",
+    "kind": "third_party_report",
+    "text": "One public complaint from September 2026 claims that three paid One Piece pre-orders, 24 boxes in all, did not arrive on time. It is marked as resolved. The page does not say how.",
+    "text_he": "תלונה פומבית אחת מספטמבר 2026 טוענת ששלוש הזמנות מוקדמות ששולמו של One Piece, 24 קופסאות בסך הכול, לא הגיעו בזמן. היא מסומנת כפתורה. הדף לא מציין איך.",
+    "quote": null,
+    "topic": "fulfilment",
+    "direction": "against"
+   },
+   {
+    "url": "https://masterpacks.pt/pt/produto/trading-card-games/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-bandai-3050",
+    "checked_at": "2026-12-23T20:59:00Z",
+    "kind": "supplier_document",
+    "text": "The store names the company behind it and its VAT number.",
+    "text_he": "החנות מציינת את החברה שמאחוריה ואת מספר המע\"מ שלה.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "the-one-piece-vault",
+  "checked_at": "2026-12-23T20:59:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/theonepiecevault.com",
+    "rating": 3.7,
+    "scale": 5,
+    "count": 1,
+    "recent_count": 1,
+    "one_star_percent": 0,
+    "invited": false,
+    "as_of": "2026-10-03T01:44:00Z",
+    "checked_at": "2026-12-23T20:59:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2026-07",
+      "text": "One buyer says the order arrived within a week, well packed.",
+      "text_he": "קונה אחד מספר שההזמנה הגיעה תוך שבוע, ארוזה היטב."
+     }
+    ],
+    "caution": {
+     "en": "A single review. It cannot show a pattern.",
+     "he": "ביקורת אחת בלבד. היא לא יכולה להראות דפוס."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "ronin-tcg",
+  "checked_at": "2026-12-23T20:59:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/ronintcg.it",
+    "rating": 4.1,
+    "scale": 5,
+    "count": 5,
+    "recent_count": 1,
+    "one_star_percent": 0,
+    "invited": false,
+    "as_of": "2026-12-23T20:59:00Z",
+    "checked_at": "2026-12-23T20:59:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-03",
+      "text": "Buyers mention fast shipping.",
+      "text_he": "קונים מציינים משלוח מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "latest": null,
+      "text": "Buyers mention careful packing.",
+      "text_he": "קונים מציינים אריזה מוקפדת."
+     }
+    ],
+    "caution": {
+     "en": "Only five reviews, one of them from the last year.",
+     "he": "חמש ביקורות בלבד, אחת מהן מהשנה האחרונה."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
  }
 ]
