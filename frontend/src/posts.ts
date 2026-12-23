@@ -7,6 +7,7 @@ import { platformIcon } from "./icons";
 import { kindInText, language, seal } from "./labels";
 import { convert, formatAbout, formatPrice } from "./money";
 import { displayCurrency } from "./offers";
+import { postPremiums } from "./premiums";
 import { channels, type Post } from "./social";
 import { sourceLink } from "./view";
 
@@ -30,6 +31,7 @@ export function postCard(p: Post): Html {
     <p class="post-text">${pick(p.summary)}</p>
     ${(p.price || p.deposit || p.deadline) && html`<p class="tags">
       ${p.price && html`<span class="tag strong">${p.unit && `${kindInText(p.unit)}: `}${priceText(p.price)}</span>`}
+      ${postPremiums(p, channel?.country ?? null)}
       ${p.deposit && html`<span class="tag">${t("post.deposit", { price: formatPrice(p.deposit) })}</span>`}
       ${p.deadline && html`<span class="tag ${!isClosed(p) && "urgent"}">${t(isClosed(p) ? "post.closed" : "post.deadline", { date: formatDate(p.deadline) })}</span>`}
     </p>`}

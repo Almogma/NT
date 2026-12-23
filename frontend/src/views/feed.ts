@@ -5,6 +5,7 @@ import { formatNumber, own, pick, t, term } from "../i18n";
 import { platformIcon } from "../icons";
 import { countryName, countryWords, flag, language, languageName, seal } from "../labels";
 import { live, liveSummary, type FeedItem } from "../live";
+import { itemPremium } from "../premiums";
 import { postCard } from "../posts";
 import { channels, posts, type Channel, type Post } from "../social";
 import { empty, followButton, header, link, outside, select, sourceLink, tabs, type View } from "../view";
@@ -31,6 +32,7 @@ function postMatches(p: Post, kind: string): boolean {
 const reading = (item: FeedItem): Html => html`<li class="post reading ${item.priority === 1 && "urgent-post"}">
   <div class="post-head"><span class="post-channel">${platformIcon("rss")}<b>${term("item", item.kind)}</b></span>${item.language && language(item.language)} ${seal(item.status)}</div>
   <h2>${outside(item.url, pick(item.title))}</h2>
+  ${itemPremium(item)}
   ${item.summary && html`<blockquote dir="auto">${item.summary}</blockquote>`}
   <p class="post-foot"><time class="muted" datetime="${item.discovered_at}">${formatStamp(item.discovered_at)}</time></p>
 </li>`;

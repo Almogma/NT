@@ -22,6 +22,7 @@ export const command = {
   "command.stat.best.none": ["No price to compare", "אין מחיר להשוואה"],
   "command.stat.suppliers": ["Stores and suppliers", "חנויות וספקים"],
   "command.stat.suppliers.sub": ["{n} list Naruto", "{n} מציגים נארוטו"],
+  "command.stat.msrp.sub": ["published, of {total} products", "פורסמו, מתוך {total} מוצרים"],
   "command.stat.israel": ["Ship to Israel", "שולחים לישראל"],
   "command.stat.israel.sub": ["{n} more through a warehouse", "עוד {n} דרך מחסן שילוח"],
   "command.stat.deals": ["Your open deals", "העסקאות הפתוחות שלך"],

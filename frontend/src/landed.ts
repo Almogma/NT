@@ -6,6 +6,8 @@ export interface Line {
   label: string;
   quantity: number;
   price: Money;
+  /** The listing it came from, so the price can be measured against the official one. */
+  offer?: string;
 }
 
 /** A null means "not known yet". It is reported as missing and never counted as zero. */

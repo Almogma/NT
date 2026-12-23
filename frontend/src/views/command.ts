@@ -1,3 +1,4 @@
+import { officialPrices } from "../msrp";
 import { previousVisit, sinceLastVisit } from "../activity";
 import { heroScene, productArt } from "../art";
 import { changeRow, eventRow, leadCard, offerTitle } from "../cards";
@@ -110,6 +111,7 @@ export const command: View = {
       ...followed("product").map((id) => productById.get(id)).filter((p) => p !== undefined).map((p) => html`<a class="chip-link" href="#/products?id=${p.id}">${productArt(p)}<span>${p.code ?? p.name}<small>${languageName(p.language)}</small></span></a>`),
       ...followed("supplier").map((id) => supplierById.get(id)).filter((s) => s !== undefined).map((s) => html`<a class="chip-link" href="#/suppliers?id=${s.id}">${flag(s.country)}<span>${s.name}</span></a>`),
     ];
+    const priced = products.filter((p) => officialPrices(p.id).some((r) => r.price)).length;
     const first = products.filter((p) => p.language === "en" && p.release_date !== null).toSorted((a, b) => a.release_date!.localeCompare(b.release_date!));
 
     return html`
@@ -127,6 +129,7 @@ export const command: View = {
         ${stat(t("command.stat.best"), best ? formatAbout(best.perBox!, currency) : "–", best ? best.supplier.name : rates() ? t("command.stat.best.none") : t("price.norates"), "#/prices?only=open")}
         ${stat(t("command.stat.suppliers"), formatNumber(suppliers.length), t("command.stat.suppliers.sub", { n: suppliers.filter((s) => s.naruto_listed).length }), "#/suppliers")}
         ${stat(t("command.stat.israel"), formatNumber(toIsrael), t("command.stat.israel.sub", { n: forwarded }), "#/suppliers?israel=1")}
+        ${stat(t("msrp.official.title"), formatNumber(priced), t("command.stat.msrp.sub", { total: products.length }), "#/prices?tab=official")}
         ${openDeals.length > 0 && stat(t("command.stat.deals"), formatNumber(openDeals.length), t("command.stat.deals.sub", { n: allocated }), "#/crm")}
       </div>
 
@@ -159,7 +162,7 @@ export const command: View = {
 
       ${section(
         t("command.products"),
-        html`<div class="shelf">${first.map((p) => html`<a class="shelf-item" href="#/products?id=${p.id}">${productArt(p)}<b>${p.code ?? term("kind", p.kind)}</b><span>${p.name}</span><small>${formatDate(p.release_date!)}</small></a>`)}</div>
+        html`<div class="shelf">${first.map((p) => html`<a class="shelf-item" href="#/products?id=${p.id}">${productArt(p)}<b>${p.code ?? term("kind", p.kind)}</b><span><bdi>${p.name}</bdi></span><small>${formatDate(p.release_date!)}</small></a>`)}</div>
           <p class="fine">${t("art.note")}</p>`,
         { text: t("command.products.all"), hash: "#/products" },
       )}

@@ -1,6 +1,6 @@
 import { landedUnit } from "../assumptions";
 import { offerTitle } from "../cards";
-import { bars, priceLine } from "../charts";
+import { bars, stepLine } from "../charts";
 import { offers, products, supplierById, productById, type Language } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
@@ -9,7 +9,10 @@ import { age, countryName, flag, language, languageName, state } from "../labels
 import { live } from "../live";
 import { formatAbout, formatMoney, formatPrice, rates } from "../money";
 import { byPrice, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
+import { homeRegion, premiumHistory, reference, regionOf } from "../msrp";
+import { measure, offerPremium, officialTable, premiumBadge, known } from "../premiums";
 import { empty, header, link, outside, section, select, tabs, type View } from "../view";
+import { against, againstFilters, percent } from "./against";
 
 const isBoxed = (unit: string): boolean => unit === "booster_box" || unit === "booster_case";
 const packs = (l: Lead): number | null => l.product.units.find((u) => u.kind === "booster_box" && u.contains === "booster_pack")?.quantity ?? null;
@@ -32,7 +35,7 @@ function chart(leads: Lead[], label: string): Html {
 function table(rows: Lead[]): Html {
   const currency = displayCurrency();
   return html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("prices.table")}"><table class="price-table">
-    <thead><tr><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("hunter.state")}</th><th class="num">${t("hunter.price")}</th><th class="num">${t("prices.perbox", { currency })}</th><th class="num">${t("prices.perpack")}</th><th class="num">${t("hunter.landed")}</th><th>${t("hunter.checked")}</th><th><span class="sr">${t("nav.calculator")}</span></th></tr></thead>
+    <thead><tr><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("hunter.state")}</th><th class="num">${t("hunter.price")}</th><th class="num">${t("prices.perbox", { currency })}</th><th class="num">${t("prices.perpack")}</th><th>${t("msrp.official")}</th><th class="num">${t("hunter.landed")}</th><th>${t("hunter.checked")}</th><th><span class="sr">${t("nav.calculator")}</span></th></tr></thead>
     <tbody>${rows.map((l) => {
       const { offer: o, product: p, supplier: s, perBox } = l;
       const each = packs(l);
@@ -44,6 +47,7 @@ function table(rows: Lead[]): Html {
         <td class="num" data-label="${t("hunter.price")}">${o.price ? formatPrice(o.price) : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
         <td class="num" data-label="${t("hunter.perbox")}">${perBox !== null ? formatMoney(perBox, currency) : o.price && isBoxed(o.unit) && html`<span class="muted">${t("prices.norate")}</span>`}</td>
         <td class="num" data-label="${t("prices.perpack")}">${perBox !== null && each && formatMoney(perBox / each, currency)}</td>
+        <td data-label="${t("msrp.official")}">${o.price && premiumBadge(offerPremium(o))}</td>
         <td class="num" data-label="${t("hunter.landed")}">${cost && formatAbout(cost.total, "ILS")}</td>
         <td class="checked">${formatStamp(o.checked_at)} ${age(o.checked_at)}</td>
         <td>${o.price && html`<a class="button small" href="#/calculator?add=${offerKey(o)}">${t("do.calculate")}</a>`}</td>
@@ -72,17 +76,35 @@ function countries(rows: Lead[]): Html {
 function history(product: string): Html {
   const listed = live.history.filter((h) => (!product || h.product === product) && h.points.some((p) => p.price !== null));
   if (!listed.length) return empty(t("prices.history.none"), { text: t("nav.sources"), hash: "#/sources" }, "trend");
-  return html`${listed.map((h) => {
+  return html`<p class="muted">${t("msrp.asking")}</p>${listed.map((h) => {
     const p = productById.get(h.product);
     const s = supplierById.get(h.supplier);
     if (!p || !s) return null;
     // A shop that switches currency starts a new line, since the amounts cannot be joined.
     const currency = h.points.findLast((x) => x.price !== null)!.price!.currency;
-    const points = h.points.filter((x) => x.price?.currency === currency).map((x) => ({ at: x.at, state: x.state, price: x.price!.amount }));
+    const points = h.points.filter((x) => x.price?.currency === currency);
+    const last = points.at(-1)!.price!;
+    const now = measure({ product: p.id, unit: h.unit, price: last, country: s.country });
+    const official = known(now) ? now.reference : reference(p, h.unit, p.language === "ja" || !s.country ? homeRegion(p.language) : regionOf(s.country));
+    const minor = currency === "JPY" || currency === "KRW" ? 1 : 100;
+    const over = premiumHistory(points.map((x) => ({ at: x.at, price_minor: Math.round(x.price!.amount * minor), currency })), official, { currency });
     const name = `${offerTitle(p, h.unit)}, ${s.name}`;
-    return section(name, html`<p class="tags">${flag(s.country)} ${language(p.language)}</p>
-      ${points.length > 1 ? priceLine(points, currency, name) : html`<p class="quiet">${t("prices.history.one", { price: formatMoney(points[0]!.price, currency), date: formatDate(points[0]!.at) })}</p>`}
-      <details><summary>${t("prices.history.table")}</summary><table><tbody>${points.toReversed().map((x) => html`<tr><td>${formatStamp(x.at)}</td><td class="num">${formatMoney(x.price, currency)}</td><td>${state(x.state)}</td></tr>`)}</tbody></table></details>`, null, "history");
+    const readings = over.points.flatMap((x) => (x.amount === null ? [] : [{ at: x.at, value: x.amount }]));
+    const percents = over.points.flatMap((x) => (x.percent === null ? [] : [{ at: x.at, value: x.percent }]));
+    const show = (value: number) => formatMoney(value, currency);
+    return section(name, html`<p class="tags">${flag(s.country)} ${language(p.language)} ${premiumBadge(now)}</p>
+      ${readings.length > 1
+        ? html`${stepLine(readings, show, name, over.msrp === null ? null : { value: over.msrp, label: t("msrp.line", { price: show(over.msrp) }) })}
+            ${percents.length > 1 && html`<h3>${t("msrp.history.percent")}</h3>${stepLine(percents, (v) => `${v > 0 ? "+" : ""}${Math.round(v)}%`, t("msrp.history.percent"), { value: 0, label: t("msrp.at") })}`}
+            <dl class="facts big">
+              <div><dt>${t("msrp.lowest")}</dt><dd>${show(over.lowest!)}</dd></div>
+              <div><dt>${t("msrp.average")}</dt><dd>${show(over.average!)}</dd></div>
+              <div><dt>${t("msrp.highest")}</dt><dd>${show(over.highest!)}</dd></div>
+              ${over.average_percent !== null && html`<div><dt>${t("msrp.average.premium")}</dt><dd>${percent(over.average_percent)}</dd></div>`}
+            </dl>`
+        : html`<p class="quiet">${t("prices.history.one", { price: show(readings[0]!.value), date: formatDate(readings[0]!.at) })}</p>`}
+      ${over.msrp === null && html`<p class="fine">${t("msrp.history.none")}</p>`}
+      <details><summary>${t("prices.history.table")}</summary><table><tbody>${points.toReversed().map((x) => html`<tr><td>${formatStamp(x.at)}</td><td class="num">${formatPrice(x.price!)}</td><td>${state(x.state)}</td></tr>`)}</tbody></table></details>`, null, "history");
   })}`;
 }
 
@@ -102,15 +124,20 @@ export const pricesView: View = {
     const view = (value: string, text: string) => ({ text, hash: link("prices", params, { tab: value }), on: tab === value });
     return html`
       ${header(t("nav.prices"), t("prices.lead"))}
-      ${tabs(t("prices.tabs"), [view("", t("prices.tab.all")), view("countries", t("prices.tab.countries")), view("editions", t("prices.tab.editions")), view("history", t("prices.tab.history"))])}
+      ${tabs(t("prices.tabs"), [view("", t("prices.tab.all")), view("countries", t("prices.tab.countries")), view("editions", t("prices.tab.editions")), view("msrp", t("msrp.tab")), view("official", t("msrp.tab.official")), view("history", t("prices.tab.history"))])}
       <form class="filters" data-filters>
         <input type="hidden" name="tab" value="${tab}" />
-        ${tab !== "editions" && select(t("filter.product"), "product", [["", t("filter.all")], ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
-        ${tab !== "history" && select(t("filter.show"), "only", [["", t("prices.only.all")], ["open", t("prices.only.open")]], params)}
-        <output>${tab !== "history" && tn("prices.count", rows.length)}</output>
+        ${tab !== "editions" && tab !== "official" && select(t("filter.product"), "product", [["", t("filter.all")], ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
+        ${tab !== "history" && tab !== "official" && select(t("filter.show"), "only", [["", t("prices.only.all")], ["open", t("prices.only.open")]], params)}
+        ${tab === "msrp" && againstFilters(params)}
+        <output>${tab !== "history" && tab !== "official" && tab !== "msrp" && tn("prices.count", rows.length)}</output>
       </form>
       ${tab === "history"
         ? history(product)
+        : tab === "msrp"
+          ? against(rows, params)
+        : tab === "official"
+          ? html`<p class="muted">${t("msrp.official.lead")}</p>${officialTable(products)}`
         : tab === "countries"
           ? countries(rows)
           : tab === "editions"

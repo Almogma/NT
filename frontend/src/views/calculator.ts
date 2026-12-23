@@ -9,6 +9,7 @@ import { languageName } from "../labels";
 import { disputeWindow, landedCost, paymentPlan, type Line, type Part } from "../landed";
 import { convert, CURRENCIES, formatMoney, formatPrice, overrides, rates, refreshRates, setOverride } from "../money";
 import { offerKey } from "../offers";
+import { measure, asOfferLike, premiumBadge, premiumDetails } from "../premiums";
 import { load, save } from "../store";
 import { download, header, kept, options, outside, params as current, rerender, toast, toCsv, type View } from "../view";
 
@@ -18,10 +19,20 @@ const parts = (missing: Part[]): string => list(missing.map((m) => t(`cost.${m}`
 
 function lineFromOffer(offer: Offer | undefined): Line | null {
   if (!offer?.price) return null;
-  return { label: `${offerTitle(productById.get(offer.product)!, offer.unit)}, ${supplierById.get(offer.supplier)!.name}`, quantity: 1, price: offer.price };
+  return { label: `${offerTitle(productById.get(offer.product)!, offer.unit)}, ${supplierById.get(offer.supplier)!.name}`, quantity: 1, price: offer.price, offer: offerKey(offer) };
 }
 
 const currencyOptions = (selected: string) => options(CURRENCIES.map((c): [string, string] => [c, c]), selected);
+
+/** Each listed item against its official price, at the price entered above. */
+function against(): Html | null {
+  const rows = draft.lines.flatMap((line) => {
+    const offer = offers.find((o) => offerKey(o) === line.offer);
+    return offer ? [{ line, result: measure({ ...asOfferLike(offer), price: line.price }) }] : [];
+  });
+  if (!rows.length) return null;
+  return html`<h3>${t("msrp.tab")}</h3><ul class="plain">${rows.map(({ line, result: p }) => html`<li>${line.label} ${premiumBadge(p)} ${premiumDetails(p)}</li>`)}</ul>`;
+}
 
 function result(): Html {
   if (!draft.lines.length) return html`<p class="quiet">${t("calc.empty")}</p>`;
@@ -53,6 +64,7 @@ function result(): Html {
       </tbody>
     </table>
     <p class="fine">${t("calc.original", { amounts: byCurrency.join(" + ") })}</p>
+    ${against()}
     ${plan && html`<table class="result plan"><caption>${t("calc.deposit")}</caption><tbody>${line(t("calc.deposit.now"), plan.deposit)}${line(t("calc.deposit.later"), plan.balance)}${line(t("calc.deposit.worst", { n: draft.rateShiftPercent }), plan.worst)}</tbody></table>`}
     ${cost.missing.length > 0 && html`<p class="warn">${t("calc.missing", { parts: parts(cost.missing) })}</p>`}
   `;

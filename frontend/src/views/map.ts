@@ -8,7 +8,8 @@ import { html, type Html } from "../html";
 import { formatNumber, list, own, t, tn } from "../i18n";
 import { countryName, flag } from "../labels";
 import { formatAbout } from "../money";
-import { displayCurrency, isOpen, toLead } from "../offers";
+import { displayCurrency, isOpen, toLead, type Lead } from "../offers";
+import { known, offerPremium, premiumBadge } from "../premiums";
 import { empty, header, link, outside, section, sourceLink, tabs, type View } from "../view";
 import { reachesIsrael } from "./suppliers";
 
@@ -48,6 +49,12 @@ function worldMap(counts: Map<string, number>, selected: string, tab: string): H
   </svg></div>`;
 }
 
+/** The lowest premium in a country, or why none can be measured. */
+function bestOf(leads: Lead[]): ReturnType<typeof offerPremium> | null {
+  const all = leads.filter((l) => l.offer.price).map((l) => offerPremium(l.offer));
+  return all.filter(known).toSorted((a, b) => a.percent - b.percent)[0] ?? all[0] ?? null;
+}
+
 function stores(params: URLSearchParams): Html {
   const country = params.get("country") ?? "";
   const groups = Map.groupBy(suppliers.filter((s) => s.country), (s) => s.country!);
@@ -58,15 +65,15 @@ function stores(params: URLSearchParams): Html {
   const rows = [...groups].map(([code, group]) => {
     const leads = offers.filter((o) => group.some((s) => s.id === o.supplier)).map((o) => toLead(o));
     const boxes = leads.map((l) => l.perBox).filter((x) => x !== null);
-    return { code, stores: group.length, naruto: group.filter((s) => s.naruto_listed).length, israel: group.filter(reachesIsrael).length, open: leads.filter((l) => isOpen(l.offer)).length, best: boxes.length ? Math.min(...boxes) : null };
+    return { code, stores: group.length, naruto: group.filter((s) => s.naruto_listed).length, israel: group.filter(reachesIsrael).length, open: leads.filter((l) => isOpen(l.offer)).length, best: boxes.length ? Math.min(...boxes) : null, premium: bestOf(leads) };
   }).toSorted((a, b) => (a.best ?? Infinity) - (b.best ?? Infinity) || b.stores - a.stores);
   return html`
     ${worldMap(counts, country, "")}
     <p class="fine">${t("map.help")} ${nowhere.length > 0 && t("map.unplaced", { names: list(nowhere.map((s) => s.name)) })}</p>
     ${here.length > 0 && section(`${countryName(country)}: ${tn("map.stores", here.length)}`, html`<ul class="suppliers">${here.map((s) => html`<li class="supplier status-edge-${s.status}">${supplierHead(s)}</li>`)}</ul>`, { text: t("nav.suppliers"), hash: `#/suppliers?country=${country}` })}
     ${section(t("map.table"), html`<div class="table-wrap"><table>
-      <thead><tr><th>${t("filter.country")}</th><th class="num">${t("prices.cheapest")}</th><th class="num">${t("map.col.open")}</th><th class="num">${t("map.col.stores")}</th><th class="num">${t("map.col.naruto")}</th><th class="num">${t("map.col.israel")}</th></tr></thead>
-      <tbody>${rows.map((r) => html`<tr class="${r.code === country && "on"}"><td>${flag(r.code)} <a href="${link("map", params, { country: r.code })}">${countryName(r.code)}</a></td><td class="num">${r.best === null ? html`<span class="muted">–</span>` : formatAbout(r.best, currency)}</td>${[r.open, r.stores, r.naruto, r.israel].map((n) => html`<td class="num">${formatNumber(n)}</td>`)}</tr>`)}</tbody>
+      <thead><tr><th>${t("filter.country")}</th><th class="num">${t("prices.cheapest")}</th><th>${t("msrp.official")}</th><th class="num">${t("map.col.open")}</th><th class="num">${t("map.col.stores")}</th><th class="num">${t("map.col.naruto")}</th><th class="num">${t("map.col.israel")}</th></tr></thead>
+      <tbody>${rows.map((r) => html`<tr class="${r.code === country && "on"}"><td>${flag(r.code)} <a href="${link("map", params, { country: r.code })}">${countryName(r.code)}</a></td><td class="num">${r.best === null ? html`<span class="muted">–</span>` : formatAbout(r.best, currency)}</td><td>${r.premium && premiumBadge(r.premium)}</td>${[r.open, r.stores, r.naruto, r.israel].map((n) => html`<td class="num">${formatNumber(n)}</td>`)}</tr>`)}</tbody>
     </table></div>`)}`;
 }
 
