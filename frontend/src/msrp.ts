@@ -224,6 +224,11 @@ export interface MsrpStep {
   reference: Reference;
 }
 
+/** When Bandai first gave a price in a region, as far as anyone knows. */
+export const officialSince = (product: Product, region: Region, records = msrpRecords): string | null =>
+  officialPrices(product.id, records).filter((r) => r.region === region).flatMap((r) => [...r.history.map((h) => h.seen_at), began(r)]).filter((at) => at !== null)
+    .toSorted((a, b) => Date.parse(a) - Date.parse(b))[0] ?? null;
+
 /** Every official price a unit has had in one region, oldest first. */
 export function msrpSteps(product: Product, unit: string, region = homeRegion(product.language), records = msrpRecords): MsrpStep[] {
   const times = officialPrices(product.id, records)

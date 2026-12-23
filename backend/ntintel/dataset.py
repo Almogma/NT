@@ -417,6 +417,7 @@ ReviewTopic = Literal[
     "packaging",
     "sealed",
     "preorder",
+    "allocation",
     "refund",
     "cancellation",
     "authenticity",
@@ -431,10 +432,24 @@ class ReviewTheme(Model):
     topic: ReviewTopic
     direction: Literal["positive", "negative"]
     reports: Literal["one", "several"]
+    # True when the buyers write about card games, at least in part. False: only about other goods.
+    # None: the page does not say, so it speaks for the store as a whole.
+    cards: bool | None = None
     # The month it was last reported. None when the page gives no date.
     latest: Annotated[str, Field(pattern=r"^\d{4}-(0[1-9]|1[0-2])$")] | None = None
     text: str = Field(min_length=1)
     text_he: str = Field(min_length=1)
+
+
+class ReviewReading(Model):
+    """What a review page showed at one moment."""
+
+    as_of: AwareDatetime
+    checked_at: AwareDatetime
+    rating: float = Field(ge=0)
+    count: int = Field(gt=0)
+    recent_count: int | None = Field(default=None, ge=0)
+    one_star_percent: int | None = Field(default=None, ge=0, le=100)
 
 
 class ReviewProfile(Model):
@@ -462,6 +477,7 @@ class ReviewProfile(Model):
     )
     checked_at: AwareDatetime
     themes: list[ReviewTheme] = []
+    history: list[ReviewReading] = []  # earlier readings, oldest first. Never removed.
     # Something that calls for care when reading the score, such as few or invited reviews.
     caution: Bilingual | None = None
 
@@ -696,6 +712,11 @@ def _credibility_problems(data: Dataset, now: datetime) -> list[str]:
                 problems.append(f"{label}: rating above its scale")
             if review.checked_at > now:
                 problems.append(f"{label}: checked in the future")
+            moments = [*(r.as_of for r in review.history), review.as_of]
+            if moments != sorted(set(moments)):
+                problems.append(f"{label}: earlier review readings are out of order")
+            if any(r.rating > review.scale for r in review.history):
+                problems.append(f"{label}: an earlier rating is above its scale")
             if review.as_of > review.checked_at:
                 problems.append(f"{label}: a review page is newer than its check")
             if own and _host(review.url) == own:

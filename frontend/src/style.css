@@ -515,6 +515,9 @@ tbody tr:hover, tr.on { background: var(--raised); }
 .review-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
 .review-rating { font-weight: 700; }
 .review h4 { font-size: 1rem; }
+.trend table { width: auto; min-width: min(420px, 100%); font-size: 0.93rem; }
+.score-log ul { margin-top: 4px; padding-inline-start: 18px; list-style: disc; color: var(--ink-2); }
+.score-log ul li { padding: 2px 0; border: 0; }
 .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px 28px; }
 .part-head { display: flex; justify-content: space-between; gap: 12px; }
 .part-bar { height: 10px; margin-block: 6px; border-radius: 4px; background: var(--raised); overflow: hidden; }

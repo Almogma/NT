@@ -17,6 +17,7 @@ import { allPosts } from "../finds";
 import { icon, type Icon } from "../icons";
 import { lists } from "../lists";
 import { newsSince } from "../news";
+import { shippingStatus } from "../stores";
 import { research } from "../research";
 import { openSheet } from "../sheet";
 import { load, save } from "../store";
@@ -68,6 +69,9 @@ function count(now: string, event: CalendarEvent): Html {
 }
 
 /** The one thing worth doing first: a reminder you set, then a closing window, then the best open price. */
+const host = (url: string): string => new URL(url).host.replace(/^www\./, "");
+const staysHome = (url: string): boolean => suppliers.some((s) => s.website !== null && host(s.website) === host(url) && shippingStatus(s) === "no");
+
 function nextStep(now: string): Html | null {
   const step = (title: string, why: string, button: string, hash: string) => html`<section class="next-step">
     <div><p class="eyebrow">${t("command.next")}</p><h2>${title.split(/(NT\w*-\d+)/).map((part, i) => (i % 2 ? html`<span class="nowrap">${part}</span>` : part))}</h2><p>${why}</p></div>
@@ -75,7 +79,8 @@ function nextStep(now: string): Html | null {
   </section>`;
   const due = deals.filter((d) => d.followUpOn && d.followUpOn <= now && d.stage !== "delivered").toSorted((a, b) => a.followUpOn.localeCompare(b.followUpOn))[0];
   if (due) return step(t("command.next.followup", { name: due.supplierName }), t("command.next.followup.why", { date: formatDate(due.followUpOn) }), t("command.next.deal"), `#/crm?id=${due.id}`);
-  const closing = events.find((e) => e.kind === "deadline" && e.start >= now && daysBetween(now, e.start) <= 14);
+  // A shop that does not ship to Israel is no next step, though its deadline stays on the calendar.
+  const closing = events.find((e) => e.kind === "deadline" && !staysHome(e.source.url) && e.start >= now && daysBetween(now, e.start) <= 14);
   if (closing)
     return step(
       tr(closing.title),

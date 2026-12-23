@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, test } from "./site";
+import { expect, openFilters, test } from "./site";
 
 const at = (time: string) => `2026-12-24T${time}:00Z`;
 const item = (id: number, over: object) => ({
@@ -73,6 +73,7 @@ test("shows, filters and escapes the live feed", async ({ page }) => {
   await expect(page.locator(".reading")).toHaveCount(1);
   await expect(page.locator(".reading blockquote")).toHaveText("<b>Line one</b>\nLine two");
   await expect(page.locator(".reading .seal-verified")).toBeVisible();
+  await openFilters(page);
   await page.locator("[name=kind]").selectOption("price_change");
   await expect(page.locator(".reading")).toHaveCount(0);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

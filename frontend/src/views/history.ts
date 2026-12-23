@@ -7,7 +7,7 @@ import { t } from "../i18n";
 import { flag, language, state } from "../labels";
 import { live, type History } from "../live";
 import { formatMoney, formatPrice } from "../money";
-import { homeRegion, premiumHistory, reference, regionOf } from "../msrp";
+import { homeRegion, msrpSteps, officialSince, premiumHistory, regionOf } from "../msrp";
 import { known, measure, premiumBadge } from "../premiums";
 import { empty, section } from "../view";
 import { percent } from "./against";
@@ -25,7 +25,9 @@ export function historyOf(fits: (h: History) => boolean): Html {
     const points = h.points.filter((x) => x.price?.currency === currency);
     const last = points.at(-1)!.price!;
     const now = measure({ product: p.id, unit: h.unit, price: last, country: s.country });
-    const official = known(now) ? now.reference : reference(p, h.unit, p.language === "ja" || !s.country ? homeRegion(p.language) : regionOf(s.country));
+    const region = known(now) ? now.reference.region : p.language === "ja" || !s.country ? homeRegion(p.language) : regionOf(s.country);
+    const official = msrpSteps(p, h.unit, region);
+    const since = officialSince(p, region);
     const minor = currency === "JPY" || currency === "KRW" ? 1 : 100;
     const over = premiumHistory(points.map((x) => ({ at: x.at, price_minor: Math.round(x.price!.amount * minor), currency })), official, { currency });
     const name = `${offerTitle(p, h.unit)}, ${s.name}`;
@@ -34,8 +36,8 @@ export function historyOf(fits: (h: History) => boolean): Html {
     const show = (value: number) => formatMoney(value, currency);
     return section(name, html`<p class="tags">${flag(s.country)} ${language(p.language)} ${premiumBadge(now)}</p>
       ${readings.length > 1
-        ? html`${stepLine(readings, show, name, over.msrp === null ? null : { value: over.msrp, label: t(official && "basis" in official && official.basis === "calculated" ? "msrp.line.calculated" : "msrp.line", { price: show(over.msrp) }) })}
-            ${percents.length > 1 && html`<h3>${t("msrp.history.percent")}</h3>${stepLine(percents, (v) => `${v > 0 ? "+" : ""}${Math.round(v)}%`, t("msrp.history.percent"), { value: 0, label: t("msrp.at") })}`}
+        ? html`${stepLine(readings, show, name, over.msrp === null ? null : { steps: over.msrp_line, label: t(official.at(-1)?.reference.basis === "calculated" ? "msrp.line.calculated" : "msrp.line", { price: show(over.msrp) }) })}
+            ${percents.length > 1 && html`<h3>${t("msrp.history.percent")}</h3>${stepLine(percents, (v) => `${v > 0 ? "+" : ""}${Math.round(v)}%`, t("msrp.history.percent"), { steps: [{ from: null, amount: 0 }], label: t("msrp.at") })}`}
             <dl class="facts big">
               <div><dt>${t("msrp.lowest")}</dt><dd>${show(over.lowest!)}</dd></div>
               <div><dt>${t("msrp.average")}</dt><dd>${show(over.average!)}</dd></div>
@@ -43,6 +45,7 @@ export function historyOf(fits: (h: History) => boolean): Html {
               ${over.average_percent !== null && html`<div><dt>${t("msrp.average.premium")}</dt><dd>${percent(over.average_percent)}</dd></div>`}
             </dl>`
         : html`<p class="quiet">${t("prices.history.one", { price: show(readings[0]!.value), date: formatDate(readings[0]!.at) })}</p>`}
+      ${over.msrp !== null && since && Date.parse(points[0]!.at) < Date.parse(since) && html`<p class="fine">${t("msrp.history.before", { date: formatDate(since) })}</p>`}
       ${over.msrp === null && html`<p class="fine">${t("msrp.history.none")}</p>`}
       <details><summary>${t("prices.history.table")}</summary><table><tbody>${points.toReversed().map((x) => html`<tr><td>${formatStamp(x.at)}</td><td class="num">${formatPrice(x.price!)}</td><td>${state(x.state)}</td></tr>`)}</tbody></table></details>`, null, "history");
   })}`;

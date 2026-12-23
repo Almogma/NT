@@ -1,4 +1,4 @@
-import { cloud, expect, INNER, PAGES, remember, test } from "./site";
+import { agents, cloud, expect, INNER, openFilters, PAGES, remember, test } from "./site";
 
 for (const language of ["en", "he"] as const) {
   test.describe(language, () => {
@@ -49,6 +49,7 @@ test("filters suppliers, keeps the filter in the address, and exports them", asy
   await expect(page.locator("#main .supplier")).toHaveCount(1);
   await expect(search).toBeFocused();
   expect(page.url()).toContain("q=jct+osaka");
+  await openFilters(page);
   const file = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export CSV" }).click();
   expect((await file).suggestedFilename()).toBe("nt-suppliers.csv");
@@ -316,6 +317,7 @@ test("reads the scheduled job, and stops calling it live once checks stop", asyn
 
 test("saves a filtered page as a list and says what is new in it", async ({ page }) => {
   await page.goto("#/hunter?product=nt-01-en&unit=booster_box");
+  await openFilters(page);
   await page.locator("[data-save-list]").click();
   await expect(page.locator("#sheet [name=name]")).toHaveValue(/NT-01, English, Booster box/);
   await page.locator("#sheet [name=name]").fill("My boxes");
@@ -470,4 +472,22 @@ test("credibility weights can be changed and put back", async ({ page }) => {
   await page.goto("#/settings");
   await page.locator("[data-reset-weights]").click();
   expect(await score()).toBe(before);
+});
+
+test("a report says how the score changed and what to look at", async ({ page }) => {
+  await agents(page);
+  await page.goto("#/suppliers?report=jumpichiban");
+  const history = page.locator(".score-log > li");
+  await expect(history).toHaveCount(2);
+  await expect(history.first()).toContainText("The review page went from");
+  await expect(page.getByText("The rating fell from")).toBeVisible();
+  await expect(page.getByText("They are not proof of anything")).toBeVisible();
+  await page.goto("#/suppliers?report=cardotaku");
+  await expect(page.getByText("No change since we began to record")).toBeVisible();
+  await expect(page.locator(".score-log")).toHaveCount(0);
+});
+
+test("a report says so when no score history was published", async ({ page }) => {
+  await page.goto("#/suppliers?report=jumpichiban");
+  await expect(page.getByText("No score history was recorded yet.")).toBeVisible();
 });
