@@ -85,7 +85,7 @@
  },
  {
   "supplier": "ace-cards-my",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T20:50:00Z",
   "reviews": [],
   "findings": [
    {
@@ -96,6 +96,16 @@
     "text_he": "מדריך חנויות מלזי מציג שלושה סניפים, בהם Mid Valley Megamall בקואלה לומפור.",
     "topic": "premises",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/acecards.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address acecards.com was registered on 2012-05-02.",
+    "text_he": "הכתובת acecards.com נרשמה בתאריך 2012-05-02.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2012-05-02"
    }
   ],
   "risks": [],
@@ -569,6 +579,56 @@
   "searched": []
  },
  {
+  "supplier": "blue-mist-collectibles",
+  "checked_at": "2026-12-23T20:50:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/bluemistcollectibles.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address bluemistcollectibles.com was registered on 2024-08-18.",
+    "text_he": "הכתובת bluemistcollectibles.com נרשמה בתאריך 2024-08-18.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-08-18"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:50:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "brave-soul",
+  "checked_at": "2026-12-23T20:50:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/bravesoulcard.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address bravesoulcard.com was registered on 2022-11-01.",
+    "text_he": "הכתובת bravesoulcard.com נרשמה בתאריך 2022-11-01.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-11-01"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:50:00Z"
+   }
+  ]
+ },
+ {
   "supplier": "brickznmore",
   "checked_at": "2026-12-23T20:32:00Z",
   "reviews": [],
@@ -728,6 +788,121 @@
     "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
     "topic": "bandai_history",
     "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "ccorea",
+  "checked_at": "2026-12-23T20:50:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/ccorea.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address ccorea.com was registered on 2021-04-26.",
+    "text_he": "הכתובת ccorea.com נרשמה בתאריך 2021-04-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-04-26"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "chaos-cards",
+  "checked_at": "2026-12-23T20:50:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.chaoscards.co.uk",
+    "rating": 3.6,
+    "scale": 5,
+    "count": 32696,
+    "recent_count": 79,
+    "one_star_percent": 1,
+    "invited": false,
+    "replies_percent": 40,
+    "as_of": "2026-12-23T20:50:00Z",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Fast delivery, some within a day.",
+      "text_he": "משלוח מהיר, לפעמים תוך יום."
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Pre-orders arrived on release day.",
+      "text_he": "הזמנות מוקדמות הגיעו ביום היציאה."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Friendly staff who fix problems quickly.",
+      "text_he": "צוות אדיב שפותר בעיות מהר."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "One buyer reports an order that was never sent or refunded, another a parcel sent to a wrong address.",
+      "text_he": "קונה אחד מדווח על הזמנה שלא נשלחה ולא הוחזר עליה כסף, ואחר על חבילה שנשלחה לכתובת שגויה."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Limited drops need high past spending, and invites did not arrive.",
+      "text_he": "מכירות מוגבלות דורשות סכום קנייה גבוה בעבר, וההזמנות אליהן לא הגיעו."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "A won drop order was cancelled over a postcode error.",
+      "text_he": "הזמנה שזכתה במכירה מוגבלת בוטלה בגלל טעות במיקוד."
+     }
+    ],
+    "caution": {
+     "en": "Trustpilot shows 3.6 although 93% gave five stars, because it gives recent reviews more weight and few are recent.",
+     "he": "Trustpilot מציג 3.6 אף ש-93% נתנו חמישה כוכבים, כי הוא נותן משקל גדול יותר לביקורות חדשות, ויש מעט כאלה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/06846366",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "official_statement",
+    "text": "FTK Gaming Network Ltd, number 06846366, is active in the UK company register, with no overdue filings.",
+    "text_he": "FTK Gaming Network Ltd, מספר 06846366, פעילה במרשם החברות הבריטי, בלי דיווחים באיחור.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/06846366",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "official_statement",
+    "text": "The company was registered on 2009-03-13.",
+    "text_he": "החברה נרשמה בתאריך 2009-03-13.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2009-03-13"
    }
   ],
   "risks": [],
@@ -1513,6 +1688,20 @@
   ]
  },
  {
+  "supplier": "japanese-tcg-supply",
+  "checked_at": "2026-12-23T20:50:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:50:00Z"
+   }
+  ]
+ },
+ {
   "supplier": "jazeel",
   "checked_at": "2026-12-23T20:32:00Z",
   "reviews": [],
@@ -1688,6 +1877,101 @@
   "searched": []
  },
  {
+  "supplier": "kims-tcg-store",
+  "checked_at": "2026-12-23T20:50:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/kimstcgstore.com",
+    "rating": 4.3,
+    "scale": 5,
+    "count": 10,
+    "recent_count": 10,
+    "one_star_percent": 0,
+    "invited": true,
+    "as_of": "2026-12-23T20:50:00Z",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Orders arrive fast.",
+      "text_he": "הזמנות מגיעות מהר."
+     },
+     {
+      "topic": "international",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-11",
+      "text": "Reached France in about two days and Norway in about a week.",
+      "text_he": "הגיע לצרפת תוך יומיים בערך ולנורווגיה תוך שבוע בערך."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Good packaging.",
+      "text_he": "אריזה טובה."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-11",
+      "text": "A shipping fee of €20.",
+      "text_he": "דמי משלוח של 20 אירו."
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kimstcgstore.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address kimstcgstore.com was registered on 2024-02-06.",
+    "text_he": "הכתובת kimstcgstore.com נרשמה בתאריך 2024-02-06.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-02-06"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "kira-cards",
+  "checked_at": "2026-12-23T20:50:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kira-cards.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address kira-cards.com was registered on 2026-03-01.",
+    "text_he": "הכתובת kira-cards.com נרשמה בתאריך 2026-03-01.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-03-01"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:50:00Z"
+   }
+  ]
+ },
+ {
   "supplier": "ktcg",
   "checked_at": "2026-12-23T20:32:00Z",
   "reviews": [],
@@ -1703,10 +1987,31 @@
  },
  {
   "supplier": "kworld-tcg",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T20:50:00Z",
   "reviews": [],
-  "findings": [],
-  "risks": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kworldtcg.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address kworldtcg.com was registered on 2026-09-19.",
+    "text_he": "הכתובת kworldtcg.com נרשמה בתאריך 2026-09-19.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-09-19"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kworldtcg.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address was registered in September 2026.",
+    "text_he": "הכתובת נרשמה בספטמבר 2026.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
   "searched": [
    {
     "place": "trustpilot",
@@ -2162,6 +2467,104 @@
   "searched": []
  },
  {
+  "supplier": "pixel-hub",
+  "checked_at": "2026-12-23T20:50:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/pixel-hub.co.uk",
+    "rating": 3.7,
+    "scale": 5,
+    "count": 60,
+    "recent_count": 23,
+    "one_star_percent": 18,
+    "invited": true,
+    "as_of": "2026-12-23T20:50:00Z",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Fast delivery and good packaging.",
+      "text_he": "משלוח מהיר ואריזה טובה."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-04",
+      "text": "Support solved problems, once with a refund.",
+      "text_he": "התמיכה פתרה בעיות, פעם אחת עם החזר כספי."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-11",
+      "text": "Late orders with no answer to messages.",
+      "text_he": "הזמנות באיחור בלי מענה להודעות."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-05",
+      "text": "An order was cancelled and the price then rose by £15.",
+      "text_he": "הזמנה בוטלה, ואז המחיר עלה ב-15 ליש״ט."
+     }
+    ],
+    "caution": {
+     "en": "The store invites its customers to review, which tends to raise the rating.",
+     "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/16234111",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "official_statement",
+    "text": "Pixel Hub Media Ltd, number 16234111, is active in the UK company register.",
+    "text_he": "Pixel Hub Media Ltd, מספר 16234111, פעילה במרשם החברות הבריטי.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/16234111",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "official_statement",
+    "text": "The company was registered on 2025-02-06.",
+    "text_he": "החברה נרשמה בתאריך 2025-02-06.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-02-06"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/16234111",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "official_statement",
+    "text": "The register shows the first yearly accounts as overdue since November 2026.",
+    "text_he": "לפי המרשם, הדוחות השנתיים הראשונים באיחור מאז נובמבר 2026.",
+    "rule": "accounts_overdue",
+    "severity": 2
+   },
+   {
+    "url": "https://www.trustpilot.com/review/pixel-hub.co.uk",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "Several buyers in the second half of 2026 report late orders and unanswered messages.",
+    "text_he": "כמה קונים במחצית השנייה של 2026 מדווחים על הזמנות באיחור והודעות בלי מענה.",
+    "rule": "recent_delivery_complaints",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
   "supplier": "play-in",
   "checked_at": "2026-12-23T20:32:00Z",
   "reviews": [
@@ -2255,6 +2658,25 @@
   "searched": []
  },
  {
+  "supplier": "plugstars-ath",
+  "checked_at": "2026-12-23T20:50:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/plugstarsath.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address plugstarsath.com was registered on 2025-11-19.",
+    "text_he": "הכתובת plugstarsath.com נרשמה בתאריך 2025-11-19.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-11-19"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
   "supplier": "pokezone-il",
   "checked_at": "2026-12-23T20:32:00Z",
   "reviews": [],
@@ -2270,9 +2692,20 @@
  },
  {
   "supplier": "queenscards",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T20:50:00Z",
   "reviews": [],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/queenscards.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address queenscards.com was registered on 2025-08-29.",
+    "text_he": "הכתובת queenscards.com נרשמה בתאריך 2025-08-29.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-08-29"
+   }
+  ],
   "risks": [],
   "searched": [
    {
@@ -2749,7 +3182,7 @@
  },
  {
   "supplier": "tcg-pro-japan",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T20:50:00Z",
   "reviews": [],
   "findings": [
    {
@@ -2760,9 +3193,29 @@
     "text_he": "החנות מציינת את Treka Pro Co., Ltd. בשימבאשי, טוקיו.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tcgprojp.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address tcgprojp.com was registered on 2026-11-27.",
+    "text_he": "הכתובת tcgprojp.com נרשמה בתאריך 2026-11-27.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-11-27"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tcgprojp.com",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address was registered in late November 2026.",
+    "text_he": "הכתובת נרשמה בסוף נובמבר 2026.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
   "searched": []
  },
  {
@@ -2850,6 +3303,72 @@
     "checked_at": "2026-12-23T20:32:00Z"
    }
   ]
+ },
+ {
+  "supplier": "the-card-vault-uk",
+  "checked_at": "2026-12-23T20:50:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/thecardvault.co.uk",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 3911,
+    "recent_count": 574,
+    "one_star_percent": 1,
+    "invited": true,
+    "replies_percent": 21,
+    "as_of": "2026-10-01T21:47:00Z",
+    "checked_at": "2026-12-23T20:50:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Orders arrive fast.",
+      "text_he": "הזמנות מגיעות מהר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Good packaging.",
+      "text_he": "אריזה טובה."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some long waits for pre-orders.",
+      "text_he": "המתנה ארוכה לחלק מההזמנות המוקדמות."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "A few missing or wrong items.",
+      "text_he": "מעט פריטים חסרים או שגויים."
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "Packaging was too thin.",
+      "text_he": "אריזה לא מספיקה."
+     }
+    ],
+    "caution": {
+     "en": "The store invites its customers to review, which tends to raise the rating.",
+     "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
  },
  {
   "supplier": "the-uncommon-shop",
