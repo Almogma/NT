@@ -11,7 +11,7 @@ import { freshBadge, whyNot } from "./fresh";
 const share = (part: number, all: number): number => (all ? Math.floor((100 * part) / all) : 0);
 
 /** Checks of one day by topic. A failed check is never counted as a good one. */
-export const dayChecks = (topics: Partial<Record<Topic, CheckCount>>): Html => html`<div class="table-wrap"><table>
+export const dayChecks = (topics: Partial<Record<Topic, CheckCount>>): Html => html`<div class="table-wrap" tabindex="0" role="group" aria-label="${t("report.coverage")}"><table>
   <thead><tr><th scope="col">${t("cover.topic")}</th>${(["total", "checked", "verified", "failed", "pending", "manual"] as const).map((k) => html`<th scope="col" class="num">${t(`cover.${k}`)}</th>`)}</tr></thead>
   <tbody>${TOPICS.flatMap((k) => (topics[k] ? [html`<tr><th scope="row">${t(`topic.${k}`)}</th>${(["total", "checked", "verified", "failed", "pending", "manual"] as const).map((x) => html`<td class="num">${formatNumber(topics[k]![x])}</td>`)}</tr>`] : []))}</tbody></table></div>`;
 
@@ -28,6 +28,7 @@ export function coverage(params: URLSearchParams): Html {
   const all: [string, string] = ["", t("filter.all")];
   return html`
     <p class="lead-number"><strong>${share(current, live.length)}%</strong> ${t("cover.lead", { n: formatNumber(current), total: formatNumber(live.length) })}</p>
+    <h2 class="sr">${t("cover.topic")}</h2>
     <ul class="cover-cards">${TOPICS.map((k) => {
       const mine = live.filter((r) => r.topic === k);
       const good = mine.filter((r) => r.status === "fresh" || r.status === "expiring").length;

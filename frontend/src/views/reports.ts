@@ -78,7 +78,7 @@ export const reportsView: View = {
     const reports = research.reports?.reports ?? [];
     if (!reports.length) return html`${head}${!research.loaded ? waiting(t("agent.loading")) : empty(t(research.failed ? "agent.failed" : "report.none"), { text: t("nav.agents"), hash: "#/agents" })}`;
     const weekly = research.reports?.weekly ?? [];
-    const views = tabs(t("report.archive"), [{ text: t("report.daily"), hash: "#/reports", on: !params.has("week") }, { text: t("report.weekly"), hash: `#/reports?week=${weekly[0]?.week ?? "latest"}`, on: params.has("week"), count: weekly.length }]);
+    const views = tabs(t("nav.reports"), [{ text: t("report.daily"), hash: "#/reports", on: !params.has("week") }, { text: t("report.weekly"), hash: `#/reports?week=${weekly[0]?.week ?? "latest"}`, on: params.has("week"), count: weekly.length }]);
     if (params.has("week")) {
       const id = params.get("week")!;
       return html`${head}${views}${weekly.length ? html`<div class="report-split"><nav aria-label="${t("report.archive")}"><h2>${t("report.archive")}</h2><ul class="archive">${weekly.map((w) => html`<li><a href="#/reports?week=${w.week}" ${w.week === id && "aria-current=page"}><b>${t("report.week", { date: formatDate(w.since.slice(0, 10)) })}</b></a></li>`)}</ul></nav><article data-week="${id}">${week(id)}</article></div>` : empty(t("report.weekly.none"), { text: t("report.daily"), hash: "#/reports" }, "report")}`;

@@ -43,7 +43,7 @@ function worldMap(counts: Map<string, number>, selected: string, query: string):
     const at = spot(code);
     if (!at) return null;
     const r = 8 + 12 * Math.sqrt(n / most);
-    const text = `${countryName(code)}: ${tn("map.stores", n)}`;
+    const text = `${countryName(code)}: ${formatNumber(n)}, ${tn("map.stores", n)}`;
     return html`<a href="#/map?${query && `${query}&`}country=${code}" aria-label="${text}" class="${code === selected && "on"}"><title>${text}</title><circle class="hit" cx="${at[0]}" cy="${at[1]}" r="${Math.max(r, 14)}" /><circle cx="${at[0]}" cy="${at[1]}" r="${r}" /><text x="${at[0]}" y="${at[1] + 4}" text-anchor="middle">${n}</text></a>`;
   });
   return html`<div class="map-wrap" tabindex="0" role="region" aria-label="${t("map.label")}"><svg class="map" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="group" aria-label="${t("map.label")}" direction="ltr">
