@@ -939,5 +939,165 @@
     "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
     "checked_at": "2026-12-23T02:57:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "up-next-hk",
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 408,
+      "currency": "HKD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page does not state the edition, read here as Japanese, or say that the price is for a box.",
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "acardtcg",
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 500,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Supply is not guaranteed. The page does not state the edition, read here as Japanese.",
+    "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "acardtcg",
+    "product": "nt-01-ja",
+    "unit": "booster_case",
+    "price": {
+      "amount": 5640,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Supply is not guaranteed. The page does not state the edition, read here as Japanese.",
+    "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "acardtcg",
+    "product": "st-01-ja",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 100,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Supply is not guaranteed. The page does not state the edition, read here as Japanese.",
+    "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "pochacards",
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 400,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "pochacards",
+    "product": "st-01-ja",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 85,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.pochacards.com/shop/deck-st-01",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "pochacards",
+    "product": "st-02-ja",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 85,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.pochacards.com/shop/deck-st-02",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "pochacards",
+    "product": "st-03-ja",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 85,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.pochacards.com/shop/deck-st-03",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "shumiya",
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 480,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "shumiya",
+    "product": "st-01-ja",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 99.9,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "status": "unverified"
   }
 ]

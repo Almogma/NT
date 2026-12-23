@@ -6,7 +6,7 @@
    "paused": false,
    "every_minutes": 30,
    "daily_at": null,
-   "next_run_at": "2026-12-23T22:41:00Z"
+   "next_run_at": "2026-12-23T23:11:00Z"
   },
   {
    "id": "research",
@@ -18,18 +18,18 @@
  ],
  "runs": [
   {
-   "id": "local:20261223T224057",
+   "id": "local:20261223T224456",
    "agent": "monitor",
-   "started_at": "2026-12-23T22:40:57.954657Z",
-   "finished_at": "2026-12-23T22:40:57.994720Z",
+   "started_at": "2026-12-23T22:44:56.774767Z",
+   "finished_at": "2026-12-23T22:44:56.840053Z",
    "status": "ok",
    "trigger": "manual",
    "sources_checked": 0,
    "sources_failed": 0,
    "searches": 0,
-   "new_suppliers": 18,
-   "new_opportunities": 23,
-   "records_updated": 16,
+   "new_suppliers": 30,
+   "new_opportunities": 33,
+   "records_updated": 22,
    "duplicates_prevented": 0,
    "workers": [
     {
@@ -78,33 +78,33 @@
     },
     {
      "id": "trust",
-     "checked": 112,
-     "verified": 112,
+     "checked": 124,
+     "verified": 124,
      "new": 0,
-     "updated": 1,
-     "unchanged": 111,
+     "updated": 2,
+     "unchanged": 122,
      "failed": 0,
      "skipped": 0,
      "seconds": null
     },
     {
      "id": "ranking",
-     "checked": 77,
-     "verified": 77,
-     "new": 23,
-     "updated": 34,
-     "unchanged": 20,
+     "checked": 87,
+     "verified": 87,
+     "new": 33,
+     "updated": 37,
+     "unchanged": 17,
      "failed": 0,
      "skipped": 0,
-     "seconds": 0.03
+     "seconds": 0.05
     },
     {
      "id": "quality",
-     "checked": 726,
-     "verified": 726,
+     "checked": 784,
+     "verified": 784,
      "new": 0,
-     "updated": 78,
-     "unchanged": 648,
+     "updated": 121,
+     "unchanged": 663,
      "failed": 0,
      "skipped": 0,
      "seconds": null
@@ -141,7 +141,7 @@
    "id": "local:20261223T214549",
    "agent": "monitor",
    "started_at": "2026-12-23T21:45:49.514205Z",
-   "finished_at": "2026-12-23T22:40:57.924140Z",
+   "finished_at": "2026-12-23T22:44:56.736972Z",
    "status": "ok",
    "trigger": "manual",
    "sources_checked": 0,
@@ -216,7 +216,7 @@
      "unchanged": 2,
      "failed": 0,
      "skipped": 0,
-     "seconds": 0.02
+     "seconds": 0.03
     },
     {
      "id": "quality",

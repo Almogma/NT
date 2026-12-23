@@ -1,16 +1,5 @@
 [
   {
-    "id": "acardtcg",
-    "name": "ACardTCG",
-    "country": "HK",
-    "website": "https://www.acardtcg.com/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:07:30Z"
-  },
-  {
     "id": "bangkok-tcg",
     "name": "Bangkok TCG",
     "country": "TH",
@@ -22,15 +11,15 @@
     "found_at": "2026-12-23T19:19:00Z"
   },
   {
-    "id": "battle-city-tw",
-    "name": "決鬥城市卡牌專賣店 (Battle City)",
-    "country": "TW",
-    "website": "https://www.battlecity.com.tw/",
-    "reason": "Sells One Piece and Digimon and has a 火影忍者 category (product/76) of unknown edition; shipping page not read. Business name 盛嘉企業社, tax ID 88212556.",
-    "reason_he": "מוכרת One Piece ו-Digimon ויש בה קטגוריית 火影忍者 (product/76) שלא ברור לאיזה משחק היא שייכת; עמוד המשלוחים לא נקרא. שם העסק 盛嘉企業社, מספר עוסק 88212556.",
-    "next_step": "Read /product/76 and /ShoppingGuide/2.",
-    "next_step_he": "לקרוא את /product/76 ואת /ShoppingGuide/2.",
-    "found_at": "2026-12-23T19:07:30Z"
+    "id": "battlefield-hk",
+    "name": "Battlefield",
+    "country": "HK",
+    "website": "https://battlefieldhk.com/",
+    "reason": "Found in a search for the Naruto game. The page that loaded showed no products.",
+    "reason_he": "נמצאה בחיפוש של משחק הנארוטו. הדף שנטען לא הציג מוצרים.",
+    "next_step": "Read its Naruto and shipping pages.",
+    "next_step_he": "לקרוא את דפי הנארוטו והמשלוחים שלה.",
+    "found_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "cardcosmos",
@@ -42,6 +31,17 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:00:00Z"
+  },
+  {
+    "id": "cardpiece-nz",
+    "name": "CardPiece",
+    "country": "NZ",
+    "website": "https://cardpiece.com/",
+    "reason": "Search results show One Piece cards at this shop. Its checkout country list has seven countries, without Israel.",
+    "reason_he": "בתוצאות החיפוש מופיעים קלפי One Piece בחנות. רשימת המדינות בקופה כוללת שבע מדינות, בלי ישראל.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "cardstore-nl",
@@ -88,15 +88,26 @@
     "found_at": "2026-12-23T19:19:00Z"
   },
   {
+    "id": "gamecorner-nz",
+    "name": "Game Corner",
+    "country": "NZ",
+    "website": "https://gamecorner.co.nz/",
+    "reason": "Search results show Bandai cards at this shop. Its checkout country list has only New Zealand.",
+    "reason_he": "בתוצאות החיפוש מופיעים קלפי Bandai בחנות. רשימת המדינות בקופה כוללת רק את ניו זילנד.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-23T22:26:00Z"
+  },
+  {
     "id": "gameline-ph",
-    "name": "GAMELINE",
+    "name": "Gameline",
     "country": "PH",
     "website": "https://gameline.ph/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:19:00Z"
+    "reason": "Search results show Bandai cards at this shop. Its checkout country list has only the Philippines.",
+    "reason_he": "בתוצאות החיפוש מופיעים קלפי Bandai בחנות. רשימת המדינות בקופה כוללת רק את הפיליפינים.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "gameone-ph",
@@ -108,6 +119,17 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:19:00Z"
+  },
+  {
+    "id": "gameroost-nz",
+    "name": "Gameroost",
+    "country": "NZ",
+    "website": "https://www.gameroost.co.nz/",
+    "reason": "Search results show One Piece cards at this shop. Its checkout country list has only New Zealand.",
+    "reason_he": "בתוצאות החיפוש מופיעים קלפי One Piece בחנות. רשימת המדינות בקופה כוללת רק את ניו זילנד.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "gamesportal-au",
@@ -143,15 +165,15 @@
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
-    "id": "general-card-shop-hk",
-    "name": "General Card Shop HK",
-    "country": "HK",
-    "website": "https://www.generalcardshop.com/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:07:30Z"
+    "id": "gb-toys-au",
+    "name": "GB Toys",
+    "country": "AU",
+    "website": "https://gbtoys.com.au/",
+    "reason": "Search results show One Piece cards at this shop. Its checkout country list has 36 countries, without Israel.",
+    "reason_he": "בתוצאות החיפוש מופיעים קלפי One Piece בחנות. רשימת המדינות בקופה כוללת 36 מדינות, בלי ישראל.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "getthosemons-nz",
@@ -187,15 +209,15 @@
     "found_at": "2026-12-23T19:00:09Z"
   },
   {
-    "id": "heavyarm-asia",
-    "name": "Heavyarm Asia",
-    "country": "MY",
-    "website": "https://heavyarm-asia.com/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:19:00Z"
+    "id": "hobbixchange-nz",
+    "name": "Hobbixchange",
+    "country": "NZ",
+    "website": "https://www.hobbixchange.co.nz/",
+    "reason": "Search results show One Piece cards at this shop. Its checkout country list has only Australia, New Zealand and the US.",
+    "reason_he": "בתוצאות החיפוש מופיעים קלפי One Piece בחנות. רשימת המדינות בקופה כוללת רק את אוסטרליה, ניו זילנד וארה\"ב.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "holo-horse-games",
@@ -235,17 +257,6 @@
     "name": "JPSTR PH",
     "country": "PH",
     "website": "https://jpstr.ph/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:19:00Z"
-  },
-  {
-    "id": "kitadex-id",
-    "name": "Kitadex",
-    "country": "ID",
-    "website": "https://kitadex.com/",
     "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
     "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
@@ -363,6 +374,17 @@
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
+    "id": "otakura-it",
+    "name": "Otakura",
+    "country": "IT",
+    "website": "https://otakura.com/",
+    "reason": "Search results show One Piece cards at this shop. Its checkout country list has 35 countries, without Israel.",
+    "reason_he": "בתוצאות החיפוש מופיעים קלפי One Piece בחנות. רשימת המדינות בקופה כוללת 35 מדינות, בלי ישראל.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-23T22:26:00Z"
+  },
+  {
     "id": "packratt",
     "name": "Packratt",
     "country": "GB",
@@ -383,6 +405,17 @@
     "next_step": "Open the shop's product and shipping pages.",
     "next_step_he": "לפתוח את עמודי המוצרים והמשלוחים של החנות.",
     "found_at": "2026-12-23T19:07:30Z"
+  },
+  {
+    "id": "playx-nz",
+    "name": "PlayX",
+    "country": "NZ",
+    "website": "https://www.playx.co.nz/",
+    "reason": "Search results show Gundam cards at this shop. Its checkout country list has only New Zealand.",
+    "reason_he": "בתוצאות החיפוש מופיעים קלפי Gundam בחנות. רשימת המדינות בקופה כוללת רק את ניו זילנד.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "pushas-au",
@@ -427,6 +460,17 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:00:00Z"
+  },
+  {
+    "id": "spellroo-gaming",
+    "name": "Spellroo Gaming",
+    "country": "AU",
+    "website": "https://spellroogaming.com.au/",
+    "reason": "Search results show One Piece cards at this shop. Its checkout country list has only Australia.",
+    "reason_he": "בתוצאות החיפוש מופיעים קלפי One Piece בחנות. רשימת המדינות בקופה כוללת רק את אוסטרליה.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "steel-city-collectibles",

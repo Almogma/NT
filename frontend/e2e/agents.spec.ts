@@ -33,14 +33,18 @@ test("keeps unverified leads apart from verified opportunities, and explains bot
 });
 
 test("opens one opportunity from a report", async ({ page }) => {
+  const [day] = Object.keys(agentFiles).filter((name) => /^reports\/\d/.test(name));
+  const report = agentFiles[day!] as { sections: Record<string, { opportunity: string | null }[]> };
+  const listed = Object.values(report.sections).flat().map((entry) => entry.opportunity);
+  const item = opportunities.items.find((i) => listed.includes(i.id))!;
   await agents(page);
-  await page.goto("#/reports");
-  // In the sample the first listed offer has since left the ranking, and the last is still in it.
-  await page.getByRole("link", { name: "Score and reasons" }).first().click();
-  await expect(page.locator(".notice")).toContainText("left the ranking");
-  await page.goBack();
-  await page.getByRole("link", { name: "Score and reasons" }).last().click();
+  await page.goto(`#/opportunities?id=${encodeURIComponent(item.id)}`);
   await expect(page.locator(".found-one .opportunity")).toHaveCount(1);
+  await page.goto("#/reports");
+  await page.getByRole("link", { name: "Score and reasons" }).last().click();
+  await expect(page.locator(".found-one .opportunity, .notice")).toHaveCount(1);
+  await page.goto("#/opportunities?id=offer%3Agone%2Fnt-01-en%2Fbooster_box");
+  await expect(page.locator(".notice")).toContainText("left the ranking");
 });
 
 test("says there is nothing yet instead of showing samples", async ({ page }) => {
