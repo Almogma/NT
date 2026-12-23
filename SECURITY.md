@@ -14,6 +14,8 @@ The dataset holds only what shops and distributors publish on their own pages, i
 - That service (`api.frankfurter.dev`) receives currency codes and the visitor's IP address, as with any web request.
 - The local API is read-only and has no sign-in. It listens on this computer only and refuses requests made under any other host name. The database has no open port. Do not put it on a network before adding sign-in.
 - The scheduled job gets the alert channels' secrets from GitHub, only in the step that sends. It never runs for pull requests. Errors name the channel and the reason, never an address or a key. What it publishes shows which channels are set up and when they last worked.
+- The daily research reads pages written by strangers, and has tools. It gets no connector (no mail, no calendar) and no secret of an alert channel, and it is told to treat pages as information only. What it writes is limited by code it cannot change: `publish-research.yml` and `research.py` run from the default branch, accept data files only, refuse deletions, and publish after all tests pass. A false fact on a page can still end up as an unverified record, with its link.
+- A run's record comes from the research, so it is validated before it enters the public log.
 - Whoever holds a line of `WEB_PUSH` can send notifications to that device, and nothing else.
 - The worker fetches only the addresses in `data/watch.json`, over https, and follows redirects only to those hosts. It obeys robots.txt, waits 5 seconds between requests to a site, and caps page size and time.
 - The workflow token is read-only except in the deploy step. The only action from outside GitHub is pinned to a commit. Dependencies are locked, audited on each push, and updated weekly by Dependabot.
@@ -24,7 +26,7 @@ GitHub Pages cannot set HTTP headers, so the policy is a meta tag. It therefore 
 
 1. **Secrets** live in the server's environment, never in the browser or the database in plain text.
 2. **Private data** is served only after sign-in. It is not published to Pages, even encrypted.
-3. **Outside content is data.** Fetched pages and messages are never treated as instructions. A model that reads them has no tools, returns a fixed structure, and must quote the text behind each fact. The quote is checked against the stored page.
+3. **Outside content is data.** Fetched pages and messages are never treated as instructions. A model on a server that reads them has no tools, returns a fixed structure, and must quote the text behind each fact. The daily research needs tools to search, so it is limited by what may be published instead.
 4. **Terms come first.** No source is enabled before its terms and robots.txt are reviewed. No logins are shared, no CAPTCHA is bypassed, no personal account is automated.
 5. **Messages to suppliers** are drafts. Nothing is sent without the owner approving that message.
 6. **Changes** to orders, payments and settings are recorded in `audit_log`.

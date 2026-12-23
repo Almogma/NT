@@ -18,11 +18,38 @@ The local copy runs with Docker Compose. The website looks for an API at its own
 
 ### Scheduled passes
 
-`cloud.py` reuses the fetcher, the page readers and the change rules of the local worker, without a database. Two files on the `live-data` branch carry everything from one pass to the next: `live.json`, which the site reads, and `state.json`. The branch keeps one commit, because the files hold their own history. If they cannot be read, the pass stops instead of starting over.
+`cloud.py` reuses the fetcher, the page readers and the change rules of the local worker, without a database. Files on the `live-data` branch carry everything from one pass to the next: `state.json`, and those the site reads. The branch keeps one commit, because the files hold their own history. If they cannot be read, the pass stops instead of starting over.
 
-Both files are public, so they hold facts only: prices, stock status, addresses, product codes and fingerprints of lines. The text of a Bandai page goes only into the owner's own messages. A page whose terms bar publishing has `"publish": false` in `data/watch.json` and is left to the local copy.
+They are all public, so they hold facts only: prices, stock status, addresses, product codes and fingerprints of lines. The text of a Bandai page goes only into the owner's own messages. A page whose terms bar publishing has `"publish": false` in `data/watch.json` and is left to the local copy.
 
 A message that fails, or waits for quiet hours to end, is tried again for three days.
+
+| File | Written by | Holds |
+|---|---|---|
+| `live.json` | `cloud.py` | Current readings, news, source health, alert channels |
+| `opportunities.json` | `opportunities.py` | Every offer and post with its score, and why |
+| `changes.json` | `daily.py` | What changed in any supplier or listing, the last 2,000 |
+| `reports/` | `daily.py` | One report a day for a year, and an index |
+| `runs.json` | `runs.py` | Real runs of both agents, failures too |
+
+### The opportunity score
+
+Thirteen parts, each with a weight from `data/agent.json`. A part that is not known is left out of the score and lowers the **coverage**, so an unknown never counts as zero or as good. The seller's credibility is one part and is worked out elsewhere.
+
+A gate can outrank the score. An offer goes to **needs verification**, however cheap, when its seller has no record, no rating or a rating under the limit, when the seller is marked high risk, when the page was last read more than a week ago, or when its state is unknown. Without a price, a price to compare with, open orders or half the weight known, it can be good but never hot. `total` exists in Python and in TypeScript, so other weights can be tried in the browser.
+
+### The daily research
+
+```
+Claude, daily ──> claude/research-* branch ──> Check and deploy ──> Publish research ──> default branch ──> site
+                                                                          └──> run log, through a Monitor pass
+```
+
+1. A fresh Claude session follows `research/AGENT.md`. `ntintel.research due` gives it the day's list: problems the monitoring found, listings and posts to read again, keywords, suppliers and backlog entries, each taking its turn.
+2. It pushes data and a record of the run. The numbers in the record are counted from the data, not claimed.
+3. `publish-research.yml` runs from the default branch. It first looks at which files changed, before checking any of them out. It refuses anything but the listed data files, deleted records, a flood of new ones, and a supplier made "verified".
+4. What passes becomes one commit with a summary, and the site is tested and deployed. When nothing changed there is no commit.
+5. Every outcome reaches the run log. If no run starts for 27 hours, the monitoring says so in the feed and through the channels.
 
 ### How a finding travels in the local copy
 
@@ -98,7 +125,7 @@ Backups are needed with any single server: a nightly `pg_dump` to separate stora
 
 ## AI cost
 
-Extraction is planned for Phase 5, after a keyword filter. At 100 items a day, 2,000 tokens in and 400 out:
+The daily research uses the owner's Claude plan and has no bill of its own. The table is for extraction through the API, which is not built. At 100 items a day, 2,000 tokens in and 400 out:
 
 | Model | Price per million tokens, in / out | About per month |
 |---|---|---|

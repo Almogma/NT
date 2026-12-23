@@ -21,4 +21,3 @@
 - [ ] Permission to monitor from the shops whose terms rule it out: TCG Haven, Jumanji, Arcane, Skyfox, TeoStore, 401 Games
 - [ ] Terms review for Llibreria Kritik, whose terms links could not be read
 - [ ] Live shop search through Shopify's catalog API, on request and without storing results, as its terms require
-- [ ] Refresh the public dataset by hand
