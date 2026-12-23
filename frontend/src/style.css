@@ -414,6 +414,25 @@ tbody tr:hover, tr.on { background: var(--raised); }
 .link-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .compare-block { border-color: var(--accent) !important; }
 
+/* Credibility. The words carry the class, the colour repeats it. */
+.cred { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 2px 10px; border-radius: 8px; font-size: 0.86rem; font-weight: 650; line-height: 1.6; background: var(--raised); color: var(--ink-2); }
+.cred b { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.cred-high, .cred-credible { background: var(--good-soft); color: var(--good); }
+.cred-promising, .cred-caution { background: var(--warn-soft); color: var(--warn); }
+.cred-risk { background: var(--bad-soft); color: var(--bad); }
+.cred-link { display: inline-block; text-decoration: none; }
+.cred-link:hover .cred { text-decoration: underline; }
+.report { display: grid; gap: 12px; }
+.score strong { font: 400 1.9rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.review { padding-block: 16px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.review-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.review-rating { font-weight: 700; }
+.review h4 { font-size: 1rem; }
+.parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px 28px; }
+.part-head { display: flex; justify-content: space-between; gap: 12px; }
+.part-bar { height: 10px; margin-block: 6px; border-radius: 4px; background: var(--raised); overflow: hidden; }
+.part-bar span { display: block; height: 100%; background: var(--bar); }
+
 /* Map */
 .map-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); background: light-dark(#e8eff3, #131a20); margin-bottom: 10px; }
 .map { width: 100%; min-width: 680px; }

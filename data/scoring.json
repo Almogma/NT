@@ -1,0 +1,21 @@
+{
+  "weights": {
+    "identity": 15,
+    "reviews": 25,
+    "history": 20,
+    "fulfilment": 15,
+    "payment": 10,
+    "policies": 10,
+    "contact": 5
+  },
+  "min_coverage": 50,
+  "high_min_coverage": 75,
+  "bands": { "high": 90, "credible": 75, "promising": 60, "caution": 40, "risk": 0 },
+  "penalty": { "1": 1, "2": 3, "3": 6, "4": 12, "5": 25 },
+  "max_penalty": 40,
+  "severe_from": 4,
+  "severe_cap": 59,
+  "recent_months": 12,
+  "full_history_years": 8,
+  "price_rules": ["price_outlier"]
+}

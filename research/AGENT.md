@@ -74,6 +74,8 @@ The shapes and their rules are in `backend/ntintel/dataset.py`; look at a neighb
 - `shipping.israel_rate` only if the shop's own page states a price for sending to Israel.
 - A supplier that went bad (closed, new complaints from several independent sources) gets a `risks` entry
   with its source, and `status: high_risk` when the reason is stated there.
+- Independent evidence about a supplier goes in `credibility.json`. Follow `CREDIBILITY.md`; the score
+  follows from the evidence, and nobody types it in.
 
 Add new records at the end of a file and keep the formatting (two spaces, `ensure_ascii=False`), so that
 the change can be merged with work done at the same time.

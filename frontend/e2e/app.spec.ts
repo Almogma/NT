@@ -441,3 +441,31 @@ test("the back button closes an open form", async ({ page }) => {
   await page.goto("#/feed?add=1");
   await expect(page.locator("#sheet [name=url]")).toBeVisible();
 });
+
+test("a verification report shows its evidence, and says when there is too little of it", async ({ page }) => {
+  await page.goto("#/suppliers?trust=credible");
+  await expect(page.locator(".supplier").first()).toBeVisible();
+  await expect(page.locator(".supplier .cred-unrated")).toHaveCount(0);
+  await page.locator('.supplier a[href="#/suppliers?report=cardotaku"]').first().click();
+  await expect(page.locator("h1")).toBeFocused();
+  await expect(page.locator(".score strong").first()).toHaveText(/^\d+$/);
+  await expect(page.locator('.review a[href^="https://www.trustpilot.com/"]').first()).toBeVisible();
+  await page.goto("#/suppliers?report=rotemz");
+  await expect(page.locator(".report .cred")).toHaveText("Unrated, too little evidence");
+  await expect(page.locator(".score").first()).toHaveText("Not known");
+});
+
+test("credibility weights can be changed and put back", async ({ page }) => {
+  const score = async () => {
+    await page.goto("#/suppliers?report=play-in");
+    return Number(await page.locator(".score strong").first().innerText());
+  };
+  const before = await score();
+  await page.goto("#/settings");
+  await page.locator("[data-weights] [name=fulfilment]").fill("90");
+  await page.locator("[data-weights] [name=fulfilment]").blur();
+  expect(await score()).toBeLessThan(before);
+  await page.goto("#/settings");
+  await page.locator("[data-reset-weights]").click();
+  expect(await score()).toBe(before);
+});
