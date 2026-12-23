@@ -55,7 +55,7 @@ function compareTable(leads: Lead[], params: URLSearchParams): Html {
         ${row(t("filter.country"), (l) => html`${flag(l.supplier.country)} ${place(l.supplier)}`)}
         ${row(t("hunter.price"), (l) => (l.offer.price ? formatPrice(l.offer.price) : t("price.none")))}
         ${row(t("hunter.converted", { currency }), (l) => (l.converted === null ? "–" : html`<b class="${l.converted === best && "best"}">${formatAbout(l.converted, currency)}</b>`))}
-        ${row(t("msrp.official"), (l) => premiumBadge(offerPremium(l.offer)))}
+        ${row(t("msrp.against"), (l) => premiumBadge(offerPremium(l.offer)))}
         <tr><th scope="row">${t("hunter.landed")}</th>${landed.map((c) => html`<td>${c ? formatAbout(c.total, "ILS") : "–"}</td>`)}</tr>
         ${row(t("hunter.state"), (l) => state(l.offer.state))}
         ${row(t("hunter.quantity"), (l) => (l.offer.quantity === null ? t("unknown") : formatNumber(l.offer.quantity)))}

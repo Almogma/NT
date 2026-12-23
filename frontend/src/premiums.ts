@@ -1,12 +1,12 @@
 /** How the distance from Bandai's official price is shown, on every page that shows a price. */
-import { offers, productById, supplierById, type Offer, type Product } from "./data";
+import { offers, productById, unitsOf, supplierById, type Offer, type Product } from "./data";
 import { formatDate } from "./dates";
 import { html, type Html } from "./html";
 import { formatNumber, t } from "./i18n";
 import { kindInText } from "./labels";
 import type { FeedItem } from "./live";
 import { formatAbout, formatMoney, formatPrice } from "./money";
-import { badge, BAND_IDS, bands, estimatedPremium, homeRegion, officialPrices, premium, type EstimatedPremium, type MsrpRecord, type NoPremium, type OfferLike, type Premium } from "./msrp";
+import { badge, BAND_IDS, bands, estimate, estimatedPremium, homeRegion, officialPrices, premium, type EstimatedPremium, type MsrpRecord, type NoPremium, type OfferLike, type Premium } from "./msrp";
 import type { Post } from "./social";
 import { load } from "./store";
 import { sourceLink } from "./view";
@@ -119,6 +119,21 @@ export function officialTable(list: Product[]): Html {
     <thead><tr>${many && html`<th>${t("filter.product")}</th>`}<th>${t("msrp.region")}</th><th>${t("msrp.official")}</th><th>${t("msrp.tax")}</th><th>${t("msrp.checked")}</th></tr></thead>
     <tbody>${list.flatMap((p) => officialPrices(p.id).map((r, i) => row(r, many ? html`<td>${i === 0 && html`<a href="#/products?id=${p.id}">${p.code ?? p.name}</a> <small class="muted">${t(`lang.${p.language}`)}</small>`}</td>` : null)))}</tbody>
   </table></div>`;
+}
+
+/** The yardstick used while Bandai has no price, set apart from its own prices. Null when no product here needs one. */
+export function estimateTable(list: Product[]): Html | null {
+  const found = list.flatMap((p) => unitsOf(p).flatMap((unit) => { const e = estimate(p, unit); return e ? [{ p, e }] : []; }));
+  if (!found.length) return null;
+  return html`<section class="block"><h2>${t("msrp.estimate.title")}</h2>
+    <p class="muted">${t("msrp.estimate.lead", { n: found[0]!.e.record.markup_percent })}</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="${t("msrp.estimate.title")}"><table class="price-table">
+    <thead><tr><th>${t("filter.product")}</th><th class="num">${t("msrp.estimate")}</th><th class="num">${t("msrp.estimate.launch")}</th><th>${t("msrp.checked")}</th></tr></thead>
+    <tbody>${found.map(({ p, e }) => { const from = e.record.based_on; return html`<tr>
+      <td>${p.code ?? p.name} ${kindInText(e.unit)} <small class="muted">${t(`lang.${p.language}`)}</small></td>
+      <td class="num" data-label="${t("msrp.estimate")}"><b>${formatPrice(e)}</b></td>
+      <td class="num" data-label="${t("msrp.estimate.launch")}">${formatPrice(from.price)} <small class="muted">/ ${kindInText(e.record.unit)}, ${from.code}</small></td>
+      <td>${sourceLink(from.source)}</td></tr>`; })}</tbody></table></div></section>`;
 }
 
 /** The colours and where each one ends. */

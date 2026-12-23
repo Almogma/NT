@@ -8,7 +8,7 @@ import { formatNumber, list, t, tn, tr } from "../i18n";
 import { age, countryName, flag, language, languageName, state } from "../labels";
 import { formatAbout, formatMoney, formatPrice, rates } from "../money";
 import { byPrice, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
-import { offerPremium, officialTable, premiumBadge } from "../premiums";
+import { offerPremium, estimateTable, officialTable, premiumBadge } from "../premiums";
 import { empty, header, link, outside, section, select, tabs, type View } from "../view";
 import { against, againstFilters } from "./against";
 import { historyOf } from "./history";
@@ -34,7 +34,7 @@ function chart(leads: Lead[], label: string): Html {
 function table(rows: Lead[]): Html {
   const currency = displayCurrency();
   return html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("prices.table")}"><table class="price-table">
-    <thead><tr><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("hunter.state")}</th><th class="num">${t("hunter.price")}</th><th class="num">${t("prices.perbox", { currency })}</th><th class="num">${t("prices.perpack")}</th><th>${t("msrp.official")}</th><th class="num">${t("hunter.landed")}</th><th>${t("hunter.checked")}</th><th><span class="sr">${t("nav.calculator")}</span></th></tr></thead>
+    <thead><tr><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("hunter.state")}</th><th class="num">${t("hunter.price")}</th><th class="num">${t("prices.perbox", { currency })}</th><th class="num">${t("prices.perpack")}</th><th>${t("msrp.against")}</th><th class="num">${t("hunter.landed")}</th><th>${t("hunter.checked")}</th><th><span class="sr">${t("nav.calculator")}</span></th></tr></thead>
     <tbody>${rows.map((l) => {
       const { offer: o, product: p, supplier: s, perBox } = l;
       const each = packs(l);
@@ -46,7 +46,7 @@ function table(rows: Lead[]): Html {
         <td class="num" data-label="${t("hunter.price")}">${o.price ? formatPrice(o.price) : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
         <td class="num" data-label="${t("hunter.perbox")}">${perBox !== null ? formatMoney(perBox, currency) : o.price && isBoxed(o.unit) && html`<span class="muted">${t("prices.norate")}</span>`}</td>
         <td class="num" data-label="${t("prices.perpack")}">${perBox !== null && each && formatMoney(perBox / each, currency)}</td>
-        <td data-label="${t("msrp.official")}">${o.price && premiumBadge(offerPremium(o))}</td>
+        <td data-label="${t("msrp.against")}">${o.price && premiumBadge(offerPremium(o))}</td>
         <td class="num" data-label="${t("hunter.landed")}">${cost && formatAbout(cost.total, "ILS")}</td>
         <td class="checked">${formatStamp(o.checked_at)} ${age(o.checked_at)}</td>
         <td>${o.price && html`<a class="button small" href="#/calculator?add=${offerKey(o)}">${t("do.calculate")}</a>`}</td>
@@ -101,7 +101,7 @@ export const pricesView: View = {
         : tab === "msrp"
           ? against(rows, params)
         : tab === "official"
-          ? html`<p class="muted">${t("msrp.official.lead")}</p>${officialTable(products)}`
+          ? html`<p class="muted">${t("msrp.official.lead")}</p>${officialTable(products)}${estimateTable(products)}`
         : tab === "countries"
           ? countries(rows)
           : tab === "editions"

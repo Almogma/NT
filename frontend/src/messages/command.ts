@@ -55,6 +55,8 @@ export const command = {
   "news.topic.official": ["Official", "רשמי"],
   "news.topic.other": ["Update", "עדכון"],
 
+  "home.cover.alt": ["Poster of the NARUTO CARD GAME, arriving in 2027: Naruto and Sasuke in mid-air", "פוסטר של NARUTO CARD GAME, מגיע ב־2027: נארוטו וסאסקה באוויר"],
+  "home.cover.credit": ["This is a fan site, not an official Bandai site. The poster:", "זה אתר מעריצים ולא אתר רשמי של בנדאי. הפוסטר:"],
   "home.view": ["See the booster set", "לסט הבוסטרים"],
   "home.alert": ["Alert me on NT-01", "התראה על NT-01"],
   "home.today": ["The last 24 hours", "24 השעות האחרונות"],

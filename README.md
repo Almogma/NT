@@ -128,4 +128,4 @@ backend/    PostgreSQL schema, dataset checks, worker and API: Python
 
 More: [architecture](ARCHITECTURE.md), [store accounts](ACCOUNTS.md), [research](RESEARCH.md), [sources](SOURCES.md), [security](SECURITY.md), [roadmap](ROADMAP.md), [open work](TODO.md), [changes](CHANGELOG.md).
 
-This is an independent tool, not affiliated with Bandai, Shueisha or Masashi Kishimoto. It contains no official artwork.
+This is an independent tool, not affiliated with Bandai, Shueisha or Masashi Kishimoto. The one official picture is the poster at the top of the Command Center, chosen by the owner and shown with its copyright line (`frontend/src/cover.ts`). Product pictures are our own drawings.
