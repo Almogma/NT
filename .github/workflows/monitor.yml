@@ -11,6 +11,14 @@ on:
         description: Send a test message to every channel that is set up
         type: boolean
         default: false
+      report_now:
+        description: Write today's report now, or again
+        type: boolean
+        default: false
+      research_run:
+        description: Filled in by the daily research. Leave it empty.
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -30,11 +38,16 @@ jobs:
       - run: uv sync --locked --no-dev
         working-directory: backend
       - name: Fetch the last pass
-        run: .github/scripts/live-data.sh load "$RUNNER_TEMP/live"
+        id: load
+        run: |
+          .github/scripts/live-data.sh load "$RUNNER_TEMP/live"
+          echo "PASS_STARTED_AT=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
       - name: Check the pages and send alerts
         working-directory: backend
         env:
           TEST_NOTIFICATION: ${{ inputs.test_notification }}
+          REPORT_NOW: ${{ inputs.report_now }}
+          RESEARCH_RUN: ${{ inputs.research_run }}
           NOTIFY_RULES: ${{ secrets.NOTIFY_RULES }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -49,6 +62,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: .github/scripts/live-data.sh save "$RUNNER_TEMP/live"
+      # A failed pass leaves the files of the last good one as they were, so only the log grows.
+      - name: Record a failed pass
+        if: failure() && steps.load.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          (cd backend && uv run --no-sync python -m ntintel.runs "$RUNNER_TEMP/live")
+          .github/scripts/live-data.sh save "$RUNNER_TEMP/live"
 
   # GitHub turns schedules off in a repository without activity for 60 days. Enabling the
   # workflow again prevents that. A separate job, so the one that reads pages lacks this right.

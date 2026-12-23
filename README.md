@@ -18,6 +18,8 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 | Install as an app, open offline | Working |
 | Scheduled monitoring of Bandai's pages in four regions and four shops | Built. Runs on GitHub about every 30 minutes, with no server |
 | Alerts by Telegram, Discord, email and browser push, with rules and quiet hours | Built. Each needs a key from you: [setup, in Hebrew](ALERTS.md) |
+| Opportunity scores, change history and a daily report, worked out in every pass | Built |
+| Daily research on the web by Claude, published only after every check passes | Built. It starts from a scheduled task in the owner's Claude account and uses that plan's quota |
 | The same monitoring in a private database, plus one more shop | Working, on your computer |
 | Reading Discord and Telegram channels, syncing between devices | **Not built.** See [ROADMAP.md](ROADMAP.md) |
 
@@ -31,6 +33,20 @@ Scheduled checks are not real time: shops are read every 3 hours, and GitHub can
 cd backend
 uv run python -m ntintel.cloud /tmp/live   # reads the real pages; sends only if a channel's variables are set
 ```
+
+## The agents
+
+| | Monitoring | Research |
+|---|---|---|
+| What runs it | GitHub Actions, `monitor.yml` | A scheduled task in the owner's Claude account, once a day |
+| What it does | Reads the reviewed pages, ranks opportunities, logs changes, writes the daily report, sends alerts | Follows [research/AGENT.md](research/AGENT.md): searches, reads pages again, adds and corrects records |
+| Run now | [Monitor](https://github.com/Almogma/NT/actions/workflows/monitor.yml), **Run workflow** | [Scheduled tasks](https://claude.ai/code/scheduled), **Run now** |
+| Pause | **Disable workflow** on the same page | Switch the task off, or set `research.paused` in `data/agent.json` |
+| Cost | None, for a public repository | Part of the Claude plan's quota |
+
+`data/agent.json` holds what the owner may tune: weights and limits of the score, countries, languages, keywords, kinds of source and the hours. Neither agent depends on anyone's computer or on an open website.
+
+The report is written by the first pass after `report.daily_at`. To write it again, run **Monitor** with **Write today's report now**.
 
 ## Run the monitoring on your computer
 

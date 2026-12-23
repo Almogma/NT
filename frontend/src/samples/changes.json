@@ -1,0 +1,405 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "3831d0cbafbdf578",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "blackfire",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "international_unconfirmed",
+   "title": {
+    "en": "ADC Blackfire Entertainment",
+    "he": "ADC Blackfire Entertainment"
+   },
+   "url": "https://www.blackfire.eu/en-gb/",
+   "supplier": "blackfire",
+   "product": null
+  },
+  {
+   "id": "d6e036b2c54873ac",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "tcghaven",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "no",
+   "title": {
+    "en": "TCG Haven",
+    "he": "TCG Haven"
+   },
+   "url": "https://tcghaven.nl/",
+   "supplier": "tcghaven",
+   "product": null
+  },
+  {
+   "id": "e5fb9ced9b7984ae",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "universe-tcg",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "confirmed",
+   "title": {
+    "en": "Universe TCG",
+    "he": "Universe TCG"
+   },
+   "url": "https://www.universetcg.com/",
+   "supplier": "universe-tcg",
+   "product": null
+  },
+  {
+   "id": "6cb25523821d2d30",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "universe-tcg",
+   "field": "payments",
+   "before": "",
+   "after": "apple_pay, card, google_pay, paypal",
+   "title": {
+    "en": "Universe TCG",
+    "he": "Universe TCG"
+   },
+   "url": "https://www.universetcg.com/",
+   "supplier": "universe-tcg",
+   "product": null
+  },
+  {
+   "id": "88b960f24ea16f15",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "teostore",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "no",
+   "title": {
+    "en": "TeoStore",
+    "he": "TeoStore"
+   },
+   "url": "https://teostore.it/",
+   "supplier": "teostore",
+   "product": null
+  },
+  {
+   "id": "507a9be70fb85b95",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "teostore",
+   "field": "payments",
+   "before": "",
+   "after": "apple_pay, card, google_pay, klarna, paypal",
+   "title": {
+    "en": "TeoStore",
+    "he": "TeoStore"
+   },
+   "url": "https://teostore.it/",
+   "supplier": "teostore",
+   "product": null
+  },
+  {
+   "id": "b2ce08ef4112f5be",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "jumanji",
+   "field": "payments",
+   "before": "",
+   "after": "card, paypal",
+   "title": {
+    "en": "Jumanji Games",
+    "he": "Jumanji Games"
+   },
+   "url": "https://www.jumanjigames.it/",
+   "supplier": "jumanji",
+   "product": null
+  },
+  {
+   "id": "d0253fe6f96496ba",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "fantasiacards",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "no",
+   "title": {
+    "en": "FantasiaCards",
+    "he": "FantasiaCards"
+   },
+   "url": "https://fantasiacards.de/",
+   "supplier": "fantasiacards",
+   "product": null
+  },
+  {
+   "id": "1a8474f3f742fc59",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "fantasiacards",
+   "field": "payments",
+   "before": "",
+   "after": "apple_pay, card, google_pay, klarna, paypal",
+   "title": {
+    "en": "FantasiaCards",
+    "he": "FantasiaCards"
+   },
+   "url": "https://fantasiacards.de/",
+   "supplier": "fantasiacards",
+   "product": null
+  },
+  {
+   "id": "b147f2a6d143158f",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "arcane",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "international_unconfirmed",
+   "title": {
+    "en": "Arcane Maid Café",
+    "he": "Arcane Maid Café"
+   },
+   "url": "https://arcanecafe.com/",
+   "supplier": "arcane",
+   "product": null
+  },
+  {
+   "id": "eca34712b0838d08",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "skyfox",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "international_unconfirmed",
+   "title": {
+    "en": "Skyfox Games",
+    "he": "Skyfox Games"
+   },
+   "url": "https://skyfoxgames.com/",
+   "supplier": "skyfox",
+   "product": null
+  },
+  {
+   "id": "4b0b52b312fe8213",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "skyfox",
+   "field": "payments",
+   "before": "",
+   "after": "card, paypal",
+   "title": {
+    "en": "Skyfox Games",
+    "he": "Skyfox Games"
+   },
+   "url": "https://skyfoxgames.com/",
+   "supplier": "skyfox",
+   "product": null
+  },
+  {
+   "id": "9dc9c67086231c7d",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "401-games",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "no",
+   "title": {
+    "en": "401 Games",
+    "he": "401 Games"
+   },
+   "url": "https://store.401games.ca/",
+   "supplier": "401-games",
+   "product": null
+  },
+  {
+   "id": "69ec04b0789ce7c9",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "banana-games",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "inquiry",
+   "title": {
+    "en": "Banana Games & Hobby",
+    "he": "Banana Games & Hobby"
+   },
+   "url": "https://bananagames.ca/",
+   "supplier": "banana-games",
+   "product": null
+  },
+  {
+   "id": "b63648ca6bdcbd19",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "gameology",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "confirmed",
+   "title": {
+    "en": "Gameology",
+    "he": "Gameology"
+   },
+   "url": "https://www.gameology.com.au/",
+   "supplier": "gameology",
+   "product": null
+  },
+  {
+   "id": "4a3a3eb3ccb8c2dc",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "jct",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "international_unconfirmed",
+   "title": {
+    "en": "JCT Store",
+    "he": "JCT Store"
+   },
+   "url": "https://jctstore.jp/en",
+   "supplier": "jct",
+   "product": null
+  },
+  {
+   "id": "ab3c5c7ce8530542",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "jct",
+   "field": "payments",
+   "before": "",
+   "after": "bank_transfer, card, wise",
+   "title": {
+    "en": "JCT Store",
+    "he": "JCT Store"
+   },
+   "url": "https://jctstore.jp/en",
+   "supplier": "jct",
+   "product": null
+  },
+  {
+   "id": "0c446f0df2c32fd4",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "japan-tcg-direct",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "international_unconfirmed",
+   "title": {
+    "en": "Japan TCG Direct",
+    "he": "Japan TCG Direct"
+   },
+   "url": "https://japantcgdirect.com/",
+   "supplier": "japan-tcg-direct",
+   "product": null
+  },
+  {
+   "id": "450def9dff83be6c",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "japan-tcg-direct",
+   "field": "payments",
+   "before": "",
+   "after": "apple_pay, card, google_pay, paypal",
+   "title": {
+    "en": "Japan TCG Direct",
+    "he": "Japan TCG Direct"
+   },
+   "url": "https://japantcgdirect.com/",
+   "supplier": "japan-tcg-direct",
+   "product": null
+  },
+  {
+   "id": "7ed8575d8be4015c",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "nippon-tcg",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "international_unconfirmed",
+   "title": {
+    "en": "Nippon TCG",
+    "he": "Nippon TCG"
+   },
+   "url": "https://nippontcg.com/",
+   "supplier": "nippon-tcg",
+   "product": null
+  },
+  {
+   "id": "e67cb789edee68d7",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "nippon-tcg",
+   "field": "payments",
+   "before": "",
+   "after": "bank_transfer, crypto",
+   "title": {
+    "en": "Nippon TCG",
+    "he": "Nippon TCG"
+   },
+   "url": "https://nippontcg.com/",
+   "supplier": "nippon-tcg",
+   "product": null
+  },
+  {
+   "id": "7214557079139d64",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "sc-collection",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "confirmed",
+   "title": {
+    "en": "SC Collection",
+    "he": "SC Collection"
+   },
+   "url": "https://www.sc-collection.sg/",
+   "supplier": "sc-collection",
+   "product": null
+  },
+  {
+   "id": "ecf5f3e998616e43",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "hobbytown-my",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "no",
+   "title": {
+    "en": "Hobby Town Malaysia",
+    "he": "Hobby Town Malaysia"
+   },
+   "url": "https://hobbytown.com.my/",
+   "supplier": "hobbytown-my",
+   "product": null
+  },
+  {
+   "id": "fdf587d8444bd19e",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "brave-soul",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "international_unconfirmed",
+   "title": {
+    "en": "Brave Soul TCG",
+    "he": "Brave Soul TCG"
+   },
+   "url": "https://www.bravesoulcard.com/en/",
+   "supplier": "brave-soul",
+   "product": null
+  },
+  {
+   "id": "6851aacc2ca4a729",
+   "at": "2026-12-23T20:33:44.853045Z",
+   "record": "supplier",
+   "ref": "brave-soul",
+   "field": "payments",
+   "before": "",
+   "after": "card, other",
+   "title": {
+    "en": "Brave Soul TCG",
+    "he": "Brave Soul TCG"
+   },
+   "url": "https://www.bravesoulcard.com/en/",
+   "supplier": "brave-soul",
+   "product": null
+  }
+ ]
+}

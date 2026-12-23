@@ -20,12 +20,14 @@ case $action in
     [ "$code" = 0 ] || exit "$code"
     copy=$(mktemp -d)
     git clone --quiet --depth 1 --branch "$branch" "$remote" "$copy"
-    cp "$copy/live.json" "$copy/state.json" "$directory/"
+    rm -rf "$copy/.git"
+    cp -R "$copy/." "$directory/"
     ;;
   save)
     cd "$directory"
     git init --quiet --initial-branch "$branch"
-    git add live.json state.json
+    git add -- *.json
+    if [ -d reports ]; then git add -- reports/*.json; fi
     git -c user.name="github-actions[bot]" \
       -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
       commit --quiet --message "Monitoring pass, $(date -u +%FT%RZ)"

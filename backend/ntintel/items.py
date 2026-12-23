@@ -24,6 +24,8 @@ Kind = Literal[
     "msrp_changed",
     "social_post",
     "source_problem",
+    "opportunity",
+    "daily_report",
 ]
 LANGUAGES = ("en", "he")
 

@@ -1,0 +1,966 @@
+{
+ "version": 1,
+ "date": "2026-12-23",
+ "since": "2026-12-22T20:33:44.853045Z",
+ "generated_at": "2026-12-23T20:33:44.853045Z",
+ "runs": {
+  "monitor": 2,
+  "research": 0,
+  "failed": 0
+ },
+ "sections": {
+  "top": [],
+  "new_suppliers": [
+   {
+    "title": {
+     "en": "Samurai Sword Tokyo",
+     "he": "Samurai Sword Tokyo"
+    },
+    "url": "https://samuraiswordtokyo.com/",
+    "change": null,
+    "supplier": "samurai-sword-tokyo",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CARDOTAKU",
+     "he": "CARDOTAKU"
+    },
+    "url": "https://cardotaku.com/",
+    "change": null,
+    "supplier": "cardotaku",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "JumpIchiban",
+     "he": "JumpIchiban"
+    },
+    "url": "https://jumpichiban.com/",
+    "change": null,
+    "supplier": "jumpichiban",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Japan Figure Store",
+     "he": "Japan Figure Store"
+    },
+    "url": "https://japan-figure.com/",
+    "change": null,
+    "supplier": "japan-figure",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Nin-Nin-Game",
+     "he": "Nin-Nin-Game"
+    },
+    "url": "https://www.nin-nin-game.com/",
+    "change": null,
+    "supplier": "nin-nin-game",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zenpan Japan",
+     "he": "Zenpan Japan"
+    },
+    "url": "https://zenpan-japan.com/",
+    "change": null,
+    "supplier": "zenpan-japan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG AKIBA",
+     "he": "TCG AKIBA"
+    },
+    "url": "https://tcg-akiba.com/",
+    "change": null,
+    "supplier": "tcg-akiba",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Ganesha Cards",
+     "he": "Ganesha Cards"
+    },
+    "url": "https://www.ganeshacards.com/",
+    "change": null,
+    "supplier": "ganesha-cards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Pro (Treka Pro)",
+     "he": "TCG Pro (Treka Pro)"
+    },
+    "url": "https://tcgprojp.com/",
+    "change": null,
+    "supplier": "tcg-pro-japan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyLink Japan",
+     "he": "HobbyLink Japan"
+    },
+    "url": "https://www.hlj.com/",
+    "change": null,
+    "supplier": "hobbylink-japan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Solaris Japan",
+     "he": "Solaris Japan"
+    },
+    "url": "https://solarisjapan.com/",
+    "change": null,
+    "supplier": "solaris-japan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Game Academia Singapore",
+     "he": "Game Academia Singapore"
+    },
+    "url": "https://game-academia.com/",
+    "change": null,
+    "supplier": "game-academia",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Flagship Games",
+     "he": "Flagship Games"
+    },
+    "url": "https://www.flagshipgames.sg/",
+    "change": null,
+    "supplier": "flagship-games-sg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "SakuraPlay",
+     "he": "SakuraPlay"
+    },
+    "url": "https://www.sakuraplay.sg/",
+    "change": null,
+    "supplier": "sakuraplay-sg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "DataBlitz",
+     "he": "DataBlitz"
+    },
+    "url": "https://ecommerce.datablitz.com.ph/",
+    "change": null,
+    "supplier": "datablitz-ph",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Ace Cards Sdn Bhd",
+     "he": "Ace Cards Sdn Bhd"
+    },
+    "url": "https://acecards.com/",
+    "change": null,
+    "supplier": "ace-cards-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCGHOBBY",
+     "he": "TCGHOBBY"
+    },
+    "url": "https://www.tcghobby.com/",
+    "change": null,
+    "supplier": "tcghobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Corner",
+     "he": "TCG Corner"
+    },
+    "url": "https://tcg-corner.com/",
+    "change": null,
+    "supplier": "tcg-corner",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG_Korea",
+     "he": "TCG_Korea"
+    },
+    "url": "https://tcg-korea.com/",
+    "change": null,
+    "supplier": "tcg-korea",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kworld TCG",
+     "he": "Kworld TCG"
+    },
+    "url": "https://kworldtcg.com/",
+    "change": null,
+    "supplier": "kworld-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brickznmore",
+     "he": "Brickznmore"
+    },
+    "url": "https://brickznmore.myshopify.com/",
+    "change": null,
+    "supplier": "brickznmore",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "S-Games",
+     "he": "S-Games"
+    },
+    "url": "https://s-games.at/",
+    "change": null,
+    "supplier": "s-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ChocoCards",
+     "he": "ChocoCards"
+    },
+    "url": "https://chococards.be/",
+    "change": null,
+    "supplier": "chococards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Alphaspel",
+     "he": "Alphaspel"
+    },
+    "url": "https://alphaspel.se/",
+    "change": null,
+    "supplier": "alphaspel",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Aquitaz",
+     "he": "Aquitaz"
+    },
+    "url": "https://aquitaz.se/",
+    "change": null,
+    "supplier": "aquitaz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dracoon",
+     "he": "Dracoon"
+    },
+    "url": "https://dracoon.nl/",
+    "change": null,
+    "supplier": "dracoon",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "The Uncommon Shop",
+     "he": "The Uncommon Shop"
+    },
+    "url": "https://theuncommonshop.ch/",
+    "change": null,
+    "supplier": "the-uncommon-shop",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BaruZcard Tcg & Accessori",
+     "he": "BaruZcard Tcg & Accessori"
+    },
+    "url": "https://baruzcard.it/",
+    "change": null,
+    "supplier": "baruzcard",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Metamorph Center",
+     "he": "Metamorph Center"
+    },
+    "url": "https://metamorphcenter.com/",
+    "change": null,
+    "supplier": "metamorph-center",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Plugstars ath",
+     "he": "Plugstars ath"
+    },
+    "url": "https://plugstarsath.com/",
+    "change": null,
+    "supplier": "plugstars-ath",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Play-in",
+     "he": "Play-in"
+    },
+    "url": "https://www.play-in.com/",
+    "change": null,
+    "supplier": "play-in",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "LorenZone",
+     "he": "LorenZone"
+    },
+    "url": "https://lorenzone.fr/",
+    "change": null,
+    "supplier": "lorenzone",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ONYTCG",
+     "he": "ONYTCG"
+    },
+    "url": "https://www.onytcg.it/",
+    "change": null,
+    "supplier": "onytcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "MyPops",
+     "he": "MyPops"
+    },
+    "url": "https://www.mypops.ca/",
+    "change": null,
+    "supplier": "mypops-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "New Realm Games",
+     "he": "New Realm Games"
+    },
+    "url": "https://newrealmgames.com/",
+    "change": null,
+    "supplier": "new-realm-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ToyWiz",
+     "he": "ToyWiz"
+    },
+    "url": "https://toywiz.com/",
+    "change": null,
+    "supplier": "toywiz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Anime Market",
+     "he": "Anime Market"
+    },
+    "url": "https://anime-market.co.il/",
+    "change": null,
+    "supplier": "anime-market-il",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCGisrael",
+     "he": "TCGisrael"
+    },
+    "url": "https://tcgisrael.co.il/",
+    "change": null,
+    "supplier": "tcgisrael",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PokeZone (פוקיזון)",
+     "he": "PokeZone (פוקיזון)"
+    },
+    "url": "https://www.pokezone.co.il/",
+    "change": null,
+    "supplier": "pokezone-il",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "IsraelPokeCards",
+     "he": "IsraelPokeCards"
+    },
+    "url": "https://pokecards.co.il/",
+    "change": null,
+    "supplier": "israelpokecards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "QueensCards",
+     "he": "QueensCards"
+    },
+    "url": "https://www.queenscards.com/",
+    "change": null,
+    "supplier": "queenscards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mister Helium (מיסטר הליום)",
+     "he": "Mister Helium (מיסטר הליום)"
+    },
+    "url": "https://mister-helium.co.il/",
+    "change": null,
+    "supplier": "mister-helium",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "verified_suppliers": [],
+  "preorders": [],
+  "cases": [],
+  "products": [],
+  "price_drops": [],
+  "restocks": [],
+  "expired": [
+   {
+    "title": {
+     "en": "NT-01 booster box at FantasiaCards",
+     "he": "NT-01 קופסת בוסטרים ב-FantasiaCards"
+    },
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "change": {
+     "field": "tier",
+     "before": "needs_verification",
+     "after": "expired"
+    },
+    "supplier": "fantasiacards",
+    "product": "nt-01-en",
+    "opportunity": "offer:fantasiacards/nt-01-en/booster_box"
+   }
+  ],
+  "credibility": [],
+  "israel": [
+   {
+    "title": {
+     "en": "Universe TCG",
+     "he": "Universe TCG"
+    },
+    "url": "https://www.universetcg.com/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "confirmed"
+    },
+    "supplier": "universe-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gameology",
+     "he": "Gameology"
+    },
+    "url": "https://www.gameology.com.au/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "confirmed"
+    },
+    "supplier": "gameology",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "SC Collection",
+     "he": "SC Collection"
+    },
+    "url": "https://www.sc-collection.sg/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "confirmed"
+    },
+    "supplier": "sc-collection",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "KTCG",
+     "he": "KTCG"
+    },
+    "url": "https://ktcg.kr/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "confirmed"
+    },
+    "supplier": "ktcg",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "policies": [
+   {
+    "title": {
+     "en": "ADC Blackfire Entertainment",
+     "he": "ADC Blackfire Entertainment"
+    },
+    "url": "https://www.blackfire.eu/en-gb/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "international_unconfirmed"
+    },
+    "supplier": "blackfire",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Haven",
+     "he": "TCG Haven"
+    },
+    "url": "https://tcghaven.nl/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no"
+    },
+    "supplier": "tcghaven",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Universe TCG",
+     "he": "Universe TCG"
+    },
+    "url": "https://www.universetcg.com/",
+    "change": {
+     "field": "payments",
+     "before": "",
+     "after": "apple_pay, card, google_pay, paypal"
+    },
+    "supplier": "universe-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TeoStore",
+     "he": "TeoStore"
+    },
+    "url": "https://teostore.it/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no"
+    },
+    "supplier": "teostore",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TeoStore",
+     "he": "TeoStore"
+    },
+    "url": "https://teostore.it/",
+    "change": {
+     "field": "payments",
+     "before": "",
+     "after": "apple_pay, card, google_pay, klarna, paypal"
+    },
+    "supplier": "teostore",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Jumanji Games",
+     "he": "Jumanji Games"
+    },
+    "url": "https://www.jumanjigames.it/",
+    "change": {
+     "field": "payments",
+     "before": "",
+     "after": "card, paypal"
+    },
+    "supplier": "jumanji",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "FantasiaCards",
+     "he": "FantasiaCards"
+    },
+    "url": "https://fantasiacards.de/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no"
+    },
+    "supplier": "fantasiacards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "FantasiaCards",
+     "he": "FantasiaCards"
+    },
+    "url": "https://fantasiacards.de/",
+    "change": {
+     "field": "payments",
+     "before": "",
+     "after": "apple_pay, card, google_pay, klarna, paypal"
+    },
+    "supplier": "fantasiacards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Arcane Maid Café",
+     "he": "Arcane Maid Café"
+    },
+    "url": "https://arcanecafe.com/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "international_unconfirmed"
+    },
+    "supplier": "arcane",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Skyfox Games",
+     "he": "Skyfox Games"
+    },
+    "url": "https://skyfoxgames.com/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "international_unconfirmed"
+    },
+    "supplier": "skyfox",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Skyfox Games",
+     "he": "Skyfox Games"
+    },
+    "url": "https://skyfoxgames.com/",
+    "change": {
+     "field": "payments",
+     "before": "",
+     "after": "card, paypal"
+    },
+    "supplier": "skyfox",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "401 Games",
+     "he": "401 Games"
+    },
+    "url": "https://store.401games.ca/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no"
+    },
+    "supplier": "401-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby",
+     "he": "Banana Games & Hobby"
+    },
+    "url": "https://bananagames.ca/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry"
+    },
+    "supplier": "banana-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "JCT Store",
+     "he": "JCT Store"
+    },
+    "url": "https://jctstore.jp/en",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "international_unconfirmed"
+    },
+    "supplier": "jct",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "JCT Store",
+     "he": "JCT Store"
+    },
+    "url": "https://jctstore.jp/en",
+    "change": {
+     "field": "payments",
+     "before": "",
+     "after": "bank_transfer, card, wise"
+    },
+    "supplier": "jct",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Japan TCG Direct",
+     "he": "Japan TCG Direct"
+    },
+    "url": "https://japantcgdirect.com/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "international_unconfirmed"
+    },
+    "supplier": "japan-tcg-direct",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Japan TCG Direct",
+     "he": "Japan TCG Direct"
+    },
+    "url": "https://japantcgdirect.com/",
+    "change": {
+     "field": "payments",
+     "before": "",
+     "after": "apple_pay, card, google_pay, paypal"
+    },
+    "supplier": "japan-tcg-direct",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Nippon TCG",
+     "he": "Nippon TCG"
+    },
+    "url": "https://nippontcg.com/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "international_unconfirmed"
+    },
+    "supplier": "nippon-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Nippon TCG",
+     "he": "Nippon TCG"
+    },
+    "url": "https://nippontcg.com/",
+    "change": {
+     "field": "payments",
+     "before": "",
+     "after": "bank_transfer, crypto"
+    },
+    "supplier": "nippon-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Hobby Town Malaysia",
+     "he": "Hobby Town Malaysia"
+    },
+    "url": "https://hobbytown.com.my/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no"
+    },
+    "supplier": "hobbytown-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brave Soul TCG",
+     "he": "Brave Soul TCG"
+    },
+    "url": "https://www.bravesoulcard.com/en/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "international_unconfirmed"
+    },
+    "supplier": "brave-soul",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brave Soul TCG",
+     "he": "Brave Soul TCG"
+    },
+    "url": "https://www.bravesoulcard.com/en/",
+    "change": {
+     "field": "payments",
+     "before": "",
+     "after": "card, other"
+    },
+    "supplier": "brave-soul",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kira Cards",
+     "he": "Kira Cards"
+    },
+    "url": "https://www.kira-cards.com/en",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no"
+    },
+    "supplier": "kira-cards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Card Master",
+     "he": "Card Master"
+    },
+    "url": "https://www.cardmaster.co.il/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry"
+    },
+    "supplier": "card-master",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Card Master",
+     "he": "Card Master"
+    },
+    "url": "https://www.cardmaster.co.il/",
+    "change": {
+     "field": "payments",
+     "before": "",
+     "after": "card"
+    },
+    "supplier": "card-master",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "official": [],
+  "deadlines": [
+   {
+    "title": {
+     "en": "NT-01 sealed case at Carousell Singapore, Naruto TCG, SGD 1,900.00: in 3 days",
+     "he": "NT-01 קרטון סגור ב-Carousell Singapore, Naruto TCG, SGD 1,900.00: בעוד 3 ימים"
+    },
+    "url": "https://www.carousell.sg/p/naruto-tcg-enter-naruto-uzumaki-booster-box-english-nt-01-1480534330/",
+    "change": null,
+    "supplier": null,
+    "product": "nt-01-en",
+    "opportunity": "post:sg-case-1900"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at Carousell Singapore, Naruto TCG, SGD 165.00: in 3 days",
+     "he": "NT-01 קופסת בוסטרים ב-Carousell Singapore, Naruto TCG, SGD 165.00: בעוד 3 ימים"
+    },
+    "url": "https://www.carousell.sg/p/naruto-tcg-enter-naruto-uzumaki-booster-box-english-nt-01-1480534330/",
+    "change": null,
+    "supplier": null,
+    "product": "nt-01-en",
+    "opportunity": "post:sg-box-165"
+   }
+  ]
+ }
+}
