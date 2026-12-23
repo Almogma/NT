@@ -88,6 +88,7 @@ async function render(): Promise<void> {
   // A fresh element each time drops the previous view's listeners with it.
   const root = document.createElement("div");
   root.className = `view view-${page.path}`;
+  root.dataset.kanji = page.kanji;
   try {
     const view = await page.load();
     if (mine !== turn) return; // The reader has moved on while this page was loading.
@@ -166,7 +167,9 @@ connect((news) => {
 const day = 86_400_000;
 if (!rates()?.date || Date.now() - Date.parse(rates()!.date) > day) {
   refreshRates()
-    .then(() => !busy() && render())
+    .then(() => {
+      if (!busy()) void render();
+    })
     .catch(() => undefined); // Each page already says when rates are missing or how old they are.
 }
 

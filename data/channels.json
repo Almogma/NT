@@ -116,7 +116,7 @@
       "announcements"
     ],
     "monitoring": "authorization",
-    "monitoring_source": null,
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -182,7 +182,7 @@
       "announcements"
     ],
     "monitoring": "authorization",
-    "monitoring_source": null,
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -414,7 +414,7 @@
       "announcements"
     ],
     "monitoring": "authorization",
-    "monitoring_source": null,
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -872,7 +872,7 @@
       "announcements"
     ],
     "monitoring": "authorization",
-    "monitoring_source": null,
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -905,7 +905,7 @@
       "announcements"
     ],
     "monitoring": "authorization",
-    "monitoring_source": null,
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "found",
@@ -2338,7 +2338,7 @@
       "announcements"
     ],
     "monitoring": "authorization",
-    "monitoring_source": null,
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -2827,7 +2827,7 @@
       "announcements"
     ],
     "monitoring": "authorization",
-    "monitoring_source": null,
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -3180,7 +3180,7 @@
       "wholesale"
     ],
     "monitoring": "authorization",
-    "monitoring_source": null,
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -3695,7 +3695,7 @@
       "announcements"
     ],
     "monitoring": "authorization",
-    "monitoring_source": null,
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -3902,7 +3902,7 @@
       "announcements"
     ],
     "monitoring": "authorization",
-    "monitoring_source": null,
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -4179,7 +4179,7 @@
       "announcements"
     ],
     "monitoring": "authorization",
-    "monitoring_source": null,
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",

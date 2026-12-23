@@ -9,7 +9,9 @@ function offline(): Plugin {
     name: "offline",
     apply: "build",
     writeBundle(_, bundle) {
-      files = Object.keys(bundle).filter((name) => /\.(js|css|svg)$/.test(name) || /latin-wght|hebrew-wght/.test(name));
+      // Every flag is built, but only those of countries in the data are worth keeping offline.
+      const countries = new Set(["suppliers", "channels"].flatMap((name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8")).map((x: { country: string | null }) => x.country?.toLowerCase())));
+      files = Object.keys(bundle).filter((name) => /\.(js|css)$/.test(name) || /latin-wght|hebrew-wght/.test(name) || countries.has(/([a-z]{2})-[^/]*\.svg$/.exec(name)?.[1]));
     },
     closeBundle() {
       const path = new URL("./dist/sw.js", import.meta.url);

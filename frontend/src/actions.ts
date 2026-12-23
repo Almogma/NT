@@ -15,8 +15,7 @@ export function setTheme(theme: "dark" | "light" | null): void {
   if (theme) document.documentElement.dataset.theme = theme;
   else delete document.documentElement.dataset.theme;
   save("theme", theme);
-  const colour = getComputedStyle(document.documentElement).getPropertyValue("--ground").trim();
-  document.querySelector<HTMLMetaElement>("meta[name=theme-color]")!.content = colour;
+  document.querySelector<HTMLMetaElement>("meta[name=theme-color]")!.content = getComputedStyle(document.documentElement).backgroundColor;
 }
 
 export const otherLang = (): Lang => (Object.keys(LANGS) as Lang[]).find((l) => l !== lang())!;
