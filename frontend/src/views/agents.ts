@@ -38,7 +38,7 @@ function agentCard(info: AgentInfo, runs: AgentRun[]): Html {
   return html`<li class="agent">
     <h2>${t(`agent.${info.id}`)}</h2>
     <p>${t(`agent.${info.id}.what`)}</p>
-    <p class="live-line ${GOOD.includes(health) ? "live-ok" : health === "never" ? "" : "live-bad"}">${t(`agent.health.${health}`)}</p>
+    <p class="live-line ${GOOD.includes(health) ? "live-ok" : health === "never" || health === "manual" ? "" : "live-bad"}">${t(`agent.health.${health}`)}</p>
     <dl class="facts">
       ${fact(t("agent.last"), success ? html`${formatStamp(success.finished_at)} <small class="muted">${ago(success.finished_at)}</small>` : t("agent.never"))}
       ${fact(t("agent.next"), info.paused ? t("agent.health.paused") : info.next_run_at ? formatStamp(info.next_run_at) : t("unknown"))}

@@ -73,11 +73,16 @@ it("knows every agent, report section and changed field of the samples", () => {
 
 it("judges an agent by the age and the end of its last run", () => {
   const agent = { id: "research", paused: false, every_minutes: null, daily_at: "06:30", next_run_at: null } as AgentInfo;
-  const run = { agent: "research", started_at: "2026-12-24T04:30:00Z", status: "ok" } as AgentRun;
+  const run = { agent: "research", started_at: "2026-12-24T04:30:00Z", status: "ok", trigger: "schedule" } as AgentRun;
   const after = (hours: number, last = run) => agentHealth(agent, [last], Date.parse(run.started_at) + hours * 3_600_000);
   expect([after(1), after(25), after(30), after(80)]).toEqual(["running", "running", "late", "stopped"]);
   expect(after(1, { ...run, status: "failed" })).toBe("failing");
   expect(agentHealth(agent, [])).toBe("never");
+  const manual: AgentRun = { ...run, trigger: "manual" };
+  expect(after(1, manual)).toBe("manual");
+  expect(after(1, { ...manual, status: "failed" })).toBe("failing");
+  // A run by hand does not hide that the schedule has stopped.
+  expect(agentHealth(agent, [{ ...manual, started_at: "2026-12-28T04:30:00Z" }, run], Date.parse("2026-12-28T05:30:00Z"))).toBe("stopped");
   expect(agentHealth({ ...agent, paused: true }, [run])).toBe("paused");
 });
 

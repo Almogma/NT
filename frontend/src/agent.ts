@@ -224,17 +224,20 @@ export function agentHealth(
   agent: AgentInfo,
   runs: AgentRun[],
   now = Date.now(),
-): "paused" | "never" | "running" | "failing" | "late" | "stopped" {
+): "paused" | "never" | "manual" | "running" | "failing" | "late" | "stopped" {
   if (agent.paused) return "paused";
-  const last = runs.find((run) => run.agent === agent.id);
-  if (!last) return "never";
+  const mine = runs.filter((run) => run.agent === agent.id);
+  if (!mine.length) return "never";
+  // A run started by hand says nothing about the schedule, so only planned runs count for it.
+  const last = mine.find((run) => run.trigger === "schedule");
+  if (!last) return mine[0]!.status === "failed" ? "failing" : "manual";
   const turn = (agent.every_minutes ?? 1440) * 60_000;
   const turns = (now - Date.parse(last.started_at)) / turn;
   // GitHub often starts a job late, so a half-hourly turn or two may be missing.
   const [late, stopped] = agent.every_minutes ? [3, 12] : [1.15, 2.5];
   if (turns > stopped) return "stopped";
   if (turns > late) return "late";
-  return last.status === "failed" ? "failing" : "running";
+  return mine[0]!.status === "failed" ? "failing" : "running";
 }
 
 // ---------- Scoring ----------

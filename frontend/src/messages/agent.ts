@@ -129,6 +129,7 @@ export const agent = {
   "agent.health.running": ["Running on schedule", "פועל לפי לוח הזמנים"],
   "agent.health.paused": ["Paused", "מושהה"],
   "agent.health.never": ["Has not run yet", "עוד לא רץ"],
+  "agent.health.manual": ["Has only run by hand, no planned run has started yet", "רץ רק בהפעלה ידנית, עוד לא התחילה ריצה מתוכננת"],
   "agent.health.failing": ["The last run failed", "הריצה האחרונה נכשלה"],
   "agent.health.late": ["Late, a planned run has not started", "באיחור, ריצה מתוכננת עוד לא התחילה"],
   "agent.health.stopped": ["Not running, several planned runs were missed", "לא פועל, כמה ריצות מתוכננות לא התקיימו"],
