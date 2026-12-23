@@ -115,8 +115,8 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
-    "monitoring_source": null,
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -181,8 +181,8 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
-    "monitoring_source": null,
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -413,8 +413,8 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
-    "monitoring_source": null,
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -871,8 +871,8 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
-    "monitoring_source": null,
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -904,8 +904,8 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
-    "monitoring_source": null,
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "found",
@@ -937,7 +937,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "manual",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -1802,7 +1802,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "manual",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -2337,8 +2337,8 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
-    "monitoring_source": null,
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -2826,8 +2826,8 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
-    "monitoring_source": null,
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -3179,8 +3179,8 @@
       "announcements",
       "wholesale"
     ],
-    "monitoring": "automatic",
-    "monitoring_source": null,
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -3694,8 +3694,8 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
-    "monitoring_source": null,
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -3901,8 +3901,8 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
-    "monitoring_source": null,
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -4178,8 +4178,8 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
-    "monitoring_source": null,
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
     "access": "public",
     "audience": null,
     "status": "confirmed",

@@ -1,6 +1,6 @@
 """Asking prices measured against Bandai's own suggested retail price (MSRP).
 
-The twin of frontend/src/msrp.ts. Both are tested against tests/samples/premium_cases.json,
+The twin of frontend/src/msrp.ts. Both are tested against frontend/src/samples/premium_cases.json,
 so an alert and the badge on the site cannot disagree. No network and no database here.
 """
 

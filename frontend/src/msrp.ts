@@ -3,7 +3,7 @@
  *
  * Nothing here writes text for the screen: results are keys and numbers. A price Bandai has
  * not published is never filled in. The backend twin is backend/ntintel/msrp.py, and both
- * are tested against backend/tests/samples/premium_cases.json.
+ * are tested against frontend/src/samples/premium_cases.json.
  */
 import msrpJson from "../../data/msrp.json";
 import { productById, type Language, type Money, type Product, type Source, type Unit } from "./data";

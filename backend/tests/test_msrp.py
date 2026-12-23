@@ -8,7 +8,8 @@ from ntintel.connectors import Unreadable
 from ntintel.dataset import Dataset, MsrpRecord, find_problems, read_dataset
 from ntintel.msrp import parse_price, premium, read_official_prices, within_premium
 
-SAMPLE = json.loads((Path(__file__).parent / "samples/premium_cases.json").read_text("utf-8"))
+SAMPLES = Path(__file__).parents[2] / "frontend/src/samples"
+SAMPLE = json.loads((SAMPLES / "premium_cases.json").read_text("utf-8"))
 EN = "https://www.naruto-cardgame.com/en/products/"
 
 

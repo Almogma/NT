@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import sample from "../../backend/tests/samples/premium_cases.json";
+import sample from "./samples/premium_cases.json";
 import { productById } from "./data";
 import type { Rates } from "./money";
 import {

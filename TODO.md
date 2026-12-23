@@ -4,7 +4,7 @@
 
 - [ ] Backend hosting, postponed on 23 December 2026 ([comparison](ARCHITECTURE.md#hosting-the-backend))
 - [ ] Rakuten and Yahoo! Japan application keys
-- [ ] A Discord server and bot, and a Telegram bot token, for alerts
+- [ ] At least one alert channel ([setup](ALERTS.md)), and a YouTube key to follow official channels
 
 ## To verify
 

@@ -4,6 +4,11 @@
 
 - Official price records for every product and region, with Bandai's page as evidence, and the premium of each asking price over them
 - Added the "Arriving in 2027" playmat, sold at events
+- Scheduled monitoring on GitHub, independent of any computer: Bandai's pages in four regions, prices, and new products in four shops
+- Alerts by Telegram, Discord, email and browser push, in Hebrew or English, with rules, quiet hours, retries and a test
+- Reminders before deadlines, sales and releases, and news when research adds a shop or confirms shipping to Israel
+- A list of records that need a second look: old prices, prices that changed, missing pages, passed dates
+- Gameology is no longer followed publicly, because its terms bar publishing
 
 ## 0.2.0, 23 December 2026
 

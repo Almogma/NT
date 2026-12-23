@@ -5,7 +5,6 @@ import { events, lastChecked, offers, productById, products, supplierById, suppl
 import { addDays, ago, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, pick, t, term, tr } from "../i18n";
-import { icon } from "../icons";
 import { flag, kindInText, language, languageName, seal } from "../labels";
 import { live, liveSummary } from "../live";
 import { deals, followed } from "../mine";

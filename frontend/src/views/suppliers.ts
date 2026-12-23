@@ -2,7 +2,7 @@ import { leadCard, place, supplierHead } from "../cards";
 import { forwarders, offers, supplierById, suppliers, type Claim, type Supplier } from "../data";
 import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
-import { list, own, pick, t, term, tn } from "../i18n";
+import { list, own, pick, t, term } from "../i18n";
 import { icon, platformIcon } from "../icons";
 import { countryName, countryWords, flag, kindName, language, supplierStatusName, yesNo } from "../labels";
 import { formatAbout, formatPrice } from "../money";
