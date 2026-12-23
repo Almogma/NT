@@ -1,13 +1,13 @@
-"""After each pass: rank the opportunities, log what changed, and once a day write the report.
+"""The daily and weekly reports, and the files each pass keeps.
 
-Everything told here comes from comparing what was known before with what is known now.
+Everything told here comes from the list of changes, so a report never says more than the history.
 """
 
-import hashlib
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from statistics import mean
 from typing import Literal, get_args
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
@@ -15,14 +15,18 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
 from ntintel.connectors import OPEN
-from ntintel.dataset import Dataset
-from ntintel.items import UNITS, Item, Text, days_left, money
-from ntintel.opportunities import Current, Opportunities, Opportunity, Rating
+from ntintel.dataset import Dataset, Topic
+from ntintel.freshness import Count, Freshness
+from ntintel.history import POLICIES, SHIPPING, Change, Changes, Importance, PriceChange, label
+from ntintel.items import Item, Text, days_left, money
+from ntintel.opportunities import Current, Opportunities, Opportunity
 
-KEEP_CHANGES = 2000
 KEEP_REPORTS = 365
+KEEP_WEEKS = 104
 TOP = 10
 DEADLINES_WITHIN = 14
+WEEKLY_ON = 6  # Sunday, the first day of the week in Israel
+LAUNCHES = 8
 
 Section = Literal[
     "top",
@@ -32,13 +36,17 @@ Section = Literal[
     "cases",
     "products",
     "price_drops",
+    "price_rises",
     "restocks",
     "expired",
+    "updated",
+    "recheck",
     "credibility",
     "israel",
     "policies",
     "official",
     "deadlines",
+    "issues",
 ]
 SECTIONS: tuple[Section, ...] = get_args(Section)
 
@@ -47,59 +55,22 @@ class Model(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
 
-class SupplierState(Model):
-    status: str
-    israel: str
-    paypal: bool | None
-    credibility: int | None
-    methods: list[str]
-
-
-class OpportunityState(Model):
-    state: str
-    price_minor: int | None
-    currency: str | None
-    tier: str
-    also_at: int = 0
-
-
-class Snapshot(Model):
-    suppliers: dict[str, SupplierState]
-    opportunities: dict[str, OpportunityState]
-    products: list[str]
-
-
-class Change(Model):
-    """One field of one record, before and after. This is the public history of the data."""
-
-    id: str
-    at: AwareDatetime
-    record: Literal["supplier", "opportunity", "product"]
-    ref: str
-    field: str  # "added", "removed", or the name of what changed
-    before: str | None
-    after: str | None
-    title: Text
-    url: str
-    supplier: str | None = None
-    product: str | None = None
-
-
-class Changes(Model):
-    version: Literal[1] = 1
-    items: list[Change] = []  # newest first
-
-
 class ReportChange(Model):
+    """What changed, in ids and values for the site to put into words."""
+
     field: str
     before: str | None
     after: str | None
+    before_he: str | None = None
+    after_he: str | None = None
+    price: PriceChange | None = None
 
 
 class ReportItem(Model):
     title: Text
     url: str
-    change: ReportChange | None = None  # what changed, in ids for the site to put into words
+    change: ReportChange | None = None
+    importance: Importance | None = None
     supplier: str | None = None
     product: str | None = None
     opportunity: str | None = None
@@ -118,6 +89,7 @@ class Report(Model):
     generated_at: AwareDatetime
     runs: ReportRuns
     sections: dict[Section, list[ReportItem]]
+    coverage: dict[Topic, Count] = {}  # of the day before, which is over
 
 
 class ReportLine(Model):
@@ -127,87 +99,101 @@ class ReportLine(Model):
     counts: dict[Section, int]
 
 
+class Market(Model):
+    """One language's listings. Prices are what sellers ask, never what buyers paid."""
+
+    listings: int
+    orderable: int
+    average_premium: float | None  # percent over the official price
+    measured: int  # how many listings that average rests on
+
+
+class Launch(Model):
+    title: Text
+    url: str
+    date: date
+    product: str
+
+
+class Weekly(Model):
+    version: Literal[1] = 1
+    week: str  # 2026-W52
+    since: AwareDatetime
+    generated_at: AwareDatetime
+    runs: ReportRuns
+    markets: dict[Literal["en", "ja"], Market]
+    countries: list[tuple[str, int]]  # those with the most listings open for orders
+    opened: int
+    restocked: int
+    closed: int
+    price_moves: list[ReportItem]  # the largest first
+    new_suppliers: list[ReportItem]
+    credibility: list[ReportItem]
+    launches: list[Launch]
+    days_measured: int
+    coverage: dict[Topic, float | None]  # percent of due checks that succeeded
+
+
+class WeekLine(Model):
+    week: str
+    since: AwareDatetime
+    generated_at: AwareDatetime
+
+
 class ReportIndex(Model):
     version: Literal[1] = 1
     reports: list[ReportLine] = []  # newest first
+    weekly: list[WeekLine] = []
 
 
 @dataclass
 class Files:
-    """What this module keeps beside live.json."""
+    """What a pass keeps beside live.json."""
 
     directory: Path
     opportunities: Opportunities | None = None
     changes: Changes = field(default_factory=Changes)
     runs: run_log.Runs = field(default_factory=run_log.Runs)
     index: ReportIndex = field(default_factory=ReportIndex)
+    freshness: Freshness | None = None
     report: Report | None = None  # only when this pass wrote one
+    weekly: Weekly | None = None  # the same
 
     @classmethod
     def load(cls, directory: Path) -> "Files":
         """A damaged file raises: starting over would lose the history."""
-        files = cls(directory, runs=run_log.load(directory))
-        if (path := directory / "opportunities.json").exists():
-            files.opportunities = Opportunities.model_validate_json(path.read_text("utf-8"))
-        if (path := directory / "changes.json").exists():
-            files.changes = Changes.model_validate_json(path.read_text("utf-8"))
-        if (path := directory / "reports" / "index.json").exists():
-            files.index = ReportIndex.model_validate_json(path.read_text("utf-8"))
-        return files
+
+        def read(name: str, model):
+            path = directory / name
+            return model.model_validate_json(path.read_text("utf-8")) if path.exists() else None
+
+        return cls(
+            directory,
+            opportunities=read("opportunities.json", Opportunities),
+            changes=read("changes.json", Changes) or Changes(),
+            runs=run_log.load(directory),
+            index=read("reports/index.json", ReportIndex) or ReportIndex(),
+            freshness=read("freshness.json", Freshness),
+        )
 
     def store(self) -> None:
+        reports = self.directory / "reports"
         run_log.store(self.directory, self.runs)
         if self.opportunities:
             run_log.write(self.directory / "opportunities.json", self.opportunities)
+        if self.freshness:
+            run_log.write(self.directory / "freshness.json", self.freshness)
         run_log.write(self.directory / "changes.json", self.changes)
-        run_log.write(self.directory / "reports" / "index.json", self.index)
         if self.report:
-            name = f"{self.report.date.isoformat()}.json"
-            run_log.write(self.directory / "reports" / name, self.report)
+            run_log.write(reports / f"{self.report.date.isoformat()}.json", self.report)
+        if self.weekly:
+            run_log.write(reports / f"weekly-{self.weekly.week}.json", self.weekly)
+        run_log.write(reports / "index.json", self.index)
         kept = {f"{line.date.isoformat()}.json" for line in self.index.reports}
-        for path in (self.directory / "reports").glob("????-??-??.json"):
+        kept |= {f"weekly-{line.week}.json" for line in self.index.weekly} | {"index.json"}
+        for path in reports.glob("*.json"):
             if path.name not in kept:
                 path.unlink()
-
-
-# ---------- What changed ----------
-
-
-def snapshot(data: Dataset, ranked: Opportunities, ratings: Mapping[str, Rating]) -> Snapshot:
-    return Snapshot(
-        suppliers={
-            s.id: SupplierState(
-                status=s.status,
-                israel=s.shipping.status,
-                paypal=s.accepts_paypal,
-                credibility=ratings[s.id].score if s.id in ratings else None,
-                methods=sorted({p.method for p in s.payments}),
-            )
-            for s in data.suppliers
-        },
-        opportunities={
-            o.id: OpportunityState(
-                state=o.state,
-                price_minor=o.price_minor,
-                currency=o.currency,
-                tier=o.tier,
-                also_at=len(o.also_at),
-            )
-            for o in ranked.items
-        },
-        products=sorted(p.id for p in data.products),
-    )
-
-
-def label(item: Opportunity, data: Dataset) -> Text:
-    product = next(p for p in data.products if p.id == item.product)
-    plain = (item.unit or "").replace("_", " ")
-    unit = UNITS.get(item.unit or "", Text(en=plain, he=plain))
-    name = product.code or product.name
-    return Text(
-        en=" ".join(filter(None, (name, unit.en, f"at {item.supplier_name}"))),
-        he=" ".join(filter(None, (name, unit.he, f"ב-{item.supplier_name}"))),
-    )
 
 
 def _with_price(text: Text, item: Opportunity) -> Text:
@@ -215,87 +201,9 @@ def _with_price(text: Text, item: Opportunity) -> Text:
     return Text(en=f"{text.en}, {price}", he=f"{text.he}, {price}") if price else text
 
 
-def _say(value: object) -> str | None:
-    return None if value is None else str(value).lower() if isinstance(value, bool) else str(value)
-
-
-def compare(
-    before: Snapshot, now: Snapshot, data: Dataset, ranked: Opportunities, at: datetime
-) -> list[Change]:
-    found: list[Change] = []
-
-    def add(record, ref: str, name: str, old: object, new: object, **about) -> None:
-        digest = hashlib.sha256(f"{record}|{ref}|{name}|{at.isoformat()}".encode()).hexdigest()
-        found.append(
-            Change(
-                id=digest[:16],
-                at=at,
-                record=record,
-                ref=ref,
-                field=name,
-                before=_say(old),
-                after=_say(new),
-                **about,
-            )
-        )
-
-    for supplier in data.suppliers:
-        about = {
-            "title": Text(en=supplier.name, he=supplier.name),
-            "url": str(supplier.website or supplier.claims[0].url),
-            "supplier": supplier.id,
-        }
-        new, old = now.suppliers[supplier.id], before.suppliers.get(supplier.id)
-        if old is None:
-            add("supplier", supplier.id, "added", None, new.status, **about)
-            continue
-        for name in ("status", "israel", "paypal", "credibility"):
-            if getattr(old, name) != getattr(new, name):
-                add("supplier", supplier.id, name, getattr(old, name), getattr(new, name), **about)
-        if old.methods != new.methods:
-            join = ", ".join
-            add("supplier", supplier.id, "payments", join(old.methods), join(new.methods), **about)
-
-    for item in ranked.items:
-        about = {
-            "title": label(item, data),
-            "url": item.url,
-            "supplier": item.supplier,
-            "product": item.product,
-        }
-        new, old = now.opportunities[item.id], before.opportunities.get(item.id)
-        if old is None:
-            add("opportunity", item.id, "added", None, new.state, **about)
-            continue
-        if old.state != new.state:
-            add("opportunity", item.id, "state", old.state, new.state, **about)
-        prices = (old.price_minor, old.currency), (new.price_minor, new.currency)
-        if prices[0] != prices[1]:
-            add("opportunity", item.id, "price", money(*prices[0]), money(*prices[1]), **about)
-        if old.tier != new.tier:
-            add("opportunity", item.id, "tier", old.tier, new.tier, **about)
-
-    for product in data.products:
-        if product.id not in before.products:
-            title = " ".join(filter(None, (product.code, product.name)))
-            url = str(product.official_url or product.sources[0].url)
-            text = Text(en=title, he=title)
-            add("product", product.id, "added", None, None, title=text, url=url, product=product.id)
-
-    # Records are meant to stay, so a removal is worth a line of its own.
-    for record, had, has in (
-        ("supplier", before.suppliers, now.suppliers),
-        ("opportunity", before.opportunities, now.opportunities),
-    ):
-        for ref in sorted(set(had) - set(has)):
-            title = Text(en=ref, he=ref)
-            add(record, ref, "removed", None, None, title=title, url="")
-    return found
-
-
 # ---------- The daily report ----------
 
-OFFICIAL = ("official_update", "msrp_published", "msrp_changed")
+OFFICIAL = ("official_update",)  # the rest is in the changes
 
 
 def build_report(
@@ -307,24 +215,13 @@ def build_report(
     settings: AgentSettings,
     since: datetime,
     now: datetime,
+    coverage: Freshness | None = None,
 ) -> Report:
     sections: dict[Section, list[ReportItem]] = {name: [] for name in SECTIONS}
     by_id = {o.id: o for o in ranked.items}
 
     def add(section: Section, change: Change) -> None:
-        item = by_id.get(change.ref)
-        sections[section].append(
-            ReportItem(
-                title=_with_price(change.title, item) if item else change.title,
-                url=change.url,
-                change=None
-                if change.field == "added"
-                else ReportChange(field=change.field, before=change.before, after=change.after),
-                supplier=change.supplier,
-                product=change.product,
-                opportunity=change.ref if item else None,
-            )
-        )
+        sections[section].append(_told(change, by_id.get(change.ref)))
 
     minimum = settings.thresholds.min_credibility
     for change in changes:
@@ -335,32 +232,43 @@ def build_report(
             case "supplier", "added":
                 add("new_suppliers", change)
             case "supplier", "status":
-                if change.after in ("verified_supplier", "trusted_candidate"):
-                    add("verified_suppliers", change)
-                else:
-                    add("policies", change)
+                trusted = change.after in ("verified_supplier", "trusted_candidate")
+                add("verified_suppliers" if trusted else "updated", change)
             case "supplier", "credibility":
                 add("credibility", change)
                 if change.after and int(change.after) >= minimum > int(change.before or 0):
                     add("verified_suppliers", change)
             case "supplier", "israel":
-                add("israel" if change.after == "confirmed" else "policies", change)
-            case "supplier", ("paypal" | "payments"):
+                add("israel", change)
+            case "supplier", name if name in POLICIES or name in SHIPPING:
                 add("policies", change)
+            case "supplier", _:
+                add("updated", change)
             case "product", "added":
                 add("products", change)
+            case (("product" | "msrp" | "event"), _):
+                add("official", change)
             case "opportunity", "added":
                 if item and item.unit == "booster_case":
                     add("cases", change)
-                elif change.after == "preorder":
+                elif change.after in OPEN:
                     add("preorders", change)
             case "opportunity", "state" if change.after in OPEN:
                 back = change.before == "sold_out" or change.after == "in_stock"
                 add("restocks" if back else "preorders", change)
-            case "opportunity", "tier" if change.after == "expired":
-                add("expired", change)
-            case "opportunity", "price" if item and _fell(change):
-                add("price_drops", change)
+            case "opportunity", "tier":
+                if change.after == "expired":
+                    add("expired", change)
+                elif change.after == "needs_verification":
+                    add("recheck", change)
+            case "opportunity", "price" if change.price:
+                add("price_drops" if change.price.percent < 0 else "price_rises", change)
+            case "opportunity", (
+                "price" | "quantity" | "max_per_customer" | "deposit" | "deadline"
+            ):
+                add("updated", change)
+            case "source", "health":
+                add("issues", change)
             case _:
                 pass
 
@@ -379,17 +287,48 @@ def build_report(
     best = [o for o in ranked.items if o.tier in ("hot", "good")][:TOP]
     sections["top"] = [_item(o, _with_price(label(o, data), o)) for o in best]
 
-    recent = [r for r in runs.runs if r.finished_at > since]
+    for run in runs.runs:
+        if run.finished_at > since and run.status == "failed":
+            sections["issues"].append(_failed(run))
     return Report(
         date=today,
         since=since,
         generated_at=now,
-        runs=ReportRuns(
-            monitor=sum(r.agent == "monitor" for r in recent),
-            research=sum(r.agent == "research" for r in recent),
-            failed=sum(r.status == "failed" for r in recent),
-        ),
+        runs=_count_runs(runs, since),
         sections=sections,
+        coverage=coverage.days[0].topics if coverage and coverage.days else {},
+    )
+
+
+def _count_runs(runs: run_log.Runs, since: datetime) -> ReportRuns:
+    recent = [r for r in runs.runs if r.finished_at > since]
+    return ReportRuns(
+        monitor=sum(r.agent == "monitor" for r in recent),
+        research=sum(r.agent == "research" for r in recent),
+        failed=sum(r.status == "failed" for r in recent),
+    )
+
+
+def _failed(run: run_log.Run) -> ReportItem:
+    name = {
+        "monitor": Text(en="A monitoring run failed", he="הרצת ניטור נכשלה"),
+        "research": Text(en="A research run failed", he="הרצת מחקר נכשלה"),
+    }[run.agent]
+    return ReportItem(title=name, url=run.url or "", importance="medium")
+
+
+def _told(change: Change, item: Opportunity | None) -> ReportItem:
+    detail = change.model_dump(
+        include={"field", "before", "after", "before_he", "after_he", "price"}
+    )
+    return ReportItem(
+        title=_with_price(change.title, item) if item else change.title,
+        url=change.url,
+        change=None if change.field == "added" else ReportChange(**detail),
+        importance=change.importance,
+        supplier=change.supplier,
+        product=change.product,
+        opportunity=change.ref if item else None,
     )
 
 
@@ -401,19 +340,6 @@ def _item(item: Opportunity, title: Text) -> ReportItem:
         product=item.product,
         opportunity=item.id,
     )
-
-
-def _fell(change: Change) -> bool:
-    """Whether a price went down. Prices in two currencies are not compared."""
-
-    def parse(text: str | None) -> tuple[str, float] | None:
-        if not text:
-            return None
-        currency, amount = text.split(" ", 1)
-        return currency, float(amount.replace(",", ""))
-
-    old, new = parse(change.before), parse(change.after)
-    return bool(old and new and old[0] == new[0] and new[1] < old[1])
 
 
 def report_due(index: ReportIndex, clock: str, now: datetime) -> bool:
@@ -447,9 +373,11 @@ def report_text(report: Report) -> Text:
         "preorders": ("pre-orders", "הזמנות מוקדמות"),
         "cases": ("sealed cases", "קרטונים סגורים"),
         "price_drops": ("price drops", "ירידות מחיר"),
+        "price_rises": ("price rises", "עליות מחיר"),
         "restocks": ("restocks", "חזרו למלאי"),
         "expired": ("expired", "הצעות שנסגרו"),
-        "israel": ("newly ship to Israel", "התחילו לשלוח לישראל"),
+        "israel": ("changes in shipping to Israel", "שינויים במשלוח לישראל"),
+        "policies": ("policy changes", "שינויי מדיניות"),
         "deadlines": ("deadlines ahead", "מועדים מתקרבים"),
     }
     counts = [(words, len(report.sections[key])) for key, words in names.items()]  # type: ignore[index]
@@ -467,3 +395,115 @@ def current_offers(offers) -> dict[tuple[str, str, str], Current]:
         (o.supplier, o.product, o.unit): Current(o.state, o.price_minor, o.currency, o.checked_at)
         for o in offers
     }
+
+
+# ---------- The weekly report ----------
+
+
+def week_of(now: datetime) -> str:
+    year, week, _ = now.astimezone(ZONE).isocalendar()
+    return f"{year}-W{week:02}"
+
+
+def weekly_due(index: ReportIndex, clock: str, now: datetime) -> bool:
+    """On Sunday at the report's hour, or on the first pass after a Sunday that was missed."""
+    if not index.reports:
+        return False  # Nothing was recorded yet, so there is no week to sum up.
+    local = now.astimezone(ZONE)
+    back = (local.weekday() - WEEKLY_ON) % 7
+    if back == 0 and f"{local:%H:%M}" < clock:
+        back = 7
+    sunday = local.date() - timedelta(days=back)
+    last = index.weekly[0].generated_at.astimezone(ZONE).date() if index.weekly else None
+    first = index.reports[-1].date
+    return sunday > first and (last is None or last < sunday)
+
+
+def build_weekly(
+    data: Dataset,
+    ranked: Opportunities,
+    changes: Iterable[Change],
+    runs: run_log.Runs,
+    freshness: Freshness | None,
+    since: datetime,
+    now: datetime,
+) -> Weekly:
+    by_id = {o.id: o for o in ranked.items}
+    recent = [c for c in changes if c.at > since]
+
+    def told(record: str, name: str) -> list[ReportItem]:
+        return [_told(c, by_id.get(c.ref)) for c in recent if (c.record, c.field) == (record, name)]
+
+    states = [c for c in recent if (c.record, c.field) == ("opportunity", "state")]
+    moves = sorted(
+        (c for c in recent if c.price), key=lambda c: -abs(c.price.percent if c.price else 0)
+    )
+    countries: dict[str, int] = {}
+    for item in ranked.items:
+        if item.state in OPEN and item.tier != "expired" and item.country:
+            countries[item.country] = countries.get(item.country, 0) + 1
+    today = now.astimezone(ZONE).date()
+    ahead = sorted(
+        (p for p in data.products if p.release_date and p.release_date >= today),
+        key=lambda p: p.release_date or date.max,
+    )
+    days = (
+        [d for d in freshness.days if d.date >= since.astimezone(ZONE).date()] if freshness else []
+    )
+    return Weekly(
+        week=week_of(now),
+        since=since,
+        generated_at=now,
+        runs=_count_runs(runs, since),
+        markets={language: _market(ranked, language) for language in ("en", "ja")},
+        countries=sorted(countries.items(), key=lambda pair: (-pair[1], pair[0]))[:TOP],
+        opened=sum(c.after in OPEN and c.before != "sold_out" for c in states),
+        restocked=sum(c.after in OPEN and c.before == "sold_out" for c in states),
+        closed=sum(c.after == "sold_out" for c in states),
+        price_moves=[_told(c, by_id.get(c.ref)) for c in moves[:TOP]],
+        new_suppliers=told("supplier", "added"),
+        credibility=told("supplier", "credibility"),
+        launches=[
+            Launch(
+                title=Text(
+                    en=" ".join(filter(None, (p.code, p.name))),
+                    he=" ".join(filter(None, (p.code, p.name))),
+                ),
+                url=str(p.official_url or p.sources[0].url),
+                date=p.release_date,
+                product=p.id,
+            )
+            for p in ahead[:LAUNCHES]
+            if p.release_date
+        ],
+        days_measured=len(days),
+        coverage=_coverage([d.topics for d in days]),
+    )
+
+
+def _market(ranked: Opportunities, language: str) -> Market:
+    items = [o for o in ranked.items if o.language == language and o.stage != "archived"]
+    premiums = [o.premium for o in items if o.premium is not None]
+    return Market(
+        listings=len(items),
+        orderable=sum(o.state in OPEN and o.tier != "expired" for o in items),
+        average_premium=round(mean(premiums), 1) if premiums else None,
+        measured=len(premiums),
+    )
+
+
+def _coverage(days: list[Mapping[Topic, Count]]) -> dict[Topic, float | None]:
+    """Of the checks that were due, how many succeeded. None when nothing was due."""
+    found: dict[Topic, float | None] = {}
+    for topic in get_args(Topic):
+        counts = [d[topic] for d in days if topic in d]
+        due = sum(c.checked + c.pending for c in counts)
+        found[topic] = round(100 * sum(c.verified for c in counts) / due, 1) if due else None
+    return found
+
+
+def file_weekly(files: Files, weekly: Weekly) -> None:
+    line = WeekLine(**weekly.model_dump(include={"week", "since", "generated_at"}))
+    others = [w for w in files.index.weekly if w.week != weekly.week]
+    files.index.weekly = [line, *others][:KEEP_WEEKS]
+    files.weekly = weekly

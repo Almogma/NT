@@ -9,7 +9,15 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, TypeAdapter
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    HttpUrl,
+    TypeAdapter,
+    model_validator,
+)
 
 DATA_DIR = Path(__file__).parents[2] / "data"
 
@@ -517,6 +525,38 @@ class Credibility(Model):
     searched: list[Searched] = []
 
 
+Topic = Literal[
+    "listing",
+    "shipping",
+    "payments",
+    "reviews",
+    "contact",
+    "product",
+    "msrp",
+    "event",
+    "channel",
+]
+
+
+class Check(Model):
+    """The last time research looked at something again. Success and attempt are kept apart."""
+
+    ref: str = Field(pattern=r"^[A-Za-z0-9:/_-]{1,160}$")  # "offer:…", "post:…" or a record's id
+    topic: Topic
+    attempted_at: AwareDatetime
+    verified_at: AwareDatetime | None  # the last time it was read and its record found right
+    failures: int = Field(ge=0)  # in a row
+    reason: Literal["unreachable", "barred", "unclear"] | None
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "Check":
+        if (self.failures > 0) != (self.reason is not None):
+            raise ValueError("a failed check needs a reason, and a good one has none")
+        if self.verified_at and self.verified_at > self.attempted_at:
+            raise ValueError("verified after the last attempt")
+        return self
+
+
 class Dataset(Model):
     products: list[Product]
     msrp: list[MsrpRecord]
@@ -530,6 +570,7 @@ class Dataset(Model):
     channels: list[Channel]
     posts: list[Post]
     credibility: list[Credibility] = []
+    checks: list[Check] = []
 
 
 def read_dataset(directory: Path = DATA_DIR) -> Dataset:
@@ -629,6 +670,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _msrp_problems(data)
     problems += _social_problems(data)
     problems += _credibility_problems(data, now)
+    problems += _check_problems(data, now)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
     ]
@@ -715,6 +757,31 @@ def _credibility_problems(data: Dataset, now: datetime) -> list[str]:
                 problems.append(f"{label}: a severe risk needs an independent source")
             if not risk.text_he:
                 problems.append(f"{label}: a risk has no Hebrew text")
+    return problems
+
+
+def _check_problems(data: Dataset, now: datetime) -> list[str]:
+    known: dict[str, set[str]] = {
+        "listing": {f"offer:{o.supplier}/{o.product}/{o.unit}" for o in data.offers}
+        | {f"post:{p.id}" for p in data.posts},
+        "product": {p.id for p in data.products},
+        "msrp": {f"{r.product}/{r.region}/{r.unit}" for r in data.msrp},
+        "event": {e.id for e in data.events},
+        "channel": {c.id for c in data.channels},
+    }
+    suppliers = {s.id for s in data.suppliers}
+    problems = [
+        f"check {c.topic} {c.ref}: no such record"
+        for c in data.checks
+        if c.ref not in known.get(c.topic, suppliers)
+    ]
+    keys = [(c.topic, c.ref) for c in data.checks]
+    problems += [
+        f"check {t} {r}: listed twice" for t, r in sorted(set(keys)) if keys.count((t, r)) > 1
+    ]
+    problems += [
+        f"check {c.topic} {c.ref}: in the future" for c in data.checks if c.attempted_at > now
+    ]
     return problems
 
 

@@ -19,6 +19,17 @@
     "landed": 2
   },
   "thresholds": { "hot": 70, "good": 55, "min_credibility": 60, "min_coverage": 50, "stale_days": 7 },
+  "freshness": {
+    "listing": 24,
+    "shipping": 168,
+    "payments": 168,
+    "reviews": 168,
+    "contact": 720,
+    "product": 24,
+    "msrp": 24,
+    "event": 72,
+    "channel": 336
+  },
   "countries": ["IL", "JP", "US", "CA", "GB", "DE", "FR", "ES", "IT", "NL", "BE", "PL", "SE", "MY", "SG", "TH", "PH", "ID", "HK", "TW", "KR", "AU", "NZ"],
   "languages": ["en", "ja", "zh", "ms", "th", "ko", "he", "es", "fr", "de", "it"],
   "keywords": [

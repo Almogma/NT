@@ -26,6 +26,7 @@ Kind = Literal[
     "source_problem",
     "opportunity",
     "daily_report",
+    "record_changed",
 ]
 LANGUAGES = ("en", "he")
 

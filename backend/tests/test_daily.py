@@ -11,7 +11,9 @@ from ntintel.agent import FACTORS, AgentSettings, next_daily
 from ntintel.cloud import Pass, State, credibility_ratings
 from ntintel.dataset import read_dataset
 from ntintel.fetch import FetchError
+from ntintel.history import Changes
 from ntintel.opportunities import Current, FactorScore, Opportunities, Ranking, Rating, total
+from ntintel.review import review
 
 ROOT = Path(__file__).parents[2]
 SAMPLES = ROOT / "frontend/src/samples"
@@ -177,7 +179,7 @@ class Days:
         run = Pass(self.data, self.live, self.state, Unreachable(), self.now, lambda: RATES)
         run.run()
         ratings = about.pop("ratings", {})
-        self.record = run.review(self.files, settings or make_settings(), ratings, **about)
+        self.record = review(run, self.files, settings or make_settings(), ratings, **about)
         self.files.runs.add(self.record.model_copy(update={"id": f"{self.now:%Y%m%dT%H%M}"}))
         self.files.store()
         self.files = daily.Files.load(self.directory)
@@ -368,7 +370,7 @@ def test_settings_must_be_complete():
 def test_the_samples_the_website_is_tested_with_are_valid():
     for name, model in {
         "opportunities": Opportunities,
-        "changes": daily.Changes,
+        "changes": Changes,
         "runs": runs.Runs,
         "report": daily.Report,
         "report_index": daily.ReportIndex,

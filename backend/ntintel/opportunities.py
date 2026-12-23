@@ -16,9 +16,16 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 from ntintel.agent import FACTORS, ZONE, AgentSettings, Factor
 from ntintel.connectors import OPEN, ZERO_DECIMAL
 from ntintel.dataset import Dataset, Money, Offer, Post, Supplier
+from ntintel.items import money
 from ntintel.msrp import premium
 
 Tier = Literal["hot", "good", "watch", "needs_verification", "expired"]
+# Where an opportunity is in its life. Nothing is deleted: a closed one stays for its history,
+# and comes back to life when a reading shows that it can be ordered again.
+Stage = Literal["pending", "active", "unavailable", "expired", "archived"]
+Flag = Literal["restocked", "updated", "unreachable", "stale", "conflicting"]
+ARCHIVE_AFTER = timedelta(days=30)
+RECENT = timedelta(days=7)
 # Any of these sends an opportunity to "needs verification", whatever its price.
 VerifyGate = Literal[
     "supplier_unknown",  # a seller without a supplier record, such as one on a marketplace
@@ -58,6 +65,18 @@ class FactorScore(Model):
     earned: float | None  # points out of the weight; None when it is not known
 
 
+class Claimed(Model):
+    value: str
+    url: str
+
+
+class Conflict(Model):
+    """Two sources that disagree. Both are shown, because choosing one would be a guess."""
+
+    field: str
+    values: list[Claimed]
+
+
 class Opportunity(Model):
     id: str
     origin: Literal["offer", "post"]
@@ -73,6 +92,7 @@ class Opportunity(Model):
     price_minor: int | None
     currency: str | None
     quantity: int | None
+    max_per_customer: int | None = None
     deposit_minor: int | None
     deposit_currency: str | None
     premium: float | None
@@ -85,9 +105,15 @@ class Opportunity(Model):
     discovered_at: AwareDatetime
     verified_at: AwareDatetime  # when its source was last read
     closed_at: AwareDatetime | None = None
+    reopened_at: AwareDatetime | None = None
+    changed_at: AwareDatetime | None = None  # the last change that matters
+    monitored: bool = False  # its page is read by the scheduled job
     score: int
     coverage: int
     tier: Tier
+    stage: Stage = "pending"
+    flags: list[Flag] = []
+    conflicts: list[Conflict] = []
     factors: list[FactorScore]
     gates: list[str]
 
@@ -102,6 +128,14 @@ class Opportunities(Model):
 class Rating:
     score: int | None  # None when there is too little evidence to rate the supplier
     label: str
+
+
+@dataclass(frozen=True)
+class Attempt:
+    """The last look at an opportunity's page outside the dataset's own dates."""
+
+    verified_at: datetime | None  # when it was last read and found right
+    failures: int  # in a row since then
 
 
 @dataclass(frozen=True)
@@ -158,9 +192,11 @@ class Ranking:
         ratings: Mapping[str, Rating] | None = None,
         rates: Mapping[str, float] | None = None,
         before: Opportunities | None = None,
+        attempts: Mapping[str, Attempt] | None = None,
     ) -> None:
         self.data, self.settings, self.now = data, settings, now
         self.current, self.ratings, self.rates = current or {}, ratings or {}, rates or {}
+        self.attempts = attempts or {}
         self.before = {o.id: o for o in before.items} if before else {}
         self.today = now.astimezone(ZONE).date()
         self.products = {p.id: p for p in data.products}
@@ -196,6 +232,10 @@ class Ranking:
         earlier = self.before.get(fields["id"])
         if earlier:
             fields["discovered_at"] = earlier.discovered_at
+            fields["reopened_at"] = earlier.reopened_at
+        looked = self.attempts.get(fields["id"])
+        if looked and looked.verified_at:
+            fields["verified_at"] = max(fields["verified_at"], looked.verified_at)
         return Opportunity(
             **fields,
             premium=None,
@@ -242,6 +282,8 @@ class Ranking:
             price_minor=price,
             currency=currency,
             quantity=offer.quantity if not now or now.checked_at <= offer.checked_at else None,
+            max_per_customer=offer.max_per_customer,
+            monitored=now is not None,
             deposit_minor=None,
             deposit_currency=None,
             deadline=None,
@@ -296,6 +338,7 @@ class Ranking:
                 continue
             self.duplicates += 1
             offer.also_at = [*dict.fromkeys([*offer.also_at, post.url, *post.also_at])]
+            offer.conflicts += _conflicts(offer, post)
             offer.deadline = offer.deadline or post.deadline
             if offer.deposit_minor is None:
                 offer.deposit_minor = post.deposit_minor
@@ -343,6 +386,9 @@ class Ranking:
         if item.tier == "expired":
             was = earlier.closed_at if earlier else None
             item.closed_at = was or (self.now if earlier else item.verified_at)
+        elif earlier and earlier.tier == "expired":
+            item.reopened_at = self.now
+        item.stage, item.flags = self._stage(item), self._flags(item)
 
     def _parts(
         self, item: Opportunity, price: float | None, middle: float | None
@@ -415,6 +461,27 @@ class Ranking:
             gates.append("low_coverage")
         return gates
 
+    def _stage(self, item: Opportunity) -> Stage:
+        if item.tier == "expired":
+            if item.closed_at and self.now - item.closed_at > ARCHIVE_AFTER:
+                return "archived"
+            return "unavailable" if item.state == "sold_out" else "expired"
+        return "pending" if item.tier == "needs_verification" else "active"
+
+    def _flags(self, item: Opportunity) -> list[Flag]:
+        looked = self.attempts.get(item.id)
+        found: list[Flag] = []
+        if item.reopened_at and self.now - item.reopened_at <= RECENT and item.tier != "expired":
+            found.append("restocked")
+        # A page that does not answer says nothing about the stock.
+        if looked and looked.failures:
+            found.append("unreachable")
+        if "stale" in item.gates:
+            found.append("stale")
+        if item.conflicts:
+            found.append("conflicting")
+        return found
+
     def _tier(self, item: Opportunity) -> Tier:
         if item.state == "sold_out" or (item.deadline and item.deadline < self.today):
             return "expired"
@@ -424,6 +491,24 @@ class Ranking:
         if item.score >= limits.hot and not item.gates:
             return "hot"
         return "good" if item.score >= limits.good else "watch"
+
+
+def _conflicts(offer: Opportunity, post: Opportunity) -> list[Conflict]:
+    """Where a shop's post and its own listing disagree, unless the post is plainly older news."""
+    if post.verified_at < offer.verified_at - RECENT:
+        return []
+    pairs = {
+        "price": [money(o.price_minor, o.currency) for o in (offer, post)],
+        "deposit": [money(o.deposit_minor, o.deposit_currency) for o in (offer, post)],
+        "deadline": [o.deadline and o.deadline.isoformat() for o in (offer, post)],
+    }
+    return [
+        Conflict(
+            field=name, values=[Claimed(value=a, url=offer.url), Claimed(value=b, url=post.url)]
+        )
+        for name, (a, b) in pairs.items()
+        if a and b and a != b
+    ]
 
 
 def reasons(item: Opportunity) -> list[Factor]:

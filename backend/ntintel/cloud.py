@@ -12,6 +12,7 @@ import logging
 import os
 import re
 import sys
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
@@ -25,10 +26,9 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel import alerts, daily
 from ntintel import runs as run_log
-from ntintel.agent import ZONE, AgentSettings, Factor, read_settings
+from ntintel.agent import read_settings
 from ntintel.connectors import (
     OPEN,
-    ZERO_DECIMAL,
     Listing,
     Unreadable,
     read_codes,
@@ -42,8 +42,6 @@ from ntintel.dataset import (
     DATA_DIR,
     Dataset,
     Event,
-    Money,
-    MsrpRecord,
     Offer,
     Post,
     Product,
@@ -52,11 +50,19 @@ from ntintel.dataset import (
     find_problems,
     read_dataset,
 )
-from ntintel.fetch import Fetcher, FetchError
+from ntintel.fetch import Fetcher, FetchError, Unchanged
+from ntintel.history import Facts
 from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
 from ntintel.monitor import describe_change, settle
-from ntintel.msrp import OfficialPrice, premium, read_official_prices
-from ntintel.opportunities import Opportunity, Ranking, Rating, reasons
+from ntintel.msrp import (
+    OfficialPrice,
+    OfficialReading,
+    merge_readings,
+    note_reading,
+    premium,
+    read_official_prices,
+)
+from ntintel.opportunities import Rating
 from ntintel.runs import EVERY_MINUTES
 
 EARLY = timedelta(minutes=10)  # a pass may come a little early; do not skip a whole turn for it
@@ -66,25 +72,10 @@ HISTORY_POINTS = 500
 KNOWN_LINES = 3000
 PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
+FASTEST = {"official_site": 30, "retailer": 60}  # minutes between two readings of one page
 PROBLEM_AFTER = 5  # failures in a row
 DEADLINE_DAYS = (14, 3, 1, 0)
 BULK = 5  # more new records of one kind than this become one line
-
-WHY: dict[Factor, Text] = {
-    "premium": Text(en="price near or below official", he="מחיר קרוב למחיר הרשמי או מתחתיו"),
-    "market": Text(en="cheaper than other sellers", he="זול ממוכרים אחרים"),
-    "credibility": Text(en="credible seller", he="מוכר אמין"),
-    "evidence": Text(en="well evidenced", he="ראיות טובות"),
-    "sealed_case": Text(en="sealed case", he="קרטון סגור"),
-    "quantity": Text(en="large quantity", he="כמות גדולה"),
-    "allocation": Text(en="in stock", he="במלאי"),
-    "israel": Text(en="ships to Israel", he="משלוח לישראל"),
-    "international": Text(en="ships abroad", he="משלוח בינלאומי"),
-    "forwarder": Text(en="reachable by a forwarder", he="אפשר דרך חברת שילוח"),
-    "paypal": Text(en="accepts PayPal", he="מקבל PayPal"),
-    "deadline": Text(en="closes soon", he="נסגר בקרוב"),
-    "landed": Text(en="low cost to Israel", he="עלות נמוכה עד ישראל"),
-}
 
 log = logging.getLogger("ntintel.cloud")
 
@@ -130,20 +121,6 @@ class History(Model):
     points: list[Point]
 
 
-class OfficialReading(Model):
-    """A price read on one of Bandai's product lists."""
-
-    product: str
-    region: str
-    unit: str | None  # None when the page does not say what the price buys
-    amount_minor: int
-    currency: str
-    tax_included: bool | None
-    url: str
-    first_seen_at: AwareDatetime
-    checked_at: AwareDatetime
-
-
 class Channel(Model):
     channel: str
     configured: bool
@@ -176,6 +153,7 @@ class Live(Model):
 
 class SourceState(Model):
     next_run_at: AwareDatetime | None = None
+    last_attempt_at: AwareDatetime | None = None
     last_checked_at: AwareDatetime | None = None
     last_error: str | None = None
     last_status: int | None = None
@@ -201,7 +179,9 @@ class State(Model):
     dataset: Seen | None = None
     reminded: list[str] = []
     pending: dict[str, list[str]] = {}
-    snapshot: daily.Snapshot | None = None  # None before opportunities were ranked
+    facts: Facts | None = None  # as the last pass knew them; None before they were followed
+    pace: dict[str, float] = {}  # by watch: how much longer or shorter than usual it waits
+    etags: dict[str, str] = {}  # by address, so that an unchanged page is not sent again
     rates: dict[str, float] = {}  # the last ones received, for when the service is down
     research_missed: date | None = None  # the last day its absence was reported
 
@@ -255,6 +235,7 @@ class Pass:
         self.suppliers = {s.id: s for s in data.suppliers}
         self.watched = [w for w in data.watch if w.allowed and w.publish]
         self.read: list[Watch] = []  # tried in this pass
+        self.seconds: dict[str, float] = {}  # how long each of them took
 
     def run(self) -> None:
         for watch in _alternate(self.watched):
@@ -271,6 +252,7 @@ class Pass:
     def _check(self, watch: Watch, source: SourceState) -> None:
         retry_after = 0
         self.read.append(watch)
+        started = time.monotonic()
         try:
             page = self.fetcher.get(str(watch.url))
             read = {
@@ -279,6 +261,9 @@ class Pass:
                 "collection_page": self._read_collection,
             }[watch.connector]
             read(watch, source, page)
+        except Unchanged:
+            source.last_error, source.last_status, source.failures = None, 200, 0
+            source.last_checked_at = self.now
         except FetchError as failure:
             source.last_error, source.last_status = str(failure), failure.status
             retry_after = failure.retry_after or 0
@@ -291,14 +276,25 @@ class Pass:
         else:
             source.last_error, source.last_status, source.failures = None, 200, 0
             source.last_checked_at = self.now
-        every = timedelta(minutes=watch.every_minutes)
+        self.seconds[watch.id] = time.monotonic() - started
+        source.last_attempt_at = self.now
+        every = timedelta(minutes=self.minutes(watch))
         if source.last_error:
+            self.state.etags.pop(str(watch.url), None)  # Read it whole next time.
             source.failures += 1
             log.warning("%s: %s", watch.id, source.last_error)
             if source.failures == PROBLEM_AFTER:
                 self._report_problem(watch)
         wait = min(every * 2 ** min(source.failures, 10), max(MAX_BACKOFF, every))
         source.next_run_at = self.now + max(wait, timedelta(seconds=min(retry_after, 7 * 86_400)))
+
+    def minutes(self, watch: Watch) -> int:
+        """How often a page is read: its own pace, but never faster than is polite."""
+        least = FASTEST[watch.kind]
+        return max(min(least, watch.every_minutes), int(watch.every_minutes * self._pace(watch)))
+
+    def _pace(self, watch: Watch) -> float:
+        return self.state.pace.get(watch.id, 1)
 
     def _add(self, key: str, **fields) -> Item:
         digest = hashlib.sha256(f"{key}|{self.now.isoformat()}".encode()).hexdigest()
@@ -437,31 +433,11 @@ class Pass:
                 self._read_msrp(watch, price)
 
     def _read_msrp(self, watch: Watch, now: OfficialPrice) -> None:
-        def same(record: OfficialReading | MsrpRecord) -> bool:
-            return (record.product, record.region, record.unit) == (
-                now.product,
-                now.region,
-                now.unit,
-            )
-
-        reading = next((r for r in self.live.msrp if same(r)), None)
-        record = next((r for r in self.data.msrp if same(r) and r.price), None)
-        before = None
-        if reading:
-            before = (reading.amount_minor, reading.currency)
-        elif record and record.price:
-            before = (record.price.minor, record.price.currency)
+        self.live.msrp, change = note_reading(self.live.msrp, now, self.data.msrp, self.now)
+        if change is None or change.field == "tax":
+            return  # New wording about tax goes into the history, but is no news.
+        before = (change.before.amount_minor, change.before.currency) if change.before else None
         amount = (now.amount_minor, now.currency)
-        if reading and before == amount:
-            reading.checked_at, reading.tax_included = self.now, now.tax_included
-            return
-        first_seen = record.seen_at if record and before == amount else None
-        fresh = OfficialReading(
-            **vars(now), first_seen_at=first_seen or self.now, checked_at=self.now
-        )
-        self.live.msrp = [*(r for r in self.live.msrp if not same(r)), fresh]
-        if before == amount:
-            return
         product = self.products[now.product]
         label = f"{product.code or product.name}"
         region = {
@@ -510,7 +486,7 @@ class Pass:
                     "distributor",
                     "wholesaler",
                 )
-        records = self._official_prices()
+        records = merge_readings(self.data.msrp, self.live.msrp)
         priced = {r.product for r in records if r.price}
         if not any(item.product in priced for item in self.found):
             return  # Nothing to compare, so no exchange rates are needed.
@@ -554,34 +530,6 @@ class Pass:
                 en=f"{item.title.en}. Lowest open listing: {best[1]}, {words.en}",
                 he=f"{item.title.he}. ההצעה הפתוחה הזולה ביותר: {best[1]}, {words.he}",
             )
-
-    def _official_prices(self) -> list[MsrpRecord]:
-        """The researched prices, with the newer ones that monitoring read."""
-        records = list(self.data.msrp)
-        for reading in self.live.msrp:
-            if reading.unit is None:
-                continue  # Nobody knows what it buys, so nothing is measured against it.
-            place = [
-                i
-                for i, r in enumerate(records)
-                if (r.product, r.region) == (reading.product, reading.region)
-                and (r.unit == reading.unit or r.price is None)
-            ]
-            if not place:
-                continue
-            index = next((i for i in place if records[i].unit == reading.unit), place[0])
-            if records[index].source.checked_at > reading.checked_at:
-                continue
-            per = 1 if reading.currency in ZERO_DECIMAL else 100
-            records[index] = records[index].model_copy(
-                update={
-                    "unit": reading.unit,
-                    "state": "published",
-                    "price": Money(amount=reading.amount_minor / per, currency=reading.currency),
-                    "tax_included": reading.tax_included,
-                }
-            )
-        return records
 
     def _read_official(self, watch: Watch, source: SourceState, page: str) -> None:
         lines = read_lines(page)
@@ -879,144 +827,6 @@ class Pass:
             due=day,
         )
 
-    # ---------- Opportunities and the daily report ----------
-
-    def review(
-        self,
-        files: daily.Files,
-        settings: AgentSettings,
-        ratings: dict[str, Rating],
-        *,
-        report_now: bool = False,
-    ) -> run_log.Run:
-        """Rank what is open, log what changed, and write the report when its hour has come."""
-        told = len(self.found)
-        self.state.rates = dict(self.rates()) or self.state.rates
-        data = self.data.model_copy(update={"msrp": self._official_prices()})
-        ranking = Ranking(
-            data,
-            settings,
-            self.now,
-            current=daily.current_offers(self.live.offers),
-            ratings=ratings,
-            rates=self.state.rates,
-            before=files.opportunities,
-        )
-        ranked = ranking.rank()
-        before, now = self.state.snapshot, daily.snapshot(data, ranked, ratings)
-        changes = daily.compare(before, now, data, ranked, self.now) if before else []
-        files.opportunities, self.state.snapshot = ranked, now
-        files.changes.items = [*changes, *files.changes.items][: daily.KEEP_CHANGES]
-
-        for item in ranked.items if before else []:
-            was = before.opportunities.get(item.id) if before else None
-            if item.tier == "hot" and (was is None or was.tier != "hot"):
-                self._add_opportunity(item)
-        self._miss_research(files.runs, settings)
-
-        clock = settings.report.daily_at
-        if before and (report_now or daily.report_due(files.index, clock, self.now)):
-            feed = [*self.found, *self.live.feed]
-            since = daily.report_since(files.index, self.now)
-            report = daily.build_report(
-                data, ranked, files.changes.items, feed, files.runs, settings, since, self.now
-            )
-            daily.file_report(files, report)
-            if settings.report.send:
-                self._add_report(report)
-        self.live.feed = [*reversed(self.found[told:]), *self.live.feed][:FEED_SIZE]
-
-        failed = [w for w in self.read if self.state.sources[w.id].last_error]
-        fresh = [c for c in changes if c.field == "added"]
-        return run_log.Run(
-            id="pending",
-            agent="monitor",
-            started_at=self.now,
-            finished_at=max(self.now, datetime.now(UTC)),
-            status="partial" if failed else "ok",
-            trigger="manual",
-            sources_checked=len(self.read),
-            sources_failed=len(failed),
-            new_suppliers=sum(c.record == "supplier" for c in fresh),
-            new_opportunities=sum(c.record == "opportunity" for c in fresh),
-            records_updated=len({(c.record, c.ref) for c in changes if c.field != "added"}),
-            duplicates_prevented=sum(
-                max(0, state.also_at - before.opportunities[ref].also_at)
-                for ref, state in now.opportunities.items()
-                if ref in before.opportunities
-            )
-            if before
-            else 0,
-            errors=[
-                run_log.Failure(
-                    source=w.name,
-                    message=(self.state.sources[w.id].last_error or "")[:300],
-                    url=str(w.url),
-                )
-                for w in failed
-            ],
-        )
-
-    def _add_opportunity(self, item: Opportunity) -> None:
-        name = daily.label(item, self.data)
-        why = ", ".join(WHY[factor].en for factor in reasons(item)[:4])
-        why_he = ", ".join(WHY[factor].he for factor in reasons(item)[:4])
-        supplier = self.suppliers.get(item.supplier or "")
-        self._add(
-            f"opportunity:{item.id}",
-            kind="opportunity",
-            title=Text(
-                en=f"Strong opportunity, {item.score} of 100: {name.en} ({why})",
-                he=f"הזדמנות חזקה, {item.score} מתוך 100: {name.he} ({why_he})",
-            ),
-            url=item.url,
-            source="dataset",
-            status=item.status,
-            priority=1,
-            product=item.product,
-            supplier=item.supplier,
-            unit=item.unit,
-            language=item.language,
-            country=item.country,
-            state=item.state,
-            price_minor=item.price_minor,
-            currency=item.currency,
-            premium=item.premium,
-            due=item.deadline,
-            wholesale=bool(supplier and supplier.wholesale),
-        )
-
-    def _add_report(self, report: daily.Report) -> None:
-        self._add(
-            f"report:{report.date}",
-            kind="daily_report",
-            title=daily.report_text(report),
-            url=f"{alerts.SITE}#/reports",
-            source="dataset",
-            status="verified",
-            priority=2,
-        )
-
-    def _miss_research(self, runs: run_log.Runs, settings: AgentSettings) -> None:
-        """Say once a day that the daily research did not run. It cannot say so itself."""
-        last, today = runs.latest("research"), self.now.astimezone(ZONE).date()
-        if settings.research.paused or last is None or self.state.research_missed == today:
-            return
-        if self.now - last.started_at > run_log.RESEARCH_LATE:
-            self.state.research_missed = today
-            self._add(
-                f"research:{today}",
-                kind="source_problem",
-                title=Text(
-                    en="The daily research did not run on time",
-                    he="המחקר היומי לא רץ בזמן",
-                ),
-                url=f"{alerts.SITE}#/agents",
-                source="research",
-                status="verified",
-                priority=2,
-            )
-
     # ---------- Results ----------
 
     def _publish(self) -> None:
@@ -1044,7 +854,7 @@ class Pass:
                 name=watch.name,
                 kind=watch.kind,
                 url=str(watch.url),
-                every_minutes=watch.every_minutes,
+                every_minutes=self.minutes(watch),
                 health="failing"
                 if source.failures
                 else "ok"
@@ -1245,6 +1055,8 @@ def _rates_once(client: httpx.Client):
 
 
 def main() -> int:
+    from ntintel.review import review  # it builds on this module
+
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     # These log full addresses, and some addresses hold a token.
     for name in ("httpx", "httpcore", "urllib3", "pywebpush"):
@@ -1269,15 +1081,16 @@ def main() -> int:
     problems: list[str] = []
     with httpx.Client(timeout=20, follow_redirects=False) as client:
         run = Pass(
-            data, live, state, Fetcher(client, hosts), datetime.now(UTC), _rates_once(client)
+            data,
+            live,
+            state,
+            Fetcher(client, hosts, etags=state.etags),
+            datetime.now(UTC),
+            _rates_once(client),
         )
         run.run()
-        record = run.review(
-            files,
-            settings,
-            credibility_ratings(data, run.now),
-            report_now=env.get("REPORT_NOW") == "true",
-        )
+        ratings = credibility_ratings(data, run.now)
+        record = review(run, files, settings, ratings, report_now=env.get("REPORT_NOW") == "true")
         files.runs.add(record.model_copy(update=run_log.identity(env)))
         files.runs.describe(settings, datetime.now(UTC))
         test = os.environ.get("TEST_NOTIFICATION") == "true"
