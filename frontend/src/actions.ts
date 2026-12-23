@@ -2,7 +2,7 @@
 import { supplierById } from "./data";
 import { LANGS, lang, setLang, t, type Lang } from "./i18n";
 import { openInquiry } from "./inquiry";
-import { load, save } from "./store";
+import { blocked, load, save, setBlocked } from "./store";
 import { isFollowed, toggleFollow, type Followed } from "./mine";
 import { followText, kept, rerender, toast, type Layout } from "./view";
 
@@ -37,13 +37,18 @@ export async function copy(text: string): Promise<void> {
 
 export function mountActions(): void {
   document.addEventListener("click", (event) => {
-    const button = (event.target as Element).closest<HTMLElement>("[data-follow],[data-copy],[data-inquire],[data-layout]");
+    const button = (event.target as Element).closest<HTMLElement>("[data-follow],[data-copy],[data-inquire],[data-layout],[data-block]");
     if (!button) return;
-    const { follow, inquire, layout } = button.dataset;
+    const { block, follow, inquire, layout } = button.dataset;
     if (layout) {
       const [page, kind] = layout.split(":") as [string, Layout];
       kept(save("layouts", { ...load<Record<string, Layout>>("layouts", {}), [page]: kind }));
       rerender();
+      return;
+    }
+    if (block) {
+      if (setBlocked(block, !blocked.has(block))) location.reload(); // Offers are left out while the page loads.
+      else kept(false);
       return;
     }
     if (follow) {

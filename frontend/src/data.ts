@@ -6,6 +6,7 @@ import productsJson from "../../data/products.json";
 import researchBacklogJson from "../../data/research_backlog.json";
 import suppliersJson from "../../data/suppliers.json";
 import watchJson from "../../data/watch.json";
+import { blocked } from "./store";
 
 export type Verification = "unverified" | "corroborated" | "verified";
 export type Language = "en" | "ja";
@@ -222,13 +223,15 @@ export const products = productsJson as Product[];
 export const suppliers = suppliersJson as Supplier[];
 export const forwarders = forwardersJson as Forwarder[];
 export const researchBacklog = researchBacklogJson as BacklogEntry[];
-export const offers = offersJson as Offer[];
+export const offers = (offersJson as Offer[]).filter((o) => !blocked.has(o.supplier));
 export const events = (eventsJson as CalendarEvent[]).toSorted((a, b) => a.start.localeCompare(b.start));
 export const monitoring = monitoringJson as MonitoringSource[];
 
 export const watch = watchJson as Watch[];
 
 export const productById = new Map(products.map((p) => [p.id, p]));
+/** Every store except those the user blocked. A blocked one still has its own page. */
+export const shownSuppliers = suppliers.filter((s) => !blocked.has(s.id));
 export const supplierById = new Map(suppliers.map((s) => [s.id, s]));
 
 export const lastChecked = [

@@ -17,7 +17,7 @@ import { formatAbout, formatMoney, formatPrice } from "../money";
 import { live } from "../live";
 import { cheapestBox, mainReview, outOfFive, reachesIsrael, shippingStatus, storeChecked, takesPaypal } from "../stores";
 import { balance, deals } from "../mine";
-import { bookmarks, load, save } from "../store";
+import { blocked, bookmarks, load, save } from "../store";
 import { historyOf } from "./history";
 import { bandOptions, credibilityBadge, credibilitySummary, passesBand, report } from "./report";
 import { byPrice, displayCurrency, toLead } from "../offers";
@@ -46,6 +46,7 @@ export function filterSuppliers(params: URLSearchParams): Supplier[] {
         (!params.has("cases") || s.sells_cases === true) &&
         (!rating || (review !== undefined && outOfFive(review) >= Number(rating))) &&
         (!checked || passesChecked(storeChecked(s), checked)) &&
+        blocked.has(s.id) === (only === "blocked") &&
         (only !== "naruto" || s.naruto_listed) &&
         (only !== "candidates" || !s.naruto_listed) &&
         (only !== "wholesale" || s.wholesale === true) &&
@@ -137,6 +138,7 @@ function profile(s: Supplier): Html {
   return html`
     <a class="back" href="#/suppliers">${t("nav.suppliers")}</a>
     <article class="profile status-edge-${s.status}">
+      ${blocked.has(s.id) && html`<p class="notice">${icon("cross")}<span>${t("block.on")}</span></p>`}
       <div class="profile-head">
         ${supplierHead(s, "h1")}
         <p class="tags">${supplierStatus(s.status)}</p>
@@ -152,6 +154,7 @@ function profile(s: Supplier): Html {
           <a class="button" href="#/suppliers?compare=${s.id}">${icon("scale")}${t("do.compare")}</a>
           ${followButton("supplier", s.id, s.name)}
           <button type="button" data-watch="${s.id}">${icon("sliders")}${t("watch.settings")}</button>
+          <button type="button" data-block="${s.id}">${icon("cross")}${t(blocked.has(s.id) ? "block.undo" : "block.do")}</button>
         </div>
       </div>
       <dl class="facts big">
@@ -264,7 +267,7 @@ export const suppliersView: View = {
         <label class="toggle" title="${t("suppliers.israel.help")}"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>
         ${select(t("filter.country"), "country", [all, ...countries.map((c): [string, string] => [c, countryName(c)])], params)}
         ${select(t("filter.type"), "kind", [all, ...["distributor", "wholesaler", "retailer", "marketplace_seller"].map((k): [string, string] => [k, kindName(k)])], params)}
-        ${select(t("filter.show"), "only", [["", t("suppliers.only.all")], ...(["naruto", "candidates", "wholesale", "paypal", "saved"] as const).map((k): [string, string] => [k, t(`suppliers.only.${k}`)])], params)}
+        ${select(t("filter.show"), "only", [["", t("suppliers.only.all")], ...(["naruto", "candidates", "wholesale", "paypal", "saved", ...(blocked.size ? ["blocked" as const] : [])] as const).map((k): [string, string] => [k, t(`suppliers.only.${k}`)])], params)}
         ${select(t("suppliers.pay"), "pay", [all, ...methods.map((m): [string, string] => [m, term("pay", m)])], params)}
         ${select(t("suppliers.edition"), "edition", [all, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
         ${select(t("cred.filter"), "trust", bandOptions(), params)}

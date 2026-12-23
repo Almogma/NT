@@ -1,7 +1,7 @@
 /** Finds what changed in the data between two visits by comparing it with a snapshot kept in this browser. */
 import { events, offers, products, suppliers, type OfferState } from "./data";
 import { offerKey } from "./offers";
-import { load, save } from "./store";
+import { blocked, load, save } from "./store";
 
 export type ChangeKind =
   | "offer_new" | "offer_opened" | "offer_closed" | "restock" | "price_down" | "price_up"
@@ -82,6 +82,8 @@ export function record(now = new Date()): void {
   const before = load<Snapshot | null>("snapshot", null);
   const after = snapshot();
   if (before) {
+    // A blocked store's offers are kept as they were, so they are not news when the store is let back in.
+    for (const [key, offer] of Object.entries(before.offers)) if (blocked.has(key.split("~")[0]!)) after.offers[key] = offer;
     const found = diff(before, after, at);
     if (found.length) {
       changes = [...found, ...changes].slice(0, KEEP);

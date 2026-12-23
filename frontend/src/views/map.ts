@@ -3,15 +3,17 @@ import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-110m.json";
 import { supplierHead } from "../cards";
-import { forwarders, offers, suppliers, type Supplier } from "../data";
+import { credibilityOf } from "../credibility";
+import { forwarders, offers, products, shownSuppliers, suppliers, type Supplier } from "../data";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t, tn } from "../i18n";
-import { countryName, flag } from "../labels";
+import { countryName, flag, kindName, languageName, supplierStatusName } from "../labels";
 import { formatAbout } from "../money";
 import { displayCurrency, isOpen, toLead, type Lead } from "../offers";
 import { known, offerPremium, premiumBadge } from "../premiums";
 import { empty, header, link, outside, section, select, sourceLink, tabs, type View } from "../view";
 import { reachesIsrael } from "../stores";
+import { bandOptions, passesBand } from "./report";
 
 const [WIDTH, HEIGHT] = [960, 470];
 const topology = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
@@ -71,7 +73,10 @@ type Layer = keyof typeof LAYERS;
 function stores(params: URLSearchParams): Html {
   const country = params.get("country") ?? "";
   const layer = params.get("layer") ?? "";
-  const chosen = suppliers.filter((s) => !(layer in LAYERS) || LAYERS[layer as Layer](s));
+  const [product, status, kind, trust] = ["product", "status", "kind", "trust"].map((k) => params.get(k) ?? "");
+  const chosen = shownSuppliers.filter((s) =>
+    (!(layer in LAYERS) || LAYERS[layer as Layer](s)) && (!product || offers.some((o) => o.supplier === s.id && o.product === product)) &&
+    (!status || s.status === status) && (!kind || s.kind === kind) && (!trust || passesBand(credibilityOf(s.id), trust)));
   const groups = Map.groupBy(chosen.filter((s) => s.country), (s) => s.country!);
   const counts = new Map([...groups].map(([code, group]) => [code, group.length]));
   const here = groups.get(country) ?? [];
@@ -82,12 +87,19 @@ function stores(params: URLSearchParams): Html {
     const boxes = leads.map((l) => l.perBox).filter((x) => x !== null);
     return { code, stores: group.length, naruto: group.filter((s) => s.naruto_listed).length, israel: group.filter(reachesIsrael).length, open: leads.filter((l) => isOpen(l.offer)).length, best: boxes.length ? Math.min(...boxes) : null, premium: bestOf(leads) };
   }).toSorted((a, b) => (a.best ?? Infinity) - (b.best ?? Infinity) || b.stores - a.stores);
-  const query = layer && `layer=${layer}`;
+  const kept = new URLSearchParams([...params].filter(([key, value]) => key !== "country" && value));
+  const all: [string, string] = ["", t("filter.all")];
+  const has = (key: "status" | "kind") => [...new Set(suppliers.map((s) => s[key]))];
   return html`
-    <form class="filters" data-filters><input type="hidden" name="country" value="${country}" />
+    <form class="filters" data-filters>
+      ${select(t("filter.country"), "country", [all, ...[...new Set([...groups.keys(), ...(country ? [country] : [])])].map((c): [string, string] => [c, countryName(c)]).toSorted((a, b) => a[1].localeCompare(b[1]))], params)}
+      ${select(t("filter.product"), "product", [all, ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
+      ${select(t("csv.status"), "status", [all, ...has("status").map((k): [string, string] => [k, supplierStatusName(k as Supplier["status"])])], params)}
+      ${select(t("filter.type"), "kind", [all, ...has("kind").map((k): [string, string] => [k, kindName(k)])], params)}
+      ${select(t("cred.filter"), "trust", bandOptions(), params)}
       ${select(t("map.layer"), "layer", [["", t("filter.all")], ...(Object.keys(LAYERS) as Layer[]).map((k): [string, string] => [k, t(`map.layer.${k}`)])], params)}
-      <output>${t("filter.count", { n: chosen.length, total: suppliers.length })}</output></form>
-    ${worldMap(counts, country, query)}
+      <output>${t("filter.count", { n: chosen.length, total: shownSuppliers.length })}</output></form>
+    ${worldMap(counts, country, String(kept))}
     ${!chosen.length && html`<p class="quiet">${t("map.none")}</p>`}
     <p class="fine">${t("map.help")} ${nowhere.length > 0 && t("map.unplaced", { names: list(nowhere.map((s) => s.name)) })}</p>
     ${here.length > 0 && section(`${countryName(country)}: ${tn("map.stores", here.length)}`, html`<ul class="suppliers">${here.map((s) => html`<li class="supplier status-edge-${s.status}">${supplierHead(s)}</li>`)}</ul>`, { text: t("nav.suppliers"), hash: `#/suppliers?country=${country}` })}
@@ -121,7 +133,7 @@ export const mapView: View = {
     return html`
       ${header(t("nav.map"), t("map.lead"))}
       ${tabs(t("map.tabs"), [
-        { text: t("map.tab.stores"), hash: "#/map", on: tab === "", count: suppliers.length },
+        { text: t("map.tab.stores"), hash: "#/map", on: tab === "", count: shownSuppliers.length },
         { text: t("map.tab.forwarders"), hash: "#/map?tab=forwarders", on: tab === "forwarders", count: forwarders.length },
       ])}
       ${tab === "forwarders" ? warehouses(params) : stores(params)}

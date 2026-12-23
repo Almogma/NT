@@ -1073,3 +1073,4 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
   .has-cover .hero-text { display: block; container-type: normal; padding: 18px 20px 20px; }
   .has-cover .hero-head { padding: 0; }
 }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
