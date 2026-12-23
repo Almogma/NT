@@ -25,7 +25,7 @@ Bandai [names 16 distributors](https://www.naruto-cardgame.com/en/retailers/) fo
 
 For comparison, Bandai's [One Piece store requirements](https://en.onepiece-cardgame.com/forstore/) include play space for eight, TCG+ membership and ordering about six months ahead. Naruto may differ.
 
-A [fan site](https://hokagetcg.com/shop) says Taiwan, Hong Kong and Korea get the Japanese edition, while Singapore, Thailand, Malaysia, Indonesia and the Philippines get the English one. Not verified with Bandai.
+In Asia, Bandai [sells the Japanese edition](https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php) in Taiwan, Hong Kong and Korea, and the English one in Singapore, Thailand, Malaysia, Indonesia and the Philippines.
 
 ## Importing to Israel
 
