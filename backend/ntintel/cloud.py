@@ -40,13 +40,16 @@ from ntintel.dataset import (
     Event,
     Money,
     MsrpRecord,
+    Offer,
     Post,
+    Product,
+    Supplier,
     Watch,
     find_problems,
     read_dataset,
 )
 from ntintel.fetch import Fetcher, FetchError
-from ntintel.items import UNITS, Item, Text, days_left, listing_title, money, premium_text
+from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
 from ntintel.monitor import describe_change, settle
 from ntintel.msrp import OfficialPrice, premium, read_official_prices
 
@@ -60,7 +63,7 @@ PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
 PROBLEM_AFTER = 5  # failures in a row
 DEADLINE_DAYS = (14, 3, 1, 0)
-BULK = 5  # more new shops than this in one pass become one line
+BULK = 5  # more new records of one kind than this become one line
 
 log = logging.getLogger("ntintel.cloud")
 
@@ -620,103 +623,149 @@ class Pass:
         before, self.state.dataset = self.state.dataset, now
         if before is None:
             return
-        for product_id in set(now.products) - set(before.products):
-            product = self.products[product_id]
-            label = " ".join(filter(None, (product.code, product.name)))
-            edition = {
-                "en": Text(en="English edition", he="מהדורה אנגלית"),
-                "ja": Text(en="Japanese edition", he="מהדורה יפנית"),
-            }[product.language]
-            self._add(
-                f"product:{product_id}",
-                kind="new_product",
-                title=Text(
-                    en=f"New in the catalog: {label} ({edition.en})",
-                    he=f"חדש בקטלוג: {label} ({edition.he})",
-                ),
-                url=str(product.official_url or product.sources[0].url),
-                source="dataset",
-                status=product.status,
-                priority=2,
-                product=product_id,
-                language=product.language,
-                codes=[product.code] if product.code else [],
-            )
-        fresh = [self.suppliers[i] for i in now.suppliers if i not in before.suppliers]
-        if len(fresh) > BULK:
-            self._add(
-                "suppliers",
-                kind="new_supplier",
-                title=Text(
-                    en=f"{len(fresh)} shops and distributors were added",
-                    he=f"נוספו {len(fresh)} חנויות ומפיצים",
-                ),
-                url=f"{alerts.SITE}#/suppliers",
-                source="dataset",
-                status="unverified",
-                priority=2,
-            )
-        else:
-            for supplier in fresh:
-                self._add(
-                    f"supplier:{supplier.id}",
-                    kind="new_supplier",
-                    title=Text(en=f"New shop: {supplier.name}", he=f"חנות חדשה: {supplier.name}"),
-                    url=str(supplier.website or supplier.claims[0].url),
-                    source="dataset",
-                    status="unverified",
-                    priority=2 if supplier.naruto_listed else 3,
-                    supplier=supplier.id,
-                    country=supplier.country,
-                )
-        for supplier_id in set(now.to_israel) - set(before.to_israel):
-            supplier = self.suppliers[supplier_id]
-            self._add(
-                f"israel:{supplier_id}",
-                kind="israel_shipping",
-                title=Text(
-                    en=f"{supplier.name} is confirmed to ship to Israel",
-                    he=f"{supplier.name}: אושר משלוח לישראל",
-                ),
-                url=str(supplier.website or supplier.claims[0].url),
-                source="dataset",
-                status="unverified",
-                priority=2,
-                supplier=supplier_id,
-                country=supplier.country,
-            )
-        new_shops = {s.id for s in fresh}
-        added = [listings[k] for k in now.offers if k not in before.offers]
-        for offer in [o for o in added if o.supplier not in new_shops][:BULK]:
-            product, supplier = self.products[offer.product], self.suppliers[offer.supplier]
-            price = money(offer.price.minor, offer.price.currency) if offer.price else None
-            suffix = f", {price}" if price else ""
-            label = f"{product.code or product.name} {offer.unit.replace('_', ' ')}"
-            self._add(
-                f"found:{offer.supplier}/{offer.product}/{offer.unit}",
-                kind="new_listing",
-                title=Text(
-                    en=f"New listing at {supplier.name}: {label}{suffix}",
-                    he=f"הצעה חדשה ב-{supplier.name}: {label}{suffix}",
-                ),
-                url=str(offer.url),
-                source="dataset",
-                status=offer.status,
-                priority=1 if offer.unit == "booster_case" else 2,
-                product=offer.product,
-                supplier=offer.supplier,
-                unit=offer.unit,
-                language=product.language,
-                country=supplier.country,
-                state=offer.state,
-                price_minor=offer.price.minor if offer.price else None,
-                currency=offer.price.currency if offer.price else None,
+        fresh_shops = [self.suppliers[i] for i in now.suppliers if i not in before.suppliers]
+        fresh_offers = [listings[k] for k in now.offers if k not in before.offers]
+        # Someone looking for sealed cases must hear of each one, whatever came with it.
+        cases = [o for o in fresh_offers if o.unit == "booster_case"]
+        for offer in cases:
+            self._add_offer(offer)
+        self._each_or_summary(
+            [self.products[i] for i in now.products if i not in before.products],
+            self._add_product,
+            "new_product",
+            Text(en="{n} products were added to the catalog", he="{n} מוצרים נוספו לקטלוג"),
+            "products",
+        )
+        self._each_or_summary(
+            fresh_shops,
+            self._add_supplier,
+            "new_supplier",
+            Text(en="{n} shops and distributors were added", he="נוספו {n} חנויות ומפיצים"),
+            "suppliers",
+        )
+        self._each_or_summary(
+            [self.suppliers[i] for i in now.to_israel if i not in before.to_israel],
+            self._add_israel,
+            "israel_shipping",
+            Text(
+                en="{n} more shops are confirmed to ship to Israel",
+                he="אושר משלוח לישראל בעוד {n} חנויות",
+            ),
+            "suppliers?israel=1",
+        )
+        self._each_or_summary(
+            [o for o in fresh_offers if o not in cases],
+            self._add_offer,
+            "new_listing",
+            Text(en="{n} new listings were found", he="נמצאו {n} הצעות חדשות"),
+            "prices",
+        )
+        if before.posts is not None:
+            self._each_or_summary(
+                [p for p in self.data.posts if p.id not in before.posts],
+                self._add_post,
+                "social_post",
+                Text(en="{n} social media posts were collected", he="נאספו {n} פוסטים מרשתות"),
+                "feed",
             )
 
-        if before.posts is not None:
-            for post in self.data.posts:
-                if post.id not in before.posts:
-                    self._add_post(post)
+    def _each_or_summary(
+        self, records: list, add: Callable, kind: Kind, summary: Text, page: str
+    ) -> None:
+        """Research comes in batches. A few records are told one by one, a batch in one line."""
+        if len(records) <= BULK:
+            for record in records:
+                add(record)
+            return
+        n = len(records)
+        self._add(
+            f"batch:{kind}",
+            kind=kind,
+            title=Text(en=summary.en.format(n=n), he=summary.he.format(n=n)),
+            url=f"{alerts.SITE}#/{page}",
+            source="dataset",
+            status="unverified",
+            priority=2,
+        )
+
+    def _add_product(self, product: Product) -> None:
+        label = " ".join(filter(None, (product.code, product.name)))
+        edition = {
+            "en": Text(en="English edition", he="מהדורה אנגלית"),
+            "ja": Text(en="Japanese edition", he="מהדורה יפנית"),
+        }[product.language]
+        self._add(
+            f"product:{product.id}",
+            kind="new_product",
+            title=Text(
+                en=f"New in the catalog: {label} ({edition.en})",
+                he=f"חדש בקטלוג: {label} ({edition.he})",
+            ),
+            url=str(product.official_url or product.sources[0].url),
+            source="dataset",
+            status=product.status,
+            priority=2,
+            product=product.id,
+            language=product.language,
+            codes=[product.code] if product.code else [],
+        )
+
+    def _add_supplier(self, supplier: Supplier) -> None:
+        self._add(
+            f"supplier:{supplier.id}",
+            kind="new_supplier",
+            title=Text(en=f"New shop: {supplier.name}", he=f"חנות חדשה: {supplier.name}"),
+            url=str(supplier.website or supplier.claims[0].url),
+            source="dataset",
+            status="unverified",
+            priority=2 if supplier.naruto_listed else 3,
+            supplier=supplier.id,
+            country=supplier.country,
+        )
+
+    def _add_israel(self, supplier: Supplier) -> None:
+        self._add(
+            f"israel:{supplier.id}",
+            kind="israel_shipping",
+            title=Text(
+                en=f"{supplier.name} is confirmed to ship to Israel",
+                he=f"{supplier.name}: אושר משלוח לישראל",
+            ),
+            url=str(supplier.website or supplier.claims[0].url),
+            source="dataset",
+            status="unverified",
+            priority=2,
+            supplier=supplier.id,
+            country=supplier.country,
+        )
+
+    def _add_offer(self, offer: Offer) -> None:
+        product, supplier = self.products[offer.product], self.suppliers[offer.supplier]
+        price = money(offer.price.minor, offer.price.currency) if offer.price else None
+        suffix = f", {price}" if price else ""
+        code = product.code or product.name
+        plain = offer.unit.replace("_", " ")
+        unit = UNITS.get(offer.unit, Text(en=plain, he=plain))
+        self._add(
+            f"found:{offer.supplier}/{offer.product}/{offer.unit}",
+            kind="new_listing",
+            title=Text(
+                en=f"New listing at {supplier.name}: {code} {unit.en}{suffix}",
+                he=f"הצעה חדשה ב-{supplier.name}: {code} {unit.he}{suffix}",
+            ),
+            url=str(offer.url),
+            source="dataset",
+            status=offer.status,
+            priority=1 if offer.unit == "booster_case" else 2,
+            product=offer.product,
+            supplier=offer.supplier,
+            unit=offer.unit,
+            language=product.language,
+            country=supplier.country,
+            state=offer.state,
+            price_minor=offer.price.minor if offer.price else None,
+            currency=offer.price.currency if offer.price else None,
+        )
 
     def _add_post(self, post: Post) -> None:
         """A post research collected. The title is our own summary, never the post's text."""

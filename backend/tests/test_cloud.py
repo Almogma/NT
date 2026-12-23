@@ -160,6 +160,38 @@ def test_research_becomes_news(site):
     assert not [i for i in site.check({}).found if i.source == "dataset"]
 
 
+def test_a_batch_of_research_is_one_line_for_each_kind_but_cases_stay_apart(site):
+    full = site.data
+    kept = {o.supplier for o in full.offers if o.unit == "booster_case"}
+    late = [s for s in full.suppliers if s.id not in kept][:8]
+    late_ids = {s.id for s in late}
+    case = next(o for o in full.offers if o.unit == "booster_case")
+    boxes = [o for o in full.offers if o.unit == "booster_box"][:7]
+    site.data = full.model_copy(
+        update={"offers": [o for o in full.offers if o != case and o not in boxes]}
+    )
+    site.data = site.data.model_copy(update={"watch": []})
+    site.check({})
+    site.state.dataset.suppliers = sorted(set(site.state.dataset.suppliers) - late_ids)
+    suppliers = [
+        s.model_copy(update={"ships_to_israel": True}) if s.id in late_ids else s
+        for s in full.suppliers
+    ]
+    site.state.dataset.to_israel = []
+    already = sum(bool(s.ships_to_israel) for s in suppliers)
+    site.data = full.model_copy(update={"suppliers": suppliers, "events": [], "watch": []})
+    titles = [i.title.en for i in site.check({}).found]
+    assert sorted(t for t in titles if t[0].isdigit()) == sorted(
+        [
+            "8 shops and distributors were added",
+            f"{already} more shops are confirmed to ship to Israel",
+            "7 new listings were found",
+        ]
+    )
+    [single] = [t for t in titles if not t[0].isdigit()]
+    assert "sealed case" in single
+
+
 def test_deadline_reminders_come_once_for_each_stage(site):
     event = next(e for e in read_dataset().events if e.id == "gametrade-deadline")
     site.data = site.data.model_copy(update={"events": [event]})
