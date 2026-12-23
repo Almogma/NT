@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Store accounts: where an account is needed, what it opens, who may register and what the terms say about automated reading. The owner's own accounts are kept on a private page outside this repository ([how](ACCOUNTS.md))
 - 50 more stores, with evidence for shipping to Israel, payment and wholesale terms; parcel forwarders; and a list of stores still to check
 - New design for every page, dark and light, with original illustrations and a layout for phones
 - The whole site in English and Hebrew, right to left where needed

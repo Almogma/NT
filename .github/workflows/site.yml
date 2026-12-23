@@ -44,6 +44,7 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+      - run: node ../account-desk/check.mjs
       - uses: actions/upload-pages-artifact@v5
         with: { path: frontend/dist }
 

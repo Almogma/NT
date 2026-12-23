@@ -1,4 +1,5 @@
 /** Cards that several pages share. */
+import { accountOf } from "./accounts";
 import type { Change } from "./activity";
 import { credibilityOf, type Assessment } from "./credibility";
 import { events, offers, productById, products, supplierById, type CalendarEvent, type Offer, type Product, type Supplier } from "./data";
@@ -66,7 +67,7 @@ export function leadCard({ offer: o, product, supplier, converted, perBox }: Lea
         ${converted !== null && o.price?.currency !== currency && html`<span>${t("price.about", { price: formatAbout(converted, currency) })}</span>`}</div>
       <p class="tags">${o.price && premiumBadge(measured)}${moveBadge(o)}
         ${perBox !== null && o.unit === "booster_case" && html`<span class="tag">${t("price.perbox", { price: formatAbout(perBox, currency) })}</span>`}
-        ${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}</p>
+        ${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}${accountOf(supplier.id)?.to_buy === "required" && html`<a class="tag" href="#/suppliers?id=${supplier.id}">${icon("card")}${t("accounts.buy.required")}</a>`}</p>
       <ul class="signs">${sign("plane", t("card.israel"), shippingTone(ship), t(`ship.${ship}`))}${sign("card", t("card.paypal"), toneOf(paypal), `${t("supplier.paypal")}: ${yesNo(paypal)}`)}</ul>
       ${supplier.risks[0] && html`<p class="warn clamp">${icon("question")}<span>${own(supplier.risks[0])}</span></p>`}
       ${(known(measured) || o.note) && html`<details class="card-details"><summary>${t("card.more")}</summary>${o.note && html`<p class="note">${tr(o.note)}</p>`}${known(measured) && premiumDetails(measured)}</details>`}

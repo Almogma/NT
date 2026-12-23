@@ -6,6 +6,8 @@ It is public, and so is its history. Keep out: API keys and passwords, private s
 
 The dataset holds only what shops and distributors publish on their own pages, including business contact details, each with its link.
 
+What stores say about customer accounts is public and lives in `data/accounts.json`. Whether the owner has an account there is private. [ACCOUNTS.md](ACCOUNTS.md) says where each thing is kept.
+
 ## In place now
 
 - The site has no server, account or secret. Notes, deals, rules and saved suppliers stay in the browser's local storage and are never sent. Anyone using the same browser profile can read them, and clearing site data deletes them.

@@ -12,6 +12,7 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 | Products, timeline, calendar with export, world map | Working |
 | Suppliers and prices, with filters, comparison, search and CSV export | Working, from a dataset checked by hand in December 2026 |
 | Supplier verification reports and credibility scores ([method](CREDIBILITY.md)) | Working. Most stores have too little independent evidence for a score yet |
+| What a customer account opens at each store ([method](ACCOUNTS.md)) | Working for the stores checked so far. The rest are listed as not checked |
 | Asking prices measured against Bandai's official price | Working where Bandai has published one. Boosters and starter decks are still "coming soon" |
 | Social posts and channels | Working from research. Channels are not read automatically without a key |
 | Landed-cost calculator with VAT, card fee and PayPal window warning | Working |
@@ -121,9 +122,10 @@ To roll back, revert the commit and push.
 ```
 data/       The researched dataset, one JSON file per subject
 frontend/   Website: Vite and TypeScript
+account-desk/  The private accounts page: its code only, never its data
 backend/    PostgreSQL schema, dataset checks, worker and API: Python
 ```
 
-More: [architecture](ARCHITECTURE.md), [research](RESEARCH.md), [sources](SOURCES.md), [security](SECURITY.md), [roadmap](ROADMAP.md), [open work](TODO.md), [changes](CHANGELOG.md).
+More: [architecture](ARCHITECTURE.md), [store accounts](ACCOUNTS.md), [research](RESEARCH.md), [sources](SOURCES.md), [security](SECURITY.md), [roadmap](ROADMAP.md), [open work](TODO.md), [changes](CHANGELOG.md).
 
 This is an independent tool, not affiliated with Bandai, Shueisha or Masashi Kishimoto. It contains no official artwork.
