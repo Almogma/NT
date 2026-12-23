@@ -9,7 +9,15 @@ from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import Connection, Engine, RowMapping, text
 
-from ntintel.connectors import OPEN, ZERO_DECIMAL, Listing, Unreadable, read_lines, read_listing
+from ntintel.connectors import (
+    OPEN,
+    ZERO_DECIMAL,
+    Listing,
+    Unreadable,
+    read_lines,
+    read_listing,
+    read_product_links,
+)
 from ntintel.dataset import Dataset
 from ntintel.fetch import Fetcher, FetchError
 from ntintel.load import Loader
@@ -34,7 +42,8 @@ def sync_sources(connection: Connection, data: Dataset) -> None:
     connection.execute(
         text(
             "UPDATE source SET enabled = false, next_run_at = NULL"
-            " WHERE connector IN ('official_page', 'product_page') AND base_url <> ALL(:urls)"
+            " WHERE connector IN ('official_page', 'product_page', 'collection_page')"
+            " AND base_url <> ALL(:urls)"
         ),
         {"urls": [str(w.url) for w in allowed]},
     )
@@ -109,8 +118,7 @@ def _check(connection: Connection, source: RowMapping, fetcher: Fetcher) -> None
         page = fetcher.get(source["base_url"])
         # A savepoint, so a failure while saving still leaves the failed run on record.
         with connection.begin_nested():
-            save = _save_listing if source["connector"] == "product_page" else _save_official
-            new = save(connection, source, page)
+            new = SAVE[source["connector"]](connection, source, page)
     except FetchError as failure:
         error, status, retry_after = str(failure), failure.status, failure.retry_after or 0
     except Unreadable as failure:
@@ -184,11 +192,7 @@ def _save_listing(connection: Connection, source: RowMapping, page: str) -> int:
         .first()
     )
     before = Listing(row["state"], row["price_minor"], row["currency"]) if row else None
-    if not source["config"]["status_reliable"]:
-        now = replace(now, state=before.state if before else "unknown")
-    if before and before.state in ("announced", "interest_list") and now.state == "sold_out":
-        # Shops also mark a listing "out of stock" before its orders open.
-        now = replace(now, state=before.state)
+    now = settle(before, now, source["config"]["status_reliable"])
     if now == before:
         return 0
 
@@ -224,6 +228,16 @@ def _save_listing(connection: Connection, source: RowMapping, page: str) -> int:
         ids={k: offer[k] for k in ("product_id", "supplier_id")} | {"offer_id": offer["id"]},
     )
     return 1
+
+
+def settle(before: Listing | None, now: Listing, status_reliable: bool) -> Listing:
+    """Correct a reading for what is known about how shops mark their pages."""
+    if not status_reliable:
+        now = replace(now, state=before.state if before else "unknown")
+    if before and before.state in ("announced", "interest_list") and now.state == "sold_out":
+        # Shops also mark a listing "out of stock" before its orders open.
+        now = replace(now, state=before.state)
+    return now
 
 
 @dataclass(frozen=True)
@@ -267,7 +281,17 @@ def _price(listing: Listing) -> str | None:
 
 
 def _save_official(connection: Connection, source: RowMapping, page: str) -> int:
-    lines = read_lines(page)
+    return _save_lines(connection, source, read_lines(page), "page updated", 1)
+
+
+def _save_collection(connection: Connection, source: RowMapping, page: str) -> int:
+    links = sorted(read_product_links(page, source["base_url"]).values())
+    return _save_lines(connection, source, links, "new listing", 2)
+
+
+def _save_lines(
+    connection: Connection, source: RowMapping, lines: list[str], news: str, priority: int
+) -> int:
     previous = connection.scalar(
         text("SELECT body FROM raw_item WHERE source_id = :id ORDER BY id DESC LIMIT 1"),
         {"id": source["id"]},
@@ -282,19 +306,27 @@ def _save_official(connection: Connection, source: RowMapping, page: str) -> int
     quote = "\n".join(added[:QUOTED_LINES])
     if len(added) > QUOTED_LINES:
         quote += f"\n({len(added) - QUOTED_LINES} more lines)"
+    official = source["kind"] == "official_site"
     _feed_item(
         connection,
         raw_id,
         kind="other",
-        title=f"{source['name']}: page updated",
+        title=f"{source['name']}: {news}",
         summary=quote,
         url=source["base_url"],
         dedupe=f"page:{raw_id}",
-        priority=1,
-        evidence="official_statement",
+        priority=priority,
+        evidence="official_statement" if official else "retailer_page",
         ids={},
     )
     return 1
+
+
+SAVE = {
+    "product_page": _save_listing,
+    "official_page": _save_official,
+    "collection_page": _save_collection,
+}
 
 
 # ---------- Shared ----------

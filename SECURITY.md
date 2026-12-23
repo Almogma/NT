@@ -13,6 +13,8 @@ The dataset holds only what shops and distributors publish on their own pages, i
 - A content security policy allows scripts from the site itself only, and connections only to the exchange-rate service.
 - That service (`api.frankfurter.dev`) receives currency codes and the visitor's IP address, as with any web request.
 - The local API is read-only and has no sign-in. It listens on this computer only and refuses requests made under any other host name. The database has no open port. Do not put it on a network before adding sign-in.
+- The scheduled job gets the alert channels' secrets from GitHub, only in the step that sends. It never runs for pull requests. Errors name the channel and the reason, never an address or a key. What it publishes shows which channels are set up and when they last worked.
+- Whoever holds a line of `WEB_PUSH` can send notifications to that device, and nothing else.
 - The worker fetches only the addresses in `data/watch.json`, over https, and follows redirects only to those hosts. It obeys robots.txt, waits 5 seconds between requests to a site, and caps page size and time.
 - The workflow token is read-only except in the deploy step. The only action from outside GitHub is pinned to a commit. Dependencies are locked, audited on each push, and updated weekly by Dependabot.
 

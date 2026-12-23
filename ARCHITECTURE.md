@@ -1,19 +1,30 @@
 # Architecture
 
-## Two copies of one site
+## Two copies of one site, and a scheduled job
 
 ```
 Public:  data/*.json ──build──> GitHub Pages ──> browser
 
 Local:   Bandai, shops ──> worker ──> PostgreSQL <── API and site ──> browser at localhost:8000
          data/*.json ──────┘
+
+Live:    Bandai, shops ──> scheduled job ──> live-data branch ──> browser
+                                 └──> Telegram, Discord, email, browser push
 ```
 
 The public site is static. The dataset is compiled into it, so it has no server to fail and nothing private to leak.
 
 The local copy runs with Docker Compose. The website looks for an API at its own address; when one answers, it adds the live feed and replaces researched prices with current ones. Moving to a server later means running the same containers there, plus sign-in.
 
-### How a finding travels
+### Scheduled passes
+
+`cloud.py` reuses the fetcher, the page readers and the change rules of the local worker, without a database. Two files on the `live-data` branch carry everything from one pass to the next: `live.json`, which the site reads, and `state.json`. The branch keeps one commit, because the files hold their own history. If they cannot be read, the pass stops instead of starting over.
+
+Both files are public, so they hold facts only: prices, stock status, addresses, product codes and fingerprints of lines. The text of a Bandai page goes only into the owner's own messages. A page whose terms bar publishing has `"publish": false` in `data/watch.json` and is left to the local copy.
+
+A message that fails, or waits for quiet hours to end, is tried again for three days.
+
+### How a finding travels in the local copy
 
 1. The worker picks the source whose time has come (`source.next_run_at`), checks robots.txt and fetches the page.
 2. A connector reads facts from it by fixed rules. `product_page` reads price and availability from the page's structured data. `official_page` reads the visible text. A page without the expected data is reported as failing, never guessed.
@@ -43,7 +54,8 @@ The full schema is `backend/migrations/0001_core.sql`, with later changes in `ba
 | Server-sent events | The feed flows one way and reconnects by itself | WebSockets: two-way, not needed |
 | Vite and TypeScript without a framework | Seven screens; small and fast on phones | React: more code to ship for the same screens |
 | Hash routes (`#/prices`) | GitHub Pages cannot redirect unknown paths | |
-| GitHub Actions for checks and deploys only | Its schedules can be delayed or dropped, so they are not used for monitoring | |
+| GitHub Actions for scheduled monitoring | Free for a public repository and independent of the owner's computer. Runs can be late or dropped, so the site shows the age of the last one. GitHub's [terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) limit hosted runners to work on the repository's own project and rule out heavy or serverless use, so the job stays small and only feeds this site | An always-on server: costs money, and is the next step if minutes matter |
+| Browser push with a key pair for each device | Needs no server to hold subscriptions: the owner saves one line in a secret | A push provider: another account that sees the messages |
 
 ## Frontend
 
