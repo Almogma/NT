@@ -146,6 +146,10 @@ function shape(product: Product, unit: string): Html {
       return html`${at("translate(50 38) scale(.98)", boxShape(GUST, "ST-01", lang, 22))}${at("translate(164 38) scale(.98)", boxShape(BOLT, "ST-02", lang, 22))}`;
     case "premium":
       return html`${[-16, 0, 16].map((angle, i) => at(`translate(${74 + i * 36} ${38 + Math.abs(i - 1) * 10}) rotate(${angle} 50 170) scale(.92)`, html`<rect x="-4" y="-4" width="108" height="184" rx="8" fill="#f4eee6" />`, face({ ...theme, kanji: ["火", "気", "水"][i]! }, "", lang)))}`;
+    case "single":
+      return at("translate(108 34) rotate(3 50 88)", html`<rect x="-4" y="-4" width="108" height="184" rx="8" fill="#f4eee6" />${face(theme, "", lang)}`);
+    case "graded":
+      return at("translate(106 24)", html`<rect x="-14" y="-6" width="128" height="196" rx="10" fill="#dfe6ec" opacity=".92" /><rect x="-6" y="2" width="112" height="24" rx="4" fill="${theme.colours[1]}" />${at("translate(8 32) scale(.84)", face(theme, "", lang))}`);
     case "accessory":
       return at("translate(40 38)", matShape(theme));
     default:

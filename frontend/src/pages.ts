@@ -28,6 +28,7 @@ export const pages: Page[] = [
   { path: "calculator", icon: "calculator", title: "nav.calculator", group: "nav.group.market", load: () => import("./views/calculator").then((m) => m.calculatorView) },
   { path: "watchlist", icon: "star", title: "nav.watchlist", group: "nav.group.mine", load: () => import("./views/watchlist").then((m) => m.watchlistView) },
   { path: "crm", icon: "briefcase", title: "nav.crm", group: "nav.group.mine", load: () => import("./views/crm").then((m) => m.crmView) },
+  { path: "collection", icon: "box", title: "nav.collection", group: "nav.group.mine", load: () => import("./views/collection").then((m) => m.collectionView) },
   { path: "agents", icon: "bot", title: "nav.agents", group: "nav.group.system", load: () => import("./views/agents").then((m) => m.agentsView) },
   { path: "sources", icon: "radar", title: "nav.sources", group: "nav.group.system", load: () => import("./views/sources").then((m) => m.sourcesView) },
   { path: "alerts", icon: "bell", title: "nav.alerts", group: "nav.group.system", load: () => import("./views/alerts").then((m) => m.alertsView) },

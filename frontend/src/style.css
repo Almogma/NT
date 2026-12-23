@@ -970,3 +970,23 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
   .ghost i { animation: breathe 1.4s ease-in-out infinite alternate; }
   @keyframes breathe { to { opacity: 0.45; } }
 }
+
+/* The collection */
+.holdings { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.holding.gone { opacity: 0.72; }
+.count-badge { padding: 4px 12px; border-radius: 999px; background: #0f0d0ce0; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.basis { margin: 0; color: var(--ink-3); font-size: 0.9rem; }
+.basis-sold, .basis-sold a { color: var(--good); }
+.basis-asking, .basis-asking a { color: var(--warn); }
+.facts.tight { margin: 0; }
+.facts.tight > div { padding: 6px 0; }
+.arrived { display: grid; gap: 10px; }
+.arrived li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.arrived small { display: block; }
+.lines { display: grid; gap: 0; }
+.lines:empty { display: none; }
+.lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.lines small { font-weight: 400; }
+.lines time { color: var(--ink-3); }
+.adder { padding: 14px; border-radius: 14px; background: var(--ground); align-items: end; }
+.bad-text { color: var(--bad); }
