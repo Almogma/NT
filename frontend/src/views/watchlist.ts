@@ -1,22 +1,19 @@
-import { changes } from "../activity";
-import { changeRow, productCard, storeCard } from "../cards";
+import { productCard, storeCard } from "../cards";
 import { productById, supplierById, suppliers } from "../data";
 import { html } from "../html";
 import { t, term } from "../i18n";
 import { icon, platformIcon } from "../icons";
 import { countryName, flag } from "../labels";
-import { followed, isFollowed, toggleFollow } from "../mine";
+import { followed, toggleFollow } from "../mine";
 import { channelById } from "../posts";
 import { addList, ideas, lists, putBack, removeList, renameList } from "../lists";
 import { openSheet } from "../sheet";
 import { load } from "../store";
 import { listRow } from "./listrow";
+import { newsSince } from "../news";
+import { wanted } from "../watches";
+import { newsCard } from "./news";
 import { empty, followButton, header, kept, options, outside, rerender, section, toast, type View } from "../view";
-
-const about = (id: string): boolean => {
-  const [supplier, product] = id.split("~");
-  return isFollowed("supplier", supplier!) || isFollowed("product", product ?? id) || isFollowed("country", supplierById.get(supplier!)?.country ?? "");
-};
 
 export const watchlistView: View = {
   render() {
@@ -27,7 +24,7 @@ export const watchlistView: View = {
     const noted = Object.entries(load<Record<string, string>>("notes", {})).filter(([id, note]) => note.trim() && supplierById.has(id));
     const suggested = ideas();
     const nothing = !products.length && !stores.length && !countries.length && !channels.length;
-    const news = changes.filter((c) => about(c.id)).slice(0, 10).map((c) => changeRow(c)).filter((c) => c !== null);
+    const news = newsSince("all").filter(wanted).slice(0, 9).map(newsCard).filter((c) => c !== null);
     const free = [...new Set(suppliers.map((s) => s.country).filter((c) => c !== null))].filter((c) => !countries.includes(c)).toSorted((a, b) => countryName(a).localeCompare(countryName(b)));
     return html`
       ${header(t("nav.watchlist"), t("watch.lead"))}
@@ -35,7 +32,7 @@ export const watchlistView: View = {
         ${lists.length > 0 && html`<ul class="lists">${lists.map((l) => listRow(l, true))}</ul>`}
         ${suggested.length > 0 && html`<h3>${t("lists.ideas")}</h3><p class="chip-links">${suggested.map((s) => html`<button type="button" class="small" data-idea="${s.page}?${s.query}">${icon("plus")}${s.name}</button>`)}</p>`}`)}
       <div data-follow-list>
-        ${nothing ? empty(t("watch.none"), { text: t("nav.products"), hash: "#/products" }, "star") : section(t("watch.changes"), news.length ? html`<ul class="changes">${news}</ul>` : html`<p class="quiet">${t("watch.changes.none")}</p>`)}
+        ${nothing ? empty(t("watch.none"), { text: t("nav.products"), hash: "#/products" }, "star") : section(t("watch.changes"), news.length ? html`<ul class="news-cards">${news}</ul>` : html`<p class="quiet">${t("watch.changes.none")}</p>`, { text: t("news.about.all"), hash: "#/changes?since=30&mine=1" }, "open-block")}
         ${products.length > 0 && section(t("watch.products"), html`<div class="products">${products.map(productCard)}</div>`)}
         ${stores.length > 0 && section(t("watch.suppliers"), html`<ul class="suppliers">${stores.map((s) => storeCard(s))}</ul>`)}
         ${section(

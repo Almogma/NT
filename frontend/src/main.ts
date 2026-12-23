@@ -4,7 +4,7 @@ import "@fontsource-variable/assistant";
 import "@fontsource-variable/rubik";
 import "./style.css";
 import { isDark, mountActions, otherLang, setTheme, switchLang } from "./actions";
-import { record, sinceLastVisit } from "./activity";
+import { previousVisit, record } from "./activity";
 import { dressFilters } from "./filters";
 import { finds } from "./finds";
 import { html } from "./html";
@@ -24,7 +24,6 @@ function shell(): void {
   const item = (p: (typeof pages)[number]) =>
     html`<a class="nav" href="#/${p.path}" data-path="${p.path}" title="${t(p.title)}">${icon(p.icon)}<span>${t(p.title)}</span></a>`;
   const slim = load("railSlim", false);
-  const news = sinceLastVisit().length;
   document.querySelector("#app")!.innerHTML = String(html`
     <button type="button" class="skip" data-skip>${t("app.skip")}</button>
     <nav class="rail" aria-label="${t("nav.main")}">
@@ -44,7 +43,7 @@ function shell(): void {
         <label class="currency"><span class="sr">${t("bar.currency")}</span><select id="currency">${options(CURRENCIES.map((c): [string, string] => [c, c]), displayCurrency())}</select></label>
         <button type="button" id="language" lang="${otherLang()}">${LANGS[otherLang()]}</button>
         <button type="button" id="theme" class="icon-only" aria-label="${t("bar.theme")}" title="${t("bar.theme")}">${icon("sun")}${icon("moon")}</button>
-        <a class="button icon-only bell" href="#/alerts" aria-label="${t("nav.alerts")}" title="${t("nav.alerts")}">${icon("bell")}${news > 0 && html`<b>${news}</b>`}</a>
+        <a class="button icon-only bell" href="#/alerts?tab=history" aria-label="${t("nav.alerts")}" title="${t("nav.alerts")}">${icon("bell")}</a>
       </div>
       <main id="main"></main>
       <footer>${t("app.footer")}</footer>
@@ -100,6 +99,15 @@ document.addEventListener("click", async (event) => {
   } else (await import("./listform")).saveList(pageAt(path()).path, button.closest("form")!);
 });
 
+/** Counts what is new since the last visit about anything followed, and anything critical. */
+async function ring(): Promise<void> {
+  const [{ newsSince }, { wanted }] = await Promise.all([import("./news"), import("./watches")]);
+  const count = previousVisit() ? newsSince("visit").filter((n) => n.importance === "critical" || wanted(n)).length : 0;
+  const bell = document.querySelector(".bell")!;
+  bell.querySelector("b")?.remove();
+  if (count) bell.insertAdjacentHTML("beforeend", String(html`<b>${count > 99 ? "99+" : count}</b>`));
+}
+
 let shown = "";
 let turn = 0;
 async function render(): Promise<void> {
@@ -116,6 +124,7 @@ async function render(): Promise<void> {
     dressFilters(root);
     main.replaceChildren(root);
     view.mount?.(root);
+    void ring();
     const opened = params();
     if (load("lists", []).length) void import("./lists").then((m) => m.markSeen(page.path, opened));
   } catch (error) {

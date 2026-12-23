@@ -819,3 +819,43 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .bar-fill, .mark, .key::before, .spots circle { forced-color-adjust: none; } }
 @media print { .rail, .topbar, .bar, .filters, footer { display: none; } #app { display: block; } }
+
+/* Changes, freshness and coverage */
+.news-cards, .cover-cards, .fresh-cards, .workers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+.news-cards + .group-title { margin-top: 28px; }
+.news-head { display: flex; align-items: center; gap: 12px; }
+.news-head > div { flex: 1; min-width: 0; line-height: 1.35; }
+.news-head time { display: block; font-size: 0.86rem; }
+.news-card .card-title { overflow-wrap: anywhere; }
+.news-what { color: var(--ink-2); }
+.versus-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; overflow-wrap: anywhere; }
+.versus-line s { color: var(--ink-3); }
+.versus-line b { font-size: 1.05rem; }
+.level-edge-critical { border-color: color-mix(in oklab, var(--bad) 55%, var(--line)); }
+.level-medium, .level-low { background: var(--raised); color: var(--ink-2); }
+.segments + .muted, .segments + .quiet { margin-top: 10px; }
+.view-changes .segments ~ .filters { margin-top: 16px; }
+.fresh, .sign-flag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 8px; font-size: 0.86rem; font-weight: 650; background: var(--raised); color: var(--ink-2); }
+.fresh .icon { width: 14px; height: 14px; }
+.fresh-fresh, .sign-flag-restocked { background: var(--good-soft); color: var(--good); }
+.fresh-stale, .fresh-expiring, .sign-flag-stale, .sign-flag-conflicting { background: var(--warn-soft); color: var(--warn); }
+.fresh-unreachable, .sign-flag-unreachable { background: var(--bad-soft); color: var(--bad); }
+.fresh-card, .cover-card, .worker { display: grid; align-content: start; gap: 8px; padding: 16px; border-radius: 16px; background: var(--raised); min-width: 0; }
+.fresh-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.fresh-card .facts > div { grid-template-columns: 1fr 1.4fr; padding: 4px 0; font-size: 0.93rem; }
+.fresh-card small { display: block; }
+.cover-cards { margin-block: 18px 28px; }
+.cover-card { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.cover-card .meter { display: block; }
+.lead-number { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.lead-number strong { font: 800 2.8rem/1.1 var(--display); }
+.conflict { display: grid; gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--warn-soft); }
+.conflict p b { display: inline-flex; align-items: center; gap: 8px; color: var(--warn); }
+.conflict dl { display: grid; gap: 2px; }
+.worker-count strong { font: 760 1.5rem/1.2 var(--display); }
+.worker .tag { background: var(--surface); }
+.worker .tag-bad { background: var(--bad-soft); color: var(--bad); }
+.worker-idle { background: none; border: 1px dashed var(--line); }
+.deal .meter { display: block; }
+.workers { margin-block: 14px; }
+.checks-one { grid-template-columns: 1fr; }

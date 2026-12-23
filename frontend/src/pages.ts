@@ -15,6 +15,7 @@ interface Page {
 export const pages: Page[] = [
   { path: "command", icon: "home", title: "nav.command", short: "nav.command.short", group: "nav.group.intel", load: () => import("./views/command").then((m) => m.command) },
   { path: "feed", icon: "rss", title: "nav.feed", short: "nav.feed.short", group: "nav.group.intel", load: () => import("./views/feed").then((m) => m.feedView) },
+  { path: "changes", icon: "clock", title: "nav.changes", group: "nav.group.intel", load: () => import("./views/changespage").then((m) => m.changesView) },
   { path: "opportunities", icon: "flame", title: "nav.opportunities", group: "nav.group.intel", load: () => import("./views/opportunities").then((m) => m.opportunitiesView) },
   { path: "hunter", icon: "target", title: "nav.hunter", short: "nav.hunter.short", group: "nav.group.intel", load: () => import("./views/hunter").then((m) => m.hunterView) },
   { path: "reports", icon: "report", title: "nav.reports", group: "nav.group.intel", load: () => import("./views/reports").then((m) => m.reportsView) },

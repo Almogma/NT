@@ -15,8 +15,11 @@ import { shippingTone } from "../stores";
 import { withinPremium } from "../msrp";
 import { measure, premiumBadge } from "../premiums";
 import { bandOptions, passesBand } from "./report";
+import { needFreshness, recordsOf } from "../lifecycle";
+import { conflictBox, freshSection } from "./fresh";
+import { historySection } from "./news";
 import { research } from "../research";
-import { empty, header, layoutOf, link, outside, resultBar, select, tabs, type View } from "../view";
+import { empty, header, layoutOf, link, outside, params as current, resultBar, select, tabs, type View } from "../view";
 
 const price = (minor: number | null, currency: string | null) =>
   minor === null || !currency ? null : { amount: minor / (currency === "JPY" || currency === "KRW" ? 1 : 100), currency };
@@ -77,6 +80,7 @@ export function opportunityCard(item: Opportunity, now = today()): Html {
     ${product && stage(item.language, html`<span class="lead-art">${productArt(product, item.unit ?? undefined)}</span>`, { start: language(item.language), end: score(item) })}
     <div class="card-body">
       <p class="tags"><span class="tier tier-${item.tier}">${t(`opp.tier.${item.tier}`)}</span>${state(item.state)}${item.deadline && html`<span class="tag ${item.deadline >= now && "urgent"}">${icon("clock")}${t("opp.deadline", { when: relativeDays(now, item.deadline) })}</span>`}</p>
+      ${(item.flags.length > 0 || item.stage === "archived") && html`<p class="tags">${item.stage === "archived" && html`<span class="tag">${icon("box")}${t("opp.stage.archived")}</span>`}${item.flags.map((f) => html`<span class="sign-flag sign-flag-${f}">${t(`opp.flag.${f}`)}</span>`)}</p>`}
       <h3 class="card-title">${outside(item.url, title, "lead-name")}</h3>
       <div class="card-store"><div>${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${item.supplier_name}</bdi>`}<p class="muted">${flag(item.country)} ${countryName(item.country)}</p></div>${supplier && trustLink(supplier)}</div>
       <div class="card-price"><strong>${asked ? formatPrice(asked) : t("price.none")}</strong>${about !== null && html`<span>${t("price.about", { price: formatAbout(about, displayCurrency()) })}</span>`}</div>
@@ -87,11 +91,12 @@ export function opportunityCard(item: Opportunity, now = today()): Html {
       <ul class="signs">${sign("plane", t("card.israel"), shippingTone(item.ships_to_israel), t(`ship.${item.ships_to_israel}`))}${sign("card", t("card.paypal"), toneOf(item.paypal), `${t("supplier.paypal")}: ${yesNo(item.paypal)}`)}</ul>
       ${why.length > 0 && html`<p class="why"><b>${t("opp.why")}</b> ${list(why)}</p>`}
       ${checks.length > 0 && html`<div class="warn">${icon("question")}<ul>${checks.map((g) => html`<li>${t(`opp.gate.${g}`)}</li>`)}</ul></div>`}
+      ${conflictBox(item)}
       <details class="card-details"><summary>${t("opp.breakdown")}</summary>
         <ul class="factors">${FACTORS.map((id) => item.factors.find((f) => f.id === id)).filter((f) => f !== undefined).map((f) => factor(item, f))}</ul>
         ${caps.length > 0 && item.tier !== "expired" && html`<p class="fine">${t("opp.nothot")} ${list(caps.map((g) => t(`opp.gate.${g}`)))}</p>`}
         <p class="fine">${t("opp.breakdown.help")}</p>
-        <p class="fine">${t("opp.found", { when: formatStamp(item.discovered_at) })}.${item.closed_at && ` ${t("opp.closed", { when: formatStamp(item.closed_at) })}.`}
+        <p class="fine">${t("opp.found", { when: formatStamp(item.discovered_at) })}.${item.closed_at && ` ${t("opp.closed", { when: formatStamp(item.closed_at) })}.`}${item.reopened_at && ` ${t("opp.reopened", { when: formatStamp(item.reopened_at) })}.`}${item.changed_at && ` ${t("opp.changed", { when: formatStamp(item.changed_at) })}.`} ${t("opp.stage")}: ${t(`opp.stage.${item.stage}`)}.
           ${item.also_at.map((url) => html`${outside(url, `${t("opp.also")}: ${new URL(url).hostname.replace(/^www\./, "")}`, "source")} `)}</p></details>
       <div class="card-foot">
         ${outside(item.url, html`${icon("link")}${t(item.origin === "post" ? "card.open.post" : "card.open")}`, "button small primary")}
@@ -162,7 +167,7 @@ export const opportunitiesView: View = {
       ${resultBar("opportunities", shown.length, file.items.length)}
       ${tab === "check" && html`<p class="notice">${t("opp.check.lead")}</p>`}
       ${id && !target && html`<p class="notice">${t("opp.gone")}</p>`}
-      ${target && html`<ul class="opportunities found-one">${opportunityCard(target)}</ul>`}
+      ${target && html`<ul class="opportunities found-one">${opportunityCard(target)}</ul>${historySection({ ref: target.id })}${freshSection(recordsOf("opportunity", target.id))}`}
       ${shown.length
         ? TIERS.filter((tier) => shown.some((i) => i.tier === tier)).map((tier) => {
             const items = shown.filter((i) => i.tier === tier && i !== target);
@@ -172,6 +177,9 @@ export const opportunitiesView: View = {
         : !target && empty(t(tab === "verified" && waiting ? "opp.none.verified" : "opp.none"), tab === "verified" && waiting ? { text: `${t("opp.tab.check")} (${waiting})`, hash: link("opportunities", params, { view: "check" }) } : { text: t("do.clear.filters"), hash: "#/opportunities" })}
       <p class="fine">${t("opp.updated", { when: formatStamp(file.generated_at) })} <a href="#/agents?tab=settings">${t("opp.tune")}</a></p>
     `;
+  },
+  mount(root) {
+    if (current().has("id")) needFreshness(root);
   },
 };
 

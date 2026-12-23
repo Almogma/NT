@@ -57,3 +57,9 @@ First version: Phase 1.
 - Card-based design: products, stores, offers, opportunities and posts as cards with drawings, credibility rings and price moves, or as tables; menu in four groups that folds away; filters as chips that can be removed one by one
 - Command Center with what happened in the last 24 hours, stores found lately, and what changed by period
 - Price charts show every official price as a step, and say when a price is older than the first one
+- What changed: every change with the value before and after, its importance and who noticed it, by period since the last visit, and for each store, product and offer
+- How current each record is: first found, last attempt, last confirmed, last change, next check, and why a record is not confirmed
+- Offers whose sources disagree show both values
+- Choose which kinds of news to hear about for each followed store; the bell counts them
+- Agents page: the fourteen specialised checkers, and coverage of the checks with every record that is waiting
+- Weekly reports
