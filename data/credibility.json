@@ -1,0 +1,3237 @@
+[
+ {
+  "supplier": "401-games",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://nz.trustpilot.com/review/401games.ca",
+    "rating": 2.6,
+    "scale": 5,
+    "count": 30,
+    "recent_count": 12,
+    "one_star_percent": 57,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "A 10% fee for cancelling pre-orders, with slow or partial refunds.",
+      "text_he": "עמלה של 10% על ביטול הזמנות מוקדמות, עם החזרים איטיים או חלקיים."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-05",
+      "text": "Pre-orders arrived months late or without updates.",
+      "text_he": "הזמנות מוקדמות הגיעו באיחור של חודשים או בלי עדכונים."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-08",
+      "text": "Slow packing and dispatch.",
+      "text_he": "אריזה ומשלוח איטיים."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-02",
+      "text": "A damaged item was not exchanged.",
+      "text_he": "פריט פגום לא הוחלף."
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2026-10",
+      "text": "A quick refund and helpful support.",
+      "text_he": "החזר מהיר ותמיכה עוזרת."
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-07",
+      "text": "Smooth orders with good packing and prices.",
+      "text_he": "הזמנות חלקות עם אריזה ומחירים טובים."
+     }
+    ],
+    "caution": {
+     "en": "A small sample for a large store, and nobody was invited to review. Unhappy buyers write more often.",
+     "he": "מדגם קטן לחנות גדולה, ואיש לא הוזמן לכתוב. קונים לא מרוצים כותבים יותר."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [
+   {
+    "url": "https://nz.trustpilot.com/review/401games.ca",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Several buyers were charged 10% for cancelling a pre-order.",
+    "text_he": "כמה קונים חויבו ב-10% על ביטול הזמנה מוקדמת.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "ace-cards-my",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://tcgtalk.com/guides/malaysia-tcg-shops",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "A Malaysian store guide lists three locations, among them Mid Valley Megamall in Kuala Lumpur.",
+    "text_he": "מדריך חנויות מלזי מציג שלושה סניפים, בהם Mid Valley Megamall בקואלה לומפור.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "active-gulf",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "alphaspel",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/alphaspel.se",
+    "rating": 3.6,
+    "scale": 5,
+    "count": 63,
+    "recent_count": 14,
+    "one_star_percent": 14,
+    "replies_percent": 60,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-04",
+      "text": "Good updates and secure packing.",
+      "text_he": "עדכונים טובים ואריזה בטוחה."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2021-07",
+      "text": "Quick replies and helpful staff.",
+      "text_he": "תשובות מהירות וצוות עוזר."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2025-09",
+      "text": "Long processing and wrong stock levels.",
+      "text_he": "טיפול ארוך ורמות מלאי שגויות."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-10",
+      "text": "Orders for items out of stock were not compensated.",
+      "text_he": "הזמנות של פריטים שאזלו לא זכו לפיצוי."
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.trustpilot.com/review/alphaspel.se",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Its Trustpilot profile has been claimed since November 2019, so it was trading by then.",
+    "text_he": "הפרופיל שלה ב-Trustpilot נתבע בנובמבר 2019, כלומר היא פעלה כבר אז.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2019-11-01"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "anime-market-il",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "aquitaz",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/aquitaz.se?page=2",
+    "rating": 2.9,
+    "scale": 5,
+    "count": 111,
+    "recent_count": 64,
+    "one_star_percent": 34,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-06",
+      "text": "Two buyers report paid orders that never came, one a One Piece box. The store says it found no matching order.",
+      "text_he": "שני קונים מדווחים על הזמנות ששולמו ולא הגיעו, אחת מהן קופסת One Piece. החנות אומרת שלא מצאה הזמנה מתאימה."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-02",
+      "text": "Orders were cancelled after the buyer asked to keep them.",
+      "text_he": "הזמנות בוטלו אחרי שהקונה ביקש להשאיר אותן."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2025-11",
+      "text": "Mocking or combative replies.",
+      "text_he": "תשובות לועגות או מתנצחות."
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-06",
+      "text": "Others praise fast shipping and good packing.",
+      "text_he": "אחרים משבחים משלוח מהיר ואריזה טובה."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2026-02",
+      "text": "Good support during a late delivery.",
+      "text_he": "תמיכה טובה בזמן משלוח שהתעכב."
+     }
+    ],
+    "caution": {
+     "en": "We read one of three pages of reviews.",
+     "he": "קראנו עמוד אחד מתוך שלושה של ביקורות."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://aquitaz.se/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-eng",
+    "checked_at": "2026-12-23T19:00:00Z",
+    "kind": "retailer_page",
+    "text": "Aquitaz states company registration number 559405-4552 and VAT registration.",
+    "text_he": "Aquitaz מציינת מספר רישום חברה 559405-4552 ורישום למע\"מ.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://uk.trustpilot.com/review/aquitaz.se?page=2",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Two buyers report paid orders that never arrived. The store disputes both.",
+    "text_he": "שני קונים מדווחים על הזמנות ששולמו ולא הגיעו. החנות חולקת על שתיהן.",
+    "rule": "undelivered_orders",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "arcane",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://startpage.mapquest.com/us/california/arcane-maid-cafe-649710786",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 73,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [],
+    "caution": {
+     "en": "A Yelp rating as shown by MapQuest. It covers the whole café, not card orders alone.",
+     "he": "דירוג Yelp כפי שמופיע ב-MapQuest. הוא מתייחס לבית הקפה כולו ולא רק להזמנות קלפים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/arcanecafe.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address arcanecafe.com was registered on 2015-11-04.",
+    "text_he": "הכתובת arcanecafe.com נרשמה בתאריך 2015-11-04.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2015-11-04"
+   },
+   {
+    "url": "https://startpage.mapquest.com/us/california/arcane-maid-cafe-649710786",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "MapQuest lists it at 171 E Live Oak Ave, Arcadia, California.",
+    "text_he": "MapQuest מציג אותה ברחוב 171 E Live Oak Ave, ארקדיה, קליפורניה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "asmodee-nl",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "asmodee-nordics",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "asmodee-uk",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "banana-games",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "baruzcard",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/baruzcard.it",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 1582,
+    "recent_count": 191,
+    "one_star_percent": 0,
+    "invited": true,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Orders arrived in very good condition.",
+      "text_he": "הזמנות הגיעו במצב טוב מאוד."
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-06",
+      "text": "Fast delivery.",
+      "text_he": "משלוח מהיר."
+     },
+     {
+      "topic": "international",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2026-02",
+      "text": "A repeat buyer in Germany calls the seller honest.",
+      "text_he": "קונה חוזר מגרמניה מתאר את המוכר כהוגן."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2024-02",
+      "text": "Helpful, courteous staff.",
+      "text_he": "צוות אדיב ועוזר."
+     }
+    ],
+    "caution": {
+     "en": "Almost every review gives five stars, and the store invites its customers to review. That does not show a problem, but the rating deserves less weight.",
+     "he": "כמעט כל הביקורות נותנות חמישה כוכבים, והחנות מזמינה לקוחות לכתוב. זה לא מעיד על בעיה, אבל כדאי לתת לדירוג פחות משקל."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.trustpilot.com/review/baruzcard.it",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "supplier_document",
+    "text": "Its Trustpilot profile says it was founded in Arcola, Italy, in February 2021. The store wrote this itself.",
+    "text_he": "בפרופיל שלה ב-Trustpilot כתוב שנוסדה בארקולה, איטליה, בפברואר 2021. החנות כתבה זאת בעצמה.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-02-01"
+   },
+   {
+    "url": "https://www.ebay.de/str/baruzcardtcgeaccessori/Sammelbilder-Sammelsticker/_i.html",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Its eBay store shows 100% positive feedback and 5,087 items sold.",
+    "text_he": "חנות ה-eBay שלה מציגה 100% משוב חיובי ו-5,087 פריטים שנמכרו.",
+    "topic": "fulfilment",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "bdv",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/bdvtrading.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address bdvtrading.com was registered on 2023-07-09.",
+    "text_he": "הכתובת bdvtrading.com נרשמה בתאריך 2023-07-09.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-07-09"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "ebay",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "blackfire",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://ca.trustpilot.com/review/blackfire.eu",
+    "rating": 1.2,
+    "scale": 5,
+    "count": 92,
+    "recent_count": 15,
+    "one_star_percent": 80,
+    "replies_percent": 0,
+    "as_of": "2026-10-31T22:44:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Delayed orders and orders cut short.",
+      "text_he": "הזמנות מאוחרות והזמנות שקוצצו."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Pre-orders were cancelled.",
+      "text_he": "הזמנות מוקדמות בוטלו."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Unanswered emails and closed accounts.",
+      "text_he": "אימיילים בלי מענה וחשבונות שנסגרו."
+     }
+    ],
+    "caution": {
+     "en": "Blackfire sells to shops, so these are probably trade customers and not collectors.",
+     "he": "Blackfire מוכרת לחנויות, ולכן אלה כנראה לקוחות סיטונאיים ולא אספנים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://ca.trustpilot.com/review/blackfire.eu",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Reviews from 2024 to 2026 describe cancelled pre-orders, shortened orders and closed accounts.",
+    "text_he": "ביקורות מ-2024 עד 2026 מתארות הזמנות מוקדמות שבוטלו, הזמנות שקוצצו וחשבונות שנסגרו.",
+    "rule": "allocations_cut",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "brickznmore",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "brodepot",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "ebay",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "card-master",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "cardotaku",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/cardotaku.com",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 242,
+    "recent_count": 6,
+    "one_star_percent": 5,
+    "as_of": "2026-10-30T08:33:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-02",
+      "text": "Fast delivery from Japan, including to Europe, the US and Australia.",
+      "text_he": "משלוח מהיר מיפן, גם לאירופה, לארה״ב ולאוסטרליה."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2025-11",
+      "text": "Careful packing, cards arrived in good condition.",
+      "text_he": "אריזה קפדנית, והקלפים הגיעו במצב טוב."
+     },
+     {
+      "topic": "authenticity",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2023-12",
+      "text": "Buyers describe the cards as genuine.",
+      "text_he": "קונים מתארים את הקלפים כמקוריים."
+     },
+     {
+      "topic": "authenticity",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2023-11",
+      "text": "One buyer of promo cards called the store a scam over off-centre cards.",
+      "text_he": "קונה אחד של קלפי פרומו כינה את החנות הונאה בגלל קלפים לא ממורכזים."
+     },
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "Import duty and shipping add a lot to the price outside Japan.",
+      "text_he": "מכס ומשלוח מוסיפים הרבה למחיר מחוץ ליפן."
+     }
+    ],
+    "caution": {
+     "en": "Only 6 of the reviews are from the last year.",
+     "he": "רק 6 מהביקורות הן מהשנה האחרונה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/cardotaku.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address cardotaku.com was registered on 2017-05-10.",
+    "text_he": "הכתובת cardotaku.com נרשמה בתאריך 2017-05-10.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2017-05-10"
+   },
+   {
+    "url": "https://cardotaku.com/en-us/pages/general-terms-and-conditions-of-sales",
+    "checked_at": "2026-12-23T19:00:00Z",
+    "kind": "supplier_document",
+    "text": "The store's terms name CARDOTAKU LLC in Osaka, with a corporate number and a dealer licence. We could not read the Japanese register to confirm it.",
+    "text_he": "התנאים של החנות מציינים את CARDOTAKU LLC באוסקה, עם מספר תאגיד ורישיון סוחר. לא הצלחנו לקרוא את המרשם היפני כדי לאמת.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "carta",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/cartadistribution.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address cartadistribution.com was registered on 2025-08-31.",
+    "text_he": "הכתובת cartadistribution.com נרשמה בתאריך 2025-08-31.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-08-31"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "cartinha",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "chococards",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "coqui",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "datablitz-ph",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/datablitz.com.ph?page=2",
+    "rating": 2.0,
+    "scale": 5,
+    "count": 35,
+    "recent_count": 14,
+    "one_star_percent": 80,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2025-08",
+      "text": "Refund requests went unanswered.",
+      "text_he": "בקשות להחזר נותרו בלי מענה."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2024-11",
+      "text": "Late orders and faulty electronics.",
+      "text_he": "הזמנות מאוחרות ומוצרי אלקטרוניקה תקולים."
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2023-12",
+      "text": "One buyer praised its pre-order notices.",
+      "text_he": "קונה אחד שיבח את ההודעות על הזמנות מוקדמות."
+     }
+    ],
+    "caution": {
+     "en": "Most reviews are about electronics and digital codes, not cards.",
+     "he": "רוב הביקורות עוסקות באלקטרוניקה ובקודים דיגיטליים, לא בקלפים."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "dracoon",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/dracoon.nl",
+    "rating": 4.1,
+    "scale": 5,
+    "count": 133,
+    "recent_count": 22,
+    "one_star_percent": 8,
+    "replies_percent": 100,
+    "as_of": "2026-10-10T14:52:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2025-02",
+      "text": "Fast shipping and good packing.",
+      "text_he": "משלוח מהיר ואריזה טובה."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2022-01",
+      "text": "In 2021 and 2022 Pokémon pre-orders were months late and some were cancelled.",
+      "text_he": "ב-2021 וב-2022 הזמנות מוקדמות של פוקימון איחרו בחודשים וחלקן בוטלו."
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2022-01",
+      "text": "A cancelled order was refunded at once.",
+      "text_he": "הזמנה שבוטלה הוחזרה מיד."
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://uk.trustpilot.com/review/dracoon.nl",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Its Trustpilot profile has been claimed since February 2021, so it was trading by then.",
+    "text_he": "הפרופיל שלה ב-Trustpilot נתבע בפברואר 2021, כלומר היא פעלה כבר אז.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-02-01"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "fantasiacards",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/fantasiacards.de",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 305,
+    "recent_count": 43,
+    "one_star_percent": 2,
+    "invited": true,
+    "replies_percent": 50,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-08",
+      "text": "On time, with packs in good condition.",
+      "text_he": "בזמן, וחבילות במצב טוב."
+     },
+     {
+      "topic": "authenticity",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-07",
+      "text": "Buyers describe the products as genuine.",
+      "text_he": "קונים מתארים את המוצרים כמקוריים."
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-11",
+      "text": "One booster looked re-sealed to the buyer.",
+      "text_he": "בוסטר אחד נראה לקונה כאילו נסגר מחדש."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-12",
+      "text": "The store asked for more by bank transfer after accepting a discount code. The order was cancelled.",
+      "text_he": "החנות ביקשה תוספת בהעברה בנקאית אחרי שקיבלה קוד הנחה. ההזמנה בוטלה."
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2026-12",
+      "text": "The refund for that order came quickly.",
+      "text_he": "ההחזר על אותה הזמנה הגיע מהר."
+     }
+    ],
+    "caution": {
+     "en": "The store invites its customers to review, which tends to raise the rating.",
+     "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.ebay.com/str/fantasiacards",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Its eBay store shows 100% positive feedback and 714 items sold.",
+    "text_he": "חנות ה-eBay שלה מציגה 100% משוב חיובי ו-714 פריטים שנמכרו.",
+    "topic": "fulfilment",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "flagship-games-sg",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.getgo.sg/blog/best-tcg-card-shops-in-singapore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "A May 2026 article on Singapore card stores lists it at 214 Bishan Street 23.",
+    "text_he": "כתבה ממאי 2026 על חנויות קלפים בסינגפור מציגה אותה ברחוב Bishan 23, מספר 214.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://acrawatch.sg/company/flagship-games",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "A live Singapore business called Flagship Games, UEN 53367776M, sells games and toys. Its registered address in Yishun differs from the store's, so ask the store for its number.",
+    "text_he": "עסק פעיל בסינגפור בשם Flagship Games, מספר UEN 53367776M, מוכר משחקים וצעצועים. הכתובת הרשומה, ביישון, שונה מזו של החנות, ולכן כדאי לבקש מהחנות את המספר שלה.",
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "game-academia",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.scam.sg/companies/53370036A/game-academia",
+    "rating": 3.9,
+    "scale": 5,
+    "count": 75,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [],
+    "caution": {
+     "en": "A Google rating as quoted by a Singapore company directory. We did not read the reviews themselves.",
+     "he": "דירוג Google כפי שמצוטט במדריך חברות סינגפורי. לא קראנו את הביקורות עצמן."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.scam.sg/companies/53370036A/game-academia",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Registered in Singapore as GAME ACADEMIA, UEN 53370036A, status live, retail of games and toys. No scam reports listed there.",
+    "text_he": "רשומה בסינגפור בשם GAME ACADEMIA, מספר UEN 53370036A, במצב פעיל, קמעונאות משחקים וצעצועים. אין שם דיווחי הונאה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.scam.sg/companies/53370036A/game-academia",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The business was registered on 10 September 2017.",
+    "text_he": "העסק נרשם ב-10 בספטמבר 2017.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2017-09-10"
+   },
+   {
+    "url": "https://fabtcg.com/locator/game-academia/",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The publisher of another card game lists it as a store with a play area for 34 players.",
+    "text_he": "המוציאה לאור של משחק קלפים אחר מציגה אותה כחנות עם אזור משחק ל-34 שחקנים.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/game-academia.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address game-academia.com was registered on 2017-04-08.",
+    "text_he": "הכתובת game-academia.com נרשמה בתאריך 2017-04-08.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2017-04-08"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "gameology",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/gameology.com.au",
+    "rating": 2.4,
+    "scale": 5,
+    "count": 22,
+    "recent_count": 12,
+    "one_star_percent": 73,
+    "replies_percent": 12,
+    "as_of": "2026-10-18T10:02:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Pre-orders were cancelled, and some items were listed again at a higher price.",
+      "text_he": "הזמנות מוקדמות בוטלו, וחלק מהפריטים הוצעו שוב במחיר גבוה יותר."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-08",
+      "text": "Card products priced at two to three times retail.",
+      "text_he": "מוצרי קלפים מתומחרים פי שניים עד שלושה ממחיר המדף."
+     },
+     {
+      "topic": "authenticity",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2024-10",
+      "text": "One claim of fake cards, which the store denied.",
+      "text_he": "טענה אחת על קלפים מזויפים, שהחנות הכחישה."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2024-02",
+      "text": "A buyer in New Zealand did not get the order and was charged a fee for the refund.",
+      "text_he": "קונה בניו זילנד לא קיבל את ההזמנה וחויב בעמלה על ההחזר."
+     },
+     {
+      "topic": "international",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2026-04",
+      "text": "An order to the UK shipped in 5 days and arrived in perfect condition.",
+      "text_he": "הזמנה לבריטניה נשלחה תוך 5 ימים והגיעה במצב מושלם."
+     }
+    ],
+    "caution": {
+     "en": "A small sample that disagrees with the much larger ProductReview page.",
+     "he": "מדגם קטן שסותר את העמוד הגדול בהרבה ב-ProductReview."
+    }
+   },
+   {
+    "platform": "productreview",
+    "url": "https://www.productreview.com.au/listings/gameology",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 636,
+    "as_of": "2026-12-23T11:47:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Fast shipping and secure packing, including to New Zealand.",
+      "text_he": "משלוח מהיר ואריזה בטוחה, גם לניו זילנד."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Friendly staff who know the products.",
+      "text_he": "צוות ידידותי שמכיר את המוצרים."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2025-12",
+      "text": "A February pre-order was still missing months later, then cancelled.",
+      "text_he": "הזמנה מוקדמת מפברואר לא הגיעה גם אחרי חודשים, ואז בוטלה."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-02",
+      "text": "An order was cancelled as a stock mistake, with a full refund.",
+      "text_he": "הזמנה בוטלה בגלל טעות במלאי, עם החזר מלא."
+     }
+    ]
+   }
+  ],
+  "findings": [],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/gameology.com.au",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Reviews on two sites, as late as October 2026, describe cancelled pre-orders.",
+    "text_he": "ביקורות בשני אתרים, עד אוקטובר 2026, מתארות הזמנות מוקדמות שבוטלו.",
+    "rule": "preorders_cancelled",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "gametrade",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.gametrade.it/chisiamo",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "supplier_document",
+    "text": "The company says it was founded in 2002.",
+    "text_he": "החברה אומרת שנוסדה ב-2002.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2002-12-31"
+   },
+   {
+    "url": "https://www.gametrade.it/chisiamo",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "supplier_document",
+    "text": "Gametrade Distribuzione S.r.l., Ancona, VAT 02990390425.",
+    "text_he": "Gametrade Distribuzione S.r.l., אנקונה, מספר מע״מ 02990390425.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "ganesha-cards",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.ganeshacards.com/",
+    "checked_at": "2026-12-23T19:00:00Z",
+    "kind": "supplier_document",
+    "text": "The store names Ganesha Co., Ltd. in Hyogo with corporate number 9140001125484. We could not read the register to confirm it.",
+    "text_he": "החנות מציינת את Ganesha Co., Ltd. בהיוגו עם מספר תאגיד 9140001125484. לא הצלחנו לקרוא את המרשם כדי לאמת.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/ganeshacards.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address ganeshacards.com was registered on 2026-07-18.",
+    "text_he": "הכתובת ganeshacards.com נרשמה בתאריך 2026-07-18.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-07-18"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/ganeshacards.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address was registered in July 2026, and no independent reviews were found.",
+    "text_he": "הכתובת נרשמה ביולי 2026, ולא נמצאו ביקורות עצמאיות.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   },
+   {
+    "place": "registry",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "gts",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "hobbydigi",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/hobbydigi.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address hobbydigi.com was registered on 2017-06-22.",
+    "text_he": "הכתובת hobbydigi.com נרשמה בתאריך 2017-06-22.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2017-06-22"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "hobbylink-japan",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.hlj.com",
+    "rating": 3.1,
+    "scale": 5,
+    "count": 176,
+    "recent_count": 49,
+    "one_star_percent": 48,
+    "invited": true,
+    "replies_percent": 38,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Good packing and free storage for months.",
+      "text_he": "אריזה טובה ואחסון חינם לחודשים."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Unfulfilled orders, one 15 months old, and high shipping charges.",
+      "text_he": "הזמנות שלא סופקו, אחת מהן בת 15 חודשים, וחיובי משלוח גבוהים."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-06",
+      "text": "A delayed pre-order was followed by storage fees.",
+      "text_he": "אחרי עיכוב בהזמנה מוקדמת נגבו דמי אחסון."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2026-10",
+      "text": "A cancellation was accepted during a sale.",
+      "text_he": "ביטול התקבל במהלך מבצע."
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.cbinsights.com/company/hobbylink-japan/",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "A company database gives 1997 as its founding year and an address in Tochigi, Japan.",
+    "text_he": "מאגר חברות מציין שנוסדה ב-1997 וכתובת בטוצ׳יגי, יפן.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1997-01-01"
+   },
+   {
+    "url": "https://support.hlj.com/hc/en-us/articles/115002463074-Where-is-HLJ-located",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "supplier_document",
+    "text": "The store gives the same address and says it has no other location.",
+    "text_he": "החנות מציינת את אותה כתובת ואומרת שאין לה מיקום אחר.",
+    "topic": "address",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "japan-figure",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/japan-figure.com",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 1271,
+    "recent_count": 219,
+    "one_star_percent": 6,
+    "invited": true,
+    "replies_percent": 81,
+    "as_of": "2026-09-30T15:39:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Fast delivery and secure packing, including to New Zealand and the UK.",
+      "text_he": "משלוח מהיר ואריזה בטוחה, גם לניו זילנד ולבריטניה."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Delays were resolved well once the buyer followed up.",
+      "text_he": "עיכובים נפתרו היטב אחרי שהקונה פנה."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Orders were cancelled after payment, booster boxes included, with the store citing pricing errors.",
+      "text_he": "הזמנות בוטלו אחרי התשלום, כולל בוסטר בוקסים, והחנות הסבירה זאת בטעויות מחיר."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-08",
+      "text": "A booster box pre-order had no dispatch update for weeks after release, until the buyer asked.",
+      "text_he": "בהזמנה מוקדמת של בוסטר בוקס לא היה עדכון משלוח שבועות אחרי היציאה, עד שהקונה פנה."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-08",
+      "text": "A 10% fee was taken for cancelling a pre-order months ahead.",
+      "text_he": "נגבתה עמלה של 10% על ביטול הזמנה מוקדמת חודשים מראש."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Shipping abroad is called expensive.",
+      "text_he": "המשלוח לחו״ל מתואר כיקר."
+     }
+    ],
+    "caution": {
+     "en": "The store invites its customers to review, which tends to raise the rating.",
+     "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/japan-figure.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address japan-figure.com was registered on 2021-04-28.",
+    "text_he": "הכתובת japan-figure.com נרשמה בתאריך 2021-04-28.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-04-28"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/japan-figure.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Several 2026 reviews say paid orders, booster boxes included, were cancelled over a pricing error.",
+    "text_he": "כמה ביקורות מ-2026 מספרות על הזמנות ששולמו, כולל בוסטר בוקסים, ובוטלו בגלל טעות מחיר.",
+    "rule": "cancels_paid_orders",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "japan-tcg-direct",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/japantcgdirect.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address japantcgdirect.com was registered on 2026-04-05.",
+    "text_he": "הכתובת japantcgdirect.com נרשמה בתאריך 2026-04-05.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-04-05"
+   },
+   {
+    "url": "https://japantcgdirect.com/",
+    "checked_at": "2026-12-23T19:00:00Z",
+    "kind": "supplier_document",
+    "text": "The store names Xero Place Co., Ltd. in Omiya, Saitama.",
+    "text_he": "החנות מציינת את Xero Place Co., Ltd. באומיה, סאיטמה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/japantcgdirect.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address is less than a year old, and no independent reviews were found.",
+    "text_he": "הכתובת קיימת פחות משנה, ולא נמצאו ביקורות עצמאיות.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "jazeel",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "jct",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/jctstore.jp",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 4,
+    "recent_count": 4,
+    "one_star_percent": 0,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "international",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Buyers in the Netherlands, Sweden and Australia describe fast, well packed orders.",
+      "text_he": "קונים בהולנד, בשוודיה ובאוסטרליה מתארים הזמנות מהירות וארוזות היטב."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Good communication and regular updates.",
+      "text_he": "תקשורת טובה ועדכונים שוטפים."
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "jumanji",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
+    "checked_at": "2026-12-23T19:21:40Z",
+    "kind": "retailer_page",
+    "text": "VAT number (P.Iva) 02966860427.",
+    "text_he": "מספר מע\"מ (P.Iva) 02966860427.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "jumpichiban",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/jumpichiban.com",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 201,
+    "recent_count": 124,
+    "one_star_percent": 3,
+    "replies_percent": 50,
+    "as_of": "2026-10-03T10:15:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Pre-orders were honoured, once even after the price had risen sharply.",
+      "text_he": "הזמנות מוקדמות כובדו, פעם אחת גם אחרי שהמחיר עלה בחדות."
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Fast shipping, including to Europe and the US.",
+      "text_he": "משלוח מהיר, גם לאירופה ולארה״ב."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Good packing, no damage.",
+      "text_he": "אריזה טובה, ללא נזקים."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Postage abroad is called expensive, sometimes nearly doubling the order.",
+      "text_he": "המשלוח לחו״ל מתואר כיקר, ולפעמים כמעט מכפיל את מחיר ההזמנה."
+     },
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "A parcel to Brazil was returned after an address problem, at a loss the buyer put at about €200. Support later offered a solution.",
+      "text_he": "חבילה לברזיל הוחזרה בגלל בעיה בכתובת, בהפסד של כ-200 אירו לדברי הקונה. התמיכה הציעה פתרון מאוחר יותר."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "A defective figure was answered with €12 store credit and no refund.",
+      "text_he": "על דמות פגומה הוצע זיכוי של 12 אירו לחנות, בלי החזר כספי."
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/jumpichiban.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address jumpichiban.com was registered on 2022-08-16.",
+    "text_he": "הכתובת jumpichiban.com נרשמה בתאריך 2022-08-16.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-08-16"
+   },
+   {
+    "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+    "checked_at": "2026-12-23T19:00:00Z",
+    "kind": "supplier_document",
+    "text": "The store names its operating company and a registration number. We could not read the Japanese register to confirm it.",
+    "text_he": "החנות מציינת את החברה המפעילה ומספר רישום. לא הצלחנו לקרוא את המרשם היפני כדי לאמת.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "ktcg",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "kworld-tcg",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "lets-play",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "lorenzone",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/lorenzone.fr",
+    "rating": 3.4,
+    "scale": 5,
+    "count": 5,
+    "recent_count": 5,
+    "one_star_percent": 40,
+    "as_of": "2026-10-08T11:48:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-03",
+      "text": "A buyer says a Naruto pre-order from February was later declared unavailable. The review does not say which Naruto game.",
+      "text_he": "קונה מספר שהזמנה מוקדמת של נארוטו מפברואר הוכרזה מאוחר יותר כלא זמינה. הביקורת לא מציינת איזה משחק נארוטו."
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-08",
+      "text": "Fast, well protected parcels.",
+      "text_he": "חבילות מהירות ומוגנות היטב."
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2026-03",
+      "text": "A defective product was replaced quickly.",
+      "text_he": "מוצר פגום הוחלף מהר."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "A paid priority tier gives little when stock is limited.",
+      "text_he": "מסלול עדיפות בתשלום נותן מעט כשהמלאי מוגבל."
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://lorenzone.fr/pages/a-propos",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "supplier_document",
+    "text": "The store says it opened online in 2022.",
+    "text_he": "החנות אומרת שנפתחה באינטרנט ב-2022.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-12-31"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "metamorph-center",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/metamorphcenter.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address metamorphcenter.com was registered on 2025-03-12.",
+    "text_he": "הכתובת metamorphcenter.com נרשמה בתאריך 2025-03-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-03-12"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "mypops-ca",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "new-realm-games",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/newrealmgames.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address newrealmgames.com was registered on 2020-04-19.",
+    "text_he": "הכתובת newrealmgames.com נרשמה בתאריך 2020-04-19.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-04-19"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "nin-nin-game",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/nin-nin-game.com",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 3347,
+    "recent_count": 589,
+    "one_star_percent": 12,
+    "replies_percent": 56,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Pre-orders arrived months later without problems.",
+      "text_he": "הזמנות מוקדמות הגיעו אחרי חודשים בלי בעיות."
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Fast shipping and careful packing.",
+      "text_he": "משלוח מהיר ואריזה קפדנית."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Occasional shipping delays and long preparation.",
+      "text_he": "עיכובים מדי פעם במשלוח והכנה ארוכה."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Higher delivery fees abroad and unexpected charges.",
+      "text_he": "דמי משלוח גבוהים לחו״ל וחיובים לא צפויים."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-11",
+      "text": "Helpful support, though slow and hard to find.",
+      "text_he": "תמיכה עוזרת, אך איטית וקשה לאיתור."
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/nin-nin-game.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address nin-nin-game.com was registered on 2006-03-06.",
+    "text_he": "הכתובת nin-nin-game.com נרשמה בתאריך 2006-03-06.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2006-03-06"
+   },
+   {
+    "url": "https://www.nin-nin-game.com/en/content/19-Nin-Nin-Game-FAQ",
+    "checked_at": "2026-12-23T19:00:00Z",
+    "kind": "supplier_document",
+    "text": "The site names its operator, N2G Export LLC, without a registration number we could check.",
+    "text_he": "האתר מציין את המפעילה, N2G Export LLC, בלי מספר רישום שאפשר לבדוק.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "nippon-tcg",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/nippontcg.com",
+    "rating": 3.2,
+    "scale": 5,
+    "count": 1,
+    "recent_count": 1,
+    "one_star_percent": 100,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "A buyer says the paid goods never came, and that a courier and customs charges were fake.",
+      "text_he": "קונה טוען שסחורה ששולמה לא הגיעה, ושחברת השילוח וחיובי המכס היו מזויפים."
+     }
+    ],
+    "caution": {
+     "en": "One unverified review. Trustpilot shows 3.2 because so few reviews are averaged with a neutral start.",
+     "he": "ביקורת אחת שלא אומתה. Trustpilot מציג 3.2 כי מיעוט ביקורות מתחיל מציון ניטרלי."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/nippontcg.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address nippontcg.com was registered on 2026-06-27.",
+    "text_he": "הכתובת nippontcg.com נרשמה בתאריך 2026-06-27.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-06-27"
+   },
+   {
+    "url": "https://www.trustpilot.com/review/nippontcg.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "One review from September 2026 accuses the store of fraud. We found nothing that confirms or refutes it.",
+    "text_he": "ביקורת אחת מספטמבר 2026 מאשימה את החנות בהונאה. לא מצאנו דבר שמאמת או מפריך זאת.",
+    "topic": "fraud_report",
+    "direction": "against"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/nippontcg.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "One unconfirmed review accuses the store of taking payment and sending nothing.",
+    "text_he": "ביקורת אחת שלא אומתה מאשימה את החנות שגבתה תשלום ולא שלחה דבר.",
+    "rule": "fraud_report_unconfirmed",
+    "severity": 3
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/nippontcg.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address was registered in June 2026.",
+    "text_he": "הכתובת נרשמה ביוני 2026.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "nosolomerch",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/nosolomerch.com",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 4,
+    "recent_count": 2,
+    "one_star_percent": 0,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2025-10",
+      "text": "Two buyers in Italy describe pre-orders at good, fixed prices.",
+      "text_he": "שני קונים מאיטליה מתארים הזמנות מוקדמות במחירים טובים וקבועים."
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "On time and in perfect condition.",
+      "text_he": "בזמן ובמצב מושלם."
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/nosolomerch.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address nosolomerch.com was registered on 2022-11-25.",
+    "text_he": "הכתובת nosolomerch.com נרשמה בתאריך 2022-11-25.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-11-25"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "onytcg",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-box-eng-24-buste",
+    "checked_at": "2026-12-23T19:19:00Z",
+    "kind": "retailer_page",
+    "text": "The page shows VAT number 01560090118 and an address at Piazza Domenico Chiodo 5, La Spezia.",
+    "text_he": "בעמוד מופיעים מספר מע\"מ 01560090118 וכתובת ב-Piazza Domenico Chiodo 5, La Spezia.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "oupi",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/oupi.eu",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 411,
+    "recent_count": 139,
+    "one_star_percent": 2,
+    "invited": true,
+    "replies_percent": 50,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Fast, well packed orders, from buyers in several European countries.",
+      "text_he": "הזמנות מהירות וארוזות היטב, מקונים בכמה מדינות באירופה."
+     },
+     {
+      "topic": "sealed",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2025-11",
+      "text": "Booster displays arrived quickly and undamaged.",
+      "text_he": "דיספליי בוסטרים הגיעו מהר ובלי נזק."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-06",
+      "text": "Three of four One Piece decks were missing. They were refunded after the buyer wrote.",
+      "text_he": "שלושה מתוך ארבעה דקים של One Piece היו חסרים. הם הוחזרו כספית אחרי שהקונה פנה."
+     }
+    ],
+    "caution": {
+     "en": "The store invites its customers to review, which tends to raise the rating.",
+     "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "phd",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "play-in",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.play-in.com",
+    "rating": 3.3,
+    "scale": 5,
+    "count": 61,
+    "recent_count": 37,
+    "one_star_percent": 39,
+    "replies_percent": 93,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Praise for staff and stock in the Paris and Lyon stores.",
+      "text_he": "שבחים לצוות ולמלאי בחנויות בפריז ובליון."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Pre-orders were cancelled over a one-per-customer rule, or came late.",
+      "text_he": "הזמנות מוקדמות בוטלו בגלל כלל של אחת ללקוח, או איחרו."
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-11",
+      "text": "Sealed boxes arrived damaged.",
+      "text_he": "קופסאות סגורות הגיעו פגומות."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Late deliveries, one with no answer.",
+      "text_he": "משלוחים מאוחרים, אחד מהם בלי מענה."
+     },
+     {
+      "topic": "international",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2026-12",
+      "text": "A customs mistake on an overseas order was put right.",
+      "text_he": "טעות מכס בהזמנה מעבר לים תוקנה."
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/play-in.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address play-in.com was registered on 2013-09-27.",
+    "text_he": "הכתובת play-in.com נרשמה בתאריך 2013-09-27.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2013-09-27"
+   },
+   {
+    "url": "https://www.trustpilot.com/review/www.play-in.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Reviewers describe visits to its stores in Paris and Lyon.",
+    "text_he": "כותבי ביקורות מתארים ביקורים בחנויות שלה בפריז ובליון.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/www.play-in.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Several late 2026 reviews describe cancelled or delayed pre-orders.",
+    "text_he": "כמה ביקורות מסוף 2026 מתארות הזמנות מוקדמות שבוטלו או התעכבו.",
+    "rule": "preorders_cancelled",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "pokezone-il",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "queenscards",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "rotemz",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "s-games",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "sakuraplay-sg",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "samurai-sword-tokyo",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/samuraiswordtokyo.com",
+    "rating": 4.1,
+    "scale": 5,
+    "count": 46,
+    "recent_count": 41,
+    "one_star_percent": 11,
+    "invited": true,
+    "replies_percent": 100,
+    "as_of": "2026-10-27T22:56:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Fast delivery and good packing.",
+      "text_he": "משלוח מהיר ואריזה טובה."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-10",
+      "text": "One parcel arrived opened, with contents missing.",
+      "text_he": "חבילה אחת הגיעה פתוחה ועם תוכן חסר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-10",
+      "text": "One box arrived damaged.",
+      "text_he": "קופסה אחת הגיעה פגומה."
+     },
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-10",
+      "text": "An import fee of about $55 came as a surprise.",
+      "text_he": "עמלת יבוא של כ-55 דולר הגיעה בהפתעה."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Prices above market and higher shipping costs.",
+      "text_he": "מחירים מעל השוק ועלויות משלוח גבוהות."
+     }
+    ],
+    "caution": {
+     "en": "The store invites its customers to review, which tends to raise the rating.",
+     "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/samuraiswordtokyo.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address samuraiswordtokyo.com was registered on 2025-03-26.",
+    "text_he": "הכתובת samuraiswordtokyo.com נרשמה בתאריך 2025-03-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-03-26"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "sc-collection",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://asia-en.onepiece-cardgame.com/pdf/boosterpacks-purchase-campaign-storelist_sg_230929.pdf",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "kind": "official_statement",
+    "text": "Named in Bandai's 2023 list of 56 participating One Piece shops in Singapore.",
+    "text_he": "מופיעים ברשימת Bandai משנת 2023 של 56 חנויות One Piece משתתפות בסינגפור.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   },
+   {
+    "place": "registry",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "skyfox",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://ca.trustpilot.com/review/skyfoxgames.com",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 6,
+    "recent_count": 1,
+    "one_star_percent": 50,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2023-06",
+      "text": "Good packing and fast shipping.",
+      "text_he": "אריזה טובה ומשלוח מהיר."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-08",
+      "text": "Professional staff and quick answers.",
+      "text_he": "צוות מקצועי ותשובות מהירות."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2022-09",
+      "text": "Extra card charges were only partly refunded.",
+      "text_he": "חיובי אשראי נוספים הוחזרו רק בחלקם."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2021-10",
+      "text": "Early reviews complain about markups and manner.",
+      "text_he": "ביקורות מוקדמות מתלוננות על תמחור ויחס."
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/skyfoxgames.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address skyfoxgames.com was registered on 1999-12-16.",
+    "text_he": "הכתובת skyfoxgames.com נרשמה בתאריך 1999-12-16.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1999-12-16"
+   },
+   {
+    "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "checked_at": "2026-12-23T05:40:00Z",
+    "kind": "retailer_page",
+    "text": "86 William Street East, Oshawa, ON L1G1K6, Canada.",
+    "text_he": "86 William Street East, Oshawa, ON L1G1K6, קנדה.",
+    "topic": "address",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "solaris-japan",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/solarisjapan.com",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 5349,
+    "recent_count": 85,
+    "one_star_percent": 2,
+    "invited": true,
+    "replies_percent": 66,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Items arrived fast and undamaged.",
+      "text_he": "פריטים הגיעו מהר ובלי נזק."
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2026-10",
+      "text": "A pre-order was delayed, with notice given in advance.",
+      "text_he": "הזמנה מוקדמת התעכבה, עם הודעה מראש."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Slow packing, even with express shipping paid.",
+      "text_he": "אריזה איטית, גם כששולם משלוח מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "A damaged outer box with cut seals.",
+      "text_he": "קופסה חיצונית פגומה עם מדבקות חתוכות."
+     },
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Tariffs raised shipping costs sharply.",
+      "text_he": "מכסים העלו מאוד את עלות המשלוח."
+     }
+    ],
+    "caution": {
+     "en": "The store invites its customers to review, which tends to raise the rating.",
+     "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/solarisjapan.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address solarisjapan.com was registered on 2008-04-30.",
+    "text_he": "הכתובת solarisjapan.com נרשמה בתאריך 2008-04-30.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2008-04-30"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "southern-hobby",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://icv2.com/articles/news/view/57014/icv2-interview-southern-hobby-president-chris-austin-he-retires",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "A trade interview from May 2024 describes deliveries in the mid 1990s and a team of over 150.",
+    "text_he": "ריאיון ענפי ממאי 2024 מתאר משלוחים כבר באמצע שנות ה-90 וצוות של יותר מ-150 איש.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1995-12-31"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tcg-akiba",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tcg-akiba.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address tcg-akiba.com was registered on 2025-11-13.",
+    "text_he": "הכתובת tcg-akiba.com נרשמה בתאריך 2025-11-13.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-11-13"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "tcg-corner",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/tcg-corner.com",
+    "rating": 3.0,
+    "scale": 5,
+    "count": 4,
+    "one_star_percent": 25,
+    "as_of": "2026-09-26T10:28:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "international",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2025-02",
+      "text": "Three buyers in Austria, Italy and the US received their orders in good condition, customs papers included.",
+      "text_he": "שלושה קונים, באוסטריה, באיטליה ובארה״ב, קיבלו את ההזמנה במצב טוב, כולל מסמכי מכס."
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2025-01",
+      "text": "One buyer received a full case of another card game.",
+      "text_he": "קונה אחד קיבל קרטון שלם של משחק קלפים אחר."
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tcg-corner.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address tcg-corner.com was registered on 2023-08-19.",
+    "text_he": "הכתובת tcg-corner.com נרשמה בתאריך 2023-08-19.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-08-19"
+   },
+   {
+    "url": "https://tcg-corner.com/it/pages/about-us",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "supplier_document",
+    "text": "The store says it was founded in 2023. It gives no company name or address on that page.",
+    "text_he": "החנות אומרת שנוסדה ב-2023. בעמוד הזה אין שם חברה או כתובת.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-08-19"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tcg-factory",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tcg-korea",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tcg-korea.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address tcg-korea.com was registered on 2025-03-21.",
+    "text_he": "הכתובת tcg-korea.com נרשמה בתאריך 2025-03-21.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-03-21"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "tcg-pro-japan",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://tcgprojp.com/",
+    "checked_at": "2026-12-23T19:00:00Z",
+    "kind": "supplier_document",
+    "text": "The store names Treka Pro Co., Ltd. in Shimbashi, Tokyo.",
+    "text_he": "החנות מציינת את Treka Pro Co., Ltd. בשימבאשי, טוקיו.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tcghaven",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "checked_at": "2026-12-23T01:20:00Z",
+    "kind": "retailer_page",
+    "text": "MNJCollective, trade register 98598643, VAT NL005342916B27",
+    "text_he": "MNJCollective, מספר רשם מסחרי 98598643, מע\"מ NL005342916B27",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "tcghobby",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tcghobby.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address tcghobby.com was registered on 2023-07-29.",
+    "text_he": "הכתובת tcghobby.com נרשמה בתאריך 2023-07-29.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-07-29"
+   },
+   {
+    "url": "https://www.tcghobby.com/en-il/pages/about-us",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "supplier_document",
+    "text": "The site names TCGHOBBY CO. LTD. in Taiwan, with no registration number or street address.",
+    "text_he": "האתר מציין את TCGHOBBY CO. LTD. בטאיוואן, בלי מספר רישום או כתובת רחוב.",
+    "topic": "legal_notice",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "tcgisrael",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "teostore",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "the-uncommon-shop",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trusted_shops",
+    "url": "https://www.trustedshops.eu/buyerrating/info_X8BED874EA4474A6644B3CC1FCD6780C2.html",
+    "rating": 4.81,
+    "scale": 5,
+    "count": 4288,
+    "one_star_percent": 2,
+    "invited": true,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "latest": "2026-11",
+      "text": "A pre-ordered box arrived on launch day.",
+      "text_he": "קופסה בהזמנה מוקדמת הגיעה ביום היציאה."
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Fast delivery and good packing throughout.",
+      "text_he": "משלוח מהיר ואריזה טובה לאורך הדרך."
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Fast refund after a stock mistake, and a quick cancellation.",
+      "text_he": "החזר מהיר אחרי טעות במלאי, וביטול מהיר."
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-08",
+      "text": "A One Piece box arrived slightly damaged.",
+      "text_he": "קופסת One Piece הגיעה עם נזק קל."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-07",
+      "text": "One Piece and Pokémon prices seen as above retail.",
+      "text_he": "מחירי One Piece ופוקימון נתפסים כגבוהים ממחיר המדף."
+     }
+    ],
+    "caution": {
+     "en": "The rating covers the company's three sites together. Trusted Shops invites buyers to review.",
+     "he": "הדירוג כולל את שלושת אתרי החברה יחד. Trusted Shops מזמינה קונים לכתוב ביקורת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.trustedshops.eu/buyerrating/info_X8BED874EA4474A6644B3CC1FCD6780C2.html",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Trusted Shops lists The Uncommon Shop GmbH, Bahnhofstrasse 16, Romanshorn, Switzerland.",
+    "text_he": "Trusted Shops מציגה את The Uncommon Shop GmbH, Bahnhofstrasse 16, Romanshorn, שווייץ.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.trustedshops.eu/buyerrating/info_X8BED874EA4474A6644B3CC1FCD6780C2.html",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "A Trusted Shops member since 10 November 2023.",
+    "text_he": "חברה ב-Trusted Shops מאז 10 בנובמבר 2023.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-11-10"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "toywiz",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/toywiz.com",
+    "rating": 3.3,
+    "scale": 5,
+    "count": 1471,
+    "recent_count": 47,
+    "one_star_percent": 23,
+    "invited": true,
+    "replies_percent": 0,
+    "as_of": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-11",
+      "text": "Pre-orders were cancelled after months or never came.",
+      "text_he": "הזמנות מוקדמות בוטלו אחרי חודשים או לא הגיעו."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2025-10",
+      "text": "Items never received, or received almost a year after release.",
+      "text_he": "פריטים שלא התקבלו, או שהתקבלו כמעט שנה אחרי היציאה."
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-11",
+      "text": "A damaged item with no solution.",
+      "text_he": "פריט פגום בלי פתרון."
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Others report quick delivery and careful packing.",
+      "text_he": "אחרים מדווחים על משלוח מהיר ואריזה קפדנית."
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/toywiz.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address toywiz.com was registered on 1999-02-20.",
+    "text_he": "הכתובת toywiz.com נרשמה בתאריך 1999-02-20.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1999-02-20"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/toywiz.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Several 2025 and 2026 reviews say pre-orders were cancelled after months or never shipped, and the store answers none of them.",
+    "text_he": "כמה ביקורות מ-2025 ומ-2026 אומרות שהזמנות מוקדמות בוטלו אחרי חודשים או לא נשלחו, והחנות לא עונה לאף אחת.",
+    "rule": "preorders_cancelled",
+    "severity": 4
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "turol",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/turolgames.com",
+    "rating": 3.6,
+    "scale": 5,
+    "count": 1894,
+    "recent_count": 18,
+    "one_star_percent": 6,
+    "replies_percent": 50,
+    "as_of": "2026-10-29T15:25:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2025-02",
+      "text": "Fast delivery and good packing, mostly up to early 2025.",
+      "text_he": "משלוח מהיר ואריזה טובה, בעיקר עד תחילת 2025."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Orders stuck or unanswered during 2026.",
+      "text_he": "הזמנות תקועות או בלי מענה במהלך 2026."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "A €1,300 pre-order was cancelled after two months, and updates came only on request.",
+      "text_he": "הזמנה מוקדמת של 1,300 אירו בוטלה אחרי חודשיים, ועדכונים הגיעו רק לפי בקשה."
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2025-12",
+      "text": "Refunds were given when asked.",
+      "text_he": "ניתנו החזרים לפי בקשה."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-06",
+      "text": "One unanswered order ended in a chargeback.",
+      "text_he": "הזמנה אחת בלי מענה הסתיימה בהכחשת עסקה."
+     }
+    ],
+    "caution": {
+     "en": "The rating rests on older reviews. The 18 from the last year are much worse.",
+     "he": "הדירוג נשען על ביקורות ישנות. 18 הביקורות מהשנה האחרונה גרועות בהרבה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/turolgames.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address turolgames.com was registered on 2017-09-20.",
+    "text_he": "הכתובת turolgames.com נרשמה בתאריך 2017-09-20.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2017-09-20"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/turolgames.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "Reviews turned from mostly good to complaints about unanswered and undelivered orders in 2026.",
+    "text_he": "הביקורות עברו מטובות ברובן לתלונות על הזמנות בלי מענה ובלי אספקה ב-2026.",
+    "rule": "recent_decline",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "universal-ca",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.cbinsights.com/company/universal-distribution",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "A company database says it was founded in 1989 and is based in Montreal.",
+    "text_he": "מאגר חברות מציין שנוסדה ב-1989 ושבסיסה במונטריאול.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1989-01-01"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "universal-us",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/forstore",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "official_statement",
+    "text": "Bandai also names it as an official distributor of the One Piece card game.",
+    "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "universe-tcg",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/universetcg.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address universetcg.com was registered on 2024-09-30.",
+    "text_he": "הכתובת universetcg.com נרשמה בתאריך 2024-09-30.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-09-30"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-23T20:32:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "zenpan-japan",
+  "checked_at": "2026-12-23T20:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/zenpan-japan.com",
+    "rating": 3.2,
+    "scale": 5,
+    "count": 1,
+    "one_star_percent": 100,
+    "as_of": "2026-09-26T02:11:00Z",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "themes": [
+     {
+      "topic": "authenticity",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2025-10",
+      "text": "A buyer of two boxes, €204 in all, says one held cards that were not official.",
+      "text_he": "קונה של שתי קופסאות, 204 אירו בסך הכול, טוען שבאחת היו קלפים לא רשמיים."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2025-10",
+      "text": "Support asked for a video from sealed to open before a refund.",
+      "text_he": "התמיכה דרשה סרטון מקופסה סגורה ועד הפתיחה לפני החזר."
+     }
+    ],
+    "caution": {
+     "en": "A single review. It cannot show a pattern.",
+     "he": "ביקורת אחת בלבד. היא לא יכולה להראות דפוס."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/zenpan-japan.com",
+    "checked_at": "2026-12-23T20:32:00Z",
+    "kind": "third_party_report",
+    "text": "The address zenpan-japan.com was registered on 2021-06-17.",
+    "text_he": "הכתובת zenpan-japan.com נרשמה בתאריך 2021-06-17.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-06-17"
+   },
+   {
+    "url": "https://zenpan-japan.com/pages/wholesale-trading-cardsb2b",
+    "checked_at": "2026-12-23T19:00:00Z",
+    "kind": "supplier_document",
+    "text": "The store names its operator, Zenpan Co., Ltd. in Kobe.",
+    "text_he": "החנות מציינת את המפעילה, Zenpan Co., Ltd. בקובה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ }
+]

@@ -44,17 +44,6 @@
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
-    "id": "blue-mist-collectibles",
-    "name": "Blue Mist Collectibles",
-    "country": "US",
-    "website": "https://bluemistcollectibles.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T18:59:30Z"
-  },
-  {
     "id": "cardcosmos",
     "name": "cardcosmos",
     "country": "DE",
@@ -86,28 +75,6 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:07:30Z"
-  },
-  {
-    "id": "ccorea",
-    "name": "ccorea",
-    "country": "KR",
-    "website": "https://ccorea.com/",
-    "reason": "Israel is in the checkout country list (meta.json), but Bandai card games were not confirmed.",
-    "reason_he": "ישראל מופיעה ברשימת המדינות בקופה (meta.json), אך לא אומת שנמכרים משחקי קלפים של Bandai.",
-    "next_step": "Check https://ccorea.com/collections/tcg for Bandai products.",
-    "next_step_he": "לבדוק ב-https://ccorea.com/collections/tcg אם יש מוצרי Bandai.",
-    "found_at": "2026-12-23T19:07:30Z"
-  },
-  {
-    "id": "chaos-cards",
-    "name": "Chaos Cards",
-    "country": "GB",
-    "website": "https://www.chaoscards.co.uk/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:00:00Z"
   },
   {
     "id": "collectors-cache",
@@ -308,17 +275,6 @@
     "found_at": "2026-12-23T18:59:30Z"
   },
   {
-    "id": "japanese-tcg-supply",
-    "name": "Japanese TCG Supply",
-    "country": "GB",
-    "website": "https://japanesetcgsupply.co.uk/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:00:00Z"
-  },
-  {
     "id": "jpstr-ph",
     "name": "JPSTR PH",
     "country": "PH",
@@ -328,17 +284,6 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:19:00Z"
-  },
-  {
-    "id": "kims-tcg-store",
-    "name": "Kim's TCG Store",
-    "country": "KR",
-    "website": "https://kimstcgstore.com/",
-    "reason": "Israel is in the checkout country list (meta.json), but Bandai card games were not confirmed.",
-    "reason_he": "ישראל מופיעה ברשימת המדינות בקופה (meta.json), אך לא אומת שנמכרים משחקי קלפים של Bandai.",
-    "next_step": "Open the shop's product and shipping pages.",
-    "next_step_he": "לפתוח את עמודי המוצרים והמשלוחים של החנות.",
-    "found_at": "2026-12-23T19:07:30Z"
   },
   {
     "id": "kitadex-id",
@@ -506,28 +451,6 @@
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
-    "id": "pixel-hub",
-    "name": "Pixel Hub",
-    "country": "GB",
-    "website": "https://pixel-hub.co.uk/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:00:00Z"
-  },
-  {
-    "id": "pokioh",
-    "name": "Pokioh",
-    "country": "KR",
-    "website": "https://pokioh.shop/",
-    "reason": "Israel is in the checkout country list (meta.json), but Bandai card games were not confirmed.",
-    "reason_he": "ישראל מופיעה ברשימת המדינות בקופה (meta.json), אך לא אומת שנמכרים משחקי קלפים של Bandai.",
-    "next_step": "Open the shop's product and shipping pages.",
-    "next_step_he": "לפתוח את עמודי המוצרים והמשלוחים של החנות.",
-    "found_at": "2026-12-23T19:07:30Z"
-  },
-  {
     "id": "punkouter-games",
     "name": "PunkOuter Games",
     "country": "US",
@@ -614,17 +537,6 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:19:00Z"
-  },
-  {
-    "id": "the-card-vault-uk",
-    "name": "The Card Vault",
-    "country": "GB",
-    "website": "https://thecardvault.co.uk/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
-    "found_at": "2026-12-23T19:00:00Z"
   },
   {
     "id": "thesix-tcgs-markham",

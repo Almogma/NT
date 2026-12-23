@@ -320,10 +320,12 @@ test("saves a filtered page as a list and says what is new in it", async ({ page
   await expect(page.locator("#sheet [name=name]")).toHaveValue(/NT-01, English, Booster box/);
   await page.locator("#sheet [name=name]").fill("My boxes");
   await page.locator("#sheet [type=submit]").click();
-  await page.evaluate(() => {
+  const all = await page.evaluate(() => {
     const lists = JSON.parse(localStorage.getItem("nt.lists")!);
+    const { length } = lists[0].seen;
     lists[0].seen = lists[0].seen.slice(1);
     localStorage.setItem("nt.lists", JSON.stringify(lists));
+    return length;
   });
   await page.goto("#/watchlist");
   await page.reload();
@@ -331,7 +333,7 @@ test("saves a filtered page as a list and says what is new in it", async ({ page
   await expect(row).toContainText("1 new");
   await row.locator("a").first().click();
   await expect(page.locator("#main .lead").first()).toBeVisible();
-  await expect.poll(() => page.evaluate(() => { const [l] = JSON.parse(localStorage.getItem("nt.lists")!); return l.seen.length; })).toBeGreaterThan(1);
+  await expect.poll(() => page.evaluate(() => { const [l] = JSON.parse(localStorage.getItem("nt.lists")!); return l.seen.length; })).toBe(all);
   await page.goto("#/watchlist");
   await expect(row).not.toContainText("new");
   await row.getByRole("link", { name: /Alert me/ }).click();
@@ -440,4 +442,32 @@ test("the back button closes an open form", async ({ page }) => {
   await page.goto("#/crm?new=1");
   await page.goto("#/feed?add=1");
   await expect(page.locator("#sheet [name=url]")).toBeVisible();
+});
+
+test("a verification report shows its evidence, and says when there is too little of it", async ({ page }) => {
+  await page.goto("#/suppliers?trust=credible");
+  await expect(page.locator(".supplier").first()).toBeVisible();
+  await expect(page.locator(".supplier .cred-unrated")).toHaveCount(0);
+  await page.locator('.supplier a[href="#/suppliers?report=cardotaku"]').first().click();
+  await expect(page.locator("h1")).toBeFocused();
+  await expect(page.locator(".score strong").first()).toHaveText(/^\d+$/);
+  await expect(page.locator('.review a[href^="https://www.trustpilot.com/"]').first()).toBeVisible();
+  await page.goto("#/suppliers?report=rotemz");
+  await expect(page.locator(".report .cred")).toHaveText("Unrated, too little evidence");
+  await expect(page.locator(".score").first()).toHaveText("Not known");
+});
+
+test("credibility weights can be changed and put back", async ({ page }) => {
+  const score = async () => {
+    await page.goto("#/suppliers?report=play-in");
+    return Number(await page.locator(".score strong").first().innerText());
+  };
+  const before = await score();
+  await page.goto("#/settings");
+  await page.locator("[data-weights] [name=fulfilment]").fill("90");
+  await page.locator("[data-weights] [name=fulfilment]").blur();
+  expect(await score()).toBeLessThan(before);
+  await page.goto("#/settings");
+  await page.locator("[data-reset-weights]").click();
+  expect(await score()).toBe(before);
 });

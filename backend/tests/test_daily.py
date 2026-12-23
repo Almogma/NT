@@ -8,7 +8,7 @@ from pydantic import ValidationError
 
 from ntintel import daily, runs
 from ntintel.agent import FACTORS, AgentSettings, next_daily
-from ntintel.cloud import Pass, State
+from ntintel.cloud import Pass, State, credibility_ratings
 from ntintel.dataset import read_dataset
 from ntintel.fetch import FetchError
 from ntintel.opportunities import Current, FactorScore, Opportunities, Ranking, Rating, total
@@ -103,6 +103,14 @@ def test_a_hot_offer_and_what_stops_it(data):
     risky = sure.model_copy(update={"status": "high_risk"})
     risky = cheap.model_copy(update={"suppliers": [risky, *others]})
     assert rank(risky, ratings=RATED)[OFFER].tier == "needs_verification"
+
+
+def test_every_supplier_is_rated_by_the_credibility_engine(data):
+    ratings = credibility_ratings(data, NOW)
+    assert ratings.keys() == {s.id for s in data.suppliers}
+    items = [o for o in rank(data, ratings=ratings).values() if o.supplier]
+    assert all(o.credibility == ratings[o.supplier].score for o in items)
+    assert all("supplier_unrated" in o.gates or o.credibility is not None for o in items)
 
 
 def test_sellers_without_a_record_are_never_presented_as_verified(data):

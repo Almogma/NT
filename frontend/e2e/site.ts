@@ -2,17 +2,24 @@ import { readFileSync } from "node:fs";
 import { expect, test as base, type Page } from "@playwright/test";
 
 export const NOW = "2026-12-24T09:00:00Z";
-export const PAGES = ["command", "hunter", "feed", "calendar", "map", "products", "prices", "calculator", "suppliers", "crm", "watchlist", "alerts", "sources", "settings"];
+export const PAGES = ["command", "hunter", "opportunities", "feed", "reports", "calendar", "map", "products", "prices", "calculator", "suppliers", "crm", "watchlist", "alerts", "agents", "sources", "settings"];
 /** Pages one step further in. */
 export const INNER = [
-  "products?id=nt-01-en", "products?id=pcc-00-ja", "products?view=compare", "products?view=timeline", "suppliers?id=nosolomerch", "suppliers?compare=nosolomerch,tcghaven",
+  "products?id=nt-01-en", "products?id=pcc-00-ja", "products?view=compare", "products?view=timeline", "suppliers?id=nosolomerch", "suppliers?report=jumpichiban", "suppliers?report=gts", "suppliers?sort=trust", "suppliers?compare=nosolomerch,tcghaven",
   "prices?tab=countries", "prices?tab=editions", "prices?tab=msrp", "prices?tab=official", "prices?tab=history", "calendar?view=list", "calendar?view=timeline",
   "map?tab=forwarders", "map?country=ES", "feed?tab=channels", "feed?country=SG&when=30", "map?layer=israel", "hunter?mine=1", "alerts?tab=channels", "alerts?tab=history", "sources?tab=quality", "sources?tab=backlog", "sources?tab=platforms",
+  "opportunities?view=check", "opportunities?view=expired", "agents?tab=history", "agents?tab=changes", "agents?tab=settings",
 ];
 
+const sample = (name: string) => JSON.parse(readFileSync(new URL(`../src/samples/${name}.json`, import.meta.url), "utf8"));
 const open = { "access-control-allow-origin": "*" };
 /** One pass of the scheduled job, saved from the real one. */
-export const pass = JSON.parse(readFileSync(new URL("../src/samples/live.json", import.meta.url), "utf8"));
+export const pass = sample("live");
+/** What the agents publish. Samples, so they are used here and never on the site. */
+export const agentFiles: Record<string, unknown> = {
+  "opportunities.json": sample("opportunities"), "runs.json": sample("runs"), "changes.json": sample("changes"),
+  "reports/index.json": sample("report_index"), [`reports/${sample("report").date}.json`]: sample("report"),
+};
 
 /** Every test runs on a fixed day with fixed exchange rates and no live readings, and fails on any page error. */
 export const test = base.extend<{ page: Page }>({
@@ -36,7 +43,14 @@ export const test = base.extend<{ page: Page }>({
 
 /** Answers with a pass of the scheduled job. */
 export const cloud = (page: Page, over: object = {}) =>
-  page.context().route("https://raw.githubusercontent.com/**", (route) => route.fulfill({ headers: open, json: { ...pass, ran_at: "2026-12-24T08:50:00Z", ...over } }));
+  page.context().route("https://raw.githubusercontent.com/**/live.json", (route) => route.fulfill({ headers: open, json: { ...pass, ran_at: "2026-12-24T08:50:00Z", ...over } }));
+
+/** Answers with what the agents published. */
+export const agents = (page: Page, over: Record<string, unknown> = {}) =>
+  page.context().route("https://raw.githubusercontent.com/**/live-data/**", (route) => {
+    const file = { ...agentFiles, ...over }[route.request().url().split("/live-data/")[1]!];
+    return file ? route.fulfill({ headers: open, json: file }) : route.fallback();
+  });
 
 /** Stores personal data before the page opens. */
 export const remember = (page: Page, data: Record<string, unknown>) =>

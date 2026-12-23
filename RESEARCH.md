@@ -46,6 +46,13 @@ In Asia, Bandai [sells the Japanese edition](https://www.naruto-cardgame.com/asi
 - **Goods for resale** are a commercial import at any value, so the exemption does not apply.
 - **Duty** on trading cards: not verified. Ask a customs broker.
 
+## Reaching Israel
+
+- **Carriers from Japan** stopped serving Israel in March 2026 and have since resumed: [DHL and FedEx in April, Japan Post in September](https://www.cdjapan.co.jp/info/20200401). Japan Post parcels were still expected to [take 1.5 to 2 months](https://help.japanrabbit.com/en/articles/11091329) in December, so DHL or FedEx is the safer choice.
+- **Shops** can lag behind the carriers. HobbyLink Japan's suspension notice from March gives no date for resuming.
+- **Forwarders** with an address abroad that name Israel are in `data/forwarders.json`. ShipMyCards accepts sealed boxes and cases but does not say whether it serves Israel.
+- **How a shop is confirmed:** Israel appears in its policy or in its checkout country list. "Worldwide" alone does not count. No shop has been asked directly.
+
 ## Paying early
 
 [PayPal's buyer protection](https://www.paypal.com/il/legalhub/paypal/buyer-protection) gives 180 days from payment to report a missing item. Paying on 23 December 2026 ends that window on 21 June 2027, before the launch. Items bought for resale are not covered. The calculator warns about both.

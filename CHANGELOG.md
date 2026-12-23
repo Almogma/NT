@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 50 more stores, with evidence for shipping to Israel, payment and wholesale terms; parcel forwarders; and a list of stores still to check
 - New design for every page, dark and light, with original illustrations and a layout for phones
 - The whole site in English and Hebrew, right to left where needed
 - Command Center shows the next step and what changed since the last visit
@@ -13,6 +14,7 @@
 - More filters in the feed (platform, country, product, reliability, date, still open), the map (eight layers) and the Pre-order Hunter (highest price, only what is followed)
 - Store pages show the user's own deals with the store and its price history
 - Blocks of the Command Center can be switched off
+- New pages: ranked opportunities with a score, its reasons and a separate place for what still needs verification; daily reports with an archive; the agents, their runs, their failures and their settings
 - Calculator compares shipping offers, plans a deposit and saves scenarios
 - Backup and restore of everything kept in the browser
 - Official price records for every product and region, with Bandai's page as evidence, and the premium of each asking price over them
@@ -25,6 +27,7 @@
 - Opportunity score from thirteen weighted parts, with what is unknown shown as unknown, and a separate group for what still needs verification
 - Daily report with an archive, a public change history, and a log of every run of both agents, failures included
 - Daily research on the web by Claude, published to the site only after every check passes
+- A credibility score with its evidence coverage for every supplier, and a verification report with review summaries, background facts, risks and questions to ask. Method in [CREDIBILITY.md](CREDIBILITY.md)
 - Gameology is no longer followed publicly, because its terms bar publishing
 
 ## 0.2.0, 23 December 2026

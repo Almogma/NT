@@ -37,6 +37,7 @@ from ntintel.connectors import (
     read_product_links,
     read_site_links,
 )
+from ntintel.credibility import credibility
 from ntintel.dataset import (
     DATA_DIR,
     Dataset,
@@ -1221,6 +1222,11 @@ def notify(
             log.info("%s: sent", name)
 
 
+def credibility_ratings(data: Dataset, now: datetime) -> dict[str, Rating]:
+    found = {s.id: credibility(data, s.id, now) for s in data.suppliers}
+    return {name: Rating(each.score, each.band) for name, each in found.items()}
+
+
 def _rates_once(client: httpx.Client):
     """Exchange rates, asked for only when a price limit needs them."""
     table: dict[str, float] | None = None
@@ -1266,7 +1272,12 @@ def main() -> int:
             data, live, state, Fetcher(client, hosts), datetime.now(UTC), _rates_once(client)
         )
         run.run()
-        record = run.review(files, settings, {}, report_now=env.get("REPORT_NOW") == "true")
+        record = run.review(
+            files,
+            settings,
+            credibility_ratings(data, run.now),
+            report_now=env.get("REPORT_NOW") == "true",
+        )
         files.runs.add(record.model_copy(update=run_log.identity(env)))
         files.runs.describe(settings, datetime.now(UTC))
         test = os.environ.get("TEST_NOTIFICATION") == "true"

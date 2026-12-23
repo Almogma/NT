@@ -9,6 +9,7 @@ import { bandLegend, crossRegion } from "../premiums";
 import { CURRENCIES } from "../money";
 import { displayCurrency } from "../offers";
 import { save } from "../store";
+import { mountWeights, weightSettings } from "./report";
 import { download, header, kept, options, section, toast, type View } from "../view";
 
 export const saveBackup = (): void => download(`nt-backup-${today()}.json`, "application/json", backup());
@@ -35,6 +36,7 @@ export const settingsView: View = {
         <div data-limits>${limits()}</div>
         <label class="check"><input type="checkbox" name="crossRegion" ${crossRegion() && "checked"} />${t("msrp.settings.cross")}</label>
         <div class="actions"><button type="button" class="small" data-reset-bands>${t("msrp.settings.reset")}</button></div>`)}
+      ${weightSettings()}
       ${section(t("settings.data"), html`<p>${t("settings.data.text")}</p>
         <div class="actions"><button type="button" class="primary" data-backup>${t("settings.backup")}</button><label class="button">${t("settings.restore")}<input type="file" class="sr" accept="application/json,.json" data-restore /></label></div>`)}
       ${section(t("nav.alerts"), html`<p><a class="button" href="#/alerts">${icon("bell")}${t("alerts.tab.rules")}</a> <a class="button" href="#/alerts?tab=channels">${t("alerts.tab.channels")}</a></p>`)}
@@ -43,6 +45,7 @@ export const settingsView: View = {
     `;
   },
   mount(root) {
+    mountWeights(root);
     root.querySelector("[data-backup]")!.addEventListener("click", saveBackup);
     const box = root.querySelector("[data-limits]")!;
     root.querySelector("[data-reset-bands]")!.addEventListener("click", () => {

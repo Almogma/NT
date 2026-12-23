@@ -106,7 +106,8 @@ async function render(): Promise<void> {
     root.innerHTML = String(view.render(params()));
     main.replaceChildren(root);
     view.mount?.(root);
-    if (load("lists", []).length) void import("./lists").then((m) => mine === turn && m.markSeen(page.path, params()));
+    const opened = params();
+    if (load("lists", []).length) void import("./lists").then((m) => m.markSeen(page.path, opened));
   } catch (error) {
     if (mine !== turn) return;
     console.error(error);
@@ -119,7 +120,7 @@ async function render(): Promise<void> {
     if (link.dataset.path === page.path) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  const place = `${page.path}#${params().get("id") ?? ""}`;
+  const place = `${page.path}#${params().get("id") ?? params().get("report") ?? ""}`;
   if (shown && shown !== place) {
     root.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
     scrollTo(0, 0);
@@ -179,6 +180,13 @@ connect((news) => {
     toast(text, { label: t("feed.open"), run: () => (location.hash = "#/feed") });
   }
 });
+
+/** The agents publish on their own schedule, apart from the live readings. */
+const followAgents = () =>
+  document.visibilityState === "visible" &&
+  void import("./research").then((m) => m.refresh()).then((fresh) => fresh && !busy() && void render());
+followAgents();
+setInterval(followAgents, 5 * 60_000);
 
 const day = 86_400_000;
 if (!rates()?.date || Date.now() - Date.parse(rates()!.date) > day) {

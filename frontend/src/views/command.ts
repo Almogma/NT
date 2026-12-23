@@ -1,3 +1,4 @@
+import { REPORT_SECTIONS } from "../agent";
 import { officialPrices } from "../msrp";
 import { previousVisit, sinceLastVisit } from "../activity";
 import { heroScene, productArt } from "../art";
@@ -5,7 +6,7 @@ import { changeRow, eventRow, leadCard } from "../cards";
 import { events, lastChecked, offers, productById, products, supplierById, suppliers, type CalendarEvent } from "../data";
 import { addDays, ago, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
-import { formatNumber, pick, t, term, tr, type Key } from "../i18n";
+import { formatNumber, pick, t, term, tn, tr, type Key } from "../i18n";
 import { flag, kindInText, language, languageName, seal } from "../labels";
 import { live, liveSummary } from "../live";
 import { deals, followed } from "../mine";
@@ -15,9 +16,11 @@ import { agenda } from "../agenda";
 import { allPosts } from "../finds";
 import { icon } from "../icons";
 import { lists } from "../lists";
+import { research } from "../research";
 import { openSheet } from "../sheet";
 import { load, save } from "../store";
 import { listRow } from "./listrow";
+import { opportunityCard } from "./opportunities";
 import { kept, link, outside, rerender, section as plainSection, type View } from "../view";
 
 const byId = (id: string) => events.find((e) => e.id === id)!;
@@ -100,7 +103,7 @@ function changesBlock(): Html {
 }
 
 /** The blocks a reader can switch off, in the order they appear. */
-const BLOCKS = { changes: "command.changes", best: "command.best", dates: "command.dates", mine: "home.mine", lists: "lists.title", watch: "command.watch", monitoring: "command.monitoring", road: "command.road", products: "command.products", official: "command.official", social: "command.social" } as const satisfies Record<string, Key>;
+const BLOCKS = { changes: "command.changes", top: "command.top", report: "command.report", best: "command.best", dates: "command.dates", mine: "home.mine", lists: "lists.title", watch: "command.watch", monitoring: "command.monitoring", road: "command.road", products: "command.products", official: "command.official", social: "command.social" } as const satisfies Record<string, Key>;
 type Block = keyof typeof BLOCKS;
 const hidden = (): string[] => load("homeHidden", []);
 
@@ -134,6 +137,11 @@ export const command: View = {
       ...followed("product").map((id) => productById.get(id)).filter((p) => p !== undefined).map((p) => html`<a class="chip-link" href="#/products?id=${p.id}">${productArt(p)}<span>${p.code ?? p.name}<small>${languageName(p.language)}</small></span></a>`),
       ...followed("supplier").map((id) => supplierById.get(id)).filter((s) => s !== undefined).map((s) => html`<a class="chip-link" href="#/suppliers?id=${s.id}">${flag(s.country)}<span>${s.name}</span></a>`),
     ];
+    const ranking = research.opportunities;
+    const ranked = ranking?.items.filter((i) => i.tier === "hot" || i.tier === "good") ?? [];
+    const unverified = ranking?.items.filter((i) => i.tier === "needs_verification").length ?? 0;
+    const report = research.reports?.reports[0];
+    const reported = report ? REPORT_SECTIONS.filter((s) => report.counts[s] > 0) : [];
     const priced = products.filter((p) => officialPrices(p.id).some((r) => r.price)).length;
     const first = products.filter((p) => p.language === "en" && p.release_date !== null).toSorted((a, b) => a.release_date!.localeCompare(b.release_date!));
 
@@ -158,6 +166,9 @@ export const command: View = {
 
       ${section("changes", t("command.changes"), changesBlock(), { text: t("command.changes.all"), hash: "#/alerts?tab=history" }, "since")}
 
+      ${ranking && section("top", t("command.top"), html`${ranked.length ? html`<ul class="opportunities">${ranked.slice(0, 3).map((i) => opportunityCard(i, now))}</ul>` : html`<p class="quiet">${t("command.top.none")}</p>`}
+        ${unverified > 0 && html`<p><a href="#/opportunities?view=check">${tn("command.top.waiting", unverified)}</a></p>`}`, { text: t("nav.opportunities"), hash: "#/opportunities" })}
+
       <div class="split">
         ${section(
           "best",
@@ -167,6 +178,8 @@ export const command: View = {
           { text: t("command.best.all"), hash: "#/hunter" },
         )}
         <div>
+          ${report && section("report", t("command.report"), html`<p><a href="#/reports?date=${report.date}"><b>${t("report.title", { date: formatDate(report.date) })}</b></a></p>
+            ${reported.length ? html`<ul class="plain">${reported.slice(0, 5).map((s) => html`<li>${t(`report.${s}`)} <b>${formatNumber(report.counts[s])}</b></li>`)}</ul>` : html`<p class="quiet">${t("report.quiet")}</p>`}`, { text: t("report.archive"), hash: "#/reports" })}
           ${section("dates", t("command.dates"), html`<ol class="next">${next.slice(0, 5).map((e) => eventRow(e, now))}</ol>`, { text: t("command.dates.all"), hash: "#/calendar" })}
           ${mine.length > 0 && section("mine", t("home.mine"), html`<ul class="plain">${mine.map((e) => html`<li><a href="${e.hash ?? "#/calendar"}">${e.title}</a> <span class="${e.start < now ? "tag urgent" : "muted"}">${relativeDays(now, e.start)}${e.start < now && `, ${t("home.late")}`}</span></li>`)}</ul>`, { text: t("command.dates.all"), hash: "#/calendar?origin=personal" })}
           ${lists.length > 0 && section("lists", t("lists.title"), html`<ul class="lists">${lists.slice(0, 6).map((l) => listRow(l))}</ul>`, { text: t("lists.all"), hash: "#/watchlist" })}
