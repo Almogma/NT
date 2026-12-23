@@ -1,7 +1,7 @@
 /** Only stores that passed every condition. The rule itself is in backend/ntintel/sites.py, so the page and the agent cannot disagree. */
 import { storeCard } from "../cards";
 import { RULES } from "../credibility";
-import { suppliers, type Supplier } from "../data";
+import { shownSuppliers, type Supplier } from "../data";
 import { formatDate } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, own, t } from "../i18n";
@@ -21,7 +21,7 @@ const proof = (r: SiteRecord): Html => html`<div class="proof"><b>${icon("shield
 
 /** The fewest conditions missing come first. A store that sells only to businesses is not on its way here. */
 function near(records: Record<string, SiteRecord>): { s: Supplier; r: SiteRecord }[] {
-  return suppliers.flatMap((s) => {
+  return shownSuppliers.flatMap((s) => {
     const r = records[s.id];
     const passed = (id: ConditionId) => r?.conditions.find((c) => c.id === id)?.result === "passed";
     return r && !r.listed && passed("score") && passed("consumer") ? [{ s, r }] : [];
@@ -32,7 +32,7 @@ const open = (r: SiteRecord) => r.conditions.filter((c) => c.result !== "passed"
 export const verifiedView: View = {
   render(params) {
     const file = research.sites;
-    const all = suppliers.filter((s) => isListed(file, s.id));
+    const all = shownSuppliers.filter((s) => isListed(file, s.id));
     const country = params.get("country") ?? "";
     const shown = all.filter((s) => (!country || s.country === country) && (!params.has("israel") || reachesIsrael(s)) && (!params.has("paypal") || takesPaypal(s) === true) && (!params.has("naruto") || s.naruto_listed));
     const close = file ? near(file.suppliers) : [];

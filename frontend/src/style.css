@@ -1047,7 +1047,7 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 @media (max-width: 700px) { .facts-list li { grid-template-columns: 1fr; } }
 
 /* The cover. The poster stands whole and unchanged, and its own two colours run on behind the text, in both themes. */
-.hero.has-cover { --split: 50%; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; min-height: 0; color: #1a0b02; background: linear-gradient(#eb5f00 var(--split), #f0eeef var(--split)); }
+.hero.has-cover { --split: 50%; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; min-height: 0; box-shadow: 0 14px 40px #0002; color: #1a0b02; background: linear-gradient(#eb5f00 var(--split), #f0eeef var(--split)); }
 [dir="rtl"] .hero.has-cover { --split: 53.75%; }
 .cover { display: block; height: clamp(440px, 42vw, 560px); width: auto; }
 .has-cover .hero-text { display: grid; grid-template-rows: var(--split) minmax(0, 1fr); padding-block: 0; background: none; max-width: none; }
@@ -1073,3 +1073,6 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
   .has-cover .hero-text { display: block; container-type: normal; padding: 18px 20px 20px; }
   .has-cover .hero-head { padding: 0; }
 }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+fieldset.stack { min-width: 0; margin: 0; padding: 0; border: 0; }
+fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }

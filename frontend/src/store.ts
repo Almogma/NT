@@ -18,6 +18,10 @@ export function save(key: string, value: unknown): boolean {
   }
 }
 
+/** Stores the user does not want to hear about. Their offers are left out when the page loads, so nothing can still show one. */
+export const blocked: ReadonlySet<string> = new Set(load<string[]>("blocked", []));
+export const setBlocked = (id: string, on: boolean): boolean => save("blocked", on ? [...blocked, id] : [...blocked].filter((x) => x !== id));
+
 export const bookmarks = new Set(load<string[]>("bookmarks", []));
 
 export function toggleBookmark(id: string): boolean {

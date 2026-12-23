@@ -4,7 +4,7 @@ import { heroScene, productArt } from "../art";
 import { cover } from "../cover";
 import { eventRow, leadCard, productCard, storeCard } from "../cards";
 import { credibilityOf } from "../credibility";
-import { events, lastChecked, offers, productById, products, supplierById, suppliers, type CalendarEvent } from "../data";
+import { events, lastChecked, offers, productById, products, shownSuppliers, supplierById, suppliers, type CalendarEvent } from "../data";
 import { addDays, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, pick, t, tr, type Key } from "../i18n";
@@ -100,7 +100,7 @@ function nextStep(now: string): Html | null {
 }
 
 /** The stores found in the last month, those with the most behind them first. */
-const radar = (): Html[] => suppliers
+const radar = (): Html[] => shownSuppliers
   .filter((s) => s.discovered_at !== null && Date.now() - Date.parse(s.discovered_at) < 30 * 86_400_000)
   .map((s) => ({ s, trust: credibilityOf(s.id) }))
   .filter((x) => x.trust.score !== null)

@@ -65,6 +65,9 @@ BRANDS = {
     "tcgplayer.com",
     "trollandtoad.com",
 }
+# Two real stores that share a name by chance. Each was looked up on its own: the one in London is
+# a registered company that says it has no link to the one in Volos, which has a physical store.
+NAMESAKES = [{"mythicvault.com", "mythicvault.co.uk"}]
 SECOND_LEVEL = {"ac", "co", "com", "gov", "net", "or", "org"}  # as in co.uk and com.au
 SHARED = {"myshopify.com", "wixsite.com", "square.site", "blogspot.com", "ebay.com", "weebly.com"}
 
@@ -141,7 +144,8 @@ def _near(a: str, b: str) -> bool:
 
 def resembles(domain: str, others: Iterable[str]) -> str | None:
     mine = _skeleton(domain)
-    return next((o for o in sorted(others) if o != domain and _near(mine, _skeleton(o))), None)
+    apart = {domain}.union(*(pair for pair in NAMESAKES if domain in pair))
+    return next((o for o in sorted(others) if o not in apart and _near(mine, _skeleton(o))), None)
 
 
 # ---------- Reading the outside world ----------

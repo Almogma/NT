@@ -3,6 +3,7 @@ import { offers, type Money, type OfferState } from "./data";
 import { ago } from "./dates";
 import { t, tn } from "./i18n";
 import { applyOfficialReadings } from "./msrp";
+import { blocked } from "./store";
 
 export interface SourceHealth {
   watch: string;
@@ -119,7 +120,7 @@ async function refreshCloud(): Promise<FeedItem[]> {
   if (!pass) return []; // Nothing published yet.
   const news = takeFeed(pass.feed
     // Posts are shown from the site's own data, with more detail.
-    .filter((i) => i.kind !== "social_post")
+    .filter((i) => i.kind !== "social_post" && !(i.supplier && blocked.has(i.supplier)))
     .map((i) => ({ ...i, summary: null, discovered_at: i.found_at, price: money(i.price_minor, i.currency),
     // Absent from items found before official prices were followed.
     premium: i.premium ?? null, previous_premium: i.previous_premium ?? null, wholesale: i.wholesale ?? false })));

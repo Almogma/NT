@@ -77,8 +77,11 @@ export const system = {
   "settings.restore.failed": ["This file is not a backup from this site. Nothing was changed.", "הקובץ הזה אינו גיבוי של האתר. שום דבר לא השתנה."],
   "settings.restore.confirm": ["The backup replaces the notes, deals and rules saved here now.", "הגיבוי מחליף את ההערות, העסקאות והכללים ששמורים כאן עכשיו."],
   "settings.restore.do": ["Replace", "להחליף"],
+  "settings.search": ["What the research looks for", "מה החיפוש מחפש"],
+  "settings.search.text": ["Search phrases, countries, source types and how often each kind of record is checked again.", "ביטויי חיפוש, מדינות, סוגי מקורות וכל כמה זמן כל סוג מידע נבדק שוב."],
+  "settings.search.open": ["Open the research settings", "פתיחת הגדרות החיפוש"],
   "settings.keys": ["Keyboard", "מקלדת"],
   "settings.keys.search": ["Search everything", "חיפוש בכל האתר"],
   "settings.about": ["About", "על האתר"],
-  "settings.about.text": ["Product pictures are drawn for this site. Bandai does not allow its images to be copied, so every product links to the official page instead. Store initials stand in for logos.", "תמונות המוצרים צוירו עבור האתר הזה. בנדאי לא מתירה להעתיק את התמונות שלה, ולכן כל מוצר מקשר לעמוד הרשמי. ראשי תיבות מחליפים את הלוגואים של החנויות."],
+  "settings.about.text": ["This is a fan site, not an official Bandai site. The poster on the first page belongs to its rights holders and was chosen by the site's owner. Product pictures are drawn for this site, and every product links to its official page. Store initials stand in for logos.", "זה אתר מעריצים ולא אתר רשמי של בנדאי. הפוסטר בעמוד הראשון שייך לבעלי הזכויות, ובעל האתר בחר בו. תמונות המוצרים צוירו עבור האתר, וכל מוצר מקשר לעמוד הרשמי שלו. ראשי תיבות מחליפים את הלוגואים של החנויות."],
 } as const satisfies Record<string, readonly [string, string]>;

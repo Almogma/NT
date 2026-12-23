@@ -63,6 +63,18 @@ list goes on.
    `unverified`, and say in the note that the listing was not opened. The reasons are in `research/places.json`.
    A marketplace seller becomes a supplier only when its own website could be read.
 
+   For **similar-shops**, start from a shop whose rating here is already high, another one each time, and look for:
+   - the shops its Trustpilot page suggests beside it, and then those that the best of them lead to. If the page
+     refuses, note it as `barred` and go on with the next idea;
+   - the exhibitors of comic, game and card conventions, which publish their lists;
+   - other shops that buyers name in public reviews and posts, when they say they were satisfied;
+   - the shops that Bandai or a distributor lists for its other card games.
+
+   Being near a good shop proves nothing. Judge each one by its own evidence, and read first whether it ships to
+   Israel (`/meta.json`), because many send only within their country. Skip the accounts a shop follows: that needs a
+   login. Before a shop becomes a candidate for regular reading, its terms and robots.txt must allow it; if they do
+   not, say so in the record.
+
    What the owner looks for first is an established business that sells to ordinary customers and not only to other
    shops. When you find one, read its company details, shipping and payment pages and independent reviews in the
    same run, so that it can earn a score.

@@ -4,9 +4,12 @@ import { rerender } from "./view";
 
 export const lifecycle = { file: null as Freshness | null, state: "waiting" as "waiting" | "ready" | "none" | "failed" };
 let readAt = 0;
+/** The page on screen. It may be drawn again while the file is on its way. */
+let shown: HTMLElement | null = null;
 
 /** Call from a page's mount. It draws the page again once there is something new to show. */
 export function needFreshness(root: HTMLElement): void {
+  shown = root;
   if (Date.now() - readAt < 5 * 60_000) return;
   readAt = Date.now();
   void fetchFreshness().then(
@@ -24,7 +27,7 @@ export function needFreshness(root: HTMLElement): void {
     },
   ).then((fresh) => {
     // A redraw must not take away what someone is typing.
-    if (fresh && root.isConnected && !document.querySelector("dialog[open]") && !document.activeElement?.closest("main input, main textarea, main select")) rerender();
+    if (fresh && shown?.isConnected && !document.querySelector("dialog[open]") && !document.activeElement?.closest("main input, main textarea, main select")) rerender();
   });
 }
 

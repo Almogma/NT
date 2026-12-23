@@ -7,7 +7,7 @@ import { allPosts } from "./finds";
 import { landedUnit } from "./assumptions";
 import { offerTitle } from "./cards";
 import { credibilityOf } from "./credibility";
-import { offers, products, suppliers, type Claim, type Language, type Offer, type Supplier } from "./data";
+import { offers, products, shownSuppliers, type Claim, type Language, type Offer, type Supplier } from "./data";
 import { daysBetween, formatDate, relativeDays, today } from "./dates";
 import { formatNumber, own, t, tn } from "./i18n";
 import { money } from "./insights";
@@ -73,7 +73,7 @@ export function scopeOf(text: string, question: Question | null): Scope {
   // "Japanese distributors" are in Japan, while "a Japanese box" is an edition.
   const place = question === "distributors" || question === "allocation" || question === "paypal" || question === "israel";
   const language = /english|אנגלי/.test(text) ? "en" : !place && JAPAN.test(text) ? "ja" : null;
-  const codes = [...new Set(suppliers.map((s) => s.country).filter((c) => c !== null))].filter((c) => c !== "IL");
+  const codes = [...new Set(shownSuppliers.map((s) => s.country).filter((c) => c !== null))].filter((c) => c !== "IL");
   const country = (place && JAPAN.test(text) ? "JP" : codes.find((c) => countryWords(c).toLowerCase().split(" ").some((w) => w.length > 3 && text.includes(w)) && !(c === "JP" && language === "ja"))) ?? null;
   return { language, unit: UNITS.find(([, words]) => words.test(text))?.[0] ?? null, product: (code.find((p) => !language || p.language === language) ?? null)?.code ?? null, country };
 }
@@ -128,11 +128,11 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
       : { say: t("ask.landed.none"), facts: [], gap: null };
   },
   paypal(s) {
-    const found = suppliers.filter((x) => (!s.country || x.country === s.country) && (x.accepts_paypal || x.payments.some((p) => p.method === "paypal"))).toSorted(byTrust);
+    const found = shownSuppliers.filter((x) => (!s.country || x.country === s.country) && (x.accepts_paypal || x.payments.some((p) => p.method === "paypal"))).toSorted(byTrust);
     return { say: found.length ? tn("ask.paypal.say", found.length) : t("ask.paypal.none"), facts: found.map((x) => { const p = x.payments.find((y) => y.method === "paypal"); return storeFact(x, p ? own(p.evidence) : t("pay.paypal"), p?.evidence); }), gap: t("ask.paypal.gap") };
   },
   distributors(s) {
-    const found = suppliers.filter((x) => (!s.country || x.country === s.country) && (x.kind === "distributor" || x.wholesale === true)).toSorted((a, b) => Number(b.status === "verified_supplier") - Number(a.status === "verified_supplier") || byTrust(a, b));
+    const found = shownSuppliers.filter((x) => (!s.country || x.country === s.country) && (x.kind === "distributor" || x.wholesale === true)).toSorted((a, b) => Number(b.status === "verified_supplier") - Number(a.status === "verified_supplier") || byTrust(a, b));
     const official = found.filter((x) => x.status === "verified_supplier").length;
     return {
       say: found.length ? [tn("ask.distributors.say", found.length), official ? tn("ask.distributors.official", official) : t("ask.distributors.unofficial")].join(" ") : t("ask.distributors.none"),
@@ -173,7 +173,7 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
     return { say: hot.length ? tn("ask.hot.say", hot.length) : t("ask.hot.none"), facts: shown.map((i) => ({ title: `${products.find((p) => p.id === i.product)?.code ?? i.product} ${i.unit ? kindName(i.unit) : ""}, ${i.supplier_name}`, value: t(`opp.tier.${i.tier}`), detail: t("ask.checks", { n: i.checks.filter((c) => c.passed === true).length, all: i.checks.length }), hash: `#/opportunities?id=${encodeURIComponent(i.id)}`, url: i.url, at: i.verified_at })), gap: null };
   },
   israel(s) {
-    const found = suppliers.filter((x) => shippingStatus(x) === "confirmed" && (!s.country || x.country === s.country)).toSorted(byTrust);
+    const found = shownSuppliers.filter((x) => shippingStatus(x) === "confirmed" && (!s.country || x.country === s.country)).toSorted(byTrust);
     return { say: found.length ? tn("ask.israel.say", found.length) : t("ask.israel.none"), facts: found.map((x) => storeFact(x, x.shipping.cost ? own(x.shipping.cost) : t("ask.israel.nocost"), x.shipping.evidence[0])), gap: t("ask.israel.gap") };
   },
   release(s) {
@@ -195,7 +195,7 @@ function news(period: "today" | "1"): Body {
 
 /** A store by its name, when the question is only about it. */
 function storeIn(text: string): Supplier | undefined {
-  return suppliers.filter((s) => s.name.length > 3 && text.includes(s.name.toLowerCase())).toSorted((a, b) => b.name.length - a.name.length)[0];
+  return shownSuppliers.filter((s) => s.name.length > 3 && text.includes(s.name.toLowerCase())).toSorted((a, b) => b.name.length - a.name.length)[0];
 }
 
 export const readQuestion = (text: string): Question | null => QUESTIONS.find((q) => WORDS[q].test(text.toLowerCase())) ?? null;

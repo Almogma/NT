@@ -1,5 +1,6 @@
 /** What the agents last published. It loads after the page is drawn, and pages that use it are drawn again. */
 import { fetchChanges, fetchOpportunities, fetchReportIndex, fetchRuns, type Changes, type Opportunities, type ReportIndex, type Runs } from "./agent";
+import { blocked } from "./store";
 import { fetchSites, type Sites } from "./sites";
 import { fetchTrust, type Trust } from "./trust";
 
@@ -16,14 +17,18 @@ export const research = {
   sites: null as Sites | null,
 };
 
+/** Without what comes from a store the user blocked. */
+const shown = <T extends { items: { supplier: string | null }[] }>(file: T | null): T | null =>
+  file && { ...file, items: file.items.filter((i) => i.supplier === null || !blocked.has(i.supplier)) };
+
 /** True when there is something new to show. */
 export async function refresh(): Promise<boolean> {
   const before = JSON.stringify(research);
   const answers = await Promise.allSettled([fetchOpportunities(), fetchRuns(), fetchChanges(), fetchReportIndex(), fetchTrust(), fetchSites()]);
   const [opportunities, runs, changes, reports, trust, sites] = answers.map((a) => (a.status === "fulfilled" ? a.value : undefined));
-  if (opportunities !== undefined) research.opportunities = opportunities as Opportunities | null;
+  if (opportunities !== undefined) research.opportunities = shown(opportunities as Opportunities | null);
   if (runs !== undefined) research.runs = runs as Runs | null;
-  if (changes !== undefined) research.changes = changes as Changes | null;
+  if (changes !== undefined) research.changes = shown(changes as Changes | null);
   if (reports !== undefined) research.reports = reports as ReportIndex | null;
   if (trust !== undefined) research.trust = trust as Trust | null;
   if (sites !== undefined) research.sites = sites as Sites | null;

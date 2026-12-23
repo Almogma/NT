@@ -64,6 +64,7 @@ from ntintel.msrp import (
 )
 from ntintel.opportunities import Rating
 from ntintel.runs import EVERY_MINUTES
+from ntintel.sites import Sites
 
 EARLY = timedelta(minutes=10)  # a pass may come a little early; do not skip a whole turn for it
 MAX_BACKOFF = timedelta(hours=24)
@@ -1047,13 +1048,25 @@ def notify(
             log.info("%s: sent", name)
 
 
-def credibility_ratings(data: Dataset, now: datetime) -> dict[str, Rating]:
+# A failed one keeps a shop's offers out of Hot. A young address or a chance likeness does not.
+UNSAFE = ("phishing_lists", "https_certificate", "scam_reports")
+
+
+def credibility_ratings(
+    data: Dataset, now: datetime, sites: Sites | None = None
+) -> dict[str, Rating]:
     records = {c.supplier: c for c in data.credibility}
     ratings = {}
     for supplier in data.suppliers:
         found = credibility(data, supplier.id, now)
         risks = open_risks(supplier, records.get(supplier.id))
         severe = [str(r.url) for r in risks if r.severity >= RULES["severe_from"]]
+        seen = sites.suppliers.get(supplier.id) if sites else None
+        severe += [
+            c.url or str(supplier.website)
+            for c in (seen.checks if seen else [])
+            if c.id in UNSAFE and c.result == "failed"
+        ]
         ratings[supplier.id] = Rating(
             found.score,
             found.band,
@@ -1117,7 +1130,7 @@ def main() -> int:
             _rates_once(client),
         )
         run.run()
-        ratings = credibility_ratings(data, run.now)
+        ratings = credibility_ratings(data, run.now, files.sites)
         record = review(run, files, settings, ratings, report_now=env.get("REPORT_NOW") == "true")
         try:
             outside = sites.Outside(client)

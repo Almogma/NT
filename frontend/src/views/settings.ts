@@ -8,7 +8,9 @@ import { BANDS, bands, saveBands } from "../msrp";
 import { bandLegend, crossRegion } from "../premiums";
 import { CURRENCIES } from "../money";
 import { displayCurrency } from "../offers";
-import { save } from "../store";
+import { supplierById } from "../data";
+import { flag } from "../labels";
+import { blocked, save } from "../store";
 import { mountWeights, weightSettings } from "./report";
 import { download, header, kept, options, section, toast, type View } from "../view";
 
@@ -37,6 +39,10 @@ export const settingsView: View = {
         <label class="check"><input type="checkbox" name="crossRegion" ${crossRegion() && "checked"} />${t("msrp.settings.cross")}</label>
         <div class="actions"><button type="button" class="small" data-reset-bands>${t("msrp.settings.reset")}</button></div>`)}
       ${weightSettings()}
+      ${section(t("block.title"), blocked.size
+        ? html`<ul class="claims">${[...blocked].map((id) => { const s = supplierById.get(id); return html`<li class="row-between"><span>${s && flag(s.country)} <a href="#/suppliers?id=${id}">${s?.name ?? id}</a></span><button type="button" class="small" data-block="${id}">${t("block.undo")}</button></li>`; })}</ul>`
+        : html`<p>${t("block.none")}</p>`, { text: t("block.stores"), hash: "#/suppliers" })}
+      ${section(t("settings.search"), html`<p>${t("settings.search.text")}</p><p><a class="button" href="#/agents?tab=settings">${icon("sliders")}${t("settings.search.open")}</a></p>`)}
       ${section(t("settings.data"), html`<p>${t("settings.data.text")}</p>
         <div class="actions"><button type="button" class="primary" data-backup>${t("settings.backup")}</button><label class="button">${t("settings.restore")}<input type="file" class="sr" accept="application/json,.json" data-restore /></label></div>`)}
       ${section(t("nav.alerts"), html`<p><a class="button" href="#/alerts">${icon("bell")}${t("alerts.tab.rules")}</a> <a class="button" href="#/alerts?tab=channels">${t("alerts.tab.channels")}</a></p>`)}

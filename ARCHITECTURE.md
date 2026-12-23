@@ -38,7 +38,7 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 
 Seven parts, each with a weight from `data/agent.json`: price 30, seller credibility 25, shipping to Israel 15, reviews 10, availability 10, payment 5, quantity 5. A part that is not known is left out of the score and lowers the **coverage**, so an unknown never counts as zero or as good. The seller's credibility is worked out elsewhere. `total` exists in Python and in TypeScript, so other weights can be tried in the browser.
 
-The score alone never makes an offer hot. `hot.py` runs eleven checks, each with its proof and date: identity, credibility, independent reviews, the listing on the shop's own page, open orders, a full price, a price to compare with, an attractive price, direct shipping to Israel, no serious risk, and a recent reading. What fails is a **gate** with a name.
+The score alone never makes an offer hot. `hot.py` runs eleven checks, each with its proof and date: identity, credibility, independent reviews, the listing on the shop's own page, open orders, a full price, a price to compare with, an attractive price, direct shipping to Israel, no serious risk (the website checks of `sites.py` count here: warning lists, certificate, reports of fraud), and a recent reading. What fails is a **gate** with a name.
 
 | Class | Needs |
 |---|---|

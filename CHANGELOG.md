@@ -4,12 +4,15 @@
 
 - Store accounts: where an account is needed, what it opens, who may register and what the terms say about automated reading. The owner's own accounts are kept on a private page outside this repository ([how](ACCOUNTS.md))
 - 50 more stores, with evidence for shipping to Israel, payment and wholesale terms; parcel forwarders; and a list of stores still to check
+- Shops found through what buyers of other card shops looked at and who exhibits beside them, among them two unrelated shops both called Mythic Vault
 - Hong Kong shops taking pre-orders for the Japanese edition, with their deposits, and box and case sizes for it; shipping answers for more European shops
 - New design for every page, dark and light, with original illustrations and a layout for phones
 - The whole site in English and Hebrew, right to left where needed
 - Command Center shows the next step and what changed since the last visit
 - New pages: Pre-order Hunter, world map, deals and allocations, watchlist, notifications, settings
-- Inquiry drafts in English and Japanese. Nothing is sent by the site
+- Letters to suppliers for a first inquiry, a larger allocation, the price, a payment plan, a refund, a follow-up and long-term cooperation, in English, Japanese, German, French, Spanish and Italian, friendly or formal, with the user's own templates. Nothing is sent by the site
+- A store can be blocked: its offers, news and opportunities are left out of every page in this browser
+- The map narrows by country, product, status, type of store and credibility
 - Named lists: any filtered page saved under a name, with a count and what is new since it was last opened, eight ready-made ones, and an alert rule from each
 - Posts found in closed groups can be added by hand or shared from a phone. Price, product and link are read from the text, and the item is marked as added by the user
 - Payment plans and expected delivery dates for deals, shown in the calendar and the Command Center
