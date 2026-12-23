@@ -176,6 +176,8 @@ export type ReportSection = (typeof REPORT_SECTIONS)[number];
 export interface ReportItem {
   title: Bilingual;
   url: string;
+  /** Null when the item is about something new or something that is still true. */
+  change: Pick<Change, "field" | "before" | "after"> | null;
   supplier: string | null;
   product: string | null;
   opportunity: string | null;

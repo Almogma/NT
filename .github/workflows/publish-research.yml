@@ -1,0 +1,57 @@
+name: Publish research
+
+# The daily research pushes its findings to a claude/research-* branch. When that branch passes
+# every check, this puts its data on the site. The definition and the rules (research.py) always
+# come from the default branch, so a research branch cannot change what it is allowed to do.
+on:
+  workflow_run:
+    workflows: [Check and deploy]
+    types: [completed]
+    branches: ["claude/research-*"]
+
+permissions: {}
+
+concurrency: { group: publish-research, cancel-in-progress: false }
+
+jobs:
+  publish:
+    # Never a pull request, and never a branch of someone else's copy of the repository.
+    if: >-
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, actions: write }
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      CHECKS: ${{ github.event.workflow_run.conclusion }}
+      DEFAULT: ${{ github.event.repository.default_branch }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "${{ github.event.repository.default_branch }}", fetch-depth: 0 }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked --no-dev
+        working-directory: backend
+      - name: Merge what may be published
+        run: .github/scripts/publish-research.sh
+      - name: Test and deploy the site
+        if: env.OUTCOME == 'published'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/site.yml/dispatches" -f ref="$DEFAULT"
+      # The monitoring owns the run log, so it is the one to write this run in it.
+      - name: Hand the run's record to the monitoring
+        if: always() && env.OUTCOME != ''
+        run: |
+          cd backend
+          record=$(uv run --no-sync python -m ntintel.research outcome "$RUNNER_TEMP/run.json" "$OUTCOME" "$REASON")
+          jq -n --arg ref "$DEFAULT" --arg run "$record" '{ref: $ref, inputs: {research_run: $run}}' |
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/monitor.yml/dispatches" --input -
+      - name: Remove the branch once its data is published
+        if: env.OUTCOME == 'published' || env.OUTCOME == 'unchanged'
+        run: git push --quiet origin --delete "$BRANCH"
+      - name: Show a refusal as a failure
+        if: env.OUTCOME == 'refused'
+        run: |
+          echo "::error::$REASON"
+          exit 1

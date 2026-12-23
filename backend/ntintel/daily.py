@@ -90,9 +90,16 @@ class Changes(Model):
     items: list[Change] = []  # newest first
 
 
+class ReportChange(Model):
+    field: str
+    before: str | None
+    after: str | None
+
+
 class ReportItem(Model):
     title: Text
     url: str
+    change: ReportChange | None = None  # what changed, in ids for the site to put into words
     supplier: str | None = None
     product: str | None = None
     opportunity: str | None = None
@@ -304,13 +311,15 @@ def build_report(
     sections: dict[Section, list[ReportItem]] = {name: [] for name in SECTIONS}
     by_id = {o.id: o for o in ranked.items}
 
-    def add(section: Section, change: Change, en: str = "", he: str = "") -> None:
+    def add(section: Section, change: Change) -> None:
         item = by_id.get(change.ref)
-        title = _with_price(change.title, item) if item and not en else change.title
         sections[section].append(
             ReportItem(
-                title=Text(en=title.en + en, he=title.he + (he or en)),
+                title=_with_price(change.title, item) if item else change.title,
                 url=change.url,
+                change=None
+                if change.field == "added"
+                else ReportChange(field=change.field, before=change.before, after=change.after),
                 supplier=change.supplier,
                 product=change.product,
                 opportunity=change.ref if item else None,
@@ -321,7 +330,6 @@ def build_report(
     for change in changes:
         if change.at <= since or change.field == "removed":
             continue
-        moved = f": {change.before or '-'} → {change.after or '-'}"
         item = by_id.get(change.ref)
         match change.record, change.field:
             case "supplier", "added":
@@ -330,19 +338,15 @@ def build_report(
                 if change.after in ("verified_supplier", "trusted_candidate"):
                     add("verified_suppliers", change)
                 else:
-                    add("policies", change, moved)
+                    add("policies", change)
             case "supplier", "credibility":
-                add("credibility", change, moved)
+                add("credibility", change)
                 if change.after and int(change.after) >= minimum > int(change.before or 0):
                     add("verified_suppliers", change)
             case "supplier", "israel":
-                add(
-                    "israel" if change.after == "confirmed" else "policies",
-                    change,
-                    *(() if change.after == "confirmed" else (moved,)),
-                )
+                add("israel" if change.after == "confirmed" else "policies", change)
             case "supplier", ("paypal" | "payments"):
-                add("policies", change, moved)
+                add("policies", change)
             case "product", "added":
                 add("products", change)
             case "opportunity", "added":
@@ -356,7 +360,7 @@ def build_report(
             case "opportunity", "tier" if change.after == "expired":
                 add("expired", change)
             case "opportunity", "price" if item and _fell(change):
-                add("price_drops", change, moved)
+                add("price_drops", change)
             case _:
                 pass
 

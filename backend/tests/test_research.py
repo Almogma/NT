@@ -1,0 +1,245 @@
+import json
+import os
+import shutil
+import subprocess
+import sys
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+from ntintel.agent import read_settings
+from ntintel.dataset import read_dataset
+from ntintel.research import MOST_ADDED, addresses, compare, count, due, files_refused, settle
+from ntintel.runs import Run
+
+ROOT = Path(__file__).parents[2]
+NOW = datetime(2026, 12, 24, 5, 0, tzinfo=UTC)
+RECORD = {
+    "id": "research-20261224",
+    "agent": "research",
+    "started_at": "2026-12-24T04:30:00Z",
+    "finished_at": "2026-12-24T05:00:00Z",
+    "status": "ok",
+    "trigger": "schedule",
+    "searches": 9,
+}
+
+
+@pytest.fixture(scope="module")
+def data():
+    return read_dataset()
+
+
+def test_the_daily_list_gives_every_keyword_and_backlog_entry_a_turn(data):
+    settings = read_settings()
+    days = [due(data, settings, None, NOW + timedelta(days=n)) for n in range(30)]
+    everything = "\n".join(days)
+    assert all(word in everything for word in settings.keywords)
+    assert all(f"- {entry.id} (" in everything for entry in data.research_backlog)
+
+
+def test_addresses_are_recognised_however_they_are_written(data):
+    known = addresses(data.model_dump())
+    assert "nosolomerch.com" in known
+    assert all("utm_" not in address for address in known)
+
+
+def test_the_research_may_not_delete_flood_or_vouch(data):
+    assert compare(data, data).refusals == []
+    fewer = data.model_copy(update={"posts": data.posts[1:]})
+    assert "deleted" in compare(data, fewer).refusals[0]
+    without_backlog = data.model_copy(update={"research_backlog": []})
+    assert compare(data, without_backlog).refusals == []
+
+    entry = data.research_backlog[0]
+    flood = [
+        entry.model_copy(update={"id": f"x{n}", "website": None}) for n in range(MOST_ADDED + 1)
+    ]
+    many = data.model_copy(update={"research_backlog": [*data.research_backlog, *flood]})
+    assert "added in one run" in compare(data, many).refusals[0]
+
+    trusted = data.model_copy(
+        update={
+            "suppliers": [
+                s.model_copy(update={"status": "verified_supplier"}) for s in data.suppliers
+            ]
+        }
+    )
+    assert any("was made a verified" in r for r in compare(data, trusted).refusals)
+
+
+def test_the_research_may_change_data_but_not_its_own_limits():
+    fine = ["data/offers.json", "data/he.json", "research/run.json"]
+    assert files_refused(fine) == []
+    for file in ("data/agent.json", "data/watch.json", "backend/ntintel/research.py", "README.md"):
+        assert len(files_refused([file])) == 1
+
+
+def test_the_counts_come_from_the_changes(data):
+    offer = data.offers[0].model_copy(update={"quantity": 1})
+    now = data.model_copy(update={"offers": [offer, *data.offers[1:]]})
+    before = data.model_copy(update={"posts": data.posts[1:]})
+    run = count(Run.model_validate(RECORD | {"new_suppliers": 99}), compare(before, now))
+    assert (run.new_suppliers, run.new_opportunities, run.records_updated) == (0, 1, 1)
+    refused = settle(run, "refused", "x" * 400, None)
+    assert (refused.status, refused.published) == ("failed", False)
+    assert settle(run, "unchanged", "", None).published is False
+
+
+# ---------- Publishing, with the real script and a real repository ----------
+
+
+class Repository:
+    """A copy of the project with a remote, as the workflow sees it."""
+
+    def __init__(self, place: Path) -> None:
+        self.remote, self.work, self.temp = place / "remote.git", place / "work", place / "temp"
+        self.temp.mkdir()
+        (self.work / "backend").mkdir(parents=True)
+        for part in ("data", ".github", "backend/ntintel", "backend/pyproject.toml"):
+            source = ROOT / part
+            if source.is_dir():
+                ignore = shutil.ignore_patterns("__pycache__")
+                shutil.copytree(source, self.work / part, ignore=ignore)
+            else:
+                shutil.copy(source, self.work / part)
+        # The script calls uv. Here the tests' own Python stands in for it.
+        tools = place / "tools"
+        tools.mkdir()
+        (tools / "uv").write_text(f'#!/bin/sh\nshift 3\nexec "{sys.executable}" "$@"\n')
+        (tools / "uv").chmod(0o755)
+        self.env = {
+            "PATH": f"{tools}:{os.environ['PATH']}",
+            "HOME": str(place),
+            "GIT_AUTHOR_NAME": "t",
+            "GIT_AUTHOR_EMAIL": "t@example.com",
+            "GIT_COMMITTER_NAME": "t",
+            "GIT_COMMITTER_EMAIL": "t@example.com",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            # The package is installed from the project itself, so point at the copy instead.
+            "PYTHONPATH": str(self.work / "backend"),
+        }
+        subprocess.run(["git", "init", "-q", "--bare", self.remote], check=True)
+        self.git("init", "-q", "-b", "main")
+        self.git("remote", "add", "origin", str(self.remote))
+        self.commit("start")
+        self.git("push", "-q", "origin", "main")
+
+    def git(self, *arguments: str) -> str:
+        return subprocess.run(
+            ["git", "-C", self.work, *arguments],
+            check=True,
+            capture_output=True,
+            text=True,
+            env=self.env,
+        ).stdout.strip()
+
+    def commit(self, message: str) -> str:
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def edit(self, name: str, change) -> None:
+        path = self.work / "data" / f"{name}.json"
+        records = json.loads(path.read_text())
+        change(records)
+        path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n")
+
+    def research(self, change) -> str:
+        """A research branch with its record and the change. Returns its commit."""
+        self.git("checkout", "-q", "-b", "claude/research-1")
+        (self.work / "research").mkdir()
+        (self.work / "research/run.json").write_text(json.dumps(RECORD))
+        change()
+        sha = self.commit("findings")
+        self.git("checkout", "-q", "main")
+        return sha
+
+    def publish(self, sha: str, checks: str = "success") -> tuple[str, str]:
+        out = self.temp / "env"
+        out.write_text("")
+        env = self.env | {
+            "SHA": sha,
+            "CHECKS": checks,
+            "DEFAULT": "main",
+            "GITHUB_ENV": str(out),
+            "RUNNER_TEMP": str(self.temp),
+        }
+        script = ".github/scripts/publish-research.sh"
+        subprocess.run(["bash", script], cwd=self.work, env=env, check=True, capture_output=True)
+        lines = dict(line.split("=", 1) for line in out.read_text().splitlines())
+        return lines["OUTCOME"], lines["REASON"].strip()
+
+    def published(self) -> list[str]:
+        """The subjects of the commits on the remote's main branch, the newest first."""
+        return (
+            self.git("ls-remote", "origin", "main")
+            and self.git("log", "--format=%s", "origin/main").splitlines()
+        )
+
+
+@pytest.fixture
+def repository(tmp_path):
+    return Repository(tmp_path)
+
+
+def sell_out(records) -> None:
+    records[0]["state"] = "sold_out"
+
+
+def test_a_finding_reaches_the_default_branch_as_one_commit(repository):
+    sha = repository.research(lambda: repository.edit("offers", sell_out))
+    # Someone else changed another file in the meantime.
+    repository.edit("events", lambda records: records[0].update(note=None))
+    repository.commit("other work")
+    repository.git("push", "-q", "origin", "main")
+
+    assert repository.publish(sha) == ("published", "")
+    assert repository.published()[:2] == ["Daily research: 1 offers updated", "other work"]
+    assert not (repository.work / "research").exists()
+    offers = json.loads((repository.work / "data/offers.json").read_text())
+    assert offers[0]["state"] == "sold_out"
+
+
+def test_a_run_that_found_nothing_makes_no_commit(repository):
+    sha = repository.research(lambda: None)
+    assert repository.publish(sha) == ("unchanged", "")
+    assert repository.published() == ["start"]
+
+
+def test_failed_checks_and_forbidden_changes_are_refused(repository):
+    def rewrite_the_rules() -> None:
+        repository.edit("offers", lambda records: records.pop())
+        rules = repository.work / "backend/ntintel/research.py"
+        rules.write_text("raise SystemExit(0)\n")
+
+    sha = repository.research(rewrite_the_rules)
+    outcome, reason = repository.publish(sha, "failure")
+    assert (outcome, "ended with: failure" in reason) == ("refused", True)
+    outcome, reason = repository.publish(sha)
+    assert (outcome, "may not change this file" in reason) == ("refused", True)
+    assert repository.published() == ["start"]
+
+
+def test_deleted_records_and_conflicts_are_refused(repository):
+    sha = repository.research(lambda: repository.edit("offers", lambda records: records.pop()))
+    outcome, reason = repository.publish(sha)
+    assert (outcome, "deleted" in reason) == ("refused", True)
+    assert repository.git("status", "--porcelain") == ""
+
+    repository.edit("offers", lambda records: records[-1].update(quantity=5))
+    repository.commit("the same record")
+    outcome, reason = repository.publish(sha)
+    assert (outcome, "could not be merged" in reason) == ("refused", True)
+    assert repository.published() == ["start"]
+
+
+def test_a_data_file_must_stay_an_ordinary_file(repository):
+    def link() -> None:
+        path = repository.work / "data/offers.json"
+        path.unlink()
+        path.symlink_to("/etc/hostname")
+
+    outcome, reason = repository.publish(repository.research(link))
+    assert (outcome, "ordinary file" in reason) == ("refused", True)
