@@ -1119,7 +1119,12 @@ def main() -> int:
         run.run()
         ratings = credibility_ratings(data, run.now)
         record = review(run, files, settings, ratings, report_now=env.get("REPORT_NOW") == "true")
-        files.sites = sites.update(files.sites, data, files.trust, sites.Outside(client), run.now)
+        try:
+            outside = sites.Outside(client)
+            files.sites = sites.update(files.sites, data, files.trust, outside, run.now)
+        except Exception:  # the pages were read already, and that must not be lost
+            log.exception("the store websites were not checked")
+            problems.append("The store websites were not checked in this pass.")
         files.runs.add(record.model_copy(update=run_log.identity(env)))
         files.runs.describe(settings, datetime.now(UTC))
         test = os.environ.get("TEST_NOTIFICATION") == "true"
