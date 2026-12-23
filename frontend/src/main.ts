@@ -5,6 +5,7 @@ import "@fontsource-variable/rubik";
 import "./style.css";
 import { isDark, mountActions, otherLang, setTheme, switchLang } from "./actions";
 import { record, sinceLastVisit } from "./activity";
+import { finds } from "./finds";
 import { html } from "./html";
 import { applyLang, LANGS, pick, t } from "./i18n";
 import { icon } from "./icons";
@@ -13,7 +14,7 @@ import { CURRENCIES, rates, refreshRates } from "./money";
 import { displayCurrency } from "./offers";
 import { ON_BAR, pageAt, pages } from "./pages";
 import { mountPalette, openPalette } from "./palette";
-import { save } from "./store";
+import { load, save } from "./store";
 import { options, params, path, rerender, toast } from "./view";
 
 function shell(): void {
@@ -79,6 +80,16 @@ function shell(): void {
   mountPalette();
 }
 
+/** Lists and finds are worked on from several pages. Their code loads when first needed. */
+document.addEventListener("click", async (event) => {
+  const button = (event.target as Element).closest<HTMLElement>("[data-save-list],[data-find]");
+  if (!button) return;
+  if (button.dataset.find) {
+    const { editFind } = await import("./findform");
+    editFind(finds.find((f) => f.id === button.dataset.find)!);
+  } else (await import("./listform")).saveList(pageAt(path()).path, button.closest("form")!);
+});
+
 let shown = "";
 let turn = 0;
 async function render(): Promise<void> {
@@ -95,6 +106,7 @@ async function render(): Promise<void> {
     root.innerHTML = String(view.render(params()));
     main.replaceChildren(root);
     view.mount?.(root);
+    if (load("lists", []).length) void import("./lists").then((m) => mine === turn && m.markSeen(page.path, params()));
   } catch (error) {
     if (mine !== turn) return;
     console.error(error);
@@ -136,7 +148,11 @@ mountActions();
 setTheme((document.documentElement.dataset.theme as "dark" | "light" | undefined) ?? null);
 void render();
 
-window.addEventListener("hashchange", () => void render());
+window.addEventListener("hashchange", (event) => {
+  // The back button closes a form that is open over the page. A redraw of the same page has no old address.
+  if (event.oldURL) document.querySelector<HTMLDialogElement>("#sheet[open]")?.close();
+  void render();
+});
 window.addEventListener("nt:language", () => {
   shell();
   void render();

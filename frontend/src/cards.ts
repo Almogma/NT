@@ -7,6 +7,7 @@ import { html, type Html } from "./html";
 import { own, t, term, tn, tr } from "./i18n";
 import { icon } from "./icons";
 import { age, countryName, flag, kindInText, kindName, language, seal, state, supplierStatus } from "./labels";
+import { followsOffer } from "./mine";
 import { formatAbout, formatMoney, formatPrice } from "./money";
 import { displayCurrency, isOpen, offerKey, type Lead } from "./offers";
 import { bestPremium, known, offerPremium, officialPrice, premiumBadge, premiumDetails } from "./premiums";
@@ -26,7 +27,7 @@ export function leadCard({ offer: o, product, supplier, converted, perBox }: Lea
     <div class="lead-main">
       <p class="lead-title">${outside(o.url, offerTitle(product, o.unit), "lead-name")} ${language(product.language)}</p>
       <p class="lead-shop">${flag(supplier.country)} <a href="#/suppliers?id=${supplier.id}">${supplier.name}</a><span class="muted">${place(supplier)}</span></p>
-      <p class="tags">${state(o.state)}${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}${age(o.checked_at)}</p>
+      <p class="tags">${state(o.state)}${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}${age(o.checked_at)}${followsOffer(o, supplier.country) && html`<span class="tag strong">${icon("star")}${t("offer.followed")}</span>`}</p>
       ${known(measured) && premiumDetails(measured)}
       ${o.note && html`<p class="note">${tr(o.note)}</p>`}
       ${supplier.risks[0] && html`<p class="warn">${icon("question")}<span>${own(supplier.risks[0])}</span></p>`}

@@ -119,6 +119,7 @@ kbd { font: 600 0.8rem/1 var(--text); padding: 4px 7px; border: 1px solid var(--
 .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; align-items: start; }
 .fields small { display: block; color: var(--ink-3); margin-top: 4px; }
 .stack { display: grid; gap: 14px; }
+textarea:placeholder-shown { direction: inherit; unicode-bidi: normal; }
 .inline { display: flex; align-items: center; gap: 10px; }
 .inline select { width: auto; margin: 0; }
 
@@ -133,7 +134,7 @@ kbd { font: 600 0.8rem/1 var(--text); padding: 4px 7px; border: 1px solid var(--
 .nav-group h2 { font: 600 0.82rem var(--text); color: var(--ink-3); padding: 0 10px 4px; }
 .nav { display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 12px; color: var(--ink-2); text-decoration: none; font-weight: 550; transition: background 0.2s var(--ease); }
 .nav:hover { background: var(--raised); color: var(--ink); }
-.kanji { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 9px; background: var(--raised); color: var(--ink-3); font: 400 0.98rem "Dela Gothic One", sans-serif; }
+.kanji { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 9px; background: var(--raised); color: var(--ink-3); font: 600 1.05rem "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", "Dela Gothic One", sans-serif; }
 .nav[aria-current] { background: var(--accent-soft); color: var(--ink); }
 [aria-current] > .kanji { background: var(--accent); color: var(--accent-ink); }
 .page { display: flex; flex-direction: column; min-width: 0; }
@@ -490,6 +491,22 @@ summary { cursor: pointer; font-weight: 600; color: var(--ink-2); padding: 4px 0
 .scenarios li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
 .scenarios li > div { flex: 1 1 180px; display: grid; gap: 2px; justify-items: start; }
 
+/* Lists */
+.lists { display: grid; }
+.list-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.list-row:first-child { border: 0; }
+.list-row > a { flex: 1; min-width: 0; color: var(--ink); text-decoration: none; }
+.list-row > a:hover b { text-decoration: underline; }
+.list-row small { display: block; color: var(--ink-3); }
+.list-tools { display: flex; gap: 6px; }
+.home-edit { display: flex; justify-content: center; }
+.more-filters { flex-basis: 100%; }
+.more-filters > summary { width: fit-content; min-height: 36px; font-weight: 600; cursor: pointer; }
+.more-filters > div { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; padding-top: 8px; }
+.payments { display: grid; gap: 10px; }
+.payments li { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 10px; align-items: end; }
+.payments .check { margin: 0; min-height: 44px; }
+
 /* Deals */
 .board { display: grid; grid-auto-flow: column; grid-auto-columns: 262px; gap: 12px; overflow-x: auto; padding-bottom: 14px; }
 .lane { padding: 12px; border-radius: 16px; background: var(--raised); }
@@ -577,7 +594,10 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
   .change time { grid-column: 2; }
   .filters { display: grid; grid-template-columns: 1fr 1fr; }
   .filters label { min-width: 0; max-width: none !important; }
-  .filters .grow, .filters .toggle { grid-column: 1 / -1; }
+  .filters .grow, .filters .toggle, .more-filters { grid-column: 1 / -1; }
+  .more-filters > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .filters [data-save-list] { grid-column: 1 / -1; }
+  .payments li { grid-template-columns: 1fr 1fr; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
   .toggle span { width: 100%; }
   .rules .toggle span { width: auto; }
   .filters output { margin: 0; }

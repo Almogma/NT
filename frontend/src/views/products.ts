@@ -5,12 +5,14 @@ import { formatDate, formatMonth, formatRange, relativeDays, today } from "../da
 import { html, type Html } from "../html";
 import { pick, t, tn, tr } from "../i18n";
 import { icon } from "../icons";
+import { live } from "../live";
+import { historyOf } from "./history";
 import { countOf, countryName, flag, kindName, language, languageName, seal } from "../labels";
 import { formatAbout } from "../money";
 import { byPrice, displayCurrency, toLead } from "../offers";
 import { officialPrice, officialTable } from "../premiums";
-import { posts } from "../social";
-import { empty, followButton, header, link, outside, section, select, sourceLink, tabs, type View } from "../view";
+import { allPosts } from "../finds";
+import { empty, followButton, header, link, outside, saveListButton, section, select, sourceLink, tabs, type View } from "../view";
 
 /** The same product in the other language shares an id apart from its ending. */
 const family = (p: Product): string => p.id.replace(/-(en|ja)$/, "");
@@ -50,7 +52,7 @@ function detail(p: Product, params: URLSearchParams): Html {
   const leads = offers.filter((o) => o.product === p.id).map((o) => toLead(o)).toSorted(byPrice);
   const boxes = leads.map((l) => l.perBox).filter((x) => x !== null);
   const countries = [...new Set(leads.map((l) => l.supplier.country).filter((c) => c !== null))];
-  const about = posts.filter((post) => post.products.includes(p.id));
+  const about = allPosts().filter((post) => post.products.includes(p.id));
   const dates = events.filter((e) => e.language === p.language && e.start === p.release_date);
   const other = edition(p, p.language === "en" ? "ja" : "en");
   const missing = p.language === "en" ? "ja" : "en";
@@ -91,8 +93,9 @@ function detail(p: Product, params: URLSearchParams): Html {
     </article>
     ${section(t("msrp.official.title"), officialTable([p]), { text: t("msrp.tab"), hash: `#/prices?tab=msrp&product=${p.id}` })}
     ${section(t("product.listings.title"), leads.length ? html`<ul class="leads">${leads.map((l) => leadCard(l))}</ul>` : html`<p class="quiet">${t("product.nolistings")}</p>`, leads.length ? { text: t("nav.prices"), hash: `#/prices?product=${p.id}` } : null)}
+    ${live.history.some((h) => h.product === p.id) && section(t("supplier.history"), historyOf((h) => h.product === p.id))}
     ${section(t("product.editions"), html`${!other && html`<p class="quiet">${t("product.edition.none", { language: languageName(missing) })}</p>`}${compareTable([edition(p, "en"), edition(p, "ja")])}`)}
-    ${about.length > 0 && section(t("product.posts"), html`<ul class="claims">${about.map((post) => html`<li>${pick(post.summary)} ${sourceLink(post)}</li>`)}</ul>`)}
+    ${about.length > 0 && section(t("product.posts"), html`<ul class="claims">${about.map((post) => html`<li>${pick(post.summary)} ${post.url && sourceLink(post)}</li>`)}</ul>`)}
     ${dates.length > 0 && section(t("product.dates"), html`<ul class="claims">${dates.map((e) => html`<li>${tr(e.title)}, ${formatRange(e.start, e.end)} ${sourceLink(e.source)}</li>`)}</ul>`)}
     ${section(t("product.sources"), html`<ul class="claims">${p.sources.map((s) => html`<li>${sourceLink(s)}</li>`)}</ul>`)}
   `;
@@ -111,6 +114,13 @@ function timeline(shown: Product[]): Html {
   })}</ol>`;
 }
 
+export function matchProducts(params: URLSearchParams): Product[] {
+  const [lang, kind, view] = ["language", "kind", "view"].map((k) => params.get(k));
+  return products.filter(
+    (p) => (!lang || p.language === lang) && (!kind || p.kind === kind) && (view !== "upcoming" || (p.release_date !== null && p.release_date >= today())),
+  );
+}
+
 export const productsView: View = {
   render(params) {
     const id = params.get("id");
@@ -119,11 +129,8 @@ export const productsView: View = {
       return product ? detail(product, params) : empty(t("products.missing"), { text: t("nav.products"), hash: "#/products" });
     }
     const mode = params.get("view") ?? "";
-    const lang = params.get("language") ?? "";
     const kind = params.get("kind") ?? "";
-    const shown = products.filter(
-      (p) => (!lang || p.language === lang) && (!kind || p.kind === kind) && (mode !== "upcoming" || (p.release_date !== null && p.release_date >= today())),
-    );
+    const shown = matchProducts(params);
     const kinds = [...new Set(products.map((p) => p.kind))];
     const families = [...new Set(products.filter((p) => !kind || p.kind === kind).map(family))];
     const tab = (value: string, text: string) => ({ text, hash: link("products", params, { view: value }), on: mode === value });
@@ -135,6 +142,7 @@ export const productsView: View = {
         ${mode !== "compare" && select(t("filter.language"), "language", [["", t("filter.all")], ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
         ${select(t("filter.type"), "kind", [["", t("filter.all")], ...kinds.map((k): [string, string] => [k, kindName(k)])], params)}
         <output>${t("filter.count", { n: mode === "compare" ? families.length : shown.length, total: mode === "compare" ? new Set(products.map(family)).size : products.length })}</output>
+        ${saveListButton()}
       </form>
       ${mode === "compare"
         ? html`<p class="muted">${t("products.compare.lead")}</p>${families.map((f) => {

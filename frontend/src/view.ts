@@ -74,6 +74,9 @@ export function followButton(kind: Followed, id: string, name: string, small = f
   return html`<button type="button" class="follow ${small && "icon-only"}" data-follow="${kind}:${id}" aria-pressed="${String(on)}" aria-label="${t("do.follow.name", { name })}" title="${t("do.follow.name", { name })}">${icon("star")}${!small && html`<span>${t(on ? "do.following" : "do.follow")}</span>`}</button>`;
 }
 
+/** Saves the page with its filters as a named list. The click is handled in main.ts. */
+export const saveListButton = (): Html => html`<button type="button" data-save-list>${icon("star")}${t("lists.save")}</button>`;
+
 export function toast(message: string, action?: { label: string; run: () => void }): void {
   const region = document.querySelector("#toasts")!;
   const item = document.createElement("div");
@@ -94,9 +97,10 @@ export function toast(message: string, action?: { label: string; run: () => void
 }
 
 /** Says so when the browser refused to keep something. */
-export function kept(stored: boolean, message?: Key): void {
+export function kept(stored: boolean, message?: Key): boolean {
   if (!stored) toast(t("storage.blocked"));
   else if (message) toast(t(message));
+  return stored;
 }
 
 export function download(name: string, type: string, content: string): void {

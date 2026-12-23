@@ -7,6 +7,12 @@
 - Command Center shows the next step and what changed since the last visit
 - New pages: Pre-order Hunter, world map, deals and allocations, watchlist, notifications, settings
 - Inquiry drafts in English and Japanese. Nothing is sent by the site
+- Named lists: any filtered page saved under a name, with a count and what is new since it was last opened, eight ready-made ones, and an alert rule from each
+- Posts found in closed groups can be added by hand or shared from a phone. Price, product and link are read from the text, and the item is marked as added by the user
+- Payment plans and expected delivery dates for deals, shown in the calendar and the Command Center
+- More filters in the feed (platform, country, product, reliability, date, still open), the map (eight layers) and the Pre-order Hunter (highest price, only what is followed)
+- Store pages show the user's own deals with the store and its price history
+- Blocks of the Command Center can be switched off
 - Calculator compares shipping offers, plans a deposit and saves scenarios
 - Backup and restore of everything kept in the browser
 - Official price records for every product and region, with Bandai's page as evidence, and the premium of each asking price over them

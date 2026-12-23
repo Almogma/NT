@@ -50,7 +50,7 @@ export function premiumDetails(p: Result): Html {
   if (!known(p)) return html`<p class="fine">${t(`msrp.reason.${p.reason}`)}</p>`;
   const r = p.reference;
   const abroad = r.currency !== p.msrp.currency;
-  return html`<details class="premium-details"><summary>${t("msrp.official")}: ${formatPrice(r)}</summary>
+  return html`<details class="premium-details"><summary>${t(r.basis === "calculated" ? "msrp.official.calculated" : "msrp.official")}: ${formatPrice(r)}</summary>
     <dl class="facts">
       ${abroad && html`<div><dt>${t("hunter.converted", { currency: p.msrp.currency })}</dt><dd>${formatAbout(p.msrp.amount, p.msrp.currency)}</dd></div>`}
       <div><dt>${t("msrp.difference")}</dt><dd>${signed(p.difference.offer.amount, p.difference.offer.currency)}${abroad && ` (${signed(p.difference.msrp.amount, p.difference.msrp.currency)})`}</dd></div>

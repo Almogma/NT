@@ -1,16 +1,19 @@
 import { leadCard, place, supplierHead } from "../cards";
 import { forwarders, offers, supplierById, suppliers, type Claim, type Supplier } from "../data";
-import { formatStamp } from "../dates";
+import { ago, formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { list, own, pick, t, term } from "../i18n";
 import { icon, platformIcon } from "../icons";
 import { countryName, countryWords, flag, kindName, language, supplierStatusName, yesNo } from "../labels";
-import { formatAbout, formatPrice } from "../money";
+import { formatAbout, formatMoney, formatPrice } from "../money";
+import { live } from "../live";
+import { balance, deals } from "../mine";
 import { bookmarks, load, save } from "../store";
+import { historyOf } from "./history";
 import { byPrice, displayCurrency, toLead } from "../offers";
 import { channels, posts } from "../social";
 import { offerPremium, premiumBadge } from "../premiums";
-import { download, empty, followButton, header, kept, link, outside, params as current, section, select, sourceLink, toCsv, type View } from "../view";
+import { download, empty, followButton, header, kept, link, outside, params as current, saveListButton, section, select, sourceLink, toCsv, type View } from "../view";
 
 const STATUS_ORDER = ["verified_supplier", "trusted_candidate", "needs_verification", "high_risk", "blacklisted"];
 
@@ -25,7 +28,7 @@ export function cheapestBox(s: Supplier): number | null {
   return boxes.length ? Math.min(...boxes) : null;
 }
 
-function filterSuppliers(params: URLSearchParams): Supplier[] {
+export function filterSuppliers(params: URLSearchParams): Supplier[] {
   const words = (params.get("q") ?? "").toLowerCase().split(/\s+/).filter(Boolean);
   const [country, kind, only, pay, edition, sort] = ["country", "kind", "only", "pay", "edition", "sort"].map((k) => params.get(k));
   return suppliers
@@ -104,6 +107,19 @@ function contactValue(channel: string, value: string): Html {
   return html`<bdi dir="ltr">${value}</bdi>`;
 }
 
+/** Every deal with this store: where it stands, what is owed and what was last said. */
+function relation(s: Supplier): Html | null {
+  const mine = deals.filter((d) => d.supplier === s.id);
+  if (!mine.length) return null;
+  return section(t("supplier.relation"), html`<ul class="claims">${mine.map((d) => {
+    const { due } = balance(d);
+    const last = d.log.at(-1);
+    return html`<li><a href="#/crm?id=${d.id}"><b>${t(`stage.${d.stage}`)}</b></a> <span class="muted">${formatDate(d.createdAt.slice(0, 10))}</span>
+      ${due !== null && due > 0 && html`<span class="tag">${t("crm.due")} ${formatMoney(due, d.currency)}</span>`}
+      ${last && html`<p class="muted" dir="auto">${t("supplier.relation.last", { when: ago(last.at), text: last.text })}</p>`}</li>`;
+  })}</ul>`, { text: t("nav.crm"), hash: "#/crm" });
+}
+
 function profile(s: Supplier): Html {
   const leads = offers.filter((o) => o.supplier === s.id).map((o) => toLead(o)).toSorted(byPrice);
   const ship = s.shipping;
@@ -140,7 +156,9 @@ function profile(s: Supplier): Html {
       </dl>
     </article>
     ${s.risks.length > 0 && section(t("supplier.risks"), html`<ul class="claims risks">${s.risks.map((r) => html`<li>${own(r)} ${sourceLink(r)}</li>`)}</ul>`)}
+    ${relation(s)}
     ${leads.length > 0 && section(t("supplier.listings"), html`<ul class="leads">${leads.map((l) => leadCard(l))}</ul>`)}
+    ${live.history.some((h) => h.supplier === s.id) && section(t("supplier.history"), historyOf((h) => h.supplier === s.id))}
     <div class="split even">
       <div>
         ${section(t("supplier.known"), claimList(s.claims))}
@@ -229,6 +247,7 @@ export const suppliersView: View = {
         ${select(t("suppliers.edition"), "edition", [all, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
         ${select(t("filter.sort"), "sort", [["", t("suppliers.sort.status")], ["price", t("suppliers.sort.price")], ["country", t("suppliers.sort.country")], ["name", t("suppliers.sort.name")]], params)}
         <output>${t("filter.count", { n: shown.length, total: suppliers.length })}</output>
+        ${saveListButton()}
         <button type="button" data-export>${t("do.export")}</button>
       </form>
       ${picked.length > 0 && compareTable(picked.map((x) => supplierById.get(x)!), params)}
