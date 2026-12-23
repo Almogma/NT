@@ -39,7 +39,7 @@ from ntintel.hot import (
     tier_change,
 )
 from ntintel.items import money
-from ntintel.msrp import estimated_price, official_price, premium
+from ntintel.msrp import estimated_premium, estimated_price, official_price, premium
 
 Tier = Literal[
     "super_hot",
@@ -482,7 +482,7 @@ class Ranking:
         """Measure against the owner's reference, for as long as Bandai has published no price."""
         if item.prices.msrp:
             return
-        found = estimated_price(self.data, item.product, item.unit, item.country)
+        found = estimated_price(self.data, item.product, item.unit)
         if found is None:
             return
         item.prices.estimate = Official(
@@ -491,12 +491,10 @@ class Ranking:
             kind="estimate",
             url=found.url,
         )
-        price = shekels(item.price_minor, item.currency, self.rates)
-        base = shekels(found.price.minor, found.price.currency, self.rates)
-        if item.currency == found.price.currency and item.price_minor:
-            price, base = float(item.price_minor), float(found.price.minor)
-        if price and base:
-            item.prices.estimate_premium = round((price / base - 1) * 100, 1)
+        above = estimated_premium(
+            self.data, item.product, item.unit, item.price_minor, item.currency, self.rates
+        )
+        item.prices.estimate_premium = None if above is None else round(above, 1)
 
     def _remember(self, item: Opportunity) -> None:
         """What this listing cost before. Another currency is another price, not a change."""

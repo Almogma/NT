@@ -9,7 +9,6 @@ from ntintel import alerts, opportunities
 from ntintel.agent import Thresholds
 from ntintel.dataset import Money, read_dataset
 from ntintel.hot import WAREHOUSE
-from ntintel.msrp import Reference
 from ntintel.opportunities import Opportunities, Ranking, Rating
 
 SURE = {"nosolomerch": Rating(92, "excellent", identity=1.0, researched=True)}
@@ -32,13 +31,13 @@ def ship(data, status: str, **fields):
     return shop(data, shipping=supplier.shipping.model_copy(update=about), **fields)
 
 
-def official(data, amount: float | None):
+def official(data, amount: float | None, **update):
     """Bandai publishes prices by the pack. Here it does so for the box."""
     [pack] = [r for r in data.msrp if (r.product, r.region) == ("nt-01-en", "global")]
     price = Money(amount=amount, currency="EUR") if amount else None
     others = [r for r in data.msrp if r is not pack]
     box = pack.model_copy(update={"unit": "booster_box", "price": price})
-    return data.model_copy(update={"msrp": [*others, box]})
+    return data.model_copy(update={"msrp": [*others, box], **update})
 
 
 def reviewed(data, rating: float = 4.8, count: int = 300):
@@ -94,7 +93,7 @@ BREAKS = {
     "not_orderable": lambda d: (edit_offer(d, state="announced"), {}, "interesting"),
     "state_unknown": lambda d: (edit_offer(d, state="unknown"), {}, "check"),
     "no_price": lambda d: (edit_offer(d, price=None), {}, "interesting"),
-    "no_msrp": lambda d: (official(d, None), {}, "interesting"),
+    "no_msrp": lambda d: (official(d, None, estimates=[]), {}, "interesting"),
     "not_attractive": lambda d: (official(d, 60), {}, "interesting"),
     "israel_no": lambda d: (ship(d, "no"), {}, "interesting"),
     "israel_unconfirmed": lambda d: (ship(d, "international_unconfirmed"), {}, "interesting"),
@@ -137,13 +136,11 @@ def test_a_warehouse_is_never_called_shipping_to_israel(data):
     assert next(c for c in item.checks if c.id == "israel").passed is False
 
 
-def test_an_estimate_can_make_an_offer_hot_but_never_super_hot(data, monkeypatch):
-    estimate = Reference(Money(amount=MSRP, currency="EUR"), "global", False, None)
-    monkeypatch.setattr(opportunities, "estimated_price", lambda *_: estimate)
-    unpriced = official(data, None)
+def test_an_estimate_can_make_an_offer_hot_but_never_super_hot(data):
+    unpriced = official(data, None)  # EUR 70 beside One Piece's launch price and 15%, about $116
     item, _ = rank(unpriced)
     assert (item.tier, item.gates, item.score >= 90) == ("hot", ["msrp_estimated"], True)
-    assert (item.premium, item.prices.estimate_premium) == (None, -30.0)
+    assert (item.premium, item.prices.estimate_premium) == (None, -34.6)
     assert {"below_estimate"} == {i for i in ids(item.reasons) if "msrp" in i or "estim" in i}
     assert "msrp_estimated" in ids(item.limits)
     assert rank(unpriced, limits={"estimate_allows": "super_hot"})[0].tier == "super_hot"

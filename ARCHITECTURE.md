@@ -125,6 +125,14 @@ The PWA patterns (relative paths, network-first page, safe-area spacing, touch s
 - A chart measures each moment against the official price then in force. Asking prices from before the first one are measured against that first price.
 - Old prices are converted at today's rate, so a chart never moves because of the currency.
 
+### The estimate
+
+The owner asked for a stand-in until Bandai publishes a price: what Bandai asked for One Piece Card Game at its launch, plus 15%. The launch prices, their sources and the percentage are in `data/estimates.json`.
+
+- An estimate has its own types and functions (`estimate`, `estimatedPremium`, `estimated_price`, `estimated_premium`). `premium()` never uses one, and it is never stored in `msrp.json`.
+- It ends by itself when Bandai publishes any price for the product.
+- A box or case is worked out from the pack, with Naruto packaging that two sources state. The markup is applied before rounding.
+
 ## Hosting the backend
 
 Decided on 23 December 2026: no server for now, so the monitoring runs locally. For when that changes: continuous polling rules out hosts that sleep. Prices were read in December 2026 and exclude tax; third-party pages are marked.

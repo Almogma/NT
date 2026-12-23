@@ -112,6 +112,32 @@ class MsrpRecord(Model):
     history: list[PastPrice]
 
 
+class ComparedProduct(Model):
+    """Another Bandai game's product at its launch, with the price Bandai asked for it."""
+
+    name: str
+    code: str
+    released_on: date
+    price: Money
+    tax_included: bool | None
+    quote: str = Field(max_length=60)
+    source: Source
+    confirmed_by: list[Source]
+    units: list[Unit]
+    note: str | None
+
+
+class Estimate(Model):
+    """A stand-in until Bandai publishes a price. It is never an official price."""
+
+    id: Slug
+    products: list[Slug] = Field(min_length=1)
+    unit: str
+    region: Region
+    markup_percent: float = Field(ge=0)  # chosen by the owner
+    based_on: ComparedProduct
+
+
 class Contact(Model):
     channel: Literal["email", "phone", "whatsapp", "form", "line", "wechat"]
     value: str
@@ -614,6 +640,7 @@ class Check(Model):
 class Dataset(Model):
     products: list[Product]
     msrp: list[MsrpRecord]
+    estimates: list[Estimate]
     suppliers: list[Supplier]
     offers: list[Offer]
     events: list[Event]
@@ -723,6 +750,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
             problems.append(f"watch {watch.id}: needs https")
 
     problems += _msrp_problems(data)
+    problems += _estimate_problems(data)
     problems += _social_problems(data)
     problems += _credibility_problems(data, now)
     problems += _check_problems(data, now)
@@ -925,6 +953,33 @@ def _msrp_problems(data: Dataset) -> list[str]:
     return problems
 
 
+COMPARED_SITES = {"en.onepiece-cardgame.com", "www.onepiece-cardgame.com", "sec.carddass.com"}
+
+
+def _estimate_problems(data: Dataset) -> list[str]:
+    """An estimate rests on a launch price from Bandai's own pages, one for each product."""
+    problems: list[str] = []
+    products = {p.id: p for p in data.products}
+    named = [p for e in data.estimates for p in e.products]
+    problems += [
+        f"estimates: {p} has two" for p in sorted({p for p in named if named.count(p) > 1})
+    ]
+    for estimate in data.estimates:
+        label = f"estimate {estimate.id}"
+        source = estimate.based_on.source
+        if source.kind != "official_statement" or source.url.host not in COMPARED_SITES:
+            problems.append(f"{label}: needs Bandai's own page as its source")
+        for name in estimate.products:
+            product = products.get(name)
+            if product is None:
+                problems.append(f"{label}: unknown product {name}")
+            elif estimate.unit != product.kind:
+                problems.append(f"{label}: the unit must be the smallest item of {name}")
+            elif (estimate.region == "japan") != (product.language == "ja"):
+                problems.append(f"{label}: the region does not sell the language of {name}")
+    return problems
+
+
 def _social_problems(data: Dataset) -> list[str]:
     problems: list[str] = []
     suppliers = {s.id for s in data.suppliers}
@@ -980,6 +1035,9 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
         *(e for c in data.channels for e in c.evidence),
         *data.posts,
         *(r.source for r in data.msrp),
+        *(e.based_on.source for e in data.estimates),
+        *(s for e in data.estimates for s in e.based_on.confirmed_by),
+        *(s for e in data.estimates for u in e.based_on.units for s in u.sources),
     ]
     for p in data.products:
         found += [
