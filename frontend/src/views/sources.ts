@@ -37,7 +37,7 @@ function health(w: Watch): Html {
 }
 
 const watched = (w: Watch): Html => html`<li>
-  <h3>${outside(w.url, w.name)}</h3>
+  <h3>${outside(w.url, tr(w.name))}</h3>
   ${w.allowed && health(w)}
   <p>${tr(w.terms_note)}</p>
   ${sourceLink({ url: w.terms_url, checked_at: w.terms_checked_at }, t("sources.terms"))}
