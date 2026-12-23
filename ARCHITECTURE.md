@@ -1,30 +1,28 @@
 # Architecture
 
-## Today
+## Two copies of one site
 
 ```
-data/*.json ──build──> website on GitHub Pages ──> browser (saved items stay here)
-     │                                              └──> frankfurter.dev exchange rates
-     └──load──> PostgreSQL (schema ready, not hosted)
+Public:  data/*.json ──build──> GitHub Pages ──> browser
+
+Local:   Bandai, shops ──> worker ──> PostgreSQL <── API and site ──> browser at localhost:8000
+         data/*.json ──────┘
 ```
 
-The site is static. The dataset is compiled into it, so it has no server to fail and nothing private to leak.
+The public site is static. The dataset is compiled into it, so it has no server to fail and nothing private to leak.
 
-## From Phase 2
-
-```
-shops, Bandai, APIs ──> worker ──> PostgreSQL <──> API ──> website (after sign-in)
-                          └──> notifications (Phase 3)
-```
-
-The worker, API and database run together on one small server. The public site stays on GitHub Pages and keeps working when the server is down.
+The local copy runs with Docker Compose. The website looks for an API at its own address; when one answers, it adds the live feed and replaces researched prices with current ones. Moving to a server later means running the same containers there, plus sign-in.
 
 ### How a finding travels
 
-1. A connector fetches a source and stores the raw response in `raw_item`, keyed by content hash. An unchanged page stops here.
-2. Extraction writes candidate facts to `extraction`. Rules run first. A model is used only where the source allows it (`source.ai_allowed`).
-3. Accepted facts become `offer_observation` rows. Observations are only ever added, so price history comes for free.
-4. New or changed offers create an `opportunity`, which alert rules match against.
+1. The worker picks the source whose time has come (`source.next_run_at`), checks robots.txt and fetches the page.
+2. A connector reads facts from it by fixed rules. `product_page` reads price and availability from the page's structured data. `official_page` reads the visible text. A page without the expected data is reported as failing, never guessed.
+3. A new reading goes into `raw_item`. For a shop, that is the price and status only, not the page.
+4. A changed price or status adds an `offer_observation`. Observations are only ever added, so price history comes for free.
+5. A change a buyer would care about becomes an `opportunity`, which is one line in the feed. New lines on a Bandai page are quoted as they stand.
+6. The API tells open pages that a check has finished, and they refresh.
+
+A failing source waits twice as long after each failure, up to a day, and longer if the site asks for it. The worker counts as stopped when a check is ten minutes overdue.
 
 ### Rules the database enforces
 
@@ -32,7 +30,7 @@ The worker, API and database run together on one small server. The public site s
 - A source cannot be enabled until its terms have been reviewed.
 - Money is a whole number of minor units plus a currency, never a float.
 
-The full schema is `backend/migrations/0001_core.sql`.
+The full schema is `backend/migrations/0001_core.sql`, with later changes in `backend/migrations/versions`.
 
 ## Choices
 
@@ -40,9 +38,9 @@ The full schema is `backend/migrations/0001_core.sql`.
 |---|---|---|
 | PostgreSQL | Constraints, JSON and full-text search in one place, and it can schedule the work | SQLite: one writer. Redis: a second service with no need yet |
 | SQLAlchemy 2, Alembic | Typed, standard, versioned schema changes | |
-| FastAPI (Phase 2) | Async, typed, documents itself | Django: its admin and templates would go unused |
+| FastAPI | Async, typed, documents itself | Django: its admin and templates would go unused |
 | One worker process that polls `source.next_run_at` | A few hundred checks an hour do not need a broker | Celery with Redis: two more services to run |
-| Server-sent events (Phase 2) | The feed flows one way and reconnects by itself | WebSockets: two-way, not needed |
+| Server-sent events | The feed flows one way and reconnects by itself | WebSockets: two-way, not needed |
 | Vite and TypeScript without a framework | Seven screens; small and fast on phones | React: more code to ship for the same screens |
 | Hash routes (`#/prices`) | GitHub Pages cannot redirect unknown paths | |
 | GitHub Actions for checks and deploys only | Its schedules can be delayed or dropped, so they are not used for monitoring | |
@@ -57,7 +55,7 @@ The PWA patterns (relative paths, network-first page, safe-area spacing, touch s
 
 ## Hosting the backend
 
-Not chosen yet. Continuous polling rules out hosts that sleep. Prices were read in December 2026 and exclude tax; third-party pages are marked.
+Decided on 23 December 2026: no server for now, so the monitoring runs locally. For when that changes: continuous polling rules out hosts that sleep. Prices were read in December 2026 and exclude tax; third-party pages are marked.
 
 | Option | Monthly cost | Runs continuously | Notes |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 ## Needs a decision or an account
 
-- [ ] Backend hosting ([comparison](ARCHITECTURE.md#hosting-the-backend))
+- [ ] Backend hosting, postponed on 23 December 2026 ([comparison](ARCHITECTURE.md#hosting-the-backend))
 - [ ] Rakuten and Yahoo! Japan application keys
 - [ ] A Discord server and bot, and a Telegram bot token, for alerts
 
@@ -18,5 +18,7 @@
 
 ## To build
 
-- [ ] Phase 2, in the order given in the [roadmap](ROADMAP.md)
-- [ ] Refresh the dataset by hand until monitoring runs
+- [ ] Permission to monitor from the shops whose terms rule it out: TCG Haven, Jumanji, Arcane, Skyfox, TeoStore, 401 Games
+- [ ] Terms review for Llibreria Kritik, whose terms links could not be read
+- [ ] Live shop search through Shopify's catalog API, on request and without storing results, as its terms require
+- [ ] Refresh the public dataset by hand

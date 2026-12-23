@@ -21,8 +21,10 @@ self.addEventListener("message", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  if (request.method !== "GET" || new URL(request.url).origin !== location.origin) return;
-  const hashed = new URL(request.url).pathname.includes("/assets/");
+  const { origin, pathname } = new URL(request.url);
+  // Live data is never cached: an old price must not pass for a current one.
+  if (request.method !== "GET" || origin !== location.origin || pathname.startsWith("/api/")) return;
+  const hashed = pathname.includes("/assets/");
   event.respondWith(hashed ? cacheFirst(request) : networkFirst(request));
 });
 

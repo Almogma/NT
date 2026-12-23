@@ -10,20 +10,20 @@
     "terms_url": "https://www.naruto-cardgame.com/en/",
     "phase": 2,
     "needs_from_you": null,
-    "state": "not_connected"
+    "state": "connected"
   },
   {
     "id": "shops",
     "name": "Retailer websites",
     "kind": "retailer",
-    "method": "Shopify product data, WooCommerce, structured data, or a chosen page region",
+    "method": "The price and stock status in a page's structured data",
     "feasibility": "ready",
-    "limits": "Each site's robots.txt and terms are checked before it is switched on. Pages behind a login or CAPTCHA are left alone.",
+    "limits": "Only shops whose terms allow it. Many Shopify stores bar crawling, and Shopify's catalog API bars building a price history.",
     "ai_allowed": "per_source",
-    "terms_url": "https://arvio.a.xyz/blog/shopify-agents-md-ucp",
+    "terms_url": "https://shopify.dev/docs/agents/catalog",
     "phase": 2,
     "needs_from_you": null,
-    "state": "not_connected"
+    "state": "connected"
   },
   {
     "id": "distributors",

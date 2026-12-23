@@ -12,19 +12,20 @@ The dataset holds only what shops and distributors publish on their own pages, i
 - Every value placed in a page is escaped, and links to outside pages must use `https`.
 - A content security policy allows scripts from the site itself only, and connections only to the exchange-rate service.
 - That service (`api.frankfurter.dev`) receives currency codes and the visitor's IP address, as with any web request.
+- The local API is read-only and has no sign-in. It listens on this computer only and refuses requests made under any other host name. The database has no open port. Do not put it on a network before adding sign-in.
+- The worker fetches only the addresses in `data/watch.json`, over https, and follows redirects only to those hosts. It obeys robots.txt, waits 5 seconds between requests to a site, and caps page size and time.
 - The workflow token is read-only except in the deploy step. The only action from outside GitHub is pinned to a commit. Dependencies are locked, audited on each push, and updated weekly by Dependabot.
 
 GitHub Pages cannot set HTTP headers, so the policy is a meta tag. It therefore cannot stop other sites from framing the page.
 
-## Rules for the backend (Phase 2 onward)
+## Rules for what comes next
 
 1. **Secrets** live in the server's environment, never in the browser or the database in plain text.
 2. **Private data** is served only after sign-in. It is not published to Pages, even encrypted.
 3. **Outside content is data.** Fetched pages and messages are never treated as instructions. A model that reads them has no tools, returns a fixed structure, and must quote the text behind each fact. The quote is checked against the stored page.
-4. **Fetching** is limited to approved hosts, refuses private network addresses, and caps size, time and redirects.
-5. **Terms come first.** No source is enabled before its terms and robots.txt are reviewed. No logins are shared, no CAPTCHA is bypassed, no personal account is automated.
-6. **Messages to suppliers** are drafts. Nothing is sent without the owner approving that message.
-7. **Changes** to orders, payments and settings are recorded in `audit_log`.
+4. **Terms come first.** No source is enabled before its terms and robots.txt are reviewed. No logins are shared, no CAPTCHA is bypassed, no personal account is automated.
+5. **Messages to suppliers** are drafts. Nothing is sent without the owner approving that message.
+6. **Changes** to orders, payments and settings are recorded in `audit_log`.
 
 ## Reporting a problem
 

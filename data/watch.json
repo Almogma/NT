@@ -1,0 +1,228 @@
+[
+  {
+    "id": "bandai-news",
+    "name": "Bandai news",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://www.naruto-cardgame.com/en/news/article-list.php",
+    "every_minutes": 30,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "The card game site links to no terms of its own. Bandai's corporate terms allow personal use and say nothing about automated reading. Page text stays in your private database.",
+    "allowed": true
+  },
+  {
+    "id": "bandai-products",
+    "name": "Bandai products",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://www.naruto-cardgame.com/en/products/",
+    "every_minutes": 30,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "The card game site links to no terms of its own. Bandai's corporate terms allow personal use and say nothing about automated reading. Page text stays in your private database.",
+    "allowed": true
+  },
+  {
+    "id": "bandai-retailers",
+    "name": "Bandai distributors and store information",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://www.naruto-cardgame.com/en/retailers/",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "The card game site links to no terms of its own. Bandai's corporate terms allow personal use and say nothing about automated reading. Page text stays in your private database.",
+    "allowed": true
+  },
+  {
+    "id": "shop-nosolomerch",
+    "name": "NoSoloMerch",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "nosolomerch",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice, terms and robots.txt say nothing against automated reading.",
+    "allowed": true
+  },
+  {
+    "id": "shop-turol",
+    "name": "Turol Games",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "turol",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice and terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true
+  },
+  {
+    "id": "shop-fantasiacards",
+    "name": "FantasiaCards",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true
+  },
+  {
+    "id": "shop-universe-tcg",
+    "name": "Universe TCG",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true
+  },
+  {
+    "id": "shop-gameology",
+    "name": "Gameology",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "gameology",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.gameology.com.au/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms allow storing content for personal use only and do not mention automated reading.",
+    "allowed": true
+  },
+  {
+    "id": "shop-tcghaven",
+    "name": "TCG Haven",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "tcghaven",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://tcghaven.nl/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Not monitored. Terms bar any use of the content without written permission.",
+    "allowed": false
+  },
+  {
+    "id": "shop-jumanji",
+    "name": "Jumanji Games",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "jumanji",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.jumanjigames.it/page/termini-e-condizioni",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Not monitored. Terms bar any use of the content without written consent.",
+    "allowed": false
+  },
+  {
+    "id": "shop-arcane",
+    "name": "Arcane Maid Café",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://arcanecafe.com/product/naruto-card-game-enter-naruto-uzumaki-nt01-nt-01-booster-box-english-24-packs/",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "arcane",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://arcanecafe.com/terms-and-conditions/",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Not monitored. Terms bar robots and any automated system.",
+    "allowed": false
+  },
+  {
+    "id": "shop-skyfox",
+    "name": "Skyfox Games",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "skyfox",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://skyfoxgames.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Not monitored. Terms bar crawling and scraping.",
+    "allowed": false
+  },
+  {
+    "id": "shop-teostore",
+    "name": "TeoStore",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "teostore",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://teostore.it/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Not monitored. Terms bar crawling and scraping.",
+    "allowed": false
+  },
+  {
+    "id": "shop-401-games",
+    "name": "401 Games",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://store.401games.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "401-games",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://store.401games.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Not monitored. Terms bar crawling and scraping.",
+    "allowed": false
+  }
+]

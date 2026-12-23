@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0, 23 December 2026
+
+- Worker that reads Bandai pages and shops whose terms allow it, with robots.txt, pacing and back-off
+- Live feed of price changes, restocks and Bandai page updates, with source health
+- Read-only local API; the site shows live prices when served by it
+- The whole platform starts with one Docker Compose command
+- Terms of eleven shops reviewed and recorded in `data/watch.json`
+
 ## 0.1.0, 23 December 2026
 
 First version: Phase 1.

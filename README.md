@@ -13,12 +13,29 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 | Landed-cost calculator with VAT, card fee and PayPal window warning | Working |
 | Saved suppliers and private notes | Working, stored only in your browser |
 | Install as an app, open offline | Working |
-| Database schema and dataset loader | Working and tested, not hosted anywhere |
-| Automatic monitoring, live feed, alerts, Discord, Telegram | **Not built.** See [ROADMAP.md](ROADMAP.md) |
+| Monitoring of Bandai pages and five shops, live feed, source health | Built and tested against sample pages. Runs on your computer, not on the public site |
+| Alerts, Discord, Telegram, orders | **Not built.** See [ROADMAP.md](ROADMAP.md) |
 
-Nothing updates by itself yet. Prices and stock are as old as the "checked" time beside them.
+The public site does not update by itself. Its prices and stock are as old as the "checked" time beside them.
 
-## Run it
+## Run the monitoring
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/). In this folder:
+
+```sh
+docker compose up -d --build
+```
+
+Then open http://localhost:8000. It is the same site, with a live feed, source health, and prices that update while the computer is on. The first check of each page is the starting point; later changes appear in the feed.
+
+```sh
+docker compose logs -f worker   # what it is doing
+docker compose down             # stop, keeping the history
+```
+
+Bandai pages are read every 30 to 60 minutes and shops every 3 hours. Checks missed while the computer was off run when it comes back.
+
+## Develop
 
 Website (Node 22.12 or newer):
 
@@ -35,7 +52,8 @@ cd backend
 uv sync
 export DATABASE_URL=postgresql+psycopg://user:password@localhost:5432/nt
 uv run alembic upgrade head
-uv run python -m ntintel.load
+uv run python -m ntintel.worker          # add --once for a single pass
+uv run uvicorn ntintel.api:app           # in a second terminal, after `npm run build`
 ```
 
 ## Test it
@@ -53,7 +71,7 @@ The website needs no variables and holds no secrets. The backend reads one:
 
 | Variable | Used by | Example |
 |---|---|---|
-| `DATABASE_URL` | Migrations, loader, database tests | `postgresql+psycopg://nt:password@localhost:5432/nt` |
+| `DATABASE_URL` | Migrations, worker, API, database tests | `postgresql+psycopg://nt:password@localhost:5432/nt` |
 
 ## Deploy
 
@@ -68,7 +86,7 @@ To roll back, revert the commit and push.
 ```
 data/       The researched dataset, one JSON file per subject
 frontend/   Website: Vite and TypeScript
-backend/    PostgreSQL schema, dataset checks and loader: Python
+backend/    PostgreSQL schema, dataset checks, worker and API: Python
 ```
 
 More: [architecture](ARCHITECTURE.md), [research](RESEARCH.md), [sources](SOURCES.md), [security](SECURITY.md), [roadmap](ROADMAP.md), [open work](TODO.md), [changes](CHANGELOG.md).

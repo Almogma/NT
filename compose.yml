@@ -1,0 +1,36 @@
+# The whole platform on one computer: `docker compose up -d --build`, then http://localhost:8000
+# Nothing is reachable from the network: the database has no open port, and the site only a local one.
+x-app: &app
+  build: .
+  image: nt-command
+  environment:
+    DATABASE_URL: postgresql+psycopg://nt:nt@db:5432/nt
+
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: nt, POSTGRES_PASSWORD: nt, POSTGRES_DB: nt }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: pg_isready -U nt
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    <<: *app
+    command: alembic upgrade head
+    depends_on: { db: { condition: service_healthy } }
+  worker:
+    <<: *app
+    command: python -m ntintel.worker
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    restart: unless-stopped
+  web:
+    <<: *app
+    command: uvicorn ntintel.api:app --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    restart: unless-stopped
+
+volumes:
+  db:

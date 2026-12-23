@@ -5,7 +5,8 @@ const test = base.extend<{ page: Page }>({
   page: async ({ page }, use) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    // A missing backend is a normal state: the site looks for one and goes on without it.
+    page.on("console", (m) => m.type() === "error" && !m.location().url.includes("/api/") && errors.push(m.text()));
     await page.clock.setFixedTime(new Date("2026-12-24T09:00:00Z"));
     await page.context().route("https://api.frankfurter.dev/**", (route) =>
       route.fulfill({
@@ -23,7 +24,7 @@ const test = base.extend<{ page: Page }>({
   },
 });
 
-const PAGES = ["command", "suppliers", "prices", "calculator", "products", "calendar", "sources"];
+const PAGES = ["command", "feed", "suppliers", "prices", "calculator", "products", "calendar", "sources"];
 
 for (const path of PAGES) {
   test(`${path} opens and fits the screen`, async ({ page }) => {

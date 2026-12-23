@@ -3,6 +3,7 @@ import monitoringJson from "../../data/monitoring.json";
 import offersJson from "../../data/offers.json";
 import productsJson from "../../data/products.json";
 import suppliersJson from "../../data/suppliers.json";
+import watchJson from "../../data/watch.json";
 
 export type Verification = "unverified" | "corroborated" | "verified";
 export type Language = "en" | "ja";
@@ -108,12 +109,27 @@ export interface MonitoringSource {
   state: "not_connected" | "connected";
 }
 
+/** One page the worker reads, or one it may not read, with the reason. */
+export interface Watch {
+  id: string;
+  name: string;
+  kind: "official_site" | "retailer";
+  url: string;
+  every_minutes: number;
+  terms_url: string;
+  terms_checked_at: string;
+  terms_note: string;
+  allowed: boolean;
+}
+
 // The backend validates these files in CI (`python -m ntintel.dataset`).
 export const products = productsJson as Product[];
 export const suppliers = suppliersJson as Supplier[];
 export const offers = offersJson as Offer[];
 export const events = (eventsJson as CalendarEvent[]).toSorted((a, b) => a.start.localeCompare(b.start));
 export const monitoring = monitoringJson as MonitoringSource[];
+
+export const watch = watchJson as Watch[];
 
 export const productById = new Map(products.map((p) => [p.id, p]));
 export const supplierById = new Map(suppliers.map((s) => [s.id, s]));

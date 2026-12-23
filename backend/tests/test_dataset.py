@@ -36,7 +36,8 @@ def test_retailer_cannot_be_called_verified(data):
 
 def test_offer_must_point_at_known_records(data):
     problems = find_problems(altered(data, "offers", 0, supplier="nobody", unit="pallet"))
-    assert len(problems) == 2
+    assert "offer nobody/nt-01-en/pallet: unknown supplier" in problems
+    assert "offer nobody/nt-01-en/pallet: unknown unit" in problems
 
 
 def test_check_dates_cannot_be_in_the_future(data):

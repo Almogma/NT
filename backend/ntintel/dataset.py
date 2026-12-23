@@ -149,12 +149,35 @@ class MonitoringSource(Model):
     state: Literal["not_connected", "connected"]
 
 
+class WatchedOffer(Model):
+    supplier: Slug
+    product: Slug
+    unit: str
+
+
+class Watch(Model):
+    """One page the worker reads, or one it may not read, with the reason."""
+
+    id: Slug
+    name: str
+    kind: Literal["official_site", "retailer"]
+    connector: Literal["official_page", "product_page"]
+    url: HttpUrl
+    every_minutes: int = Field(ge=15)
+    offer: WatchedOffer | None
+    terms_url: HttpUrl
+    terms_checked_at: AwareDatetime
+    terms_note: str = Field(min_length=1)
+    allowed: bool
+
+
 class Dataset(Model):
     products: list[Product]
     suppliers: list[Supplier]
     offers: list[Offer]
     events: list[Event]
     monitoring: list[MonitoringSource]
+    watch: list[Watch]
 
 
 def read_dataset(directory: Path = DATA_DIR) -> Dataset:
@@ -173,7 +196,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     now = now or datetime.now(UTC)
     problems: list[str] = []
 
-    for name in ("products", "suppliers", "events", "monitoring"):
+    for name in ("products", "suppliers", "events", "monitoring", "watch"):
         ids = [record.id for record in getattr(data, name)]
         problems += [
             f"{name}: duplicate id {i}" for i in sorted({i for i in ids if ids.count(i) > 1})
@@ -212,6 +235,17 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
             problems.append(f"event {event.id}: ends before it starts")
         if event.status == "verified" and event.source.kind != "official_statement":
             problems.append(f"event {event.id}: verified without an official source")
+
+    listed = {(o.supplier, o.product, o.unit, o.url) for o in data.offers}
+    for watch in data.watch:
+        if (watch.connector == "product_page") != (watch.offer is not None):
+            problems.append(f"watch {watch.id}: only product pages name an offer")
+        if watch.offer:
+            offer = watch.offer
+            if (offer.supplier, offer.product, offer.unit, watch.url) not in listed:
+                problems.append(f"watch {watch.id}: no such offer at this address")
+        if watch.url.scheme != "https":
+            problems.append(f"watch {watch.id}: needs https")
 
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now

@@ -1,15 +1,13 @@
 """Load the research dataset into PostgreSQL.
 
 Safe to repeat: known rows are left alone, and an offer gains an observation
-only when the dataset holds a newer check. Run `python -m ntintel.load`.
+only when the dataset holds a newer check. The worker runs this when it starts.
 """
 
-import os
-
-from sqlalchemy import Connection, MetaData, Table, create_engine, select
+from sqlalchemy import Connection, MetaData, Table, select
 from sqlalchemy.dialects.postgresql import insert
 
-from ntintel.dataset import Dataset, Money, Product, find_problems, read_dataset
+from ntintel.dataset import Dataset, Money, Product
 
 UNIT_LABELS = {
     "booster_box": "box",
@@ -170,17 +168,3 @@ class Loader:
                     "max_per_customer": offer.max_per_customer,
                 },
             )
-
-
-def main() -> None:
-    data = read_dataset()
-    if problems := find_problems(data):
-        raise SystemExit("\n".join(problems))
-    engine = create_engine(os.environ["DATABASE_URL"])
-    with engine.begin() as connection:
-        Loader(connection).load(data)
-    print(f"loaded {len(data.products)} products, {len(data.suppliers)} suppliers")
-
-
-if __name__ == "__main__":
-    main()

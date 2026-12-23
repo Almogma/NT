@@ -23,11 +23,12 @@ The records and their links are in `data/`. `python -m ntintel.dataset` rejects 
 
 ## Monitoring options
 
-None of these is connected yet. Details and terms links are in `data/monitoring.json`.
+Bandai pages and shops are connected. The rest are not. Details and terms links are in `data/monitoring.json`.
 
 | Source | Access | Limit |
 |---|---|---|
-| Bandai pages, shop websites | Ready | Polite polling; each shop's terms are checked first |
+| Bandai pages, shop websites | Connected | Only shops whose terms allow it |
+| Shopify catalog API | Open, no key | Prices may be kept for 10 minutes only, so no history |
 | Rakuten, Yahoo! Japan | Ready with a free key | Request limits |
 | Newsletters | Ready with a dedicated inbox | |
 | Discord | A bot an admin adds, or followed announcement channels | Automating a personal account is banned |
@@ -37,6 +38,16 @@ None of these is connected yet. Details and terms links are in `data/monitoring.
 | X | Paid, $0.005 per post read | |
 | Instagram, Facebook pages | Meta review | No keyword search |
 | Facebook groups, trade portals | By hand | No permitted automatic access |
+
+## Shops reviewed for monitoring
+
+Read on 23 December 2026. The full notes and links are in `data/watch.json`.
+
+| Monitored | Not monitored, their terms rule it out |
+|---|---|
+| NoSoloMerch, Turol Games, FantasiaCards, Universe TCG, Gameology | TCG Haven, Jumanji Games, Arcane Maid Café, Skyfox Games, TeoStore, 401 Games |
+
+This is a plain reading of the terms, not legal advice.
 
 ## Not used
 

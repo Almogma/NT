@@ -3,6 +3,7 @@ import "@fontsource-variable/instrument-sans";
 import "./style.css";
 import { html } from "./html";
 import { CURRENCIES, rates, refreshRates } from "./money";
+import { connect, live } from "./live";
 import { displayCurrency } from "./offers";
 import { mountPalette, openPalette } from "./palette";
 import { save } from "./store";
@@ -10,14 +11,17 @@ import { options, toast, type View } from "./view";
 import { calculatorView } from "./views/calculator";
 import { calendarView } from "./views/calendar";
 import { command } from "./views/command";
+import { feedView } from "./views/feed";
 import { pricesView } from "./views/prices";
 import { productsView } from "./views/products";
 import { sourcesView } from "./views/sources";
 import { suppliersView } from "./views/suppliers";
 
-// Each page's kanji: command, goods, trade, calendar, price, calculate, source.
-const pages: { path: string; kanji: string; view: View; onBar: boolean }[] = [
+// Each page's kanji: command, report, trade, price, calculate, goods, calendar, source.
+// The feed needs the backend, so the published site does not list it.
+const pages: { path: string; kanji: string; view: View; onBar: boolean; needsBackend?: true }[] = [
   { path: "command", kanji: "令", view: command, onBar: true },
+  { path: "feed", kanji: "報", view: feedView, onBar: false, needsBackend: true },
   { path: "suppliers", kanji: "商", view: suppliersView, onBar: true },
   { path: "prices", kanji: "価", view: pricesView, onBar: true },
   { path: "calculator", kanji: "算", view: calculatorView, onBar: true },
@@ -30,7 +34,7 @@ document.querySelector("#app")!.innerHTML = String(html`
   <nav class="rail" aria-label="Main">
     <a class="brand" href="#/command"><img src="./icon.svg" alt="" width="36" height="36" /><span>NT Command</span></a>
     ${pages.map(
-      (p) => html`<a class="nav ${!p.onBar && "nav-more"}" href="#/${p.path}" data-path="${p.path}"><span class="kanji" aria-hidden="true">${p.kanji}</span><span>${p.path === "command" ? html`Command<span class="wide"> Center</span>` : p.view.title}</span></a>`,
+      (p) => html`<a class="nav ${!p.onBar && "nav-more"}" href="#/${p.path}" data-path="${p.path}" ${p.needsBackend && "hidden"}><span class="kanji" aria-hidden="true">${p.kanji}</span><span>${p.path === "command" ? html`Command<span class="wide"> Center</span>` : p.view.title}</span></a>`,
     )}
     <button type="button" class="nav nav-search" data-search><span class="kanji" aria-hidden="true">探</span><span>Search</span><kbd>/</kbd></button>
   </nav>
@@ -96,7 +100,8 @@ main.addEventListener("input", (event) => {
 main.addEventListener("submit", (event) => event.preventDefault());
 window.addEventListener("hashchange", render);
 
-const search = () => openPalette(pages.map((p) => ({ label: p.view.title, detail: "Page", hash: `#/${p.path}` })));
+const listed = () => pages.filter((p) => !p.needsBackend || live.connected);
+const search = () => openPalette(listed().map((p) => ({ label: p.view.title, detail: "Page", hash: `#/${p.path}` })));
 document.querySelector("[data-search]")!.addEventListener("click", search);
 document.addEventListener("keydown", (event) => {
   const typing = (event.target as Element).closest?.("input,textarea,select,dialog");
@@ -119,6 +124,18 @@ document.querySelector("#theme")!.addEventListener("click", () => {
 
 mountPalette();
 render();
+
+const typing = () => document.activeElement?.closest("main input, main textarea, main select") !== null;
+connect((news) => {
+  for (const p of pages) {
+    if (p.needsBackend) document.querySelector<HTMLElement>(`[data-path="${p.path}"]`)!.hidden = false;
+  }
+  if (!typing() && route().page.path !== "calculator") render();
+  if (news[0]) {
+    const text = news.length === 1 ? news[0].title : `${news.length} new items in the live feed.`;
+    toast(text, { label: "Open feed", run: () => (location.hash = "#/feed") });
+  }
+});
 
 const day = 86_400_000;
 if (!rates()?.date || Date.now() - Date.parse(rates()!.date) > day) {

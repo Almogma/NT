@@ -1,10 +1,12 @@
-import { events, lastChecked, monitoring, offers, type CalendarEvent } from "../data";
+import { events, lastChecked, offers, type CalendarEvent } from "../data";
 import { daysBetween, formatDate, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
 import { href, html, type Html } from "../html";
 import { countryName, flag, kindName, language, seal } from "../labels";
+import { live } from "../live";
 import { formatMoney, formatPrice, rates } from "../money";
 import { displayCurrency, openLeads } from "../offers";
 import type { View } from "../view";
+import { liveSummary } from "./feed";
 
 const launch = events.find((e) => e.id === "launch-en")!;
 const limitedSet = events.find((e) => e.id === "limited-en")!;
@@ -72,7 +74,6 @@ export const command: View = {
     const next = events.filter((e) => (e.end ?? e.start) >= now).slice(0, 5);
     const leads = openLeads(offers).slice(0, 6);
     const currency = displayCurrency();
-    const connected = monitoring.filter((m) => m.state === "connected").length;
 
     return html`
       <section class="launch">
@@ -137,13 +138,16 @@ export const command: View = {
           </ol>
           <div class="live-state">
             <h2>Monitoring</h2>
-            <p>
-              ${connected
-                ? html`${connected} of ${monitoring.length} sources are connected.`
-                : html`No source is monitored live yet. This page shows research last checked on
-                    ${formatStamp(lastChecked)}, so confirm a price on the shop's page before you act.`}
-              <a href="#/sources">See what each source needs</a>
-            </p>
+            ${live.connected
+              ? html`<p>${liveSummary()} <a href="#/sources">Source health</a></p>
+                  ${live.feed.length > 0 &&
+                  html`<ul class="latest">${live.feed.slice(0, 3).map((i) => html`<li>${i.title} <time>${formatStamp(i.discovered_at)}</time></li>`)}</ul>`}
+                  <p><a href="#/feed">Open the live feed</a></p>`
+              : html`<p>
+                  This copy of the site is not monitored live. It shows research last checked on
+                  ${formatStamp(lastChecked)}, so confirm a price on the shop's page before you act.
+                  <a href="#/sources">See what can be monitored</a>
+                </p>`}
           </div>
         </section>
       </div>

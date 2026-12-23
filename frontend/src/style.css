@@ -1183,3 +1183,65 @@ td .button {
     max-width: none;
   }
 }
+
+[hidden] {
+  display: none !important;
+}
+.feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.feed > li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.feed time,
+.latest time {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.feed .urgent > time {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.feed h2 {
+  margin: 0;
+  font: 700 1.05rem/1.4 var(--body);
+}
+.feed blockquote {
+  margin: 8px 0;
+  padding: 10px 14px;
+  background: var(--raised);
+  border-radius: var(--radius);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.feed p {
+  margin: 6px 0 0;
+}
+.latest {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.latest li + li {
+  margin-top: 8px;
+}
+.health {
+  color: var(--soft);
+}
+.health-ok {
+  color: var(--good);
+}
+.health-failing {
+  color: var(--red-text);
+}
+@media (max-width: 760px) {
+  .feed > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
