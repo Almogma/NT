@@ -573,5 +573,21 @@
     "url": "https://newrealmgames.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
     "checked_at": "2026-12-23T02:57:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "blue-mist-collectibles",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 139.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://bluemistcollectibles.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
   }
 ]

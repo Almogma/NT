@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 50 more stores, with evidence for shipping to Israel, payment and wholesale terms; parcel forwarders; and a list of stores still to check
 - New design for every page, dark and light, with original illustrations and a layout for phones
 - The whole site in English and Hebrew, right to left where needed
 - Command Center shows the next step and what changed since the last visit
