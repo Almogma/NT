@@ -623,10 +623,17 @@ class Pass:
         for product_id in set(now.products) - set(before.products):
             product = self.products[product_id]
             label = " ".join(filter(None, (product.code, product.name)))
+            edition = {
+                "en": Text(en="English edition", he="מהדורה אנגלית"),
+                "ja": Text(en="Japanese edition", he="מהדורה יפנית"),
+            }[product.language]
             self._add(
                 f"product:{product_id}",
                 kind="new_product",
-                title=Text(en=f"New in the catalog: {label}", he=f"חדש בקטלוג: {label}"),
+                title=Text(
+                    en=f"New in the catalog: {label} ({edition.en})",
+                    he=f"חדש בקטלוג: {label} ({edition.he})",
+                ),
                 url=str(product.official_url or product.sources[0].url),
                 source="dataset",
                 status=product.status,
