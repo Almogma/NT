@@ -1,5 +1,5 @@
 /** One opportunity in full: the evidence behind every claim, the whole cost, and what to do next. */
-import { CHECKS, type Check, type Opportunity } from "../agent";
+import { CHECKS, type CheckId, type GateId, type HotCheck, type Opportunity } from "../agent";
 import { landedUnit } from "../assumptions";
 import { productArt } from "../art";
 import { leadTable, trustLink } from "../cards";
@@ -21,23 +21,27 @@ import { followButton, link, outside, section, sourceLink } from "../view";
 import { conflictBox, freshSection } from "./fresh";
 import { historyOf } from "./history";
 import { historySection } from "./news";
-import { deadlineTag, evidenceStrip, factorList, ils, measured, opportunityCard, opportunityName, pointList, priceBlock, reviewsLine, scoreRing, tierTag } from "./oppcard";
+import { deadlineTag, evidenceStrip, factorList, gateText, ils, measured, opportunityCard, opportunityName, pointList, priceBlock, reviewsLine, scoreRing, tierTag } from "./oppcard";
 import { review } from "./report";
 
 const host = (url: string): string => new URL(url).hostname.replace(/^www\./, "");
 const claims = (all: Claim[]): Html => html`<ul class="claims">${all.map((c) => html`<li>${own(c)} ${sourceLink(c)}</li>`)}</ul>`;
 
-function checkRow(i: Opportunity, c: Check | undefined, id: (typeof CHECKS)[number]): Html {
+function checkRow(i: Opportunity, c: HotCheck | undefined, id: CheckId): Html {
   const passed = c?.passed ?? null;
   const why = passed === true ? null : i.gates.filter((g) => GATE_OF[g] === id);
   return html`<li class="check-row check-${passed === null ? "maybe" : passed ? "yes" : "no"}">${icon(passed === null ? "question" : passed ? "check" : "cross")}
-    <div><b>${t(`hot.check.${id}`)}</b><span class="muted">${t(passed === null ? "hot.check.unknown" : passed ? "hot.check.yes" : "hot.check.no")}</span>${why?.map((g) => html`<p>${t(`opp.gate.${g}`)}</p>`)}</div>
+    <div><b>${t(`hot.check.${id}`)}</b><span class="muted">${t(passed === null ? "hot.check.unknown" : passed ? "hot.check.yes" : "hot.check.no")}</span>${why?.map((g) => html`<p>${gateText(g)}.</p>`)}</div>
     <span class="check-source">${c?.url && outside(c.url, html`<bdi>${host(c.url)}</bdi>`, "source")}${c?.at && html`<time class="muted">${formatStamp(c.at)}</time>`}</span></li>`;
 }
-/** Which check each reason belongs to. */
-const GATE_OF: Partial<Record<string, (typeof CHECKS)[number]>> = {
-  supplier_unknown: "supplier", supplier_unrated: "credibility", supplier_low: "credibility", supplier_high_risk: "risk", stale: "recent", state_unknown: "availability",
-  no_price: "price", price_unmeasured: "msrp", not_orderable: "availability",
+/** Which check each of them belongs to. */
+const GATE_OF: Record<GateId, CheckId | null> = {
+  supplier_unknown: "supplier", identity_unverified: "supplier", supplier_unrated: "credibility", supplier_low: "credibility",
+  no_reviews: "reviews", few_reviews: "reviews", weak_reviews: "reviews", listing_unconfirmed: "listing", state_unknown: "availability", not_orderable: "availability",
+  no_price: "price", no_msrp: "msrp", price_unmeasured: "attractive", not_attractive: "attractive", israel_no: "israel", israel_unconfirmed: "israel", israel_old_proof: "israel",
+  supplier_high_risk: "risk", risk_unchecked: "risk", stale: "recent", not_recent: "recent",
+  // These two are about the offer as a whole.
+  low_coverage: null, msrp_estimated: null,
 };
 
 /** Every part of the cost, and in plain words the parts nobody knows. */
@@ -123,16 +127,17 @@ export function opportunityPage(i: Opportunity, all: Opportunity[]): Html {
     </article>
     ${conflictBox(i)}
     <div class="split even">
-      ${section(t("hot.why"), pointList("reason", i.reasons) || html`<p class="quiet">${t("hot.why.none")}</p>`)}
-      ${section(t("hot.limits"), pointList("limit", i.limits) || html`<p class="quiet">${t("hot.limits.none")}</p>`)}
+      ${section(t("hot.why"), pointList(i, "reason") || html`<p class="quiet">${t("hot.why.none")}</p>`)}
+      ${section(t("hot.limits"), pointList(i, "limit") || html`<p class="quiet">${t("hot.limits.none")}</p>`)}
     </div>
-    ${section(t("hot.checks"), html`<p class="muted">${t("hot.checks.lead")}</p><ul class="check-list">${CHECKS.map((id) => checkRow(i, i.checks.find((c) => c.id === id), id))}</ul>
-      ${changed && html`<p class="notice">${t("hot.changed", { when: formatStamp(changed.at), before: t(`opp.tier.${changed.before}`), after: t(`opp.tier.${changed.after}`) })} ${changed.because.map((x) => (x === "score" ? t("hot.changed.score") : term("opp.gate", x))).join(" ")}</p>`}`)}
+    ${i.checks.length > 0 && section(t("hot.checks"), html`<p class="muted">${t("hot.checks.lead")}</p><ul class="check-list">${CHECKS.map((id) => checkRow(i, i.checks.find((c) => c.id === id), id))}</ul>
+      ${i.gates.filter((g) => GATE_OF[g] === null).map((g) => html`<p class="notice">${gateText(g)}.</p>`)}
+      ${changed && html`<p class="notice">${t("hot.changed", { when: formatStamp(changed.at), before: t(`opp.tier.${changed.before}`), after: t(`opp.tier.${changed.after}`) })} ${changed.because.map((x) => (x === "score" ? t("hot.changed.score") : `${gateText(x)}.`)).join(" ")}</p>`}`)}
     <div class="split even">
       ${section(t("hot.cost"), costs(i))}
       ${section(t("hot.against"), against(i))}
     </div>
-    ${section(t("opp.breakdown"), html`<p class="muted">${t("hot.score.lead", { score: formatNumber(i.score), n: i.coverage })}</p>${factorList(i)}`, { text: t("opp.tune"), hash: "#/agents?tab=settings" })}
+    ${i.factors.length > 0 && section(t("opp.breakdown"), html`<p class="muted">${t("hot.score.lead", { score: formatNumber(i.score), n: i.coverage })}</p>${factorList(i)}`, { text: t("opp.tune"), hash: "#/agents?tab=settings" })}
     ${section(t("supplier.history"), historyOf((h) => h.supplier === i.supplier && h.product === i.product && h.unit === i.unit))}
     ${section(t("hot.similar"), same.length ? leadTable(same.slice(0, 12)) : html`<p class="quiet">${t("hot.similar.none")}</p>`, null, "open-block")}
     ${others.length > 0 && section(t("hot.similar.posts"), html`<ul class="opportunities">${others.map((x) => opportunityCard(x))}</ul>`, null, "open-block")}

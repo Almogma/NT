@@ -704,6 +704,11 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 .factors small { display: block; color: var(--ink-3); }
 .meter { height: 8px; border-radius: 4px; background: var(--raised); overflow: hidden; }
 .meter i { display: block; height: 100%; border-radius: 4px; background: var(--bar); }
+.rows b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.rows a > span:not(.row-price) { min-width: 0; }
+.hot-shelf .row-price { grid-column: 2; display: flex; gap: 8px; text-align: start; }
+.hot-shelf .rows a { gap: 2px 10px; }
+.point-link { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
 /* Hot opportunities. The section is a lit night scene in both themes, so every colour in it takes its dark value. */
 .hot-zone { color-scheme: dark; position: relative; isolation: isolate; margin: 8px 0 34px; padding: clamp(18px, 2.6vw, 34px); border-radius: 28px; color: var(--ink); background: radial-gradient(760px 340px at 88% -60px, #b6431066, transparent 70%), radial-gradient(620px 320px at 4% 108%, #7a1a1466, transparent 70%), linear-gradient(160deg, #1c110c, #100c0d 55%, #150d0b); border: 1px solid #4a2714; box-shadow: 0 30px 70px -40px #000; }
 .hot-zone h2 { display: flex; align-items: center; gap: 10px; font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.3rem); }

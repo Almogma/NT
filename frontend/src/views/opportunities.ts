@@ -44,9 +44,12 @@ const VIEWS = {
 type Tab = keyof typeof VIEWS;
 const inTab = (item: Opportunity, tab: Tab): boolean => (VIEWS[tab] as readonly Tier[]).includes(item.tier);
 
+/** Percent over Bandai's price, or over our estimate while there is none. */
+const overReference = (i: Opportunity): number | null => i.premium ?? i.prices.estimate_premium;
+
 const SORTS = {
   score: null,
-  premium: (i) => i.premium,
+  premium: overReference,
   price: (i) => { const p = priceOf(i); return p && convert(p, "ILS"); },
   landed: (i) => { const p = priceOf(i); return (p && landedUnit(p)?.total) ?? null; },
   trust: (i) => (i.credibility === null ? null : -i.credibility),
@@ -69,7 +72,7 @@ function wantedBy(params: URLSearchParams, items: Opportunity[]): Opportunity[] 
   return items.filter((i) => (!product || i.product === product) && (!country || i.country === country) && (!lang || i.language === lang)
     && (!tier || i.tier === tier) && (!(SHELVES as readonly string[]).includes(show!) || onShelf[show as Shelf](i)) && (!params.has("mine") || fitsPrefs(i))
     && (!params.has("israel") || i.route === "direct") && (!params.has("cases") || i.unit === "booster_case") && (!params.has("paypal") || i.paypal === true)
-    && (!trust || (i.supplier !== null && supplierById.has(i.supplier) && passesBand(credibilityOf(i.supplier), trust))) && (!limit || withinPremium(i.premium, Number(limit))));
+    && (!trust || (i.supplier !== null && supplierById.has(i.supplier) && passesBand(credibilityOf(i.supplier), trust))) && (!limit || withinPremium(overReference(i), Number(limit))));
 }
 const tabAsked = (params: URLSearchParams): Tab => {
   const asked = params.get("view") ?? "";
@@ -120,7 +123,7 @@ export const opportunitiesView: View = {
         ${select(t("filter.language"), "language", [any, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
         ${select(t("filter.country"), "country", [any, ...places.map((c): [string, string] => [c, countryName(c)])], params)}
         ${select(t("cred.title"), "trust", bandOptions(), params)}
-        ${select(t("msrp.filter"), "premium", [any, ...(["0", "25", "50", "100"] as const).map((n): [string, string] => [n, t(`msrp.filter.${n}`)])], params)}
+        ${select(t("hot.reference"), "premium", [any, ...(["0", "25", "50", "100"] as const).map((n): [string, string] => [n, t(`msrp.filter.${n}`)])], params)}
         <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("hot.route.direct")}</span></label>
         <label class="toggle"><input type="checkbox" name="cases" value="1" ${params.has("cases") && "checked"} /><span>${icon("box")}${t("opp.cases")}</span></label>
         <label class="toggle"><input type="checkbox" name="paypal" value="1" ${params.has("paypal") && "checked"} /><span>${icon("card")}${t("filter.paypal")}</span></label>

@@ -1,24 +1,56 @@
 {
   "version": 1,
   "language": "he",
-  "quiet": { "from": "23:00", "to": "07:30", "urgent_passes": true, "timezone": "Asia/Jerusalem" },
+  "quiet": {
+    "from": "23:00",
+    "to": "07:30",
+    "urgent_passes": true,
+    "timezone": "Asia/Jerusalem"
+  },
   "rules": [
     {
       "id": "cases",
       "name": "Sealed cases",
       "enabled": true,
-      "kinds": ["preorder_open", "restock", "new_listing"],
+      "kinds": [
+        "preorder_open",
+        "restock",
+        "new_listing"
+      ],
       "products": [],
       "suppliers": [],
-      "countries": ["ES", "DE"],
-      "languages": ["en"],
-      "units": ["booster_case"],
-      "max_price": { "amount": 1700, "currency": "EUR" },
+      "countries": [
+        "ES",
+        "DE"
+      ],
+      "languages": [
+        "en"
+      ],
+      "units": [
+        "booster_case"
+      ],
+      "max_price": {
+        "amount": 1700,
+        "currency": "EUR"
+      },
       "max_premium": 25,
       "min_premium_drop": null,
       "wholesale": false,
+      "tiers": [
+        "super_hot",
+        "hot"
+      ],
+      "min_credibility": 70,
+      "min_reviews": 20,
+      "min_rating": 4,
+      "min_quantity": null,
+      "ships_to_israel": true,
+      "paypal": false,
       "priority": 3,
-      "channels": ["telegram", "web_push"]
+      "channels": [
+        "telegram",
+        "web_push"
+      ]
     }
   ]
 }

@@ -83,11 +83,13 @@ const atLeast = (value: number | null | undefined, least: number): boolean | nul
 export function wishes(item: Opportunity, prefs = prefsFor(item.product), now = Date.now()): Wish[] {
   const found: Wish[] = [];
   const ask = (id: PrefId, met: boolean | null) => void found.push({ id, met });
+  /** Over our estimate while Bandai has published no price. */
+  const over = item.premium ?? item.prices.estimate_premium;
   const review = item.supplier && supplierById.has(item.supplier) ? mainReview(item.supplier) : undefined;
   if (prefs.trust !== null) ask("trust", atLeast(item.credibility, prefs.trust));
   if (prefs.reviews !== null) ask("reviews", atLeast(review?.count, prefs.reviews));
   if (prefs.rating !== null) ask("rating", atLeast(review && outOfFive(review), prefs.rating));
-  if (prefs.premium !== null) ask("premium", item.premium === null ? null : item.premium <= prefs.premium);
+  if (prefs.premium !== null) ask("premium", over === null ? null : over <= prefs.premium);
   if (prefs.landed !== null) {
     const price = priceOf(item);
     const cost = price && landedUnit(price);

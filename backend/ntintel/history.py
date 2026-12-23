@@ -15,7 +15,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 from ntintel.connectors import OPEN
 from ntintel.dataset import Claim, Dataset, MsrpRecord, Supplier, Term
 from ntintel.items import UNITS, Text, money
-from ntintel.opportunities import Opportunities, Opportunity, Rating
+from ntintel.opportunities import HOT, RENAMED, Opportunities, Opportunity, Rating
 
 KEEP_CHANGES = 5000
 BIG_DROP, SMALL_MOVE = -10, 3  # percent
@@ -87,6 +87,7 @@ class Change(Model):
     evidence: Evidence | None = None
     importance: Importance = "medium"
     price: PriceChange | None = None
+    because: list[str] = []  # of a change of tier: gates, or "score"
 
 
 class Changes(Model):
@@ -301,6 +302,9 @@ def compare(
         )
         if kind == "opportunity" and name == "price":
             change.price = _price_change(earlier.get(ref), current.get(ref))
+        moved = current[ref].tier_changed if name == "tier" and ref in current else None
+        if moved and moved.at == at:
+            change.because = moved.because
         change.importance = importance(change, current.get(ref))
         found.append(change)
 
@@ -316,6 +320,8 @@ def compare(
                 continue
             for name, new in entity.facts.items():
                 old = had[ref].facts.get(name)
+                if name == "tier" and old and old.value in RENAMED:
+                    old = Fact(value=RENAMED[old.value])  # A new name is not a change.
                 # Stage says the same as state and deadline; it is only worth a line at the end.
                 if name == "stage" and new.value != "archived":
                     continue
@@ -364,7 +370,9 @@ def importance(change: Change, item: Opportunity | None) -> Importance:
         case "opportunity", "deposit":
             return "medium" if learned else "high"
         case "opportunity", "tier":
-            return "high" if change.after == "hot" else "low"
+            if change.after == "super_hot":
+                return "critical"
+            return "high" if {change.before, change.after} & set(HOT) else "low"
         case "opportunity", ("quantity" | "max_per_customer"):
             return "medium"
         case "supplier", "added":

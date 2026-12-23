@@ -8,7 +8,7 @@ export const INNER = [
   "products?id=nt-01-en", "products?id=pcc-00-ja", "products?view=compare", "products?view=timeline", "suppliers?id=nosolomerch", "suppliers?report=jumpichiban", "suppliers?report=gts", "suppliers?sort=trust", "accounts?benefit=wholesale", "suppliers?compare=nosolomerch,tcghaven",
   "prices?tab=countries", "prices?tab=editions", "prices?tab=msrp", "prices?tab=official", "prices?tab=history", "calendar?view=list", "calendar?view=timeline",
   "map?tab=forwarders", "map?country=ES", "feed?tab=channels", "feed?country=SG&when=30", "map?layer=israel", "hunter?mine=1", "alerts?tab=channels", "alerts?tab=history", "sources?tab=quality", "sources?tab=backlog", "sources?tab=platforms",
-  "opportunities?view=check", "opportunities?view=expired", "agents?tab=history", "agents?tab=coverage", "changes?since=30", "reports?week=2026-W52", "agents?tab=changes", "agents?tab=settings",
+  "opportunities?view=check", "opportunities?view=rules", "opportunities?id=offer:turol/nt-01-en/booster_box", "opportunities?view=expired", "agents?tab=history", "agents?tab=coverage", "changes?since=30", "reports?week=2026-W52", "agents?tab=changes", "agents?tab=settings",
 ];
 
 const sample = (name: string) => JSON.parse(readFileSync(new URL(`../src/samples/${name}.json`, import.meta.url), "utf8"));

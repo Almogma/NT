@@ -13,19 +13,13 @@ from ntintel.dataset import DATA_DIR, Topic
 ZONE = ZoneInfo("Asia/Jerusalem")
 
 Factor = Literal[
-    "premium",
-    "market",
+    "price",  # against Bandai's own price
     "credibility",
-    "evidence",
-    "sealed_case",
+    "shipping",  # to Israel, and what it adds to the cost
+    "reviews",
+    "availability",
+    "payment",
     "quantity",
-    "allocation",
-    "israel",
-    "international",
-    "forwarder",
-    "paypal",
-    "deadline",
-    "landed",
 ]
 FACTORS: tuple[Factor, ...] = get_args(Factor)
 Clock = Annotated[str, Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")]
@@ -51,17 +45,31 @@ class ReportSettings(Model):
 
 
 class Thresholds(Model):
-    hot: Percent = 70
-    good: Percent = 55
+    super_hot: Percent = 90
+    hot: Percent = 80
+    interesting: Percent = 65
+    # What an offer must pass before its score can make it hot.
     min_credibility: Percent = 60
+    min_reviews: int = Field(default=20, ge=1, le=10_000)
+    min_rating: float = Field(default=4.0, ge=1, le=5)  # out of 5
+    max_premium: int = Field(default=10, ge=-90, le=500)  # percent above the official price
+    # How far an estimated reference price can take an offer while there is no official one.
+    estimate_allows: Literal["interesting", "hot", "super_hot"] = "hot"
+    max_age_hours: int = Field(default=36, ge=1, le=720)
     min_coverage: Percent = 50
     stale_days: int = Field(default=7, ge=1, le=60)
 
     @model_validator(mode="after")
     def _ordered(self) -> "Thresholds":
-        if self.good > self.hot:
-            raise ValueError("good must not be above hot")
+        if not self.interesting <= self.hot <= self.super_hot:
+            raise ValueError("interesting, hot and super_hot must rise in this order")
         return self
+
+
+class AlertSettings(Model):
+    """Before the same thing is told again about one offer."""
+
+    cooldown_hours: int = Field(default=24, ge=1, le=720)
 
 
 # Hours a record of each kind stays fresh, unless data/agent.json says otherwise.
@@ -85,6 +93,7 @@ class AgentSettings(Model):
     report: ReportSettings
     weights: dict[Factor, Percent]
     thresholds: Thresholds
+    alerts: AlertSettings = AlertSettings()
     freshness: dict[Topic, Annotated[int, Field(ge=1, le=8760)]] = FRESH_FOR
     countries: list[Annotated[str, Field(pattern=r"^[A-Z]{2}$")]]
     languages: list[Annotated[str, Field(pattern=r"^[a-z]{2}$")]]

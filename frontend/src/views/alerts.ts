@@ -3,13 +3,14 @@ import { newsSince } from "../news";
 import { wanted } from "../watches";
 import { newsCard } from "./news";
 import { copy } from "../actions";
+import { HOT_TIERS } from "../agent";
 import { changes } from "../activity";
 import { changeRow } from "../cards";
 import { CHANNELS, ITEM_KINDS, SECRETS_URL, WORKFLOW_URL, type ChannelName, type ItemKind } from "../cloud";
 import { offers, products, suppliers, type Language } from "../data";
 import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
-import { list, pick, t, term, tn } from "../i18n";
+import { formatNumber, list, pick, t, term, tn } from "../i18n";
 import { icon, type Icon } from "../icons";
 import { countryName, kindName, languageName } from "../labels";
 import { live } from "../live";
@@ -29,6 +30,8 @@ const SECRETS: Record<ChannelName, string[]> = {
   email: ["EMAIL_ADDRESS", "EMAIL_PASSWORD"],
   web_push: ["WEB_PUSH"],
 };
+const LEAST = ["min_credibility", "min_reviews", "min_rating", "min_quantity"] as const;
+const MOST = { min_credibility: 100, min_reviews: null, min_rating: 5, min_quantity: null } as const;
 const ruleName = (r: Rule): string => r.name || t("alerts.rule.name.default");
 
 function describe(r: Rule): Html {
@@ -42,6 +45,9 @@ function describe(r: Rule): Html {
     ...(r.max_premium != null ? [t("alerts.rule.maxpremium.tag", { n: r.max_premium })] : []),
     ...(r.min_premium_drop != null ? [t("alerts.rule.drop.tag", { n: r.min_premium_drop })] : []),
     ...(r.wholesale ? [t("alerts.rule.wholesale")] : []),
+    ...(r.tiers ?? []).map((x) => t(`opp.tier.${x}`)),
+    ...LEAST.filter((k) => r[k] != null).map((k) => `${t(`alerts.rule.${k}`)} ${formatNumber(r[k]!)}`),
+    ...(r.ships_to_israel ? [t("hot.route.direct")] : []), ...(r.paypal ? [t("filter.paypal")] : []),
     ...r.channels.map((c) => t(`alerts.channel.${c}`)),
   ];
   return html`<p class="tags">${parts.map((p) => html`<span class="tag">${p}</span>`)}</p>`;
@@ -121,6 +127,7 @@ function editRule(rule: Rule, index: number | null): void {
     <label>${t("alerts.rule.name")}<input name="name" value="${rule.name}" maxlength="80" placeholder="${t("alerts.rule.name.default")}" /></label>
     <p class="muted">${t("alerts.rule.none")}</p>
     ${group(t("alerts.rule.kinds"), "kinds", ITEM_KINDS.map((k): [string, string] => [k, term("item", k)]), rule.kinds, true)}
+    ${group(t("alerts.rule.tiers"), "tiers", HOT_TIERS.map((x): [string, string] => [x, t(`opp.tier.${x}`)]), rule.tiers ?? [])}
     ${group(t("watch.products"), "products", products.map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`]), rule.products)}
     ${group(t("alerts.rule.units"), "units", [...new Set(offers.map((o) => o.unit))].map((u): [string, string] => [u, kindName(u)]), rule.units)}
     ${group(t("filter.language"), "languages", [["en", t("lang.en")], ["ja", t("lang.ja")]], rule.languages)}
@@ -134,6 +141,10 @@ function editRule(rule: Rule, index: number | null): void {
       <label>${t("alerts.rule.drop")}<span class="unit"><input type="number" name="drop" min="0" step="1" inputmode="decimal" value="${rule.min_premium_drop}" /></span><small>${t("alerts.rule.drop.help")}</small></label>
       <label class="check"><input type="checkbox" name="wholesale" ${rule.wholesale && "checked"} />${t("alerts.rule.wholesale")}</label>
     </div>
+    <fieldset class="stack"><legend>${t("alerts.rule.ranked")}</legend><p class="muted">${t("alerts.rule.ranked.help")}</p><div class="fields">
+      ${LEAST.map((k) => html`<label>${t(`alerts.rule.${k}`)}<input type="number" name="${k}" min="${k === "min_credibility" ? 0 : 1}" max="${MOST[k]}" step="${k === "min_rating" ? 0.1 : 1}" inputmode="decimal" value="${rule[k]}" /></label>`)}
+      <label class="check"><input type="checkbox" name="ships_to_israel" ${rule.ships_to_israel && "checked"} />${t("hot.route.direct")}</label>
+      <label class="check"><input type="checkbox" name="paypal" ${rule.paypal && "checked"} />${t("filter.paypal")}</label></div></fieldset>
     <div class="actions sticky"><button type="button" class="primary" data-save>${t("do.save")}</button>${index !== null && html`<button type="button" class="danger" data-delete>${t("do.delete")}</button>`}</div>
   </form>`);
   sheet.addEventListener("click", (event) => {
@@ -143,6 +154,9 @@ function editRule(rule: Rule, index: number | null): void {
       const data = new FormData(sheet.querySelector("form")!);
       const all = (name: string) => data.getAll(name).map(String);
       const max = Number(data.get("max"));
+      const form = sheet.querySelector("form")!;
+      if (!form.reportValidity()) return;
+      const least = (name: string) => (data.get(name) ? Number(data.get(name)) : null);
       const next: Rule = {
         ...rule, id: rule.id || crypto.randomUUID(), name: String(data.get("name")).trim(),
         kinds: all("kinds") as ItemKind[], products: all("products"), suppliers: all("suppliers"), countries: all("countries"),
@@ -152,6 +166,8 @@ function editRule(rule: Rule, index: number | null): void {
         max_premium: data.get("premium") === "" ? null : Number(data.get("premium")),
         min_premium_drop: Number(data.get("drop")) > 0 ? Number(data.get("drop")) : null,
         wholesale: data.has("wholesale"),
+        tiers: all("tiers") as Rule["tiers"], ships_to_israel: data.has("ships_to_israel"), paypal: data.has("paypal"),
+        min_credibility: least("min_credibility"), min_reviews: least("min_reviews"), min_rating: least("min_rating"), min_quantity: least("min_quantity"),
         max_price: max > 0 ? { amount: max, currency: String(data.get("currency")) } : null,
       };
       if (index === null) now.rules.push(next);

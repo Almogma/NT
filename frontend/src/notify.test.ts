@@ -21,6 +21,15 @@ it.each<[Partial<Rule>, Partial<FeedItem>, boolean]>([
   [{ min_premium_drop: 10 }, { premium: 20 }, false],
   [{ wholesale: true, max_premium: -0.5 }, { premium: -30, wholesale: true }, true],
   [{ wholesale: true }, {}, false],
+  [{ tiers: ["hot"] }, { tier: "hot" }, true],
+  [{ tiers: ["hot"] }, { tier: "hot_forwarding" }, false],
+  [{ tiers: ["hot"] }, {}, false],
+  [{ min_credibility: 70, min_reviews: 20, min_rating: 4 }, { credibility: 70, reviews: 20, rating: 4 }, true],
+  [{ min_credibility: 70 }, { credibility: 69 }, false],
+  [{ min_quantity: 4 }, { quantity: null }, false],
+  [{ ships_to_israel: true }, { ships_to_israel: "forwarder" }, false],
+  [{ ships_to_israel: true, paypal: true }, { ships_to_israel: "confirmed", paypal: true }, true],
+  [{ paypal: true }, { paypal: null }, false],
 ])("rule %o on %o gives %s", (rule, news, expected) => {
   expect(fits(item(news), newRule(rule))).toBe(expected);
 });

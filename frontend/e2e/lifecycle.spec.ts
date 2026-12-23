@@ -42,7 +42,7 @@ test("sources that disagree are both shown", async ({ page }) => {
   Object.assign(file.items[2]!, { flags: ["conflicting"], conflicts: [{ field: "price", values: [{ value: "EUR 140.00", url: "https://a.example/" }, { value: "EUR 150.00", url: "https://b.example/" }] }] });
   await agents(page, { "opportunities.json": file });
   await page.goto(`#/opportunities?id=${encodeURIComponent(id)}`);
-  const card = page.locator(".found-one .opportunity");
+  const card = page.locator("#main");
   await expect(card.locator(".conflict")).toContainText("€140");
   await expect(card.locator(".conflict")).toContainText("€150");
   await expect(card).toContainText("Sources disagree");

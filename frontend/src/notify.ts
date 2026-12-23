@@ -13,10 +13,16 @@ export function fits(item: FeedItem, rule: Rule): boolean {
   if (!rule.enabled || item.priority > rule.priority) return false;
   const filters: [string[], string | null][] = [
     [rule.kinds, item.kind], [rule.products, item.product], [rule.suppliers, item.supplier],
-    [rule.countries, item.country], [rule.languages, item.language], [rule.units, item.unit],
+    [rule.countries, item.country], [rule.languages, item.language], [rule.units, item.unit], [rule.tiers ?? [], item.tier ?? null],
   ];
   if (filters.some(([allowed, value]) => allowed.length > 0 && (value === null || !allowed.includes(value)))) return false;
   if (rule.wholesale && !item.wholesale) return false;
+  if (rule.ships_to_israel && item.ships_to_israel !== "confirmed") return false;
+  if (rule.paypal && !item.paypal) return false;
+  const least: [number | null | undefined, number | null | undefined][] = [
+    [rule.min_credibility, item.credibility], [rule.min_reviews, item.reviews], [rule.min_rating, item.rating], [rule.min_quantity, item.quantity],
+  ];
+  if (least.some(([wanted, value]) => wanted != null && (value == null || value < wanted))) return false;
   if (rule.max_premium != null && !withinPremium(item.premium, rule.max_premium, BANDS.at)) return false;
   if (rule.min_premium_drop != null) {
     if (item.premium === null || item.previous_premium === null) return false;

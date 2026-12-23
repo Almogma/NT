@@ -31,6 +31,7 @@ from ntintel.agent import ZONE, AgentSettings, read_settings
 from ntintel.cloud import Live
 from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_dataset
 from ntintel.freshness import Freshness, Record, note, overdue
+from ntintel.opportunities import HOT, Opportunities
 from ntintel.runs import Failure, Run, identity, write
 
 ROOT = DATA_DIR.parent
@@ -95,6 +96,7 @@ def due(
     live: Live | None,
     records: Iterable[Record],
     now: datetime,
+    ranked: Opportunities | None = None,
 ) -> str:
     """Today's work. Every record gets its turn."""
     today = now.astimezone(ZONE).date()
@@ -118,11 +120,22 @@ def due(
 
     records = [*records]
     waiting = overdue(records, now)
-    open_ = [r for r in waiting if r.record == "opportunity"]
+    # Hot offers are read again every day, whatever else waits, and then those that may become hot.
+    items = ranked.items if ranked else []
+    hot = {o.id for o in items if o.tier in HOT}
+    first = {o.id: i for i, o in enumerate(o for o in items if o.id in hot or o.promising)}
+    sellers = {o.supplier for o in items if o.id in first}
+    open_ = [r for r in records if r.record == "opportunity" and r.ref in hot and r not in waiting]
+    open_ += [r for r in waiting if r.record == "opportunity"]
+    open_.sort(key=lambda r: first.get(r.ref, len(first)))
 
     section(
         "Problems the monitoring found",
         [f"{p.kind}: {p.record} {p.url}" for p in live.problems] if live else [],
+    )
+    section(
+        "Hot offers, to verify in full: price, stock, deadline, shipping to Israel, reviews",
+        [f"{o.id} (score {o.score}) {o.url}" for o in items if o.id in hot],
     )
     section(f"Listings to read again ({len(open_)} are due)", map(_line, _pages(open_)[:LISTINGS]))
     suppliers: dict[str, list[Record]] = {}
@@ -131,7 +144,10 @@ def due(
             suppliers.setdefault(record.ref, []).append(record)
     listed = {s.id for s in data.suppliers if s.naruto_listed}
     # Those that sell the game first, and among them those with the most to look at.
-    order = sorted(suppliers, key=lambda ref: (ref not in listed, -len(suppliers[ref]), ref))
+    order = sorted(
+        suppliers,
+        key=lambda ref: (ref not in sellers, ref not in listed, -len(suppliers[ref]), ref),
+    )
     section(
         f"Suppliers to check ({len(suppliers)} are due)",
         [
@@ -325,8 +341,9 @@ def main() -> int:
             place = Path(rest[0]) if rest else None
             live = _load(place, "live.json", Live)
             fresh = _load(place, "freshness.json", Freshness)
+            ranked = _load(place, "opportunities.json", Opportunities)
             records = fresh.records if fresh else []
-            print(due(read_dataset(), read_settings(), live, records, datetime.now(UTC)))
+            print(due(read_dataset(), read_settings(), live, records, datetime.now(UTC), ranked))
         case ["note", topic, ref, ("ok" | "unreachable" | "barred" | "unclear") as answer]:
             data = read_dataset()
             topic = TypeAdapter(Topic).validate_python(topic)

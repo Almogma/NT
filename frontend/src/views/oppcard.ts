@@ -1,5 +1,5 @@
 /** One opportunity as a card: what it costs, what was checked, why it stands out and what speaks against it. */
-import { CHECKS, FACTORS, type FactorId, type FactorScore, type Opportunity, type Point } from "../agent";
+import { CHECKS, FACTORS, type FactorId, type FactorScore, type GateId, type Opportunity, type Said, type Tier, HOT_TIERS } from "../agent";
 import { monogram, productArt } from "../art";
 import { offerTitle, trustLink } from "../cards";
 import { productById, supplierById } from "../data";
@@ -16,8 +16,7 @@ import { ring, sign, stage, stars, toneOf, type Tone } from "../signs";
 import { followButton, outside } from "../view";
 import { conflictBox } from "./fresh";
 
-export const HOT = ["super_hot", "hot", "hot_forwarding"] as const;
-export const isHot = (i: Opportunity): boolean => (HOT as readonly string[]).includes(i.tier);
+export const isHot = (i: Opportunity): boolean => (HOT_TIERS as readonly Tier[]).includes(i.tier);
 export const opportunityHash = (i: Opportunity): string => `#/opportunities?id=${encodeURIComponent(i.id)}`;
 /** "NT-01 booster box", for other pages. */
 export const opportunityName = (item: Opportunity): string => {
@@ -29,20 +28,32 @@ export const measured = (i: Opportunity): Result | null => {
   return price && measure({ product: i.product, unit: i.unit, price, country: i.country });
 };
 
-const numberOf = (value: Point["value"]): string => (typeof value === "number" ? formatNumber(Math.abs(Math.round(value))) : (value ?? ""));
-/** A reason or a limit in words. One nobody has named yet shows its plain name. */
-export function pointText(group: "reason" | "limit", p: Point): string {
-  const value = p.id.includes("deadline") && typeof p.value === "string" ? relativeDays(today(), p.value) : numberOf(p.value);
-  return term(`hot.${group}`, p.id).replaceAll("{n}", value);
+type Point = Said<string>;
+/** Ratings keep one decimal. Percents, scores and counts are whole. */
+const numberOf = ({ id, value }: Point): string => (typeof value === "number" ? formatNumber(id === "good_reviews" ? Math.round(value * 10) / 10 : Math.abs(Math.round(value))) : value ? formatDate(value) : "");
+/** A reason or a limit in words. One this page does not know yet shows its plain name. */
+export const pointText = (group: "reason" | "limit", p: Point): string => term(`opp.${group}`, p.id).replaceAll("{n}", numberOf(p));
+/** Why a check did not pass, or what holds an offer back, as a line of its own. */
+export function gateText(gate: GateId | "deadline"): string {
+  const text = gate === "deadline" ? t("hot.changed.deadline") : term("opp.gate", gate);
+  return `${text[0]!.toUpperCase()}${text.slice(1).replace(/\.$/, "")}`;
 }
-const points = (group: "reason" | "limit", all: Point[], most = Infinity): Html | false => all.length > 0 && html`<ul class="points points-${group}">${all.slice(0, most).map((p) => html`<li>${icon(group === "reason" ? "check" : "question")}<span>${pointText(group, p)}</span></li>`)}</ul>`;
-export const pointList = points;
+/** The gap to the reference at today's rate, so it never differs from the badge beside it. */
+function sameGap(i: Opportunity, all: readonly Point[]): Point[] {
+  const now = measured(i);
+  const gap = now && (known(now) ? now.percent : estimateOf(now)?.percent);
+  return all.map((p) => (/^(below|near|above)_/.test(p.id) && gap != null && gap < 0 === p.id.startsWith("below") ? { ...p, value: gap } : p));
+}
+const points = (group: "reason" | "limit", all: readonly Point[], most = Infinity): Html | false => all.length > 0 && html`<ul class="points points-${group}">${all.slice(0, most).map((p) => html`<li>${icon(group === "reason" ? "check" : "question")}<span>${p.url ? outside(p.url, pointText(group, p), "point-link") : pointText(group, p)}</span></li>`)}</ul>`;
+export const pointList = (i: Opportunity, group: "reason" | "limit"): Html | false => points(group, sameGap(i, group === "reason" ? i.reasons : i.limits));
 
 const PASSED = { true: "yes", false: "no", null: "maybe" } as const satisfies Record<string, Tone>;
 const toneOfCheck = (passed: boolean | null): Tone => PASSED[String(passed) as keyof typeof PASSED];
 export const passedCount = (i: Opportunity): number => i.checks.filter((c) => c.passed === true).length;
 /** Every mandatory check as one mark, so the evidence is seen before a word is read. */
-export function evidenceStrip(i: Opportunity): Html {
+export function evidenceStrip(i: Opportunity): Html | false {
+  // A copy from before the checks existed says nothing about them.
+  if (!i.checks.length) return false;
   const n = passedCount(i);
   const missing = CHECKS.map((id) => i.checks.find((c) => c.id === id)).filter((c) => c !== undefined && c.passed !== true).map((c) => t(`hot.check.${c!.id}`));
   return html`<div class="strip" title="${missing.length ? `${t("hot.missing")} ${missing.join(", ")}` : t("hot.allpassed")}">
@@ -101,7 +112,8 @@ export function opportunityCard(item: Opportunity, now = today(), featured = fal
   const deposit = minorToMoney(item.deposit_minor, item.deposit_currency);
   const target = reached(item);
   const most = featured ? 6 : 3;
-  const rest = item.reasons.length > most || item.limits.length > 2;
+  const [reasons, limits] = [sameGap(item, item.reasons), sameGap(item, item.limits)];
+  const rest = reasons.length > most || limits.length > 2;
   return html`<li class="opportunity card edge-${item.tier} ${featured && "featured"}" id="${item.id}">
     ${product && stage(item.language, html`<span class="lead-art">${productArt(product, item.unit ?? undefined)}</span>`, { start: language(item.language), end: scoreRing(item, featured) })}
     <div class="card-body">
@@ -118,12 +130,12 @@ export function opportunityCard(item: Opportunity, now = today(), featured = fal
         ${deposit && html`<span class="tag">${t("opp.deposit", { price: formatPrice(deposit) })}</span>`}</p>
       ${evidenceStrip(item)}
       <ul class="signs">${routeSign(item)}${sign("card", t("card.paypal"), toneOf(item.paypal), `${t("supplier.paypal")}: ${yesNo(item.paypal)}`)}</ul>
-      ${points("reason", item.reasons, most)}${points("limit", item.limits, 2)}
+      ${points("reason", reasons, most)}${points("limit", limits, 2)}
       ${againstRules(item)}
       ${conflictBox(item)}
       <details class="card-details"><summary>${t("card.more")}</summary>
-        ${rest && html`${points("reason", item.reasons.slice(most))}${points("limit", item.limits.slice(2))}`}
-        <h4>${t("opp.breakdown")}</h4>${factorList(item)}</details>
+        ${rest && html`${points("reason", reasons.slice(most))}${points("limit", limits.slice(2))}`}
+        ${item.factors.length > 0 && html`<h4>${t("opp.breakdown")}</h4>${factorList(item)}`}</details>
       <div class="card-foot">
         <a class="button small primary" href="${opportunityHash(item)}">${t("hot.details")}</a>
         ${outside(item.url, html`${icon("link")}${t(item.origin === "post" ? "card.open.post" : "card.open")}`, "button small")}
