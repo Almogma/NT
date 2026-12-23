@@ -52,7 +52,7 @@ Bandai pages and shops are connected. The rest are not. Details and terms links 
 "Automatic" in a channel record means the platform permits it. It does not mean a monitor is running.
 
 - X posts were read in public search results, not on X. Their dates come from the post number.
-- Facebook, Instagram and Reddit pages could not be opened. Only their addresses were checked, through the owner's site or search.
+- Facebook and Instagram bar automated reading in robots.txt, so their pages were not opened. Reddit could not be reached. Only the addresses were checked, through the owner's site or search.
 - Private sellers are not named. Members-only groups were not entered.
 
 ## Shops reviewed for monitoring
