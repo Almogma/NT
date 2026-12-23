@@ -76,6 +76,34 @@ class Product(Model):
     sources: list[Source] = Field(min_length=1)
 
 
+Region = Literal["global", "japan", "asia"]
+
+
+class PastPrice(Model):
+    price: Money
+    tax_included: bool | None
+    seen_at: AwareDatetime
+    replaced_at: AwareDatetime
+    url: HttpUrl
+
+
+class MsrpRecord(Model):
+    """What one of Bandai's regional sites says about a product's suggested retail price."""
+
+    product: Slug
+    unit: str
+    region: Region
+    # not_shown: the page has no price line at all, unlike one that says "coming soon".
+    state: Literal["published", "coming_soon", "not_shown"]
+    price: Money | None
+    tax_included: bool | None  # None when Bandai does not say
+    quote: str | None = Field(max_length=60)  # the price as printed, never more of the page
+    announced_on: date | None
+    seen_at: AwareDatetime | None
+    source: Source
+    history: list[PastPrice]
+
+
 class Contact(Model):
     channel: Literal["email", "phone", "whatsapp", "form", "line", "wechat"]
     value: str
@@ -377,6 +405,7 @@ class Post(Model):
 
 class Dataset(Model):
     products: list[Product]
+    msrp: list[MsrpRecord]
     suppliers: list[Supplier]
     offers: list[Offer]
     events: list[Event]
@@ -482,6 +511,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
         if watch.url.scheme != "https":
             problems.append(f"watch {watch.id}: needs https")
 
+    problems += _msrp_problems(data)
     problems += _social_problems(data)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
@@ -519,6 +549,50 @@ def _supplier_conflicts(supplier: Supplier) -> list[str]:
     paypal = any(p.method == "paypal" for p in supplier.payments)
     if paypal and supplier.accepts_paypal is not True:
         problems.append(f"{label}: accepts_paypal disagrees with its payment methods")
+    return problems
+
+
+OFFICIAL_SITE = "www.naruto-cardgame.com"
+
+
+def _msrp_problems(data: Dataset) -> list[str]:
+    """An official price must come from Bandai's own site, and be filed once."""
+    problems: list[str] = []
+    products = {p.id: p for p in data.products}
+    seen: set[tuple[str, str, str]] = set()
+    home: dict[str, list[Money]] = {}
+    for record in data.msrp:
+        label = f"msrp {record.product}/{record.region}/{record.unit}"
+        product = products.get(record.product)
+        if product is None:
+            problems.append(f"{label}: unknown product")
+            continue
+        if record.unit not in {product.kind, *(u.kind for u in product.units)}:
+            problems.append(f"{label}: unknown unit")
+        if (record.region == "japan") != (product.language == "ja"):
+            problems.append(f"{label}: the region does not sell this language")
+        key = (record.product, record.region, record.unit)
+        if key in seen:
+            problems.append(f"{label}: listed twice")
+        seen.add(key)
+        if record.source.kind != "official_statement" or record.source.url.host != OFFICIAL_SITE:
+            problems.append(f"{label}: needs Bandai's own page as its source")
+        if (record.state == "published") != (record.price is not None):
+            problems.append(f"{label}: state and price disagree")
+        if (record.price is None) != (record.seen_at is None):
+            problems.append(f"{label}: a price needs the time it was first seen")
+        ends = [h.replaced_at for h in record.history]
+        starts = [h.seen_at for h in record.history]
+        if record.seen_at:
+            starts.append(record.seen_at)
+        if starts != sorted(starts) or any(a > b for a, b in zip(ends, starts[1:], strict=False)):
+            problems.append(f"{label}: its history is out of order")
+        if record.price and record.region != "asia":
+            home.setdefault(record.product, []).append(record.price)
+    for product in data.products:
+        prices = home.get(product.id, [])
+        if (product.msrp is None and prices) or (product.msrp and product.msrp not in prices):
+            problems.append(f"product {product.id}: msrp disagrees with msrp.json")
     return problems
 
 
@@ -576,6 +650,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
     found: list[Source | ChannelEvidence | Post] = [
         *(e for c in data.channels for e in c.evidence),
         *data.posts,
+        *(r.source for r in data.msrp),
     ]
     for p in data.products:
         found += [

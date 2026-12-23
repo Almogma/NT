@@ -65,6 +65,18 @@ Visual identity: warm charcoal and orange, Dela Gothic One headings, and a kanji
 
 The PWA patterns (relative paths, network-first page, safe-area spacing, touch sizes) are reused from an earlier project by the same owner.
 
+## Official prices and premiums
+
+`data/msrp.json` has one record for each product, unit and regional Bandai site. `frontend/src/msrp.ts` measures asking prices against it for the pages, and `backend/ntintel/msrp.py` does the same for alerts. Both run the cases in `frontend/src/samples/premium_cases.json`, so change them together.
+
+- A missing price stays missing. No price is estimated from another game or product.
+- A price for another size is "calculated", and only with packaging that at least two sources state.
+- The seller's country picks the region: `global` is the /en site, `asia` the two Asian sites. Bandai does not list countries for each site, so the Asian list in the code is our reading of its event and distributor pages. Another region's price is used only when the seller's own has none, and is marked `cross_region`.
+- A Japanese edition is always measured against Japan's price.
+- Tax is compared only when both sides state it. Otherwise the result says it is unknown.
+- 25% above belongs to the lower band. Within 0.5% counts as "at MSRP".
+- Old prices are converted at today's rate, so a chart moves only when the seller changes the price.
+
 ## Hosting the backend
 
 Decided on 23 December 2026: no server for now, so the monitoring runs locally. For when that changes: continuous polling rules out hosts that sleep. Prices were read in December 2026 and exclude tax; third-party pages are marked.
