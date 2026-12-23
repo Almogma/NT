@@ -26,7 +26,7 @@ class Site:
 
     def __init__(self) -> None:
         full = read_dataset()
-        self.data = full.model_copy(update={"events": []})
+        self.data = full.model_copy(update={"events": [], "posts": []})
         self.urls = {w.id: str(w.url) for w in full.watch}
         self.live: Live | None = None
         self.state = State()
@@ -321,3 +321,46 @@ def test_wholesale_suppliers_are_marked(site):
     site.data = type(site.data).model_validate(raw)
     [item] = [i for i in site.check({}).found if i.kind == "new_supplier"]
     assert item.wholesale
+
+
+# ---------- Posts and editions ----------
+
+
+def test_posts_become_news_and_their_deadline_is_remembered(site):
+    posts = read_dataset().posts
+    case = next(p for p in posts if p.id == "sg-case-1900")
+    site.check({}, hours=1)
+    site.data = site.data.model_copy(update={"posts": [case]})
+    found = [i for i in site.check({}, hours=1).found if i.source == "dataset"]
+    assert {i.kind for i in found} == {"social_post", "deadline"}
+    post = next(i for i in found if i.kind == "social_post")
+    assert (post.title.en, post.priority, post.country) == (case.summary.en, 1, "SG")
+    assert (post.price_minor, post.currency, post.unit) == (190000, "SGD", "booster_case")
+    reminder = next(i for i in found if i.kind == "deadline")
+    assert reminder.title.he.endswith("מועד אחרון בעוד 2 ימים")
+    assert not [i for i in site.check({}, hours=1).found if i.source == "dataset"]
+
+
+def test_posts_known_before_posts_were_followed_are_no_news(site):
+    site.check({})
+    site.state.dataset.posts = None
+    site.data = site.data.model_copy(update={"posts": read_dataset().posts})
+    assert not [i for i in site.check({}).found if i.kind == "social_post"]
+
+
+def test_one_edition_announces_a_code_once_but_the_other_is_news_too(site):
+    pages = [NEWS, "bandai-products", "bandai-asia-news", "bandai-jp-news"]
+
+    def everywhere(code):
+        # The product lists need a card, or they count as redesigned.
+        card = '<a href="/en/products/x.php"><dl><dt>MSRP</dt><dd>COMING SOON</dd></dl></a>'
+        return site.check({p: f"<main><p>Set [{code}]</p>{card}</main>" for p in pages})
+
+    everywhere("NT-01")
+    found = [i for i in everywhere("NT-02").found if i.codes == ["NT-02"]]
+    assert sorted((i.kind, i.language, i.priority) for i in found) == [
+        ("new_product", "en", 1),
+        ("new_product", "ja", 1),
+        ("official_update", "en", 2),
+        ("official_update", "en", 2),
+    ]
