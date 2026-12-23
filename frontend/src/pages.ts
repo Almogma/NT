@@ -22,6 +22,7 @@ export const pages: Page[] = [
   { path: "products", icon: "cards", title: "nav.products", group: "nav.group.market", load: () => import("./views/products").then((m) => m.productsView) },
   { path: "calendar", icon: "calendar", title: "nav.calendar", group: "nav.group.market", load: () => import("./views/calendar").then((m) => m.calendarView) },
   { path: "prices", icon: "chart", title: "nav.prices", group: "nav.group.market", load: () => import("./views/prices").then((m) => m.pricesView) },
+  { path: "analytics", icon: "trend", title: "nav.analytics", group: "nav.group.market", load: () => import("./views/analytics").then((m) => m.analyticsView) },
   { path: "suppliers", icon: "store", title: "nav.suppliers", short: "nav.suppliers.short", group: "nav.group.market", load: () => import("./views/suppliers").then((m) => m.suppliersView) },
   { path: "accounts", icon: "card", title: "nav.accounts", group: "nav.group.market", load: () => import("./views/accounts").then((m) => m.accountsView) },
   { path: "map", icon: "globe", title: "nav.map", group: "nav.group.market", load: () => import("./views/map").then((m) => m.mapView) },

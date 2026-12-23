@@ -17,6 +17,8 @@
 - Store pages show the user's own deals with the store and its price history
 - Blocks of the Command Center can be switched off
 - New pages: ranked opportunities with a score, its reasons and a separate place for what still needs verification; daily reports with an archive; the agents, their runs, their failures and their settings
+- A collection of sealed products, singles and graded cards: what each cost, what it may be worth and why, sales and gains, value over time, export
+- Analytics that open with a sentence: stores by country and credibility, English against Japanese, asking prices by country, daily finds, restocks and price changes, coverage of the research, and the user's own answers, allocations and payments
 - Calculator compares shipping offers, plans a deposit and saves scenarios
 - Backup and restore of everything kept in the browser
 - Official price records for every product and region, with Bandai's page as evidence, and the premium of each asking price over them
