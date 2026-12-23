@@ -1100,7 +1100,7 @@
  },
  {
   "supplier": "fantasiacards",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T23:21:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -1171,6 +1171,15 @@
     "text": "Its eBay store shows 100% positive feedback and 714 items sold.",
     "text_he": "חנות ה-eBay שלה מציגה 100% משוב חיובי ו-714 פריטים שנמכרו.",
     "topic": "fulfilment",
+    "direction": "supports"
+   },
+   {
+    "url": "https://fantasiacards.de/policies/legal-notice",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice names a civil law partnership in Kassel with VAT number DE361493111. The VAT register did not answer when we tried to confirm it.",
+    "text_he": "העמוד המשפטי מציין שותפות אזרחית בקאסל עם מספר מע\"מ DE361493111. מרשם המע\"מ לא ענה כשניסינו לאמת אותו.",
+    "topic": "legal_notice",
     "direction": "supports"
    }
   ],
@@ -4249,7 +4258,7 @@
  },
  {
   "supplier": "many-realms",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-23T23:21:00Z",
   "reviews": [],
   "findings": [
    {
@@ -4261,6 +4270,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2007-02-24"
+   },
+   {
+    "url": "https://www.yugioh-card.com/en/events/ygo_x_efootball/ots_locations/",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "Konami lists its Las Vegas store at 6209 Dean Martin Drive as an official tournament store, with a contact address at manyrealms.com.",
+    "text_he": "קונאמי מציגה את החנות שלה ב-6209 Dean Martin Drive בלאס וגאס כחנות טורנירים רשמית, עם כתובת ליצירת קשר ב-manyrealms.com.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -4619,6 +4637,148 @@
     "text_he": "מוכרת קלפי One Piece. מספר חברה LLP0016532-LGN.",
     "topic": "legal_notice",
     "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "punkouter-games",
+  "checked_at": "2026-12-23T23:21:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thecardshopfinder.com/fl/gainesville/punkouter-games/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 171,
+    "as_of": "2026-07-31T00:00:00Z",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "themes": [],
+    "caution": {
+     "en": "A Google rating of the store in Gainesville as quoted by a card shop directory in July 2026. We did not read the reviews themselves.",
+     "he": "דירוג Google של החנות ב-Gainesville, כפי שצוטט במדריך חנויות קלפים ביולי 2026. לא קראנו את הביקורות עצמן."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.yugioh-card.com/en/events/ygo_x_efootball/ots_locations/",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "Konami lists it as an official tournament store at 2441 NW 43rd St, Gainesville, with a contact address at punkouter.com.",
+    "text_he": "קונאמי מציגה אותה כחנות טורנירים רשמית ב-2441 NW 43rd St, Gainesville, עם כתובת ליצירת קשר ב-punkouter.com.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.ebay.com/str/punkoutergames",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "Its eBay store shows 99.8% positive feedback and about 19,000 items sold.",
+    "text_he": "חנות ה-eBay שלה מציגה 99.8% משוב חיובי וכ-19,000 פריטים שנמכרו.",
+    "topic": "fulfilment",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/punkouter.com",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "The address punkouter.com was registered on 2021-01-16.",
+    "text_he": "הכתובת punkouter.com נרשמה בתאריך 2021-01-16.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-01-16"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "dragon-eye-gaming",
+  "checked_at": "2026-12-23T23:21:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/net/v1/domain/dragoneyegaming.net",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "The address dragoneyegaming.net was registered on 2024-08-25.",
+    "text_he": "הכתובת dragoneyegaming.net נרשמה בתאריך 2024-08-25.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-08-25"
+   },
+   {
+    "url": "https://ca.trustpilot.com/review/dragoneyegaming.com",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "A Trustpilot page exists for dragoneyegaming.com, another address with the same name: 3.1 of 5 from 48 reviews, the newest from 2021. We do not know whether it is the same business.",
+    "text_he": "יש עמוד Trustpilot ל-dragoneyegaming.com, כתובת אחרת עם אותו שם: 3.1 מתוך 5 לפי 48 ביקורות, האחרונות מ-2021. לא ידוע לנו אם זה אותו עסק.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "p-rex-hobby",
+  "checked_at": "2026-12-23T23:21:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/prexhobby.com",
+    "rating": 4.1,
+    "scale": 5,
+    "count": 5,
+    "recent_count": 5,
+    "one_star_percent": 0,
+    "invited": false,
+    "as_of": "2026-12-23T23:21:00Z",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Fast shipping.",
+      "text_he": "משלוח מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Careful packaging.",
+      "text_he": "אריזה קפדנית."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Quick answers.",
+      "text_he": "מענה מהיר."
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/prexhobby.com",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "The address prexhobby.com was registered on 2022-07-31.",
+    "text_he": "הכתובת prexhobby.com נרשמה בתאריך 2022-07-31.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-07-31"
    }
   ],
   "risks": [],
