@@ -1,0 +1,456 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-24T12:00:00Z",
+ "suppliers": {
+  "gametrade": {
+   "url": "https://www.gametrade.it/",
+   "checked_at": "2026-12-24T12:00:00Z",
+   "listed": false,
+   "result": "incomplete",
+   "conditions": [
+    {
+     "id": "score",
+     "result": "unknown"
+    },
+    {
+     "id": "register",
+     "result": "unknown"
+    },
+    {
+     "id": "reviews",
+     "result": "unknown"
+    },
+    {
+     "id": "risks",
+     "result": "passed"
+    },
+    {
+     "id": "consumer",
+     "result": "failed"
+    },
+    {
+     "id": "site",
+     "result": "unknown"
+    }
+   ],
+   "checks": [
+    {
+     "id": "phishing_lists",
+     "result": "passed",
+     "text": "Not on the phishing and malware lists of CERT Polska, Quad9 and Cloudflare.",
+     "text_he": "לא מופיע ברשימות הפישינג והנוזקות של CERT Polska, ‏Quad9 ו-Cloudflare.",
+     "url": "https://quad9.net/result/?url=www.gametrade.it",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "https_certificate",
+     "result": "passed",
+     "text": "The connection is encrypted with a valid certificate, until 2027-02-22.",
+     "text_he": "החיבור מוצפן עם תעודת אבטחה תקפה, עד 2027-02-22.",
+     "url": "https://www.gametrade.it/",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "domain_age",
+     "result": "unknown",
+     "text": "We found no public date for this address.",
+     "text_he": "לא מצאנו תאריך פומבי לכתובת הזאת.",
+     "url": "https://rdap.org/domain/gametrade.it",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "lookalike",
+     "result": "passed",
+     "text": "The address does not resemble a known brand or another store on our list.",
+     "text_he": "הכתובת לא דומה למותג מוכר או לחנות אחרת ברשימה.",
+     "url": "https://www.gametrade.it/",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "official_address",
+     "result": "unknown",
+     "text": "We found no independent page that names this address as the store's.",
+     "text_he": "לא מצאנו עמוד עצמאי שמציין שזו הכתובת של החנות.",
+     "url": null,
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "scam_reports",
+     "result": "unknown",
+     "text": "No review page was read lately, so reports of fraud were not ruled out.",
+     "text_he": "לא נקרא לאחרונה עמוד ביקורות, ולכן דיווחים על הונאה לא נשללו.",
+     "url": null,
+     "checked_at": "2026-12-23T20:32:00Z"
+    },
+    {
+     "id": "payment",
+     "result": "unknown",
+     "text": "The payment methods were not confirmed yet.",
+     "text_he": "אמצעי התשלום עוד לא אומתו.",
+     "url": "https://www.gametrade.it/",
+     "checked_at": "2026-12-24T12:00:00Z"
+    }
+   ]
+  },
+  "oupi": {
+   "url": "https://oupi.eu/",
+   "checked_at": "2026-12-24T12:00:00Z",
+   "listed": false,
+   "result": "incomplete",
+   "conditions": [
+    {
+     "id": "score",
+     "result": "passed"
+    },
+    {
+     "id": "register",
+     "result": "passed"
+    },
+    {
+     "id": "reviews",
+     "result": "passed"
+    },
+    {
+     "id": "risks",
+     "result": "passed"
+    },
+    {
+     "id": "consumer",
+     "result": "passed"
+    },
+    {
+     "id": "site",
+     "result": "unknown"
+    }
+   ],
+   "checks": [
+    {
+     "id": "phishing_lists",
+     "result": "passed",
+     "text": "Not on the phishing and malware lists of CERT Polska, Quad9 and Cloudflare.",
+     "text_he": "לא מופיע ברשימות הפישינג והנוזקות של CERT Polska, ‏Quad9 ו-Cloudflare.",
+     "url": "https://quad9.net/result/?url=oupi.eu",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "https_certificate",
+     "result": "passed",
+     "text": "The connection is encrypted with a valid certificate, until 2027-02-22.",
+     "text_he": "החיבור מוצפן עם תעודת אבטחה תקפה, עד 2027-02-22.",
+     "url": "https://oupi.eu/",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "domain_age",
+     "result": "unknown",
+     "text": "We found no public date for this address.",
+     "text_he": "לא מצאנו תאריך פומבי לכתובת הזאת.",
+     "url": "https://rdap.org/domain/oupi.eu",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "lookalike",
+     "result": "passed",
+     "text": "The address does not resemble a known brand or another store on our list.",
+     "text_he": "הכתובת לא דומה למותג מוכר או לחנות אחרת ברשימה.",
+     "url": "https://oupi.eu/",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "official_address",
+     "result": "passed",
+     "text": "An independent page about the store names the address oupi.eu.",
+     "text_he": "עמוד עצמאי על החנות מציין את הכתובת oupi.eu.",
+     "url": "https://www.trustpilot.com/review/oupi.eu",
+     "checked_at": "2026-12-23T20:32:00Z"
+    },
+    {
+     "id": "scam_reports",
+     "result": "passed",
+     "text": "We read the review pages we could open and found no report of fraud.",
+     "text_he": "קראנו את עמודי הביקורות שנפתחו לנו, ולא מצאנו דיווח על הונאה.",
+     "url": "https://www.trustpilot.com/review/oupi.eu",
+     "checked_at": "2026-12-23T23:07:00Z"
+    },
+    {
+     "id": "payment",
+     "result": "passed",
+     "text": "Accepts a payment method through which a buyer can claim the money back.",
+     "text_he": "מקבלת אמצעי תשלום שמאפשר לקונה לבקש את הכסף בחזרה.",
+     "url": "https://oupi.eu/en/",
+     "checked_at": "2026-12-23T22:26:00Z"
+    }
+   ]
+  },
+  "nippon-tcg": {
+   "url": "https://nippontcg.com/",
+   "checked_at": "2026-12-24T12:00:00Z",
+   "listed": false,
+   "result": "failed",
+   "conditions": [
+    {
+     "id": "score",
+     "result": "unknown"
+    },
+    {
+     "id": "register",
+     "result": "unknown"
+    },
+    {
+     "id": "reviews",
+     "result": "failed"
+    },
+    {
+     "id": "risks",
+     "result": "failed"
+    },
+    {
+     "id": "consumer",
+     "result": "failed"
+    },
+    {
+     "id": "site",
+     "result": "failed"
+    }
+   ],
+   "checks": [
+    {
+     "id": "phishing_lists",
+     "result": "passed",
+     "text": "Not on the phishing and malware lists of CERT Polska, Quad9 and Cloudflare.",
+     "text_he": "לא מופיע ברשימות הפישינג והנוזקות של CERT Polska, ‏Quad9 ו-Cloudflare.",
+     "url": "https://quad9.net/result/?url=nippontcg.com",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "https_certificate",
+     "result": "passed",
+     "text": "The connection is encrypted with a valid certificate, until 2027-02-22.",
+     "text_he": "החיבור מוצפן עם תעודת אבטחה תקפה, עד 2027-02-22.",
+     "url": "https://nippontcg.com/",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "domain_age",
+     "result": "failed",
+     "text": "The address was registered on 2026-06-27. That is under 2 years, which calls for care.",
+     "text_he": "הכתובת נרשמה ב-2026-06-27. זה פחות מ-2 שנים, ולכן צריך להיזהר.",
+     "url": "https://rdap.verisign.com/com/v1/domain/nippontcg.com",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "lookalike",
+     "result": "passed",
+     "text": "The address does not resemble a known brand or another store on our list.",
+     "text_he": "הכתובת לא דומה למותג מוכר או לחנות אחרת ברשימה.",
+     "url": "https://nippontcg.com/",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "official_address",
+     "result": "passed",
+     "text": "An independent page about the store names the address nippontcg.com.",
+     "text_he": "עמוד עצמאי על החנות מציין את הכתובת nippontcg.com.",
+     "url": "https://www.trustpilot.com/review/nippontcg.com",
+     "checked_at": "2026-12-23T20:32:00Z"
+    },
+    {
+     "id": "scam_reports",
+     "result": "failed",
+     "text": "There is a report of fraud, which we could not confirm: One unconfirmed review accuses the store of taking payment and sending nothing.",
+     "text_he": "יש דיווח על הונאה שלא הצלחנו לאמת: ביקורת אחת שלא אומתה מאשימה את החנות שגבתה תשלום ולא שלחה דבר.",
+     "url": "https://www.trustpilot.com/review/nippontcg.com",
+     "checked_at": "2026-12-23T20:32:00Z"
+    },
+    {
+     "id": "payment",
+     "result": "failed",
+     "text": "We found only payment methods without buyer protection.",
+     "text_he": "מצאנו רק אמצעי תשלום בלי הגנה לקונה.",
+     "url": "https://nippontcg.com/",
+     "checked_at": "2026-12-23T05:34:00Z"
+    }
+   ]
+  },
+  "jumpichiban": {
+   "url": "https://jumpichiban.com/",
+   "checked_at": "2026-12-24T12:00:00Z",
+   "listed": true,
+   "result": "passed",
+   "conditions": [
+    {
+     "id": "score",
+     "result": "passed"
+    },
+    {
+     "id": "register",
+     "result": "passed"
+    },
+    {
+     "id": "reviews",
+     "result": "passed"
+    },
+    {
+     "id": "risks",
+     "result": "passed"
+    },
+    {
+     "id": "consumer",
+     "result": "passed"
+    },
+    {
+     "id": "site",
+     "result": "passed"
+    }
+   ],
+   "checks": [
+    {
+     "id": "phishing_lists",
+     "result": "passed",
+     "text": "Not on the phishing and malware lists of CERT Polska, Quad9 and Cloudflare.",
+     "text_he": "לא מופיע ברשימות הפישינג והנוזקות של CERT Polska, ‏Quad9 ו-Cloudflare.",
+     "url": "https://quad9.net/result/?url=jumpichiban.com",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "https_certificate",
+     "result": "passed",
+     "text": "The connection is encrypted with a valid certificate, until 2027-02-22.",
+     "text_he": "החיבור מוצפן עם תעודת אבטחה תקפה, עד 2027-02-22.",
+     "url": "https://jumpichiban.com/",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "domain_age",
+     "result": "passed",
+     "text": "The address was registered on 2022-08-16.",
+     "text_he": "הכתובת נרשמה ב-2022-08-16.",
+     "url": "https://rdap.verisign.com/com/v1/domain/jumpichiban.com",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "lookalike",
+     "result": "passed",
+     "text": "The address does not resemble a known brand or another store on our list.",
+     "text_he": "הכתובת לא דומה למותג מוכר או לחנות אחרת ברשימה.",
+     "url": "https://jumpichiban.com/",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "official_address",
+     "result": "passed",
+     "text": "An independent page about the store names the address jumpichiban.com.",
+     "text_he": "עמוד עצמאי על החנות מציין את הכתובת jumpichiban.com.",
+     "url": "https://uk.trustpilot.com/review/jumpichiban.com",
+     "checked_at": "2026-12-23T20:32:00Z"
+    },
+    {
+     "id": "scam_reports",
+     "result": "passed",
+     "text": "We read the review pages we could open and found no report of fraud.",
+     "text_he": "קראנו את עמודי הביקורות שנפתחו לנו, ולא מצאנו דיווח על הונאה.",
+     "url": "https://uk.trustpilot.com/review/jumpichiban.com",
+     "checked_at": "2026-12-23T23:10:00Z"
+    },
+    {
+     "id": "payment",
+     "result": "passed",
+     "text": "Accepts a payment method through which a buyer can claim the money back.",
+     "text_he": "מקבלת אמצעי תשלום שמאפשר לקונה לבקש את הכסף בחזרה.",
+     "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+     "checked_at": "2026-12-23T19:17:30Z"
+    }
+   ]
+  },
+  "nin-nin-game": {
+   "url": "https://www.nin-nin-game.com/",
+   "checked_at": "2026-12-24T12:00:00Z",
+   "listed": false,
+   "result": "passed",
+   "conditions": [
+    {
+     "id": "score",
+     "result": "passed"
+    },
+    {
+     "id": "register",
+     "result": "unknown"
+    },
+    {
+     "id": "reviews",
+     "result": "passed"
+    },
+    {
+     "id": "risks",
+     "result": "passed"
+    },
+    {
+     "id": "consumer",
+     "result": "passed"
+    },
+    {
+     "id": "site",
+     "result": "passed"
+    }
+   ],
+   "checks": [
+    {
+     "id": "phishing_lists",
+     "result": "passed",
+     "text": "Not on the phishing and malware lists of CERT Polska, Quad9 and Cloudflare.",
+     "text_he": "לא מופיע ברשימות הפישינג והנוזקות של CERT Polska, ‏Quad9 ו-Cloudflare.",
+     "url": "https://quad9.net/result/?url=www.nin-nin-game.com",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "https_certificate",
+     "result": "passed",
+     "text": "The connection is encrypted with a valid certificate, until 2027-02-22.",
+     "text_he": "החיבור מוצפן עם תעודת אבטחה תקפה, עד 2027-02-22.",
+     "url": "https://www.nin-nin-game.com/",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "domain_age",
+     "result": "passed",
+     "text": "The address was registered on 2006-03-06.",
+     "text_he": "הכתובת נרשמה ב-2006-03-06.",
+     "url": "https://rdap.verisign.com/com/v1/domain/nin-nin-game.com",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "lookalike",
+     "result": "passed",
+     "text": "The address does not resemble a known brand or another store on our list.",
+     "text_he": "הכתובת לא דומה למותג מוכר או לחנות אחרת ברשימה.",
+     "url": "https://www.nin-nin-game.com/",
+     "checked_at": "2026-12-24T12:00:00Z"
+    },
+    {
+     "id": "official_address",
+     "result": "passed",
+     "text": "An independent page about the store names the address nin-nin-game.com.",
+     "text_he": "עמוד עצמאי על החנות מציין את הכתובת nin-nin-game.com.",
+     "url": "https://www.trustpilot.com/review/nin-nin-game.com",
+     "checked_at": "2026-12-23T20:32:00Z"
+    },
+    {
+     "id": "scam_reports",
+     "result": "passed",
+     "text": "We read the review pages we could open and found no report of fraud.",
+     "text_he": "קראנו את עמודי הביקורות שנפתחו לנו, ולא מצאנו דיווח על הונאה.",
+     "url": "https://www.trustpilot.com/review/nin-nin-game.com",
+     "checked_at": "2026-12-23T20:32:00Z"
+    },
+    {
+     "id": "payment",
+     "result": "passed",
+     "text": "Accepts a payment method through which a buyer can claim the money back.",
+     "text_he": "מקבלת אמצעי תשלום שמאפשר לקונה לבקש את הכסף בחזרה.",
+     "url": "https://www.nin-nin-game.com/en/content/19-Nin-Nin-Game-FAQ",
+     "checked_at": "2026-12-23T19:17:30Z"
+    }
+   ]
+  }
+ }
+}

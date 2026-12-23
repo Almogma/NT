@@ -1024,8 +1024,52 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 .how .checks li { display: flex; gap: 10px; }
 .how .checks svg { color: var(--good); flex: none; margin-top: 3px; }
 .verified + section, .empty + section { margin-top: 20px; }
-.to-verify li { grid-template-columns: minmax(150px, 1fr) 2fr auto; }
+.to-verify li { grid-template-columns: minmax(150px, 1fr) 2fr; }
 @media (max-width: 700px) {
-  .to-verify li { grid-template-columns: 1fr auto; gap: 2px 10px; }
-  .to-verify li .muted { grid-column: 1 / -1; grid-row: 2; }
+  .to-verify li { grid-template-columns: 1fr; gap: 2px 10px; }
+}
+
+/* Questions to the data. */
+.ask { display: flex; gap: 10px; margin-bottom: 20px; }
+.ask input { flex: 1; min-width: 0; min-height: 54px; font-size: 1.1rem; padding: 10px 18px; border-radius: 16px; }
+.ask button { min-height: 54px; padding-inline: 26px; border-radius: 16px; }
+.answer { display: grid; gap: 16px; padding: clamp(18px, 3vw, 28px); margin-bottom: 24px; }
+.answer p, .answer h2 { margin: 0; }
+.answer h2, .ask-try h2 { font-size: 1.1rem; }
+.answer-say { font-size: 1.25rem; line-height: 1.45; font-weight: 600; max-width: 62ch; }
+.answer-gap { display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--raised); }
+.answer-gap svg { flex: none; margin-top: 3px; }
+.facts-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.facts-list li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: 4px 18px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
+.facts-list li > * { overflow-wrap: anywhere; }
+.ask-try h2 { margin-bottom: 12px; }
+.ask-try .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 700px) { .facts-list li { grid-template-columns: 1fr; } }
+
+/* The cover. The poster stands whole and unchanged, and its own two colours run on behind the text, in both themes. */
+.hero.has-cover { --split: 50%; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; min-height: 0; color: #1a0b02; background: linear-gradient(#eb5f00 var(--split), #f0eeef var(--split)); }
+[dir="rtl"] .hero.has-cover { --split: 53.75%; }
+.cover { display: block; height: clamp(440px, 42vw, 560px); width: auto; }
+.has-cover .hero-text { display: grid; grid-template-rows: var(--split) minmax(0, 1fr); padding-block: 0; background: none; max-width: none; }
+.has-cover .hero-head { align-self: end; padding-bottom: 22px; }
+.has-cover .hero-head h1 { font-size: clamp(2.2rem, 1rem + 3.4vw, 4.2rem); line-height: 1.02; margin: 0; max-width: 14ch; }
+.has-cover .eyebrow { opacity: 1; margin: 0 0 8px; }
+.has-cover .counts { margin-top: 20px; }
+.has-cover .hero-actions { margin: 18px 0 12px; }
+.has-cover .button.primary { background: #1a0b02; border-color: #1a0b02; color: #fff; }
+.has-cover .button:not(.primary) { background: #fff; border-color: #1a0b0240; color: #1a0b02; }
+.cover-credit { margin: 10px 6px 0; font-size: 0.8rem; line-height: 1.45; color: var(--ink-2); }
+.cover-credit + .next-step { margin-top: 14px; }
+.has-cover .hero-text { container-type: inline-size; }
+@container (max-width: 470px) {
+  .has-cover .hero-head h1 { font-size: 2.5rem; }
+  .has-cover .count strong { font-size: 2.6rem; }
+  .has-cover .count-ja strong { font-size: 1.8rem; }
+  .has-cover .hero-actions .button { padding-inline: 12px; font-size: 0.95rem; }
+}
+@media (max-width: 680px) {
+  .hero.has-cover { grid-template-columns: minmax(0, 1fr); background: #f0eeef; }
+  .cover { order: -1; width: 100%; height: auto; max-width: 480px; margin-inline: auto; }
+  .has-cover .hero-text { display: block; container-type: normal; padding: 18px 20px 20px; }
+  .has-cover .hero-head { padding: 0; }
 }

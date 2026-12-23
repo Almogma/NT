@@ -49,7 +49,7 @@ function line({ lead: { offer: o, product: p, supplier: s }, premium: m, landed 
   return html`<tr>
     <td>${flag(s.country)} <a href="#/suppliers?id=${s.id}">${s.name}</a><small class="block muted">${place(s)}</small></td>
     <td>${outside(o.url, offerTitle(p, o.unit))} ${language(p.language)}</td>
-    ${cell(t("msrp.official"), known(m) || estimateOf(m) ? premiumDetails(m) : html`<span class="muted">${t("product.msrp.none")}</span>`)}
+    ${cell(t("msrp.against"), known(m) || estimateOf(m) ? premiumDetails(m) : html`<span class="muted">${t("product.msrp.none")}</span>`)}
     ${cell(t("msrp.col.price"), formatPrice(o.price!), true)}
     ${cell(t("msrp.col.premium"), premiumBadge(m))}
     ${cell(t("msrp.col.multiplier"), known(m) ? `${formatNumber(Math.round(m.multiplier * 100) / 100)}x` : "–", true)}

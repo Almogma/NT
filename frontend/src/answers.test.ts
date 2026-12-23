@@ -1,0 +1,38 @@
+import { beforeEach, expect, it, vi } from "vitest";
+import { answer, QUESTIONS, readQuestion, scopeOf } from "./answers";
+import { LANGS } from "./i18n";
+import { ask } from "./messages/ask";
+
+beforeEach(() => vi.stubGlobal("localStorage", { getItem: () => null, setItem: () => undefined }));
+
+it("understands its own examples in both languages", () => {
+  for (const q of QUESTIONS) for (const [i] of Object.keys(LANGS).entries()) expect(readQuestion(ask[`ask.q.${q}`][i]!), `${q} ${i}`).toBe(q);
+});
+
+it("reads the edition, the unit, the code and the country", () => {
+  expect(scopeOf("cheapest nt-01 english case", "cheapest")).toEqual({ language: "en", unit: "booster_case", product: "NT-01", country: null });
+  expect(scopeOf("כמה עולה קופסה ביפנית", "cheapest")).toMatchObject({ language: "ja", unit: "booster_box", country: null });
+  expect(scopeOf("which japanese distributors should i contact", "distributors")).toMatchObject({ language: null, country: "JP" });
+  expect(scopeOf("לאילו מפיצים ביפן כדאי לפנות", "distributors")).toMatchObject({ country: "JP" });
+});
+
+it("gives a source and a time for every fact from the research", () => {
+  for (const q of ["cheapest", "paypal", "distributors", "allocation", "closing", "israel", "release"] as const) {
+    const found = answer(ask[`ask.q.${q}`][0]);
+    if (!found || "store" in found) throw new Error(q);
+    expect(found.facts.length, q).toBeGreaterThan(0);
+    for (const f of found.facts) {
+      expect(f.url, `${q}: ${f.title}`).toMatch(/^https:/);
+      expect(f.at, `${q}: ${f.title}`).toBeTruthy();
+    }
+  }
+});
+
+it("says it does not know rather than guess", () => {
+  expect(answer("who will win the world cup")).toBeNull();
+  expect(answer("")).toBeNull();
+});
+
+it("finds a store by its name", () => {
+  expect(answer("Is NoSoloMerch any good?")).toMatchObject({ store: { id: "nosolomerch" } });
+});

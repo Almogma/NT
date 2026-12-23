@@ -131,7 +131,7 @@
  },
  {
   "supplier": "alphaspel",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T23:08:43Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -190,6 +190,15 @@
     "topic": "trading",
     "direction": "supports",
     "since": "2019-11-01"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/SE/vat/556940420401",
+    "checked_at": "2026-12-23T23:08:43Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for Hobbyisterna i Stockholm AB, the company the store names.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם Hobbyisterna i Stockholm AB, החברה שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -211,7 +220,7 @@
  },
  {
   "supplier": "aquitaz",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T23:10:25Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -280,6 +289,15 @@
     "text": "Aquitaz states company registration number 559405-4552 and VAT registration.",
     "text_he": "Aquitaz מציינת מספר רישום חברה 559405-4552 ורישום למע\"מ.",
     "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/SE/vat/559405455201",
+    "checked_at": "2026-12-23T23:10:25Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number that belongs to the store's company number as active, for Veritaz Alpha AB in Värnamo.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ ששייך למספר החברה של החנות פעיל, על שם Veritaz Alpha AB ב-Värnamo.",
+    "topic": "registration",
     "direction": "supports"
    }
   ],
@@ -409,7 +427,7 @@
  },
  {
   "supplier": "baruzcard",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T23:08:08Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -480,6 +498,15 @@
     "text": "Its eBay store shows 100% positive feedback and 5,087 items sold.",
     "text_he": "חנות ה-eBay שלה מציגה 100% משוב חיובי ו-5,087 פריטים שנמכרו.",
     "topic": "fulfilment",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/01614260113",
+    "checked_at": "2026-12-23T23:08:08Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for CRYLUX SRL at Via Larga 31, Luni, as the store states.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם CRYLUX SRL ב-Via Larga 31, Luni, כמו שהחנות מציינת.",
+    "topic": "registration",
     "direction": "supports"
    }
   ],
@@ -673,7 +700,7 @@
  },
  {
   "supplier": "cardotaku",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T23:08:43Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -751,9 +778,18 @@
     "url": "https://cardotaku.com/en-us/pages/general-terms-and-conditions-of-sales",
     "checked_at": "2026-12-23T19:00:00Z",
     "kind": "supplier_document",
-    "text": "The store's terms name CARDOTAKU LLC in Osaka, with a corporate number and a dealer licence. We could not read the Japanese register to confirm it.",
-    "text_he": "התנאים של החנות מציינים את CARDOTAKU LLC באוסקה, עם מספר תאגיד ורישיון סוחר. לא הצלחנו לקרוא את המרשם היפני כדי לאמת.",
+    "text": "The store's terms name CARDOTAKU LLC in Osaka, with a corporate number and a dealer licence.",
+    "text_he": "התנאים של החנות מציינים את CARDOTAKU LLC באוסקה, עם מספר תאגיד ורישיון סוחר.",
     "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=5120103004063",
+    "checked_at": "2026-12-23T23:08:43Z",
+    "kind": "official_statement",
+    "text": "The Japanese government's company database lists 合同会社CARDOTAKU in Chihayaakasaka, Osaka, under the number the store states.",
+    "text_he": "מאגר החברות של ממשלת יפן מציג את 合同会社CARDOTAKU ב-Chihayaakasaka, אוסקה, תחת המספר שהחנות מציינת.",
+    "topic": "registration",
     "direction": "supports"
    }
   ],
@@ -996,7 +1032,7 @@
  },
  {
   "supplier": "dracoon",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T23:09:10Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -1048,6 +1084,15 @@
     "topic": "trading",
     "direction": "supports",
     "since": "2021-02-01"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/NL/vat/002933117B85",
+    "checked_at": "2026-12-23T23:09:10Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the store's VAT number as active, for a sole trader in Zaltbommel, the store's town.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ של החנות פעיל, על שם עוסק יחיד ב-Zaltbommel, העיר של החנות.",
+    "topic": "registration",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -1055,7 +1100,7 @@
  },
  {
   "supplier": "fantasiacards",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T23:21:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -1126,6 +1171,15 @@
     "text": "Its eBay store shows 100% positive feedback and 714 items sold.",
     "text_he": "חנות ה-eBay שלה מציגה 100% משוב חיובי ו-714 פריטים שנמכרו.",
     "topic": "fulfilment",
+    "direction": "supports"
+   },
+   {
+    "url": "https://fantasiacards.de/policies/legal-notice",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice names a civil law partnership in Kassel with VAT number DE361493111. The VAT register did not answer when we tried to confirm it.",
+    "text_he": "העמוד המשפטי מציין שותפות אזרחית בקאסל עם מספר מע\"מ DE361493111. מרשם המע\"מ לא ענה כשניסינו לאמת אותו.",
+    "topic": "legal_notice",
     "direction": "supports"
    }
   ],
@@ -1796,7 +1850,7 @@
  },
  {
   "supplier": "jumpichiban",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T23:10:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -1877,9 +1931,18 @@
     "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
     "checked_at": "2026-12-23T19:00:00Z",
     "kind": "supplier_document",
-    "text": "The store names its operating company and a registration number. We could not read the Japanese register to confirm it.",
-    "text_he": "החנות מציינת את החברה המפעילה ומספר רישום. לא הצלחנו לקרוא את המרשם היפני כדי לאמת.",
+    "text": "The store names its operating company and a registration number.",
+    "text_he": "החנות מציינת את החברה המפעילה ומספר רישום.",
     "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=2011103014280",
+    "checked_at": "2026-12-23T23:10:00Z",
+    "kind": "official_statement",
+    "text": "The Japanese government's company database lists JIエクスポート合同会社 in Edogawa, Tokyo, under 2011103014280. The store states the same number without its first digit.",
+    "text_he": "מאגר החברות של ממשלת יפן מציג את JIエクスポート合同会社 ב-Edogawa, טוקיו, תחת המספר 2011103014280. החנות מציינת את אותו מספר בלי הספרה הראשונה.",
+    "topic": "registration",
     "direction": "supports"
    }
   ],
@@ -2417,7 +2480,7 @@
  },
  {
   "supplier": "oupi",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-23T23:07:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -2472,6 +2535,15 @@
     "text": "Registered in Annecy, number 878983766, VAT number FR05878983766.",
     "text_he": "רשומה ב-Annecy, מספר 878983766, מספר מע\"מ FR05878983766.",
     "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/05878983766",
+    "checked_at": "2026-12-23T23:07:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for SAS OUPO in Sallanches, the store's town. The street is another one than on the store's site.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם SAS OUPO ב-Sallanches, העיר של החנות. הרחוב שונה מזה שבאתר החנות.",
+    "topic": "registration",
     "direction": "supports"
    }
   ],
@@ -3337,7 +3409,7 @@
  },
  {
   "supplier": "the-card-vault-uk",
-  "checked_at": "2026-12-23T20:50:00Z",
+  "checked_at": "2026-12-23T23:11:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -3397,13 +3469,23 @@
     }
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/13125575",
+    "checked_at": "2026-12-23T23:11:00Z",
+    "kind": "official_statement",
+    "text": "UK Companies House lists an active games retailer named THE CARD VAULT LTD, since 2021-01-11. We found nothing that ties it to this website, so it does not count.",
+    "text_he": "מרשם החברות הבריטי מציג קמעונאית משחקים פעילה בשם THE CARD VAULT LTD, מאז 2021-01-11. לא מצאנו דבר שקושר אותה לאתר הזה, ולכן זה לא נספר.",
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
   "risks": [],
   "searched": []
  },
  {
   "supplier": "the-uncommon-shop",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-23T23:11:00Z",
   "reviews": [
    {
     "platform": "trusted_shops",
@@ -3470,8 +3552,8 @@
     "url": "https://www.trustedshops.eu/buyerrating/info_X8BED874EA4474A6644B3CC1FCD6780C2.html",
     "checked_at": "2026-12-23T20:32:00Z",
     "kind": "third_party_report",
-    "text": "Trusted Shops lists The Uncommon Shop GmbH, Bahnhofstrasse 16, Romanshorn, Switzerland.",
-    "text_he": "Trusted Shops מציגה את The Uncommon Shop GmbH, Bahnhofstrasse 16, Romanshorn, שווייץ.",
+    "text": "Trusted Shops lists theuncommonshop.ch as the shop of The Uncommon Shop GmbH, Bahnhofstrasse 16, Romanshorn, Switzerland.",
+    "text_he": "Trusted Shops מציגה את theuncommonshop.ch כחנות של The Uncommon Shop GmbH, Bahnhofstrasse 16, Romanshorn, שווייץ.",
     "topic": "premises",
     "direction": "supports"
    },
@@ -3484,6 +3566,25 @@
     "topic": "trading",
     "direction": "supports",
     "since": "2023-11-10"
+   },
+   {
+    "url": "https://www.moneyhouse.ch/en/company/the-uncommon-shop-gmbh-5405723321",
+    "checked_at": "2026-12-23T23:11:00Z",
+    "kind": "third_party_report",
+    "text": "The Uncommon Shop GmbH, CHE-346.239.843, is active at Bahnhofstrasse 16, Romanshorn, according to a site that republishes the Swiss register. The store's imprint gives the same number.",
+    "text_he": "The Uncommon Shop GmbH, ‏CHE-346.239.843, פעילה ב-Bahnhofstrasse 16, Romanshorn, לפי אתר שמפרסם את המרשם השווייצרי. אותו מספר מופיע באתר החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.moneyhouse.ch/en/company/the-uncommon-shop-gmbh-5405723321",
+    "checked_at": "2026-12-23T23:11:00Z",
+    "kind": "third_party_report",
+    "text": "The company was registered on 2021-06-29.",
+    "text_he": "החברה נרשמה בתאריך 2021-06-29.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-06-29"
    }
   ],
   "risks": [],
@@ -4157,7 +4258,7 @@
  },
  {
   "supplier": "many-realms",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-23T23:21:00Z",
   "reviews": [],
   "findings": [
    {
@@ -4169,6 +4270,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2007-02-24"
+   },
+   {
+    "url": "https://www.yugioh-card.com/en/events/ygo_x_efootball/ots_locations/",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "Konami lists its Las Vegas store at 6209 Dean Martin Drive as an official tournament store, with a contact address at manyrealms.com.",
+    "text_he": "קונאמי מציגה את החנות שלה ב-6209 Dean Martin Drive בלאס וגאס כחנות טורנירים רשמית, עם כתובת ליצירת קשר ב-manyrealms.com.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -4195,7 +4305,7 @@
  },
  {
   "supplier": "opss-market",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-23T23:09:26Z",
   "reviews": [],
   "findings": [
    {
@@ -4216,6 +4326,15 @@
     "text_he": "כתובת: Via Del Cavone 5/A, Forlì. מספר מע\"מ IT02463540399.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/02463540399",
+    "checked_at": "2026-12-23T23:09:26Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register lists this VAT number as active, for a sole trader in Faenza under another name. The store gives an address in Forlì, so the match is not certain.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מציג את מספר המע\"מ כפעיל, על שם עוסק יחיד בפאנצה בשם אחר. החנות מציינת כתובת בפורלי, ולכן ההתאמה לא ודאית.",
+    "topic": "registration",
+    "direction": "neutral"
    }
   ],
   "risks": [],
@@ -4229,7 +4348,7 @@
  },
  {
   "supplier": "stalozaidimai",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-23T23:09:26Z",
   "reviews": [],
   "findings": [
    {
@@ -4250,6 +4369,15 @@
     "topic": "trading",
     "direction": "supports",
     "since": "2019-11-27"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/LT/vat/100012800013",
+    "checked_at": "2026-12-23T23:09:26Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for UAB Novastela, the company the store names. The address is another one than on the store's site.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם UAB Novastela, החברה שהחנות מציינת. הכתובת שונה מזו שבאתר החנות.",
+    "topic": "registration",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -4426,7 +4554,7 @@
  },
  {
   "supplier": "tcg-europe",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-23T23:09:27Z",
   "reviews": [],
   "findings": [
    {
@@ -4437,6 +4565,15 @@
     "text_he": "כתובת: Via S Anguissola 2, Vicenza. מספר מע\"מ 04615320241.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/04615320241",
+    "checked_at": "2026-12-23T23:09:27Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for FGC GROUP SRL at Via Spirito Anguissola 2, Vicenza, the store's address.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם FGC GROUP SRL ב-Via Spirito Anguissola 2, Vicenza, הכתובת של החנות.",
+    "topic": "registration",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -4444,7 +4581,7 @@
  },
  {
   "supplier": "ita-casa",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-23T23:10:40Z",
   "reviews": [],
   "findings": [
    {
@@ -4454,6 +4591,15 @@
     "text": "Company: IT HOME SRLS, VAT number IT05394970288, Via dell'ippodromo 20c, Padova.",
     "text_he": "החברה: IT HOME SRLS, מספר מע\"מ IT05394970288, Via dell'ippodromo 20c, Padova.",
     "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/05394970288",
+    "checked_at": "2026-12-23T23:10:40Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for IT HOME S.R.L.S. in Padova, the company and town the store names. The street is another one.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם IT HOME S.R.L.S. בפדובה, החברה והעיר שהחנות מציינת. הרחוב שונה.",
+    "topic": "registration",
     "direction": "supports"
    }
   ],
@@ -4491,6 +4637,148 @@
     "text_he": "מוכרת קלפי One Piece. מספר חברה LLP0016532-LGN.",
     "topic": "legal_notice",
     "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "punkouter-games",
+  "checked_at": "2026-12-23T23:21:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thecardshopfinder.com/fl/gainesville/punkouter-games/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 171,
+    "as_of": "2026-07-31T00:00:00Z",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "themes": [],
+    "caution": {
+     "en": "A Google rating of the store in Gainesville as quoted by a card shop directory in July 2026. We did not read the reviews themselves.",
+     "he": "דירוג Google של החנות ב-Gainesville, כפי שצוטט במדריך חנויות קלפים ביולי 2026. לא קראנו את הביקורות עצמן."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.yugioh-card.com/en/events/ygo_x_efootball/ots_locations/",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "Konami lists it as an official tournament store at 2441 NW 43rd St, Gainesville, with a contact address at punkouter.com.",
+    "text_he": "קונאמי מציגה אותה כחנות טורנירים רשמית ב-2441 NW 43rd St, Gainesville, עם כתובת ליצירת קשר ב-punkouter.com.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.ebay.com/str/punkoutergames",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "Its eBay store shows 99.8% positive feedback and about 19,000 items sold.",
+    "text_he": "חנות ה-eBay שלה מציגה 99.8% משוב חיובי וכ-19,000 פריטים שנמכרו.",
+    "topic": "fulfilment",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/punkouter.com",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "The address punkouter.com was registered on 2021-01-16.",
+    "text_he": "הכתובת punkouter.com נרשמה בתאריך 2021-01-16.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-01-16"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "dragon-eye-gaming",
+  "checked_at": "2026-12-23T23:21:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/net/v1/domain/dragoneyegaming.net",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "The address dragoneyegaming.net was registered on 2024-08-25.",
+    "text_he": "הכתובת dragoneyegaming.net נרשמה בתאריך 2024-08-25.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-08-25"
+   },
+   {
+    "url": "https://ca.trustpilot.com/review/dragoneyegaming.com",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "A Trustpilot page exists for dragoneyegaming.com, another address with the same name: 3.1 of 5 from 48 reviews, the newest from 2021. We do not know whether it is the same business.",
+    "text_he": "יש עמוד Trustpilot ל-dragoneyegaming.com, כתובת אחרת עם אותו שם: 3.1 מתוך 5 לפי 48 ביקורות, האחרונות מ-2021. לא ידוע לנו אם זה אותו עסק.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "p-rex-hobby",
+  "checked_at": "2026-12-23T23:21:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/prexhobby.com",
+    "rating": 4.1,
+    "scale": 5,
+    "count": 5,
+    "recent_count": 5,
+    "one_star_percent": 0,
+    "invited": false,
+    "as_of": "2026-12-23T23:21:00Z",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Fast shipping.",
+      "text_he": "משלוח מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Careful packaging.",
+      "text_he": "אריזה קפדנית."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-12",
+      "text": "Quick answers.",
+      "text_he": "מענה מהיר."
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/prexhobby.com",
+    "checked_at": "2026-12-23T23:21:00Z",
+    "kind": "third_party_report",
+    "text": "The address prexhobby.com was registered on 2022-07-31.",
+    "text_he": "הכתובת prexhobby.com נרשמה בתאריך 2022-07-31.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-07-31"
    }
   ],
   "risks": [],

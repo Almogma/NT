@@ -14,6 +14,7 @@ interface Page {
 /** The menu, the phone bar, the search and the router all read this one list. */
 export const pages: Page[] = [
   { path: "command", icon: "home", title: "nav.command", short: "nav.command.short", group: "nav.group.intel", load: () => import("./views/command").then((m) => m.command) },
+  { path: "ask", icon: "bot", title: "nav.ask", group: "nav.group.intel", load: () => import("./views/ask").then((m) => m.askView) },
   { path: "feed", icon: "rss", title: "nav.feed", short: "nav.feed.short", group: "nav.group.intel", load: () => import("./views/feed").then((m) => m.feedView) },
   { path: "changes", icon: "clock", title: "nav.changes", group: "nav.group.intel", load: () => import("./views/changespage").then((m) => m.changesView) },
   { path: "opportunities", icon: "flame", title: "nav.opportunities", group: "nav.group.intel", load: () => import("./views/opportunities").then((m) => m.opportunitiesView) },
@@ -31,7 +32,7 @@ export const pages: Page[] = [
   { path: "watchlist", icon: "star", title: "nav.watchlist", group: "nav.group.mine", load: () => import("./views/watchlist").then((m) => m.watchlistView) },
   { path: "crm", icon: "briefcase", title: "nav.crm", group: "nav.group.mine", load: () => import("./views/crm").then((m) => m.crmView) },
   { path: "collection", icon: "box", title: "nav.collection", group: "nav.group.mine", load: () => import("./views/collection").then((m) => m.collectionView) },
-  { path: "agents", icon: "bot", title: "nav.agents", group: "nav.group.system", load: () => import("./views/agents").then((m) => m.agentsView) },
+  { path: "agents", icon: "layers", title: "nav.agents", group: "nav.group.system", load: () => import("./views/agents").then((m) => m.agentsView) },
   { path: "sources", icon: "radar", title: "nav.sources", group: "nav.group.system", load: () => import("./views/sources").then((m) => m.sourcesView) },
   { path: "alerts", icon: "bell", title: "nav.alerts", group: "nav.group.system", load: () => import("./views/alerts").then((m) => m.alertsView) },
   { path: "settings", icon: "sliders", title: "nav.settings", group: "nav.group.system", load: () => import("./views/settings").then((m) => m.settingsView) },
