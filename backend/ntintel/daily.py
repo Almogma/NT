@@ -20,6 +20,7 @@ from ntintel.freshness import Count, Freshness
 from ntintel.history import POLICIES, SHIPPING, Change, Changes, Importance, PriceChange, label
 from ntintel.items import Item, Text, days_left, money
 from ntintel.opportunities import HOT, Current, Opportunities, Opportunity
+from ntintel.sites import Sites
 from ntintel.trust import Trust
 
 KEEP_REPORTS = 365
@@ -158,6 +159,7 @@ class Files:
     index: ReportIndex = field(default_factory=ReportIndex)
     freshness: Freshness | None = None
     trust: Trust | None = None
+    sites: Sites | None = None
     report: Report | None = None  # only when this pass wrote one
     weekly: Weekly | None = None  # the same
 
@@ -177,6 +179,7 @@ class Files:
             index=read("reports/index.json", ReportIndex) or ReportIndex(),
             freshness=read("freshness.json", Freshness),
             trust=read("trust.json", Trust),
+            sites=read("sites.json", Sites),
         )
 
     def store(self) -> None:
@@ -188,6 +191,8 @@ class Files:
             run_log.write(self.directory / "freshness.json", self.freshness)
         if self.trust:
             run_log.write(self.directory / "trust.json", self.trust)
+        if self.sites:
+            run_log.write(self.directory / "sites.json", self.sites)
         run_log.write(self.directory / "changes.json", self.changes)
         if self.report:
             run_log.write(reports / f"{self.report.date.isoformat()}.json", self.report)

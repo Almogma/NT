@@ -42,6 +42,8 @@
 - History of each supplier's score with the reason for every change, earlier review readings, and prompts to look closer when reviews turn
 - A credibility score with its evidence coverage for every supplier, and a verification report with review summaries, background facts, risks and questions to ask. Method in [CREDIBILITY.md](CREDIBILITY.md)
 - Gameology is no longer followed publicly, because its terms bar publishing
+- A strict rule for verified stores: score, business register, reviews, risks, and seven safety checks of the website that are repeated daily, including phishing lists, certificate, age and imitation. A check that could not be made never counts as passed
+- Eleven more companies looked up in public registers
 
 ## 0.2.0, 23 December 2026
 
