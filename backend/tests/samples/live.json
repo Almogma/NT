@@ -1,0 +1,396 @@
+{
+ "version": 1,
+ "ran_at": "2026-12-23T19:09:21.997895Z",
+ "every_minutes": 30,
+ "sources": [
+  {
+   "watch": "bandai-news",
+   "name": "Bandai news",
+   "kind": "official_site",
+   "url": "https://www.naruto-cardgame.com/en/news/article-list.php",
+   "every_minutes": 30,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T19:38:11.931312Z"
+  },
+  {
+   "watch": "bandai-products",
+   "name": "Bandai products",
+   "kind": "official_site",
+   "url": "https://www.naruto-cardgame.com/en/products/",
+   "every_minutes": 30,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T19:38:11.931312Z"
+  },
+  {
+   "watch": "bandai-retailers",
+   "name": "Bandai distributors and store information",
+   "kind": "official_site",
+   "url": "https://www.naruto-cardgame.com/en/retailers/",
+   "every_minutes": 60,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T20:08:11.931312Z"
+  },
+  {
+   "watch": "bandai-jp-news",
+   "name": "Bandai news (Japan)",
+   "kind": "official_site",
+   "url": "https://www.naruto-cardgame.com/jp/news/article-list.php",
+   "every_minutes": 30,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T19:38:11.931312Z"
+  },
+  {
+   "watch": "bandai-jp-products",
+   "name": "Bandai products (Japan)",
+   "kind": "official_site",
+   "url": "https://www.naruto-cardgame.com/jp/products/",
+   "every_minutes": 30,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T19:38:11.931312Z"
+  },
+  {
+   "watch": "bandai-asia-news",
+   "name": "Bandai news (Asia)",
+   "kind": "official_site",
+   "url": "https://www.naruto-cardgame.com/asia-en/news/article-list.php",
+   "every_minutes": 60,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T20:08:11.931312Z"
+  },
+  {
+   "watch": "bandai-tc-news",
+   "name": "Bandai news (Hong Kong and Taiwan)",
+   "kind": "official_site",
+   "url": "https://www.naruto-cardgame.com/asia-tc/news/article-list.php",
+   "every_minutes": 60,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T20:08:11.931312Z"
+  },
+  {
+   "watch": "bandai-asia-products",
+   "name": "Bandai products (Asia)",
+   "kind": "official_site",
+   "url": "https://www.naruto-cardgame.com/asia-en/products/",
+   "every_minutes": 60,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T20:08:11.931312Z"
+  },
+  {
+   "watch": "shop-nosolomerch",
+   "name": "NoSoloMerch",
+   "kind": "retailer",
+   "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+   "every_minutes": 180,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T22:08:11.931312Z"
+  },
+  {
+   "watch": "list-nosolomerch",
+   "name": "NoSoloMerch, all listings",
+   "kind": "retailer",
+   "url": "https://nosolomerch.com/334-naruto-card-game",
+   "every_minutes": 180,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T22:08:11.931312Z"
+  },
+  {
+   "watch": "shop-turol",
+   "name": "Turol Games",
+   "kind": "retailer",
+   "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+   "every_minutes": 180,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T22:08:11.931312Z"
+  },
+  {
+   "watch": "list-turol",
+   "name": "Turol Games, all listings",
+   "kind": "retailer",
+   "url": "https://www.turolgames.com/en/748-naruto-tcg",
+   "every_minutes": 180,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T22:08:11.931312Z"
+  },
+  {
+   "watch": "shop-fantasiacards",
+   "name": "FantasiaCards",
+   "kind": "retailer",
+   "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+   "every_minutes": 180,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T22:08:11.931312Z"
+  },
+  {
+   "watch": "list-fantasiacards",
+   "name": "FantasiaCards, all listings",
+   "kind": "retailer",
+   "url": "https://fantasiacards.de/en/collections/naruto",
+   "every_minutes": 180,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T22:08:11.931312Z"
+  },
+  {
+   "watch": "shop-universe-tcg",
+   "name": "Universe TCG",
+   "kind": "retailer",
+   "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+   "every_minutes": 180,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T22:08:11.931312Z"
+  },
+  {
+   "watch": "list-universe-tcg",
+   "name": "Universe TCG, all listings",
+   "kind": "retailer",
+   "url": "https://www.universetcg.com/collections/naruto-card-game",
+   "every_minutes": 180,
+   "health": "ok",
+   "last_checked_at": "2026-12-23T19:08:11.931312Z",
+   "last_error": null,
+   "failures": 0,
+   "next_run_at": "2026-12-23T22:08:11.931312Z"
+  }
+ ],
+ "offers": [
+  {
+   "supplier": "nosolomerch",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "state": "preorder",
+   "price_minor": 14000,
+   "currency": "EUR",
+   "checked_at": "2026-12-23T19:08:11.931312Z"
+  },
+  {
+   "supplier": "turol",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "state": "unknown",
+   "price_minor": 12000,
+   "currency": "EUR",
+   "checked_at": "2026-12-23T19:08:11.931312Z"
+  },
+  {
+   "supplier": "fantasiacards",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "state": "announced",
+   "price_minor": null,
+   "currency": null,
+   "checked_at": "2026-12-23T19:08:11.931312Z"
+  },
+  {
+   "supplier": "universe-tcg",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "state": "preorder",
+   "price_minor": 36000,
+   "currency": "EUR",
+   "checked_at": "2026-12-23T19:08:11.931312Z"
+  }
+ ],
+ "history": [
+  {
+   "supplier": "nosolomerch",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "preorder",
+     "price_minor": 14000,
+     "currency": "EUR"
+    }
+   ]
+  },
+  {
+   "supplier": "turol",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "unknown",
+     "price_minor": 12000,
+     "currency": "EUR"
+    }
+   ]
+  },
+  {
+   "supplier": "fantasiacards",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "points": [
+    {
+     "at": "2026-12-23T08:56:00Z",
+     "state": "announced",
+     "price_minor": null,
+     "currency": null
+    }
+   ]
+  },
+  {
+   "supplier": "universe-tcg",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "points": [
+    {
+     "at": "2026-12-22T19:41:00Z",
+     "state": "preorder",
+     "price_minor": 36000,
+     "currency": "EUR"
+    }
+   ]
+  }
+ ],
+ "feed": [
+  {
+   "id": "d51b6c2283661de6",
+   "kind": "deadline",
+   "title": {
+    "en": "Gametrade order deadline for NT-01: deadline in 13 days",
+    "he": "Gametrade order deadline for NT-01: מועד אחרון בעוד 13 ימים"
+   },
+   "url": "https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)",
+   "source": "dataset",
+   "status": "unverified",
+   "priority": 2,
+   "found_at": "2026-12-23T19:08:11.931312Z",
+   "product": null,
+   "supplier": null,
+   "unit": null,
+   "language": "en",
+   "country": null,
+   "codes": [],
+   "state": null,
+   "price_minor": null,
+   "previous_price_minor": null,
+   "currency": null,
+   "due": "2027-01-05"
+  },
+  {
+   "id": "4cbc6d3b2bf5842c",
+   "kind": "deadline",
+   "title": {
+    "en": "Premium Bandai pre-sale for event lottery winners: closes in 14 days",
+    "he": "Premium Bandai pre-sale for event lottery winners: נסגר בעוד 14 ימים"
+   },
+   "url": "https://www.bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+   "source": "dataset",
+   "status": "verified",
+   "priority": 2,
+   "found_at": "2026-12-23T19:08:11.931312Z",
+   "product": null,
+   "supplier": null,
+   "unit": null,
+   "language": "ja",
+   "country": null,
+   "codes": [],
+   "state": null,
+   "price_minor": null,
+   "previous_price_minor": null,
+   "currency": null,
+   "due": "2027-01-06"
+  },
+  {
+   "id": "e7acdd11ae640134",
+   "kind": "deadline",
+   "title": {
+    "en": "Premium Bandai pre-sale for event lottery winners: opens tomorrow",
+    "he": "Premium Bandai pre-sale for event lottery winners: נפתח מחר"
+   },
+   "url": "https://www.bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+   "source": "dataset",
+   "status": "verified",
+   "priority": 1,
+   "found_at": "2026-12-23T19:08:11.931312Z",
+   "product": null,
+   "supplier": null,
+   "unit": null,
+   "language": "ja",
+   "country": null,
+   "codes": [],
+   "state": null,
+   "price_minor": null,
+   "previous_price_minor": null,
+   "currency": null,
+   "due": "2026-12-24"
+  }
+ ],
+ "channels": [
+  {
+   "channel": "telegram",
+   "configured": false,
+   "last_sent_at": null,
+   "last_test_at": null,
+   "last_error": null
+  },
+  {
+   "channel": "discord",
+   "configured": false,
+   "last_sent_at": null,
+   "last_test_at": null,
+   "last_error": null
+  },
+  {
+   "channel": "email",
+   "configured": false,
+   "last_sent_at": null,
+   "last_test_at": null,
+   "last_error": null
+  },
+  {
+   "channel": "web_push",
+   "configured": false,
+   "last_sent_at": null,
+   "last_test_at": null,
+   "last_error": null
+  }
+ ],
+ "problems": []
+}

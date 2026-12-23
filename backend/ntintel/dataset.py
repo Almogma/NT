@@ -275,7 +275,7 @@ class Watch(Model):
     id: Slug
     name: str
     kind: Literal["official_site", "retailer"]
-    connector: Literal["official_page", "product_page"]
+    connector: Literal["official_page", "product_page", "collection_page"]
     url: HttpUrl
     every_minutes: int = Field(ge=15)
     offer: WatchedOffer | None
@@ -284,6 +284,8 @@ class Watch(Model):
     terms_checked_at: AwareDatetime
     terms_note: str = Field(min_length=1)
     allowed: bool
+    # False where the terms bar publishing what was read: such a page is left to the private copy.
+    publish: bool = True
 
 
 class Bilingual(Model):

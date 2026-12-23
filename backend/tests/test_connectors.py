@@ -2,7 +2,14 @@ import json
 
 import pytest
 
-from ntintel.connectors import Listing, Unreadable, read_lines, read_listing
+from ntintel.connectors import (
+    Listing,
+    Unreadable,
+    read_codes,
+    read_lines,
+    read_listing,
+    read_product_links,
+)
 
 
 def page(*blocks: object, extra: str = "") -> str:
@@ -83,3 +90,31 @@ def test_reads_visible_lines_once_without_menus():
         "<p>25 June 2027</p><script>var hidden</script></main><footer>Copyright</footer></body>"
     )
     assert read_lines(html) == ["Starter Deck", "25 June 2027"]
+
+
+def test_reads_product_links_of_both_shop_systems():
+    html = """
+      <a href="/collections/naruto-card-game">x</a> <a href="/pages/naruto-card-game">x</a>
+      <a href="/en/products/naruto-card-game-case?variant=1#top">x</a>
+      <a href="https://shop.example/82-naruto-card-game">x</a>
+      <a href="https://shop.example/en/748-naruto-tcg">x</a>
+      <a href="https://shop.example/cajas/53-naruto-card-game-nt01.html">x</a>
+      <a href="https://elsewhere.example/products/naruto-card-game-case">x</a>
+      <a href="/products/naruto-kayou-tcg-box">x</a>"""
+    assert read_product_links(html, "https://shop.example/en/list") == {
+        "naruto-card-game-case": "https://shop.example/en/products/naruto-card-game-case",
+        "53-naruto-card-game-nt01": "https://shop.example/cajas/53-naruto-card-game-nt01.html",
+    }
+
+
+def test_an_empty_category_is_fine_but_a_changed_page_is_not():
+    other = '<a href="/products/naruto-kayou-box">x</a>'
+    assert read_product_links(other, "https://shop.example/") == {}
+    with pytest.raises(Unreadable):
+        read_product_links("<p>new design</p>", "https://shop.example/")
+
+
+def test_reads_codes():
+    assert read_codes("nt01 and ST-02, NT-01, 2027 US-99") == ["NT-01", "ST-02"]
+    assert read_codes("【EX-01】 [NT-02] [PG13]") == ["NT-02"]
+    assert read_codes("【EX-01】 [NT-02]", official=True) == ["NT-02", "EX-01"]
