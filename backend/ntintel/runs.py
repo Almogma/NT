@@ -168,7 +168,8 @@ def write(path: Path, record: BaseModel) -> None:
 def identity(env: dict[str, str]) -> dict:
     """What GitHub says about the run this process is part of."""
     number, attempt = env.get("GITHUB_RUN_ID"), env.get("GITHUB_RUN_ATTEMPT", "1")
-    trigger = "schedule" if env.get("GITHUB_EVENT_NAME") == "schedule" else "manual"
+    planned = env.get("GITHUB_EVENT_NAME") == "schedule" or env.get("PLANNED") == "true"
+    trigger = "schedule" if planned else "manual"
     if env.get("RESEARCH_RUN", "").strip():
         trigger = "research"
     if not number:

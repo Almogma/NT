@@ -115,6 +115,7 @@ export const agent = {
   "log.field.state": ["Orders", "הזמנות"],
   "log.field.price": ["Price", "מחיר"],
   "log.field.tier": ["Rank", "דירוג"],
+  "log.field.flag": ["Worth a look in the reviews", "כדאי לבדוק בביקורות"],
   "log.field.website": ["Website", "אתר"],
   "log.field.contact": ["Contact details", "פרטי קשר"],
   "log.field.risks": ["Risk signs", "סימני סיכון"],

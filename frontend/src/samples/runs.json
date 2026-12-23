@@ -6,7 +6,7 @@
    "paused": false,
    "every_minutes": 30,
    "daily_at": null,
-   "next_run_at": "2026-12-23T21:11:00Z"
+   "next_run_at": "2026-12-23T21:41:00Z"
   },
   {
    "id": "research",
@@ -18,10 +18,10 @@
  ],
  "runs": [
   {
-   "id": "local:20261223T210708",
+   "id": "local:20261223T211116",
    "agent": "monitor",
-   "started_at": "2026-12-23T21:07:08.733008Z",
-   "finished_at": "2026-12-23T21:07:08.754869Z",
+   "started_at": "2026-12-23T21:11:16.571270Z",
+   "finished_at": "2026-12-23T21:11:16.601628Z",
    "status": "ok",
    "trigger": "manual",
    "sources_checked": 0,
@@ -96,7 +96,7 @@
      "unchanged": 32,
      "failed": 0,
      "skipped": 0,
-     "seconds": 0.01
+     "seconds": 0.02
     },
     {
      "id": "quality",
@@ -138,10 +138,10 @@
    "url": null
   },
   {
-   "id": "local:20261223T204455",
+   "id": "local:20261223T210737",
    "agent": "monitor",
-   "started_at": "2026-12-23T20:44:55.637115Z",
-   "finished_at": "2026-12-23T21:07:08.709391Z",
+   "started_at": "2026-12-23T21:07:37.521420Z",
+   "finished_at": "2026-12-23T21:11:16.547613Z",
    "status": "ok",
    "trigger": "manual",
    "sources_checked": 0,
@@ -211,9 +211,9 @@
      "id": "ranking",
      "checked": 54,
      "verified": 54,
-     "new": 1,
-     "updated": 10,
-     "unchanged": 43,
+     "new": 0,
+     "updated": 22,
+     "unchanged": 32,
      "failed": 0,
      "skipped": 0,
      "seconds": 0.01
@@ -245,6 +245,90 @@
    "note": null,
    "errors": [],
    "url": null
+  },
+  {
+   "id": "github:51438106381.1",
+   "agent": "monitor",
+   "started_at": "2026-12-23T21:06:37.521420Z",
+   "finished_at": "2026-12-23T21:07:22.353618Z",
+   "status": "ok",
+   "trigger": "research",
+   "sources_checked": 8,
+   "sources_failed": 0,
+   "searches": 0,
+   "new_suppliers": 18,
+   "new_opportunities": 16,
+   "records_updated": 23,
+   "duplicates_prevented": 0,
+   "workers": [],
+   "published": null,
+   "note": null,
+   "errors": [],
+   "url": "https://github.com/Almogma/NT/actions/runs/51438106381"
+  },
+  {
+   "id": "research-20261223-2057",
+   "agent": "research",
+   "started_at": "2026-12-23T20:57:25Z",
+   "finished_at": "2026-12-23T21:02:36Z",
+   "status": "partial",
+   "trigger": "manual",
+   "sources_checked": 60,
+   "sources_failed": 7,
+   "searches": 19,
+   "new_suppliers": 10,
+   "new_opportunities": 16,
+   "records_updated": 11,
+   "duplicates_prevented": 12,
+   "workers": [],
+   "published": true,
+   "note": {
+    "en": "Nine shops with an NT-01 listing were added, including a sealed case in Singapore for SGD 2,160 until 28 December, and one US card shop. The Spanish distributor TCG Factory takes shop orders until 4 January 2027. Not reached for lack of page reads: Spellenwinkel, Wayland Games and most of the suppliers due today.",
+    "he": "נוספו תשע חנויות שמציגות את NT-01, ובהן קרטון אטום בסינגפור ב-2,160 דולר סינגפורי עד 28 בדצמבר, וחנות קלפים אחת מארה\"ב. המפיץ הספרדי TCG Factory מקבל הזמנות מחנויות עד 4 בינואר 2027. לא הגעתי ל-Spellenwinkel, ל-Wayland Games ולרוב הספקים שתוכננו להיום, כי מכסת הקריאות נגמרה."
+   },
+   "errors": [
+    {
+     "source": "Asmodee press release",
+     "message": "The page came back without its text.",
+     "url": "https://corporate.asmodee.com/news/naruto-card-game-the-new-card-game-by-bandai-to-be-distributed-by-asmodee"
+    },
+    {
+     "source": "X, official English account",
+     "message": "robots.txt bars reading the post. It is recorded from the search result only.",
+     "url": "https://x.com/narutotcg_eng/status/2134209653290463544"
+    },
+    {
+     "source": "MasterPacks, English page",
+     "message": "The site refused the page. The shop's Portuguese page for NT-01, linked elsewhere, was read.",
+     "url": "https://masterpacks.pt/en/preorder-naruto-ninja-tcg-booster-box-24-english"
+    },
+    {
+     "source": "Blackfire DP-01",
+     "message": "The site refused the page.",
+     "url": "https://www.blackfire.eu/fr-fr/naruto-card-game-double-pack-set-vol-1-dp-01-152093"
+    },
+    {
+     "source": "RGFK",
+     "message": "robots.txt could not be read, so the page was not opened.",
+     "url": "https://rgfk.pl/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24/68951.html"
+    },
+    {
+     "source": "Mayener Fantasyland",
+     "message": "The site refused the page.",
+     "url": "https://mayener-fantasyland.de/Naruto-Card-Game-Enter-Naruto-Uzumaki-NT-01-Display-24-Booster-EN"
+    },
+    {
+     "source": "MetaGames",
+     "message": "robots.txt bars reading the page.",
+     "url": "https://metagames.ch/seite/terms-and-conditions"
+    },
+    {
+     "source": "Web search",
+     "message": "One search limited to social networks was rejected. Searches of X alone worked.",
+     "url": null
+    }
+   ],
+   "url": "https://github.com/Almogma/NT/actions/runs/51438040051"
   },
   {
    "id": "github:51433812833.1",

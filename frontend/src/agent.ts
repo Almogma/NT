@@ -192,6 +192,7 @@ export const CHANGE_FIELDS = [
   // Suppliers
   "status",
   "credibility",
+  "flag", // `after` is a FlagKind of trust.ts
   "website",
   "contact",
   "risks",

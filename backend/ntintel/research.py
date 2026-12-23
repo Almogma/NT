@@ -26,6 +26,7 @@ from pathlib import Path
 
 from pydantic import HttpUrl, TypeAdapter
 
+from ntintel import trust
 from ntintel.agent import ZONE, AgentSettings, read_settings
 from ntintel.cloud import Live
 from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_dataset
@@ -67,8 +68,8 @@ KEPT = (
 MOST_ADDED = 60  # of one kind in one day; more than this means something went wrong
 MOST_CHANGED = 150
 
-SEARCHES, LISTINGS, SUPPLIERS, OFFICIAL, CHANNELS, BACKLOG = 8, 20, 10, 6, 4, 6
-SUPPLIER_TOPICS = ("shipping", "payments", "reviews", "contact")
+SEARCHES, LISTINGS, SUPPLIERS, REVIEWS, OFFICIAL, CHANNELS, BACKLOG = 8, 20, 8, 6, 6, 4, 6
+SUPPLIER_TOPICS = ("shipping", "payments", "contact")
 
 
 # ---------- What to look at ----------
@@ -113,6 +114,7 @@ def due(
         "",
     ]
 
+    records = [*records]
     waiting = overdue(records, now)
     open_ = [r for r in waiting if r.record == "opportunity"]
 
@@ -135,6 +137,17 @@ def due(
             + ", ".join(f"{r.topic} ({_age(r)})" for r in suppliers[ref])
             for ref in turn(order, SUPPLIERS)
         ],
+    )
+    # A review page that failed is left alone until its next try.
+    resting = {
+        r.ref
+        for r in records
+        if r.topic == "reviews" and (r.by == "manual" or (r.failures and r.next_check_at > now))
+    }
+    reviews = [d for d in trust.due(data, now) if d.supplier not in resting]
+    section(
+        f"Reviews and background to read again ({len(reviews)} are due)",
+        [f"reviews {d.supplier} ({d.reason}) {d.url or ''}" for d in reviews[:REVIEWS]],
     )
     official = [r for r in waiting if r.topic in ("product", "msrp", "event")]
     section("Official pages to read again", map(_line, _pages(official)[:OFFICIAL]))
@@ -218,6 +231,7 @@ def compare(before: Dataset, now: Dataset) -> Comparison:
             result.refusals.append(
                 f"{name}: {len(result.changed[name])} records changed in one run"
             )
+    result.refusals += trust.lost_readings(before, now)
     # A supplier earns trust from evidence a person can weigh, not from one night's reading.
     trusted = {s.id for s in before.suppliers if s.status == "verified_supplier"}
     result.refusals += [

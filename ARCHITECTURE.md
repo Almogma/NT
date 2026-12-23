@@ -28,8 +28,10 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 |---|---|---|
 | `live.json` | `cloud.py` | Current readings, news, source health, alert channels |
 | `opportunities.json` | `opportunities.py` | Every offer and post with its score, and why |
-| `changes.json` | `daily.py` | What changed in any supplier or listing, the last 2,000 |
-| `reports/` | `daily.py` | One report a day for a year, and an index |
+| `changes.json` | `history.py` | Every changed field of a supplier, listing, product, official price, event or page: before, after, source, method, evidence, importance. The last 5,000 |
+| `freshness.json` | `freshness.py` | For each record: last attempt, last good reading, next check, failures in a row, status. And what was checked, failed, waiting or manual on each day |
+| `trust.json` | `trust.py` | Each supplier's score over time, with the reasons |
+| `reports/` | `daily.py` | One report a day for a year, one a week for two years, and an index |
 | `runs.json` | `runs.py` | Real runs of both agents, failures too |
 
 ### The opportunity score
@@ -38,6 +40,19 @@ Thirteen parts, each with a weight from `data/agent.json`. A part that is not kn
 
 A gate can outrank the score. An offer goes to **needs verification**, however cheap, when its seller has no record, no rating or a rating under the limit, when the seller is marked high risk, when the page was last read more than a week ago, or when its state is unknown. Without a price, a price to compare with, open orders or half the weight known, it can be good but never hot. `total` exists in Python and in TypeScript, so other weights can be tried in the browser.
 
+### Rules of the history
+
+- An attempt is not a verification. A page that did not answer moves only the attempt and leaves the last good value; it never makes a product sold out.
+- A price change is a new number in the shop's own currency. A move of the exchange rate is not logged.
+- Nothing is deleted. An opportunity goes from pending or active to unavailable or expired, is archived after 30 days, and comes back by itself when the listing opens again.
+- Where a shop's post and its listing disagree, both values are published with their links.
+- Important changes become messages; the rest stays in the log. What was filled in for the first time is not news.
+- Listings that are hot, good or about to close are read up to three times as often, and those that stood still for two weeks half as often. No page is read more than once an hour, or twice for Bandai's. Unchanged pages are asked for with their ETag and not sent again.
+
+### What starts a pass
+
+GitHub's schedule, which may come hours late or not at all in a young repository, and the job `next` in `monitor.yml`: each pass starts the one after it, once the wait timer of the environment `monitor-timer` has run. No machine runs during the wait. Only the newest run goes on, and a wait shorter than 20 minutes stops the chain, so it cannot race.
+
 ### The daily research
 
 ```
@@ -45,7 +60,7 @@ Claude, daily ──> its own claude/ branch ──> Check and deploy ──> Pu
                                                                           └──> run log, through a Monitor pass
 ```
 
-1. A fresh Claude session follows `research/AGENT.md`. `ntintel.research due` gives it the day's list: problems the monitoring found, listings and posts to read again, keywords, suppliers and backlog entries, each taking its turn.
+1. A fresh Claude session follows `research/AGENT.md`. `ntintel.research due` gives it the day's list from `freshness.json` and `trust.py`: problems the monitoring found, whatever is overdue, keywords and backlog entries. Each look is noted in `data/checks.json`, failures too.
 2. It pushes data and a record of the run. The numbers in the record are counted from the data, not claimed.
 3. `publish-research.yml` runs from the default branch. It first looks at which files changed, before checking any of them out. It refuses anything but the listed data files, deleted records, a flood of new ones, and a supplier made "verified".
 4. What passes becomes one commit with a summary, and the site is tested and deployed. When nothing changed there is no commit.

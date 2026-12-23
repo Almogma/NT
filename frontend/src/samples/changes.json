@@ -2,8 +2,8 @@
  "version": 1,
  "items": [
   {
-   "id": "502efae9e0eb3aa7",
-   "at": "2026-12-23T21:07:08.733008Z",
+   "id": "e6b9d20f705e29c3",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "supplier",
    "ref": "tcg-factory",
    "field": "allocation",
@@ -24,8 +24,8 @@
    "price": null
   },
   {
-   "id": "f3a2fd7e671d6784",
-   "at": "2026-12-23T21:07:08.733008Z",
+   "id": "1c237bcd37fcc593",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "supplier",
    "ref": "masterpacks",
    "field": "added",
@@ -46,8 +46,8 @@
    "price": null
   },
   {
-   "id": "9dd948f806299bf6",
-   "at": "2026-12-23T21:07:08.733008Z",
+   "id": "443e06325bf35e0f",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "supplier",
    "ref": "stalozaidimai",
    "field": "added",
@@ -68,8 +68,8 @@
    "price": null
   },
   {
-   "id": "8f9a1e795cbf4d3c",
-   "at": "2026-12-23T21:07:08.733008Z",
+   "id": "f37c08b5df4ed66a",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/nt-01-en/booster_case",
    "field": "quantity",
@@ -90,8 +90,8 @@
    "price": null
   },
   {
-   "id": "221a9f57761d8d83",
-   "at": "2026-12-23T21:07:08.733008Z",
+   "id": "f85add0bc8f6ef1d",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "opportunity",
    "ref": "offer:brints/nt-01-en/booster_case",
    "field": "added",
@@ -112,8 +112,8 @@
    "price": null
   },
   {
-   "id": "043b698dde396d69",
-   "at": "2026-12-23T21:07:08.733008Z",
+   "id": "27e2b733842f23b7",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/dp-01-en/double_pack",
    "field": "state",
@@ -134,8 +134,8 @@
    "price": null
   },
   {
-   "id": "ae3702f260b7c507",
-   "at": "2026-12-23T21:07:08.733008Z",
+   "id": "198582fbb246dde8",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/st-01-en/starter_deck",
    "field": "state",
@@ -156,8 +156,8 @@
    "price": null
   },
   {
-   "id": "71771818a663a587",
-   "at": "2026-12-23T21:07:08.733008Z",
+   "id": "fcbbecabbab881ee",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "opportunity",
    "ref": "offer:brints/nt-01-en/booster_box",
    "field": "added",
@@ -178,8 +178,8 @@
    "price": null
   },
   {
-   "id": "5eeddc59b8cec8ef",
-   "at": "2026-12-23T21:07:08.733008Z",
+   "id": "8b7aa9f15b8170a7",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "event",
    "ref": "tcg-factory-deadline",
    "field": "added",
@@ -200,8 +200,8 @@
    "price": null
   },
   {
-   "id": "765536c42cb6cd70",
-   "at": "2026-12-23T21:07:08.733008Z",
+   "id": "98a23f28c1bb4255",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "event",
    "ref": "brints-deadline",
    "field": "added",
@@ -216,6 +216,138 @@
    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
    "supplier": null,
    "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
+  },
+  {
+   "id": "db9a6779b013a3d0",
+   "at": "2026-12-23T21:06:37.521420Z",
+   "record": "supplier",
+   "ref": "turol",
+   "field": "credibility",
+   "before": null,
+   "after": "62",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Turol Games",
+    "he": "Turol Games"
+   },
+   "url": "https://www.turolgames.com/",
+   "supplier": "turol",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
+  },
+  {
+   "id": "a999d0c37bef9278",
+   "at": "2026-12-23T21:06:37.521420Z",
+   "record": "supplier",
+   "ref": "samurai-sword-tokyo",
+   "field": "credibility",
+   "before": null,
+   "after": "74",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Samurai Sword Tokyo",
+    "he": "Samurai Sword Tokyo"
+   },
+   "url": "https://samuraiswordtokyo.com/",
+   "supplier": "samurai-sword-tokyo",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
+  },
+  {
+   "id": "04eabef401c38899",
+   "at": "2026-12-23T21:06:37.521420Z",
+   "record": "supplier",
+   "ref": "mypops-ca",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "international_unconfirmed",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "MyPops",
+    "he": "MyPops"
+   },
+   "url": "https://www.mypops.ca/",
+   "supplier": "mypops-ca",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
+  },
+  {
+   "id": "a51e123f01483462",
+   "at": "2026-12-23T21:06:37.521420Z",
+   "record": "supplier",
+   "ref": "new-realm-games",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "confirmed",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "New Realm Games",
+    "he": "New Realm Games"
+   },
+   "url": "https://newrealmgames.com/",
+   "supplier": "new-realm-games",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
+  },
+  {
+   "id": "cff06fb6a7d5549a",
+   "at": "2026-12-23T21:06:37.521420Z",
+   "record": "opportunity",
+   "ref": "offer:dracoon/nt-01-en/booster_box",
+   "field": "tier",
+   "before": "needs_verification",
+   "after": "watch",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NT-01 booster box at Dracoon",
+    "he": "NT-01 קופסת בוסטרים ב-Dracoon"
+   },
+   "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
+   "supplier": "dracoon",
+   "product": "nt-01-en",
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
+  },
+  {
+   "id": "e48d53c2eb6d5974",
+   "at": "2026-12-23T21:06:37.521420Z",
+   "record": "opportunity",
+   "ref": "offer:nin-nin-game/pcc-00-ja/premium",
+   "field": "tier",
+   "before": "needs_verification",
+   "after": "watch",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Premium Card Collection vol.00 -CHAKRA set- premium at Nin-Nin-Game",
+    "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-Nin-Nin-Game"
+   },
+   "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+   "supplier": "nin-nin-game",
+   "product": "pcc-00-ja",
    "method": "research",
    "evidence": null,
    "importance": "medium",

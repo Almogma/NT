@@ -3,7 +3,7 @@
 import time
 from datetime import UTC, date, datetime, timedelta
 
-from ntintel import alerts, daily, freshness, history
+from ntintel import alerts, daily, freshness, history, trust
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings, Factor
 from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, Pass, _hebrew
@@ -29,6 +29,7 @@ WHY: dict[Factor, Text] = {
 }
 FIELDS = {
     "credibility": Text(en="credibility score", he="ציון האמינות"),
+    "flag": Text(en="reviews that deserve a look", he="ביקורות שכדאי לבדוק"),
     "status": Text(en="supplier status", he="מעמד הספק"),
     "israel": Text(en="shipping to Israel", he="משלוח לישראל"),
     "payments": Text(en="payment methods", he="אמצעי התשלום"),
@@ -77,6 +78,7 @@ class Review:
         earlier = self.files.opportunities
         ranked = self._rank(earlier)
         followed = self._compare(earlier, ranked)
+        self._follow_trust()
         self.files.opportunities = ranked
         ranking = time.monotonic() - started
         if followed:
@@ -133,8 +135,8 @@ class Review:
             history.opportunities(earlier),
             history.opportunities(ranked),
         )
+        self._log(self.changes)
         log = self.files.changes
-        log.items = [*self.changes, *log.items][: history.KEEP_CHANGES]
         changed = history.last_changes(log.items)
         for item in ranked.items:
             item.changed_at = changed.get(("opportunity", item.id))
@@ -142,6 +144,53 @@ class Review:
                 if item.discovered_at < item.changed_at:
                     item.flags.append("updated")
         return True
+
+    def _log(self, changes: list[history.Change]) -> None:
+        log = self.files.changes
+        log.items = [*changes, *log.items][: history.KEEP_CHANGES]
+
+    def _follow_trust(self) -> None:
+        """Keep the history of every credibility score, and log what a person should look at."""
+        before, now = self.files.trust, trust.update(self.files.trust, self.data, self.now)
+        self.files.trust = now
+        ours = {  # Moved only because we changed the method, which says nothing about the seller.
+            name
+            for name, record in now.suppliers.items()
+            if record.entries[0].at == self.now
+            and all(r.kind == "method" for r in record.entries[0].reasons)
+        }
+        for change in self.changes:
+            if change.field == "credibility" and change.ref in ours:
+                change.importance = "low"
+        if before is None or self.state.facts is None:
+            return
+        found = []
+        for name, record in now.suppliers.items():
+            entity = self.state.facts["supplier"].get(name)
+            if entity is None or name not in before.suppliers:
+                continue
+            had = {(f.kind, f.name, f.url) for f in before.suppliers[name].flags}
+            for flag in record.flags:
+                key = (flag.kind, flag.name, flag.url)
+                if key not in had:
+                    page = f"{name}|{'|'.join(map(str, key))}"
+                    change = history.Change(
+                        id=history.digest("flag", page, self.now),
+                        at=self.now,
+                        record="supplier",
+                        ref=name,
+                        field="flag",
+                        before=None,
+                        after=flag.kind,
+                        title=entity.title,
+                        url=flag.url or entity.url,
+                        supplier=name,
+                        method="calculation",
+                    )
+                    change.importance = history.importance(change, None)
+                    found.append(change)
+        self.changes += found
+        self._log(found)
 
     # ---------- News ----------
 
@@ -477,7 +526,7 @@ def change_title(change: history.Change) -> Text:
     plain = change.field.replace("_", " ")
     name = FIELDS.get(change.field, Text(en=plain, he=plain))
     before, after = change.before, change.after
-    codes = change.field in ("status", "israel", "payments", "paypal")
+    codes = change.field in ("flag", "status", "israel", "payments", "paypal")
     if codes or not after or max(len(before or ""), len(after)) > SHORT:
         return Text(
             en=f"{change.title.en}: {name.en} changed", he=f"{change.title.he}: עודכן: {name.he}"

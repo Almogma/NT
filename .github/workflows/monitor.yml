@@ -1,10 +1,12 @@
 name: Monitor
 
 # Reads the reviewed pages, publishes what changed to the live-data branch, and sends alerts.
-# Schedules run only on the default branch. GitHub may start them late.
+# Two things start it. GitHub's own schedule, which may be hours late or not come at all in a young
+# repository. And the job `next`, with which every pass starts the one after it. The wait between them is
+# the timer of the environment "monitor-timer" (25 minutes), so no machine runs meanwhile.
 on:
   schedule:
-    - cron: "11,41 * * * *" # keep in step with EVERY_MINUTES in backend/ntintel/cloud.py
+    - cron: "11,41 * * * *" # keep in step with MINUTES in backend/ntintel/runs.py
   workflow_dispatch:
     inputs:
       test_notification:
@@ -19,15 +21,18 @@ on:
         description: Filled in by the daily research. Leave it empty.
         type: string
         default: ""
+      planned:
+        description: Set by the pass before this one. Leave it off.
+        type: boolean
+        default: false
 
 permissions: {}
-
-concurrency: { group: monitor, cancel-in-progress: false }
 
 jobs:
   check:
     # A run started by hand on another branch would overwrite the live data.
     if: github.ref_name == github.event.repository.default_branch
+    concurrency: { group: monitor, cancel-in-progress: false }
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions: { contents: write }
@@ -46,6 +51,7 @@ jobs:
         working-directory: backend
         env:
           TEST_NOTIFICATION: ${{ inputs.test_notification }}
+          PLANNED: ${{ inputs.planned }}
           REPORT_NOW: ${{ inputs.report_now }}
           RESEARCH_RUN: ${{ inputs.research_run }}
           NOTIFY_RULES: ${{ secrets.NOTIFY_RULES }}
@@ -66,6 +72,7 @@ jobs:
       - name: Record a failed pass
         if: failure() && steps.load.outcome == 'success'
         env:
+          PLANNED: ${{ inputs.planned }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           (cd backend && uv run --no-sync python -m ntintel.runs "$RUNNER_TEMP/live")
@@ -74,10 +81,36 @@ jobs:
   # GitHub turns schedules off in a repository without activity for 60 days. Enabling the
   # workflow again prevents that. A separate job, so the one that reads pages lacks this right.
   stay-enabled:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || inputs.planned
     runs-on: ubuntu-latest
     permissions: { actions: write }
     steps:
       - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/monitor.yml/enable"
         env:
           GH_TOKEN: ${{ github.token }}
+
+  # Starts the next pass, also after one that failed. Only the newest run does, so there is one chain.
+  next:
+    needs: check
+    if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch }}
+    runs-on: ubuntu-latest
+    environment: monitor-timer
+    permissions: { actions: write }
+    steps:
+      - name: Start the next pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs="repos/$GITHUB_REPOSITORY/actions/workflows/monitor.yml/runs"
+          newest=$(gh api "$runs?branch=$GITHUB_REF_NAME&per_page=1" -q '.workflow_runs[0].id')
+          if [ "$newest" != "$GITHUB_RUN_ID" ]; then
+            echo "A newer run goes on from here."
+            exit 0
+          fi
+          began=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -q .run_started_at)
+          if [ $(($(date +%s) - $(date -d "$began" +%s))) -lt 1200 ]; then
+            echo "::notice::The environment monitor-timer has no wait timer, so the passes do not follow each other."
+            exit 0
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/monitor.yml/dispatches" \
+            -f ref="$GITHUB_REF_NAME" -F "inputs[planned]=true"

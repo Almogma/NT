@@ -20,6 +20,7 @@ from ntintel.freshness import Count, Freshness
 from ntintel.history import POLICIES, SHIPPING, Change, Changes, Importance, PriceChange, label
 from ntintel.items import Item, Text, days_left, money
 from ntintel.opportunities import Current, Opportunities, Opportunity
+from ntintel.trust import Trust
 
 KEEP_REPORTS = 365
 KEEP_WEEKS = 104
@@ -156,6 +157,7 @@ class Files:
     runs: run_log.Runs = field(default_factory=run_log.Runs)
     index: ReportIndex = field(default_factory=ReportIndex)
     freshness: Freshness | None = None
+    trust: Trust | None = None
     report: Report | None = None  # only when this pass wrote one
     weekly: Weekly | None = None  # the same
 
@@ -174,6 +176,7 @@ class Files:
             runs=run_log.load(directory),
             index=read("reports/index.json", ReportIndex) or ReportIndex(),
             freshness=read("freshness.json", Freshness),
+            trust=read("trust.json", Trust),
         )
 
     def store(self) -> None:
@@ -183,6 +186,8 @@ class Files:
             run_log.write(self.directory / "opportunities.json", self.opportunities)
         if self.freshness:
             run_log.write(self.directory / "freshness.json", self.freshness)
+        if self.trust:
+            run_log.write(self.directory / "trust.json", self.trust)
         run_log.write(self.directory / "changes.json", self.changes)
         if self.report:
             run_log.write(reports / f"{self.report.date.isoformat()}.json", self.report)
@@ -234,6 +239,8 @@ def build_report(
             case "supplier", "status":
                 trusted = change.after in ("verified_supplier", "trusted_candidate")
                 add("verified_suppliers" if trusted else "updated", change)
+            case "supplier", "flag":
+                add("credibility", change)
             case "supplier", "credibility":
                 add("credibility", change)
                 if change.after and int(change.after) >= minimum > int(change.before or 0):

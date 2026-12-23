@@ -53,8 +53,10 @@ Work through the list `due` printed, in this order. Stop when the budget is spen
 4. **Suppliers** in the list, for the topics it names: shipping, payment methods and refund rules, reviews,
    contact and company details. A Shopify shop's `/meta.json` lists `ships_to_countries`; only a list that
    names IL confirms Israel.
-5. **Official pages** and **channels** in the list: new products, dates, prices, events, announcements.
-6. **Backlog** entries: promote one to a supplier once you read its own site, or write in `next_step`
+5. **Reviews and background** in the list. Trustpilot, Google and Facebook restrict automated reading: when a
+   page refuses, note it as `barred` and go on.
+6. **Official pages** and **channels** in the list: new products, dates, prices, events, announcements.
+7. **Backlog** entries: promote one to a supplier once you read its own site, or write in `next_step`
    what is still missing.
 
 After each look at a record from the list, write down how it went:
@@ -92,6 +94,13 @@ The shapes and their rules are in `backend/ntintel/dataset.py`; look at a neighb
 - `shipping.israel_rate` only if the shop's own page states a price for sending to Israel.
 - A supplier that went bad (closed, new complaints from several independent sources) gets a `risks` entry
   with its source, and `status: high_risk` when the reason is stated there.
+- What a review page shows now is filed with a command, never by hand, so that its earlier numbers stay:
+
+  ```sh
+  uv run python -m ntintel.trust reading SUPPLIER URL --rating 4.5 --count 210 --recent 80 --one-star 3
+  ```
+
+  Update the page's themes and risks after it. A page that is not in `credibility.json` yet is added there first.
 - Independent evidence about a supplier goes in `credibility.json`. Follow `CREDIBILITY.md`; the score
   follows from the evidence, and nobody types it in.
 

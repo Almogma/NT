@@ -17,9 +17,9 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 | Landed-cost calculator with VAT, card fee and PayPal window warning | Working |
 | Watchlist, deals and allocations, private notes, inquiry drafts, backup | Working, stored only in your browser |
 | Install as an app, open offline | Working |
-| Scheduled monitoring of Bandai's pages in four regions and four shops | Built. Runs on GitHub about every 30 minutes, with no server |
+| Scheduled monitoring of Bandai's pages in four regions and four shops | Built. Runs on GitHub with no server, about every 30 minutes once the [timer](#the-timer) is set |
 | Alerts by Telegram, Discord, email and browser push, with rules and quiet hours | Built. Each needs a key from you: [setup, in Hebrew](ALERTS.md) |
-| Opportunity scores, change history and a daily report, worked out in every pass | Built |
+| Opportunity scores and life cycle, change history, freshness of every record, daily and weekly reports | Built |
 | Daily research on the web by Claude, published only after every check passes | Built. It starts from a scheduled task in the owner's Claude account and uses that plan's quota |
 | The same monitoring in a private database, plus one more shop | Working, on your computer |
 | Reading Discord and Telegram channels, syncing between devices | **Not built.** See [ROADMAP.md](ROADMAP.md) |
@@ -47,7 +47,11 @@ uv run python -m ntintel.cloud /tmp/live   # reads the real pages; sends only if
 
 `data/agent.json` holds what the owner may tune: weights and limits of the score, countries, languages, keywords, kinds of source and the hours. Neither agent depends on anyone's computer or on an open website.
 
-The report is written by the first pass after `report.daily_at`. To write it again, run **Monitor** with **Write today's report now**.
+The report is written by the first pass after `report.daily_at`. To write it again, run **Monitor** with **Write today's report now**. The weekly report comes on Sunday at the same hour.
+
+### The timer
+
+GitHub's own schedule is not reliable for a young repository, so each pass also starts the next one. The wait between them needs an environment, which only the owner can create, once: **Settings, Environments, New environment**, name it `monitor-timer`, tick **Wait timer**, enter `25` and save. Then run **Monitor** by hand to start the chain. Without the timer nothing breaks: the passes come only when GitHub's schedule fires or someone runs them.
 
 ## Run the monitoring on your computer
 

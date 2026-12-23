@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-23T21:07:08.733008Z",
+ "generated_at": "2026-12-23T21:11:16.571270Z",
  "items": [
   {
    "id": "offer:dracoon/nt-01-en/booster_box",
@@ -31,13 +31,15 @@
    "verified_at": "2026-12-23T19:00:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": null,
+   "changed_at": "2026-12-23T21:06:37.521420Z",
    "monitored": false,
    "score": 43,
    "coverage": 53,
    "tier": "watch",
    "stage": "active",
-   "flags": [],
+   "flags": [
+    "updated"
+   ],
    "conflicts": [],
    "factors": [
     {
@@ -140,13 +142,15 @@
    "verified_at": "2026-12-23T19:07:30Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": null,
+   "changed_at": "2026-12-23T21:06:37.521420Z",
    "monitored": false,
    "score": 40,
    "coverage": 80,
    "tier": "watch",
    "stage": "active",
-   "flags": [],
+   "flags": [
+    "updated"
+   ],
    "conflicts": [],
    "factors": [
     {
@@ -466,7 +470,7 @@
    "verified_at": "2026-12-23T20:59:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-23T21:07:08.733008Z",
+   "changed_at": "2026-12-23T21:11:16.571270Z",
    "monitored": false,
    "score": 58,
    "coverage": 45,
@@ -800,7 +804,7 @@
    "verified_at": "2026-12-23T20:59:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-23T21:07:08.733008Z",
+   "changed_at": "2026-12-23T21:11:16.571270Z",
    "monitored": false,
    "score": 49,
    "coverage": 33,
@@ -913,7 +917,7 @@
    "verified_at": "2026-12-23T20:59:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-23T21:07:08.733008Z",
+   "changed_at": "2026-12-23T21:11:16.571270Z",
    "monitored": false,
    "score": 49,
    "coverage": 33,

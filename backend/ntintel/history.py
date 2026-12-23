@@ -27,7 +27,7 @@ Importance = Literal["critical", "high", "medium", "low"]
 TERMS: tuple[str, ...] = get_args(Term.model_fields["topic"].annotation)
 POLICIES = (*TERMS, "payments", "paypal")
 SHIPPING = ("israel", "carriers", "shipping_cost", "israel_rate", "minimum_order", "restrictions")
-CALCULATED = ("credibility", "tier")
+CALCULATED = ("credibility", "tier", "flag")
 CREDIBLE, CAUTION = 75, 60  # where the bands of credibility.py begin and end
 
 
@@ -74,7 +74,7 @@ class Change(Model):
     at: AwareDatetime
     record: Kind
     ref: str
-    field: str  # "added", "removed", or the name of what changed
+    field: str  # "added", "removed", "flag", or the name of what changed
     before: str | None
     after: str | None
     before_he: str | None = None
@@ -263,6 +263,10 @@ def gather(
 # ---------- What changed ----------
 
 
+def digest(kind: str, what: str, at: datetime) -> str:
+    return hashlib.sha256(f"{kind}|{what}|{at.isoformat()}".encode()).hexdigest()[:16]
+
+
 def compare(
     before: Facts,
     now: Facts,
@@ -279,7 +283,7 @@ def compare(
             method = "calculation"
         # The page behind the value, or the record's own page when the value has none.
         change = Change(
-            id=hashlib.sha256(f"{kind}|{ref}|{name}|{at.isoformat()}".encode()).hexdigest()[:16],
+            id=digest(kind, f"{ref}|{name}", at),
             at=at,
             record=kind,
             ref=ref,
@@ -367,6 +371,8 @@ def importance(change: Change, item: Opportunity | None) -> Importance:
             return "medium"
         case "supplier", "credibility":
             return _credibility(change)
+        case "supplier", "flag":  # Something in the reviews that a person should look at.
+            return "medium" if change.after == "complaints" else "high"
         case "supplier", "status":
             return "critical" if change.after in ("high_risk", "blacklisted") else "medium"
         case "supplier", "israel":

@@ -19,7 +19,8 @@ for (const language of ["en", "he"]) {
 
 test("keeps unverified leads apart from verified opportunities, and explains both", async ({ page }) => {
   const [first, ...rest] = structuredClone(opportunities.items);
-  await agents(page, { "opportunities.json": { ...opportunities, items: [{ ...first, tier: "hot", gates: [] }, ...rest] } });
+  const leads = rest.filter((item) => item.tier === "needs_verification" || item.tier === "expired");
+  await agents(page, { "opportunities.json": { ...opportunities, items: [{ ...first, tier: "hot", gates: [] }, ...leads] } });
   await page.goto("#/opportunities");
   await expect(page.locator(".opportunity")).toHaveCount(1);
   await expect(page.locator(".opportunity")).toContainText("Why it is here");
