@@ -48,7 +48,17 @@ MAY_CHANGE = {
     )
 }
 # Records are updated, never deleted: a closed offer is history. The backlog is only a to-do list.
-KEPT = ("suppliers", "offers", "posts", "channels", "events", "products", "forwarders", "msrp")
+KEPT = (
+    "suppliers",
+    "offers",
+    "posts",
+    "channels",
+    "events",
+    "products",
+    "forwarders",
+    "msrp",
+    "credibility",
+)
 MOST_ADDED = 60  # of one kind in one day; more than this means something went wrong
 MOST_CHANGED = 150
 
@@ -66,6 +76,8 @@ def key(name: str, record) -> str:
         return f"{record.supplier}/{record.product}/{record.unit}"
     if name == "msrp":
         return f"{record.product}/{record.region}/{record.unit}"
+    if name == "credibility":
+        return record.supplier
     return record.id
 
 
