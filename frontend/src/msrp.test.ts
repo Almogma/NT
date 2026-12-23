@@ -3,7 +3,7 @@ import sample from "./samples/premium_cases.json";
 import { productById } from "./data";
 import type { Rates } from "./money";
 import {
-  applyOfficialReadings, badge, BANDS, byPremium, classify, equivalents, market, msrpRecords, msrpSteps, premium, premiumByLanguage, premiumHistory,
+  applyOfficialReadings, badge, BANDS, estimate, estimatedPremium, byPremium, classify, equivalents, market, msrpRecords, msrpSteps, premium, premiumByLanguage, premiumHistory,
   reference, validBands, withinPremium, type MsrpRecord, type OfferLike, type OfficialReading, type Premium, type SellerOffer,
 } from "./msrp";
 
@@ -184,5 +184,30 @@ describe("a new official price", () => {
     expect(history.points.map((p) => [p.at.slice(0, 10), p.amount, p.percent])).toEqual([["2027-01-01", 180, 50], ["2027-04-01", 180, 25]]);
     expect(history.average_percent).toBeCloseTo(37.5, 6);
     expect(history).toMatchObject({ msrp: 144, average: 180, msrp_line: [{ from: null, amount: 120 }, { from: "2027-04-01T00:00:00Z", amount: 144 }] });
+  });
+});
+
+describe("the estimate that stands in for a missing official price", () => {
+  it.each([
+    ["nt-01-en", "booster_pack", 4.82], ["nt-01-en", "booster_box", 115.64], ["nt-01-en", "booster_case", 1387.73],
+    ["nt-01-ja", "booster_pack", 228], ["st-02-en", "starter_deck", 13.79], ["st-01-ja", "starter_deck", 1139],
+    ["nt-01-ja", "booster_box", null], ["st-01-en", "starter_display", null], ["dp-01-en", "double_pack", null], ["pcc-00-en", "premium", null],
+  ])("%s %s", (product, unit, amount) => {
+    expect(estimate(productById.get(product)!, unit)?.amount ?? null).toBe(amount);
+  });
+
+  it("measures a listing without touching the official premium", () => {
+    const now = { rates, bands: BANDS };
+    const over = estimatedPremium(listing(231.28), now)!;
+    expect(over).toMatchObject({ band: "high", percent: 100, estimate: { kind: "estimate" }, difference: { offer: { amount: 115.64, currency: "USD" } } });
+    expect(over).not.toHaveProperty("msrp");
+    expect(over).not.toHaveProperty("reference");
+    expect(badge(over)).toEqual({ key: "above", percent: 100 });
+    expect(premium(listing(231.28), now)).toEqual({ band: "unavailable", reason: "msrp_unpublished" });
+  });
+
+  it("ends when Bandai publishes a price", () => {
+    expect(estimate(box, "booster_box", records)).toBeNull();
+    expect(estimatedPremium(listing(120), options)).toBeNull();
   });
 });

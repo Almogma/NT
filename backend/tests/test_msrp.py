@@ -11,6 +11,8 @@ from ntintel.msrp import (
     AskingPrice,
     OfficialPrice,
     OfficialReading,
+    estimated_premium,
+    estimated_price,
     merge_readings,
     note_reading,
     parse_price,
@@ -261,3 +263,46 @@ def test_the_latest_look_at_the_page_wins_over_research(data):
     fixed = nt01(merge_readings([typo], late))
     assert (fixed.price.amount, fixed.seen_at) == (4.99, day(3))
     assert [h.price.amount for h in fixed.history] == [9.99]
+
+
+# ---------- The estimate ----------
+
+ESTIMATES = [
+    ("nt-01-en", "booster_pack", 4.82, "USD"),
+    ("nt-01-en", "booster_box", 115.64, "USD"),
+    ("nt-01-en", "booster_case", 1387.73, "USD"),
+    ("nt-01-ja", "booster_pack", 228, "JPY"),
+    ("st-01-en", "starter_deck", 13.79, "USD"),
+    ("st-03-ja", "starter_deck", 1139, "JPY"),
+]
+
+
+@pytest.mark.parametrize(("product", "unit", "amount", "currency"), ESTIMATES)
+def test_estimate_is_the_launch_price_plus_the_markup(data, product, unit, amount, currency):
+    found = estimated_price(data, product, unit)
+    assert (found.price.amount, found.price.currency) == (amount, currency)
+    assert found.url
+
+
+@pytest.mark.parametrize(
+    ("product", "unit"),
+    [
+        ("nt-01-ja", "booster_box"),  # its packaging is not published
+        ("st-01-en", "starter_display"),  # stated by one source only
+        ("dp-01-en", "double_pack"),
+        ("pcc-00-en", "premium"),  # has an official price
+    ],
+)
+def test_no_estimate_without_a_sound_basis(data, product, unit):
+    assert estimated_price(data, product, unit) is None
+
+
+def test_an_official_price_ends_the_estimate(priced):
+    assert estimated_price(priced, NT, "booster_box") is None
+    assert estimated_premium(priced, NT, "booster_box", 12000, "USD", RATES) is None
+
+
+def test_the_estimate_never_counts_as_an_official_price(data):
+    assert premium(data, NT, "booster_box", 12000, "USD", "US", RATES) is None
+    over = estimated_premium(data, NT, "booster_box", 23128, "USD", RATES)
+    assert over == pytest.approx(100, abs=1e-3)
