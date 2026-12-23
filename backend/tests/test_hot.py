@@ -7,9 +7,11 @@ from test_daily import NOW, OFFER, RATES, Days, edit_offer, make_settings
 
 from ntintel import alerts, opportunities
 from ntintel.agent import Thresholds
+from ntintel.cloud import credibility_ratings
 from ntintel.dataset import Money, read_dataset
 from ntintel.hot import WAREHOUSE
 from ntintel.opportunities import Opportunities, Ranking, Rating
+from ntintel.sites import Sites
 
 SURE = {"nosolomerch": Rating(92, "excellent", identity=1.0, researched=True)}
 MSRP = 100
@@ -254,3 +256,20 @@ def test_rules_may_ask_for_what_the_ranking_knows(days, data):
 def test_limits_must_rise():
     with pytest.raises(ValueError, match="rise"):
         Thresholds(hot=95, super_hot=90)
+
+
+def test_an_unsafe_website_keeps_its_offers_out_of_hot(data):
+    def ratings(check: str):
+        seen = {"id": check, "result": "failed", "text": "-", "text_he": "-", "checked_at": NOW}
+        record = {"result": "failed", "listed": False, "checked_at": NOW, "conditions": []}
+        record |= {"url": None, "checks": [seen | {"url": "https://example.com/proof"}]}
+        sites = Sites(generated_at=NOW, suppliers={"nosolomerch": record})
+        return credibility_ratings(data, NOW, sites)["nosolomerch"]
+
+    warned = ratings("phishing_lists")
+    assert warned.severe == "https://example.com/proof"
+    rated = Rating(92, "excellent", identity=1.0, researched=True, severe=warned.severe)
+    item, _ = rank(data, ratings={"nosolomerch": rated})
+    assert (item.tier, item.gates) == ("needs_verification", ["supplier_high_risk"])
+    # A young address calls for care and proves nothing against a shop.
+    assert ratings("domain_age").severe is None
