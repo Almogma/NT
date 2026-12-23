@@ -1,0 +1,302 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-24T06:30:00Z",
+ "suppliers": {
+  "turol": {
+   "entries": [
+    {
+     "at": "2026-12-23T21:30:00Z",
+     "score": 62,
+     "coverage": 50,
+     "band": "promising",
+     "reasons": [
+      {
+       "kind": "first",
+       "name": null,
+       "before": null,
+       "after": null,
+       "url": null
+      }
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "kind": "complaints",
+     "name": "preorder",
+     "before": null,
+     "after": "2026-09",
+     "since": null,
+     "url": "https://www.trustpilot.com/review/turolgames.com"
+    }
+   ],
+   "evidence": {
+    "method": "e8ea59a3a906",
+    "parts": {
+     "identity": [
+      null,
+      0
+     ],
+     "reviews": [
+      65,
+      96
+     ],
+     "history": [
+      100,
+      50
+     ],
+     "fulfilment": [
+      31,
+      71
+     ],
+     "payment": [
+      null,
+      0
+     ],
+     "policies": [
+      null,
+      0
+     ],
+     "contact": [
+      100,
+      100
+     ]
+    },
+    "pages": {
+     "https://www.trustpilot.com/review/turolgames.com": {
+      "rating": 3.6,
+      "scale": 5,
+      "count": 1894,
+      "themes": "25af564df4c9"
+     }
+    },
+    "findings": {
+     "domain supports https://rdap.verisign.com/com/v1/domain/turolgames.com": "https://rdap.verisign.com/com/v1/domain/turolgames.com"
+    },
+    "risks": {
+     "recent_decline https://www.trustpilot.com/review/turolgames.com": "https://www.trustpilot.com/review/turolgames.com"
+    }
+   }
+  },
+  "rotemz": {
+   "entries": [
+    {
+     "at": "2026-12-23T21:30:00Z",
+     "score": null,
+     "coverage": 11,
+     "band": "unrated",
+     "reasons": [
+      {
+       "kind": "first",
+       "name": null,
+       "before": null,
+       "after": null,
+       "url": null
+      }
+     ]
+    }
+   ],
+   "flags": [],
+   "evidence": {
+    "method": "e8ea59a3a906",
+    "parts": {
+     "identity": [
+      null,
+      0
+     ],
+     "reviews": [
+      null,
+      0
+     ],
+     "history": [
+      100,
+      30
+     ],
+     "fulfilment": [
+      null,
+      0
+     ],
+     "payment": [
+      null,
+      0
+     ],
+     "policies": [
+      null,
+      0
+     ],
+     "contact": [
+      70,
+      100
+     ]
+    },
+    "pages": {},
+    "findings": {},
+    "risks": {}
+   }
+  },
+  "cardotaku": {
+   "entries": [
+    {
+     "at": "2026-12-23T21:30:00Z",
+     "score": 90,
+     "coverage": 76,
+     "band": "high",
+     "reasons": [
+      {
+       "kind": "first",
+       "name": null,
+       "before": null,
+       "after": null,
+       "url": null
+      }
+     ]
+    }
+   ],
+   "flags": [],
+   "evidence": {
+    "method": "e8ea59a3a906",
+    "parts": {
+     "identity": [
+      60,
+      60
+     ],
+     "reviews": [
+      90,
+      92
+     ],
+     "history": [
+      100,
+      80
+     ],
+     "fulfilment": [
+      80,
+      56
+     ],
+     "payment": [
+      100,
+      100
+     ],
+     "policies": [
+      100,
+      100
+     ],
+     "contact": [
+      null,
+      0
+     ]
+    },
+    "pages": {
+     "https://www.trustpilot.com/review/cardotaku.com": {
+      "rating": 4.6,
+      "scale": 5,
+      "count": 242,
+      "themes": "e82c3b1ff72b"
+     }
+    },
+    "findings": {
+     "domain supports https://rdap.verisign.com/com/v1/domain/cardotaku.com": "https://rdap.verisign.com/com/v1/domain/cardotaku.com",
+     "legal_notice supports https://cardotaku.com/en-us/pages/general-terms-and-conditions-of-sales": "https://cardotaku.com/en-us/pages/general-terms-and-conditions-of-sales"
+    },
+    "risks": {}
+   }
+  },
+  "jumpichiban": {
+   "entries": [
+    {
+     "at": "2026-12-24T06:30:00Z",
+     "score": 78,
+     "coverage": 78,
+     "band": "credible",
+     "reasons": [
+      {
+       "kind": "reviews",
+       "name": null,
+       "before": "4.7/5 (201)",
+       "after": "3.9/5 (213)",
+       "url": "https://uk.trustpilot.com/review/jumpichiban.com"
+      }
+     ]
+    },
+    {
+     "at": "2026-12-23T21:30:00Z",
+     "score": 84,
+     "coverage": 78,
+     "band": "credible",
+     "reasons": [
+      {
+       "kind": "first",
+       "name": null,
+       "before": null,
+       "after": null,
+       "url": null
+      }
+     ]
+    }
+   ],
+   "flags": [
+    {
+     "kind": "rating_drop",
+     "name": null,
+     "before": "4.7",
+     "after": "3.9",
+     "since": "2026-10-03T10:15:00Z",
+     "url": "https://uk.trustpilot.com/review/jumpichiban.com"
+    },
+    {
+     "kind": "one_star_rise",
+     "name": null,
+     "before": "3",
+     "after": "14",
+     "since": "2026-10-03T10:15:00Z",
+     "url": "https://uk.trustpilot.com/review/jumpichiban.com"
+    }
+   ],
+   "evidence": {
+    "method": "e8ea59a3a906",
+    "parts": {
+     "identity": [
+      60,
+      60
+     ],
+     "reviews": [
+      72,
+      91
+     ],
+     "history": [
+      72,
+      80
+     ],
+     "fulfilment": [
+      86,
+      70
+     ],
+     "payment": [
+      100,
+      100
+     ],
+     "policies": [
+      100,
+      50
+     ],
+     "contact": [
+      70,
+      100
+     ]
+    },
+    "pages": {
+     "https://uk.trustpilot.com/review/jumpichiban.com": {
+      "rating": 3.9,
+      "scale": 5,
+      "count": 213,
+      "themes": "7a9b8b8ff62a"
+     }
+    },
+    "findings": {
+     "domain supports https://rdap.verisign.com/com/v1/domain/jumpichiban.com": "https://rdap.verisign.com/com/v1/domain/jumpichiban.com",
+     "legal_notice supports https://jumpichiban.com/en-us/pages/new-customer-guide": "https://jumpichiban.com/en-us/pages/new-customer-guide"
+    },
+    "risks": {}
+   }
+  }
+ }
+}

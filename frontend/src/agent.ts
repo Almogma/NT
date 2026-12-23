@@ -404,7 +404,7 @@ const REPOSITORY = "Almogma/NT";
 export const AGENT_DATA_URL = `https://raw.githubusercontent.com/${REPOSITORY}/live-data/`;
 
 /** The latest published file, or null when there is none yet. Throws when it cannot be read. */
-async function fetchFile<T extends { version: 1 }>(name: string, base: string): Promise<T | null> {
+export async function fetchFile<T extends { version: 1 }>(name: string, base: string): Promise<T | null> {
   const response = await fetch(base + name, { cache: "no-cache", signal: AbortSignal.timeout(10_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`${name} answered ${response.status}`);
