@@ -1,7 +1,9 @@
 import eventsJson from "../../data/events.json";
+import forwardersJson from "../../data/forwarders.json";
 import monitoringJson from "../../data/monitoring.json";
 import offersJson from "../../data/offers.json";
 import productsJson from "../../data/products.json";
+import researchBacklogJson from "../../data/research_backlog.json";
 import suppliersJson from "../../data/suppliers.json";
 import watchJson from "../../data/watch.json";
 
@@ -11,7 +13,7 @@ export type Language = "en" | "ja";
 export interface Source {
   url: string;
   checked_at: string;
-  kind: "official_statement" | "supplier_document" | "retailer_page";
+  kind: "official_statement" | "supplier_document" | "retailer_page" | "third_party_report";
 }
 export interface Money {
   amount: number;
@@ -42,6 +44,9 @@ export interface Product {
 }
 export interface Claim extends Source {
   text: string;
+  text_he?: string | null;
+  /** The source's own wording, in its own language. */
+  quote?: string | null;
 }
 export interface Risk extends Claim {
   rule: string;
@@ -53,6 +58,62 @@ export type SupplierStatus =
   | "needs_verification"
   | "high_risk"
   | "blacklisted";
+export type LinkKind =
+  | "facebook"
+  | "instagram"
+  | "x"
+  | "discord"
+  | "telegram"
+  | "youtube"
+  | "tiktok"
+  | "marketplace"
+  | "shipping_policy"
+  | "refund_policy"
+  | "payment_policy"
+  | "wholesale"
+  | "products";
+export type ShippingStatus =
+  | "confirmed"
+  | "international_unconfirmed"
+  | "no"
+  | "forwarder"
+  | "inquiry"
+  | "not_investigated";
+export interface Shipping {
+  status: ShippingStatus;
+  evidence: Claim[];
+  carriers: string[];
+  cost: Claim | null;
+  delivery_time: Claim | null;
+  minimum_order: Claim | null;
+  restrictions: Claim | null;
+  insurance: Claim | null;
+  tracking: Claim | null;
+}
+export type PaymentMethod =
+  | "paypal"
+  | "card"
+  | "bank_transfer"
+  | "wise"
+  | "apple_pay"
+  | "google_pay"
+  | "klarna"
+  | "cash_on_delivery"
+  | "crypto"
+  | "other";
+export type TermTopic =
+  | "wholesale_account"
+  | "bulk_discount"
+  | "minimum_quantity"
+  | "allocation"
+  | "deposit"
+  | "preorder"
+  | "cancellation"
+  | "refund";
+export interface Term extends Claim {
+  topic: TermTopic;
+}
+export type BandaiGame = "one_piece" | "dragon_ball" | "digimon" | "gundam" | "union_arena" | "other";
 export interface Supplier {
   id: string;
   name: string;
@@ -66,9 +127,43 @@ export interface Supplier {
   accepts_paypal: boolean | null;
   wholesale: boolean | null;
   requires_tcg_plus: boolean | null;
-  contacts: { channel: "email" | "phone" | "whatsapp"; value: string; source: Source }[];
+  contacts: { channel: "email" | "phone" | "whatsapp" | "form" | "line" | "wechat"; value: string; source: Source }[];
   claims: Claim[];
   risks: Risk[];
+  city: string | null;
+  bandai_games: BandaiGame[];
+  naruto_languages: Language[];
+  sells_cases: boolean | null;
+  links: { kind: LinkKind; url: string }[];
+  shipping: Shipping;
+  payments: { method: PaymentMethod; evidence: Claim }[];
+  terms: Term[];
+  discovered_at: string | null;
+  verified_at: string | null;
+}
+/** A service that receives parcels abroad and sends them on. */
+export interface Forwarder {
+  id: string;
+  name: string;
+  website: string;
+  warehouses: string[];
+  ships_to_israel: boolean | null;
+  evidence: Claim[];
+  fees: Claim[];
+  restrictions: Claim[];
+  verified_at: string;
+}
+/** A store that still needs research before it may join the suppliers. */
+export interface BacklogEntry {
+  id: string;
+  name: string;
+  country: string | null;
+  website: string | null;
+  reason: string;
+  reason_he: string;
+  next_step: string;
+  next_step_he: string;
+  found_at: string;
 }
 export type OfferState = "announced" | "interest_list" | "preorder" | "in_stock" | "sold_out" | "unknown";
 export interface Offer {
@@ -125,6 +220,8 @@ export interface Watch {
 // The backend validates these files in CI (`python -m ntintel.dataset`).
 export const products = productsJson as Product[];
 export const suppliers = suppliersJson as Supplier[];
+export const forwarders = forwardersJson as Forwarder[];
+export const researchBacklog = researchBacklogJson as BacklogEntry[];
 export const offers = offersJson as Offer[];
 export const events = (eventsJson as CalendarEvent[]).toSorted((a, b) => a.start.localeCompare(b.start));
 export const monitoring = monitoringJson as MonitoringSource[];
