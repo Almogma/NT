@@ -30,7 +30,7 @@
 - Full history of every change, with source, evidence and importance; freshness and next check of every record; a daily count of what was checked, failed and is waiting
 - Opportunities have a life cycle, are never deleted, and come back when a listing opens again. Disagreeing sources are shown side by side
 - Weekly report on both markets, countries, price moves, launches and coverage
-- Pages that matter now are read more often, and unchanged pages are not downloaded again
+- Pages that matter now are read more often, and unchanged pages are not downloaded again where the site supports it
 - Monitoring passes can start one another, so they no longer depend on GitHub's schedule
 - Daily research on the web by Claude, published to the site only after every check passes
 - History of each supplier's score with the reason for every change, earlier review readings, and prompts to look closer when reviews turn

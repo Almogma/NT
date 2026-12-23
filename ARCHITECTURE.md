@@ -47,7 +47,7 @@ A gate can outrank the score. An offer goes to **needs verification**, however c
 - Nothing is deleted. An opportunity goes from pending or active to unavailable or expired, is archived after 30 days, and comes back by itself when the listing opens again.
 - Where a shop's post and its listing disagree, both values are published with their links.
 - Important changes become messages; the rest stays in the log. What was filled in for the first time is not news.
-- Listings that are hot, good or about to close are read up to three times as often, and those that stood still for two weeks half as often. No page is read more than once an hour, or twice for Bandai's. Unchanged pages are asked for with their ETag and not sent again.
+- Listings that are hot, good or about to close are read up to three times as often, and those that stood still for two weeks half as often. No page is read more than once an hour, or twice for Bandai's. A page is asked for with its ETag where the site gives one, and then not sent again if it did not change. None of the 16 pages followed on 23 December 2026 gave one.
 
 ### What starts a pass
 
