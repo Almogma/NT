@@ -1,4 +1,4 @@
-import { productById, products, type Supplier } from "./data";
+import { productById, products, unitsOf, type Supplier } from "./data";
 import { html } from "./html";
 import { t } from "./i18n";
 import { icon } from "./icons";
@@ -89,10 +89,7 @@ Thank you, and I look forward to your reply.
 export function openInquiry(supplier: Supplier | null, productId = "nt-01-en"): void {
   const email = supplier?.contacts.find((c) => c.channel === "email")?.value ?? null;
   const first = productById.get(productId) ?? products[0]!;
-  const units = (id: string) => {
-    const p = productById.get(id)!;
-    return [...new Set([...(p.kind === "booster_pack" ? ["booster_box", "booster_case"] : []), ...p.units.map((u) => u.kind), p.kind])];
-  };
+  const units = (id: string) => unitsOf(productById.get(id)!);
   const sheet = openSheet(
     supplier ? t("inquiry.title.to", { name: supplier.name }) : t("inquiry.title"),
     html`<p class="muted">${t("inquiry.lead")}</p>

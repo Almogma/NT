@@ -1,5 +1,5 @@
 import { offerTitle } from "../cards";
-import { offers, productById, products, supplierById, suppliers } from "../data";
+import { offers, productById, products, supplierById, suppliers, unitsOf as unitsIn } from "../data";
 import { formatDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, t } from "../i18n";
@@ -12,10 +12,7 @@ import { download, empty, header, kept, link, options, params as current, rerend
 
 const productOf = (d: Deal) => productById.get(d.product) ?? products[0]!;
 const amount = (value: number | null, d: Deal): string => (value === null ? "–" : formatMoney(value, d.currency));
-const unitsOf = (productId: string): string[] => {
-  const p = productById.get(productId)!;
-  return [...new Set([...(p.kind === "booster_pack" ? ["booster_box", "booster_case"] : []), ...p.units.map((u) => u.kind), p.kind])];
-};
+const unitsOf = (productId: string): string[] => unitsIn(productById.get(productId)!);
 const nextStage = (stage: Stage): Stage | undefined => STAGES[STAGES.indexOf(stage) + 1];
 
 const reminder = (d: Deal): Html | null =>
