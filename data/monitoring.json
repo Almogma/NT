@@ -3,7 +3,7 @@
     "id": "bandai",
     "name": "Bandai official pages",
     "kind": "official_site",
-    "method": "Scheduled page comparison of product, news and retailer pages",
+    "method": "Scheduled page comparison of product, news and retailer pages, in four regions",
     "feasibility": "ready",
     "limits": "No feed or API found. Polite polling only.",
     "ai_allowed": "yes",
@@ -16,7 +16,7 @@
     "id": "shops",
     "name": "Retailer websites",
     "kind": "retailer",
-    "method": "The price and stock status in a page's structured data",
+    "method": "The price and stock status in a page's structured data, and new products on category pages",
     "feasibility": "ready",
     "limits": "Only shops whose terms allow it. Many Shopify stores bar crawling, and Shopify's catalog API bars building a price history.",
     "ai_allowed": "per_source",
@@ -88,6 +88,19 @@
     "terms_url": "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy",
     "phase": 3,
     "needs_from_you": "An approved API application",
+    "state": "not_connected"
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube channels",
+    "kind": "youtube",
+    "method": "YouTube Data API, reading a short list of channels",
+    "feasibility": "permission",
+    "limits": "YouTube's robots.txt rules out its RSS feeds, so only the API is allowed. A free key covers a short list.",
+    "ai_allowed": "unchecked",
+    "terms_url": "https://developers.google.com/youtube/terms/developer-policies",
+    "phase": 3,
+    "needs_from_you": "A free Google Cloud API key",
     "state": "not_connected"
   },
   {

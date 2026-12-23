@@ -10,7 +10,7 @@ from ntintel.cloud import Live, Pass, State, load, notify, store
 from ntintel.dataset import read_dataset
 from ntintel.fetch import FetchError
 
-SAMPLES = Path(__file__).parent / "samples"
+SAMPLES = Path(__file__).parents[2] / "frontend/src/samples"
 START = datetime(2026, 12, 24, 10, 0, tzinfo=UTC)
 NEWS = "bandai-news"
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Scheduled monitoring on GitHub, independent of any computer: Bandai's pages in four regions, prices, and new products in four shops
+- Alerts by Telegram, Discord, email and browser push, in Hebrew or English, with rules, quiet hours, retries and a test
+- Reminders before deadlines, sales and releases, and news when research adds a shop or confirms shipping to Israel
+- A list of records that need a second look: old prices, prices that changed, missing pages, passed dates
+- Gameology is no longer followed publicly, because its terms bar publishing
+
 ## 0.2.0, 23 December 2026
 
 - Worker that reads Bandai pages and shops whose terms allow it, with robots.txt, pacing and back-off

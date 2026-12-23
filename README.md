@@ -13,12 +13,23 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 | Landed-cost calculator with VAT, card fee and PayPal window warning | Working |
 | Saved suppliers and private notes | Working, stored only in your browser |
 | Install as an app, open offline | Working |
-| Monitoring of Bandai pages and five shops, live feed, source health | Built, and checked against the real pages on 23 December 2026. Runs on your computer, not on the public site |
-| Alerts, Discord, Telegram, orders | **Not built.** See [ROADMAP.md](ROADMAP.md) |
+| Scheduled monitoring of Bandai's pages in four regions and four shops | Built. Runs on GitHub about every 30 minutes, with no server |
+| Alerts by Telegram, Discord, email and browser push, with rules and quiet hours | Built. Each needs a key from you: [setup, in Hebrew](ALERTS.md) |
+| The same monitoring in a private database, plus one more shop | Working, on your computer |
+| Reading Discord and Telegram channels, orders | **Not built.** See [ROADMAP.md](ROADMAP.md) |
 
-The public site does not update by itself. Its prices and stock are as old as the "checked" time beside them.
+Scheduled checks are not real time: shops are read every 3 hours, and GitHub can start a run late or skip one.
 
-## Run the monitoring
+## Scheduled monitoring
+
+`.github/workflows/monitor.yml` runs on the default branch. Each pass reads the pages that are due, publishes `live.json` to the `live-data` branch, and sends alerts. To run a pass by hand:
+
+```sh
+cd backend
+uv run python -m ntintel.cloud /tmp/live   # reads the real pages; sends only if a channel's variables are set
+```
+
+## Run the monitoring on your computer
 
 You need [Docker](https://docs.docker.com/get-started/get-docker/). In this folder:
 
@@ -67,7 +78,7 @@ The end-to-end tests need `npx playwright install chromium` once. Database tests
 
 ## Configuration
 
-The website needs no variables and holds no secrets. The backend reads one:
+The website needs no variables and holds no secrets. The channels' secrets are listed in [ALERTS.md](ALERTS.md). The local copy reads one variable:
 
 | Variable | Used by | Example |
 |---|---|---|
