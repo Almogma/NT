@@ -73,7 +73,7 @@ export function newsCard(n: News): Html | null {
       <h3 class="card-title">${named(f)}</h3>
       <div><p class="news-what">${f.text}</p>${versus(f)}${premiums(n)}</div>
       <p class="tags">${n.mine && html`<span class="tag strong">${icon("star")}${t("news.mine")}</span>`}${n.published?.evidence && seal(n.published.evidence)}</p>
-      <div class="card-foot">${f.url && outside(f.url, html`${icon("link")}${t("news.source")}`, "button small")}<span class="card-checked">${t(n.published ? `news.method.${n.published.method}` : "news.method.browser")}</span></div>
+      <div class="card-foot">${f.url && outside(f.url, html`${icon("link")}${t("news.source")}`, "button small")}<span class="card-checked">${n.published ? n.published.method && t(`news.method.${n.published.method}`) : t("news.method.browser")}</span></div>
     </div>
   </li>`;
 }

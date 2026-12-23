@@ -74,3 +74,15 @@ test("the control center lists all fourteen checkers, idle ones too", async ({ p
   await page.locator(".tabs").getByRole("link", { name: "Weekly" }).click();
   await expect(page.locator("[data-week] h2").first()).toContainText("Week from");
 });
+
+test("a copy from before runs listed their workers and changes their method still opens", async ({ page }) => {
+  const runs = structuredClone(agentFiles["runs.json"]) as { runs: Record<string, unknown>[] };
+  for (const run of runs.runs) delete run.workers;
+  const changes = structuredClone(agentFiles["changes.json"]) as { items: Record<string, unknown>[] };
+  changes.items = changes.items.map(({ method, evidence, importance, price, before_he, after_he, ...old }) => ({ ...old, at: "2026-12-24T08:00:00Z" }));
+  await agents(page, { "runs.json": runs, "changes.json": changes });
+  await page.goto("#/agents");
+  await expect(page.locator(".workers > li")).toHaveCount(14);
+  await page.goto("#/changes?since=30");
+  await expect(page.locator(".news-card").first()).toBeVisible();
+});

@@ -60,8 +60,8 @@ const DONE = ["verified", "new", "updated", "unchanged", "failed", "skipped"] as
 /** What each part did in the last run that had work for it. */
 function workers(runs: AgentRun[]): Html {
   return section(t("worker.title"), html`<p class="muted">${t("worker.lead")}</p><ul class="workers">${WORKERS.map((id) => {
-    const run = runs.find((r) => r.workers.some((w) => w.id === id));
-    const work = run?.workers.find((w) => w.id === id);
+    const run = runs.find((r) => r.workers?.some((w) => w.id === id));
+    const work = run?.workers?.find((w) => w.id === id);
     return html`<li class="worker ${!work && "worker-idle"}"><h3>${t(`worker.${id}`)}</h3>
       ${run && work ? html`<p class="worker-count"><strong>${formatNumber(work.checked)}</strong> ${t("worker.checked")}</p>
         <p class="tags">${DONE.filter((k) => work[k] > 0).map((k) => html`<span class="tag ${k === "failed" && "tag-bad"}">${t(`worker.${k}`)}: ${formatNumber(work[k])}</span>`)}</p>
