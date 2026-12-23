@@ -1,6 +1,7 @@
 """Tools of the daily research, whose steps are in research/AGENT.md.
 
     python -m ntintel.research due [LIVE_DATA_DIR]   what to look at today
+    python -m ntintel.research note TOPIC ID RESULT  one look at a record: ok, or why it failed
     python -m ntintel.research known URL...          which addresses are already recorded
     python -m ntintel.research check BASE            what changed since a git revision, and
                                                      whether it may be published
@@ -12,6 +13,7 @@ The research reads pages written by strangers. So what it may change is decided 
 taken from the default branch, and never by the research itself.
 """
 
+import json
 import os
 import re
 import subprocess
@@ -19,14 +21,16 @@ import sys
 import tempfile
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 
-from pydantic import HttpUrl
+from pydantic import HttpUrl, TypeAdapter
 
+from ntintel import trust
 from ntintel.agent import ZONE, AgentSettings, read_settings
 from ntintel.cloud import Live
-from ntintel.dataset import DATA_DIR, Dataset, find_problems, read_dataset
+from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_dataset
+from ntintel.freshness import Freshness, Record, note, overdue
 from ntintel.runs import Failure, Run, identity, write
 
 ROOT = DATA_DIR.parent
@@ -44,6 +48,7 @@ MAY_CHANGE = {
         "forwarders",
         "research_backlog",
         "credibility",
+        "checks",
         "he",
     )
 }
@@ -58,14 +63,13 @@ KEPT = (
     "forwarders",
     "msrp",
     "credibility",
+    "checks",
 )
 MOST_ADDED = 60  # of one kind in one day; more than this means something went wrong
 MOST_CHANGED = 150
 
-RECHECK_OFFER = timedelta(days=2)
-RECHECK_POST = timedelta(days=4)
-RECHECK_SUPPLIER = timedelta(days=21)
-SEARCHES, SUPPLIERS, BACKLOG = 8, 8, 6
+SEARCHES, LISTINGS, SUPPLIERS, REVIEWS, OFFICIAL, CHANNELS, BACKLOG = 8, 20, 8, 6, 6, 4, 6
+SUPPLIER_TOPICS = ("shipping", "payments", "contact")
 
 
 # ---------- What to look at ----------
@@ -78,16 +82,18 @@ def key(name: str, record) -> str:
         return f"{record.product}/{record.region}/{record.unit}"
     if name == "credibility":
         return record.supplier
+    if name == "checks":
+        return f"{record.topic}:{record.ref}"
     return record.id
 
 
-def last_checked(supplier) -> datetime:
-    """The newest evidence about a supplier."""
-    dates = [c.checked_at for c in (*supplier.claims, *supplier.shipping.evidence)]
-    return max([*dates, *([supplier.verified_at] if supplier.verified_at else [])])
-
-
-def due(data: Dataset, settings: AgentSettings, live: Live | None, now: datetime) -> str:
+def due(
+    data: Dataset,
+    settings: AgentSettings,
+    live: Live | None,
+    records: Iterable[Record],
+    now: datetime,
+) -> str:
     """Today's work. Every record gets its turn."""
     today = now.astimezone(ZONE).date()
     lines: list[str] = []
@@ -108,55 +114,65 @@ def due(data: Dataset, settings: AgentSettings, live: Live | None, now: datetime
         "",
     ]
 
-    watched = {
-        (w.offer.supplier, w.offer.product, w.offer.unit)
-        for w in data.watch
-        if w.offer and w.allowed and w.publish
-    }
+    records = [*records]
+    waiting = overdue(records, now)
+    open_ = [r for r in waiting if r.record == "opportunity"]
+
     section(
         "Problems the monitoring found",
         [f"{p.kind}: {p.record} {p.url}" for p in live.problems] if live else [],
     )
+    section(f"Listings to read again ({len(open_)} are due)", map(_line, _pages(open_)[:LISTINGS]))
+    suppliers: dict[str, list[Record]] = {}
+    for record in waiting:
+        if record.topic in SUPPLIER_TOPICS:
+            suppliers.setdefault(record.ref, []).append(record)
+    listed = {s.id for s in data.suppliers if s.naruto_listed}
+    # Those that sell the game first, and among them those with the most to look at.
+    order = sorted(suppliers, key=lambda ref: (ref not in listed, -len(suppliers[ref]), ref))
     section(
-        "Open listings to read again",
+        f"Suppliers to check ({len(suppliers)} are due)",
         [
-            f"{key('offers', o)} is {o.state} since {o.checked_at:%Y-%m-%d} {o.url}"
-            for o in sorted(data.offers, key=lambda o: o.checked_at)
-            if (o.supplier, o.product, o.unit) not in watched
-            and o.state != "sold_out"
-            and now - o.checked_at > RECHECK_OFFER
+            f"{ref} {suppliers[ref][0].url} : "
+            + ", ".join(f"{r.topic} ({_age(r)})" for r in suppliers[ref])
+            for ref in turn(order, SUPPLIERS)
         ],
     )
+    # A review page that failed is left alone until its next try.
+    resting = {
+        r.ref
+        for r in records
+        if r.topic == "reviews" and (r.by == "manual" or (r.failures and r.next_check_at > now))
+    }
+    reviews = [d for d in trust.due(data, now) if d.supplier not in resting]
     section(
-        "Posts to read again",
-        [
-            f"{p.id} {p.url}"
-            for p in sorted(data.posts, key=lambda p: p.checked_at)
-            if p.kind in ("preorder", "interest_list", "allocation", "restock")
-            and (p.deadline is None or p.deadline >= today)
-            and now - p.checked_at > RECHECK_POST
-        ],
+        f"Reviews and background to read again ({len(reviews)} are due)",
+        [f"reviews {d.supplier} ({d.reason}) {d.url or ''}" for d in reviews[:REVIEWS]],
     )
-    old = [
-        s
-        for s in data.suppliers
-        if s.shipping.status == "not_investigated" or now - last_checked(s) > RECHECK_SUPPLIER
-    ]
-    old.sort(key=lambda s: (not s.naruto_listed, last_checked(s)))
-    section(
-        "Suppliers to investigate or check again",
-        [
-            f"{s.id} ({s.country}), shipping {s.shipping.status},"
-            f" checked {last_checked(s):%Y-%m-%d} {s.website}"
-            for s in turn(old, SUPPLIERS)
-        ],
-    )
+    official = [r for r in waiting if r.topic in ("product", "msrp", "event")]
+    section("Official pages to read again", map(_line, _pages(official)[:OFFICIAL]))
+    channels = [r for r in waiting if r.topic == "channel"]
+    section("Channels to look at", map(_line, turn(channels, CHANNELS)))
     backlog = sorted(data.research_backlog, key=lambda b: b.found_at)
     section(
         "From the research backlog",
         [f"{b.id} ({b.country}) {b.website}: {b.next_step}" for b in turn(backlog, BACKLOG)],
     )
     return "\n".join(lines)
+
+
+def _pages(records: list[Record]) -> list[Record]:
+    """One of the records on each page."""
+    return [*{r.url: r for r in reversed(records)}.values()][::-1]
+
+
+def _age(record: Record) -> str:
+    seen = f"last read {record.verified_at:%Y-%m-%d}" if record.verified_at else "never read"
+    return f"{seen}, failed {record.failures} times" if record.failures else seen
+
+
+def _line(record: Record) -> str:
+    return f"{record.topic} {record.ref} ({_age(record)}) {record.url}"
 
 
 def addresses(value) -> set[str]:
@@ -215,6 +231,7 @@ def compare(before: Dataset, now: Dataset) -> Comparison:
             result.refusals.append(
                 f"{name}: {len(result.changed[name])} records changed in one run"
             )
+    result.refusals += trust.lost_readings(before, now)
     # A supplier earns trust from evidence a person can weigh, not from one night's reading.
     trusted = {s.id for s in before.suppliers if s.status == "verified_supplier"}
     result.refusals += [
@@ -233,8 +250,10 @@ def git(*arguments: str) -> str:
 
 def dataset_at(revision: str) -> Dataset:
     with tempfile.TemporaryDirectory() as place:
+        there = git("ls-tree", "--name-only", revision, "data/").split()
         for name in Dataset.model_fields:
-            text = git("show", f"{revision}:data/{name}.json")
+            file = f"data/{name}.json"  # A kind that is newer than this revision has none yet.
+            text = git("show", f"{revision}:{file}") if file in there else "[]"
             (Path(place) / f"{name}.json").write_text(text, encoding="utf-8")
         return read_dataset(Path(place))
 
@@ -293,12 +312,30 @@ def settle(run: Run, outcome: str, reason: str, url: str | None) -> Run:
     return run.model_copy(update={"published": outcome == "published", "url": url})
 
 
+def _load(place: Path | None, name: str, model):
+    path = place / name if place else None
+    return model.model_validate_json(path.read_text("utf-8")) if path and path.exists() else None
+
+
 def main() -> int:
     match sys.argv[1:]:
         case ["due", *rest]:
-            path = Path(rest[0]) / "live.json" if rest else None
-            live = Live.model_validate_json(path.read_text("utf-8")) if path else None
-            print(due(read_dataset(), read_settings(), live, datetime.now(UTC)))
+            place = Path(rest[0]) if rest else None
+            live = _load(place, "live.json", Live)
+            fresh = _load(place, "freshness.json", Freshness)
+            records = fresh.records if fresh else []
+            print(due(read_dataset(), read_settings(), live, records, datetime.now(UTC)))
+        case ["note", topic, ref, ("ok" | "unreachable" | "barred" | "unclear") as answer]:
+            data = read_dataset()
+            topic = TypeAdapter(Topic).validate_python(topic)
+            reason = None if answer == "ok" else answer
+            data.checks = note(data.checks, topic, ref, reason, datetime.now(UTC))
+            if problems := find_problems(data):
+                print("\n".join(problems), file=sys.stderr)
+                return 1
+            rows = [c.model_dump(mode="json") for c in data.checks]
+            text = json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
+            (DATA_DIR / "checks.json").write_text(text, encoding="utf-8")
         case ["known", *urls]:
             data = read_dataset()
             known = addresses(data.model_dump())

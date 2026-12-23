@@ -27,6 +27,11 @@
 - Opportunity score from thirteen weighted parts, with what is unknown shown as unknown, and a separate group for what still needs verification
 - Daily report with an archive, a public change history, and a log of every run of both agents, failures included
 - An agent counts as running on schedule only after a planned run, not after one started by hand
+- Full history of every change, with source, evidence and importance; freshness and next check of every record; a daily count of what was checked, failed and is waiting
+- Opportunities have a life cycle, are never deleted, and come back when a listing opens again. Disagreeing sources are shown side by side
+- Weekly report on both markets, countries, price moves, launches and coverage
+- Pages that matter now are read more often, and unchanged pages are not downloaded again where the site supports it
+- Monitoring passes can start one another, so they no longer depend on GitHub's schedule
 - Daily research on the web by Claude, published to the site only after every check passes
 - History of each supplier's score with the reason for every change, earlier review readings, and prompts to look closer when reviews turn
 - A credibility score with its evidence coverage for every supplier, and a verification report with review summaries, background facts, risks and questions to ask. Method in [CREDIBILITY.md](CREDIBILITY.md)

@@ -22,6 +22,23 @@ EVERY_MINUTES = 30  # keep in step with .github/workflows/monitor.yml
 MINUTES = (11, 41)  # the same
 RESEARCH_LATE = timedelta(hours=27)
 
+WorkerId = Literal[
+    "discovery",
+    "price",
+    "availability",
+    "trust",
+    "reviews",
+    "japan",
+    "english",
+    "social",
+    "shipping",
+    "official",
+    "quality",
+    "ranking",
+    "reporting",
+    "health",
+]
+
 Count = Annotated[int, Field(ge=0, le=100_000)]
 Https = Annotated[str, Field(pattern=r"^https://\S+$", max_length=500)]
 
@@ -38,6 +55,20 @@ class Failure(Model):
     url: Https | None = None
 
 
+class Worker(Model):
+    """What one specialised part of a run did. `checked: 0` with `skipped` means none was due."""
+
+    id: WorkerId
+    checked: Count = 0
+    verified: Count = 0  # checks that succeeded
+    new: Count = 0
+    updated: Count = 0
+    unchanged: Count = 0
+    failed: Count = 0
+    skipped: Count = 0  # not due yet, or not allowed
+    seconds: float | None = Field(default=None, ge=0)
+
+
 class Run(Model):
     id: str = Field(pattern=r"^[A-Za-z0-9:._-]{1,80}$")
     agent: AgentId
@@ -52,6 +83,7 @@ class Run(Model):
     new_opportunities: Count = 0
     records_updated: Count = 0
     duplicates_prevented: Count = 0
+    workers: list[Worker] = Field(default=[], max_length=14)
     published: bool | None = None  # research only: whether its changes reached the site
     note: Text | None = None
     errors: list[Failure] = Field(default=[], max_length=50)
@@ -136,7 +168,8 @@ def write(path: Path, record: BaseModel) -> None:
 def identity(env: dict[str, str]) -> dict:
     """What GitHub says about the run this process is part of."""
     number, attempt = env.get("GITHUB_RUN_ID"), env.get("GITHUB_RUN_ATTEMPT", "1")
-    trigger = "schedule" if env.get("GITHUB_EVENT_NAME") == "schedule" else "manual"
+    planned = env.get("GITHUB_EVENT_NAME") == "schedule" or env.get("PLANNED") == "true"
+    trigger = "schedule" if planned else "manual"
     if env.get("RESEARCH_RUN", "").strip():
         trigger = "research"
     if not number:

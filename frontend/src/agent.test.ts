@@ -1,4 +1,6 @@
 import settingsFile from "../../data/agent.json";
+import freshnessSample from "./samples/freshness.json";
+import weeklySample from "./samples/weekly.json";
 import changesSample from "./samples/changes.json";
 import opportunitiesSample from "./samples/opportunities.json";
 import indexSample from "./samples/report_index.json";
@@ -7,6 +9,13 @@ import runsSample from "./samples/runs.json";
 import { describe, expect, it } from "vitest";
 import {
   AGENTS,
+  CHANGE_FIELDS,
+  FLAGS,
+  FRESHNESS,
+  IMPORTANCES,
+  STAGES,
+  TOPICS,
+  WORKERS,
   CAP_GATES,
   FACTORS,
   REPORT_SECTIONS,
@@ -14,6 +23,7 @@ import {
   VERIFY_GATES,
   agentHealth,
   fetchReport,
+  fetchWeekly,
   reasons,
   settingsProblems,
   settingsText,
@@ -22,10 +32,12 @@ import {
   type AgentRun,
   type AgentSettings,
   type Changes,
+  type Freshness,
   type Opportunities,
   type Report,
   type ReportIndex,
   type Runs,
+  type Weekly,
 } from "./agent";
 
 // The samples are checked against the backend's own models in backend/tests/test_daily.py.
@@ -36,6 +48,7 @@ describe("opportunities", () => {
   it("uses only ids this page knows", () => {
     const gates: string[] = [...VERIFY_GATES, ...CAP_GATES];
     expect(items.flatMap((i) => i.gates).filter((g) => !gates.includes(g))).toEqual([]);
+    expect(items.filter((i) => !STAGES.includes(i.stage) || i.flags.some((f) => !FLAGS.includes(f)))).toEqual([]);
     expect(items.filter((i) => !TIERS.includes(i.tier))).toEqual([]);
     expect(items.map((i) => i.factors.map((f) => f.id))).toEqual(items.map(() => [...FACTORS]));
   });
@@ -68,7 +81,16 @@ it("knows every agent, report section and changed field of the samples", () => {
   expect((runsSample as Runs).agents.map((a) => a.id)).toEqual([...AGENTS]);
   expect(Object.keys((reportSample as Report).sections)).toEqual([...REPORT_SECTIONS]);
   expect(Object.keys((indexSample as ReportIndex).reports[0]!.counts)).toEqual([...REPORT_SECTIONS]);
-  expect((changesSample as Changes).items.length).toBeGreaterThan(0);
+  const changes = (changesSample as Changes).items;
+  expect(changes.length).toBeGreaterThan(0);
+  expect(changes.filter((c) => !CHANGE_FIELDS.includes(c.field) || !IMPORTANCES.includes(c.importance))).toEqual([]);
+  const workers = (runsSample as Runs).runs.flatMap((r) => r.workers);
+  expect(workers.length).toBeGreaterThan(0);
+  expect(workers.filter((w) => !WORKERS.includes(w.id))).toEqual([]);
+  const fresh = freshnessSample as Freshness;
+  expect(fresh.records.filter((r) => !TOPICS.includes(r.topic) || !FRESHNESS.includes(r.status))).toEqual([]);
+  expect(Object.keys(fresh.today.topics)).toEqual([...TOPICS]);
+  expect(Object.keys((weeklySample as unknown as Weekly).coverage)).toEqual([...TOPICS]);
 });
 
 it("judges an agent by the age and the end of its last run", () => {
@@ -88,6 +110,7 @@ it("judges an agent by the age and the end of its last run", () => {
 
 it("asks only for reports that can exist", async () => {
   expect(await fetchReport("../state")).toBeNull();
+  expect(await fetchWeekly("2026-W52/../../state")).toBeNull();
 });
 
 it("accepts the settings in use and names what is wrong with others", () => {

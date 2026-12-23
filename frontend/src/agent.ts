@@ -2,7 +2,8 @@ import type { Language, OfferState, ShippingStatus, Verification } from "./data"
 
 /**
  * The research and monitoring agents: what they found, what they did, and what the owner may tune.
- * Written by backend/ntintel (opportunities.py, daily.py, runs.py, agent.py).
+ * Written by backend/ntintel (opportunities.py, history.py, freshness.py, daily.py,
+ * runs.py, agent.py).
  */
 
 export const FACTORS = [
@@ -37,6 +38,13 @@ export type GateId = (typeof VERIFY_GATES)[number] | (typeof CAP_GATES)[number];
 
 export const TIERS = ["hot", "good", "watch", "needs_verification", "expired"] as const;
 export type Tier = (typeof TIERS)[number];
+
+/** Where an opportunity is in its life. Nothing is deleted: a closed one ends up archived, and may come back. */
+export const STAGES = ["pending", "active", "unavailable", "expired", "archived"] as const;
+export type Stage = (typeof STAGES)[number];
+/** Said beside the stage. "unreachable" is about the page, never about the stock. */
+export const FLAGS = ["restocked", "updated", "unreachable", "stale", "conflicting"] as const;
+export type Flag = (typeof FLAGS)[number];
 
 export interface FactorScore {
   id: FactorId;
@@ -77,6 +85,17 @@ export interface Opportunity {
   /** When its source was last read. */
   verified_at: string;
   closed_at: string | null;
+  /** When it last came back after it had closed. */
+  reopened_at: string | null;
+  /** Its last change that matters. */
+  changed_at: string | null;
+  max_per_customer: number | null;
+  /** The scheduled job reads its page, and not only the research. */
+  monitored: boolean;
+  stage: Stage;
+  flags: Flag[];
+  /** Where two sources disagree. Neither is chosen. */
+  conflicts: { field: "price" | "deposit" | "deadline"; values: { value: string; url: string }[] }[];
   score: number;
   /** How much of the weight is known, 0 to 100. */
   coverage: number;
@@ -102,6 +121,37 @@ export interface AgentInfo {
   /** When it is due. GitHub and Claude may start it later. */
   next_run_at: string | null;
 }
+/** The specialised parts of the two agents. */
+export const WORKERS = [
+  "discovery",
+  "price",
+  "availability",
+  "trust",
+  "reviews",
+  "japan",
+  "english",
+  "social",
+  "shipping",
+  "official",
+  "quality",
+  "ranking",
+  "reporting",
+  "health",
+] as const;
+export type WorkerId = (typeof WORKERS)[number];
+export interface Worker {
+  id: WorkerId;
+  checked: number;
+  /** Checks that succeeded. */
+  verified: number;
+  new: number;
+  updated: number;
+  unchanged: number;
+  failed: number;
+  /** Not due yet, or left for the next run. */
+  skipped: number;
+  seconds: number | null;
+}
 export interface AgentRun {
   id: string;
   agent: AgentId;
@@ -117,6 +167,8 @@ export interface AgentRun {
   new_opportunities: number;
   records_updated: number;
   duplicates_prevented: number;
+  /** Empty for runs from before they were counted. */
+  workers: Worker[];
   /** Research only: whether its changes reached the site. */
   published: boolean | null;
   note: Bilingual | null;
@@ -134,21 +186,86 @@ interface Bilingual {
   en: string;
   he: string;
 }
+export const CHANGE_FIELDS = [
+  "added",
+  "removed",
+  // Suppliers
+  "status",
+  "credibility",
+  "flag", // `after` is a FlagKind of trust.ts
+  "website",
+  "contact",
+  "risks",
+  "israel",
+  "carriers",
+  "shipping_cost",
+  "minimum_order",
+  "restrictions",
+  "israel_rate",
+  "paypal",
+  "payments",
+  "wholesale_account",
+  "bulk_discount",
+  "minimum_quantity",
+  "allocation",
+  "preorder",
+  "cancellation",
+  "refund",
+  "deposit", // of an opportunity too
+  // Opportunities, and the price also for Bandai's own
+  "state",
+  "price",
+  "quantity",
+  "max_per_customer",
+  "deadline",
+  "tier",
+  "stage",
+  // Products, official prices, events and monitored pages
+  "code",
+  "name",
+  "release_date",
+  "packaging",
+  "tax",
+  "start",
+  "end",
+  "health",
+] as const;
+export type ChangeField = (typeof CHANGE_FIELDS)[number];
+export const IMPORTANCES = ["critical", "high", "medium", "low"] as const;
+export type Importance = (typeof IMPORTANCES)[number];
+export interface PriceChange {
+  before_minor: number;
+  after_minor: number;
+  currency: string;
+  percent: number;
+  /** Percent above Bandai's price, before and after. */
+  premium_before: number | null;
+  premium_after: number | null;
+}
 export interface Change {
   id: string;
   at: string;
-  record: "supplier" | "opportunity" | "product";
+  record: "supplier" | "opportunity" | "product" | "msrp" | "event" | "source";
   ref: string;
   /** "added" and "removed", or what changed. */
-  field: "added" | "removed" | "status" | "israel" | "paypal" | "payments" | "credibility" | "state" | "price" | "tier";
-  /** Ids, except for prices, which are written out: "EUR 140.00". */
+  field: ChangeField;
+  /** Ids, "yes" and "no", or text. Prices are written out: "EUR 140.00". */
   before: string | null;
   after: string | null;
+  /** Only for text that has a Hebrew version. */
+  before_he: string | null;
+  after_he: string | null;
   title: Bilingual;
-  /** Empty for a removed record. */
+  /** The page that says so. */
   url: string;
   supplier: string | null;
   product: string | null;
+  method: "monitoring" | "research" | "calculation";
+  evidence: Verification | null;
+  /** What it means to anyone. Raise it for records the user follows. */
+  importance: Importance;
+  /** Set when a shop changed its asking price. A move of the exchange rate is never listed. */
+  price: PriceChange | null;
 }
 export interface Changes {
   version: 1;
@@ -164,20 +281,25 @@ export const REPORT_SECTIONS = [
   "cases",
   "products",
   "price_drops",
+  "price_rises",
   "restocks",
   "expired",
+  "updated",
+  "recheck",
   "credibility",
   "israel",
   "policies",
   "official",
   "deadlines",
+  "issues",
 ] as const;
 export type ReportSection = (typeof REPORT_SECTIONS)[number];
 export interface ReportItem {
   title: Bilingual;
   url: string;
   /** Null when the item is about something new or something that is still true. */
-  change: Pick<Change, "field" | "before" | "after"> | null;
+  change: Pick<Change, "field" | "before" | "after" | "before_he" | "after_he" | "price"> | null;
+  importance: Importance | null;
   supplier: string | null;
   product: string | null;
   opportunity: string | null;
@@ -189,11 +311,92 @@ export interface Report {
   generated_at: string;
   runs: { monitor: number; research: number; failed: number };
   sections: Record<ReportSection, ReportItem[]>;
+  /** The checks of the day before, which is over. Empty before they were counted. */
+  coverage: Partial<Record<Topic, CheckCount>>;
+}
+/** Prices are what sellers ask, never what buyers paid. */
+export interface Market {
+  listings: number;
+  orderable: number;
+  average_premium: number | null;
+  /** How many listings that average rests on. */
+  measured: number;
+}
+export interface Weekly {
+  version: 1;
+  /** Such as "2026-W52". */
+  week: string;
+  since: string;
+  generated_at: string;
+  runs: Report["runs"];
+  markets: Record<"en" | "ja", Market>;
+  /** Countries and their listings open for orders, the most first. */
+  countries: [string, number][];
+  opened: number;
+  restocked: number;
+  closed: number;
+  price_moves: ReportItem[];
+  new_suppliers: ReportItem[];
+  credibility: ReportItem[];
+  launches: { title: Bilingual; url: string; date: string; product: string }[];
+  /** How many days the coverage rests on. */
+  days_measured: number;
+  /** Percent of the due checks that succeeded. Null when none was due. */
+  coverage: Record<Topic, number | null>;
+}
+
+export const TOPICS = ["listing", "shipping", "payments", "reviews", "contact", "product", "msrp", "event", "channel"] as const;
+export type Topic = (typeof TOPICS)[number];
+export const FRESHNESS = ["fresh", "expiring", "stale", "unreachable", "manual", "archived"] as const;
+export interface CheckCount {
+  total: number;
+  /** Tried today. */
+  checked: number;
+  /** Tried today and read well. */
+  verified: number;
+  failed: number;
+  /** Due, and not tried yet today. */
+  pending: number;
+  /** Only a person can read these. */
+  manual: number;
+}
+export interface FreshRecord {
+  record: "opportunity" | "supplier" | "product" | "msrp" | "event" | "channel";
+  ref: string;
+  /** A supplier has one row for each of shipping, payments, reviews and contact. */
+  topic: Topic;
+  title: Bilingual;
+  url: string;
+  discovered_at: string | null;
+  attempted_at: string | null;
+  /** The last good reading. Null when it was never looked into. */
+  verified_at: string | null;
+  changed_at: string | null;
+  next_check_at: string;
+  /** In a row. A failure never changes what is known. */
+  failures: number;
+  status: (typeof FRESHNESS)[number];
+  /** "unreachable", "barred", "unclear", or what the monitoring wrote. */
+  reason: string | null;
+  by: "monitor" | "research" | "manual";
+}
+interface CheckDay {
+  date: string;
+  topics: Record<Topic, CheckCount>;
+}
+export interface Freshness {
+  version: 1;
+  generated_at: string;
+  records: FreshRecord[];
+  today: CheckDay;
+  /** Earlier days, newest first. */
+  days: CheckDay[];
 }
 export interface ReportIndex {
   version: 1;
   /** Newest first. */
   reports: { date: string; since: string; generated_at: string; counts: Record<ReportSection, number> }[];
+  weekly: Pick<Weekly, "week" | "since" | "generated_at">[];
 }
 
 // ---------- Reading ----------
@@ -217,6 +420,11 @@ export const fetchReportIndex = (base = AGENT_DATA_URL) => fetchFile<ReportIndex
 export function fetchReport(date: string, base = AGENT_DATA_URL): Promise<Report | null> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return Promise.resolve(null);
   return fetchFile<Report>(`reports/${date}.json`, base);
+}
+export const fetchFreshness = (base = AGENT_DATA_URL) => fetchFile<Freshness>("freshness.json", base);
+export function fetchWeekly(week: string, base = AGENT_DATA_URL): Promise<Weekly | null> {
+  if (!/^\d{4}-W\d{2}$/.test(week)) return Promise.resolve(null);
+  return fetchFile<Weekly>(`reports/weekly-${week}.json`, base);
 }
 
 /** Whether an agent really runs, judged only by the age of its last run. */
@@ -293,6 +501,8 @@ export interface AgentSettings {
   report: { daily_at: string; send: boolean };
   weights: Record<FactorId, number>;
   thresholds: { hot: number; good: number; min_credibility: number; min_coverage: number; stale_days: number };
+  /** Hours until a record of each kind should be checked again. */
+  freshness: Record<Topic, number>;
   countries: string[];
   languages: string[];
   keywords: string[];
@@ -324,6 +534,10 @@ export function settingsProblems(settings: AgentSettings): string[] {
   for (const [name, value] of Object.entries(limits)) check(`thresholds.${name}`, percent(value));
   check("thresholds.good", limits.good <= limits.hot);
   check("thresholds.stale_days", Number.isInteger(stale_days) && stale_days >= 1 && stale_days <= 60);
+  for (const topic of TOPICS) {
+    const hours = settings.freshness[topic];
+    check(`freshness.${topic}`, Number.isInteger(hours) && hours >= 1 && hours <= 8760);
+  }
   check("countries", settings.countries.every((code) => /^[A-Z]{2}$/.test(code)));
   check("languages", settings.languages.every((code) => /^[a-z]{2}$/.test(code)));
   check("keywords", settings.keywords.length > 0 && settings.keywords.every((w) => w.length >= 2 && w.length <= 120));

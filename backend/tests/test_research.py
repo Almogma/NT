@@ -33,7 +33,7 @@ def data():
 
 def test_the_daily_list_gives_every_keyword_and_backlog_entry_a_turn(data):
     settings = read_settings()
-    days = [due(data, settings, None, NOW + timedelta(days=n)) for n in range(30)]
+    days = [due(data, settings, None, [], NOW + timedelta(days=n)) for n in range(30)]
     everything = "\n".join(days)
     assert all(word in everything for word in settings.keywords)
     assert all(f"- {entry.id} (" in everything for entry in data.research_backlog)

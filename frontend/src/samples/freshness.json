@@ -1,0 +1,407 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-23T21:11:16.571270Z",
+ "records": [
+  {
+   "record": "opportunity",
+   "ref": "offer:dracoon/nt-01-en/booster_box",
+   "topic": "listing",
+   "title": {
+    "en": "NT-01 booster box at Dracoon",
+    "he": "NT-01 קופסת בוסטרים ב-Dracoon"
+   },
+   "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
+   "discovered_at": "2026-12-23T19:00:00Z",
+   "attempted_at": "2026-12-23T19:00:00Z",
+   "verified_at": "2026-12-23T19:00:00Z",
+   "changed_at": "2026-12-23T21:06:37.521420Z",
+   "next_check_at": "2026-12-24T19:00:00Z",
+   "failures": 0,
+   "status": "fresh",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcghaven/nt-01-en/booster_box",
+   "topic": "listing",
+   "title": {
+    "en": "NT-01 booster box at TCG Haven",
+    "he": "NT-01 קופסת בוסטרים ב-TCG Haven"
+   },
+   "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+   "discovered_at": "2026-12-23T01:20:00Z",
+   "attempted_at": "2026-12-23T01:20:00Z",
+   "verified_at": "2026-12-23T01:20:00Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-24T01:20:00Z",
+   "failures": 0,
+   "status": "expiring",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:brodepot/nt-01-ja/booster_pack",
+   "topic": "listing",
+   "title": {
+    "en": "NT-01 booster pack at Brodepot Official Outlet (eBay)",
+    "he": "NT-01 חבילת בוסטר ב-Brodepot Official Outlet (eBay)"
+   },
+   "url": "https://www.ebay.com/itm/801059201802",
+   "discovered_at": "2026-12-21T01:57:00Z",
+   "attempted_at": "2026-12-21T01:57:00Z",
+   "verified_at": "2026-12-21T01:57:00Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-22T01:57:00Z",
+   "failures": 0,
+   "status": "stale",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "supplier",
+   "ref": "gts",
+   "topic": "shipping",
+   "title": {
+    "en": "GTS Distribution",
+    "he": "GTS Distribution"
+   },
+   "url": "https://www.gtsdistribution.com/",
+   "discovered_at": "2026-12-23T15:22:00Z",
+   "attempted_at": null,
+   "verified_at": null,
+   "changed_at": null,
+   "next_check_at": "2026-12-23T21:11:16.571270Z",
+   "failures": 0,
+   "status": "stale",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "supplier",
+   "ref": "gts",
+   "topic": "payments",
+   "title": {
+    "en": "GTS Distribution",
+    "he": "GTS Distribution"
+   },
+   "url": "https://www.gtsdistribution.com/",
+   "discovered_at": "2026-12-23T15:22:00Z",
+   "attempted_at": null,
+   "verified_at": null,
+   "changed_at": null,
+   "next_check_at": "2026-12-23T21:11:16.571270Z",
+   "failures": 0,
+   "status": "stale",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "supplier",
+   "ref": "gts",
+   "topic": "reviews",
+   "title": {
+    "en": "GTS Distribution",
+    "he": "GTS Distribution"
+   },
+   "url": "https://www.gtsdistribution.com/",
+   "discovered_at": "2026-12-23T15:22:00Z",
+   "attempted_at": "2026-12-23T20:32:00Z",
+   "verified_at": "2026-12-23T20:32:00Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-30T20:32:00Z",
+   "failures": 0,
+   "status": "fresh",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "supplier",
+   "ref": "gts",
+   "topic": "contact",
+   "title": {
+    "en": "GTS Distribution",
+    "he": "GTS Distribution"
+   },
+   "url": "https://www.gtsdistribution.com/",
+   "discovered_at": "2026-12-23T15:22:00Z",
+   "attempted_at": null,
+   "verified_at": null,
+   "changed_at": null,
+   "next_check_at": "2026-12-23T21:11:16.571270Z",
+   "failures": 0,
+   "status": "stale",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "supplier",
+   "ref": "southern-hobby",
+   "topic": "contact",
+   "title": {
+    "en": "Southern Hobby Distribution",
+    "he": "Southern Hobby Distribution"
+   },
+   "url": "https://www.southernhobby.com/",
+   "discovered_at": "2026-12-23T15:22:00Z",
+   "attempted_at": "2026-12-23T18:59:55Z",
+   "verified_at": "2026-12-23T18:59:55Z",
+   "changed_at": null,
+   "next_check_at": "2027-01-22T18:59:55Z",
+   "failures": 0,
+   "status": "fresh",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "supplier",
+   "ref": "blackfire",
+   "topic": "shipping",
+   "title": {
+    "en": "ADC Blackfire Entertainment",
+    "he": "ADC Blackfire Entertainment"
+   },
+   "url": "https://www.blackfire.eu/en-gb/",
+   "discovered_at": "2026-12-23T15:22:00Z",
+   "attempted_at": "2026-12-23T18:59:55Z",
+   "verified_at": "2026-12-23T18:59:55Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-30T18:59:55Z",
+   "failures": 0,
+   "status": "fresh",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "supplier",
+   "ref": "kritik",
+   "topic": "reviews",
+   "title": {
+    "en": "Llibreria Kritik",
+    "he": "Llibreria Kritik"
+   },
+   "url": "https://www.llibreriakritik.com/",
+   "discovered_at": "2026-12-22T19:41:00Z",
+   "attempted_at": null,
+   "verified_at": null,
+   "changed_at": null,
+   "next_check_at": "2026-12-23T21:11:16.571270Z",
+   "failures": 0,
+   "status": "stale",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "supplier",
+   "ref": "universe-tcg",
+   "topic": "payments",
+   "title": {
+    "en": "Universe TCG",
+    "he": "Universe TCG"
+   },
+   "url": "https://www.universetcg.com/",
+   "discovered_at": "2026-12-22T19:41:00Z",
+   "attempted_at": "2026-12-22T19:41:00Z",
+   "verified_at": "2026-12-22T19:41:00Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-29T19:41:00Z",
+   "failures": 0,
+   "status": "fresh",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "msrp",
+   "ref": "nt-01-en/global/booster_pack",
+   "topic": "msrp",
+   "title": {
+    "en": "Official price of NT-01 booster pack (global)",
+    "he": "המחיר הרשמי של NT-01 חבילת בוסטר (global)"
+   },
+   "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
+   "discovered_at": null,
+   "attempted_at": "2026-12-23T21:06:37.521420Z",
+   "verified_at": "2026-12-23T21:06:37.521420Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-26T21:06:37.521420Z",
+   "failures": 0,
+   "status": "fresh",
+   "reason": null,
+   "by": "monitor"
+  },
+  {
+   "record": "product",
+   "ref": "nt-01-en",
+   "topic": "product",
+   "title": {
+    "en": "NT-01 Booster Pack ENTER: Naruto Uzumaki",
+    "he": "NT-01 Booster Pack ENTER: Naruto Uzumaki"
+   },
+   "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
+   "discovered_at": null,
+   "attempted_at": "2026-12-23T21:06:37.521420Z",
+   "verified_at": "2026-12-23T21:06:37.521420Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-26T21:06:37.521420Z",
+   "failures": 0,
+   "status": "fresh",
+   "reason": null,
+   "by": "monitor"
+  },
+  {
+   "record": "product",
+   "ref": "dp-01-en",
+   "topic": "product",
+   "title": {
+    "en": "DP-01 Double Pack Set Vol.1",
+    "he": "DP-01 Double Pack Set Vol.1"
+   },
+   "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+   "discovered_at": null,
+   "attempted_at": "2026-12-23T02:52:00Z",
+   "verified_at": "2026-12-23T02:52:00Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-24T02:52:00Z",
+   "failures": 0,
+   "status": "expiring",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "event",
+   "ref": "jp-winners",
+   "topic": "event",
+   "title": {
+    "en": "Premium Bandai pre-sale for event lottery winners",
+    "he": "מכירה מוקדמת ב-Premium Bandai לזוכי הגרלת האירוע"
+   },
+   "url": "https://www.bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+   "discovered_at": null,
+   "attempted_at": "2026-12-23T09:54:00Z",
+   "verified_at": "2026-12-23T09:54:00Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-26T09:54:00Z",
+   "failures": 0,
+   "status": "fresh",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "channel",
+   "ref": "x-official-en",
+   "topic": "channel",
+   "title": {
+    "en": "NARUTO CARD GAME English Version",
+    "he": "NARUTO CARD GAME English Version"
+   },
+   "url": "https://x.com/narutotcg_eng",
+   "discovered_at": "2026-12-23T19:11:00Z",
+   "attempted_at": "2026-12-23T19:11:00Z",
+   "verified_at": "2026-12-23T19:11:00Z",
+   "changed_at": null,
+   "next_check_at": "2027-01-06T19:11:00Z",
+   "failures": 0,
+   "status": "fresh",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "channel",
+   "ref": "dc-naruto-bandai",
+   "topic": "channel",
+   "title": {
+    "en": "Naruto Card Game - Bandai 🍥",
+    "he": "Naruto Card Game - Bandai 🍥"
+   },
+   "url": "https://mee6.xyz/en/i/JG3KiYF7D4",
+   "discovered_at": "2026-12-23T19:11:00Z",
+   "attempted_at": "2026-12-23T19:11:00Z",
+   "verified_at": "2026-12-23T19:11:00Z",
+   "changed_at": null,
+   "next_check_at": "2027-01-06T19:11:00Z",
+   "failures": 0,
+   "status": "manual",
+   "reason": null,
+   "by": "manual"
+  }
+ ],
+ "today": {
+  "date": "2026-12-23",
+  "topics": {
+   "listing": {
+    "total": 69,
+    "checked": 66,
+    "verified": 66,
+    "failed": 0,
+    "pending": 2,
+    "manual": 0
+   },
+   "shipping": {
+    "total": 104,
+    "checked": 72,
+    "verified": 72,
+    "failed": 0,
+    "pending": 32,
+    "manual": 0
+   },
+   "payments": {
+    "total": 104,
+    "checked": 44,
+    "verified": 44,
+    "failed": 0,
+    "pending": 56,
+    "manual": 0
+   },
+   "reviews": {
+    "total": 104,
+    "checked": 92,
+    "verified": 92,
+    "failed": 0,
+    "pending": 12,
+    "manual": 0
+   },
+   "contact": {
+    "total": 104,
+    "checked": 60,
+    "verified": 60,
+    "failed": 0,
+    "pending": 41,
+    "manual": 0
+   },
+   "product": {
+    "total": 17,
+    "checked": 17,
+    "verified": 17,
+    "failed": 0,
+    "pending": 0,
+    "manual": 0
+   },
+   "msrp": {
+    "total": 23,
+    "checked": 23,
+    "verified": 23,
+    "failed": 0,
+    "pending": 0,
+    "manual": 0
+   },
+   "event": {
+    "total": 13,
+    "checked": 11,
+    "verified": 11,
+    "failed": 0,
+    "pending": 0,
+    "manual": 0
+   },
+   "channel": {
+    "total": 148,
+    "checked": 148,
+    "verified": 148,
+    "failed": 0,
+    "pending": 0,
+    "manual": 22
+   }
+  }
+ },
+ "days": []
+}
