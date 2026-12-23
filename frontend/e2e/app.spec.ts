@@ -45,10 +45,10 @@ test("every internal link leads to a known page", async ({ page }) => {
 test("filters suppliers, keeps the filter in the address, and exports them", async ({ page }) => {
   await page.goto("#/suppliers");
   const search = page.locator("#main [name=q]");
-  await search.fill("osaka");
+  await search.fill("jct osaka");
   await expect(page.locator("#main .supplier")).toHaveCount(1);
   await expect(search).toBeFocused();
-  expect(page.url()).toContain("q=osaka");
+  expect(page.url()).toContain("q=jct+osaka");
   const file = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export CSV" }).click();
   expect((await file).suggestedFilename()).toBe("nt-suppliers.csv");
