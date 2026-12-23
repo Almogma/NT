@@ -7,7 +7,7 @@ export const PAGES = ["command", "hunter", "feed", "calendar", "map", "products"
 export const INNER = [
   "products?id=nt-01-en", "products?id=pcc-00-ja", "products?view=compare", "products?view=timeline", "suppliers?id=nosolomerch", "suppliers?compare=nosolomerch,tcghaven",
   "prices?tab=countries", "prices?tab=editions", "prices?tab=msrp", "prices?tab=official", "prices?tab=history", "calendar?view=list", "calendar?view=timeline",
-  "map?tab=forwarders", "map?country=ES", "feed?tab=channels", "alerts?tab=channels", "alerts?tab=history", "sources?tab=quality", "sources?tab=backlog", "sources?tab=platforms",
+  "map?tab=forwarders", "map?country=ES", "feed?tab=channels", "feed?country=SG&when=30", "map?layer=israel", "hunter?mine=1", "alerts?tab=channels", "alerts?tab=history", "sources?tab=quality", "sources?tab=backlog", "sources?tab=platforms",
 ];
 
 const open = { "access-control-allow-origin": "*" };

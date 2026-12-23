@@ -15,11 +15,21 @@ export function toggleFollow(kind: Followed, id: string): boolean {
   return save("follows", follows);
 }
 
+export const followsOffer = (o: { supplier: string; product: string }, country: string | null): boolean =>
+  isFollowed("supplier", o.supplier) || isFollowed("product", o.product) || (country !== null && isFollowed("country", country));
+
 export const STAGES = [
   "discovered", "verified", "contacted", "negotiating", "allocation_requested",
   "allocation_confirmed", "deposit_paid", "fully_paid", "shipped", "delivered",
 ] as const;
 export type Stage = (typeof STAGES)[number];
+
+export interface Payment {
+  id: string;
+  due: string;
+  amount: number | null;
+  paid: boolean;
+}
 
 export interface Deal {
   id: string;
@@ -36,8 +46,10 @@ export interface Deal {
   deposit: number | null;
   paid: number | null;
   refunded: number | null;
+  payments: Payment[];
   carrier: string;
   tracking: string;
+  arrivesOn: string;
   followUpOn: string;
   stage: Stage;
   log: { at: string; text: string }[];
@@ -45,14 +57,15 @@ export interface Deal {
   updatedAt: string;
 }
 
-export const deals = load<Deal[]>("deals", []);
+/** Deals saved before a field existed get its empty value. */
+export const deals = load<Deal[]>("deals", []).map((d): Deal => ({ ...d, payments: d.payments ?? [], arrivesOn: d.arrivesOn ?? "" }));
 
 export function newDeal(over: Partial<Deal> = {}): Deal {
   const now = new Date().toISOString();
   return {
     id: crypto.randomUUID(), supplier: null, supplierName: "", contact: "", product: "nt-01-en", unit: "booster_box",
-    quantity: null, allocated: null, unitPrice: null, currency: "EUR", deposit: null, paid: null, refunded: null,
-    carrier: "", tracking: "", followUpOn: "", stage: "discovered", log: [], createdAt: now, updatedAt: now, ...over,
+    quantity: null, allocated: null, unitPrice: null, currency: "EUR", deposit: null, paid: null, refunded: null, payments: [],
+    carrier: "", tracking: "", arrivesOn: "", followUpOn: "", stage: "discovered", log: [], createdAt: now, updatedAt: now, ...over,
   };
 }
 
@@ -79,7 +92,8 @@ export interface Balance {
 export function balance(deal: Deal): Balance {
   const units = deal.allocated ?? deal.quantity;
   const total = units !== null && deal.unitPrice !== null ? units * deal.unitPrice : null;
-  const paid = (deal.deposit ?? 0) + (deal.paid ?? 0) - (deal.refunded ?? 0);
+  const planned = deal.payments.reduce((sum, p) => sum + (p.paid ? (p.amount ?? 0) : 0), 0);
+  const paid = planned + (deal.deposit ?? 0) + (deal.paid ?? 0) - (deal.refunded ?? 0);
   return { total, paid, due: total === null ? null : total - paid };
 }
 

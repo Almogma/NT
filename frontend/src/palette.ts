@@ -11,7 +11,8 @@ import { deals } from "./mine";
 import { CURRENCIES, formatPrice } from "./money";
 import { displayCurrency, offerKey, toLead } from "./offers";
 import { pages } from "./pages";
-import { channels, posts } from "./social";
+import { allPosts } from "./finds";
+import { channels } from "./social";
 import { load, save } from "./store";
 import { rerender } from "./view";
 
@@ -35,6 +36,8 @@ function index(): Entry[] {
     { id: "cmd:theme", group: "command", label: t("search.cmd.theme"), detail: "", words: "theme dark light מצב כהה בהיר", run: () => setTheme(isDark() ? "light" : "dark") },
     { id: "cmd:language", group: "command", label: t("search.cmd.language", { name: LANGS[other] }), detail: "", words: "language hebrew english שפה עברית אנגלית", run: () => switchLang(other) },
     { id: "cmd:deal", group: "command", label: t("search.cmd.deal"), detail: "", hash: "#/crm?new=1" },
+    { id: "cmd:find", group: "command", label: t("find.new"), detail: "", hash: "#/feed?add=1" },
+    ...load<{ id: string; name: string; page: string; query: string }[]>("lists", []).map((l): Entry => ({ id: `list:${l.id}`, group: "page", label: l.name, detail: t("lists.title"), hash: `#/${l.page}?${l.query}` })),
     { id: "cmd:backup", group: "command", label: t("search.cmd.backup"), detail: "", hash: "#/settings" },
     ...CURRENCIES.filter((c) => c !== displayCurrency()).map((code): Entry => ({ id: `cmd:${code}`, group: "command", label: t("search.cmd.currency", { code }), detail: "", run: () => { save("currency", code); document.querySelector<HTMLSelectElement>("#currency")!.value = code; rerender(); } })),
     ...products.map((p): Entry => ({ id: `product:${p.id}`, group: "product", label: `${p.code ? `${p.code} ` : ""}${p.name}`, detail: [languageName(p.language), kindName(p.kind), p.name_ja].filter(Boolean).join(", "), words: `${p.kind.replaceAll("_", " ")} ${p.language === "en" ? "english אנגלית" : "japanese יפנית"} naruto נארוטו ${p.name.includes("Sasuke") ? "סאסקה" : ""} ${p.name.includes("Gaara") ? "גארה" : ""}`, hash: `#/products?id=${p.id}` })),
@@ -43,7 +46,7 @@ function index(): Entry[] {
     ...agenda().filter((e) => e.origin !== "personal").map((e): Entry => ({ id: `event:${e.id}`, group: "event", label: tr(e.title), detail: formatRange(e.start, e.end), hash: `#/calendar?view=list&id=${e.id}` })),
     ...deals.map((d): Entry => ({ id: `deal:${d.id}`, group: "deal", label: d.supplierName, detail: t(`stage.${d.stage}`), words: d.log.map((l) => l.text).join(" "), hash: `#/crm?id=${d.id}` })),
     ...channels.map((c): Entry => ({ id: `channel:${c.id}`, group: "post", label: c.name, detail: [term("platform", c.platform), c.country && countryName(c.country)].filter(Boolean).join(", "), words: countryWords(c.country), hash: `#/feed?tab=channels&q=${encodeURIComponent(c.name)}` })),
-    ...posts.map((p): Entry => ({ id: `post:${p.id}`, group: "post", label: pick(p.summary), detail: term("post.kind", p.kind), words: `${p.summary.en} ${p.summary.he} ${p.original}`, hash: `#/feed?q=${encodeURIComponent(p.original.slice(0, 40))}` })),
+    ...allPosts().map((p): Entry => ({ id: `post:${p.id}`, group: "post", label: pick(p.summary), detail: term("post.kind", p.kind), words: `${p.summary.en} ${p.summary.he} ${p.original}`, hash: `#/feed?q=${encodeURIComponent((p.original || pick(p.summary)).slice(0, 40))}` })),
   ];
 }
 

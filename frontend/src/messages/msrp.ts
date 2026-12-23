@@ -75,6 +75,8 @@ export const msrp = {
   "msrp.bylanguage.none": ["No listing of this edition can be measured yet.", "עוד אי אפשר למדוד אף מודעה של המהדורה הזאת."],
   "msrp.history.percent": ["Distance from the official price", "המרחק מהמחיר הרשמי"],
   "msrp.history.none": ["No official price to draw beside this line.", "אין מחיר רשמי להציג לצד הקו הזה."],
+  "msrp.official.calculated": ["Calculated from the official price", "חושב מהמחיר הרשמי"],
+  "msrp.line.calculated": ["Calculated from the official price, {price}", "חושב מהמחיר הרשמי, {price}"],
   "msrp.line": ["Official price, {price}", "מחיר רשמי, {price}"],
 
   "msrp.settings": ["Price colours", "צבעי המחיר"],

@@ -3,14 +3,14 @@ import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-110m.json";
 import { supplierHead } from "../cards";
-import { forwarders, offers, suppliers } from "../data";
+import { forwarders, offers, suppliers, type Supplier } from "../data";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t, tn } from "../i18n";
 import { countryName, flag } from "../labels";
 import { formatAbout } from "../money";
 import { displayCurrency, isOpen, toLead, type Lead } from "../offers";
 import { known, offerPremium, premiumBadge } from "../premiums";
-import { empty, header, link, outside, section, sourceLink, tabs, type View } from "../view";
+import { empty, header, link, outside, section, select, sourceLink, tabs, type View } from "../view";
 import { reachesIsrael } from "./suppliers";
 
 const [WIDTH, HEIGHT] = [960, 470];
@@ -35,14 +35,14 @@ function spot(code: string): [number, number] | null {
   return shape ? projection(geoCentroid(shape)) : null;
 }
 
-function worldMap(counts: Map<string, number>, selected: string, tab: string): Html {
+function worldMap(counts: Map<string, number>, selected: string, query: string): Html {
   const most = Math.max(...counts.values(), 1);
   const circles = [...counts].toSorted((a, b) => b[1] - a[1]).map(([code, n]) => {
     const at = spot(code);
     if (!at) return null;
     const r = 8 + 12 * Math.sqrt(n / most);
     const text = `${countryName(code)}: ${tn("map.stores", n)}`;
-    return html`<a href="#/map?${tab && `tab=${tab}&`}country=${code}" aria-label="${text}" class="${code === selected && "on"}"><title>${text}</title><circle class="hit" cx="${at[0]}" cy="${at[1]}" r="${Math.max(r, 14)}" /><circle cx="${at[0]}" cy="${at[1]}" r="${r}" /><text x="${at[0]}" y="${at[1] + 4}" text-anchor="middle">${n}</text></a>`;
+    return html`<a href="#/map?${query && `${query}&`}country=${code}" aria-label="${text}" class="${code === selected && "on"}"><title>${text}</title><circle class="hit" cx="${at[0]}" cy="${at[1]}" r="${Math.max(r, 14)}" /><circle cx="${at[0]}" cy="${at[1]}" r="${r}" /><text x="${at[0]}" y="${at[1] + 4}" text-anchor="middle">${n}</text></a>`;
   });
   return html`<div class="map-wrap" tabindex="0" role="region" aria-label="${t("map.label")}"><svg class="map" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="group" aria-label="${t("map.label")}" direction="ltr">
     <g class="land">${land.map((f) => html`<path d="${draw(f)}" />`)}</g><g class="spots">${circles}</g>
@@ -55,23 +55,43 @@ function bestOf(leads: Lead[]): ReturnType<typeof offerPremium> | null {
   return all.filter(known).toSorted((a, b) => a.percent - b.percent)[0] ?? all[0] ?? null;
 }
 
+const sells = (s: Supplier, edition: string): boolean => (s.naruto_languages as string[]).includes(edition) || offers.some((o) => o.supplier === s.id && o.product.endsWith(`-${edition}`));
+const LAYERS = {
+  confirmed: (s: Supplier) => s.status === "verified_supplier",
+  naruto: (s: Supplier) => s.naruto_listed,
+  potential: (s: Supplier) => !s.naruto_listed,
+  en: (s: Supplier) => sells(s, "en"),
+  ja: (s: Supplier) => sells(s, "ja"),
+  open: (s: Supplier) => offers.some((o) => o.supplier === s.id && isOpen(o)),
+  israel: reachesIsrael,
+  wholesale: (s: Supplier) => s.wholesale === true,
+};
+type Layer = keyof typeof LAYERS;
+
 function stores(params: URLSearchParams): Html {
   const country = params.get("country") ?? "";
-  const groups = Map.groupBy(suppliers.filter((s) => s.country), (s) => s.country!);
+  const layer = params.get("layer") ?? "";
+  const chosen = suppliers.filter((s) => !(layer in LAYERS) || LAYERS[layer as Layer](s));
+  const groups = Map.groupBy(chosen.filter((s) => s.country), (s) => s.country!);
   const counts = new Map([...groups].map(([code, group]) => [code, group.length]));
   const here = groups.get(country) ?? [];
-  const nowhere = suppliers.filter((s) => !s.country);
+  const nowhere = chosen.filter((s) => !s.country);
   const currency = displayCurrency();
   const rows = [...groups].map(([code, group]) => {
     const leads = offers.filter((o) => group.some((s) => s.id === o.supplier)).map((o) => toLead(o));
     const boxes = leads.map((l) => l.perBox).filter((x) => x !== null);
     return { code, stores: group.length, naruto: group.filter((s) => s.naruto_listed).length, israel: group.filter(reachesIsrael).length, open: leads.filter((l) => isOpen(l.offer)).length, best: boxes.length ? Math.min(...boxes) : null, premium: bestOf(leads) };
   }).toSorted((a, b) => (a.best ?? Infinity) - (b.best ?? Infinity) || b.stores - a.stores);
+  const query = layer && `layer=${layer}`;
   return html`
-    ${worldMap(counts, country, "")}
+    <form class="filters" data-filters><input type="hidden" name="country" value="${country}" />
+      ${select(t("map.layer"), "layer", [["", t("filter.all")], ...(Object.keys(LAYERS) as Layer[]).map((k): [string, string] => [k, t(`map.layer.${k}`)])], params)}
+      <output>${t("filter.count", { n: chosen.length, total: suppliers.length })}</output></form>
+    ${worldMap(counts, country, query)}
+    ${!chosen.length && html`<p class="quiet">${t("map.none")}</p>`}
     <p class="fine">${t("map.help")} ${nowhere.length > 0 && t("map.unplaced", { names: list(nowhere.map((s) => s.name)) })}</p>
     ${here.length > 0 && section(`${countryName(country)}: ${tn("map.stores", here.length)}`, html`<ul class="suppliers">${here.map((s) => html`<li class="supplier status-edge-${s.status}">${supplierHead(s)}</li>`)}</ul>`, { text: t("nav.suppliers"), hash: `#/suppliers?country=${country}` })}
-    ${section(t("map.table"), html`<div class="table-wrap"><table>
+    ${rows.length > 0 && section(t("map.table"), html`<div class="table-wrap"><table>
       <thead><tr><th>${t("filter.country")}</th><th class="num">${t("prices.cheapest")}</th><th>${t("msrp.official")}</th><th class="num">${t("map.col.open")}</th><th class="num">${t("map.col.stores")}</th><th class="num">${t("map.col.naruto")}</th><th class="num">${t("map.col.israel")}</th></tr></thead>
       <tbody>${rows.map((r) => html`<tr class="${r.code === country && "on"}"><td>${flag(r.code)} <a href="${link("map", params, { country: r.code })}">${countryName(r.code)}</a></td><td class="num">${r.best === null ? html`<span class="muted">–</span>` : formatAbout(r.best, currency)}</td><td>${r.premium && premiumBadge(r.premium)}</td>${[r.open, r.stores, r.naruto, r.israel].map((n) => html`<td class="num">${formatNumber(n)}</td>`)}</tr>`)}</tbody>
     </table></div>`)}`;
@@ -85,7 +105,7 @@ function warehouses(params: URLSearchParams): Html {
   const shown = forwarders.filter((f) => !country || f.warehouses.includes(country));
   const claims = (title: string, list_: (typeof forwarders)[number]["fees"]) =>
     list_.length > 0 && html`<h3>${title}</h3><ul class="claims">${list_.map((c) => html`<li>${own(c)} ${sourceLink(c)}</li>`)}</ul>`;
-  return html`${worldMap(counts, country, "forwarders")}
+  return html`${worldMap(counts, country, "tab=forwarders")}
     <p class="muted">${t("ship.forwarders.lead")}</p>
     <ul class="suppliers">${shown.map((f) => html`<li class="supplier">
       <h2>${outside(f.website, f.name)}</h2>

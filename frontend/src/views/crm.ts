@@ -67,6 +67,20 @@ function edit(deal: Deal, isNew: boolean): void {
     const b = balance(deal);
     return html`<div><dt>${t("crm.total")}</dt><dd>${amount(b.total, deal)}</dd></div><div><dt>${t("crm.paid.sum")}</dt><dd>${amount(b.paid, deal)}</dd></div><div><dt>${t("crm.due")}</dt><dd>${amount(b.due, deal)}</dd></div>`;
   };
+  const plan = () => html`${deal.payments.map((p) => html`<li>
+    <label>${t("crm.plan.due")}<input type="date" data-pay="${p.id}" data-part="due" value="${p.due}" /></label>
+    <label>${t("crm.plan.amount")}<input type="number" inputmode="decimal" min="0" step="0.01" data-pay="${p.id}" data-part="amount" value="${p.amount}" /></label>
+    <label class="check"><input type="checkbox" data-pay="${p.id}" data-part="paid" ${p.paid && "checked"} />${t("crm.plan.done")}</label>
+    <button type="button" class="icon-only" data-unpay="${p.id}" aria-label="${t("do.remove")}" title="${t("do.remove")}">${icon("cross")}</button></li>`)}`;
+  const planIsOver = () => {
+    const { due } = balance(deal);
+    const ahead = deal.payments.reduce((sum, p) => sum + (p.paid ? 0 : (p.amount ?? 0)), 0);
+    return due !== null && ahead > Math.max(due, 0) + 0.005;
+  };
+  const recount = () => {
+    sheet.querySelector("[data-totals]")!.innerHTML = String(totals());
+    sheet.querySelector<HTMLElement>("[data-over]")!.hidden = !planIsOver();
+  };
   const sheet = openSheet(isNew ? t("crm.new") : deal.supplierName, html`<form class="stack">
     <div class="fields">
       <label>${t("crm.supplier")}<select name="supplier">${options([["", t("crm.supplier.other")], ...suppliers.toSorted((a, b) => a.name.localeCompare(b.name)).map((s): [string, string] => [s.id, s.name])], deal.supplier ?? "")}</select></label>
@@ -88,10 +102,16 @@ function edit(deal: Deal, isNew: boolean): void {
       ${number("deposit", t("crm.deposit"), "0.01")}${number("paid", t("crm.paid"), "0.01")}${number("refunded", t("crm.refunded"), "0.01")}
     </div>
     <dl class="facts big" data-totals>${totals()}</dl>
+    <h3>${t("crm.plan")}</h3>
+    <p class="muted">${t("crm.plan.help")}</p>
+    <ul class="payments" data-plan>${plan()}</ul>
+    <p class="warn" data-over ${!planIsOver() && "hidden"}>${t("crm.plan.over")}</p>
+    <button type="button" data-add-payment>${icon("plus")}${t("crm.plan.add")}</button>
     <h3>${t("crm.section.delivery")}</h3>
     <div class="fields">
       <label>${t("crm.carrier")}<input name="carrier" value="${deal.carrier}" dir="auto" /></label>
       <label>${t("crm.tracking")}<input name="tracking" value="${deal.tracking}" dir="ltr" /></label>
+      <label>${t("crm.arrives")}<input type="date" name="arrivesOn" value="${deal.arrivesOn}" /></label>
     </div>
     <h3>${t("crm.section.log")}</h3>
     <label>${t("crm.log.add")}<textarea name="log" rows="2" dir="auto"></textarea></label>
@@ -113,6 +133,12 @@ function edit(deal: Deal, isNew: boolean): void {
   };
   form.addEventListener("input", (event) => {
     const field = event.target as HTMLInputElement;
+    const payment = deal.payments.find((p) => p.id === field.dataset.pay);
+    if (payment) {
+      const part = field.dataset.part as "due" | "amount" | "paid";
+      Object.assign(payment, { [part]: part === "paid" ? field.checked : part === "due" ? field.value : field.value === "" ? null : Math.max(0, Number(field.value)) });
+      return recount();
+    }
     const name = field.name as keyof Deal | "log";
     if (name === "log" || !name) return;
     const value = field.type === "number" ? (field.value === "" ? null : Math.max(0, Number(field.value))) : field.value;
@@ -131,13 +157,19 @@ function edit(deal: Deal, isNew: boolean): void {
       form.querySelector("[name=unit]")!.innerHTML = String(options(unitsOf(field.value).map((u): [string, string] => [u, kindName(u)]), deal.unit));
       form.querySelector<HTMLElement>("[data-inquire]")!.dataset.product = field.value;
     }
-    sheet.querySelector("[data-totals]")!.innerHTML = String(totals());
+    recount();
     sheet.querySelector("[data-entries]")!.innerHTML = String(log());
   });
   sheet.addEventListener("click", (event) => {
     const button = (event.target as Element).closest<HTMLElement>("button");
     if (!button) return;
     if ("log" in button.dataset) addNote();
+    if ("addPayment" in button.dataset || button.dataset.unpay) {
+      if (button.dataset.unpay) deal.payments = deal.payments.filter((p) => p.id !== button.dataset.unpay);
+      else deal.payments.push({ id: crypto.randomUUID(), due: "", amount: null, paid: false });
+      sheet.querySelector("[data-plan]")!.innerHTML = String(plan());
+      recount();
+    }
     if ("save" in button.dataset) {
       addNote();
       if (!deal.supplierName.trim()) return toast(t("crm.name.needed"));

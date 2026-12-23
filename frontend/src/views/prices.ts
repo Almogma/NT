@@ -1,18 +1,17 @@
 import { landedUnit } from "../assumptions";
 import { offerTitle } from "../cards";
-import { bars, stepLine } from "../charts";
-import { offers, products, supplierById, productById, type Language } from "../data";
+import { bars } from "../charts";
+import { offers, products, type Language } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, list, t, tn, tr } from "../i18n";
 import { age, countryName, flag, language, languageName, state } from "../labels";
-import { live } from "../live";
 import { formatAbout, formatMoney, formatPrice, rates } from "../money";
 import { byPrice, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
-import { homeRegion, premiumHistory, reference, regionOf } from "../msrp";
-import { measure, offerPremium, officialTable, premiumBadge, known } from "../premiums";
+import { offerPremium, officialTable, premiumBadge } from "../premiums";
 import { empty, header, link, outside, section, select, tabs, type View } from "../view";
-import { against, againstFilters, percent } from "./against";
+import { against, againstFilters } from "./against";
+import { historyOf } from "./history";
 
 const isBoxed = (unit: string): boolean => unit === "booster_box" || unit === "booster_case";
 const packs = (l: Lead): number | null => l.product.units.find((u) => u.kind === "booster_box" && u.contains === "booster_pack")?.quantity ?? null;
@@ -73,41 +72,6 @@ function countries(rows: Lead[]): Html {
     </table></div>`;
 }
 
-function history(product: string): Html {
-  const listed = live.history.filter((h) => (!product || h.product === product) && h.points.some((p) => p.price !== null));
-  if (!listed.length) return empty(t("prices.history.none"), { text: t("nav.sources"), hash: "#/sources" }, "trend");
-  return html`<p class="muted">${t("msrp.asking")}</p>${listed.map((h) => {
-    const p = productById.get(h.product);
-    const s = supplierById.get(h.supplier);
-    if (!p || !s) return null;
-    // A shop that switches currency starts a new line, since the amounts cannot be joined.
-    const currency = h.points.findLast((x) => x.price !== null)!.price!.currency;
-    const points = h.points.filter((x) => x.price?.currency === currency);
-    const last = points.at(-1)!.price!;
-    const now = measure({ product: p.id, unit: h.unit, price: last, country: s.country });
-    const official = known(now) ? now.reference : reference(p, h.unit, p.language === "ja" || !s.country ? homeRegion(p.language) : regionOf(s.country));
-    const minor = currency === "JPY" || currency === "KRW" ? 1 : 100;
-    const over = premiumHistory(points.map((x) => ({ at: x.at, price_minor: Math.round(x.price!.amount * minor), currency })), official, { currency });
-    const name = `${offerTitle(p, h.unit)}, ${s.name}`;
-    const readings = over.points.flatMap((x) => (x.amount === null ? [] : [{ at: x.at, value: x.amount }]));
-    const percents = over.points.flatMap((x) => (x.percent === null ? [] : [{ at: x.at, value: x.percent }]));
-    const show = (value: number) => formatMoney(value, currency);
-    return section(name, html`<p class="tags">${flag(s.country)} ${language(p.language)} ${premiumBadge(now)}</p>
-      ${readings.length > 1
-        ? html`${stepLine(readings, show, name, over.msrp === null ? null : { value: over.msrp, label: t("msrp.line", { price: show(over.msrp) }) })}
-            ${percents.length > 1 && html`<h3>${t("msrp.history.percent")}</h3>${stepLine(percents, (v) => `${v > 0 ? "+" : ""}${Math.round(v)}%`, t("msrp.history.percent"), { value: 0, label: t("msrp.at") })}`}
-            <dl class="facts big">
-              <div><dt>${t("msrp.lowest")}</dt><dd>${show(over.lowest!)}</dd></div>
-              <div><dt>${t("msrp.average")}</dt><dd>${show(over.average!)}</dd></div>
-              <div><dt>${t("msrp.highest")}</dt><dd>${show(over.highest!)}</dd></div>
-              ${over.average_percent !== null && html`<div><dt>${t("msrp.average.premium")}</dt><dd>${percent(over.average_percent)}</dd></div>`}
-            </dl>`
-        : html`<p class="quiet">${t("prices.history.one", { price: show(readings[0]!.value), date: formatDate(readings[0]!.at) })}</p>`}
-      ${over.msrp === null && html`<p class="fine">${t("msrp.history.none")}</p>`}
-      <details><summary>${t("prices.history.table")}</summary><table><tbody>${points.toReversed().map((x) => html`<tr><td>${formatStamp(x.at)}</td><td class="num">${formatPrice(x.price!)}</td><td>${state(x.state)}</td></tr>`)}</tbody></table></details>`, null, "history");
-  })}`;
-}
-
 export const pricesView: View = {
   render(params) {
     const product = params.get("product") ?? "";
@@ -133,7 +97,7 @@ export const pricesView: View = {
         <output>${tab !== "history" && tab !== "official" && tab !== "msrp" && tn("prices.count", rows.length)}</output>
       </form>
       ${tab === "history"
-        ? history(product)
+        ? historyOf((h) => !product || h.product === product)
         : tab === "msrp"
           ? against(rows, params)
         : tab === "official"

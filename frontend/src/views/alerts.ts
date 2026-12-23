@@ -10,6 +10,7 @@ import { icon, type Icon } from "../icons";
 import { countryName, kindName, languageName } from "../labels";
 import { live } from "../live";
 import { CURRENCIES, formatPrice } from "../money";
+import { displayCurrency } from "../offers";
 import { fits, saveSettings, settings } from "../notify";
 import { deviceLine, showHere, state, subscribe, unsubscribe, type PushState } from "../push";
 import { newRule, findMistakes, toSecret, type Rule } from "../rules";
@@ -183,13 +184,19 @@ export const alertsView: View = {
     const params = current();
     const device = root.querySelector<HTMLElement>("[data-device]");
     if (device) void drawDevice(device);
-    if (params.has("product") || params.has("supplier")) {
+    if (["product", "supplier", "name"].some((k) => params.has(k))) {
       forgetTarget();
       const product = params.get("product");
       const supplier = params.get("supplier");
+      const one = (key: string) => (params.get(key) ? [params.get(key)!] : []);
+      const max = Number(params.get("max"));
       editRule(newRule({
-        name: products.find((p) => p.id === product)?.name ?? suppliers.find((s) => s.id === supplier)?.name ?? "",
+        name: params.get("name") ?? products.find((p) => p.id === product)?.name ?? suppliers.find((s) => s.id === supplier)?.name ?? "",
         products: product ? [product] : [], suppliers: supplier ? [supplier] : [],
+        countries: one("country"), units: one("unit"), languages: one("language").filter((l): l is Language => l === "en" || l === "ja"),
+        kinds: (params.get("kinds") ?? "").split(",").filter((k): k is ItemKind => (ITEM_KINDS as readonly string[]).includes(k)),
+        max_premium: params.has("premium") ? Number(params.get("premium")) : null, max_price: max > 0 ? { amount: max, currency: displayCurrency() } : null,
+        wholesale: params.has("wholesale"),
       }), null);
     }
     root.addEventListener("click", async (event) => {

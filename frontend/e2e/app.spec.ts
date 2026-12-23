@@ -313,3 +313,130 @@ test("reads the scheduled job, and stops calling it live once checks stop", asyn
   await expect(page.locator(".live-bad")).toBeVisible();
   await expect(page.locator(".live-ok")).toHaveCount(0);
 });
+
+test("saves a filtered page as a list and says what is new in it", async ({ page }) => {
+  await page.goto("#/hunter?product=nt-01-en&unit=booster_box");
+  await page.locator("[data-save-list]").click();
+  await expect(page.locator("#sheet [name=name]")).toHaveValue(/NT-01, English, Booster box/);
+  await page.locator("#sheet [name=name]").fill("My boxes");
+  await page.locator("#sheet [type=submit]").click();
+  await page.evaluate(() => {
+    const lists = JSON.parse(localStorage.getItem("nt.lists")!);
+    lists[0].seen = lists[0].seen.slice(1);
+    localStorage.setItem("nt.lists", JSON.stringify(lists));
+  });
+  await page.goto("#/watchlist");
+  await page.reload();
+  const row = page.locator(".list-row", { hasText: "My boxes" });
+  await expect(row).toContainText("1 new");
+  await row.locator("a").first().click();
+  await expect(page.locator("#main .lead").first()).toBeVisible();
+  await expect.poll(() => page.evaluate(() => { const [l] = JSON.parse(localStorage.getItem("nt.lists")!); return l.seen.length; })).toBeGreaterThan(1);
+  await page.goto("#/watchlist");
+  await expect(row).not.toContainText("new");
+  await row.getByRole("link", { name: /Alert me/ }).click();
+  await expect(page.locator("#sheet [name=name]")).toHaveValue("My boxes");
+  await expect(page.locator('#sheet [name=products][value="nt-01-en"]')).toBeChecked();
+});
+
+test("adds a post by hand, reads its text, and marks it as the user's own", async ({ page }) => {
+  await page.goto("#/feed?add=1&text=" + encodeURIComponent("NT-01 English booster box €120 https://www.facebook.com/groups/9/posts/8/"));
+  const sheet = page.locator("#sheet");
+  await expect(sheet.locator("[name=price]")).toHaveValue("120");
+  await expect(sheet.locator("[name=currency]")).toHaveValue("EUR");
+  await expect(sheet.locator("[name=product]")).toHaveValue("nt-01-en");
+  await expect(sheet.locator("[name=url]")).toHaveValue("https://www.facebook.com/groups/9/posts/8/");
+  await sheet.locator("[name=seller]").fill("Card group");
+  await sheet.locator("[name=deadline]").fill("2027-01-10");
+  await sheet.locator("[data-save]").click();
+  await expect(page).not.toHaveURL(/add=1/);
+  await page.reload();
+  const post = page.locator(".post", { hasText: "Card group" });
+  await expect(post).toContainText("Added by you");
+  await expect(post).toContainText("Unconfirmed");
+  await page.goto("#/hunter");
+  await expect(page.locator(".posts")).toContainText("Card group");
+  await page.goto("#/calendar?origin=personal&view=list");
+  await expect(page.locator(".agenda")).toContainText("booster box €120");
+  await page.goto("#/feed?platform=mine");
+  await expect(page.locator(".post")).toHaveCount(1);
+  await post.locator("[data-find]").click();
+  await sheet.locator("[data-delete]").click();
+  await expect(post).toHaveCount(0);
+});
+
+test("a payment plan counts what is paid and puts the rest in the calendar", async ({ page }) => {
+  // A deal saved before payment plans existed.
+  await remember(page, { deals: [{ id: "d1", supplier: "nosolomerch", supplierName: "NoSoloMerch", contact: "", product: "nt-01-en", unit: "booster_box", quantity: 4, allocated: null, unitPrice: 100, currency: "EUR", deposit: 100, paid: null, refunded: null, carrier: "", tracking: "", followUpOn: "", stage: "deposit_paid", log: [], createdAt: "2026-12-20T09:00:00Z", updatedAt: "2026-12-20T09:00:00Z" }] });
+  await page.goto("#/crm?id=d1");
+  const sheet = page.locator("#sheet");
+  await sheet.locator("[data-add-payment]").click();
+  await sheet.locator("[data-part=due]").fill("2027-01-15");
+  await sheet.locator("[data-part=amount]").fill("350");
+  await expect(sheet.locator("[data-over]")).toBeVisible();
+  await sheet.locator("[data-part=amount]").fill("300");
+  await expect(sheet.locator("[data-over]")).toBeHidden();
+  await sheet.locator("[name=arrivesOn]").fill("2027-07-01");
+  await sheet.locator("[data-save]").click();
+  await page.goto("#/calendar?origin=personal&view=list");
+  await expect(page.locator(".agenda")).toContainText("Pay €300 to NoSoloMerch");
+  await expect(page.locator(".agenda")).toContainText("Delivery expected from NoSoloMerch");
+  await page.goto("#/suppliers?id=nosolomerch");
+  await expect(page.locator("#main")).toContainText("Still to pay €300");
+  await page.goto("#/crm?id=d1");
+  await sheet.locator("[data-part=paid]").check();
+  await expect(sheet.locator("[data-totals]")).toContainText("€400");
+  await sheet.locator("[data-save]").click();
+  await page.goto("#/calendar?origin=personal&view=list");
+  await expect(page.locator("#main")).not.toContainText("Pay €300");
+});
+
+test("filters the map by layer and the hunter by price and by what is followed", async ({ page }) => {
+  await page.goto("#/map?layer=israel");
+  await expect(page.locator("#main output")).toContainText(/^\d+ of 44$/);
+  await expect(page.locator("#main output")).not.toContainText("44 of 44");
+  await page.goto("#/hunter?product=nt-01-en&unit=booster_box&max=710");
+  await expect(page.locator(".lead")).toHaveCount(1);
+  await remember(page, { bookmarks: ["nosolomerch"] });
+  await page.goto("#/hunter?mine=1");
+  await page.reload();
+  await expect(page.locator(".lead").first()).toContainText("You follow this");
+});
+
+test("blocks of the Command Center can be switched off", async ({ page }) => {
+  await page.goto("");
+  await expect(page.locator(".road-block")).toBeVisible();
+  await page.locator("[data-customise]").click();
+  await page.locator("#sheet [name=road]").uncheck();
+  await page.locator("#sheet [data-close]").click();
+  await expect(page.locator(".road-block")).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator(".hero")).toBeVisible();
+  await expect(page.locator(".road-block")).toHaveCount(0);
+});
+
+test("receives a post shared from another app without sending it to a server", async ({ page }) => {
+  await page.goto("");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await expect(page.locator(".hero")).toBeVisible();
+  // The phone opens the page with the post in the body, as a form on another site would.
+  const target = new URL("./share", page.url()).href;
+  await page.route("http://localhost:9/", (route) => route.fulfill({ contentType: "text/html", body: `<form method="post" enctype="multipart/form-data" action="${target}"><input name="text" value="NT-01 case $900"><button>Share</button></form>` }));
+  await page.goto("http://localhost:9/");
+  await page.getByRole("button").click();
+  await expect(page.locator("#sheet [name=price]")).toHaveValue("900");
+  await expect(page.locator("#sheet [name=unit]")).toHaveValue("booster_case");
+});
+
+test("the back button closes an open form", async ({ page }) => {
+  await page.goto("#/hunter");
+  await page.goto("#/feed?add=1");
+  await expect(page.locator("#sheet")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator("#sheet")).toBeHidden();
+  await expect(page.locator("h1")).toHaveText("Pre-order Hunter");
+  await page.goto("#/crm?new=1");
+  await page.goto("#/feed?add=1");
+  await expect(page.locator("#sheet [name=url]")).toBeVisible();
+});

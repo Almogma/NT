@@ -11,8 +11,9 @@ import { byPrice, comparable, displayCurrency, isOpen, offerKey, toLead, type Le
 import { withinPremium } from "../msrp";
 import { known, offerPremium, premiumBadge } from "../premiums";
 import { isClosed, postCard } from "../posts";
-import { posts } from "../social";
-import { empty, header, link, params as current, section, select, tabs, toast, type View } from "../view";
+import { allPosts } from "../finds";
+import { followsOffer } from "../mine";
+import { empty, header, link, params as current, saveListButton, section, select, tabs, toast, type View } from "../view";
 import { reasonNote } from "./against";
 import { reachesIsrael, shippingStatus } from "./suppliers";
 
@@ -67,11 +68,13 @@ function compareTable(leads: Lead[], params: URLSearchParams): Html {
   );
 }
 
-export const hunterView: View = {
-  render(params) {
-    const [product, unit, language, country] = ["product", "unit", "language", "country"].map((k) => params.get(k) ?? "");
-    const limit = params.get("premium") ?? "";
-    const wanted = offers
+const tabOf = (params: URLSearchParams): Tab => ((params.get("state") ?? "open") in TABS ? ((params.get("state") ?? "open") as Tab) : "open");
+
+/** Every filter except the tab, so each tab can say how many it holds. */
+function wantedOffers(params: URLSearchParams): Lead[] {
+  const [product, unit, language, country, limit] = ["product", "unit", "language", "country", "premium"].map((k) => params.get(k) ?? "");
+  const max = Number(params.get("max"));
+  return offers
       .map((o) => toLead(o))
       .filter(
         (l) =>
@@ -80,13 +83,22 @@ export const hunterView: View = {
           (!language || l.product.language === language) &&
           (!country || l.supplier.country === country) &&
           (limit === "" || premiumWithin(l.offer, Number(limit))) &&
+          (!(max > 0) || (l.converted !== null && l.converted <= max)) &&
+          (!params.has("mine") || followsOffer(l.offer, l.supplier.country)) &&
           (!params.has("israel") || reachesIsrael(l.supplier)),
       )
       .toSorted(byPrice);
-    const tab = (params.get("state") ?? "open") in TABS ? ((params.get("state") ?? "open") as Tab) : "open";
+}
+export const matchOffers = (params: URLSearchParams): Lead[] => wantedOffers(params).filter((l) => TABS[tabOf(params)](l.offer));
+
+export const hunterView: View = {
+  render(params) {
+    const [product, unit] = ["product", "unit"].map((k) => params.get(k) ?? "");
+    const wanted = wantedOffers(params);
+    const tab = tabOf(params);
     const shown = wanted.filter((l) => TABS[tab](l.offer));
     const picked = chosen(params);
-    const social = posts.filter((p) => (p.price || p.kind === "allocation" || p.kind === "restock") && !isClosed(p) && (!product || p.products.includes(product)) && (!unit || p.unit === unit));
+    const social = allPosts().filter((p) => (p.price || p.kind === "allocation" || p.kind === "restock") && !isClosed(p) && (!product || p.products.includes(product)) && (!unit || p.unit === unit));
     const all: [string, string] = ["", t("filter.all")];
     const countries = [...new Set(offers.map((o) => toLead(o).supplier.country).filter((c) => c !== null))];
     return html`
@@ -104,7 +116,10 @@ export const hunterView: View = {
         ${select(t("filter.language"), "language", [all, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
         ${select(t("filter.country"), "country", [all, ...countries.map((c): [string, string] => [c, countryName(c)])], params)}
         ${select(t("msrp.filter"), "premium", [all, ...LIMITS.map((n): [string, string] => [n, t(`msrp.filter.${n}`)])], params)}
+        <label>${t("hunter.max", { currency: displayCurrency() })} <input type="number" name="max" min="0" inputmode="decimal" value="${params.get("max")}" /></label>
+        <label class="toggle"><input type="checkbox" name="mine" value="1" ${params.has("mine") && "checked"} /><span>${icon("star")}${t("hunter.mine")}</span></label>
         <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>
+        ${saveListButton()}
       </form>
       ${picked.length > 0 && compareTable(picked.map((o) => toLead(o)), params)}
       ${shown.length

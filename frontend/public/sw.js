@@ -26,11 +26,20 @@ self.addEventListener("message", (event) => {
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const { origin, pathname } = new URL(request.url);
+  if (request.method === "POST" && origin === location.origin && pathname.endsWith("/share")) return event.respondWith(share(request));
   // Live data is never cached: an old price must not pass for a current one.
   if (request.method !== "GET" || origin !== location.origin || pathname.startsWith("/api/")) return;
   const hashed = pathname.includes("/assets/");
   event.respondWith(hashed ? cacheFirst(request) : networkFirst(request));
 });
+
+/** A post shared from another app. It goes on after the #, which never reaches a server. */
+async function share(request) {
+  const form = await request.formData();
+  const next = new URLSearchParams({ add: "1" });
+  for (const key of ["title", "text", "url"]) if (typeof form.get(key) === "string" && form.get(key)) next.set(key, form.get(key));
+  return Response.redirect(`./#/feed?${next}`, 303);
+}
 
 async function cacheFirst(request) {
   return (await caches.match(request, { ignoreVary: true })) ?? store(request, await fetch(request));
