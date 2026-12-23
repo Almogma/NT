@@ -14710,7 +14710,7 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": null,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -14802,7 +14802,52 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.bestprice.gr/m/15345/mythic-vault.html",
+          "checked_at": "2026-12-23T23:32:00Z",
+          "kind": "third_party_report",
+          "text": "A Greek price comparison site says the store takes PayPal.",
+          "text_he": "אתר השוואת מחירים יווני מציין שהחנות מקבלת PayPal.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.bestprice.gr/m/15345/mythic-vault.html",
+          "checked_at": "2026-12-23T23:32:00Z",
+          "kind": "third_party_report",
+          "text": "A Greek price comparison site says the store takes credit cards.",
+          "text_he": "אתר השוואת מחירים יווני מציין שהחנות מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://www.bestprice.gr/m/15345/mythic-vault.html",
+          "checked_at": "2026-12-23T23:32:00Z",
+          "kind": "third_party_report",
+          "text": "A Greek price comparison site says the store takes cash on delivery.",
+          "text_he": "אתר השוואת מחירים יווני מציין שהחנות מקבלת תשלום במסירה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.bestprice.gr/m/15345/mythic-vault.html",
+          "checked_at": "2026-12-23T23:32:00Z",
+          "kind": "third_party_report",
+          "text": "A Greek price comparison site says the store takes bank deposit.",
+          "text_he": "אתר השוואת מחירים יווני מציין שהחנות מקבלת הפקדה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [],
     "discovered_at": "2026-12-23T23:25:00Z",
     "verified_at": "2026-12-23T23:25:00Z"
