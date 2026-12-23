@@ -73,10 +73,12 @@ export function options(entries: [string, string][], selected: string): Html {
 export const select = (label: string, name: string, entries: [string, string][], now: URLSearchParams): Html =>
   html`<label>${label} <select name="${name}">${options(entries, now.get(name) ?? "")}</select></label>`;
 
+/** One offer is saved. A store, a product or a country is followed. */
+export const followText = (kind: Followed, on: boolean): string => t(kind === "opportunity" ? (on ? "do.saved" : "do.save") : on ? "do.following" : "do.follow");
 /** The click is handled in actions.ts, on any page. */
 export function followButton(kind: Followed, id: string, name: string, small = false): Html {
   const on = isFollowed(kind, id);
-  return html`<button type="button" class="follow ${small && "icon-only"}" data-follow="${kind}:${id}" aria-pressed="${String(on)}" aria-label="${t("do.follow.name", { name })}" title="${t("do.follow.name", { name })}">${icon("star")}${!small && html`<span>${t(on ? "do.following" : "do.follow")}</span>`}</button>`;
+  return html`<button type="button" class="follow ${small && "icon-only"}" data-follow="${kind}:${id}" aria-pressed="${String(on)}" aria-label="${t(kind === "opportunity" ? "do.save.name" : "do.follow.name", { name })}" title="${t(kind === "opportunity" ? "do.save.name" : "do.follow.name", { name })}">${icon("star")}${!small && html`<span>${followText(kind, on)}</span>`}</button>`;
 }
 
 /** Lists open as cards. Whoever compares many rows can switch a page to a table, and it stays that way. */

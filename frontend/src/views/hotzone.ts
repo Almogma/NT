@@ -25,7 +25,7 @@ const monitoring = (): Html => live.trusted && live.ranAt !== null
 
 const count = (n: number, tier: (typeof HOT)[number]): Html => html`<a class="hot-count tier-${tier} ${n > 0 && "on"}" href="${all(`tier=${tier}`)}"><strong>${formatNumber(n)}</strong><span>${t(`opp.tier.${tier}`)}</span></a>`;
 
-const shelf = (id: Shelf, items: Opportunity[]): Html => html`<section class="shelf ${!items.length && "shelf-empty"}">
+const shelf = (id: Shelf, items: Opportunity[]): Html => html`<section class="hot-shelf ${!items.length && "hot-shelf-empty"}">
   <h3>${icon(SHELF_ICON[id])}<span>${t(`hot.shelf.${id}`)}</span><b class="tab-count">${formatNumber(items.length)}</b></h3>
   ${items.length ? html`<ul class="rows">${items.slice(0, 3).map(opportunityRow)}</ul>${items.length > 3 && html`<a href="${all(`show=${id}${id === "promising" ? "&view=check" : ""}`)}">${t("filter.all")}</a>`}` : html`<p>${t(`hot.shelf.${id}.none`)}</p>`}
 </section>`;
@@ -62,9 +62,11 @@ export function hotZone(): Html {
   const mine = earned.filter(fitsPrefs).toSorted((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || b.score - a.score);
   const [first, ...others] = mine;
   const now = today();
-  const shelves = SHELVES.map((id) => [id, file.items.filter(onShelf[id])] as const).filter(([id, items]) => FIXED.includes(id) || items.length > 0);
+  const shelves = SHELVES.map((id) => [id, file.items.filter(onShelf[id])] as const);
+  const [fixed, extra] = [shelves.filter(([id]) => FIXED.includes(id)), shelves.filter(([id, items]) => !FIXED.includes(id) && items.length > 0)];
   return frame(html`
     <div class="hot-bar"><div class="hot-counts">${HOT.map((tier) => count(mine.filter((i) => i.tier === tier).length, tier))}</div><div>${monitoring()}<p class="fine">${t("opp.updated", { when: formatStamp(file.generated_at) })}</p></div></div>
     ${first ? html`<ul class="opportunities hot-grid">${opportunityCard(first, now, true)}${others.slice(0, 6).map((i) => opportunityCard(i, now))}</ul>${earned.length > mine.length && html`<p class="fine"><a href="${all("view=rules")}">${tn("hot.none.rules" satisfies CountKey, earned.length - mine.length)}</a></p>`}` : nothingHot(file.items, earned.length)}
-    <div class="shelves">${shelves.map(([id, items]) => shelf(id, items))}</div>`);
+    <div class="shelves">${fixed.map(([id, items]) => shelf(id, items))}</div>
+    ${extra.length > 0 && html`<div class="shelves">${extra.map(([id, items]) => shelf(id, items))}</div>`}`);
 }

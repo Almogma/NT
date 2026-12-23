@@ -107,7 +107,7 @@ export function opportunityCard(item: Opportunity, now = today(), featured = fal
     <div class="card-body">
       <p class="tags">${tierTag(item)}${state(item.state)}${deadlineTag(item, now)}${target && html`<span class="tag strong">${icon("target")}${t("hot.target.reached", { price: formatPrice(target.price) })}</span>`}</p>
       ${(item.flags.length > 0 || item.stage === "archived") && html`<p class="tags">${item.stage === "archived" && html`<span class="tag">${icon("box")}${t("opp.stage.archived")}</span>`}${item.flags.map((f) => html`<span class="sign-flag sign-flag-${f}">${t(`opp.flag.${f}`)}</span>`)}</p>`}
-      <h3 class="card-title"><a class="lead-name" href="${opportunityHash(item)}">${title}</a>${product && html`<small class="block muted"><bdi>${product.name}</bdi></small>`}</h3>
+      <h3 class="card-title"><a class="lead-name" href="${opportunityHash(item)}">${title}</a>${product?.code && html`<small class="block muted"><bdi>${product.name}</bdi></small>`}</h3>
       <div class="card-store">${supplier && monogram(supplier.name)}<div>${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${item.supplier_name}</bdi>`}<p class="muted">${flag(item.country)} ${countryName(item.country)}</p></div>${supplier && trustLink(supplier)}</div>
       ${reviewsLine(item)}
       ${priceBlock(item)}

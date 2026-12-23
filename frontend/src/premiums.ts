@@ -6,7 +6,7 @@ import { formatNumber, t } from "./i18n";
 import { kindInText } from "./labels";
 import type { FeedItem } from "./live";
 import { formatAbout, formatMoney, formatPrice } from "./money";
-import { badge, BAND_IDS, bands, estimatedPremium, estimateRecords, homeRegion, officialPrices, premium, type EstimatedPremium, type MsrpRecord, type NoPremium, type OfferLike, type Premium } from "./msrp";
+import { badge, BAND_IDS, bands, estimatedPremium, homeRegion, officialPrices, premium, type EstimatedPremium, type MsrpRecord, type NoPremium, type OfferLike, type Premium } from "./msrp";
 import type { Post } from "./social";
 import { load } from "./store";
 import { sourceLink } from "./view";
@@ -28,7 +28,7 @@ export const offerPremium = (o: Offer): Result => measure(asOfferLike(o));
 
 const signed = (amount: number, currency: string): string => `${amount > 0 ? "+" : ""}${formatMoney(amount, currency)}`;
 
-export function badgeText(p: Result | EstimatedPremium): string {
+export function badgeText(p: Result): string {
   const b = badge(p);
   if (b.key === "below" || b.key === "above") return t(`msrp.${b.key}`, { n: formatNumber(b.percent) });
   return b.key === "multiple" ? t("msrp.multiple", { n: formatNumber(b.times) }) : t(`msrp.${b.key}`);
@@ -45,6 +45,13 @@ function conditions(p: Premium): string[] {
   ];
 }
 
+/** The same distance, without a word that could pass for Bandai's own price. */
+function estimateText(e: EstimatedPremium): string {
+  const b = badge(e);
+  if (b.key === "below" || b.key === "above") return t(`msrp.estimate.${b.key}`, { n: formatNumber(b.percent) });
+  return b.key === "multiple" ? t("msrp.estimate.multiple", { n: formatNumber(b.times) }) : t("msrp.estimate.at");
+}
+
 /** Which launch price the estimate rests on, and what was added to it. */
 export function estimateBasis(e: EstimatedPremium): string {
   const { based_on: from, markup_percent } = e.estimate.record;
@@ -53,7 +60,7 @@ export function estimateBasis(e: EstimatedPremium): string {
 
 export function premiumBadge(p: Result): Html {
   const e = estimateOf(p);
-  if (e) return html`<span class="premium estimate" title="${t("msrp.estimate")}: ${formatPrice(e.estimate)}. ${estimateBasis(e)}">${t("msrp.estimate.badge", { text: badgeText(e) })}</span>`;
+  if (e) return html`<span class="premium estimate band-${e.band}" title="${t("msrp.estimate")}: ${formatPrice(e.estimate)}. ${estimateBasis(e)}">${estimateText(e)}</span>`;
   const why = known(p) ? `${formatPrice(p.reference)}. ${conditions(p).join(". ")}` : t(`msrp.reason.${p.reason}`);
   return html`<span class="premium band-${p.band}" title="${why}">${badgeText(p)}</span>`;
 }

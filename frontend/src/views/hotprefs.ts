@@ -18,7 +18,7 @@ type ListPref = "languages" | "countries" | "units";
 const MOST: Partial<Record<NumberPref, number>> = { trust: 100, rating: 5 };
 
 function fields(prefs: HotPrefs): Html {
-  const number = (id: NumberPref, help?: string) => html`<label>${t(`hot.pref.${id}`)}<input type="number" inputmode="decimal" min="0" ${MOST[id] && html`max="${MOST[id]}"`} step="${id === "rating" ? "0.1" : "1"}" name="${id}" value="${prefs[id]}" />${help && html`<small>${help}</small>`}</label>`;
+  const number = (id: NumberPref, help?: string) => html`<label>${t(`hot.pref.${id}`)}<input type="number" inputmode="decimal" min="0" ${MOST[id] && html`max="${MOST[id]}"`} step="${id === "rating" ? "0.1" : "1"}" name="${id}" value="${prefs[id]}" placeholder="${t("hot.prefs.any")}" />${help && html`<small>${help}</small>`}</label>`;
   const flip = (id: SwitchPref) => html`<label class="check"><input type="checkbox" name="${id}" ${prefs[id] && "checked"} />${t(`hot.pref.${id}`)}</label>`;
   const many = (id: ListPref, entries: [string, string][]) => {
     const chosen: readonly string[] = prefs[id];

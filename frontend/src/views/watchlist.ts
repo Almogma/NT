@@ -13,6 +13,8 @@ import { listRow } from "./listrow";
 import { newsSince } from "../news";
 import { wanted } from "../watches";
 import { newsCard } from "./news";
+import { opportunityCard } from "./oppcard";
+import { research } from "../research";
 import { empty, followButton, header, kept, options, outside, rerender, section, toast, type View } from "../view";
 
 export const watchlistView: View = {
@@ -23,7 +25,8 @@ export const watchlistView: View = {
     const channels = followed("channel").map((id) => channelById.get(id)).filter((c) => c !== undefined);
     const noted = Object.entries(load<Record<string, string>>("notes", {})).filter(([id, note]) => note.trim() && supplierById.has(id));
     const suggested = ideas();
-    const nothing = !products.length && !stores.length && !countries.length && !channels.length;
+    const saved = followed("opportunity").map((id) => research.opportunities?.items.find((i) => i.id === id)).filter((i) => i !== undefined);
+    const nothing = !saved.length && !products.length && !stores.length && !countries.length && !channels.length;
     const news = newsSince("all").filter(wanted).slice(0, 9).map(newsCard).filter((c) => c !== null);
     const free = [...new Set(suppliers.map((s) => s.country).filter((c) => c !== null))].filter((c) => !countries.includes(c)).toSorted((a, b) => countryName(a).localeCompare(countryName(b)));
     return html`
@@ -33,6 +36,7 @@ export const watchlistView: View = {
         ${suggested.length > 0 && html`<h3>${t("lists.ideas")}</h3><p class="chip-links">${suggested.map((s) => html`<button type="button" class="small" data-idea="${s.page}?${s.query}">${icon("plus")}${s.name}</button>`)}</p>`}`)}
       <div data-follow-list>
         ${nothing ? empty(t("watch.none"), { text: t("nav.products"), hash: "#/products" }, "star") : section(t("watch.changes"), news.length ? html`<ul class="news-cards">${news}</ul>` : html`<p class="quiet">${t("watch.changes.none")}</p>`, { text: t("news.about.all"), hash: "#/changes?since=30&mine=1" }, "open-block")}
+        ${saved.length > 0 && section(t("hot.saved"), html`<ul class="opportunities">${saved.map((i) => opportunityCard(i))}</ul>`)}
         ${products.length > 0 && section(t("watch.products"), html`<div class="products">${products.map(productCard)}</div>`)}
         ${stores.length > 0 && section(t("watch.suppliers"), html`<ul class="suppliers">${stores.map((s) => storeCard(s))}</ul>`)}
         ${section(
