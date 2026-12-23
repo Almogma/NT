@@ -115,7 +115,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "authorization",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -181,7 +181,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "authorization",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -413,7 +413,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "authorization",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -871,7 +871,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "authorization",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -904,7 +904,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "authorization",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -937,7 +937,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "manual",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -1802,7 +1802,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "manual",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -2337,7 +2337,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "authorization",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -2826,7 +2826,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "authorization",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -3179,7 +3179,7 @@
       "announcements",
       "wholesale"
     ],
-    "monitoring": "automatic",
+    "monitoring": "authorization",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -3694,7 +3694,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "authorization",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -3901,7 +3901,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "authorization",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
@@ -4178,7 +4178,7 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "automatic",
+    "monitoring": "authorization",
     "monitoring_source": null,
     "access": "public",
     "audience": null,
