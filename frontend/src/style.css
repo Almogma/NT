@@ -1013,3 +1013,19 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 .meters .meter { display: block; grid-column: 1 / -1; grid-row: 2; }
 .meters b { font-variant-numeric: tabular-nums; }
 @media (forced-colors: active) { .day-fill, .meter i { forced-color-adjust: none; } }
+
+/* Verified stores. */
+.proof { padding: 12px 14px; border-radius: 12px; background: var(--raised); font-size: 0.95rem; }
+.proof b { display: flex; align-items: center; gap: 8px; color: var(--good); }
+.proof p { margin: 4px 0 10px; }
+.how { padding: 16px 20px; margin-bottom: 16px; }
+.how summary { font-weight: 600; cursor: pointer; }
+.how .checks { list-style: none; padding: 0; margin: 14px 0 8px; display: grid; gap: 10px; }
+.how .checks li { display: flex; gap: 10px; }
+.how .checks svg { color: var(--good); flex: none; margin-top: 3px; }
+.verified + section, .empty + section { margin-top: 20px; }
+.to-verify li { grid-template-columns: minmax(150px, 1fr) 2fr auto; }
+@media (max-width: 700px) {
+  .to-verify li { grid-template-columns: 1fr auto; gap: 2px 10px; }
+  .to-verify li .muted { grid-column: 1 / -1; grid-row: 2; }
+}

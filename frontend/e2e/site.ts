@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test as base, type Page } from "@playwright/test";
 
 export const NOW = "2026-12-24T09:00:00Z";
-export const PAGES = ["command", "changes", "hunter", "opportunities", "feed", "reports", "calendar", "map", "products", "prices", "analytics", "calculator", "suppliers", "accounts", "crm", "collection", "watchlist", "alerts", "agents", "sources", "settings"];
+export const PAGES = ["command", "changes", "hunter", "opportunities", "feed", "reports", "calendar", "map", "products", "prices", "analytics", "calculator", "suppliers", "verified", "accounts", "crm", "collection", "watchlist", "alerts", "agents", "sources", "settings"];
 /** Pages one step further in. */
 export const INNER = [
   "products?id=nt-01-en", "products?id=pcc-00-ja", "products?view=compare", "products?view=timeline", "suppliers?id=nosolomerch", "suppliers?report=jumpichiban", "suppliers?report=gts", "suppliers?sort=trust", "accounts?benefit=wholesale", "suppliers?compare=nosolomerch,tcghaven",

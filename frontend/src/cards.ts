@@ -153,7 +153,7 @@ export function reviewLine(s: Supplier): Html {
   return html`<p class="review-line">${stars(rating)}<b>${formatNumber(rating)}</b><span class="muted">${tn("cred.reviews.count", r.count)}, ${term("platform", r.platform)}</span></p>`;
 }
 
-export function storeCard(s: Supplier, extra?: Html | null): Html {
+export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null): Html {
   const a = credibilityOf(s.id);
   const mine = offers.filter((o) => o.supplier === s.id).map((o) => toLead(o)).toSorted(byPrice);
   const first = mine.find((l) => l.offer.price);
@@ -162,7 +162,8 @@ export function storeCard(s: Supplier, extra?: Html | null): Html {
   return html`<li class="supplier card status-edge-${s.status}">
     <div class="card-body">
       ${supplierHead(s)}
-      <p class="tags">${supplierStatus(s.status)}<a class="cred-link" href="#/suppliers?report=${s.id}">${credibilityBand(a)}</a>${s.naruto_languages.map((l) => language(l))}</p>
+      <p class="tags">${!note && supplierStatus(s.status)}<a class="cred-link" href="#/suppliers?report=${s.id}">${credibilityBand(a)}</a>${s.naruto_languages.map((l) => language(l))}</p>
+      ${note}
       ${reviewLine(s)}
       ${storeSigns(s)}
       ${first

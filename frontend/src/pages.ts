@@ -24,6 +24,7 @@ export const pages: Page[] = [
   { path: "prices", icon: "chart", title: "nav.prices", group: "nav.group.market", load: () => import("./views/prices").then((m) => m.pricesView) },
   { path: "analytics", icon: "trend", title: "nav.analytics", group: "nav.group.market", load: () => import("./views/analytics").then((m) => m.analyticsView) },
   { path: "suppliers", icon: "store", title: "nav.suppliers", short: "nav.suppliers.short", group: "nav.group.market", load: () => import("./views/suppliers").then((m) => m.suppliersView) },
+  { path: "verified", icon: "shield", title: "nav.verified", group: "nav.group.market", load: () => import("./views/verified").then((m) => m.verifiedView) },
   { path: "accounts", icon: "card", title: "nav.accounts", group: "nav.group.market", load: () => import("./views/accounts").then((m) => m.accountsView) },
   { path: "map", icon: "globe", title: "nav.map", group: "nav.group.market", load: () => import("./views/map").then((m) => m.mapView) },
   { path: "calculator", icon: "calculator", title: "nav.calculator", group: "nav.group.market", load: () => import("./views/calculator").then((m) => m.calculatorView) },

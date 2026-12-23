@@ -18,6 +18,7 @@
 - Blocks of the Command Center can be switched off
 - New pages: ranked opportunities with a score, its reasons and a separate place for what still needs verification; daily reports with an archive; the agents, their runs, their failures and their settings
 - A collection of sealed products, singles and graded cards: what each cost, what it may be worth and why, sales and gains, value over time, export
+- Verified stores: only shops that sell to regular customers, whose business an outside source confirms, whose site passed a phishing and fraud check and whose record is good, with the proof on each card and what is still missing for the ones that came close
 - Analytics that open with a sentence: stores by country and credibility, English against Japanese, asking prices by country, daily finds, restocks and price changes, coverage of the research, and the user's own answers, allocations and payments
 - Calculator compares shipping offers, plans a deposit and saves scenarios
 - Backup and restore of everything kept in the browser
