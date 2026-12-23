@@ -31,7 +31,7 @@ describe("landed cost", () => {
   it("names unknown parts instead of counting them as zero", () => {
     const cost = landedCost({ ...scenario, shipping: null, dutyPercent: null }, rates)!;
     expect(cost.duty).toBeNull();
-    expect(cost.missing).toEqual(["shipping", "customs duty"]);
+    expect(cost.missing).toEqual(["shipping", "duty"]);
   });
 
   it("treats a stated zero as known", () => {

@@ -1,58 +1,130 @@
-import { offers, products } from "../data";
-import { formatStamp } from "../dates";
-import { href, html } from "../html";
-import { countryName, flag, kindName, language, state } from "../labels";
-import { formatMoney, formatPrice, rates } from "../money";
-import { displayCurrency, toLead, type Lead } from "../offers";
-import { header, options, type View } from "../view";
+import { landedUnit } from "../assumptions";
+import { offerTitle } from "../cards";
+import { bars, priceLine } from "../charts";
+import { offers, products, supplierById, productById, type Language } from "../data";
+import { formatDate, formatStamp } from "../dates";
+import { html, type Html } from "../html";
+import { formatNumber, list, t, tn, tr } from "../i18n";
+import { age, countryName, flag, language, languageName, state } from "../labels";
+import { live } from "../live";
+import { formatAbout, formatMoney, formatPrice, rates } from "../money";
+import { byPrice, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
+import { empty, header, link, outside, section, select, tabs, type View } from "../view";
 
 const isBoxed = (unit: string): boolean => unit === "booster_box" || unit === "booster_case";
+const packs = (l: Lead): number | null => l.product.units.find((u) => u.kind === "booster_box" && u.contains === "booster_pack")?.quantity ?? null;
 
-/** Boxes and cases come first, since they compare by box price. Listings without a price come last. */
-const rank = (lead: Lead): number => (lead.perBox !== null ? 0 : lead.converted !== null ? 1 : lead.offer.price ? 2 : 3);
+function chart(leads: Lead[], label: string): Html {
+  const currency = displayCurrency();
+  const boxed = leads.filter((l) => l.perBox !== null);
+  if (!boxed.length) return html`<p class="quiet">${t("price.none")}</p>`;
+  const mixed = boxed.some((l) => isOpen(l.offer)) && boxed.some((l) => !isOpen(l.offer));
+  return html`${mixed && html`<p class="legend"><span class="swatch">${t("prices.chart.open")}</span><span class="swatch quiet-swatch">${t("prices.chart.closed")}</span></p>`}
+    ${bars(boxed.map((l) => ({
+      label: html`${flag(l.supplier.country)} <a href="#/suppliers?id=${l.supplier.id}">${l.supplier.name}</a>${l.offer.unit === "booster_case" && html` <small>${t("kind.booster_case")}</small>`}`,
+      value: l.perBox!,
+      text: formatAbout(l.perBox!, currency),
+      quiet: !isOpen(l.offer),
+      title: `${l.supplier.name}: ${formatPrice(l.offer.price!)}, ${t("date.checked", { when: formatStamp(l.offer.checked_at) })}`,
+    })), label)}`;
+}
+
+function table(rows: Lead[]): Html {
+  const currency = displayCurrency();
+  return html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("prices.table")}"><table class="price-table">
+    <thead><tr><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("hunter.state")}</th><th class="num">${t("hunter.price")}</th><th class="num">${t("prices.perbox", { currency })}</th><th class="num">${t("prices.perpack")}</th><th class="num">${t("hunter.landed")}</th><th>${t("hunter.checked")}</th><th><span class="sr">${t("nav.calculator")}</span></th></tr></thead>
+    <tbody>${rows.map((l) => {
+      const { offer: o, product: p, supplier: s, perBox } = l;
+      const each = packs(l);
+      const cost = o.price && landedUnit(o.price);
+      return html`<tr>
+        <td>${outside(o.url, offerTitle(p, o.unit))} ${language(p.language)}${o.note && html`<p class="note">${tr(o.note)}</p>`}</td>
+        <td>${flag(s.country)} <a href="#/suppliers?id=${s.id}">${s.name}</a><small class="block">${countryName(s.country)}</small></td>
+        <td>${state(o.state)}${o.quantity !== null && html`<small class="block">${tn("offer.listed", o.quantity)}</small>`}${o.max_per_customer !== null && html`<small class="block">${t("offer.max", { n: o.max_per_customer })}</small>`}</td>
+        <td class="num" data-label="${t("hunter.price")}">${o.price ? formatPrice(o.price) : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
+        <td class="num" data-label="${t("hunter.perbox")}">${perBox !== null ? formatMoney(perBox, currency) : o.price && isBoxed(o.unit) && html`<span class="muted">${t("prices.norate")}</span>`}</td>
+        <td class="num" data-label="${t("prices.perpack")}">${perBox !== null && each && formatMoney(perBox / each, currency)}</td>
+        <td class="num" data-label="${t("hunter.landed")}">${cost && formatAbout(cost.total, "ILS")}</td>
+        <td class="checked">${formatStamp(o.checked_at)} ${age(o.checked_at)}</td>
+        <td>${o.price && html`<a class="button small" href="#/calculator?add=${offerKey(o)}">${t("do.calculate")}</a>`}</td>
+      </tr>`;
+    })}</tbody>
+  </table></div>`;
+}
+
+function countries(rows: Lead[]): Html {
+  const currency = displayCurrency();
+  const groups = [...Map.groupBy(rows.filter((l) => l.perBox !== null && l.supplier.country), (l) => l.supplier.country!)].map(([code, group]) => ({ code, best: group[0]!, stores: new Set(group.map((l) => l.supplier.id)).size }));
+  if (!groups.length) return empty(t("hunter.none"));
+  return html`${section(t("prices.cheapest"), bars(groups.map((g) => ({
+      label: html`${flag(g.code)} ${countryName(g.code)}`,
+      value: g.best.perBox!,
+      text: formatAbout(g.best.perBox!, currency),
+      quiet: !isOpen(g.best.offer),
+      title: g.best.supplier.name,
+    })), t("prices.cheapest")))}
+    <div class="table-wrap"><table>
+      <thead><tr><th>${t("filter.country")}</th><th>${t("hunter.shop")}</th><th class="num">${t("prices.cheapest")}</th><th>${t("hunter.state")}</th><th class="num">${t("prices.stores")}</th></tr></thead>
+      <tbody>${groups.map((g) => html`<tr><td>${flag(g.code)} <a href="#/suppliers?country=${g.code}">${countryName(g.code)}</a></td><td><a href="#/suppliers?id=${g.best.supplier.id}">${g.best.supplier.name}</a></td><td class="num">${formatMoney(g.best.perBox!, currency)}</td><td>${state(g.best.offer.state)}</td><td class="num">${formatNumber(g.stores)}</td></tr>`)}</tbody>
+    </table></div>`;
+}
+
+function history(product: string): Html {
+  const listed = live.history.filter((h) => (!product || h.product === product) && h.points.some((p) => p.price !== null));
+  if (!listed.length) return empty(t("prices.history.none"), { text: t("nav.sources"), hash: "#/sources" }, "trend");
+  return html`${listed.map((h) => {
+    const p = productById.get(h.product);
+    const s = supplierById.get(h.supplier);
+    if (!p || !s) return null;
+    // A shop that switches currency starts a new line, since the amounts cannot be joined.
+    const currency = h.points.findLast((x) => x.price !== null)!.price!.currency;
+    const points = h.points.filter((x) => x.price?.currency === currency).map((x) => ({ at: x.at, state: x.state, price: x.price!.amount }));
+    const name = `${offerTitle(p, h.unit)}, ${s.name}`;
+    return section(name, html`<p class="tags">${flag(s.country)} ${language(p.language)}</p>
+      ${points.length > 1 ? priceLine(points, currency, name) : html`<p class="quiet">${t("prices.history.one", { price: formatMoney(points[0]!.price, currency), date: formatDate(points[0]!.at) })}</p>`}
+      <details><summary>${t("prices.history.table")}</summary><table><tbody>${points.toReversed().map((x) => html`<tr><td>${formatStamp(x.at)}</td><td class="num">${formatMoney(x.price, currency)}</td><td>${state(x.state)}</td></tr>`)}</tbody></table></details>`, null, "history");
+  })}`;
+}
 
 export const pricesView: View = {
-  title: "Prices",
   render(params) {
     const product = params.get("product") ?? "";
     const only = params.get("only") ?? "";
+    const tab = params.get("tab") ?? "";
     const currency = displayCurrency();
-    const listed = products.filter((p) => offers.some((o) => o.product === p.id));
-    const rows = offers
-      .filter((o) => (!product || o.product === product) && (only !== "open" || o.state === "preorder" || o.state === "in_stock"))
-      .map((o) => toLead(o))
-      .toSorted((a, b) => rank(a) - rank(b) || (a.perBox ?? a.converted ?? 0) - (b.perBox ?? b.converted ?? 0));
-    const table = rates();
+    const rows = offers.filter((o) => (!product || o.product === product) && (only !== "open" || isOpen(o))).map((o) => toLead(o)).toSorted(byPrice);
+    const boxes = rows.map((l) => l.perBox).filter((x) => x !== null);
+    const [low, middle, high] = [boxes[0], boxes[Math.floor((boxes.length - 1) / 2)], boxes.at(-1)];
+    const missing = [...new Set(rows.flatMap((l) => (l.offer.price && landedUnit(l.offer.price)?.missing) || []))];
+    const now = rates();
+    const figure = (label: string, value: number, sub: string | null) => html`<div class="stat"><span>${label}</span><strong>${formatAbout(value, currency)}</strong><small>${sub}</small></div>`;
+    const above = (value: number) => (value > low! ? t("prices.spread", { n: Math.round((value / low! - 1) * 100) }) : null);
+    const view = (value: string, text: string) => ({ text, hash: link("prices", params, { tab: value }), on: tab === value });
     return html`
-      ${header("Prices", "What each shop asked when it was checked. Shipping, fees and import tax come on top; the calculator adds them.")}
+      ${header(t("nav.prices"), t("prices.lead"))}
+      ${tabs(t("prices.tabs"), [view("", t("prices.tab.all")), view("countries", t("prices.tab.countries")), view("editions", t("prices.tab.editions")), view("history", t("prices.tab.history"))])}
       <form class="filters" data-filters>
-        <label>Product <select name="product">${options([["", "All"], ...listed.map((p): [string, string] => [p.id, `${p.code ?? p.name} (${p.language === "en" ? "English" : "Japanese"})`])], product)}</select></label>
-        <label>Show <select name="only">${options([["", "All listings"], ["open", "Open now"]], only)}</select></label>
-        <output>${rows.length} ${rows.length === 1 ? "listing" : "listings"}</output>
+        <input type="hidden" name="tab" value="${tab}" />
+        ${tab !== "editions" && select(t("filter.product"), "product", [["", t("filter.all")], ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
+        ${tab !== "history" && select(t("filter.show"), "only", [["", t("prices.only.all")], ["open", t("prices.only.open")]], params)}
+        <output>${tab !== "history" && tn("prices.count", rows.length)}</output>
       </form>
-      ${rows.length
-        ? html`<div class="table-wrap" tabindex="0" role="region" aria-label="Price comparison">
-            <table>
-              <thead>
-                <tr><th>Product</th><th>Shop</th><th>Status</th><th class="num">Asking price</th><th class="num">Per box in ${currency}</th><th>Checked</th><th><span class="sr">Calculator</span></th></tr>
-              </thead>
-              <tbody>
-                ${rows.map(
-                  ({ offer: o, product: p, supplier: s, perBox }) => html`<tr>
-                    <td><a href="${href(o.url)}" target="_blank" rel="noopener noreferrer">${p.code ?? p.name} ${kindName(o.unit).toLowerCase()}</a> ${language(p.language)}${o.note && html`<p class="note">${o.note}</p>`}</td>
-                    <td>${flag(s.country)} <a href="#/suppliers?id=${s.id}">${s.name}</a><small class="block">${countryName(s.country)}</small></td>
-                    <td>${state(o.state)}${o.quantity !== null && html`<small class="block">${o.quantity} listed</small>`}${o.max_per_customer !== null && html`<small class="block">max ${o.max_per_customer} each</small>`}</td>
-                    <td class="num" data-label="Asking price">${o.price ? formatPrice(o.price) : html`<span class="muted">Not shown</span>`}</td>
-                    <td class="num" data-label="Per box">${perBox !== null ? formatMoney(perBox, currency) : o.price && isBoxed(o.unit) && html`<span class="muted">No rate</span>`}</td>
-                    <td class="checked">${formatStamp(o.checked_at)}</td>
-                    <td>${o.price && html`<a class="button" href="#/calculator?add=${offers.indexOf(o)}">Calculate</a>`}</td>
-                  </tr>`,
-                )}
-              </tbody>
-            </table>
-          </div>`
-        : html`<p class="empty">No listing matches. Clear a filter to see more.</p>`}
-      <p class="fine">${table?.date ? html`Exchange rates from ${table.source}, dated ${table.date}.` : html`Exchange rates are not loaded. You can <a href="#/calculator">enter your own</a>.`}</p>
+      ${tab === "history"
+        ? history(product)
+        : tab === "countries"
+          ? countries(rows)
+          : tab === "editions"
+            ? html`<p class="muted">${t("prices.editions.lead")}</p><div class="split even">${(["en", "ja"] as Language[]).map((code) => {
+                const mine = rows.filter((l) => l.product.language === code);
+                return section(t(`edition.${code}`), mine.some((l) => l.perBox !== null) ? chart(mine, t(`edition.${code}`)) : html`<p class="quiet">${t("prices.editions.none", { language: languageName(code) })}</p>`);
+              })}</div>`
+            : !rows.length
+              ? empty(t("hunter.none"), { text: t("do.clear.filters"), hash: "#/prices" })
+              : html`${low !== undefined && html`<div class="stats">${figure(t("prices.low"), low, rows[0]!.supplier.name)}${figure(t("prices.middle"), middle!, above(middle!))}${figure(t("prices.high"), high!, above(high!))}</div>
+                  ${section(t("prices.chart", { currency }), chart(rows, t("prices.chart", { currency })))}`}
+                ${table(rows)}
+                <p class="fine">${missing.length ? t("prices.landed.help", { missing: list(missing.map((m) => t(`cost.${m}`))) }) : t("prices.landed.full")}</p>`}
+      <p class="fine">${now?.date ? t("prices.rates", { source: now.source, date: formatDate(now.date) }) : html`<a href="#/calculator">${t("prices.rates.none")}</a>`}</p>
     `;
   },
 };
