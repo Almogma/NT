@@ -35,3 +35,16 @@ test("a young record is not called a trend", async ({ page }) => {
   await expect(page.locator(".insight").filter({ hasText: "New finds each day" }).locator(".insight-say")).toContainText("new offers");
   await expect(page.locator(".insight").filter({ hasText: "What was checked" })).toContainText("of");
 });
+
+test("a slow file still reaches a page that was drawn again meanwhile", async ({ page }) => {
+  await agents(page);
+  let send = () => {};
+  const held = new Promise<void>((resolve) => (send = resolve));
+  await page.context().route("https://raw.githubusercontent.com/**/freshness.json", async (route) => { await held; await route.fallback(); });
+  await page.goto("#/analytics?view=moves");
+  await expect(page.locator(".insight").filter({ hasText: "New finds each day" })).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new HashChangeEvent("hashchange")));
+  await page.waitForTimeout(200);
+  send();
+  await expect(page.locator(".insight").filter({ hasText: "What was checked" })).toBeVisible();
+});
