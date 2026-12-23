@@ -1554,8 +1554,8 @@
     "website": "https://nosolomerch.com/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
-    "accepts_paypal": null,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -1589,34 +1589,23 @@
       },
       {
         "url": "https://nosolomerch.com/",
-        "checked_at": "2026-12-23T17:43:00Z",
-        "kind": "retailer_page",
-        "text": "Free shipping over €100. The site lists no destination countries.",
-        "text_he": "משלוח חינם בהזמנה מעל 100 אירו. האתר לא מפרט מדינות יעד.",
-        "quote": null
-      },
-      {
-        "url": "https://nosolomerch.com/",
         "checked_at": "2026-12-23T20:01:29Z",
         "kind": "retailer_page",
         "text": "The cookie notice names La Jaca Moda, without saying it is the legal entity.",
         "text_he": "בהודעת העוגיות מופיע השם La Jaca Moda, בלי לציין שזו הישות המשפטית.",
         "quote": "La Jaca Moda usa cookies"
-      }
-    ],
-    "risks": [
+      },
       {
-        "url": "https://nosolomerch.com/",
-        "checked_at": "2026-12-23T17:43:00Z",
+        "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+        "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
-        "text": "No legal company name or address found on the product page or home page.",
-        "text_he": "בעמוד המוצר ובדף הבית לא נמצאו שם חברה משפטי או כתובת.",
-        "quote": null,
-        "rule": "no_legal_identity",
-        "severity": 2
+        "text": "The terms name a registered owner with a tax number and an address in Blanes, Girona.",
+        "text_he": "בתנאים מופיעים בעלים רשום, מספר מס וכתובת ב-Blanes, Girona.",
+        "quote": null
       }
     ],
-    "city": null,
+    "risks": [],
+    "city": "Blanes",
     "bandai_games": [],
     "naruto_languages": [
       "en"
@@ -1629,24 +1618,70 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
-      "carriers": [],
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The terms say it ships only within Spain, so not to Israel.",
+          "text_he": "לפי התנאים היא שולחת רק בתוך ספרד, כלומר לא לישראל.",
+          "quote": "Los envíos se realizarán únicamente a territorio español"
+        }
+      ],
+      "carriers": [
+        "UPS"
+      ],
       "cost": {
-        "url": "https://nosolomerch.com/",
-        "checked_at": "2026-12-23T17:43:00Z",
+        "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+        "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
-        "text": "Free shipping over €100. The site lists no destination countries.",
-        "text_he": "משלוח חינם בהזמנה מעל 100 אירו. האתר לא מפרט מדינות יעד.",
+        "text": "€5 within Spain, free from €99.",
+        "text_he": "5 אירו בתוך ספרד, חינם מ-99 אירו.",
         "quote": null
       },
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer appears among the payment methods.",
+          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
@@ -1659,7 +1694,7 @@
       }
     ],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-23T20:01:29Z"
+    "verified_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "tcghaven",
@@ -2423,10 +2458,27 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.jumanjigames.it/page/shipping-policy",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy describes only delivery within Italy and does not mention Israel.",
+          "text_he": "מדיניות המשלוחים מתארת רק משלוח בתוך איטליה ולא מזכירה את ישראל.",
+          "quote": null
+        }
+      ],
       "carriers": [],
-      "cost": null,
+      "cost": {
+        "url": "https://www.jumanjigames.it/page/shipping-policy",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "€5 within Italy, free from €30.",
+        "text_he": "5 אירו בתוך איטליה, חינם מ-30 אירו.",
+        "quote": null
+      },
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -2469,7 +2521,7 @@
       }
     ],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-23T19:21:40Z"
+    "verified_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "oupi",
@@ -2480,8 +2532,8 @@
     "website": "https://oupi.eu/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
-    "accepts_paypal": null,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [],
@@ -2500,6 +2552,14 @@
         "kind": "retailer_page",
         "text": "88 rue du commerce, 74700 Sallanches, France.",
         "text_he": "88 rue du commerce, 74700 Sallanches, צרפת.",
+        "quote": null
+      },
+      {
+        "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Registered in Annecy, number 878983766, VAT number FR05878983766.",
+        "text_he": "רשומה ב-Annecy, מספר 878983766, מספר מע\"מ FR05878983766.",
         "quote": null
       }
     ],
@@ -2526,27 +2586,81 @@
       {
         "kind": "products",
         "url": "https://oupi.eu/en/566-naruto-card-game"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://oupi.eu/en/content/1-shipping-and-returns"
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page lists Israel among its destinations.",
+          "text_he": "דף המשלוחים מציין את ישראל בין היעדים.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": {
-        "url": "https://oupi.eu/en/566-naruto-card-game",
-        "checked_at": "2026-12-23T20:01:29Z",
+        "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+        "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
-        "text": "Free tracked delivery on orders over €60; destinations not listed.",
-        "text_he": "משלוח חינם עם מעקב בהזמנה מעל 60 אירו; היעדים לא מפורטים.",
-        "quote": "Free tracking delivery for orders over 60 €."
+        "text": "To Israel: €35 for orders under €90, €42 up to €150, €54 up to €250, and up to €742 above €7,000.",
+        "text_he": "לישראל: 35 אירו להזמנה עד 90 אירו, 42 עד 150, 54 עד 250, ועד 742 אירו בהזמנה מעל 7,000.",
+        "quote": null
+      },
+      "israel_rate": {
+        "price": {
+          "amount": 42.0,
+          "currency": "EUR"
+        },
+        "source": {
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
       },
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": {
+        "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Delivery to Israel is tracked.",
+        "text_he": "המשלוח לישראל כולל מעקב.",
+        "quote": null
+      }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://oupi.eu/en/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://oupi.eu/en/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://oupi.eu/en/566-naruto-card-game",
@@ -2556,10 +2670,37 @@
         "text_he": "מוצע קייס אטום של 12 קופסאות. בחנות מציינים שהמפיץ עדיין לא אישר הקצאות.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is held only after full payment, in order of purchase. An item that cannot be supplied is refunded.",
+        "text_he": "הזמנה מוקדמת נשמרת רק אחרי תשלום מלא, לפי סדר הרכישה. פריט שלא ניתן לספק מוחזר.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Returns are accepted within 30 days, and refunds are paid within 14 days.",
+        "text_he": "החזרות מתקבלות תוך 30 יום, וההחזר משולם תוך 14 יום.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "These terms cover private buyers only, not businesses.",
+        "text_he": "התנאים האלה חלים רק על קונים פרטיים, לא על עסקים.",
+        "quote": null,
+        "topic": "wholesale_account"
       }
     ],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-23T20:01:29Z"
+    "verified_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "fantasiacards",
@@ -4148,10 +4289,20 @@
     "sells_cases": null,
     "links": [],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.hobbydigi.com/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The region menu has only Hong Kong and Macau. Israel is not mentioned.",
+          "text_he": "בתפריט האזורים יש רק את הונג קונג ומקאו. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -4161,7 +4312,7 @@
     "payments": [],
     "terms": [],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-23T17:43:00Z"
+    "verified_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "kira-cards",
@@ -9336,7 +9487,7 @@
     "website": "https://www.queenscards.com/",
     "status": "needs_verification",
     "naruto_listed": false,
-    "ships_to_israel": null,
+    "ships_to_israel": true,
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -9384,6 +9535,14 @@
         "text": "Lists addresses in Hod HaSharon and Jerusalem.",
         "text_he": "מופיעות כתובות בהוד השרון ובירושלים.",
         "quote": "המכבים 8 הוד השרון"
+      },
+      {
+        "url": "https://www.queenscards.com/page/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Operated by Mystica Export Ltd, company number 515900851.",
+        "text_he": "מופעלת על ידי חברת מיסטיקה ייצוא בע\"מ, ח\"פ 515900851.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -9401,11 +9560,28 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.queenscards.com/page/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "An Israeli shop. Its terms say it ships only to addresses in Israel.",
+          "text_he": "חנות ישראלית. לפי התקנון היא שולחת רק לכתובות בישראל.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
-      "delivery_time": null,
+      "israel_rate": null,
+      "delivery_time": {
+        "url": "https://www.queenscards.com/page/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Up to 7 business days.",
+        "text_he": "עד 7 ימי עסקים.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -9435,9 +9611,19 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.queenscards.com/page/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled within 14 days of receipt.",
+        "text_he": "אפשר לבטל עסקה תוך 14 יום מקבלת המוצר.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-23T19:00:00Z",
-    "verified_at": "2026-12-23T19:00:00Z"
+    "verified_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "mister-helium",
@@ -10571,12 +10757,27 @@
       "en"
     ],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://masterpacks.pt/pt/envios"
+      }
+    ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://masterpacks.pt/pt/envios",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page names Portugal, Spain and other European destinations, but not Israel.",
+          "text_he": "דף המשלוחים מזכיר את פורטוגל, ספרד ויעדים נוספים באירופה, אבל לא את ישראל.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -10596,7 +10797,7 @@
       }
     ],
     "discovered_at": "2026-12-23T20:59:00Z",
-    "verified_at": "2026-12-23T20:59:00Z"
+    "verified_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "stalozaidimai",
@@ -10607,7 +10808,7 @@
     "website": "https://www.stalozaidimai.eu/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -10656,12 +10857,27 @@
       "en"
     ],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.stalozaidimai.eu/en/delivery"
+      }
+    ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.stalozaidimai.eu/en/delivery",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The delivery page lists 25 European countries and no others, so not Israel.",
+          "text_he": "דף המשלוחים מפרט 25 מדינות באירופה בלבד, בלי ישראל.",
+          "quote": "We do not ship to other countries."
+        }
+      ],
       "carriers": [],
       "cost": null,
+      "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -10693,7 +10909,7 @@
       }
     ],
     "discovered_at": "2026-12-23T20:59:00Z",
-    "verified_at": "2026-12-23T12:23:00Z"
+    "verified_at": "2026-12-23T22:26:00Z"
   },
   {
     "id": "brints",
@@ -12944,5 +13160,1544 @@
     "terms": [],
     "discovered_at": "2026-12-23T02:57:00Z",
     "verified_at": "2026-12-23T21:12:00Z"
+  },
+  {
+    "id": "up-next-hk",
+    "name": "Up Next",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://zh.up-next.com.hk/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@up-next.com.hk",
+        "source": {
+          "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "whatsapp",
+        "value": "+852 6019 8315",
+        "source": {
+          "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 booster at HK$408, sold out. The page does not state the edition or say plainly that the price is for a box.",
+        "text_he": "מציגה את NT-01 ב-HK$408, אזל. הדף לא מציין מהדורה ולא אומר במפורש שהמחיר הוא לקופסה.",
+        "quote": "售罄"
+      },
+      {
+        "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Says a box holds 24 packs and a case holds 12 boxes. A case needs an extra shipping option at checkout.",
+        "text_he": "מציינת שקופסה מכילה 24 חבילות וקרטון 12 קופסאות. לקרטון צריך להוסיף אפשרות משלוח בקופה.",
+        "quote": null
+      },
+      {
+        "url": "https://zh.up-next.com.hk/pages/terms-conditions",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "May refuse orders that look like they come from resellers.",
+        "text_he": "עשויה לסרב להזמנות שנראות כמו הזמנות של משווקים.",
+        "quote": null
+      }
+    ],
+    "risks": [
+      {
+        "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders cannot be cancelled or refunded, unless the shop cannot supply them.",
+        "text_he": "אי אפשר לבטל הזמנה מוקדמת או לקבל עליה החזר, אלא אם החנות לא מצליחה לספק.",
+        "quote": null,
+        "rule": "one_sided_cancellation",
+        "severity": 3
+      }
+    ],
+    "city": "Hong Kong",
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/UpNextHK"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/upnexthk"
+      },
+      {
+        "kind": "x",
+        "url": "https://twitter.com/UP_NEXT_HK"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://zh.up-next.com.hk/pages/delivery-shipping"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://zh.up-next.com.hk/pages/return-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://zh.up-next.com.hk/meta.json",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        },
+        {
+          "url": "https://zh.up-next.com.hk/pages/delivery-shipping",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The delivery page has an international rate but does not name Israel.",
+          "text_he": "בדף המשלוחים יש תעריף בינלאומי, אבל ישראל לא מוזכרת בו.",
+          "quote": "國際運輸送貨"
+        }
+      ],
+      "carriers": [
+        "UPS",
+        "DHL",
+        "SF Express",
+        "FedEx"
+      ],
+      "cost": {
+        "url": "https://zh.up-next.com.hk/pages/delivery-shipping",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "International delivery costs HK$500, or HK$1,000 for large or heavy items such as a case.",
+        "text_he": "משלוח בינלאומי עולה HK$500, או HK$1,000 לפריט גדול או כבד כמו קרטון.",
+        "quote": "國際運輸送貨 (大件、過重產品)"
+      },
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": {
+        "url": "https://zh.up-next.com.hk/pages/delivery-shipping",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "The couriers it uses include tracking.",
+        "text_he": "השליחים שהיא עובדת איתם כוללים מעקב.",
+        "quote": null
+      }
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order takes a deposit and cannot be cancelled, changed or refunded once confirmed.",
+        "text_he": "הזמנה מוקדמת דורשת מקדמה, ואחרי אישור אי אפשר לבטל, לשנות או לקבל החזר.",
+        "quote": null,
+        "topic": "deposit"
+      },
+      {
+        "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "If supply falls short, the deposit is returned.",
+        "text_he": "אם האספקה לא מספיקה, המקדמה מוחזרת.",
+        "quote": null,
+        "topic": "allocation"
+      },
+      {
+        "url": "https://zh.up-next.com.hk/pages/return-policy",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Other cancellations may cost HK$100 or 5% of the order, whichever is higher. Returns are accepted within 7 days of delivery.",
+        "text_he": "ביטול הזמנה אחרת עשוי לעלות HK$100 או 5% מההזמנה, הגבוה מביניהם. החזרות מתקבלות עד 7 ימים מהמסירה.",
+        "quote": "an admin charge (100HKD or 5% of the total of the order, whichever is higher) may apply",
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "acardtcg",
+    "name": "ACardTCG",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.acardtcg.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "acard.tcgoffical@gmail.com",
+        "source": {
+          "url": "https://www.acardtcg.com/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "whatsapp",
+        "value": "+852 9493 9343",
+        "source": {
+          "url": "https://www.acardtcg.com/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Takes NT-01 pre-orders: HK$500 a box, HK$5,640 a case of 12. Supply is not guaranteed.",
+        "text_he": "מקבלת הזמנות מוקדמות ל-NT-01: ‏HK$500 לקופסה, HK$5,640 לקרטון של 12. האספקה לא מובטחת.",
+        "quote": "不保單"
+      },
+      {
+        "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Takes ST-01 pre-orders: HK$100 a deck, HK$4,800 a case of 48.",
+        "text_he": "מקבלת הזמנות מוקדמות ל-ST-01: ‏HK$100 לחפיסה, HK$4,800 לקרטון של 48.",
+        "quote": null
+      },
+      {
+        "url": "https://www.acardtcg.com/",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Address: Room 06, 19/F, 10 Ng Fong Street, San Po Kong.",
+        "text_he": "כתובת: 香港新蒲崗五芳街10號新寶中心19樓06室.",
+        "quote": "香港新蒲崗五芳街10號新寶中心19樓06室"
+      }
+    ],
+    "risks": [
+      {
+        "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Takes a deposit about six months before release, without a guarantee of supply.",
+        "text_he": "גובה מקדמה כחצי שנה לפני ההשקה, בלי להבטיח אספקה.",
+        "quote": "不保單",
+        "rule": "long_lockup",
+        "severity": 2
+      }
+    ],
+    "city": "San Po Kong",
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "digimon",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/Acardtcg"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/acardtcg"
+      },
+      {
+        "kind": "youtube",
+        "url": "https://www.youtube.com/@acardtcg"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.acardtcg.com/about/delivery-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.acardtcg.com/about/policy"
+      },
+      {
+        "kind": "products",
+        "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.acardtcg.com/about/delivery-policy",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Charges overseas orders by its own rates and names no countries.",
+          "text_he": "מחייבת הזמנות מחו\"ל לפי תעריף שלה ולא מפרטת מדינות.",
+          "quote": "海外訂單均以本公司標準計算運費"
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.acardtcg.com/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.acardtcg.com/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "NT-01 deposit: HK$200 a box or HK$2,000 a case. The balance is due one week before release.",
+        "text_he": "מקדמה ל-NT-01: ‏HK$200 לקופסה או HK$2,000 לקרטון. היתרה משולמת שבוע לפני ההשקה.",
+        "quote": "發售前一星期收款",
+        "topic": "deposit"
+      },
+      {
+        "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "If an order cannot be filled, it is refunded less payment fees. Orders are filled in the order they were placed.",
+        "text_he": "הזמנה שלא ניתן לספק מוחזרת בניכוי עמלות התשלום. ההזמנות מסופקות לפי הסדר שבו התקבלו.",
+        "quote": null,
+        "topic": "allocation"
+      },
+      {
+        "url": "https://www.acardtcg.com/about/policy",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "No returns or exchanges.",
+        "text_he": "אין החזרות או החלפות.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "pochacards",
+    "name": "PochaCards",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.pochacards.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "whatsapp",
+        "value": "+852 7072 0499",
+        "source": {
+          "url": "https://www.pochacards.com/shop?category=naruto",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.pochacards.com/shop?category=naruto",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the Japanese NT-01 at HK$400 a box and the three starter decks at HK$85 each, until 26 December, 20:00 Hong Kong time.",
+        "text_he": "מקבלת הזמנות מוקדמות ל-NT-01 ביפנית ב-HK$400 לקופסה ולשלוש חפיסות הפתיחה ב-HK$85 כל אחת, עד 26 בדצמבר, 20:00 שעון הונג קונג.",
+        "quote": null
+      },
+      {
+        "url": "https://www.pochacards.com/shop?category=naruto",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Address: Shop 6A, 6/F, 29 Granville Road, Tsim Sha Tsui.",
+        "text_he": "כתובת: 加連威老道29號信基商業中心6樓A室, Tsim Sha Tsui.",
+        "quote": "加連威老道29號信基商業中心6樓A室"
+      }
+    ],
+    "risks": [],
+    "city": "Hong Kong",
+    "bandai_games": [],
+    "naruto_languages": [
+      "ja"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.pochacards.com/shop?category=naruto"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.pochacards.com/shop?category=naruto",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The page does not mention delivery outside Hong Kong.",
+          "text_he": "הדף לא מזכיר משלוח אל מחוץ להונג קונג.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://www.pochacards.com/shop?category=naruto",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Online orders accept only FPS, a Hong Kong bank transfer system.",
+          "text_he": "באתר אפשר לשלם רק ב-FPS, מערכת העברות בנקאיות של הונג קונג.",
+          "quote": "轉數快"
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.pochacards.com/shop?category=naruto",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "NT-01 deposit: HK$150 a box. The balance is paid on arrival.",
+        "text_he": "מקדמה ל-NT-01: ‏HK$150 לקופסה. היתרה משולמת כשהמוצר מגיע.",
+        "quote": null,
+        "topic": "deposit"
+      }
+    ],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "dream-trading-card",
+    "name": "Dream Trading Card",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://dreamtradingcard.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "dreamtradingcard.dtchk@gmail.com",
+        "source": {
+          "url": "https://dreamtradingcard.com/pages/returns",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "whatsapp",
+        "value": "+852 5903 6811",
+        "source": {
+          "url": "https://dreamtradingcard.com/products/naruto-card-game-starter-deck-set-st01-st02-st03-preorder",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://dreamtradingcard.com/products/naruto-card-game-starter-deck-set-st01-st02-st03-preorder",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Lists a pre-order set of the three Japanese starter decks at HK$299, closing 24 December, 21:00 Hong Kong time. The page shows both stock and \"sold out\".",
+        "text_he": "מציגה הזמנה מוקדמת לסט של שלוש חפיסות הפתיחה ביפנית ב-HK$299, עד 24 בדצמבר, 21:00 שעון הונג קונג. הדף מציג גם מלאי וגם \"אזל\".",
+        "quote": null
+      },
+      {
+        "url": "https://dreamtradingcard.com/products/naruto-card-game-starter-deck-set-st01-st02-st03-preorder",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Has shops in Kwun Tong, Wan Chai and Kwai Fong.",
+        "text_he": "יש לה חנויות ב-Kwun Tong, ‏Wan Chai ו-Kwai Fong.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Hong Kong",
+    "bandai_games": [],
+    "naruto_languages": [
+      "ja"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/dream_trading_card"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/DreamTradingCard"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://dreamtradingcard.com/pages/shipping"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://dreamtradingcard.com/pages/returns"
+      },
+      {
+        "kind": "products",
+        "url": "https://dreamtradingcard.com/products/naruto-card-game-starter-deck-set-st01-st02-st03-preorder"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://dreamtradingcard.com/meta.json",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout list of 15 countries.",
+          "text_he": "ישראל לא מופיעה ברשימת 15 המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "FedEx",
+        "UPS",
+        "SF Express"
+      ],
+      "cost": {
+        "url": "https://dreamtradingcard.com/pages/shipping",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Calculated at checkout by destination and weight.",
+        "text_he": "מחושב בקופה לפי היעד והמשקל.",
+        "quote": null
+      },
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://dreamtradingcard.com/pages/shipping",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://dreamtradingcard.com/pages/shipping",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://dreamtradingcard.com/pages/shipping",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://dreamtradingcard.com/products/naruto-card-game-starter-deck-set-st01-st02-st03-preorder",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Supply is not guaranteed. If the shop gets fewer units, orders are filled from what arrives.",
+        "text_he": "האספקה לא מובטחת. אם החנות תקבל פחות יחידות, ההזמנות יסופקו לפי מה שיגיע.",
+        "quote": "Allocation not guaranteed",
+        "topic": "allocation"
+      },
+      {
+        "url": "https://dreamtradingcard.com/pages/returns",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are not refunded, except for wrong, missing or damaged items.",
+        "text_he": "אין החזר על הזמנה מוקדמת, חוץ מפריט שגוי, חסר או פגום.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "shumiya",
+    "name": "Shumiya",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://shumiya.com.hk/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@shumiya.com.hk",
+        "source": {
+          "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "whatsapp",
+        "value": "+852 6343 9465",
+        "source": {
+          "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the Japanese NT-01 box at HK$480, one per customer, until 27 December, 12:00.",
+        "text_he": "מקבלת הזמנות מוקדמות לקופסת NT-01 ביפנית ב-HK$480, אחת ללקוח, עד 27 בדצמבר, 12:00.",
+        "quote": null
+      },
+      {
+        "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Pickup address: Shop UG25, 8 Hoi Yat Road, Hung Hom.",
+        "text_he": "כתובת לאיסוף: 紅磡海逸道8號海逸坊UG25號舖.",
+        "quote": "紅磡海逸道8號海逸坊UG25號舖"
+      }
+    ],
+    "risks": [],
+    "city": "Hong Kong",
+    "bandai_games": [],
+    "naruto_languages": [
+      "ja"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://shumiya.com.hk/pages/shipping"
+      },
+      {
+        "kind": "products",
+        "url": "https://shumiya.com.hk/collections/ip-naruto"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://shumiya.com.hk/pages/shipping",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page says it delivers only within Hong Kong, so not to Israel, although Israel is in the checkout list.",
+          "text_he": "דף המשלוחים אומר שהיא שולחת רק בתוך הונג קונג, כלומר לא לישראל, אף שישראל מופיעה ברשימת הקופה.",
+          "quote": "只提供本地送貨服務，不設海外運送"
+        },
+        {
+          "url": "https://shumiya.com.hk/meta.json",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "SF Express"
+      ],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "A full refund if the supplier does not deliver the item. A delay is not refunded.",
+        "text_he": "החזר מלא אם הספק לא מספק את המוצר. על עיכוב אין החזר.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "general-card-shop-hk",
+    "name": "General Card Shop",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.generalcardshop.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "generalyaua59@gmail.com",
+        "source": {
+          "url": "https://www.generalcardshop.com/",
+          "checked_at": "2026-12-23T03:07:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "whatsapp",
+        "value": "+852 9793 3930",
+        "source": {
+          "url": "https://www.generalcardshop.com/",
+          "checked_at": "2026-12-23T03:07:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.generalcardshop.com/",
+        "checked_at": "2026-12-23T03:07:00Z",
+        "kind": "retailer_page",
+        "text": "Sells cards since 1991 and has three shops in Hong Kong.",
+        "text_he": "מוכרת קלפים מאז 1991 ויש לה שלוש חנויות בהונג קונג.",
+        "quote": null
+      },
+      {
+        "url": "https://www.generalcardshop.com/pages/wholesale-partners",
+        "checked_at": "2026-12-23T03:07:00Z",
+        "kind": "retailer_page",
+        "text": "Has a page for wholesale partners.",
+        "text_he": "יש לה דף לשותפים סיטונאיים.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Hong Kong",
+    "bandai_games": [
+      "one_piece",
+      "union_arena",
+      "digimon",
+      "dragon_ball",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "wholesale",
+        "url": "https://www.generalcardshop.com/pages/wholesale-partners"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/generalcardshop/"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.generalcardshop.com/",
+          "checked_at": "2026-12-23T03:07:00Z",
+          "kind": "retailer_page",
+          "text": "Charges overseas orders by standard rates and names no countries.",
+          "text_he": "מחייבת הזמנות מחו\"ל לפי תעריף רגיל ולא מפרטת מדינות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "battle-city-tw",
+    "name": "Battle City",
+    "country": "TW",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.battlecity.com.tw/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "a93118454@gmail.com",
+        "source": {
+          "url": "https://www.battlecity.com.tw/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+886 2 2823 1562",
+        "source": {
+          "url": "https://www.battlecity.com.tw/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.battlecity.com.tw/",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Sells One Piece, Digimon, Gundam and Dragon Ball cards.",
+        "text_he": "מוכרת קלפים של One Piece, ‏Digimon, ‏Gundam ו-Dragon Ball.",
+        "quote": null
+      },
+      {
+        "url": "https://www.battlecity.com.tw/",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Its Naruto cards are a US collectible series with no publisher named, not the Bandai game.",
+        "text_he": "קלפי הנארוטו שלה הם סדרת אספנות אמריקאית בלי שם מוציא לאור, ולא המשחק של Bandai.",
+        "quote": "火影忍者 收藏卡 Series 美版"
+      },
+      {
+        "url": "https://www.battlecity.com.tw/",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Company: 盛嘉企業社, tax number 88212556.",
+        "text_he": "החברה: 盛嘉企業社, מספר מס 88212556.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Taipei",
+    "bandai_games": [
+      "one_piece",
+      "digimon",
+      "gundam",
+      "dragon_ball"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.battlecity.com.tw/ShoppingGuide/2"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.battlecity.com.tw/ShoppingGuide/2",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The delivery page describes only delivery within Taiwan.",
+          "text_he": "דף המשלוחים מתאר רק משלוח בתוך טאיוואן.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.battlecity.com.tw/ShoppingGuide/2",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://www.battlecity.com.tw/ShoppingGuide/2",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Cash on delivery is offered within Taiwan.",
+          "text_he": "אפשר לשלם במזומן בעת המסירה בתוך טאיוואן.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "cherry-collectables",
+    "name": "Cherry Collectables",
+    "country": "AU",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.cherrycollectables.com.au/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.cherrycollectables.com.au/collections/one-piece",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Has a One Piece collection.",
+        "text_he": "יש בה קטגוריה של One Piece.",
+        "quote": null
+      },
+      {
+        "url": "https://www.cherrycollectables.com.au/",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Address: 115 Batman Street, Melbourne.",
+        "text_he": "כתובת: 115 Batman Street, Melbourne.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Melbourne",
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "digimon"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.cherrycollectables.com.au/collections/one-piece"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.cherrycollectables.com.au/meta.json",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        },
+        {
+          "url": "https://www.cherrycollectables.com.au/policies/shipping-policy",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy page is empty.",
+          "text_he": "דף מדיניות המשלוחים ריק.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.cherrycollectables.com.au/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.cherrycollectables.com.au/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.cherrycollectables.com.au/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.cherrycollectables.com.au/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "ozzie-collectables",
+    "name": "Ozzie Collectables",
+    "country": "AU",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.ozziecollectables.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@ozziecollectables.com.au",
+        "source": {
+          "url": "https://www.ozziecollectables.com/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "(03) 8789 6906",
+        "source": {
+          "url": "https://www.ozziecollectables.com/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.ozziecollectables.com/",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Sells Japanese One Piece boxes. Listed a sealed OP-12 case at A$1,999.99, now sold out.",
+        "text_he": "מוכרת קופסאות One Piece ביפנית. הציגה קרטון אטום של OP-12 ב-A$1,999.99, אזל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.ozziecollectables.com/",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Address: 2A/50 Princes Highway, Eumemmerring.",
+        "text_he": "כתובת: 2A/50 Princes Highway, Eumemmerring.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Eumemmerring",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/ozziecollectables"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/ozziecollectables"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@ozzie.livebreaks"
+      },
+      {
+        "kind": "youtube",
+        "url": "https://www.youtube.com/c/OzzieCollectables"
+      },
+      {
+        "kind": "discord",
+        "url": "https://discord.gg/aR9tbEkr7r"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.ozziecollectables.com/meta.json",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.ozziecollectables.com/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.ozziecollectables.com/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "hypevault",
+    "name": "Hype Vault",
+    "country": "MY",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://hypevault.co/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "hello@hypevault.co",
+        "source": {
+          "url": "https://hypevault.co/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://hypevault.co/",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Sells One Piece cards. Company number LLP0016532-LGN.",
+        "text_he": "מוכרת קלפי One Piece. מספר חברה LLP0016532-LGN.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Kuala Lumpur",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/hypevault_co"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/hypevaultplt"
+      },
+      {
+        "kind": "x",
+        "url": "https://x.com/hypevaultco"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@hypevault"
+      },
+      {
+        "kind": "youtube",
+        "url": "https://www.youtube.com/@hypevault"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://hypevault.co/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://hypevault.co/pages/return-refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://hypevault.co/meta.json",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        },
+        {
+          "url": "https://hypevault.co/policies/shipping-policy",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy covers countries outside Asia but does not name Israel.",
+          "text_he": "מדיניות המשלוחים כוללת מדינות מחוץ לאסיה אבל לא מזכירה את ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Aramex",
+        "SF Express",
+        "UPS",
+        "FedEx",
+        "DHL",
+        "TNT"
+      ],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": {
+        "url": "https://hypevault.co/policies/shipping-policy",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "7 to 10 working days outside Asia.",
+        "text_he": "7 עד 10 ימי עסקים מחוץ לאסיה.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://hypevault.co/policies/shipping-policy",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays customs duties.",
+        "text_he": "הקונה משלם את המכס.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://hypevault.co/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "heavyarm-asia",
+    "name": "Heavyarm",
+    "country": "MY",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://heavyarm-asia.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "heavyarm8@gmail.com",
+        "source": {
+          "url": "https://heavyarm-asia.com/product-category/trading-cards/one-piece-card-game/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+60 3 5631 2489",
+        "source": {
+          "url": "https://heavyarm-asia.com/product-category/trading-cards/one-piece-card-game/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://heavyarm-asia.com/product-category/trading-cards/one-piece-card-game/",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Lists a Japanese OP-18 case at RM3,799 and a box at RM339.",
+        "text_he": "מציגה קרטון OP-18 ביפנית ב-RM3,799 וקופסה ב-RM339.",
+        "quote": null
+      },
+      {
+        "url": "https://heavyarm-asia.com/product-category/trading-cards/one-piece-card-game/",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Registered as Heavyarm U Garage Store, number 201103186200, since 2011.",
+        "text_he": "רשומה בשם Heavyarm U Garage Store, מספר 201103186200, מאז 2011.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": null,
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://heavyarm-asia.com/product-category/trading-cards/one-piece-card-game/"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "kitadex-id",
+    "name": "Kitadex",
+    "country": "ID",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://kitadex.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "business@kitadex.com",
+        "source": {
+          "url": "https://kitadex.com/",
+          "checked_at": "2026-12-23T22:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://kitadex.com/",
+        "checked_at": "2026-12-23T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "A card marketplace with One Piece, Digimon and Gundam cards.",
+        "text_he": "זירת מסחר בקלפים עם One Piece, ‏Digimon ו-Gundam.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Tangerang",
+    "bandai_games": [
+      "one_piece",
+      "digimon",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-23T22:26:00Z",
+    "verified_at": "2026-12-23T22:26:00Z"
   }
 ]

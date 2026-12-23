@@ -80,8 +80,35 @@
     "status": "verified",
     "official_url": "https://www.naruto-cardgame.com/jp/products/boosters/nt01.php",
     "contents": [],
-    "units": [],
-    "note": "No source found yet for packs per box or boxes per carton of the Japanese edition.",
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+            "checked_at": "2026-12-23T22:24:00Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+            "checked_at": "2026-12-23T22:24:00Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": "Box and case sizes come from Hong Kong shops. Bandai has not published them.",
     "sources": [
       {
         "url": "https://www.naruto-cardgame.com/jp/products/",
