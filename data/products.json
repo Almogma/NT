@@ -449,6 +449,56 @@
     ]
   },
   {
+    "id": "playmat-arriving-en",
+    "code": null,
+    "language": "en",
+    "kind": "accessory",
+    "name": "Official Playmat -Arriving in 2027-",
+    "name_ja": null,
+    "release_date": null,
+    "msrp": {
+      "amount": 35,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://www.naruto-cardgame.com/en/news/nycc-2026.php",
+    "contents": [],
+    "units": [],
+    "note": "Event merchandise, sold in limited quantities at conventions.",
+    "sources": [
+      {
+        "url": "https://www.naruto-cardgame.com/en/news/nycc-2026.php",
+        "checked_at": "2026-12-23T19:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "playmat-arriving-ja",
+    "code": null,
+    "language": "ja",
+    "kind": "accessory",
+    "name": "Official Playmat -Arriving in 2027-",
+    "name_ja": "オフィシャルプレイマット -Arriving in 2027-",
+    "release_date": null,
+    "msrp": {
+      "amount": 3850,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.naruto-cardgame.com/jp/news/jumpfesta-2027.php",
+    "contents": [],
+    "units": [],
+    "note": "Event merchandise, sold in limited quantities at conventions.",
+    "sources": [
+      {
+        "url": "https://www.naruto-cardgame.com/jp/news/jumpfesta-2027.php",
+        "checked_at": "2026-12-23T19:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
     "id": "dp-01-en",
     "code": "DP-01",
     "language": "en",

@@ -1,0 +1,517 @@
+/**
+ * Asking prices measured against Bandai's own suggested retail price (MSRP).
+ *
+ * Nothing here writes text for the screen: results are keys and numbers. A price Bandai has
+ * not published is never filled in. The backend twin is backend/ntintel/msrp.py, and both
+ * are tested against backend/tests/samples/premium_cases.json.
+ */
+import msrpJson from "../../data/msrp.json";
+import { productById, type Language, type Money, type Product, type Source, type Unit } from "./data";
+import { convert, rates, type Rates } from "./money";
+import { load, save } from "./store";
+
+/** Bandai's sites: /en for the Americas, Europe, Oceania and the Middle East, /jp, and the two for Asia. */
+export type Region = "global" | "japan" | "asia";
+
+export interface MsrpRecord {
+  product: string;
+  unit: string;
+  region: Region;
+  /** coming_soon: Bandai says a price will follow. not_shown: that site has no price line at all. */
+  state: "published" | "coming_soon" | "not_shown";
+  price: Money | null;
+  /** null when Bandai does not say. */
+  tax_included: boolean | null;
+  /** The price as printed on Bandai's page. */
+  quote: string | null;
+  announced_on: string | null;
+  /** When this price was first read on Bandai's page. */
+  seen_at: string | null;
+  source: Source;
+  /** Earlier prices, oldest first. */
+  history: { price: Money; tax_included: boolean | null; seen_at: string; replaced_at: string; url: string }[];
+}
+
+/** A price the scheduled monitoring read on Bandai's page. */
+export interface OfficialReading {
+  product: string;
+  region: Region;
+  /** null when the page does not say what the price buys. Such a price is not used. */
+  unit: string | null;
+  amount_minor: number;
+  currency: string;
+  tax_included: boolean | null;
+  url: string;
+  first_seen_at: string;
+  checked_at: string;
+}
+
+export const msrpRecords = msrpJson as MsrpRecord[];
+
+export const officialPrices = (product: string, records = msrpRecords): MsrpRecord[] =>
+  records.filter((r) => r.product === product);
+
+const PER_MAJOR: Record<string, number> = { JPY: 1, KRW: 1 };
+const fromMinor = (minor: number, currency: string): number => minor / (PER_MAJOR[currency] ?? 100);
+const round = (amount: number, currency: string): number => {
+  const per = PER_MAJOR[currency] ?? 100;
+  return Math.round(amount * per) / per;
+};
+
+/** Takes in newer prices from the monitoring. The price each one replaces moves to the history. */
+export function applyOfficialReadings(readings: OfficialReading[], records = msrpRecords): void {
+  for (const now of readings) {
+    if (!now.unit) continue;
+    const source: Source = { url: now.url, checked_at: now.checked_at, kind: "official_statement" };
+    const price = { amount: fromMinor(now.amount_minor, now.currency), currency: now.currency };
+    const same = (r: MsrpRecord) => r.product === now.product && r.region === now.region;
+    // The entry that said "coming soon" becomes the price, whatever unit it was filed under.
+    const record = records.find((r) => same(r) && r.unit === now.unit) ?? records.find((r) => same(r) && !r.price);
+    if (!record) {
+      records.push({
+        product: now.product, unit: now.unit, region: now.region, state: "published", price,
+        tax_included: now.tax_included, quote: null, announced_on: null, seen_at: now.first_seen_at, source, history: [],
+      });
+      continue;
+    }
+    if (Date.parse(now.checked_at) <= Date.parse(record.source.checked_at)) continue;
+    const old = record.price;
+    if (old && old.amount === price.amount && old.currency === price.currency && record.tax_included === now.tax_included) {
+      record.source = { ...record.source, checked_at: now.checked_at };
+      continue;
+    }
+    if (old && record.seen_at)
+      record.history.push({
+        price: old, tax_included: record.tax_included, seen_at: record.seen_at,
+        replaced_at: now.first_seen_at, url: record.source.url,
+      });
+    Object.assign(record, {
+      unit: now.unit, state: "published", price, tax_included: now.tax_included, quote: null,
+      seen_at: now.first_seen_at, source,
+    });
+  }
+}
+
+// ---------- Packaging ----------
+
+export interface Size {
+  /** How many of the product's smallest item the unit holds, such as packs in a case. */
+  count: number;
+  /** The packaging records the count rests on. Empty for the smallest item itself. */
+  packaging: Unit[];
+  /** False when a step in the chain is stated by one source only. */
+  confirmed: boolean;
+}
+
+/** null when nobody has published how the unit is packed. */
+export function sizeOf(unit: string, product: Product): Size | null {
+  const size: Size = { count: 1, packaging: [], confirmed: true };
+  for (let at = unit; at !== product.kind; ) {
+    const step = product.units.find((u) => u.kind === at);
+    if (!step || size.packaging.includes(step)) return null;
+    size.count *= step.quantity;
+    size.packaging.push(step);
+    size.confirmed &&= step.status !== "unverified";
+    at = step.contains;
+  }
+  return size;
+}
+
+export interface Equivalents {
+  per_pack: Money | null;
+  per_box: Money | null;
+  per_case: Money | null;
+}
+
+/** What a price comes to for each size, in its own currency. Unconfirmed packaging gives null. */
+export function equivalents(product: Product, unit: string, price: Money): Equivalents {
+  const own = sizeOf(unit, product);
+  const each = (target: string): Money | null => {
+    if (target === unit) return price;
+    const size = sizeOf(target, product);
+    if (!own?.confirmed || !size?.confirmed) return null;
+    return { amount: round((price.amount * size.count) / own.count, price.currency), currency: price.currency };
+  };
+  return { per_pack: each("booster_pack"), per_box: each("booster_box"), per_case: each("booster_case") };
+}
+
+// ---------- The official reference ----------
+
+export interface Reference extends Money {
+  /** published: Bandai printed this price for this unit. calculated: worked out from the packaging. */
+  basis: "published" | "calculated";
+  unit: string;
+  region: Region;
+  tax_included: boolean | null;
+  /** What Bandai published, when the reference is calculated from it. */
+  published: { price: Money; unit: string };
+  sources: Source[];
+  packaging: Unit[];
+}
+
+/** Places Bandai serves from its Asia sites. Its events and distributor lists put the rest under /en. */
+const ASIA = new Set(["SG", "MY", "PH", "HK", "TW", "MO", "TH", "ID", "VN", "KR"]);
+export const regionOf = (country: string): Region => (country === "JP" ? "japan" : ASIA.has(country) ? "asia" : "global");
+export const homeRegion = (language: Language): Region => (language === "ja" ? "japan" : "global");
+
+interface Dated {
+  price: Money;
+  tax_included: boolean | null;
+}
+function inForce(record: MsrpRecord, at: string | null): Dated | null {
+  if (at === null) return record.price && { price: record.price, tax_included: record.tax_included };
+  const time = Date.parse(at);
+  const old = record.history.find((h) => Date.parse(h.seen_at) <= time && time < Date.parse(h.replaced_at));
+  if (old) return old;
+  const since = record.announced_on ?? record.seen_at;
+  return record.price && since && Date.parse(since) <= time ? { price: record.price, tax_included: record.tax_included } : null;
+}
+
+interface Lookup {
+  records?: MsrpRecord[];
+  /** The price in force at this time. Without it, the current one. */
+  at?: string | null;
+}
+
+/** The official price of a unit in one region, or null. Another region's price is never passed off as this one's. */
+export function reference(product: Product, unit: string, region = homeRegion(product.language), { records = msrpRecords, at = null }: Lookup = {}): Reference | null {
+  const priced = officialPrices(product.id, records)
+    .filter((r) => r.region === region)
+    .flatMap((record) => {
+      const dated = inForce(record, at);
+      return dated ? [{ record, ...dated }] : [];
+    });
+  const make = (from: (typeof priced)[number], amount: number, packaging: Unit[]): Reference => ({
+    amount,
+    currency: from.price.currency,
+    basis: from.record.unit === unit ? "published" : "calculated",
+    unit,
+    region,
+    tax_included: from.tax_included,
+    published: { price: from.price, unit: from.record.unit },
+    sources: [from.record.source],
+    packaging,
+  });
+  const exact = priced.find((p) => p.record.unit === unit);
+  if (exact) return make(exact, exact.price.amount, []);
+  const target = sizeOf(unit, product);
+  if (!target?.confirmed) return null;
+  for (const from of priced) {
+    const size = sizeOf(from.record.unit, product);
+    if (!size?.confirmed) continue;
+    const amount = round((from.price.amount * target.count) / size.count, from.price.currency);
+    return make(from, amount, [...new Set([...target.packaging, ...size.packaging])]);
+  }
+  return null;
+}
+
+// ---------- Bands ----------
+
+export const BAND_IDS = ["below", "at", "light", "medium", "high", "very_high", "extreme"] as const;
+export type Band = (typeof BAND_IDS)[number] | "unavailable";
+
+export interface Bands {
+  /** Within this many percent of MSRP, either way, counts as "at MSRP". It absorbs rounding. */
+  at: number;
+  /** Upper edges of light, medium, high and very_high, in percent above MSRP. An edge belongs to the lower band. */
+  edges: [number, number, number, number];
+}
+export const BANDS: Bands = { at: 0.5, edges: [25, 50, 100, 200] };
+
+export const validBands = ({ at, edges }: Bands): boolean =>
+  Number.isFinite(at) && at >= 0 && edges.length === 4 && edges.every((edge, i) => Number.isFinite(edge) && edge > (edges[i - 1] ?? at));
+
+/** The owner's own edges, or the defaults when none are saved or the saved ones make no sense. */
+export function bands(): Bands {
+  const saved = load<Bands>("msrpBands", BANDS);
+  try {
+    return validBands(saved) ? saved : BANDS;
+  } catch {
+    return BANDS;
+  }
+}
+export const saveBands = (next: Bands): boolean => validBands(next) && save("msrpBands", next);
+
+export function classify(percent: number | null, { at, edges } = bands()): Band {
+  if (percent === null) return "unavailable";
+  if (percent < -at) return "below";
+  if (percent <= at) return "at";
+  const index = edges.findIndex((edge) => percent <= edge);
+  return BAND_IDS[index < 0 ? 6 : index + 2]!;
+}
+
+// ---------- The premium ----------
+
+/** A listing, a post or a quote. A deposit is not a price: leave price null when only a deposit is known. */
+export interface OfferLike {
+  product: string;
+  unit: string | null;
+  price: Money | null;
+  /** Where the seller is, which picks the region. */
+  country: string | null;
+  /** Whether the seller's price includes sales tax. Leave out when the page does not say. */
+  tax_included?: boolean | null;
+}
+
+export type Reason =
+  | "no_price"
+  | "unknown_product"
+  | "unknown_unit"
+  | "msrp_unpublished"
+  | "packaging_unconfirmed"
+  | "other_region_only"
+  | "no_rate";
+
+export interface Premium {
+  band: Exclude<Band, "unavailable">;
+  percent: number;
+  multiplier: number;
+  /** Seller's price less MSRP. */
+  difference: { offer: Money; msrp: Money };
+  /** The MSRP this was measured against, in the seller's currency. An estimate when the currencies differ. */
+  msrp: Money;
+  reference: Reference;
+  /** The reference is not the official price where the seller is. null when the seller's country is unknown. */
+  cross_region: boolean | null;
+  /** One price has sales tax in it and the other does not. null when either page does not say. */
+  tax_mismatch: boolean | null;
+  /** Japan's sales tax was taken off the MSRP to match a seller who quotes without tax. */
+  tax_adjusted: boolean;
+  /** Date of the exchange rate, or null when none was needed. */
+  rate_date: string | null;
+}
+export interface NoPremium {
+  band: "unavailable";
+  reason: Reason;
+}
+
+export interface Options extends Lookup {
+  rates?: Rates | null;
+  bands?: Bands;
+  /** Measure against another region's price when the seller's own region has none. */
+  crossRegion?: boolean;
+}
+
+/** Japan's standard consumption tax, which Bandai's yen prices state they include. */
+const JAPAN_TAX = 10;
+const no = (reason: Reason): NoPremium => ({ band: "unavailable", reason });
+/** Settles floating point, so that exactly 25% stays 25%. */
+const tidy = (value: number): number => Math.round(value * 1e4) / 1e4;
+
+export function premium(offer: OfferLike, options: Options = {}): Premium | NoPremium {
+  const { crossRegion = true } = options;
+  const table = options.rates === undefined ? rates() : options.rates;
+  const product = productById.get(offer.product);
+  if (!offer.price) return no("no_price");
+  if (!product) return no("unknown_product");
+  if (!offer.unit) return no("unknown_unit");
+  const unit = offer.unit;
+
+  // A Japanese edition has one official price wherever it is sold: Japan's.
+  const home = homeRegion(product.language);
+  const local = offer.country ? regionOf(offer.country) : null;
+  const first = product.language === "ja" ? home : (local ?? home);
+  const others = (["global", "asia", "japan"] as const).filter((r) => r !== first);
+  let found = reference(product, unit, first, options);
+  if (!found) {
+    const elsewhere = others.map((r) => reference(product, unit, r, options)).find((r) => r !== null) ?? null;
+    if (!elsewhere) {
+      const anyPrice = officialPrices(product.id, options.records).some((r) => inForce(r, options.at ?? null));
+      return no(anyPrice ? "packaging_unconfirmed" : "msrp_unpublished");
+    }
+    if (!crossRegion) return no("other_region_only");
+    found = elsewhere;
+  }
+
+  const adjust = offer.tax_included === false && found.tax_included === true && found.region === "japan";
+  const official: Money = {
+    amount: adjust ? round(found.amount / (1 + JAPAN_TAX / 100), found.currency) : found.amount,
+    currency: found.currency,
+  };
+  const msrp = convert(official, offer.price.currency, table);
+  const asked = convert(offer.price, official.currency, table);
+  if (msrp === null || asked === null) return no("no_rate");
+  const multiplier = offer.price.amount / msrp;
+  const percent = tidy((multiplier - 1) * 100);
+  const taxes = [offer.tax_included ?? null, found.tax_included];
+  return {
+    band: classify(percent, options.bands ?? bands()) as Premium["band"],
+    percent,
+    multiplier: tidy(multiplier),
+    difference: {
+      offer: { amount: round(offer.price.amount - msrp, offer.price.currency), currency: offer.price.currency },
+      msrp: { amount: round(asked - official.amount, official.currency), currency: official.currency },
+    },
+    msrp: { amount: round(msrp, offer.price.currency), currency: offer.price.currency },
+    reference: found,
+    cross_region: local && local !== found.region,
+    tax_mismatch: taxes.includes(null) ? null : !adjust && taxes[0] !== taxes[1],
+    tax_adjusted: adjust,
+    rate_date: offer.price.currency === official.currency ? null : (table?.date ?? null),
+  };
+}
+
+export type Badge =
+  | { key: "below" | "above"; percent: number }
+  | { key: "multiple"; times: number }
+  | { key: "at" | "unverified" };
+
+/** What the badge says: "15% below", "at", "+25%", and above +200% a multiple such as "3.5x". */
+export function badge(result: Premium | NoPremium): Badge {
+  if (result.band === "unavailable") return { key: "unverified" };
+  if (result.band === "at") return { key: "at" };
+  // Small steps keep a decimal, so that a price just past "at MSRP" never reads as 0%.
+  const size = Math.abs(result.percent);
+  const percent = size < 1 ? Math.round(size * 10) / 10 : Math.round(size);
+  if (result.band === "below") return { key: "below", percent };
+  return result.percent > 200 ? { key: "multiple", times: Math.round(result.multiplier * 10) / 10 } : { key: "above", percent };
+}
+
+/** For filters and alerts. Under the limit passes; a limit of 0 means at MSRP or below. No premium never passes. */
+export function withinPremium(percent: number | null, limit: number, at = bands().at): boolean {
+  if (percent === null) return false;
+  return percent < limit || (limit === 0 && percent <= at);
+}
+
+/** Sorts the lowest premium first and listings without one last. */
+export function byPremium(a: Premium | NoPremium, b: Premium | NoPremium): number {
+  const value = (p: Premium | NoPremium) => (p.band === "unavailable" ? Infinity : p.percent);
+  return value(a) === value(b) ? 0 : value(a) - value(b);
+}
+
+// ---------- History and market. These are asking prices, never completed sales. ----------
+
+export interface PricePoint {
+  at: string;
+  price_minor: number | null;
+  currency: string | null;
+}
+export interface PremiumPoint {
+  at: string;
+  /** What the seller asked, in the seller's currency. null while no price was shown. */
+  price: Money | null;
+  /** The same in the chart's currency. */
+  amount: number | null;
+  percent: number | null;
+}
+export interface PremiumHistory {
+  currency: string;
+  points: PremiumPoint[];
+  /** The MSRP line. null when there is no official price. */
+  msrp: number | null;
+  lowest: number | null;
+  highest: number | null;
+  /** Weighted by how long each price stood, up to `until`. */
+  average: number | null;
+  average_percent: number | null;
+}
+
+/**
+ * One listing's price over time against one official price. Old prices are converted at
+ * today's rate, so a line moves only when the seller moved it.
+ */
+export function premiumHistory(
+  points: PricePoint[],
+  official: Money | null,
+  { currency, until = new Date().toISOString(), table = rates() }: { currency?: string; until?: string; table?: Rates | null } = {},
+): PremiumHistory {
+  const shown = currency ?? official?.currency ?? points.find((p) => p.currency)?.currency ?? "ILS";
+  const msrp = official && convert(official, shown, table);
+  const sorted = points.toSorted((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const out = sorted.map(({ at, price_minor, currency: code }): PremiumPoint => {
+    const price = price_minor && code ? { amount: fromMinor(price_minor, code), currency: code } : null;
+    const amount = price && convert(price, shown, table);
+    return { at, price, amount, percent: amount !== null && msrp ? tidy((amount / msrp - 1) * 100) : null };
+  });
+  const known = out.flatMap((p, i) => {
+    if (p.amount === null) return [];
+    const ends = Date.parse(out[i + 1]?.at ?? until);
+    return [{ amount: p.amount, time: Math.max(0, ends - Date.parse(p.at)) }];
+  });
+  const time = known.reduce((sum, k) => sum + k.time, 0);
+  const average = known.length
+    ? time ? known.reduce((sum, k) => sum + k.amount * k.time, 0) / time : mean(known.map((k) => k.amount))
+    : null;
+  return {
+    currency: shown,
+    points: out,
+    msrp,
+    lowest: known.length ? Math.min(...known.map((k) => k.amount)) : null,
+    highest: known.length ? Math.max(...known.map((k) => k.amount)) : null,
+    average,
+    average_percent: average !== null && msrp ? tidy((average / msrp - 1) * 100) : null,
+  };
+}
+
+const mean = (values: number[]): number | null => (values.length ? values.reduce((a, b) => a + b, 0) / values.length : null);
+
+export interface SellerOffer extends OfferLike {
+  /** Tells sellers apart, so that one with many listings counts once. */
+  seller: string;
+}
+export interface Standing<T> {
+  offer: T;
+  /** The asking price for one `unit`, in the chosen currency. */
+  amount: number;
+  premium: Premium | NoPremium;
+}
+export interface Summary {
+  sellers: number;
+  average: number | null;
+  average_percent: number | null;
+}
+export interface Market<T> extends Summary {
+  /** Cheapest first, one for each seller. */
+  sellers_by_price: Standing<T>[];
+  lowest: Standing<T> | null;
+  highest: Standing<T> | null;
+  by_country: (Summary & { country: string | null })[];
+}
+
+const summary = (all: Standing<unknown>[]): Summary => ({
+  sellers: all.length,
+  average: mean(all.map((s) => s.amount)),
+  average_percent: mean(all.flatMap(({ premium: p }) => (p.band === "unavailable" ? [] : [p.percent]))),
+});
+
+/** Asking prices for one product, brought to one unit such as a box. Pass only the listings that should count. */
+export function market<T extends SellerOffer>(offers: T[], product: Product, unit: string, currency: string, options: Options = {}): Market<T> {
+  const table = options.rates === undefined ? rates() : options.rates;
+  const target = sizeOf(unit, product);
+  const best = new Map<string, Standing<T>>();
+  for (const offer of offers) {
+    if (offer.product !== product.id || !offer.price || !offer.unit) continue;
+    const size = sizeOf(offer.unit, product);
+    if (offer.unit !== unit && !(size?.confirmed && target?.confirmed)) continue;
+    const share = offer.unit === unit ? 1 : target!.count / size!.count;
+    const converted = convert(offer.price, currency, table);
+    if (converted === null) continue;
+    const standing = { offer, amount: converted * share, premium: premium(offer, options) };
+    const other = best.get(offer.seller);
+    if (!other || standing.amount < other.amount) best.set(offer.seller, standing);
+  }
+  const all = [...best.values()].toSorted((a, b) => a.amount - b.amount);
+  return {
+    ...summary(all),
+    sellers_by_price: all,
+    lowest: all[0] ?? null,
+    highest: all.at(-1) ?? null,
+    by_country: [...Map.groupBy(all, (s) => s.offer.country)]
+      .map(([country, group]) => ({ country, ...summary(group) }))
+      .toSorted((a, b) => (a.average_percent ?? a.average ?? 0) - (b.average_percent ?? b.average ?? 0)),
+  };
+}
+
+/** Average premium of the English and the Japanese editions, across every product with an official price. */
+export function premiumByLanguage(offers: OfferLike[], options: Options = {}): Record<Language, { listings: number; average_percent: number | null }> {
+  const of = (language: Language) => {
+    const found = offers
+      .filter((o) => productById.get(o.product)?.language === language)
+      .flatMap((o) => {
+        const p = premium(o, options);
+        return p.band === "unavailable" ? [] : [p.percent];
+      });
+    return { listings: found.length, average_percent: mean(found) };
+  };
+  return { en: of("en"), ja: of("ja") };
+}
