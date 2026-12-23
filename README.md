@@ -51,7 +51,7 @@ The report is written by the first pass after `report.daily_at`. To write it aga
 
 ### The timer
 
-GitHub's own schedule is not reliable for a young repository, so each pass also starts the next one. The wait between them needs an environment, which only the owner can create, once: **Settings, Environments, New environment**, name it `monitor-timer`, tick **Wait timer**, enter `25` and save. Then run **Monitor** by hand to start the chain. Without the timer nothing breaks: the passes come only when GitHub's schedule fires or someone runs them.
+GitHub's own schedule is not reliable for a young repository, so each pass also starts the next one. The wait between them is set once, by the owner: **Settings, Environments, monitor-timer**, tick **Wait timer**, enter `25` and save. GitHub made the environment itself on the first pass. Then run **Monitor** by hand to start the chain. Without the timer nothing breaks: the passes come only when GitHub's schedule fires or someone runs them.
 
 ## Run the monitoring on your computer
 
