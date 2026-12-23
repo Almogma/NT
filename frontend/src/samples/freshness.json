@@ -1,21 +1,21 @@
 {
  "version": 1,
- "generated_at": "2026-12-23T21:11:16.571270Z",
+ "generated_at": "2026-12-23T22:44:56.774767Z",
  "records": [
   {
    "record": "opportunity",
-   "ref": "offer:dracoon/nt-01-en/booster_box",
+   "ref": "offer:gameology/nt-01-en/booster_box",
    "topic": "listing",
    "title": {
-    "en": "NT-01 booster box at Dracoon",
-    "he": "NT-01 קופסת בוסטרים ב-Dracoon"
+    "en": "NT-01 booster box at Gameology",
+    "he": "NT-01 קופסת בוסטרים ב-Gameology"
    },
-   "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
-   "discovered_at": "2026-12-23T19:00:00Z",
-   "attempted_at": "2026-12-23T19:00:00Z",
-   "verified_at": "2026-12-23T19:00:00Z",
-   "changed_at": "2026-12-23T21:06:37.521420Z",
-   "next_check_at": "2026-12-24T19:00:00Z",
+   "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+   "discovered_at": "2026-12-23T05:19:00Z",
+   "attempted_at": "2026-12-23T05:19:00Z",
+   "verified_at": "2026-12-23T05:19:00Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-24T05:19:00Z",
    "failures": 0,
    "status": "fresh",
    "reason": null,
@@ -23,18 +23,18 @@
   },
   {
    "record": "opportunity",
-   "ref": "offer:tcghaven/nt-01-en/booster_box",
+   "ref": "offer:p-rex-hobby/nt-01-en/booster_box",
    "topic": "listing",
    "title": {
-    "en": "NT-01 booster box at TCG Haven",
-    "he": "NT-01 קופסת בוסטרים ב-TCG Haven"
+    "en": "NT-01 booster box at P-Rex Hobby",
+    "he": "NT-01 קופסת בוסטרים ב-P-Rex Hobby"
    },
-   "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
-   "discovered_at": "2026-12-23T01:20:00Z",
-   "attempted_at": "2026-12-23T01:20:00Z",
-   "verified_at": "2026-12-23T01:20:00Z",
-   "changed_at": null,
-   "next_check_at": "2026-12-24T01:20:00Z",
+   "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+   "discovered_at": "2026-12-23T02:54:00Z",
+   "attempted_at": "2026-12-23T02:54:00Z",
+   "verified_at": "2026-12-23T02:54:00Z",
+   "changed_at": "2026-12-23T22:44:56.774767Z",
+   "next_check_at": "2026-12-24T02:54:00Z",
    "failures": 0,
    "status": "expiring",
    "reason": null,
@@ -72,7 +72,7 @@
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T21:11:16.571270Z",
+   "next_check_at": "2026-12-23T22:44:56.774767Z",
    "failures": 0,
    "status": "stale",
    "reason": null,
@@ -91,7 +91,7 @@
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T21:11:16.571270Z",
+   "next_check_at": "2026-12-23T22:44:56.774767Z",
    "failures": 0,
    "status": "stale",
    "reason": null,
@@ -129,7 +129,7 @@
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T21:11:16.571270Z",
+   "next_check_at": "2026-12-23T22:44:56.774767Z",
    "failures": 0,
    "status": "stale",
    "reason": null,
@@ -175,6 +175,25 @@
   },
   {
    "record": "supplier",
+   "ref": "nosolomerch",
+   "topic": "payments",
+   "title": {
+    "en": "NoSoloMerch",
+    "he": "NoSoloMerch"
+   },
+   "url": "https://nosolomerch.com/",
+   "discovered_at": "2026-12-23T17:43:00Z",
+   "attempted_at": "2026-12-23T22:26:00Z",
+   "verified_at": "2026-12-23T22:26:00Z",
+   "changed_at": "2026-12-23T22:44:56.774767Z",
+   "next_check_at": "2026-12-30T22:26:00Z",
+   "failures": 0,
+   "status": "fresh",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "supplier",
    "ref": "kritik",
    "topic": "reviews",
    "title": {
@@ -186,28 +205,9 @@
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T21:11:16.571270Z",
+   "next_check_at": "2026-12-23T22:44:56.774767Z",
    "failures": 0,
    "status": "stale",
-   "reason": null,
-   "by": "research"
-  },
-  {
-   "record": "supplier",
-   "ref": "universe-tcg",
-   "topic": "payments",
-   "title": {
-    "en": "Universe TCG",
-    "he": "Universe TCG"
-   },
-   "url": "https://www.universetcg.com/",
-   "discovered_at": "2026-12-22T19:41:00Z",
-   "attempted_at": "2026-12-22T19:41:00Z",
-   "verified_at": "2026-12-22T19:41:00Z",
-   "changed_at": null,
-   "next_check_at": "2026-12-29T19:41:00Z",
-   "failures": 0,
-   "status": "fresh",
    "reason": null,
    "by": "research"
   },
@@ -221,10 +221,10 @@
    },
    "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
    "discovered_at": null,
-   "attempted_at": "2026-12-23T21:06:37.521420Z",
-   "verified_at": "2026-12-23T21:06:37.521420Z",
+   "attempted_at": "2026-12-23T21:44:49.514205Z",
+   "verified_at": "2026-12-23T21:44:49.514205Z",
    "changed_at": null,
-   "next_check_at": "2026-12-26T21:06:37.521420Z",
+   "next_check_at": "2026-12-26T21:44:49.514205Z",
    "failures": 0,
    "status": "fresh",
    "reason": null,
@@ -240,10 +240,10 @@
    },
    "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
    "discovered_at": null,
-   "attempted_at": "2026-12-23T21:06:37.521420Z",
-   "verified_at": "2026-12-23T21:06:37.521420Z",
+   "attempted_at": "2026-12-23T21:44:49.514205Z",
+   "verified_at": "2026-12-23T21:44:49.514205Z",
    "changed_at": null,
-   "next_check_at": "2026-12-26T21:06:37.521420Z",
+   "next_check_at": "2026-12-26T21:44:49.514205Z",
    "failures": 0,
    "status": "fresh",
    "reason": null,
@@ -327,81 +327,159 @@
   }
  ],
  "today": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "topics": {
    "listing": {
-    "total": 69,
-    "checked": 66,
-    "verified": 66,
+    "total": 87,
+    "checked": 10,
+    "verified": 10,
     "failed": 0,
-    "pending": 2,
+    "pending": 6,
     "manual": 0
    },
    "shipping": {
-    "total": 104,
-    "checked": 72,
-    "verified": 72,
+    "total": 124,
+    "checked": 16,
+    "verified": 16,
     "failed": 0,
-    "pending": 32,
+    "pending": 27,
     "manual": 0
    },
    "payments": {
-    "total": 104,
-    "checked": 44,
-    "verified": 44,
+    "total": 124,
+    "checked": 10,
+    "verified": 10,
     "failed": 0,
-    "pending": 56,
+    "pending": 57,
     "manual": 0
    },
    "reviews": {
-    "total": 104,
-    "checked": 92,
-    "verified": 92,
+    "total": 124,
+    "checked": 19,
+    "verified": 19,
     "failed": 0,
-    "pending": 12,
+    "pending": 15,
     "manual": 0
    },
    "contact": {
-    "total": 104,
-    "checked": 60,
-    "verified": 60,
+    "total": 124,
+    "checked": 10,
+    "verified": 10,
     "failed": 0,
-    "pending": 41,
+    "pending": 43,
     "manual": 0
    },
    "product": {
     "total": 17,
-    "checked": 17,
-    "verified": 17,
+    "checked": 0,
+    "verified": 0,
     "failed": 0,
-    "pending": 0,
+    "pending": 1,
     "manual": 0
    },
    "msrp": {
     "total": 23,
-    "checked": 23,
-    "verified": 23,
+    "checked": 0,
+    "verified": 0,
     "failed": 0,
     "pending": 0,
     "manual": 0
    },
    "event": {
     "total": 13,
-    "checked": 11,
-    "verified": 11,
+    "checked": 0,
+    "verified": 0,
     "failed": 0,
     "pending": 0,
     "manual": 0
    },
    "channel": {
     "total": 148,
-    "checked": 148,
-    "verified": 148,
+    "checked": 0,
+    "verified": 0,
     "failed": 0,
     "pending": 0,
     "manual": 22
    }
   }
  },
- "days": []
+ "days": [
+  {
+   "date": "2026-12-23",
+   "topics": {
+    "listing": {
+     "total": 54,
+     "checked": 49,
+     "verified": 49,
+     "failed": 0,
+     "pending": 4,
+     "manual": 0
+    },
+    "shipping": {
+     "total": 94,
+     "checked": 64,
+     "verified": 64,
+     "failed": 0,
+     "pending": 30,
+     "manual": 0
+    },
+    "payments": {
+     "total": 94,
+     "checked": 37,
+     "verified": 37,
+     "failed": 0,
+     "pending": 53,
+     "manual": 0
+    },
+    "reviews": {
+     "total": 94,
+     "checked": 89,
+     "verified": 89,
+     "failed": 0,
+     "pending": 5,
+     "manual": 0
+    },
+    "contact": {
+     "total": 94,
+     "checked": 52,
+     "verified": 52,
+     "failed": 0,
+     "pending": 39,
+     "manual": 0
+    },
+    "product": {
+     "total": 17,
+     "checked": 17,
+     "verified": 17,
+     "failed": 0,
+     "pending": 0,
+     "manual": 0
+    },
+    "msrp": {
+     "total": 23,
+     "checked": 23,
+     "verified": 23,
+     "failed": 0,
+     "pending": 0,
+     "manual": 0
+    },
+    "event": {
+     "total": 11,
+     "checked": 9,
+     "verified": 9,
+     "failed": 0,
+     "pending": 0,
+     "manual": 0
+    },
+    "channel": {
+     "total": 147,
+     "checked": 147,
+     "verified": 147,
+     "failed": 0,
+     "pending": 0,
+     "manual": 21
+    }
+   }
+  }
+ ]
 }

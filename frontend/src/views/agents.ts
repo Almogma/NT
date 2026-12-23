@@ -11,7 +11,7 @@ import { icon } from "../icons";
 import { countryName, languageName } from "../labels";
 import { changeLog } from "./changes";
 import { coverage } from "./coverage";
-import { opportunityName } from "./opportunities";
+import { opportunityName } from "./oppcard";
 import { needFreshness } from "../lifecycle";
 import { research } from "../research";
 import { load, save } from "../store";
@@ -100,7 +100,15 @@ const changeTab = (): Html => {
 
 /** Kept in this browser until the owner saves it in the repository, and dropped once the two match. */
 // A draft kept by an older version of this page may lack what was added since.
-const draft = (): AgentSettings => ({ ...structuredClone(saved), ...load<AgentSettings | null>("agentDraft", null) });
+const draft = (): AgentSettings => {
+  const kept = load<Partial<AgentSettings> | null>("agentDraft", null);
+  // One made for the weights before 24 December 2026 means nothing for these.
+  if (!kept?.thresholds || !("super_hot" in kept.thresholds)) return structuredClone(saved);
+  return { ...structuredClone(saved), ...kept, thresholds: { ...saved.thresholds, ...kept.thresholds } };
+};
+const LIMITS = { super_hot: 100, hot: 100, interesting: 100, min_credibility: 100, min_reviews: 10_000, min_rating: 5, max_premium: 500, max_age_hours: 720, min_coverage: 100, stale_days: 60 } as const;
+type Limit = keyof typeof LIMITS;
+const CEILINGS = ["interesting", "hot", "super_hot"] as const;
 const lines = (text: string): string[] => [...new Set(text.split("\n").map((l) => l.trim()).filter(Boolean))];
 const codes = (text: string): string[] => [...new Set(text.split(/[\s,]+/).filter(Boolean))];
 
@@ -112,7 +120,7 @@ function preview(now: AgentSettings): Html {
 }
 
 const NAMES: Record<string, () => string> = {
-  weights: () => t("agent.weights"), thresholds: () => t("agent.thresholds"), freshness: () => t("agent.freshness"), countries: () => t("agent.countries"), languages: () => t("agent.languages"),
+  weights: () => t("agent.weights"), thresholds: () => t("agent.thresholds"), alerts: () => t("agent.cooldown"), freshness: () => t("agent.freshness"), countries: () => t("agent.countries"), languages: () => t("agent.languages"),
   keywords: () => t("agent.keywords"), sources: () => t("agent.kinds"), research: () => t("agent.research.time"), report: () => t("agent.report.time"),
 };
 
@@ -127,7 +135,7 @@ function applyBox(now: AgentSettings): Html {
 
 function settings(): Html {
   const now = draft();
-  const number = (name: string, label: string, value: number, max: number) => html`<label>${label}<input type="number" inputmode="numeric" min="0" max="${max}" step="1" name="${name}" value="${value}" /></label>`;
+  const number = (name: string, label: string, value: number, max: number) => html`<label>${label}<input type="number" inputmode="numeric" min="${name === "threshold.max_premium" ? -90 : 0}" max="${max}" step="${name === "threshold.min_rating" ? 0.1 : 1}" name="${name}" value="${value}" /></label>`;
   return html`<form class="stack agent-settings">
     <p>${t("agent.settings.lead")}</p>
     ${section(t("agent.schedule"), html`<div class="fields">
@@ -138,7 +146,9 @@ function settings(): Html {
       <label class="check"><input type="checkbox" name="report.send" ${now.report.send && "checked"} />${t("agent.report.send")}</label>`)}
     ${section(t("agent.weights"), html`<p class="muted">${t("agent.weights.help")}</p><div class="fields">${FACTORS.map((id) => number(`weight.${id}`, t(`opp.factor.${id}`), now.weights[id], 100))}</div>
       <h3>${t("agent.preview")}</h3><div data-preview>${preview(now)}</div>`)}
-    ${section(t("agent.thresholds"), html`<div class="fields">${(["hot", "good", "min_credibility", "min_coverage", "stale_days"] as const).map((k) => number(`threshold.${k}`, t(`agent.threshold.${k}`), now.thresholds[k], k === "stale_days" ? 60 : 100))}</div>`)}
+    ${section(t("agent.thresholds"), html`<div class="fields">${(Object.keys(LIMITS) as Limit[]).map((k) => number(`threshold.${k}`, t(`agent.threshold.${k}`), now.thresholds[k], LIMITS[k]))}
+      <label>${t("agent.threshold.estimate_allows")}<select name="threshold.estimate_allows">${CEILINGS.map((k) => html`<option value="${k}" ${now.thresholds.estimate_allows === k && "selected"}>${t(`opp.tier.${k}`)}</option>`)}</select></label>
+      ${number("alerts.cooldown_hours", t("agent.cooldown"), now.alerts.cooldown_hours, 720)}</div>`)}
     ${section(t("agent.freshness"), html`<p class="muted">${t("agent.freshness.help")}</p><div class="fields">${TOPICS.map((k) => number(`freshness.${k}`, t(`topic.${k}`), now.freshness[k], 8760))}</div>`)}
     ${section(t("agent.search"), html`
       <label>${t("agent.keywords")}<textarea name="keywords" rows="8" dir="auto">${now.keywords.join("\n")}</textarea></label>
@@ -162,9 +172,10 @@ function read(form: HTMLFormElement): AgentSettings {
     report: { daily_at: text("report.daily_at"), send: data.has("report.send") },
     weights: Object.fromEntries(FACTORS.map((id) => [id, number(`weight.${id}`)])) as Record<FactorId, number>,
     thresholds: {
-      hot: number("threshold.hot"), good: number("threshold.good"), min_credibility: number("threshold.min_credibility"),
-      min_coverage: number("threshold.min_coverage"), stale_days: number("threshold.stale_days"),
+      ...(Object.fromEntries((Object.keys(LIMITS) as Limit[]).map((k) => [k, number(`threshold.${k}`)])) as Record<Limit, number>),
+      estimate_allows: text("threshold.estimate_allows") as AgentSettings["thresholds"]["estimate_allows"],
     },
+    alerts: { cooldown_hours: number("alerts.cooldown_hours") },
     freshness: Object.fromEntries(TOPICS.map((k) => [k, number(`freshness.${k}`)])) as AgentSettings["freshness"],
     countries: codes(text("countries").toUpperCase()),
     languages: codes(text("languages").toLowerCase()),

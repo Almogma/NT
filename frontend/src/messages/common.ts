@@ -88,6 +88,7 @@ export const common = {
   "do.follow": ["Follow", "מעקב"],
   "do.following": ["Following", "במעקב"],
   "do.follow.name": ["Follow {name}", "מעקב אחרי {name}"],
+  "do.save.name": ["Save {name}", "שמירת {name}"],
   "do.export": ["Export CSV", "ייצוא CSV"],
   "do.clear": ["Clear", "ניקוי"],
   "do.clear.filters": ["Clear filters", "ניקוי המסננים"],

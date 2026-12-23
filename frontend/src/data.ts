@@ -244,3 +244,8 @@ export function boxesIn(unit: string, product: Product): number | null {
   if (unit === "booster_case") return product.units.find((u) => u.kind === unit)?.quantity ?? null;
   return null;
 }
+
+/** What a product is sold in: a set of packs also comes by the box and by the case. */
+export function unitsOf(product: Product): string[] {
+  return [...new Set([...(product.kind === "booster_pack" ? ["booster_box", "booster_case"] : []), ...product.units.map((u) => u.kind), product.kind])];
+}

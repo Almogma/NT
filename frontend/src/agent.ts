@@ -7,21 +7,39 @@ import type { Language, OfferState, ShippingStatus, Verification } from "./data"
  */
 
 export const FACTORS = [
-  "premium",
-  "market",
+  /** Against Bandai's own price, or the estimate where there is none. */
+  "price",
   "credibility",
-  "evidence",
-  "sealed_case",
+  "shipping",
+  "reviews",
+  "availability",
+  "payment",
   "quantity",
-  "allocation",
-  "israel",
-  "international",
-  "forwarder",
-  "paypal",
-  "deadline",
-  "landed",
 ] as const;
 export type FactorId = (typeof FACTORS)[number];
+
+/** What an offer must pass before its score can make it hot. All are listed on every offer. */
+export const CHECKS = [
+  "supplier",
+  "credibility",
+  "reviews",
+  "listing",
+  "availability",
+  "price",
+  "msrp",
+  "attractive",
+  "israel",
+  "risk",
+  "recent",
+] as const;
+export type CheckId = (typeof CHECKS)[number];
+export interface HotCheck {
+  id: CheckId;
+  /** Null when it could not be settled. That is not held against anyone, but the offer is not hot. */
+  passed: boolean | null;
+  url: string | null;
+  at: string | null;
+}
 
 /** Any of these sends an opportunity to "needs verification", whatever its price. */
 export const VERIFY_GATES = [
@@ -31,13 +49,101 @@ export const VERIFY_GATES = [
   "supplier_high_risk",
   "stale",
   "state_unknown",
+  "listing_unconfirmed",
 ] as const;
-/** These only keep it from being hot. */
-export const CAP_GATES = ["no_price", "price_unmeasured", "not_orderable", "low_coverage"] as const;
+/** These only keep it from being hot. The last one only from being super hot. */
+export const CAP_GATES = [
+  "identity_unverified",
+  "no_reviews",
+  "few_reviews",
+  "weak_reviews",
+  "not_orderable",
+  "no_price",
+  "no_msrp",
+  "price_unmeasured",
+  "not_attractive",
+  "israel_no",
+  "israel_unconfirmed",
+  "israel_old_proof",
+  "risk_unchecked",
+  "not_recent",
+  "low_coverage",
+  "msrp_estimated",
+] as const;
 export type GateId = (typeof VERIFY_GATES)[number] | (typeof CAP_GATES)[number];
 
-export const TIERS = ["hot", "good", "watch", "needs_verification", "expired"] as const;
+/** The best first. "hot_forwarding" is as good as hot, but reachable only through a US warehouse. */
+export const TIERS = ["super_hot", "hot", "hot_forwarding", "interesting", "standard", "needs_verification", "expired"] as const;
 export type Tier = (typeof TIERS)[number];
+export const HOT_TIERS = ["super_hot", "hot", "hot_forwarding"] as const satisfies readonly Tier[];
+export type HotTier = (typeof HOT_TIERS)[number];
+
+/** What speaks for an offer. Only "msrp" reasons are about Bandai's price; the others say "estimate". */
+export const REASONS = [
+  "below_msrp",
+  "at_msrp",
+  "near_msrp",
+  "below_estimate",
+  "at_estimate",
+  "near_estimate",
+  "price_drop",
+  "lowest_credible",
+  "credible",
+  "good_reviews",
+  "ships_to_israel",
+  "in_stock",
+  "sealed_case",
+  "quantity",
+  "paypal",
+] as const;
+/** What a buyer must know before paying. */
+export const LIMITS = [
+  "above_msrp",
+  "above_estimate",
+  "msrp_unknown",
+  "msrp_estimated",
+  "price_rise",
+  "forwarding_only",
+  "shipping_cost_unknown",
+  "allocation_terms",
+  "allocation_unknown",
+  "deposit",
+  "deposit_terms",
+  "cancellation_terms",
+  "refund_unknown",
+  "no_paypal",
+  "paypal_unknown",
+  "limit_per_customer",
+  "deadline",
+  "sources_disagree",
+  "unreachable",
+] as const;
+export interface Said<Id extends string> {
+  id: Id;
+  /** Percent, a score, a count, a deposit in the minor unit, or a date for "deadline". */
+  value: number | string | null;
+  url: string | null;
+}
+export interface MeasuredPrice {
+  minor: number;
+  currency: string;
+  /** "calculated" from the official price of another unit. "estimate" is not Bandai's price. */
+  kind: "official" | "calculated" | "estimate";
+  url: string | null;
+}
+export interface Prices {
+  msrp: MeasuredPrice | null;
+  /** The owner's reference, only for as long as Bandai has published no price. */
+  estimate: MeasuredPrice | null;
+  estimate_premium: number | null;
+  multiplier: number | null;
+  previous: { minor: number; at: string; percent: number } | null;
+  /** The lowest seen so far in the same currency. */
+  lowest_minor: number | null;
+  /** Open offers of other sellers that are credible enough. */
+  comparable: { count: number; lowest_ils: number; median_ils: number; gap: number } | null;
+  landed: { goods_ils: number; shipping_ils: number | null; unknown: ("shipping" | "payment_fee" | "taxes")[] } | null;
+}
 
 /** Where an opportunity is in its life. Nothing is deleted: a closed one ends up archived, and may come back. */
 export const STAGES = ["pending", "active", "unavailable", "expired", "archived"] as const;
@@ -100,12 +206,28 @@ export interface Opportunity {
   /** How much of the weight is known, 0 to 100. */
   coverage: number;
   tier: Tier;
+  /** Its last change of class, and what caused it: gates, "deadline" or "score". */
+  tier_changed: { at: string; before: Tier; after: Tier; because: (GateId | "deadline" | "score")[] } | null;
+  /** It needs verification, and its price makes that worth the work. */
+  promising: boolean;
+  /** All review pages as one, out of 5. The link is the page with the most reviews. */
+  reviews: { rating: number; count: number; url: string; at: string } | null;
+  route: "direct" | "us_forwarding" | "none" | "unknown";
+  prices: Prices;
   factors: FactorScore[];
+  /** Empty in a file from before 24 December 2026. */
+  checks: HotCheck[];
+  /** What stands between it and being super hot. */
   gates: GateId[];
+  reasons: Said<(typeof REASONS)[number]>[];
+  limits: Said<(typeof LIMITS)[number]>[];
 }
 export interface Opportunities {
   version: 1;
   generated_at: string;
+  counts: Partial<Record<Tier, number>>;
+  /** What keeps open offers from being hot, the most common first. */
+  blockers: { gate: GateId; count: number }[];
   /** Hot first, expired last, the higher score first within each. */
   items: Opportunity[];
 }
@@ -268,6 +390,8 @@ export interface Change {
   importance: Importance;
   /** Set when a shop changed its asking price. A move of the exchange rate is never listed. */
   price: PriceChange | null;
+  /** Of a change of tier: gates, "deadline" or "score". */
+  because?: string[];
 }
 export interface Changes {
   version: 1;
@@ -415,7 +539,22 @@ export async function fetchFile<T extends { version: 1 }>(name: string, base: st
   if (file.version !== 1) throw new Error(`${name} has a newer format than this page`);
   return file;
 }
-export const fetchOpportunities = (base = AGENT_DATA_URL) => fetchFile<Opportunities>("opportunities.json", base);
+const NO_PRICES: Prices = {
+  msrp: null, estimate: null, estimate_premium: null, multiplier: null, previous: null, lowest_minor: null, comparable: null, landed: null,
+};
+/** A file from before 24 December 2026 knew other classes and weights. */
+export function upgradeOpportunities(file: Opportunities): Opportunities {
+  const names: Record<string, Tier> = { good: "interesting", watch: "standard" };
+  const items = file.items.map((item) => item.checks ? item : {
+    ...item, tier: names[item.tier] ?? item.tier, gates: item.gates.filter((g) => ([...VERIFY_GATES, ...CAP_GATES] as string[]).includes(g)),
+    factors: [], checks: [], reasons: [], limits: [], prices: NO_PRICES, reviews: null, route: "unknown" as const, promising: false, tier_changed: null,
+  });
+  return { ...file, items, counts: file.counts ?? {}, blockers: file.blockers ?? [] };
+}
+export const fetchOpportunities = async (base = AGENT_DATA_URL): Promise<Opportunities | null> => {
+  const file = await fetchFile<Opportunities>("opportunities.json", base);
+  return file && upgradeOpportunities(file);
+};
 export const fetchRuns = (base = AGENT_DATA_URL) => fetchFile<Runs>("runs.json", base);
 export const fetchChanges = (base = AGENT_DATA_URL) => fetchFile<Changes>("changes.json", base);
 export const fetchReportIndex = (base = AGENT_DATA_URL) => fetchFile<ReportIndex>("reports/index.json", base);
@@ -473,14 +612,6 @@ export function total(factors: FactorScore[], weights: Record<FactorId, number>)
   };
 }
 
-/** What speaks for an opportunity, the heaviest first. */
-export function reasons(item: Pick<Opportunity, "factors">): FactorId[] {
-  return item.factors
-    .filter((f) => f.earned && f.earned >= 0.7 * f.weight)
-    .sort((a, b) => (b.earned ?? 0) - (a.earned ?? 0))
-    .map((f) => f.id);
-}
-
 // ---------- Settings: data/agent.json ----------
 
 export const SOURCE_KINDS = [
@@ -502,7 +633,23 @@ export interface AgentSettings {
   research: { paused: boolean; daily_at: string };
   report: { daily_at: string; send: boolean };
   weights: Record<FactorId, number>;
-  thresholds: { hot: number; good: number; min_credibility: number; min_coverage: number; stale_days: number };
+  thresholds: {
+    super_hot: number;
+    hot: number;
+    interesting: number;
+    min_credibility: number;
+    min_reviews: number;
+    /** Out of 5. */
+    min_rating: number;
+    /** Percent above the official price that still counts as attractive. */
+    max_premium: number;
+    /** The best class an offer can reach while it is measured against an estimate. */
+    estimate_allows: "interesting" | "hot" | "super_hot";
+    max_age_hours: number;
+    min_coverage: number;
+    stale_days: number;
+  };
+  alerts: { cooldown_hours: number };
   /** Hours until a record of each kind should be checked again. */
   freshness: Record<Topic, number>;
   countries: string[];
@@ -532,10 +679,17 @@ export function settingsProblems(settings: AgentSettings): string[] {
   check("report.daily_at", clock(settings.report.daily_at));
   for (const id of FACTORS) check(`weights.${id}`, percent(settings.weights[id]));
   check("weights", FACTORS.some((id) => settings.weights[id] > 0));
-  const { stale_days, ...limits } = settings.thresholds;
-  for (const [name, value] of Object.entries(limits)) check(`thresholds.${name}`, percent(value));
-  check("thresholds.good", limits.good <= limits.hot);
-  check("thresholds.stale_days", Number.isInteger(stale_days) && stale_days >= 1 && stale_days <= 60);
+  const limits = settings.thresholds;
+  for (const id of ["super_hot", "hot", "interesting", "min_credibility", "min_coverage"] as const) check(`thresholds.${id}`, percent(limits[id]));
+  check("thresholds.interesting", limits.interesting <= limits.hot);
+  check("thresholds.hot", limits.hot <= limits.super_hot);
+  const whole = (value: number, least: number, most: number) => Number.isInteger(value) && value >= least && value <= most;
+  check("thresholds.min_reviews", whole(limits.min_reviews, 1, 10_000));
+  check("thresholds.min_rating", limits.min_rating >= 1 && limits.min_rating <= 5);
+  check("thresholds.max_premium", whole(limits.max_premium, -90, 500));
+  check("thresholds.max_age_hours", whole(limits.max_age_hours, 1, 720));
+  check("thresholds.stale_days", whole(limits.stale_days, 1, 60));
+  check("alerts.cooldown_hours", whole(settings.alerts.cooldown_hours, 1, 720));
   for (const topic of TOPICS) {
     const hours = settings.freshness[topic];
     check(`freshness.${topic}`, Number.isInteger(hours) && hours >= 1 && hours <= 8760);

@@ -4,7 +4,7 @@ import { LANGS, lang, setLang, t, type Lang } from "./i18n";
 import { openInquiry } from "./inquiry";
 import { load, save } from "./store";
 import { isFollowed, toggleFollow, type Followed } from "./mine";
-import { kept, rerender, toast, type Layout } from "./view";
+import { followText, kept, rerender, toast, type Layout } from "./view";
 
 export const isDark = (): boolean => {
   const theme = document.documentElement.dataset.theme;
@@ -55,7 +55,7 @@ export function mountActions(): void {
       for (const same of document.querySelectorAll<HTMLElement>(`[data-follow="${CSS.escape(follow)}"]`)) {
         same.setAttribute("aria-pressed", String(on));
         const text = same.querySelector("span");
-        if (text) text.textContent = t(on ? "do.following" : "do.follow");
+        if (text) text.textContent = followText(kind, on);
       }
       if (button.closest("[data-follow-list]")) rerender();
     } else if (inquire !== undefined) {

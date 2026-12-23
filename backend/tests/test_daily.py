@@ -21,7 +21,7 @@ SAMPLES = ROOT / "frontend/src/samples"
 NOW = datetime(2026, 12, 24, 10, 0, tzinfo=UTC)
 RATES = {"EUR": 0.25, "USD": 0.27, "SGD": 0.35, "CAD": 0.37, "SEK": 2.8, "CHF": 0.23, "JPY": 42.0}
 OFFER = "offer:nosolomerch/nt-01-en/booster_box"
-WEIGHTS = [25, 12, 20, 8, 8, 4, 4, 7, 2, 2, 4, 2, 2]
+WEIGHTS = [30, 25, 15, 10, 10, 5, 5]
 RATED = {"nosolomerch": Rating(90, "excellent")}
 
 
@@ -63,11 +63,11 @@ def edit_offer(data, **fields):
 
 
 def test_what_is_not_known_lowers_the_coverage_and_never_the_score():
-    weights = dict.fromkeys(FACTORS, 0) | {"premium": 30, "market": 10, "israel": 10}
+    weights = dict.fromkeys(FACTORS, 0) | {"price": 30, "reviews": 10, "shipping": 10}
     factors = [
-        FactorScore(id="premium", weight=30, earned=None),
-        FactorScore(id="market", weight=10, earned=5),
-        FactorScore(id="israel", weight=10, earned=10),
+        FactorScore(id="price", weight=30, earned=None),
+        FactorScore(id="reviews", weight=10, earned=5),
+        FactorScore(id="shipping", weight=10, earned=10),
     ]
     assert total(factors, weights) == (75, 40)
     assert total(factors[:1], weights) == (0, 0)
@@ -83,29 +83,8 @@ def test_a_cheap_offer_from_an_unrated_seller_needs_verification(data):
     low = rank(cheap, ratings={"nosolomerch": Rating(59, "caution")})[OFFER]
     assert (low.tier, "supplier_low" in low.gates) == ("needs_verification", True)
     strong = rank(cheap, ratings=RATED)[OFFER]
-    assert strong.tier in ("hot", "good")
+    assert strong.tier in ("interesting", "standard")  # cheap beside others proves nothing
     assert not set(strong.gates) & {"supplier_unrated", "supplier_low"}
-
-
-def test_a_hot_offer_and_what_stops_it(data):
-    supplier = next(s for s in data.suppliers if s.id == "nosolomerch")
-    shipping = supplier.shipping.model_copy(update={"status": "confirmed"})
-    sure = supplier.model_copy(update={"shipping": shipping, "accepts_paypal": True})
-    others = [s for s in data.suppliers if s is not supplier]
-    cheap = edit_offer(data, price=data.offers[0].price.model_copy(update={"amount": 90}))
-    cheap = cheap.model_copy(update={"suppliers": [sure, *others]})
-    assert rank(cheap, ratings=RATED)[OFFER].tier == "hot"
-
-    later = rank(cheap, NOW + timedelta(days=9), ratings=RATED)[OFFER]
-    assert (later.tier, "stale" in later.gates) == ("needs_verification", True)
-    assert rank(edit_offer(cheap, price=None), ratings=RATED)[OFFER].tier != "hot"
-    assert rank(edit_offer(cheap, state="announced"), ratings=RATED)[OFFER].tier != "hot"
-    without_rates = rank(cheap, ratings=RATED, rates={})[OFFER]
-    assert "price_unmeasured" in without_rates.gates
-    assert without_rates.tier != "hot"
-    risky = sure.model_copy(update={"status": "high_risk"})
-    risky = cheap.model_copy(update={"suppliers": [risky, *others]})
-    assert rank(risky, ratings=RATED)[OFFER].tier == "needs_verification"
 
 
 def test_every_supplier_is_rated_by_the_credibility_engine(data):
@@ -359,8 +338,8 @@ def test_settings_must_be_complete():
     raw = json.loads((ROOT / "data/agent.json").read_text())
     AgentSettings.model_validate(raw)
     for change in (
-        {"weights": {k: v for k, v in raw["weights"].items() if k != "market"}},
-        {"thresholds": raw["thresholds"] | {"good": 100, "hot": 1}},
+        {"weights": {k: v for k, v in raw["weights"].items() if k != "price"}},
+        {"thresholds": raw["thresholds"] | {"interesting": 100, "hot": 1}},
         {"research": {"paused": False, "daily_at": "25:00"}},
         {"extra": 1},
     ):

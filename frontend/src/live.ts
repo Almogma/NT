@@ -1,4 +1,4 @@
-import { fetchLive, pulse, type CloudChannel, type CloudHistory, type CloudOffer, type CloudProblem } from "./cloud";
+import { fetchLive, pulse, type CloudChannel, type CloudHistory, type CloudOffer, type CloudProblem, type Ranked } from "./cloud";
 import { offers, type Money, type OfferState } from "./data";
 import { ago } from "./dates";
 import { t, tn } from "./i18n";
@@ -11,7 +11,7 @@ export interface SourceHealth {
   last_error: string | null;
   failures: number;
 }
-export interface FeedItem {
+export interface FeedItem extends Ranked {
   id: string;
   kind: string;
   title: { en: string; he: string };

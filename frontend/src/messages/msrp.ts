@@ -95,4 +95,11 @@ export const msrp = {
   "msrp.band.very_high": ["Very high", "גבוה מאוד"],
   "msrp.band.extreme": ["Extreme", "קיצוני"],
   "msrp.band.unavailable": ["No official price", "אין מחיר רשמי"],
+  "msrp.estimate": ["Estimated reference", "מחיר ייחוס משוער"],
+  "msrp.estimate.below": ["{n}% below the estimate", "{n}% מתחת להערכה"],
+  "msrp.estimate.above": ["{n}% above the estimate", "{n}% מעל ההערכה"],
+  "msrp.estimate.multiple": ["{n}x the estimate", "פי {n} מההערכה"],
+  "msrp.estimate.at": ["At the estimate", "במחיר ההערכה"],
+  "msrp.estimate.basis": ["Based on the launch price of {game} ({code}), {price} per item, plus {n}%.", "לפי מחיר ההשקה של {game} ({code}), {price} ליחידה, בתוספת {n}%."],
+  "msrp.estimate.why": ["Bandai has not published a price for this product. This is your own yardstick until it does, not an official price.", "בנדאי עוד לא פרסמה מחיר למוצר הזה. זה קנה מידה שלך עד שתפרסם, לא מחיר רשמי."],
 } as const satisfies Record<string, readonly [string, string]>;

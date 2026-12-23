@@ -36,9 +36,23 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 
 ### The opportunity score
 
-Thirteen parts, each with a weight from `data/agent.json`. A part that is not known is left out of the score and lowers the **coverage**, so an unknown never counts as zero or as good. The seller's credibility is one part and is worked out elsewhere.
+Seven parts, each with a weight from `data/agent.json`: price 30, seller credibility 25, shipping to Israel 15, reviews 10, availability 10, payment 5, quantity 5. A part that is not known is left out of the score and lowers the **coverage**, so an unknown never counts as zero or as good. The seller's credibility is worked out elsewhere. `total` exists in Python and in TypeScript, so other weights can be tried in the browser.
 
-A gate can outrank the score. An offer goes to **needs verification**, however cheap, when its seller has no record, no rating or a rating under the limit, when the seller is marked high risk, when the page was last read more than a week ago, or when its state is unknown. Without a price, a price to compare with, open orders or half the weight known, it can be good but never hot. `total` exists in Python and in TypeScript, so other weights can be tried in the browser.
+The score alone never makes an offer hot. `hot.py` runs eleven checks, each with its proof and date: identity, credibility, independent reviews, the listing on the shop's own page, open orders, a full price, a price to compare with, an attractive price, direct shipping to Israel, no serious risk, and a recent reading. What fails is a **gate** with a name.
+
+| Class | Needs |
+|---|---|
+| Super hot | 90 points, every check, and Bandai's own price |
+| Hot | 80 points and every check. The price may be measured against the estimate |
+| Hot through a US warehouse | The same, but it reaches Israel only through a forwarder. Never called shipping to Israel |
+| Interesting, standard | 65 points, or fewer. The offer says which checks it misses |
+| Needs verification | The seller is unknown, unrated, rated too low or high risk, or the page is old, a post only, or unclear about stock. The price can't outweigh it |
+
+- **The price** is measured against Bandai's. Until Bandai publishes one, the owner's estimate stands in: One Piece launch prices plus 15% (`data/estimates.json`). It has its own fields and words, and `estimate_allows` sets the best class it can lead to. Other sellers' prices are shown beside it but earn nothing: cheaper than an inflated price is not cheap.
+- **An unknown cost** of shipping is listed as a limitation, never guessed.
+- **A lost check** takes the class away on the next pass. `tier_changed` and the change log keep what caused it, and an offer the owner was alerted about gets a second message.
+- **Alerts** come once for an offer and class within `alerts.cooldown_hours`, and sooner only when the class rises.
+- **A hot offer's page** is due every 30 minutes instead of every 3 hours, where the shop's terms allow monitoring. The daily research verifies the other hot offers first.
 
 ### Rules of the history
 
@@ -124,6 +138,14 @@ The PWA patterns (relative paths, network-first page, safe-area spacing, touch s
 - Every official price that is replaced is kept, with its dates and page. A page that stops showing a price erases nothing.
 - A chart measures each moment against the official price then in force. Asking prices from before the first one are measured against that first price.
 - Old prices are converted at today's rate, so a chart never moves because of the currency.
+
+### The estimate
+
+The owner asked for a stand-in until Bandai publishes a price: what Bandai asked for One Piece Card Game at its launch, plus 15%. The launch prices, their sources and the percentage are in `data/estimates.json`.
+
+- An estimate has its own types and functions (`estimate`, `estimatedPremium`, `estimated_price`, `estimated_premium`). `premium()` never uses one, and it is never stored in `msrp.json`.
+- It ends by itself when Bandai publishes any price for the product.
+- A box or case is worked out from the pack, with Naruto packaging that two sources state. The markup is applied before rounding.
 
 ## Hosting the backend
 

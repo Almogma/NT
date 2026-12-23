@@ -6,16 +6,21 @@ import { formatNumber, t } from "./i18n";
 import { kindInText } from "./labels";
 import type { FeedItem } from "./live";
 import { formatAbout, formatMoney, formatPrice } from "./money";
-import { badge, BAND_IDS, bands, homeRegion, officialPrices, premium, type MsrpRecord, type NoPremium, type OfferLike, type Premium } from "./msrp";
+import { badge, BAND_IDS, bands, estimatedPremium, homeRegion, officialPrices, premium, type EstimatedPremium, type MsrpRecord, type NoPremium, type OfferLike, type Premium } from "./msrp";
 import type { Post } from "./social";
 import { load } from "./store";
 import { sourceLink } from "./view";
 
-export type Result = Premium | NoPremium;
+/** Where Bandai has published nothing, an estimate may stand beside the empty answer. It never takes the place of an official price. */
+export type Result = Premium | (NoPremium & { estimated?: EstimatedPremium | null });
 export const known = (p: Result): p is Premium => p.band !== "unavailable";
 export const crossRegion = (): boolean => load("msrpCrossRegion", true);
 
-export const measure = (offer: OfferLike): Result => premium(offer, { crossRegion: crossRegion() });
+export function measure(offer: OfferLike): Result {
+  const official = premium(offer, { crossRegion: crossRegion() });
+  return known(official) ? official : { ...official, estimated: estimatedPremium(offer) };
+}
+export const estimateOf = (p: Result): EstimatedPremium | null => (known(p) ? null : (p.estimated ?? null));
 export const asOfferLike = (o: Offer): OfferLike & { seller: string } => ({
   product: o.product, unit: o.unit, price: o.price, country: supplierById.get(o.supplier)!.country, seller: o.supplier,
 });
@@ -40,13 +45,42 @@ function conditions(p: Premium): string[] {
   ];
 }
 
+/** The same distance, without a word that could pass for Bandai's own price. */
+function estimateText(e: EstimatedPremium): string {
+  const b = badge(e);
+  if (b.key === "below" || b.key === "above") return t(`msrp.estimate.${b.key}`, { n: formatNumber(b.percent) });
+  return b.key === "multiple" ? t("msrp.estimate.multiple", { n: formatNumber(b.times) }) : t("msrp.estimate.at");
+}
+
+/** Which launch price the estimate rests on, and what was added to it. */
+export function estimateBasis(e: EstimatedPremium): string {
+  const { based_on: from, markup_percent } = e.estimate.record;
+  return t("msrp.estimate.basis", { game: from.name, code: from.code, price: formatPrice(from.price), n: markup_percent });
+}
+
 export function premiumBadge(p: Result): Html {
+  const e = estimateOf(p);
+  if (e) return html`<span class="premium estimate band-${e.band}" title="${t("msrp.estimate")}: ${formatPrice(e.estimate)}. ${estimateBasis(e)}">${estimateText(e)}</span>`;
   const why = known(p) ? `${formatPrice(p.reference)}. ${conditions(p).join(". ")}` : t(`msrp.reason.${p.reason}`);
   return html`<span class="premium band-${p.band}" title="${why}">${badgeText(p)}</span>`;
 }
 
 /** The full comparison for one price, with the way to Bandai's own page. */
 export function premiumDetails(p: Result): Html {
+  const e = estimateOf(p);
+  if (e) {
+    const r = e.estimate.record.based_on;
+    const abroad = e.estimate.currency !== e.converted.currency;
+    return html`<details class="premium-details"><summary>${t("msrp.estimate")}: ${formatPrice(e.estimate)}</summary>
+      <p>${t("msrp.estimate.why")}</p>
+      <dl class="facts">
+        ${abroad && html`<div><dt>${t("hunter.converted", { currency: e.converted.currency })}</dt><dd>${formatAbout(e.converted.amount, e.converted.currency)}</dd></div>`}
+        <div><dt>${t("msrp.difference")}</dt><dd>${signed(e.difference.offer.amount, e.difference.offer.currency)}</dd></div>
+        <div><dt>${t("msrp.col.multiplier")}</dt><dd>${formatNumber(Math.round(e.multiplier * 100) / 100)}x</dd></div>
+      </dl>
+      <p>${estimateBasis(e)}</p>
+      <p>${[r.source, ...r.confirmed_by, ...e.estimate.packaging.flatMap((u) => u.sources)].map((s) => sourceLink(s))}</p></details>`;
+  }
   if (!known(p)) return html`<p class="fine">${t(`msrp.reason.${p.reason}`)}</p>`;
   const r = p.reference;
   const abroad = r.currency !== p.msrp.currency;
@@ -91,7 +125,7 @@ export function officialTable(list: Product[]): Html {
 export function bandLegend(): Html {
   const { at, edges } = bands();
   const range = ["", `±${at}%`, ...edges.map((e, i) => `${i === 0 ? at : edges[i - 1]}–${e}%`), `>${edges[3]}%`];
-  return html`<ul class="legend">${BAND_IDS.map((id, i) => html`<li><span class="premium band-${id}">${t(`msrp.band.${id}`)}</span> ${range[i] && html`<bdi dir="ltr">${range[i]}</bdi>`}</li>`)}<li><span class="premium band-unavailable">${t("msrp.band.unavailable")}</span></li></ul>`;
+  return html`<ul class="legend">${BAND_IDS.map((id, i) => html`<li><span class="premium band-${id}">${t(`msrp.band.${id}`)}</span> ${range[i] && html`<bdi dir="ltr">${range[i]}</bdi>`}</li>`)}<li><span class="premium estimate">${t("msrp.estimate")}</span></li><li><span class="premium band-unavailable">${t("msrp.band.unavailable")}</span></li></ul>`;
 }
 
 /** A post may name several products, and each has its own official price. A deposit is never measured. */

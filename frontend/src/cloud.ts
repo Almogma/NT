@@ -61,11 +61,23 @@ export const ITEM_KINDS = [
   "social_post",
   "source_problem",
   "opportunity",
+  "opportunity_lost",
   "daily_report",
   "record_changed",
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
-export interface CloudItem {
+/** What the ranking knows about an offer, for the owner's rules. Missing where it was not asked, and in older copies. */
+export interface Ranked {
+  tier?: string | null;
+  credibility?: number | null;
+  reviews?: number | null;
+  /** Out of 5. */
+  rating?: number | null;
+  ships_to_israel?: string | null;
+  paypal?: boolean | null;
+  quantity?: number | null;
+}
+export interface CloudItem extends Ranked {
   id: string;
   kind: ItemKind;
   title: { en: string; he: string };
@@ -91,9 +103,10 @@ export interface CloudItem {
   /** Percent above Bandai's price. On msrp_ items: that of the cheapest open listing. */
   premium: number | null;
   previous_premium: number | null;
-  /** The supplier sells wholesale. */
+/** The supplier sells wholesale. */
   wholesale: boolean;
 }
+
 export const CHANNELS = ["telegram", "discord", "email", "web_push"] as const;
 export type ChannelName = (typeof CHANNELS)[number];
 export interface CloudChannel {

@@ -1,15 +1,28 @@
 {
  "version": 1,
- "date": "2026-12-23",
- "since": "2026-12-22T21:11:16.571270Z",
- "generated_at": "2026-12-23T21:11:16.571270Z",
+ "date": "2026-12-24",
+ "since": "2026-12-23T21:45:49.514205Z",
+ "generated_at": "2026-12-23T22:44:56.774767Z",
  "runs": {
-  "monitor": 3,
-  "research": 1,
+  "monitor": 1,
+  "research": 0,
   "failed": 0
  },
  "sections": {
-  "top": [],
+  "top": [
+   {
+    "title": {
+     "en": "NT-01 booster box at Gameology",
+     "he": "NT-01 קופסת בוסטרים ב-Gameology"
+    },
+    "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "change": null,
+    "importance": null,
+    "supplier": "gameology",
+    "product": "nt-01-en",
+    "opportunity": "offer:gameology/nt-01-en/booster_box"
+   }
+  ],
   "new_suppliers": [
    {
     "title": {
@@ -133,217 +146,241 @@
    },
    {
     "title": {
-     "en": "The Card Vault",
-     "he": "The Card Vault"
+     "en": "Trinity Hobby",
+     "he": "Trinity Hobby"
     },
-    "url": "https://thecardvault.co.uk/",
+    "url": "https://trinityhobby.com/",
     "change": null,
     "importance": "medium",
-    "supplier": "the-card-vault-uk",
+    "supplier": "trinity-hobby",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Japanese TCG Supply",
-     "he": "Japanese TCG Supply"
+     "en": "Dragon Eye Gaming",
+     "he": "Dragon Eye Gaming"
     },
-    "url": "https://japanesetcgsupply.co.uk/",
+    "url": "https://dragoneyegaming.net/",
     "change": null,
     "importance": "medium",
-    "supplier": "japanese-tcg-supply",
+    "supplier": "dragon-eye-gaming",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Pixel Hub",
-     "he": "Pixel Hub"
+     "en": "PunkOuter Games",
+     "he": "PunkOuter Games"
     },
-    "url": "https://pixel-hub.co.uk/",
+    "url": "https://punkouter.com/",
     "change": null,
     "importance": "medium",
-    "supplier": "pixel-hub",
+    "supplier": "punkouter-games",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Chaos Cards",
-     "he": "Chaos Cards"
+     "en": "Avacyn's TCG",
+     "he": "Avacyn's TCG"
     },
-    "url": "https://www.chaoscards.co.uk/",
+    "url": "https://www.avacynstcg.com/",
     "change": null,
     "importance": "medium",
-    "supplier": "chaos-cards",
+    "supplier": "avacyn-tcg",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "CCOREA",
-     "he": "CCOREA"
+     "en": "TheSix TCGs Markham",
+     "he": "TheSix TCGs Markham"
     },
-    "url": "https://ccorea.com/",
+    "url": "https://thesixtcgsmarkham.ca/",
     "change": null,
     "importance": "medium",
-    "supplier": "ccorea",
+    "supplier": "thesix-tcgs-markham",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Kim's TCG Store",
-     "he": "Kim's TCG Store"
+     "en": "P-Rex Hobby",
+     "he": "P-Rex Hobby"
     },
-    "url": "https://kimstcgstore.com/",
+    "url": "https://www.prexhobby.com/",
     "change": null,
     "importance": "medium",
-    "supplier": "kims-tcg-store",
+    "supplier": "p-rex-hobby",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Pokioh",
-     "he": "Pokioh"
+     "en": "Many Realms",
+     "he": "Many Realms"
     },
-    "url": "https://pokioh.shop/",
+    "url": "https://manyrealms.com/",
     "change": null,
     "importance": "medium",
-    "supplier": "pokioh",
+    "supplier": "many-realms",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Blue Mist Collectibles",
-     "he": "Blue Mist Collectibles"
+     "en": "Hope Club",
+     "he": "Hope Club"
     },
-    "url": "https://bluemistcollectibles.com/",
+    "url": "https://hopeclubshop.ca/",
     "change": null,
     "importance": "medium",
-    "supplier": "blue-mist-collectibles",
+    "supplier": "hope-club",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "MasterPacks",
-     "he": "MasterPacks"
+     "en": "Up Next",
+     "he": "Up Next"
     },
-    "url": "https://masterpacks.pt/",
+    "url": "https://zh.up-next.com.hk/",
     "change": null,
     "importance": "medium",
-    "supplier": "masterpacks",
+    "supplier": "up-next-hk",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Stalozaidimai.EU",
-     "he": "Stalozaidimai.EU"
+     "en": "ACardTCG",
+     "he": "ACardTCG"
     },
-    "url": "https://www.stalozaidimai.eu/",
+    "url": "https://www.acardtcg.com/",
     "change": null,
     "importance": "medium",
-    "supplier": "stalozaidimai",
+    "supplier": "acardtcg",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Brints Collectibles",
-     "he": "Brints Collectibles"
+     "en": "PochaCards",
+     "he": "PochaCards"
     },
-    "url": "https://brintsco.com/",
+    "url": "https://www.pochacards.com/",
     "change": null,
     "importance": "medium",
-    "supplier": "brints",
+    "supplier": "pochacards",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "TCG Europe",
-     "he": "TCG Europe"
+     "en": "Dream Trading Card",
+     "he": "Dream Trading Card"
     },
-    "url": "https://tcgeurope.it/",
+    "url": "https://dreamtradingcard.com/",
     "change": null,
     "importance": "medium",
-    "supplier": "tcg-europe",
+    "supplier": "dream-trading-card",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "The One Piece Vault",
-     "he": "The One Piece Vault"
+     "en": "Shumiya",
+     "he": "Shumiya"
     },
-    "url": "https://www.theonepiecevault.com/",
+    "url": "https://shumiya.com.hk/",
     "change": null,
     "importance": "medium",
-    "supplier": "the-one-piece-vault",
+    "supplier": "shumiya",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Ronin il Covo dei Samurai",
-     "he": "Ronin il Covo dei Samurai"
+     "en": "General Card Shop",
+     "he": "General Card Shop"
     },
-    "url": "https://ronintcg.it/",
+    "url": "https://www.generalcardshop.com/",
     "change": null,
     "importance": "medium",
-    "supplier": "ronin-tcg",
+    "supplier": "general-card-shop-hk",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Decks y Mazos",
-     "he": "Decks y Mazos"
+     "en": "Battle City",
+     "he": "Battle City"
     },
-    "url": "https://decksymazos.com/",
+    "url": "https://www.battlecity.com.tw/",
     "change": null,
     "importance": "medium",
-    "supplier": "decks-y-mazos",
+    "supplier": "battle-city-tw",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Ità Casa",
-     "he": "Ità Casa"
+     "en": "Cherry Collectables",
+     "he": "Cherry Collectables"
     },
-    "url": "https://agingros.com/",
+    "url": "https://www.cherrycollectables.com.au/",
     "change": null,
     "importance": "medium",
-    "supplier": "ita-casa",
+    "supplier": "cherry-collectables",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "OPSS Market",
-     "he": "OPSS Market"
+     "en": "Ozzie Collectables",
+     "he": "Ozzie Collectables"
     },
-    "url": "https://opssmarket.com/",
+    "url": "https://www.ozziecollectables.com/",
     "change": null,
     "importance": "medium",
-    "supplier": "opss-market",
+    "supplier": "ozzie-collectables",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Dave & Adam's Card World",
-     "he": "Dave & Adam's Card World"
+     "en": "Hype Vault",
+     "he": "Hype Vault"
     },
-    "url": "https://www.dacardworld.com/",
+    "url": "https://hypevault.co/",
     "change": null,
     "importance": "medium",
-    "supplier": "da-card-world",
+    "supplier": "hypevault",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Heavyarm",
+     "he": "Heavyarm"
+    },
+    "url": "https://heavyarm-asia.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "heavyarm-asia",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kitadex",
+     "he": "Kitadex"
+    },
+    "url": "https://kitadex.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "kitadex-id",
     "product": null,
     "opportunity": null
    }
@@ -351,29 +388,29 @@
   "verified_suppliers": [
    {
     "title": {
-     "en": "Turol Games",
-     "he": "Turol Games"
+     "en": "Oupi",
+     "he": "Oupi"
     },
-    "url": "https://www.turolgames.com/",
+    "url": "https://oupi.eu/",
     "change": {
      "field": "credibility",
      "before": null,
-     "after": "62",
+     "after": "89",
      "before_he": null,
      "after_he": null,
      "price": null
     },
-    "importance": "medium",
-    "supplier": "turol",
+    "importance": "high",
+    "supplier": "oupi",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Samurai Sword Tokyo",
-     "he": "Samurai Sword Tokyo"
+     "en": "Gameology",
+     "he": "Gameology"
     },
-    "url": "https://samuraiswordtokyo.com/",
+    "url": "https://www.gameology.com.au/",
     "change": {
      "field": "credibility",
      "before": null,
@@ -383,216 +420,7 @@
      "price": null
     },
     "importance": "medium",
-    "supplier": "samurai-sword-tokyo",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "CARDOTAKU",
-     "he": "CARDOTAKU"
-    },
-    "url": "https://cardotaku.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "90",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "cardotaku",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "JumpIchiban",
-     "he": "JumpIchiban"
-    },
-    "url": "https://jumpichiban.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "84",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "jumpichiban",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Japan Figure Store",
-     "he": "Japan Figure Store"
-    },
-    "url": "https://japan-figure.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "75",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "japan-figure",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Nin-Nin-Game",
-     "he": "Nin-Nin-Game"
-    },
-    "url": "https://www.nin-nin-game.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "91",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "nin-nin-game",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "HobbyLink Japan",
-     "he": "HobbyLink Japan"
-    },
-    "url": "https://www.hlj.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "63",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "hobbylink-japan",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Game Academia Singapore",
-     "he": "Game Academia Singapore"
-    },
-    "url": "https://game-academia.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "89",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "game-academia",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Alphaspel",
-     "he": "Alphaspel"
-    },
-    "url": "https://alphaspel.se/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "80",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "alphaspel",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Aquitaz",
-     "he": "Aquitaz"
-    },
-    "url": "https://aquitaz.se/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "62",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "aquitaz",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Dracoon",
-     "he": "Dracoon"
-    },
-    "url": "https://dracoon.nl/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "79",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "dracoon",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "The Uncommon Shop",
-     "he": "The Uncommon Shop"
-    },
-    "url": "https://theuncommonshop.ch/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "77",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "the-uncommon-shop",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "BaruZcard Tcg & Accessori",
-     "he": "BaruZcard Tcg & Accessori"
-    },
-    "url": "https://baruzcard.it/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "89",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "baruzcard",
+    "supplier": "gameology",
     "product": null,
     "opportunity": null
    }
@@ -612,6 +440,18 @@
    },
    {
     "title": {
+     "en": "NT-01 booster box at The One Piece Vault, USD 234.00",
+     "he": "NT-01 קופסת בוסטרים ב-The One Piece Vault, USD 234.00"
+    },
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+    "change": null,
+    "importance": "high",
+    "supplier": "the-one-piece-vault",
+    "product": "nt-01-en",
+    "opportunity": "offer:the-one-piece-vault/nt-01-en/booster_box"
+   },
+   {
+    "title": {
      "en": "NT-01 booster box at TCG Europe, EUR 199.90",
      "he": "NT-01 קופסת בוסטרים ב-TCG Europe, EUR 199.90"
     },
@@ -624,15 +464,27 @@
    },
    {
     "title": {
-     "en": "NT-01 booster box at TCG Factory",
-     "he": "NT-01 קופסת בוסטרים ב-TCG Factory"
+     "en": "NT-01 booster box at ACardTCG, HKD 500.00",
+     "he": "NT-01 קופסת בוסטרים ב-ACardTCG, HKD 500.00"
     },
-    "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+    "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
     "change": null,
     "importance": "high",
-    "supplier": "tcg-factory",
-    "product": "nt-01-en",
-    "opportunity": "offer:tcg-factory/nt-01-en/booster_box"
+    "supplier": "acardtcg",
+    "product": "nt-01-ja",
+    "opportunity": "offer:acardtcg/nt-01-ja/booster_box"
+   },
+   {
+    "title": {
+     "en": "ST-01 starter deck at ACardTCG, HKD 100.00",
+     "he": "ST-01 חפיסת התחלה ב-ACardTCG, HKD 100.00"
+    },
+    "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+    "change": null,
+    "importance": "high",
+    "supplier": "acardtcg",
+    "product": "st-01-ja",
+    "opportunity": "offer:acardtcg/st-01-ja/starter_deck"
    },
    {
     "title": {
@@ -648,39 +500,63 @@
    },
    {
     "title": {
-     "en": "NT-01 booster box at The One Piece Vault, USD 234.00",
-     "he": "NT-01 קופסת בוסטרים ב-The One Piece Vault, USD 234.00"
+     "en": "ST-01 starter deck at PochaCards, HKD 85.00",
+     "he": "ST-01 חפיסת התחלה ב-PochaCards, HKD 85.00"
     },
-    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+    "url": "https://www.pochacards.com/shop/deck-st-01",
     "change": null,
     "importance": "high",
-    "supplier": "the-one-piece-vault",
-    "product": "nt-01-en",
-    "opportunity": "offer:the-one-piece-vault/nt-01-en/booster_box"
+    "supplier": "pochacards",
+    "product": "st-01-ja",
+    "opportunity": "offer:pochacards/st-01-ja/starter_deck"
    },
    {
     "title": {
-     "en": "NT-01 booster box at Brints Collectibles, SGD 180.00",
-     "he": "NT-01 קופסת בוסטרים ב-Brints Collectibles, SGD 180.00"
+     "en": "ST-02 starter deck at PochaCards, HKD 85.00",
+     "he": "ST-02 חפיסת התחלה ב-PochaCards, HKD 85.00"
     },
-    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "url": "https://www.pochacards.com/shop/deck-st-02",
     "change": null,
-    "importance": "medium",
-    "supplier": "brints",
-    "product": "nt-01-en",
-    "opportunity": "offer:brints/nt-01-en/booster_box"
+    "importance": "high",
+    "supplier": "pochacards",
+    "product": "st-02-ja",
+    "opportunity": "offer:pochacards/st-02-ja/starter_deck"
    },
    {
     "title": {
-     "en": "NT-01 booster box at TCG Europe, EUR 199.90",
-     "he": "NT-01 קופסת בוסטרים ב-TCG Europe, EUR 199.90"
+     "en": "ST-03 starter deck at PochaCards, HKD 85.00",
+     "he": "ST-03 חפיסת התחלה ב-PochaCards, HKD 85.00"
     },
-    "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+    "url": "https://www.pochacards.com/shop/deck-st-03",
     "change": null,
-    "importance": "medium",
-    "supplier": "tcg-europe",
-    "product": "nt-01-en",
-    "opportunity": "offer:tcg-europe/nt-01-en/booster_box"
+    "importance": "high",
+    "supplier": "pochacards",
+    "product": "st-03-ja",
+    "opportunity": "offer:pochacards/st-03-ja/starter_deck"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at PochaCards, HKD 400.00",
+     "he": "NT-01 קופסת בוסטרים ב-PochaCards, HKD 400.00"
+    },
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "change": null,
+    "importance": "high",
+    "supplier": "pochacards",
+    "product": "nt-01-ja",
+    "opportunity": "offer:pochacards/nt-01-ja/booster_box"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at Shumiya, HKD 480.00",
+     "he": "NT-01 קופסת בוסטרים ב-Shumiya, HKD 480.00"
+    },
+    "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+    "change": null,
+    "importance": "high",
+    "supplier": "shumiya",
+    "product": "nt-01-ja",
+    "opportunity": "offer:shumiya/nt-01-ja/booster_box"
    },
    {
     "title": {
@@ -689,34 +565,22 @@
     },
     "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
     "change": null,
-    "importance": "medium",
+    "importance": "high",
     "supplier": "tcg-factory",
     "product": "nt-01-en",
     "opportunity": "offer:tcg-factory/nt-01-en/booster_box"
    },
    {
     "title": {
-     "en": "NT-01 booster box at Decks y Mazos, MXN 4,500.00",
-     "he": "NT-01 קופסת בוסטרים ב-Decks y Mazos, MXN 4,500.00"
+     "en": "ST-01 starter deck at Shumiya, HKD 99.90",
+     "he": "ST-01 חפיסת התחלה ב-Shumiya, HKD 99.90"
     },
-    "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+    "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
     "change": null,
-    "importance": "medium",
-    "supplier": "decks-y-mazos",
-    "product": "nt-01-en",
-    "opportunity": "offer:decks-y-mazos/nt-01-en/booster_box"
-   },
-   {
-    "title": {
-     "en": "NT-01 booster box at The One Piece Vault, USD 234.00",
-     "he": "NT-01 קופסת בוסטרים ב-The One Piece Vault, USD 234.00"
-    },
-    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
-    "change": null,
-    "importance": "medium",
-    "supplier": "the-one-piece-vault",
-    "product": "nt-01-en",
-    "opportunity": "offer:the-one-piece-vault/nt-01-en/booster_box"
+    "importance": "high",
+    "supplier": "shumiya",
+    "product": "st-01-ja",
+    "opportunity": "offer:shumiya/st-01-ja/starter_deck"
    }
   ],
   "cases": [
@@ -734,15 +598,15 @@
    },
    {
     "title": {
-     "en": "NT-01 sealed case at Brints Collectibles, SGD 2,160.00",
-     "he": "NT-01 קרטון סגור ב-Brints Collectibles, SGD 2,160.00"
+     "en": "NT-01 sealed case at ACardTCG, HKD 5,640.00",
+     "he": "NT-01 קרטון סגור ב-ACardTCG, HKD 5,640.00"
     },
-    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
     "change": null,
-    "importance": "medium",
-    "supplier": "brints",
-    "product": "nt-01-en",
-    "opportunity": "offer:brints/nt-01-en/booster_case"
+    "importance": "high",
+    "supplier": "acardtcg",
+    "product": "nt-01-ja",
+    "opportunity": "offer:acardtcg/nt-01-ja/booster_case"
    }
   ],
   "products": [],
@@ -751,6 +615,215 @@
   "restocks": [],
   "expired": [],
   "updated": [
+   {
+    "title": {
+     "en": "NoSoloMerch",
+     "he": "NoSoloMerch"
+    },
+    "url": "https://nosolomerch.com/",
+    "change": {
+     "field": "risks",
+     "before": "no_legal_identity",
+     "after": null,
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "nosolomerch",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Universe TCG",
+     "he": "Universe TCG"
+    },
+    "url": "https://www.universetcg.com/",
+    "change": {
+     "field": "contact",
+     "before": "email: info@universetcg.com",
+     "after": "email: info@universetcg.com, phone: +34 603 97 27 47",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "universe-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gameology",
+     "he": "Gameology"
+    },
+    "url": "https://www.gameology.com.au/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: contactus@gameology.com.au, phone: (03) 9068 6040",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gameology",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "SC Collection",
+     "he": "SC Collection"
+    },
+    "url": "https://www.sc-collection.sg/",
+    "change": {
+     "field": "contact",
+     "before": "phone: +65 8388 2200",
+     "after": "email: hello@sc-collection.sg, phone: +65 8388 2200",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "sc-collection",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "KTCG",
+     "he": "KTCG"
+    },
+    "url": "https://ktcg.kr/",
+    "change": {
+     "field": "risks",
+     "before": null,
+     "after": "unfinished_policy",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "ktcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Game Academia Singapore",
+     "he": "Game Academia Singapore"
+    },
+    "url": "https://game-academia.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: sales@game-academia.com",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "game-academia",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCGHOBBY",
+     "he": "TCGHOBBY"
+    },
+    "url": "https://www.tcghobby.com/",
+    "change": {
+     "field": "contact",
+     "before": "form: https://www.tcghobby.com/pages/contact",
+     "after": "email: info@tcghobby.com, form: https://www.tcghobby.com/pages/contact, phone: +886 968 478 372",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcghobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCGHOBBY",
+     "he": "TCGHOBBY"
+    },
+    "url": "https://www.tcghobby.com/",
+    "change": {
+     "field": "risks",
+     "before": null,
+     "after": "one_sided_cancellation",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcghobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Corner",
+     "he": "TCG Corner"
+    },
+    "url": "https://tcg-corner.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: support@tcg-corner.com",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcg-corner",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Corner",
+     "he": "TCG Corner"
+    },
+    "url": "https://tcg-corner.com/",
+    "change": {
+     "field": "risks",
+     "before": null,
+     "after": "unfinished_policy",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcg-corner",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BaruZcard Tcg & Accessori",
+     "he": "BaruZcard Tcg & Accessori"
+    },
+    "url": "https://baruzcard.it/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: info@baruzcard.it",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "baruzcard",
+    "product": null,
+    "opportunity": null
+   },
    {
     "title": {
      "en": "NT-01 sealed case at Universe TCG, EUR 4,320.00",
@@ -775,29 +848,29 @@
   "credibility": [
    {
     "title": {
-     "en": "Turol Games",
-     "he": "Turol Games"
+     "en": "Oupi",
+     "he": "Oupi"
     },
-    "url": "https://www.turolgames.com/",
+    "url": "https://oupi.eu/",
     "change": {
      "field": "credibility",
      "before": null,
-     "after": "62",
+     "after": "89",
      "before_he": null,
      "after_he": null,
      "price": null
     },
-    "importance": "medium",
-    "supplier": "turol",
+    "importance": "high",
+    "supplier": "oupi",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "Samurai Sword Tokyo",
-     "he": "Samurai Sword Tokyo"
+     "en": "Gameology",
+     "he": "Gameology"
     },
-    "url": "https://samuraiswordtokyo.com/",
+    "url": "https://www.gameology.com.au/",
     "change": {
      "field": "credibility",
      "before": null,
@@ -807,254 +880,7 @@
      "price": null
     },
     "importance": "medium",
-    "supplier": "samurai-sword-tokyo",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "CARDOTAKU",
-     "he": "CARDOTAKU"
-    },
-    "url": "https://cardotaku.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "90",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "cardotaku",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "JumpIchiban",
-     "he": "JumpIchiban"
-    },
-    "url": "https://jumpichiban.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "84",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "jumpichiban",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Japan Figure Store",
-     "he": "Japan Figure Store"
-    },
-    "url": "https://japan-figure.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "75",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "japan-figure",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Nin-Nin-Game",
-     "he": "Nin-Nin-Game"
-    },
-    "url": "https://www.nin-nin-game.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "91",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "nin-nin-game",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "HobbyLink Japan",
-     "he": "HobbyLink Japan"
-    },
-    "url": "https://www.hlj.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "63",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "hobbylink-japan",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Game Academia Singapore",
-     "he": "Game Academia Singapore"
-    },
-    "url": "https://game-academia.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "89",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "game-academia",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Alphaspel",
-     "he": "Alphaspel"
-    },
-    "url": "https://alphaspel.se/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "80",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "alphaspel",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Aquitaz",
-     "he": "Aquitaz"
-    },
-    "url": "https://aquitaz.se/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "62",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "aquitaz",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Dracoon",
-     "he": "Dracoon"
-    },
-    "url": "https://dracoon.nl/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "79",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "dracoon",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "The Uncommon Shop",
-     "he": "The Uncommon Shop"
-    },
-    "url": "https://theuncommonshop.ch/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "77",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "the-uncommon-shop",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "BaruZcard Tcg & Accessori",
-     "he": "BaruZcard Tcg & Accessori"
-    },
-    "url": "https://baruzcard.it/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "89",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "baruzcard",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "Play-in",
-     "he": "Play-in"
-    },
-    "url": "https://www.play-in.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "52",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "play-in",
-    "product": null,
-    "opportunity": null
-   },
-   {
-    "title": {
-     "en": "ToyWiz",
-     "he": "ToyWiz"
-    },
-    "url": "https://toywiz.com/",
-    "change": {
-     "field": "credibility",
-     "before": null,
-     "after": "56",
-     "before_he": null,
-     "after_he": null,
-     "price": null
-    },
-    "importance": "medium",
-    "supplier": "toywiz",
+    "supplier": "gameology",
     "product": null,
     "opportunity": null
    }
@@ -1062,29 +888,48 @@
   "israel": [
    {
     "title": {
-     "en": "MyPops",
-     "he": "MyPops"
+     "en": "NoSoloMerch",
+     "he": "NoSoloMerch"
     },
-    "url": "https://www.mypops.ca/",
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
     "change": {
      "field": "israel",
      "before": "not_investigated",
-     "after": "international_unconfirmed",
+     "after": "no",
      "before_he": null,
      "after_he": null,
      "price": null
     },
     "importance": "medium",
-    "supplier": "mypops-ca",
+    "supplier": "nosolomerch",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "New Realm Games",
-     "he": "New Realm Games"
+     "en": "Jumanji Games",
+     "he": "Jumanji Games"
     },
-    "url": "https://newrealmgames.com/",
+    "url": "https://www.jumanjigames.it/page/shipping-policy",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "jumanji",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oupi",
+     "he": "Oupi"
+    },
+    "url": "https://oupi.eu/en/content/1-shipping-and-returns",
     "change": {
      "field": "israel",
      "before": "not_investigated",
@@ -1093,27 +938,46 @@
      "after_he": null,
      "price": null
     },
-    "importance": "medium",
-    "supplier": "new-realm-games",
+    "importance": "high",
+    "supplier": "oupi",
     "product": null,
     "opportunity": null
    },
    {
     "title": {
-     "en": "ToyWiz",
-     "he": "ToyWiz"
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
     },
-    "url": "https://toywiz.com/",
+    "url": "https://www.hobbydigi.com/",
     "change": {
      "field": "israel",
      "before": "not_investigated",
-     "after": "international_unconfirmed",
+     "after": "inquiry",
      "before_he": null,
      "after_he": null,
      "price": null
     },
     "importance": "medium",
-    "supplier": "toywiz",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "QueensCards",
+     "he": "QueensCards"
+    },
+    "url": "https://www.queenscards.com/page/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "confirmed",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "queenscards",
     "product": null,
     "opportunity": null
    }
@@ -1137,9 +1001,598 @@
     "supplier": "tcg-factory",
     "product": null,
     "opportunity": null
+   },
+   {
+    "title": {
+     "en": "NoSoloMerch",
+     "he": "NoSoloMerch"
+    },
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "change": {
+     "field": "carriers",
+     "before": null,
+     "after": "UPS",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "nosolomerch",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "NoSoloMerch",
+     "he": "NoSoloMerch"
+    },
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "change": {
+     "field": "shipping_cost",
+     "before": "Free shipping over €100. The site lists no destination countries.",
+     "after": "€5 within Spain, free from €99.",
+     "before_he": "משלוח חינם בהזמנה מעל 100 אירו. האתר לא מפרט מדינות יעד.",
+     "after_he": "5 אירו בתוך ספרד, חינם מ-99 אירו.",
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "nosolomerch",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "NoSoloMerch",
+     "he": "NoSoloMerch"
+    },
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "change": {
+     "field": "paypal",
+     "before": null,
+     "after": "yes",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "nosolomerch",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "NoSoloMerch",
+     "he": "NoSoloMerch"
+    },
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer, card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "nosolomerch",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Universe TCG",
+     "he": "Universe TCG"
+    },
+    "url": "https://www.universetcg.com/policies/refund-policy",
+    "change": {
+     "field": "allocation",
+     "before": null,
+     "after": "Pre-orders do not guarantee supply. Orders of several units may be reduced, and what is missing is refunded.",
+     "before_he": null,
+     "after_he": "הזמנה מוקדמת לא מבטיחה אספקה. הזמנה של כמה יחידות עשויה להצטמצם, ומה שחסר מוחזר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "universe-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Jumanji Games",
+     "he": "Jumanji Games"
+    },
+    "url": "https://www.jumanjigames.it/page/shipping-policy",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "€5 within Italy, free from €30.",
+     "before_he": null,
+     "after_he": "5 אירו בתוך איטליה, חינם מ-30 אירו.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "jumanji",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oupi",
+     "he": "Oupi"
+    },
+    "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+    "change": {
+     "field": "shipping_cost",
+     "before": "Free tracked delivery on orders over €60; destinations not listed.",
+     "after": "To Israel: €35 for orders under €90, €42 up to €150, €54 up to €250, and up to €742 above €7,000.",
+     "before_he": "משלוח חינם עם מעקב בהזמנה מעל 60 אירו; היעדים לא מפורטים.",
+     "after_he": "לישראל: 35 אירו להזמנה עד 90 אירו, 42 עד 150, 54 עד 250, ועד 742 אירו בהזמנה מעל 7,000.",
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "oupi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oupi",
+     "he": "Oupi"
+    },
+    "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+    "change": {
+     "field": "israel_rate",
+     "before": null,
+     "after": "EUR 42.00",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oupi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oupi",
+     "he": "Oupi"
+    },
+    "url": "https://oupi.eu/en/",
+    "change": {
+     "field": "paypal",
+     "before": null,
+     "after": "yes",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oupi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oupi",
+     "he": "Oupi"
+    },
+    "url": "https://oupi.eu/en/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oupi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oupi",
+     "he": "Oupi"
+    },
+    "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "change": {
+     "field": "wholesale_account",
+     "before": null,
+     "after": "These terms cover private buyers only, not businesses.",
+     "before_he": null,
+     "after_he": "התנאים האלה חלים רק על קונים פרטיים, לא על עסקים.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oupi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oupi",
+     "he": "Oupi"
+    },
+    "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "change": {
+     "field": "preorder",
+     "before": null,
+     "after": "A pre-order is held only after full payment, in order of purchase. An item that cannot be supplied is refunded.",
+     "before_he": null,
+     "after_he": "הזמנה מוקדמת נשמרת רק אחרי תשלום מלא, לפי סדר הרכישה. פריט שלא ניתן לספק מוחזר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oupi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oupi",
+     "he": "Oupi"
+    },
+    "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Returns are accepted within 30 days, and refunds are paid within 14 days.",
+     "before_he": null,
+     "after_he": "החזרות מתקבלות תוך 30 יום, וההחזר משולם תוך 14 יום.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oupi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gameology",
+     "he": "Gameology"
+    },
+    "url": "https://www.gameology.com.au/policies/refund-policy",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "Once an order is being processed, it is very hard to cancel or change.",
+     "before_he": null,
+     "after_he": "אחרי שהטיפול בהזמנה מתחיל, קשה מאוד לבטל או לשנות אותה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gameology",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "SC Collection",
+     "he": "SC Collection"
+    },
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "apple_pay, card, google_pay",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "sc-collection",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "SC Collection",
+     "he": "SC Collection"
+    },
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "change": {
+     "field": "deposit",
+     "before": null,
+     "after": "If a pre-order cannot be supplied, the deposit is refunded in full. There are no change-of-mind returns.",
+     "before_he": null,
+     "after_he": "אם אי אפשר לספק הזמנה מוקדמת, המקדמה מוחזרת במלואה. אין החזרה בגלל חרטה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "sc-collection",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "KTCG",
+     "he": "KTCG"
+    },
+    "url": "https://ktcg.kr/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Returns can be requested within 30 days of delivery. Refunds are paid within 10 business days.",
+     "before_he": null,
+     "after_he": "אפשר לבקש החזרה תוך 30 יום מהמסירה. ההחזר משולם תוך 10 ימי עסקים.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "ktcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Game Academia Singapore",
+     "he": "Game Academia Singapore"
+    },
+    "url": "https://game-academia.com/policies/refund-policy",
+    "change": {
+     "field": "preorder",
+     "before": null,
+     "after": "If stock falls short, a pre-order can be cancelled for a refund. A delay by the distributor is not refunded.",
+     "before_he": null,
+     "after_he": "אם המלאי לא מספיק, אפשר לבטל הזמנה מוקדמת ולקבל החזר. על עיכוב של המפיץ אין החזר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "game-academia",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCGHOBBY",
+     "he": "TCGHOBBY"
+    },
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "change": {
+     "field": "paypal",
+     "before": null,
+     "after": "yes",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcghobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCGHOBBY",
+     "he": "TCGHOBBY"
+    },
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "apple_pay, card, google_pay, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcghobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCGHOBBY",
+     "he": "TCGHOBBY"
+    },
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "change": {
+     "field": "preorder",
+     "before": null,
+     "after": "Pre-orders and backorders are final sale and cannot be cancelled or refunded.",
+     "before_he": null,
+     "after_he": "הזמנות מוקדמות והזמנות מלאי עתידי הן סופיות, בלי ביטול ובלי החזר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcghobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCGHOBBY",
+     "he": "TCGHOBBY"
+    },
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "Other orders can be cancelled within 24 hours, less a 10% fee.",
+     "before_he": null,
+     "after_he": "הזמנות אחרות אפשר לבטל תוך 24 שעות, בניכוי 10% עמלה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcghobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Corner",
+     "he": "TCG Corner"
+    },
+    "url": "https://tcg-corner.com/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Returns can be requested within 30 days of delivery. Refunds are paid within 10 business days.",
+     "before_he": null,
+     "after_he": "אפשר לבקש החזרה תוך 30 יום מהמסירה. ההחזר משולם תוך 10 ימי עסקים.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcg-corner",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BaruZcard Tcg & Accessori",
+     "he": "BaruZcard Tcg & Accessori"
+    },
+    "url": "https://baruzcard.it/policies/refund-policy",
+    "change": {
+     "field": "paypal",
+     "before": null,
+     "after": "yes",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "baruzcard",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BaruZcard Tcg & Accessori",
+     "he": "BaruZcard Tcg & Accessori"
+    },
+    "url": "https://baruzcard.it/policies/refund-policy",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "baruzcard",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BaruZcard Tcg & Accessori",
+     "he": "BaruZcard Tcg & Accessori"
+    },
+    "url": "https://baruzcard.it/policies/refund-policy",
+    "change": {
+     "field": "deposit",
+     "before": null,
+     "after": "The 10% whitelist deposit is refundable. A pre-order that cannot be supplied is refunded in full.",
+     "before_he": null,
+     "after_he": "מקדמת הרשימה, 10%, ניתנת להחזר. הזמנה מוקדמת שלא ניתן לספק מוחזרת במלואה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "baruzcard",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BaruZcard Tcg & Accessori",
+     "he": "BaruZcard Tcg & Accessori"
+    },
+    "url": "https://baruzcard.it/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Buyers may withdraw within 14 days of delivery. Refunds are paid within 14 days of the notice.",
+     "before_he": null,
+     "after_he": "אפשר לבטל תוך 14 יום מהמסירה. ההחזר משולם תוך 14 יום מההודעה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "baruzcard",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "New Realm Games",
+     "he": "New Realm Games"
+    },
+    "url": "https://newrealmgames.com/meta.json",
+    "change": {
+     "field": "carriers",
+     "before": null,
+     "after": "Canada Post",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "new-realm-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "New Realm Games",
+     "he": "New Realm Games"
+    },
+    "url": "https://newrealmgames.com/policies/shipping-policy",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "International shipping is calculated at checkout.",
+     "before_he": null,
+     "after_he": "עלות המשלוח לחו\"ל מחושבת בקופה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "new-realm-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "QueensCards",
+     "he": "QueensCards"
+    },
+    "url": "https://www.queenscards.com/page/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "An order can be cancelled within 14 days of receipt.",
+     "before_he": null,
+     "after_he": "אפשר לבטל עסקה תוך 14 יום מקבלת המוצר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "queenscards",
+    "product": null,
+    "opportunity": null
    }
   ],
   "official": [
+   {
+    "title": {
+     "en": "NT-01 Booster Pack Enter: Naruto Uzumaki!",
+     "he": "NT-01 Booster Pack Enter: Naruto Uzumaki!"
+    },
+    "url": "https://www.naruto-cardgame.com/jp/products/boosters/nt01.php",
+    "change": {
+     "field": "packaging",
+     "before": null,
+     "after": "booster_box=24 booster_pack, booster_case=12 booster_box",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": "nt-01-ja",
+    "opportunity": null
+   },
    {
     "title": {
      "en": "TCG Factory order deadline for NT-01",
@@ -1168,8 +1621,8 @@
   "deadlines": [
    {
     "title": {
-     "en": "NT-01 sealed case at Carousell Singapore, Naruto TCG, SGD 1,900.00: in 3 days",
-     "he": "NT-01 קרטון סגור ב-Carousell Singapore, Naruto TCG, SGD 1,900.00: בעוד 3 ימים"
+     "en": "NT-01 sealed case at Carousell Singapore, Naruto TCG, SGD 1,900.00: in 2 days",
+     "he": "NT-01 קרטון סגור ב-Carousell Singapore, Naruto TCG, SGD 1,900.00: בעוד 2 ימים"
     },
     "url": "https://www.carousell.sg/p/naruto-tcg-enter-naruto-uzumaki-booster-box-english-nt-01-1480534330/",
     "change": null,
@@ -1180,8 +1633,8 @@
    },
    {
     "title": {
-     "en": "NT-01 booster box at Carousell Singapore, Naruto TCG, SGD 165.00: in 3 days",
-     "he": "NT-01 קופסת בוסטרים ב-Carousell Singapore, Naruto TCG, SGD 165.00: בעוד 3 ימים"
+     "en": "NT-01 booster box at Carousell Singapore, Naruto TCG, SGD 165.00: in 2 days",
+     "he": "NT-01 קופסת בוסטרים ב-Carousell Singapore, Naruto TCG, SGD 165.00: בעוד 2 ימים"
     },
     "url": "https://www.carousell.sg/p/naruto-tcg-enter-naruto-uzumaki-booster-box-english-nt-01-1480534330/",
     "change": null,
@@ -1193,5 +1646,78 @@
   ],
   "issues": []
  },
- "coverage": {}
+ "coverage": {
+  "listing": {
+   "total": 54,
+   "checked": 49,
+   "verified": 49,
+   "failed": 0,
+   "pending": 4,
+   "manual": 0
+  },
+  "shipping": {
+   "total": 94,
+   "checked": 64,
+   "verified": 64,
+   "failed": 0,
+   "pending": 30,
+   "manual": 0
+  },
+  "payments": {
+   "total": 94,
+   "checked": 37,
+   "verified": 37,
+   "failed": 0,
+   "pending": 53,
+   "manual": 0
+  },
+  "reviews": {
+   "total": 94,
+   "checked": 89,
+   "verified": 89,
+   "failed": 0,
+   "pending": 5,
+   "manual": 0
+  },
+  "contact": {
+   "total": 94,
+   "checked": 52,
+   "verified": 52,
+   "failed": 0,
+   "pending": 39,
+   "manual": 0
+  },
+  "product": {
+   "total": 17,
+   "checked": 17,
+   "verified": 17,
+   "failed": 0,
+   "pending": 0,
+   "manual": 0
+  },
+  "msrp": {
+   "total": 23,
+   "checked": 23,
+   "verified": 23,
+   "failed": 0,
+   "pending": 0,
+   "manual": 0
+  },
+  "event": {
+   "total": 11,
+   "checked": 9,
+   "verified": 9,
+   "failed": 0,
+   "pending": 0,
+   "manual": 0
+  },
+  "channel": {
+   "total": 147,
+   "checked": 147,
+   "verified": 147,
+   "failed": 0,
+   "pending": 0,
+   "manual": 21
+  }
+ }
 }

@@ -25,6 +25,7 @@ Kind = Literal[
     "social_post",
     "source_problem",
     "opportunity",
+    "opportunity_lost",
     "daily_report",
     "record_changed",
 ]
@@ -64,6 +65,16 @@ class Item(BaseModel):
     premium: float | None = None
     previous_premium: float | None = None
     wholesale: bool = False  # the supplier sells wholesale
+    # What the ranking knows about the offer, for the owner's rules.
+    tier: str | None = None
+    score: int | None = None
+    credibility: int | None = None
+    reviews: int | None = None
+    rating: float | None = None  # out of 5
+    ships_to_israel: str | None = None
+    paypal: bool | None = None
+    quantity: int | None = None
+    details: Text | None = None  # more lines for a message
 
 
 UNITS = {

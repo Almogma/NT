@@ -55,6 +55,7 @@ class Reference:
     region: Region
     calculated: bool
     tax_included: bool | None
+    url: str | None = None  # the page an estimate rests on
 
 
 def reference(
@@ -82,6 +83,21 @@ def reference(
     return None
 
 
+def official_price(
+    data: Dataset, product: str, unit: str | None, country: str | None, at: datetime | None = None
+) -> Reference | None:
+    """The official price a listing is measured against."""
+    item = next((p for p in data.products if p.id == product), None)
+    if item is None or not unit:
+        return None
+    home: Region = "japan" if item.language == "ja" else "global"
+    # A Japanese edition has one official price wherever it is sold: Japan's.
+    first = home if item.language == "ja" or not country else region_of(country)
+    records = data.msrp if at is None else records_at(data.msrp, at)
+    order: list[Region] = [first, *(r for r in ("global", "asia", "japan") if r != first)]
+    return next((f for r in order if (f := reference(records, item, unit, r))), None)
+
+
 def premium(
     data: Dataset,
     product: str,
@@ -99,17 +115,19 @@ def premium(
     `rates` holds units of each currency for one shekel. A deposit is not a price.
     `at` measures against the official price in force at that time instead of the current one.
     """
-    item = next((p for p in data.products if p.id == product), None)
-    if item is None or not unit or not price_minor or not currency:
+    found = official_price(data, product, unit, country, at)
+    if found is None or not price_minor or not currency:
         return None
-    home: Region = "japan" if item.language == "ja" else "global"
-    # A Japanese edition has one official price wherever it is sold: Japan's.
-    first = home if item.language == "ja" or not country else region_of(country)
-    records = data.msrp if at is None else records_at(data.msrp, at)
-    order: list[Region] = [first, *(r for r in ("global", "asia", "japan") if r != first)]
-    found = next((f for r in order if (f := reference(records, item, unit, r))), None)
-    if found is None:
-        return None
+    return _percent_over(found, price_minor, currency, rates, tax_included)
+
+
+def _percent_over(
+    found: Reference,
+    price_minor: int,
+    currency: str,
+    rates: Mapping[str, float],
+    tax_included: bool | None,
+) -> float | None:
     amount = found.price.amount
     if tax_included is False and found.tax_included and found.region == "japan":
         amount = _round(amount / (1 + JAPAN_TAX / 100), found.price.currency)
@@ -120,6 +138,51 @@ def premium(
             return None
         amount *= theirs / ours
     return round((price_minor / _per_major(currency) / amount - 1) * 100, 4)
+
+
+# ---------- The estimate that stands in until Bandai publishes a price ----------
+
+
+def estimated_price(data: Dataset, product: str, unit: str | None) -> Reference | None:
+    """Another Bandai game's launch price with the owner's markup, or None.
+
+    Bandai publishing any price for the product ends its estimate, in every region and unit.
+    """
+    item = next((p for p in data.products if p.id == product), None)
+    record = next((e for e in data.estimates if product in e.products), None)
+    if item is None or record is None or not unit:
+        return None
+    if any(r.product == product and r.price for r in data.msrp):
+        return None
+    size = _size(unit, item)
+    if size is None or not size[1]:
+        return None
+    base = record.based_on
+    amount = base.price.amount * (100 + record.markup_percent) / 100 * size[0]
+    return Reference(
+        price=Money(amount=_round(amount, base.price.currency), currency=base.price.currency),
+        region=record.region,
+        calculated=True,
+        tax_included=base.tax_included,
+        url=str(base.source.url),
+    )
+
+
+def estimated_premium(
+    data: Dataset,
+    product: str,
+    unit: str | None,
+    price_minor: int | None,
+    currency: str | None,
+    rates: Mapping[str, float],
+    *,
+    tax_included: bool | None = None,
+) -> float | None:
+    """Percent above the estimate. Never word it as a distance from Bandai's price."""
+    found = estimated_price(data, product, unit)
+    if found is None or not price_minor or not currency:
+        return None
+    return _percent_over(found, price_minor, currency, rates, tax_included)
 
 
 def within_premium(percent: float | None, limit: float) -> bool:

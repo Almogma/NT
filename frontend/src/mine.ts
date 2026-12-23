@@ -1,8 +1,8 @@
 /** Everything personal: what you follow, your purchases and your alert rules. Kept in this browser only. */
 import { bookmarks, load, save, toggleBookmark } from "./store";
 
-export type Followed = "product" | "supplier" | "country" | "channel";
-const follows = load<Record<Exclude<Followed, "supplier">, string[]>>("follows", { product: [], country: [], channel: [] });
+export type Followed = "product" | "supplier" | "country" | "channel" | "opportunity";
+const follows = load<Record<Exclude<Followed, "supplier">, string[]>>("follows", { product: [], country: [], channel: [], opportunity: [] });
 
 /** Suppliers were saved before anything else could be followed, so they keep their own key. */
 export const followed = (kind: Followed): string[] => (kind === "supplier" ? [...bookmarks] : (follows[kind] ?? []));

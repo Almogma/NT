@@ -1,28 +1,32 @@
 {
  "version": 1,
  "week": "2026-W52",
- "since": "2026-12-16T21:06:37.521420Z",
- "generated_at": "2026-12-23T21:11:16.625171Z",
+ "since": "2026-12-16T21:44:49.514205Z",
+ "generated_at": "2026-12-23T22:44:56.883270Z",
  "runs": {
-  "monitor": 4,
+  "monitor": 6,
   "research": 1,
   "failed": 0
  },
  "markets": {
   "en": {
-   "listings": 65,
+   "listings": 73,
    "orderable": 22,
    "average_premium": null,
    "measured": 0
   },
   "ja": {
-   "listings": 4,
-   "orderable": 2,
+   "listings": 14,
+   "orderable": 11,
    "average_premium": 120.7,
    "measured": 1
   }
  },
  "countries": [
+  [
+   "HK",
+   10
+  ],
   [
    "SG",
    8
@@ -37,10 +41,6 @@
   ],
   [
    "CA",
-   1
-  ],
-  [
-   "HK",
    1
   ],
   [
@@ -60,7 +60,7 @@
    1
   ]
  ],
- "opened": 0,
+ "opened": 4,
  "restocked": 0,
  "closed": 0,
  "price_moves": [],
@@ -182,6 +182,246 @@
    "change": null,
    "importance": "medium",
    "supplier": "da-card-world",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Trinity Hobby",
+    "he": "Trinity Hobby"
+   },
+   "url": "https://trinityhobby.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "trinity-hobby",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dragon Eye Gaming",
+    "he": "Dragon Eye Gaming"
+   },
+   "url": "https://dragoneyegaming.net/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "dragon-eye-gaming",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "PunkOuter Games",
+    "he": "PunkOuter Games"
+   },
+   "url": "https://punkouter.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "punkouter-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Avacyn's TCG",
+    "he": "Avacyn's TCG"
+   },
+   "url": "https://www.avacynstcg.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "avacyn-tcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "TheSix TCGs Markham",
+    "he": "TheSix TCGs Markham"
+   },
+   "url": "https://thesixtcgsmarkham.ca/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "thesix-tcgs-markham",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "P-Rex Hobby",
+    "he": "P-Rex Hobby"
+   },
+   "url": "https://www.prexhobby.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "p-rex-hobby",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Many Realms",
+    "he": "Many Realms"
+   },
+   "url": "https://manyrealms.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "many-realms",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Hope Club",
+    "he": "Hope Club"
+   },
+   "url": "https://hopeclubshop.ca/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "hope-club",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Up Next",
+    "he": "Up Next"
+   },
+   "url": "https://zh.up-next.com.hk/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "up-next-hk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "ACardTCG",
+    "he": "ACardTCG"
+   },
+   "url": "https://www.acardtcg.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "acardtcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "PochaCards",
+    "he": "PochaCards"
+   },
+   "url": "https://www.pochacards.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "pochacards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dream Trading Card",
+    "he": "Dream Trading Card"
+   },
+   "url": "https://dreamtradingcard.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "dream-trading-card",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Shumiya",
+    "he": "Shumiya"
+   },
+   "url": "https://shumiya.com.hk/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "shumiya",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "General Card Shop",
+    "he": "General Card Shop"
+   },
+   "url": "https://www.generalcardshop.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "general-card-shop-hk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Battle City",
+    "he": "Battle City"
+   },
+   "url": "https://www.battlecity.com.tw/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "battle-city-tw",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Cherry Collectables",
+    "he": "Cherry Collectables"
+   },
+   "url": "https://www.cherrycollectables.com.au/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "cherry-collectables",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Ozzie Collectables",
+    "he": "Ozzie Collectables"
+   },
+   "url": "https://www.ozziecollectables.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "ozzie-collectables",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Hype Vault",
+    "he": "Hype Vault"
+   },
+   "url": "https://hypevault.co/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "hypevault",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Heavyarm",
+    "he": "Heavyarm"
+   },
+   "url": "https://heavyarm-asia.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "heavyarm-asia",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kitadex",
+    "he": "Kitadex"
+   },
+   "url": "https://kitadex.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kitadex-id",
    "product": null,
    "opportunity": null
   },
@@ -403,6 +643,63 @@
   }
  ],
  "credibility": [
+  {
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "oupi",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gameology",
+    "he": "Gameology"
+   },
+   "url": "https://www.gameology.com.au/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "gameology",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gameology",
+    "he": "Gameology"
+   },
+   "url": "https://www.gameology.com.au/",
+   "change": {
+    "field": "credibility",
+    "before": "74",
+    "after": null,
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "gameology",
+   "product": null,
+   "opportunity": null
+  },
   {
    "title": {
     "en": "Turol Games",
@@ -763,16 +1060,16 @@
    "product": "st-01-ja"
   }
  ],
- "days_measured": 0,
+ "days_measured": 1,
  "coverage": {
-  "listing": null,
-  "shipping": null,
-  "payments": null,
-  "reviews": null,
-  "contact": null,
-  "product": null,
-  "msrp": null,
-  "event": null,
-  "channel": null
+  "listing": 92.5,
+  "shipping": 68.1,
+  "payments": 41.1,
+  "reviews": 94.7,
+  "contact": 57.1,
+  "product": 100.0,
+  "msrp": 100.0,
+  "event": 100.0,
+  "channel": 100.0
  }
 }

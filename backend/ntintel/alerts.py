@@ -64,6 +64,14 @@ class Rule(Model):
     max_premium: float | None = None  # percent above Bandai's price; 0 is at or below it
     min_premium_drop: float | None = Field(default=None, gt=0)  # percentage points
     wholesale: bool = False  # only suppliers that sell wholesale
+    # From here on, what is not known does not pass.
+    tiers: list[Literal["super_hot", "hot", "hot_forwarding"]] = []
+    min_credibility: int | None = Field(default=None, ge=0, le=100)
+    min_reviews: int | None = Field(default=None, ge=1)
+    min_rating: float | None = Field(default=None, ge=1, le=5)
+    min_quantity: int | None = Field(default=None, ge=1)
+    ships_to_israel: bool = False  # only where direct shipping is confirmed
+    paypal: bool = False
     priority: int = Field(default=3, ge=1, le=3)  # the least urgent level that still passes
     channels: list[Literal["telegram", "discord", "email", "web_push"]] = []
 
@@ -126,11 +134,24 @@ def fits(item: Item, rule: Rule, channel: str, rates: Callable[[], Rates]) -> bo
         (rule.countries, item.country),
         (rule.languages, item.language),
         (rule.units, item.unit),
+        (rule.tiers, item.tier),
     )
     if any(allowed and value not in allowed for allowed, value in filters):
         return False
     if rule.wholesale and not item.wholesale:
         return False
+    if rule.ships_to_israel and item.ships_to_israel != "confirmed":
+        return False
+    if rule.paypal and not item.paypal:
+        return False
+    for least, value in (
+        (rule.min_credibility, item.credibility),
+        (rule.min_reviews, item.reviews),
+        (rule.min_rating, item.rating),
+        (rule.min_quantity, item.quantity),
+    ):
+        if least is not None and (value is None or value < least):
+            return False
     if rule.max_premium is not None and not within_premium(item.premium, rule.max_premium):
         return False
     if rule.min_premium_drop is not None and _drop(item) < rule.min_premium_drop:
@@ -182,15 +203,21 @@ def compose(items: list[Item], language: str, quotes: Mapping[str, str]) -> Mess
     items = sorted(items, key=lambda i: i.priority)
     if len(items) == 1:
         [item] = items
-        body = "\n".join(filter(None, (_premium(item, language), quotes.get(item.id))))
+        body = "\n".join(_more(item, language, quotes))
         return Message(getattr(item.title, language), body, item.url)
     lines = []
     for item in items[:MAX_LISTED]:
         lines += [f"• {getattr(item.title, language)}", item.url]
-        lines += filter(None, (_premium(item, language), quotes.get(item.id)))
+        lines += _more(item, language, quotes)
     if len(items) > MAX_LISTED:
         lines.append(WORDS[language]["more"].format(n=len(items) - MAX_LISTED))
     return Message(WORDS[language]["many"].format(n=len(items)), "\n".join(lines), SITE)
+
+
+def _more(item: Item, language: str, quotes: Mapping[str, str]) -> list[str]:
+    # The details name the price's place beside the official one themselves.
+    said = getattr(item.details, language) if item.details else _premium(item, language)
+    return [line for line in (said, quotes.get(item.id)) if line]
 
 
 def _premium(item: Item, language: str) -> str | None:

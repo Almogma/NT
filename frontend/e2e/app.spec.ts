@@ -98,7 +98,7 @@ test("calculates a listing's landed cost and says what is missing", async ({ pag
   for (const name of ["paymentFeePercent", "conversionFeePercent", "dutyPercent"]) await page.locator(`[name=${name}]`).fill("0");
   await expect(result.locator(".total")).toContainText("₪10,384");
   await expect(result.locator(".warn")).toHaveCount(0);
-  await expect(result.locator(".premium")).toHaveText("MSRP unverified");
+  await expect(result.locator(".premium")).toHaveText(/% above the estimate$/);
 
   await page.locator("[data-save-scenario]").click();
   await page.locator("[data-clear]").click();
@@ -129,7 +129,8 @@ test("shows an official price only where Bandai published one, with its page", a
   await expect(page.locator(".facts.big")).toContainText("¥1,650");
   await expect(page.locator('.facts.big a[href^="https://www.naruto-cardgame.com/jp/"]')).toBeVisible();
   await page.goto("#/prices?tab=msrp&product=nt-01-en");
-  await expect(page.locator(".price-table .premium").first()).toHaveText("MSRP unverified");
+  await expect(page.locator(".price-table .premium.estimate").first()).toContainText("the estimate");
+  await expect(page.locator(".price-table .premium:not(.estimate)", { hasText: /%/ })).toHaveCount(0);
   await expect(page.getByText("Bandai has not published a price for NT-01 yet")).toBeVisible();
   await page.goto("#/prices?tab=msrp&product=nt-01-en&premium=100");
   await expect(page.locator(".empty")).toBeVisible();

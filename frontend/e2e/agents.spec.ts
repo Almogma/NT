@@ -1,6 +1,6 @@
 import { agentFiles, agents, expect, test } from "./site";
 
-const NEW = ["command", "opportunities", "opportunities?view=check", "opportunities?view=expired", "reports", "agents", "agents?tab=history", "agents?tab=changes", "agents?tab=settings"];
+const NEW = ["command", "opportunities", "opportunities?view=check", "opportunities?view=expired", "opportunities?view=rules", "opportunities?id=offer:turol/nt-01-en/booster_box", "reports", "agents", "agents?tab=history", "agents?tab=changes", "agents?tab=settings"];
 const opportunities = agentFiles["opportunities.json"] as { items: { id: string; tier: string; gates: string[]; factors: { id: string; weight: number; earned: number | null }[] }[] };
 const runs = agentFiles["runs.json"] as { runs: Record<string, unknown>[] };
 
@@ -11,36 +11,33 @@ for (const language of ["en", "he"]) {
     for (const path of NEW) {
       await page.goto(`#/${path}`);
       await expect(page.locator("#main h1")).toBeVisible();
-      await expect(page.locator("#main")).not.toContainText(/not_investigated|international_unconfirmed|supplier_un|needs_verification|undefined|NaN|→/);
+      await expect(page.locator("#main")).not.toContainText(/not_investigated|msrp_|international_unconfirmed|supplier_un|needs_verification|undefined|NaN|→/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
     }
   });
 }
 
 test("keeps unverified leads apart from verified opportunities, and explains both", async ({ page }) => {
-  const [first, ...rest] = structuredClone(opportunities.items);
-  const leads = rest.filter((item) => item.tier === "needs_verification" || item.tier === "expired");
-  await agents(page, { "opportunities.json": { ...opportunities, items: [{ ...first, tier: "hot", gates: [] }, ...leads] } });
+  await agents(page);
+  const of = (...tiers: string[]) => opportunities.items.filter((i) => tiers.includes(i.tier)).length;
   await page.goto("#/opportunities");
-  await expect(page.locator(".opportunity")).toHaveCount(1);
-  await expect(page.locator(".opportunity")).toContainText("Why it is here");
+  await expect(page.locator(".opportunity")).toHaveCount(of("interesting", "standard"));
   await page.locator(".opportunity summary").first().click();
   await expect(page.locator(".factors li").first()).toBeVisible();
   await page.getByRole("link", { name: "Needs verification" }).first().click();
   await expect(page.locator(".notice")).toContainText("not confirmed offers");
-  await expect(page.locator(".opportunity")).toHaveCount(rest.filter((i) => i.tier === "needs_verification").length);
-  await expect(page.locator(".opportunity .warn").first()).toBeVisible();
+  await expect(page.locator(".opportunity")).toHaveCount(of("needs_verification"));
+  await expect(page.locator(".opportunity .points-limit").first()).toBeVisible();
 });
 
 test("opens one opportunity from a report", async ({ page }) => {
   await agents(page);
   await page.goto("#/reports");
-  // In the sample the first listed offer has since left the ranking, and the last is still in it.
   await page.getByRole("link", { name: "Score and reasons" }).first().click();
-  await expect(page.locator(".notice")).toContainText("left the ranking");
-  await page.goBack();
-  await page.getByRole("link", { name: "Score and reasons" }).last().click();
-  await expect(page.locator(".found-one .opportunity")).toHaveCount(1);
+  await expect(page.locator(".opp-page h1")).toBeVisible();
+  await expect(page.locator(".check-row")).toHaveCount(11);
+  await page.goto("#/opportunities?id=offer:gone/nt-01-en/booster_box");
+  await expect(page.getByText("left the ranking")).toBeVisible();
 });
 
 test("says there is nothing yet instead of showing samples", async ({ page }) => {
@@ -67,15 +64,15 @@ test("tries out weights, refuses mistakes and hands over the settings file", asy
   await page.goto("#/agents?tab=settings");
   const copy = page.locator("[data-copy-settings]");
   await expect(copy).toBeDisabled();
-  await page.locator('[name="weight.market"]').fill("90");
+  await page.locator('[name="weight.quantity"]').fill("90");
   await expect(page.locator("[data-preview]")).toContainText("was");
   await expect(copy).toBeEnabled();
-  await page.locator('[name="weight.market"]').fill("900");
+  await page.locator('[name="weight.quantity"]').fill("900");
   await expect(page.locator("[data-apply]")).toContainText("Please correct");
   await expect(copy).toBeDisabled();
-  await page.locator('[name="weight.market"]').fill("90");
+  await page.locator('[name="weight.quantity"]').fill("90");
   await page.reload();
-  await expect(page.locator('[name="weight.market"]')).toHaveValue("90");
+  await expect(page.locator('[name="weight.quantity"]')).toHaveValue("90");
   await page.locator("[data-discard]").click();
-  await expect(page.locator('[name="weight.market"]')).toHaveValue("12");
+  await expect(page.locator('[name="weight.quantity"]')).toHaveValue("5");
 });

@@ -5,45 +5,60 @@ not known is left out and lowers the coverage; it is never counted as zero or gu
 and no database here.
 """
 
+from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from statistics import median
 from typing import Literal, get_args
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, model_validator
 
 from ntintel.agent import FACTORS, ZONE, AgentSettings, Factor
 from ntintel.connectors import OPEN, ZERO_DECIMAL
 from ntintel.dataset import Dataset, Money, Offer, Post, Supplier
+from ntintel.hot import (
+    WAREHOUSE,
+    Check,
+    Comparable,
+    Landed,
+    Official,
+    Previous,
+    Prices,
+    Reviews,
+    Route,
+    Said,
+    TierChange,
+    classify,
+    explain,
+    is_promising,
+    premium_of,
+    read_reviews,
+    route,
+    run_checks,
+    tier_change,
+)
 from ntintel.items import money
-from ntintel.msrp import premium
+from ntintel.msrp import estimated_premium, estimated_price, official_price, premium
 
-Tier = Literal["hot", "good", "watch", "needs_verification", "expired"]
+Tier = Literal[
+    "super_hot",
+    "hot",
+    "hot_forwarding",  # as good as hot, but only through the owner's warehouse in the US
+    "interesting",
+    "standard",
+    "needs_verification",
+    "expired",
+]
+TIERS: tuple[Tier, ...] = get_args(Tier)  # the best first
+HOT: tuple[Tier, ...] = ("super_hot", "hot", "hot_forwarding")
+RENAMED = {"good": "interesting", "watch": "standard"}  # in files from before 24 December 2026
 # Where an opportunity is in its life. Nothing is deleted: a closed one stays for its history,
 # and comes back to life when a reading shows that it can be ordered again.
 Stage = Literal["pending", "active", "unavailable", "expired", "archived"]
 Flag = Literal["restocked", "updated", "unreachable", "stale", "conflicting"]
 ARCHIVE_AFTER = timedelta(days=30)
 RECENT = timedelta(days=7)
-# Any of these sends an opportunity to "needs verification", whatever its price.
-VerifyGate = Literal[
-    "supplier_unknown",  # a seller without a supplier record, such as one on a marketplace
-    "supplier_unrated",
-    "supplier_low",
-    "supplier_high_risk",
-    "stale",
-    "state_unknown",
-]
-# These only keep it from being hot.
-CapGate = Literal[
-    "no_price",
-    "price_unmeasured",  # neither an official price nor enough other sellers to compare with
-    "not_orderable",
-    "low_coverage",
-]
-VERIFY_GATES: set[str] = set(get_args(VerifyGate))
-
 MARKET_MINIMUM = 3  # other sellers' prices needed before there is a market to compare with
 CASE_BOXES = 12
 POSTS = ("preorder", "interest_list", "allocation", "restock")
@@ -108,19 +123,43 @@ class Opportunity(Model):
     reopened_at: AwareDatetime | None = None
     changed_at: AwareDatetime | None = None  # the last change that matters
     monitored: bool = False  # its page is read by the scheduled job
+    reviews: Reviews | None = None
+    route: Route = "unknown"
+    prices: Prices = Prices()
     score: int
     coverage: int
     tier: Tier
+    tier_changed: TierChange | None = None
+    promising: bool = False  # it needs verification, and looks worth the work
     stage: Stage = "pending"
     flags: list[Flag] = []
     conflicts: list[Conflict] = []
     factors: list[FactorScore]
-    gates: list[str]
+    checks: list[Check] = []
+    gates: list[str]  # what stands between it and being hot
+    reasons: list[Said] = []
+    limits: list[Said] = []
+
+    @model_validator(mode="before")
+    @classmethod
+    def _older_file(cls, raw: object) -> object:
+        if isinstance(raw, dict) and raw.get("tier") in RENAMED:
+            raw = raw | {"tier": RENAMED[raw["tier"]]}
+        if isinstance(raw, dict) and "checks" not in raw:
+            raw = raw | {"factors": []}  # They had other names and weights.
+        return raw
+
+
+class Blocker(Model):
+    gate: str
+    count: int
 
 
 class Opportunities(Model):
     version: Literal[1] = 1
     generated_at: AwareDatetime
+    counts: dict[Tier, int] = {}
+    blockers: list[Blocker] = []  # what keeps open offers from being hot, the most common first
     items: list[Opportunity]
 
 
@@ -128,6 +167,9 @@ class Opportunities(Model):
 class Rating:
     score: int | None  # None when there is too little evidence to rate the supplier
     label: str
+    identity: float | None = None  # how well it is known who runs the shop, 0 to 1
+    severe: str | None = None  # the page about an open risk that rules the shop out
+    researched: bool = False  # somebody looked into its background
 
 
 @dataclass(frozen=True)
@@ -181,6 +223,13 @@ def _post_id(post: Post, product: str) -> str:
     return f"post:{post.id}" if len(post.products) == 1 else f"post:{post.id}/{product}"
 
 
+def _firmness(item: Opportunity) -> float:
+    """What sorts offers of one class: a high score of which little is known is not a high score."""
+    if item.tier != "needs_verification":
+        return item.score + item.coverage / 1000
+    return item.score * item.coverage / 100 + (100 if item.promising else 0)
+
+
 class Ranking:
     def __init__(
         self,
@@ -202,9 +251,7 @@ class Ranking:
         self.products = {p.id: p for p in data.products}
         self.suppliers = {s.id: s for s in data.suppliers}
         self.channels = {c.id: c for c in data.channels}
-        self.reachable = {
-            country for f in data.forwarders if f.ships_to_israel for country in f.warehouses
-        }
+        self.reviews = {c.supplier: read_reviews(c) for c in data.credibility}
         self.duplicates = 0
 
     def rank(self) -> Opportunities:
@@ -215,17 +262,25 @@ class Ranking:
             for o in found
             if (price := shekels(o.price_minor, o.currency, self.rates))
         ]
-        for item in found:
-            self._score(item, market)
-        order: dict[str, int] = {
-            "hot": 0,
-            "good": 1,
-            "watch": 2,
-            "needs_verification": 3,
-            "expired": 4,
+        credible = {
+            o.supplier or o.id
+            for o in found
+            if o.credibility is not None
+            and o.credibility >= self.settings.thresholds.min_credibility
+            and o.state in OPEN
         }
-        found.sort(key=lambda o: (order[o.tier], -o.score, -o.coverage, o.id))
-        return Opportunities(generated_at=self.now, items=found)
+        for item in found:
+            self._score(item, market, credible)
+        found.sort(key=lambda o: (TIERS.index(o.tier), -_firmness(o), o.id))
+        blocked = Counter(g for o in found if o.tier not in (*HOT, "expired") for g in o.gates)
+        if self.settings.thresholds.estimate_allows != "interesting":
+            del blocked["msrp_estimated"]  # it only keeps an offer from being super hot
+        return Opportunities(
+            generated_at=self.now,
+            counts={tier: sum(o.tier == tier for o in found) for tier in TIERS},
+            blockers=[Blocker(gate=g, count=n) for g, n in blocked.most_common()],
+            items=found,
+        )
 
     def _blank(self, **fields) -> Opportunity:
         """The facts, before anything is worked out from them."""
@@ -242,7 +297,7 @@ class Ranking:
             market_gap=None,
             score=0,
             coverage=0,
-            tier="watch",
+            tier="standard",
             factors=[],
             gates=[],
         )
@@ -254,6 +309,7 @@ class Ranking:
             "credibility": rating.score if rating else None,
             "ships_to_israel": supplier.shipping.status if supplier else "not_investigated",
             "paypal": supplier.accepts_paypal if supplier else None,
+            "reviews": self.reviews.get(supplier.id) if supplier else None,
         }
 
     def _from_offer(self, offer: Offer) -> Opportunity:
@@ -347,30 +403,15 @@ class Ranking:
 
     # ---------- Scoring ----------
 
-    def _score(self, item: Opportunity, market: list[tuple]) -> None:
-        price = shekels(item.price_minor, item.currency, self.rates)
+    def _score(self, item: Opportunity, market: list[tuple], credible: set[str]) -> None:
         others: dict[str, float] = {}
         for product, unit, seller, amount in market:
             if (product, unit) == (item.product, item.unit) and seller != (
                 item.supplier or item.id
             ):
                 others[seller] = min(amount, others.get(seller, amount))
-        middle = median(others.values()) if len(others) >= MARKET_MINIMUM else None
-        if price and middle:
-            item.market_gap = round((price / middle - 1) * 100, 1)
-        above = premium(
-            self.data,
-            item.product,
-            item.unit,
-            item.price_minor,
-            item.currency,
-            item.country,
-            self.rates,
-        )
-        item.premium = None if above is None else round(above, 1)
-
-        parts = self._parts(item, price, middle)
-        weights = self.settings.weights
+        self._compare(item, others, credible)
+        parts, weights = self._parts(item), self.settings.weights
         item.factors = [
             FactorScore(
                 id=name,
@@ -380,86 +421,141 @@ class Ranking:
             for name in FACTORS
         ]
         item.score, item.coverage = total(item.factors, weights)
-        item.gates = self._gates(item)
-        item.tier = self._tier(item)
+        supplier, limits = self.suppliers.get(item.supplier or ""), self.settings.thresholds
+        item.route = route(item)
+        rating = self.ratings.get(item.supplier or "")
+        item.checks, item.gates = run_checks(item, supplier, rating, limits, self.now)
+        closed = item.deadline is not None and item.deadline < self.today
+        item.tier = (
+            "expired" if closed or item.state == "sold_out" else classify(item, limits)  # type: ignore[assignment]
+        )
+        item.promising = is_promising(item, limits)
         earlier = self.before.get(item.id)
+        if earlier:
+            changed = tier_change(earlier.tier, earlier.gates, item, self.now)
+            item.tier_changed = changed or earlier.tier_changed
         if item.tier == "expired":
             was = earlier.closed_at if earlier else None
             item.closed_at = was or (self.now if earlier else item.verified_at)
         elif earlier and earlier.tier == "expired":
             item.reopened_at = self.now
         item.stage, item.flags = self._stage(item), self._flags(item)
+        item.reasons, item.limits = explain(item, supplier, limits, self.now)
 
-    def _parts(
-        self, item: Opportunity, price: float | None, middle: float | None
-    ) -> dict[Factor, float | None]:
+    def _compare(self, item: Opportunity, others: dict[str, float], credible: set[str]) -> None:
+        """The price beside Bandai's, beside other sellers', and beside what it was before."""
+        prices = item.prices = Prices()
+        found = official_price(self.data, item.product, item.unit, item.country)
+        if found:
+            prices.msrp = Official(
+                minor=found.price.minor,
+                currency=found.price.currency,
+                kind="calculated" if found.calculated else "official",
+                url=self._official_page(item.product, found.region),
+            )
+        price = shekels(item.price_minor, item.currency, self.rates)
+        above = premium(
+            self.data,
+            item.product,
+            item.unit,
+            item.price_minor,
+            item.currency,
+            item.country,
+            self.rates,
+        )
+        if above is not None:
+            item.premium, prices.multiplier = round(above, 1), round(1 + above / 100, 2)
+        self._estimate(item)
+        if price and len(others) >= MARKET_MINIMUM:
+            item.market_gap = round((price / median(others.values()) - 1) * 100, 1)
+        good = [amount for seller, amount in others.items() if seller in credible]
+        if price and good:
+            prices.comparable = Comparable(
+                count=len(good),
+                lowest_ils=round(min(good), 2),
+                median_ils=round(median(good), 2),
+                gap=round((price / median(good) - 1) * 100, 1),
+            )
+        if price:
+            supplier = self.suppliers.get(item.supplier or "")
+            rate = supplier.shipping.israel_rate if supplier else None
+            freight = shekels(*_minor(rate.price), self.rates) if rate else None
+            prices.landed = Landed(
+                goods_ils=round(price, 2),
+                shipping_ils=None if freight is None else round(freight, 2),
+                unknown=[*([] if freight is not None else ["shipping"]), "payment_fee", "taxes"],
+            )
+        self._remember(item)
+
+    def _estimate(self, item: Opportunity) -> None:
+        """Measure against the owner's reference, for as long as Bandai has published no price."""
+        if item.prices.msrp:
+            return
+        found = estimated_price(self.data, item.product, item.unit)
+        if found is None:
+            return
+        item.prices.estimate = Official(
+            minor=found.price.minor,
+            currency=found.price.currency,
+            kind="estimate",
+            url=found.url,
+        )
+        above = estimated_premium(
+            self.data, item.product, item.unit, item.price_minor, item.currency, self.rates
+        )
+        item.prices.estimate_premium = None if above is None else round(above, 1)
+
+    def _remember(self, item: Opportunity) -> None:
+        """What this listing cost before. Another currency is another price, not a change."""
+        earlier, prices = self.before.get(item.id), item.prices
+        prices.lowest_minor = item.price_minor
+        if earlier is None or not item.price_minor or earlier.currency != item.currency:
+            return
+        prices.previous = earlier.prices.previous
+        if earlier.price_minor and earlier.price_minor != item.price_minor:
+            percent = round((item.price_minor / earlier.price_minor - 1) * 100, 1)
+            prices.previous = Previous(minor=earlier.price_minor, at=self.now, percent=percent)
+        seen = [earlier.prices.lowest_minor, earlier.price_minor, item.price_minor]
+        prices.lowest_minor = min(filter(None, seen))
+
+    def _official_page(self, product: str, region: str) -> str | None:
+        records = [r for r in self.data.msrp if (r.product, r.region) == (product, region)]
+        return next((str(r.source.url) for r in records if r.price), None)
+
+    def _parts(self, item: Opportunity) -> dict[Factor, float | None]:
         """How good each part is, from 0 to 1. None when it is not known."""
-        supplier = self.suppliers.get(item.supplier or "")
-        shipping = item.ships_to_israel
-        rate = supplier.shipping.israel_rate if supplier else None
-        freight = shekels(*_minor(rate.price), self.rates) if rate else None
-        left = (item.deadline - self.today).days if item.deadline else None
-        evidence = {"unverified": 0.4, "corroborated": 0.75, "verified": 1.0}[item.status]
-        if (item.supplier, item.product, item.unit) in self.current:
-            evidence = min(1.0, evidence + 0.2)  # the shop's page is read again every few hours
+        landed, seen, above = item.prices.landed, item.reviews, premium_of(item)
+        shipping: float | None = {
+            "confirmed": 0.7,  # the rest is for a known and reasonable cost
+            "international_unconfirmed": 0.3,
+            "inquiry": 0.3,
+            "forwarder": 0.3,
+            "no": 0.0,
+        }.get(item.ships_to_israel)
+        if shipping == 0.7 and landed and landed.shipping_ils is not None:
+            shipping += 0.3 * between(landed.shipping_ils / landed.goods_ils, 0.05, 0.4)
+        elif item.country == WAREHOUSE and item.supplier and shipping is not None:
+            shipping = max(shipping, 0.4)
+        ready = {"in_stock": 1.0, "preorder": 0.9, "interest_list": 0.2, "announced": 0.2}
+        available = ready.get(item.state)
+        if available and item.origin == "post":
+            available *= 0.6
+        boxes = CASE_BOXES if item.unit == "booster_case" else 1
+        many = None if item.quantity is None else min(1.0, item.quantity * boxes / 24)
+        if item.unit == "booster_case":
+            many = 1.0
         return {
-            "premium": None if item.premium is None else between(item.premium, 0, 60),
-            "market": None if item.market_gap is None else between(item.market_gap, -20, 20),
+            "price": None if above is None else between(above, -15, 50),
             "credibility": None if item.credibility is None else item.credibility / 100,
-            "evidence": evidence,
-            "sealed_case": None if item.unit is None else float(item.unit == "booster_case"),
-            "quantity": None
-            if item.quantity is None
-            else min(1.0, item.quantity * (CASE_BOXES if item.unit == "booster_case" else 1) / 48),
-            "allocation": 1.0
-            if item.state == "in_stock"
-            else 0.0
-            if item.state in ("announced", "interest_list")
-            else None,
-            "israel": {
-                "confirmed": 1.0,
-                "forwarder": 0.6,
-                "inquiry": 0.4,
-                "international_unconfirmed": 0.4,
-                "no": 0.0,
-            }.get(shipping),
-            "international": {"confirmed": 1.0, "international_unconfirmed": 1.0}.get(shipping),
-            # Of no interest where the shop sends to Israel itself.
-            "forwarder": None
-            if item.country is None or shipping == "confirmed"
-            else float(item.country in self.reachable),
-            "paypal": None if item.paypal is None else float(item.paypal),
-            "deadline": None if left is None else between(left, 3, 30),
-            "landed": between((price + freight) / middle, 1.0, 1.5)
-            if price and freight is not None and middle
-            else None,
+            "shipping": shipping,
+            # Few reviews say little, however good they are.
+            "reviews": None
+            if seen is None
+            else between(seen.rating, 4.8, 3.0) * (0.4 + 0.6 * min(1.0, seen.count / 100)),
+            "availability": available,
+            "payment": None if item.paypal is None else 1.0 if item.paypal else 0.3,
+            "quantity": many,
         }
-
-    def _gates(self, item: Opportunity) -> list[str]:
-        limits = self.settings.thresholds
-        supplier = self.suppliers.get(item.supplier or "")
-        gates: list[str] = []
-        if supplier is None:
-            gates.append("supplier_unknown")
-        elif supplier.status in ("high_risk", "blacklisted"):
-            gates.append("supplier_high_risk")
-        elif item.credibility is None:
-            gates.append("supplier_unrated")
-        elif item.credibility < limits.min_credibility:
-            gates.append("supplier_low")
-        if self.now - item.verified_at > timedelta(days=limits.stale_days):
-            gates.append("stale")
-        if item.state == "unknown":
-            gates.append("state_unknown")
-        if item.price_minor is None:
-            gates.append("no_price")
-        elif item.premium is None and item.market_gap is None:
-            gates.append("price_unmeasured")
-        if item.state not in OPEN:
-            gates.append("not_orderable")
-        if item.coverage < limits.min_coverage:
-            gates.append("low_coverage")
-        return gates
 
     def _stage(self, item: Opportunity) -> Stage:
         if item.tier == "expired":
@@ -482,16 +578,6 @@ class Ranking:
             found.append("conflicting")
         return found
 
-    def _tier(self, item: Opportunity) -> Tier:
-        if item.state == "sold_out" or (item.deadline and item.deadline < self.today):
-            return "expired"
-        if VERIFY_GATES & set(item.gates):
-            return "needs_verification"
-        limits = self.settings.thresholds
-        if item.score >= limits.hot and not item.gates:
-            return "hot"
-        return "good" if item.score >= limits.good else "watch"
-
 
 def _conflicts(offer: Opportunity, post: Opportunity) -> list[Conflict]:
     """Where a shop's post and its own listing disagree, unless the post is plainly older news."""
@@ -509,9 +595,3 @@ def _conflicts(offer: Opportunity, post: Opportunity) -> list[Conflict]:
         for name, (a, b) in pairs.items()
         if a and b and a != b
     ]
-
-
-def reasons(item: Opportunity) -> list[Factor]:
-    """What speaks for an opportunity, the heaviest first. The twin is in agent.ts."""
-    strong = [f for f in item.factors if f.earned and f.earned >= 0.7 * f.weight]
-    return [f.id for f in sorted(strong, key=lambda f: -(f.earned or 0))]

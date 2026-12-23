@@ -48,7 +48,7 @@ function theme(x: ReviewTheme): Html {
   return html`<li><b>${term("topic", x.topic)}</b>${x.cards != null && html` <span class="tag">${t(x.cards ? "cred.cards" : "cred.other")}</span>`}: ${own(x)} <span class="muted">${t(x.reports === "several" ? "cred.several" : "cred.one")}. ${when}</span></li>`;
 }
 
-function review(r: ReviewProfile): Html {
+export function review(r: ReviewProfile): Html {
   const themes = (direction: ReviewTheme["direction"]) => {
     const found = r.themes.filter((x) => x.direction === direction).toSorted((a, b) => (b.latest ?? "").localeCompare(a.latest ?? ""));
     return found.length > 0 && html`<div><h4>${t(`cred.${direction}`)}</h4><ul class="claims">${found.map(theme)}</ul></div>`;
