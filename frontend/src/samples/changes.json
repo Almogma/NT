@@ -2,404 +2,356 @@
  "version": 1,
  "items": [
   {
-   "id": "3831d0cbafbdf578",
-   "at": "2026-12-23T20:33:44.853045Z",
+   "id": "e6b9d20f705e29c3",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "supplier",
-   "ref": "blackfire",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "international_unconfirmed",
+   "ref": "tcg-factory",
+   "field": "allocation",
+   "before": null,
+   "after": "Shops that name it as their distributor and plan launch events with it come first. No guaranteed minimum has been confirmed.",
+   "before_he": null,
+   "after_he": "עדיפות לחנויות שבוחרות בו כמפיץ ומתכננות איתו אירועי השקה. כמות מינימלית מובטחת עוד לא אושרה.",
    "title": {
-    "en": "ADC Blackfire Entertainment",
-    "he": "ADC Blackfire Entertainment"
+    "en": "TCG Factory",
+    "he": "TCG Factory"
    },
-   "url": "https://www.blackfire.eu/en-gb/",
-   "supplier": "blackfire",
-   "product": null
+   "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+   "supplier": "tcg-factory",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "low",
+   "price": null
   },
   {
-   "id": "d6e036b2c54873ac",
-   "at": "2026-12-23T20:33:44.853045Z",
+   "id": "1c237bcd37fcc593",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "supplier",
-   "ref": "tcghaven",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "no",
+   "ref": "masterpacks",
+   "field": "added",
+   "before": null,
+   "after": "needs_verification",
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "TCG Haven",
-    "he": "TCG Haven"
+    "en": "MasterPacks",
+    "he": "MasterPacks"
    },
-   "url": "https://tcghaven.nl/",
-   "supplier": "tcghaven",
-   "product": null
+   "url": "https://masterpacks.pt/",
+   "supplier": "masterpacks",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
   },
   {
-   "id": "e5fb9ced9b7984ae",
-   "at": "2026-12-23T20:33:44.853045Z",
+   "id": "443e06325bf35e0f",
+   "at": "2026-12-23T21:11:16.571270Z",
    "record": "supplier",
-   "ref": "universe-tcg",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "confirmed",
+   "ref": "stalozaidimai",
+   "field": "added",
+   "before": null,
+   "after": "needs_verification",
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "Universe TCG",
-    "he": "Universe TCG"
+    "en": "Stalozaidimai.EU",
+    "he": "Stalozaidimai.EU"
    },
-   "url": "https://www.universetcg.com/",
+   "url": "https://www.stalozaidimai.eu/",
+   "supplier": "stalozaidimai",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
+  },
+  {
+   "id": "f37c08b5df4ed66a",
+   "at": "2026-12-23T21:11:16.571270Z",
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/nt-01-en/booster_case",
+   "field": "quantity",
+   "before": null,
+   "after": "2",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NT-01 sealed case at Universe TCG",
+    "he": "NT-01 קרטון סגור ב-Universe TCG"
+   },
+   "url": "https://www.universetcg.com/products/naruto-card-game-case-12-boxes-pre-order-english",
    "supplier": "universe-tcg",
-   "product": null
+   "product": "nt-01-en",
+   "method": "research",
+   "evidence": "unverified",
+   "importance": "medium",
+   "price": null
   },
   {
-   "id": "6cb25523821d2d30",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "universe-tcg",
-   "field": "payments",
-   "before": "",
-   "after": "apple_pay, card, google_pay, paypal",
+   "id": "f85add0bc8f6ef1d",
+   "at": "2026-12-23T21:11:16.571270Z",
+   "record": "opportunity",
+   "ref": "offer:brints/nt-01-en/booster_case",
+   "field": "added",
+   "before": null,
+   "after": "preorder",
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "Universe TCG",
-    "he": "Universe TCG"
+    "en": "NT-01 sealed case at Brints Collectibles",
+    "he": "NT-01 קרטון סגור ב-Brints Collectibles"
    },
-   "url": "https://www.universetcg.com/",
+   "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+   "supplier": "brints",
+   "product": "nt-01-en",
+   "method": "research",
+   "evidence": "unverified",
+   "importance": "high",
+   "price": null
+  },
+  {
+   "id": "27e2b733842f23b7",
+   "at": "2026-12-23T21:11:16.571270Z",
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/dp-01-en/double_pack",
+   "field": "state",
+   "before": "preorder",
+   "after": "announced",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "DP-01 double pack at Universe TCG",
+    "he": "DP-01 חבילה כפולה ב-Universe TCG"
+   },
+   "url": "https://www.universetcg.com/products/naruto-card-game-double-pack-set-vol-1-dp-01-pre-order-english",
    "supplier": "universe-tcg",
-   "product": null
+   "product": "dp-01-en",
+   "method": "research",
+   "evidence": "unverified",
+   "importance": "medium",
+   "price": null
   },
   {
-   "id": "88b960f24ea16f15",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "teostore",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "no",
+   "id": "198582fbb246dde8",
+   "at": "2026-12-23T21:11:16.571270Z",
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/st-01-en/starter_deck",
+   "field": "state",
+   "before": "preorder",
+   "after": "announced",
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "TeoStore",
-    "he": "TeoStore"
+    "en": "ST-01 starter deck at Universe TCG",
+    "he": "ST-01 חפיסת התחלה ב-Universe TCG"
    },
-   "url": "https://teostore.it/",
-   "supplier": "teostore",
-   "product": null
+   "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-01-pre-order-english",
+   "supplier": "universe-tcg",
+   "product": "st-01-en",
+   "method": "research",
+   "evidence": "unverified",
+   "importance": "medium",
+   "price": null
   },
   {
-   "id": "507a9be70fb85b95",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "teostore",
-   "field": "payments",
-   "before": "",
-   "after": "apple_pay, card, google_pay, klarna, paypal",
+   "id": "fcbbecabbab881ee",
+   "at": "2026-12-23T21:11:16.571270Z",
+   "record": "opportunity",
+   "ref": "offer:brints/nt-01-en/booster_box",
+   "field": "added",
+   "before": null,
+   "after": "preorder",
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "TeoStore",
-    "he": "TeoStore"
+    "en": "NT-01 booster box at Brints Collectibles",
+    "he": "NT-01 קופסת בוסטרים ב-Brints Collectibles"
    },
-   "url": "https://teostore.it/",
-   "supplier": "teostore",
-   "product": null
+   "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+   "supplier": "brints",
+   "product": "nt-01-en",
+   "method": "research",
+   "evidence": "unverified",
+   "importance": "high",
+   "price": null
   },
   {
-   "id": "b2ce08ef4112f5be",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "jumanji",
-   "field": "payments",
-   "before": "",
-   "after": "card, paypal",
+   "id": "8b7aa9f15b8170a7",
+   "at": "2026-12-23T21:11:16.571270Z",
+   "record": "event",
+   "ref": "tcg-factory-deadline",
+   "field": "added",
+   "before": null,
+   "after": null,
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "Jumanji Games",
-    "he": "Jumanji Games"
+    "en": "TCG Factory order deadline for NT-01",
+    "he": "מועד אחרון להזמנת NT-01 אצל TCG Factory"
    },
-   "url": "https://www.jumanjigames.it/",
-   "supplier": "jumanji",
-   "product": null
+   "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+   "supplier": null,
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
   },
   {
-   "id": "d0253fe6f96496ba",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "fantasiacards",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "no",
+   "id": "98a23f28c1bb4255",
+   "at": "2026-12-23T21:11:16.571270Z",
+   "record": "event",
+   "ref": "brints-deadline",
+   "field": "added",
+   "before": null,
+   "after": null,
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "FantasiaCards",
-    "he": "FantasiaCards"
+    "en": "Brints Collectibles pre-order deadline for NT-01",
+    "he": "מועד אחרון להזמנה מוקדמת של NT-01 אצל Brints Collectibles"
    },
-   "url": "https://fantasiacards.de/",
-   "supplier": "fantasiacards",
-   "product": null
+   "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+   "supplier": null,
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
   },
   {
-   "id": "1a8474f3f742fc59",
-   "at": "2026-12-23T20:33:44.853045Z",
+   "id": "db9a6779b013a3d0",
+   "at": "2026-12-23T21:06:37.521420Z",
    "record": "supplier",
-   "ref": "fantasiacards",
-   "field": "payments",
-   "before": "",
-   "after": "apple_pay, card, google_pay, klarna, paypal",
+   "ref": "turol",
+   "field": "credibility",
+   "before": null,
+   "after": "62",
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "FantasiaCards",
-    "he": "FantasiaCards"
+    "en": "Turol Games",
+    "he": "Turol Games"
    },
-   "url": "https://fantasiacards.de/",
-   "supplier": "fantasiacards",
-   "product": null
+   "url": "https://www.turolgames.com/",
+   "supplier": "turol",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
   },
   {
-   "id": "b147f2a6d143158f",
-   "at": "2026-12-23T20:33:44.853045Z",
+   "id": "a999d0c37bef9278",
+   "at": "2026-12-23T21:06:37.521420Z",
    "record": "supplier",
-   "ref": "arcane",
+   "ref": "samurai-sword-tokyo",
+   "field": "credibility",
+   "before": null,
+   "after": "74",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Samurai Sword Tokyo",
+    "he": "Samurai Sword Tokyo"
+   },
+   "url": "https://samuraiswordtokyo.com/",
+   "supplier": "samurai-sword-tokyo",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
+  },
+  {
+   "id": "04eabef401c38899",
+   "at": "2026-12-23T21:06:37.521420Z",
+   "record": "supplier",
+   "ref": "mypops-ca",
    "field": "israel",
    "before": "not_investigated",
    "after": "international_unconfirmed",
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "Arcane Maid Café",
-    "he": "Arcane Maid Café"
+    "en": "MyPops",
+    "he": "MyPops"
    },
-   "url": "https://arcanecafe.com/",
-   "supplier": "arcane",
-   "product": null
+   "url": "https://www.mypops.ca/",
+   "supplier": "mypops-ca",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
   },
   {
-   "id": "eca34712b0838d08",
-   "at": "2026-12-23T20:33:44.853045Z",
+   "id": "a51e123f01483462",
+   "at": "2026-12-23T21:06:37.521420Z",
    "record": "supplier",
-   "ref": "skyfox",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "international_unconfirmed",
-   "title": {
-    "en": "Skyfox Games",
-    "he": "Skyfox Games"
-   },
-   "url": "https://skyfoxgames.com/",
-   "supplier": "skyfox",
-   "product": null
-  },
-  {
-   "id": "4b0b52b312fe8213",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "skyfox",
-   "field": "payments",
-   "before": "",
-   "after": "card, paypal",
-   "title": {
-    "en": "Skyfox Games",
-    "he": "Skyfox Games"
-   },
-   "url": "https://skyfoxgames.com/",
-   "supplier": "skyfox",
-   "product": null
-  },
-  {
-   "id": "9dc9c67086231c7d",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "401-games",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "no",
-   "title": {
-    "en": "401 Games",
-    "he": "401 Games"
-   },
-   "url": "https://store.401games.ca/",
-   "supplier": "401-games",
-   "product": null
-  },
-  {
-   "id": "69ec04b0789ce7c9",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "banana-games",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "inquiry",
-   "title": {
-    "en": "Banana Games & Hobby",
-    "he": "Banana Games & Hobby"
-   },
-   "url": "https://bananagames.ca/",
-   "supplier": "banana-games",
-   "product": null
-  },
-  {
-   "id": "b63648ca6bdcbd19",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "gameology",
+   "ref": "new-realm-games",
    "field": "israel",
    "before": "not_investigated",
    "after": "confirmed",
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "Gameology",
-    "he": "Gameology"
+    "en": "New Realm Games",
+    "he": "New Realm Games"
    },
-   "url": "https://www.gameology.com.au/",
-   "supplier": "gameology",
-   "product": null
+   "url": "https://newrealmgames.com/",
+   "supplier": "new-realm-games",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
   },
   {
-   "id": "4a3a3eb3ccb8c2dc",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "jct",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "international_unconfirmed",
+   "id": "cff06fb6a7d5549a",
+   "at": "2026-12-23T21:06:37.521420Z",
+   "record": "opportunity",
+   "ref": "offer:dracoon/nt-01-en/booster_box",
+   "field": "tier",
+   "before": "needs_verification",
+   "after": "watch",
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "JCT Store",
-    "he": "JCT Store"
+    "en": "NT-01 booster box at Dracoon",
+    "he": "NT-01 קופסת בוסטרים ב-Dracoon"
    },
-   "url": "https://jctstore.jp/en",
-   "supplier": "jct",
-   "product": null
+   "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
+   "supplier": "dracoon",
+   "product": "nt-01-en",
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
   },
   {
-   "id": "ab3c5c7ce8530542",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "jct",
-   "field": "payments",
-   "before": "",
-   "after": "bank_transfer, card, wise",
+   "id": "e48d53c2eb6d5974",
+   "at": "2026-12-23T21:06:37.521420Z",
+   "record": "opportunity",
+   "ref": "offer:nin-nin-game/pcc-00-ja/premium",
+   "field": "tier",
+   "before": "needs_verification",
+   "after": "watch",
+   "before_he": null,
+   "after_he": null,
    "title": {
-    "en": "JCT Store",
-    "he": "JCT Store"
+    "en": "Premium Card Collection vol.00 -CHAKRA set- premium at Nin-Nin-Game",
+    "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-Nin-Nin-Game"
    },
-   "url": "https://jctstore.jp/en",
-   "supplier": "jct",
-   "product": null
-  },
-  {
-   "id": "0c446f0df2c32fd4",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "japan-tcg-direct",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "international_unconfirmed",
-   "title": {
-    "en": "Japan TCG Direct",
-    "he": "Japan TCG Direct"
-   },
-   "url": "https://japantcgdirect.com/",
-   "supplier": "japan-tcg-direct",
-   "product": null
-  },
-  {
-   "id": "450def9dff83be6c",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "japan-tcg-direct",
-   "field": "payments",
-   "before": "",
-   "after": "apple_pay, card, google_pay, paypal",
-   "title": {
-    "en": "Japan TCG Direct",
-    "he": "Japan TCG Direct"
-   },
-   "url": "https://japantcgdirect.com/",
-   "supplier": "japan-tcg-direct",
-   "product": null
-  },
-  {
-   "id": "7ed8575d8be4015c",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "nippon-tcg",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "international_unconfirmed",
-   "title": {
-    "en": "Nippon TCG",
-    "he": "Nippon TCG"
-   },
-   "url": "https://nippontcg.com/",
-   "supplier": "nippon-tcg",
-   "product": null
-  },
-  {
-   "id": "e67cb789edee68d7",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "nippon-tcg",
-   "field": "payments",
-   "before": "",
-   "after": "bank_transfer, crypto",
-   "title": {
-    "en": "Nippon TCG",
-    "he": "Nippon TCG"
-   },
-   "url": "https://nippontcg.com/",
-   "supplier": "nippon-tcg",
-   "product": null
-  },
-  {
-   "id": "7214557079139d64",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "sc-collection",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "confirmed",
-   "title": {
-    "en": "SC Collection",
-    "he": "SC Collection"
-   },
-   "url": "https://www.sc-collection.sg/",
-   "supplier": "sc-collection",
-   "product": null
-  },
-  {
-   "id": "ecf5f3e998616e43",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "hobbytown-my",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "no",
-   "title": {
-    "en": "Hobby Town Malaysia",
-    "he": "Hobby Town Malaysia"
-   },
-   "url": "https://hobbytown.com.my/",
-   "supplier": "hobbytown-my",
-   "product": null
-  },
-  {
-   "id": "fdf587d8444bd19e",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "brave-soul",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "international_unconfirmed",
-   "title": {
-    "en": "Brave Soul TCG",
-    "he": "Brave Soul TCG"
-   },
-   "url": "https://www.bravesoulcard.com/en/",
-   "supplier": "brave-soul",
-   "product": null
-  },
-  {
-   "id": "6851aacc2ca4a729",
-   "at": "2026-12-23T20:33:44.853045Z",
-   "record": "supplier",
-   "ref": "brave-soul",
-   "field": "payments",
-   "before": "",
-   "after": "card, other",
-   "title": {
-    "en": "Brave Soul TCG",
-    "he": "Brave Soul TCG"
-   },
-   "url": "https://www.bravesoulcard.com/en/",
-   "supplier": "brave-soul",
-   "product": null
+   "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+   "supplier": "nin-nin-game",
+   "product": "pcc-00-ja",
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null
   }
  ]
 }

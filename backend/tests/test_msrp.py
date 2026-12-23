@@ -1,12 +1,24 @@
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 from pydantic import TypeAdapter
 
 from ntintel.connectors import Unreadable
-from ntintel.dataset import Dataset, MsrpRecord, find_problems, read_dataset
-from ntintel.msrp import parse_price, premium, read_official_prices, within_premium
+from ntintel.dataset import Dataset, Money, MsrpRecord, find_problems, read_dataset
+from ntintel.msrp import (
+    AskingPrice,
+    OfficialPrice,
+    OfficialReading,
+    merge_readings,
+    note_reading,
+    parse_price,
+    premium,
+    read_official_prices,
+    recalculate,
+    within_premium,
+)
 
 SAMPLES = Path(__file__).parents[2] / "frontend/src/samples"
 SAMPLE = json.loads((SAMPLES / "premium_cases.json").read_text("utf-8"))
@@ -137,3 +149,115 @@ def test_price_and_state_must_agree(data):
     problems = changed(data, "nt-01-en", price={"amount": 4.99, "currency": "USD"})
     assert "msrp nt-01-en/global/booster_pack: state and price disagree" in problems
     assert "product nt-01-en: msrp disagrees with msrp.json" in problems
+
+
+# ---------- Following a price over time ----------
+
+NT = "nt-01-en"
+RATES = {"USD": 0.25}
+
+
+def day(month: int, number: int = 1) -> datetime:
+    return datetime(2027, month, number, tzinfo=UTC)
+
+
+def pack(minor: int, tax: bool | None = None, product: str = NT) -> OfficialPrice:
+    return OfficialPrice(product, "global", "booster_pack", minor, "USD", tax, f"{EN}nt01.php")
+
+
+def follow(data: Dataset, *steps: tuple[OfficialPrice, datetime]):
+    readings: list[OfficialReading] = []
+    changes = []
+    for price, at in steps:
+        readings, change = note_reading(readings, price, data.msrp, at)
+        changes.append(change)
+    return readings, changes
+
+
+def nt01(records: list[MsrpRecord]) -> MsrpRecord:
+    return next(r for r in records if (r.product, r.region) == (NT, "global"))
+
+
+def test_every_replaced_price_is_kept(data):
+    readings, changes = follow(
+        data, (pack(499), day(2)), (pack(499), day(3)), (pack(549), day(4)), (pack(599), day(5))
+    )
+    assert [c and c.field for c in changes] == ["price", None, "price", "price"]
+    assert changes[0].before is None
+    assert (changes[2].ref, changes[2].at) == (f"{NT}/global/booster_pack", day(4))
+    [reading] = readings
+    assert [p.amount_minor for p in reading.history] == [499, 549]
+
+    record = nt01(merge_readings(data.msrp, readings))
+    assert record.price.amount == 5.99
+    assert [(h.price.amount, h.seen_at, h.replaced_at) for h in record.history] == [
+        (4.99, day(2), day(4)),
+        (5.49, day(4), day(5)),
+    ]
+    merged = data.model_copy(update={"msrp": merge_readings(data.msrp, readings)})
+    assert [p for p in find_problems(merged, now=day(6)) if p.startswith("msrp")] == []
+
+
+def test_merging_twice_changes_nothing_more(data):
+    readings, _ = follow(data, (pack(499), day(2)), (pack(549), day(4)))
+    once = merge_readings(data.msrp, readings)
+    assert merge_readings(once, readings) == once
+
+
+def test_tax_wording_alone_is_a_tax_change(data):
+    _, changes = follow(data, (pack(499), day(2)), (pack(499, tax=False), day(3)))
+    assert (changes[1].field, changes[1].before.tax_included) == ("tax", None)
+
+
+def test_first_reading_of_a_researched_price_is_no_change(data):
+    known = OfficialPrice("playmat-001-en", "global", "accessory", 4000, "USD", None, EN)
+    readings, changes = follow(data, (known, day(1)))
+    assert changes == [None]
+    record = next(r for r in data.msrp if r.product == "playmat-001-en" and r.price)
+    assert readings[0].first_seen_at == record.seen_at
+
+
+def test_a_researched_price_is_the_one_replaced(data):
+    dearer = OfficialPrice("playmat-001-en", "global", "accessory", 4500, "USD", None, EN)
+    readings, [change] = follow(data, (dearer, day(1)))
+    assert change.before.amount_minor == 4000
+    record = next(
+        r for r in merge_readings(data.msrp, readings) if r.product == "playmat-001-en" and r.price
+    )
+    assert [h.price.amount for h in record.history] == [40]
+
+
+def test_older_live_data_without_history_still_loads(data):
+    readings, _ = follow(data, (pack(499), day(2)))
+    raw = readings[0].model_dump(mode="json")
+    del raw["history"]
+    assert OfficialReading.model_validate(raw).history == []
+
+
+def test_premiums_before_and_after_a_change(data):
+    readings, changes = follow(data, (pack(500), day(2)), (pack(600), day(4)))
+    merged = data.model_copy(update={"msrp": merge_readings(data.msrp, readings)})
+
+    def percent(at):
+        return premium(merged, NT, "booster_box", 18000, "USD", "US", RATES, at=at)
+
+    assert [percent(at) for at in (day(1), day(3), day(4), None)] == [None, 50, 25, 25]
+
+    def box(shop: str, minor: int | None, product: str = NT) -> AskingPrice:
+        return AskingPrice(shop, product, "booster_box", minor, "USD", "US")
+
+    listings = [box("a", 18000), box("no-price", None), box("other", 18000, "nt-01-ja")]
+    [found] = recalculate(merged, changes[1], listings, RATES)
+    assert (found.listing.supplier, found.before, found.after) == ("a", 50, 25)
+    [first] = recalculate(merged, changes[0], listings, RATES)
+    assert (first.before, first.after) == (None, 50)
+
+
+def test_the_latest_look_at_the_page_wins_over_research(data):
+    readings, _ = follow(data, (pack(499), day(2)))
+    record = nt01(merge_readings(data.msrp, readings))
+    typo = record.model_copy(update={"price": Money(amount=9.99, currency="USD")})
+    late = [readings[0].model_copy(update={"checked_at": day(3)})]
+    fixed = nt01(merge_readings([typo], late))
+    assert (fixed.price.amount, fixed.seen_at) == (4.99, day(3))
+    assert [h.price.amount for h in fixed.history] == [9.99]

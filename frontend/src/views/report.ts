@@ -10,6 +10,7 @@ import { html, type Html } from "../html";
 import { formatNumber, list, own, pick, t, term, tn } from "../i18n";
 import { icon } from "../icons";
 import { flag, kindName, supplierStatus } from "../labels";
+import { scoreHistory, trend, trustFlags } from "./trust";
 import { kept, outside, section, sourceLink, toast } from "../view";
 
 export const reportLink = (id: string): string => `#/suppliers?report=${id}`;
@@ -44,7 +45,7 @@ function part(name: CategoryName, a: Assessment, now: Weights): Html {
 
 function theme(x: ReviewTheme): Html {
   const when = x.latest ? `${t(isRecent(x, today()) ? "cred.recent" : "cred.older")}, ${formatMonth(`${x.latest}-01`)}` : t("cred.undated");
-  return html`<li><b>${term("topic", x.topic)}</b>: ${own(x)} <span class="muted">${t(x.reports === "several" ? "cred.several" : "cred.one")}. ${when}</span></li>`;
+  return html`<li><b>${term("topic", x.topic)}</b>${x.cards != null && html` <span class="tag">${t(x.cards ? "cred.cards" : "cred.other")}</span>`}: ${own(x)} <span class="muted">${t(x.reports === "several" ? "cred.several" : "cred.one")}. ${when}</span></li>`;
 }
 
 function review(r: ReviewProfile): Html {
@@ -65,6 +66,7 @@ function review(r: ReviewProfile): Html {
     </div>
     ${r.caution && html`<p class="warn">${icon("question")}<span>${pick(r.caution)}</span></p>`}
     ${r.themes.length > 0 && html`<div class="split even">${themes("positive")}${themes("negative")}</div>`}
+    ${trend(r)}
     <p class="fine">${t("cred.asof", { date: formatStamp(r.as_of) })}. ${sourceLink(r)}</p>
   </article>`;
 }
@@ -102,7 +104,7 @@ export function report(s: Supplier): Html {
   const facts = unique([...s.claims, ...findings.filter((f) => f.direction !== "against")]);
   const risks = openRisks(s, record);
   const signs = CATEGORIES.filter((c) => (a.categories[c].value ?? 0) >= 0.75 && a.categories[c].confidence >= 0.3);
-  const preorders = (record?.reviews ?? []).flatMap((r) => r.themes.filter((x) => x.topic === "preorder").map((x) => ({ x, r })));
+  const preorders = (record?.reviews ?? []).flatMap((r) => r.themes.filter((x) => x.cards || (x.cards == null && ["preorder", "allocation"].includes(x.topic))));
   const bandai = findings.filter((f) => f.topic === "bandai_history");
   const against = findings.filter((f) => f.direction === "against");
   const severe = risks.some((r) => r.severity >= RULES.severe_from);
@@ -128,6 +130,7 @@ export function report(s: Supplier): Html {
       ${a.score === RULES.bands.high - 1 && a.coverage < RULES.high_min_coverage && html`<p>${t("cred.topcap", { n: RULES.high_min_coverage })}</p>`}
       <p class="fine">${t("cred.guarantee")}</p>
     </article>
+    ${trustFlags(s.id)}
     ${section(t("cred.questions"), html`<ul class="claims">${questions(s, record).map((q) => html`<li>${t(`ask.${q}`)}</li>`)}</ul>
       <p><button type="button" data-inquire="${s.id}">${icon("mail")}${t("cred.ask")}</button></p>`)}
     <div class="split even">
@@ -145,12 +148,13 @@ export function report(s: Supplier): Html {
       ${section(t("cred.unconfirmed"), claims(facts.filter((c) => !isIndependent(c)), t("cred.unconfirmed.none")))}
     </div>
     <div class="split even">
-      ${section(t("cred.preorders"), preorders.length ? html`<ul class="claims">${preorders.map(({ x }) => theme(x))}</ul>` : html`<p class="quiet">${t("cred.preorders.none")}</p>`)}
+      ${section(t("cred.preorders"), preorders.length ? html`<ul class="claims">${preorders.map(theme)}</ul><p class="fine">${t("cred.preorders.note")}</p>` : html`<p class="quiet">${t("cred.preorders.none")}</p>`)}
       ${section(t("cred.bandai"), html`${s.bandai_games.length > 0 && html`<p class="tags">${s.bandai_games.map((g) => html`<span class="tag">${term("game", g)}</span>`)}</p>`}
         ${bandai.length > 0 ? claims(bandai, "") : !s.bandai_games.length && html`<p class="quiet">${t("cred.bandai.none")}</p>`}
         <p class="fine">${t("cred.bandai.note")}</p>`)}
     </div>
     ${section(t("cred.how"), html`<p>${t("cred.how.lead")}</p><ul class="parts">${CATEGORIES.map((c) => part(c, a, now))}</ul>`, { text: t("nav.settings"), hash: "#/settings" })}
+    ${scoreHistory(s.id)}
     ${section(t("cred.searched"), searched(s, record))}
   `;
 }

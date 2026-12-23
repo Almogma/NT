@@ -18,7 +18,7 @@ export const pass = sample("live");
 /** What the agents publish. Samples, so they are used here and never on the site. */
 export const agentFiles: Record<string, unknown> = {
   "opportunities.json": sample("opportunities"), "runs.json": sample("runs"), "changes.json": sample("changes"),
-  "reports/index.json": sample("report_index"), [`reports/${sample("report").date}.json`]: sample("report"),
+  "trust.json": sample("trust"), "reports/index.json": sample("report_index"), [`reports/${sample("report").date}.json`]: sample("report"),
 };
 
 /** Every test runs on a fixed day with fixed exchange rates and no live readings, and fails on any page error. */

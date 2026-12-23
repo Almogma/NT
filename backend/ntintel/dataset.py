@@ -9,7 +9,15 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, TypeAdapter
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    HttpUrl,
+    TypeAdapter,
+    model_validator,
+)
 
 DATA_DIR = Path(__file__).parents[2] / "data"
 
@@ -417,6 +425,7 @@ ReviewTopic = Literal[
     "packaging",
     "sealed",
     "preorder",
+    "allocation",
     "refund",
     "cancellation",
     "authenticity",
@@ -431,10 +440,24 @@ class ReviewTheme(Model):
     topic: ReviewTopic
     direction: Literal["positive", "negative"]
     reports: Literal["one", "several"]
+    # True when the buyers write about card games, at least in part. False: only about other goods.
+    # None: the page does not say, so it speaks for the store as a whole.
+    cards: bool | None = None
     # The month it was last reported. None when the page gives no date.
     latest: Annotated[str, Field(pattern=r"^\d{4}-(0[1-9]|1[0-2])$")] | None = None
     text: str = Field(min_length=1)
     text_he: str = Field(min_length=1)
+
+
+class ReviewReading(Model):
+    """What a review page showed at one moment."""
+
+    as_of: AwareDatetime
+    checked_at: AwareDatetime
+    rating: float = Field(ge=0)
+    count: int = Field(gt=0)
+    recent_count: int | None = Field(default=None, ge=0)
+    one_star_percent: int | None = Field(default=None, ge=0, le=100)
 
 
 class ReviewProfile(Model):
@@ -462,6 +485,7 @@ class ReviewProfile(Model):
     )
     checked_at: AwareDatetime
     themes: list[ReviewTheme] = []
+    history: list[ReviewReading] = []  # earlier readings, oldest first. Never removed.
     # Something that calls for care when reading the score, such as few or invited reviews.
     caution: Bilingual | None = None
 
@@ -517,6 +541,38 @@ class Credibility(Model):
     searched: list[Searched] = []
 
 
+Topic = Literal[
+    "listing",
+    "shipping",
+    "payments",
+    "reviews",
+    "contact",
+    "product",
+    "msrp",
+    "event",
+    "channel",
+]
+
+
+class Check(Model):
+    """The last time research looked at something again. Success and attempt are kept apart."""
+
+    ref: str = Field(pattern=r"^[A-Za-z0-9:/_-]{1,160}$")  # "offer:…", "post:…" or a record's id
+    topic: Topic
+    attempted_at: AwareDatetime
+    verified_at: AwareDatetime | None  # the last time it was read and its record found right
+    failures: int = Field(ge=0)  # in a row
+    reason: Literal["unreachable", "barred", "unclear"] | None
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "Check":
+        if (self.failures > 0) != (self.reason is not None):
+            raise ValueError("a failed check needs a reason, and a good one has none")
+        if self.verified_at and self.verified_at > self.attempted_at:
+            raise ValueError("verified after the last attempt")
+        return self
+
+
 class Dataset(Model):
     products: list[Product]
     msrp: list[MsrpRecord]
@@ -530,6 +586,7 @@ class Dataset(Model):
     channels: list[Channel]
     posts: list[Post]
     credibility: list[Credibility] = []
+    checks: list[Check] = []
 
 
 def read_dataset(directory: Path = DATA_DIR) -> Dataset:
@@ -629,6 +686,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _msrp_problems(data)
     problems += _social_problems(data)
     problems += _credibility_problems(data, now)
+    problems += _check_problems(data, now)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
     ]
@@ -696,6 +754,11 @@ def _credibility_problems(data: Dataset, now: datetime) -> list[str]:
                 problems.append(f"{label}: rating above its scale")
             if review.checked_at > now:
                 problems.append(f"{label}: checked in the future")
+            moments = [*(r.as_of for r in review.history), review.as_of]
+            if moments != sorted(set(moments)):
+                problems.append(f"{label}: earlier review readings are out of order")
+            if any(r.rating > review.scale for r in review.history):
+                problems.append(f"{label}: an earlier rating is above its scale")
             if review.as_of > review.checked_at:
                 problems.append(f"{label}: a review page is newer than its check")
             if own and _host(review.url) == own:
@@ -715,6 +778,31 @@ def _credibility_problems(data: Dataset, now: datetime) -> list[str]:
                 problems.append(f"{label}: a severe risk needs an independent source")
             if not risk.text_he:
                 problems.append(f"{label}: a risk has no Hebrew text")
+    return problems
+
+
+def _check_problems(data: Dataset, now: datetime) -> list[str]:
+    known: dict[str, set[str]] = {
+        "listing": {f"offer:{o.supplier}/{o.product}/{o.unit}" for o in data.offers}
+        | {f"post:{p.id}" for p in data.posts},
+        "product": {p.id for p in data.products},
+        "msrp": {f"{r.product}/{r.region}/{r.unit}" for r in data.msrp},
+        "event": {e.id for e in data.events},
+        "channel": {c.id for c in data.channels},
+    }
+    suppliers = {s.id for s in data.suppliers}
+    problems = [
+        f"check {c.topic} {c.ref}: no such record"
+        for c in data.checks
+        if c.ref not in known.get(c.topic, suppliers)
+    ]
+    keys = [(c.topic, c.ref) for c in data.checks]
+    problems += [
+        f"check {t} {r}: listed twice" for t, r in sorted(set(keys)) if keys.count((t, r)) > 1
+    ]
+    problems += [
+        f"check {c.topic} {c.ref}: in the future" for c in data.checks if c.attempted_at > now
+    ]
     return problems
 
 

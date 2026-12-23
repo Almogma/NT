@@ -10,15 +10,26 @@ import { supplierById, type Claim, type Risk, type Supplier } from "./data";
 import { today } from "./dates";
 import { load, save } from "./store";
 
-export type ReviewTopic = "delivery" | "international" | "packaging" | "sealed" | "preorder" | "refund" | "cancellation" | "authenticity" | "price" | "service";
+export type ReviewTopic = "delivery" | "international" | "packaging" | "sealed" | "preorder" | "allocation" | "refund" | "cancellation" | "authenticity" | "price" | "service";
 export interface ReviewTheme {
   topic: ReviewTopic;
   direction: "positive" | "negative";
   reports: "one" | "several";
+  /** True when buyers write about card games, at least in part. False: only about other goods. Null when the page does not say. */
+  cards?: boolean | null;
   /** The month it was last reported, such as "2026-09". */
   latest?: string | null;
   text: string;
   text_he: string;
+}
+/** What a review page showed at one moment. */
+export interface ReviewReading {
+  as_of: string;
+  checked_at: string;
+  rating: number;
+  count: number;
+  recent_count?: number | null;
+  one_star_percent?: number | null;
 }
 export interface ReviewProfile {
   platform: string;
@@ -34,6 +45,8 @@ export interface ReviewProfile {
   as_of: string;
   checked_at: string;
   themes: ReviewTheme[];
+  /** Earlier readings, oldest first. */
+  history?: ReviewReading[];
   caution?: { en: string; he: string } | null;
 }
 export interface Finding extends Claim {
@@ -75,7 +88,9 @@ export const records = credibilityJson as CredibilityRecord[];
 export const recordOf = new Map(records.map((r) => [r.supplier, r]));
 
 const PROTECTION: Record<string, number> = { paypal: 1, card: 0.8, klarna: 0.8, apple_pay: 0.8, google_pay: 0.8, cash_on_delivery: 0.6, wise: 0, bank_transfer: 0, crypto: 0 };
-const DELIVERS = new Set<string>(["delivery", "international", "packaging", "sealed", "preorder", "refund", "cancellation", "authenticity"]);
+const DELIVERS = new Set<string>(["delivery", "international", "packaging", "sealed", "preorder", "allocation", "refund", "cancellation", "authenticity"]);
+/** Closest to what is bought here, so they count double. */
+const PROMISED = new Set<string>(["preorder", "allocation"]);
 const UNKNOWN: Category = { value: null, confidence: 0 };
 
 export const isIndependent = (c: { kind: Claim["kind"] }): boolean => c.kind === "official_statement" || c.kind === "third_party_report";
@@ -162,7 +177,7 @@ function fulfilment(record: CredibilityRecord | undefined, day: string): Categor
   let [good, bad] = [0, 0];
   for (const theme of (record?.reviews ?? []).flatMap((r) => r.themes)) {
     if (!DELIVERS.has(theme.topic)) continue;
-    const weight = (theme.reports === "several" ? 3 : 1) * (theme.topic === "preorder" ? 2 : 1) * (isRecent(theme, day) ? 1 : 0.5);
+    const weight = (theme.reports === "several" ? 3 : 1) * (PROMISED.has(theme.topic) ? 2 : 1) * (isRecent(theme, day) ? 1 : 0.5);
     if (theme.direction === "positive") good += weight;
     else bad += weight;
   }

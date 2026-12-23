@@ -11,6 +11,7 @@ Every supplier has a verification report at `#/suppliers?report=<id>`. The score
 | The method, in Python for the scheduled jobs | `backend/ntintel/credibility.py` |
 | The same method in the browser | `frontend/src/credibility.ts` |
 | Cases both must agree on | `frontend/src/samples/credibility_cases.json` |
+| How scores and reviews change over time | `backend/ntintel/trust.py` |
 | The report, the badge and the weights form | `frontend/src/views/report.ts` |
 
 What the shop itself says about shipping, payments, terms and contacts stays in `data/suppliers.json` and counts too.
@@ -41,8 +42,25 @@ If you change the method, change both languages and add a case to the shared fil
 
 ## Keeping it fresh
 
+- `python -m ntintel.trust due` lists whose reviews or background to read again, the most overdue first. Suppliers with something on offer are due daily, others weekly, backgrounds monthly. The limits are `recheck_days` in `data/scoring.json`.
+- File what a review page shows now with a command, never by hand, so that the earlier numbers are kept in the page's `history`:
+
+  ```sh
+  uv run python -m ntintel.trust reading STORE https://www.trustpilot.com/review/example.com --rating 4.5 --count 210 --recent 80 --one-star 3 --as-of 2026-12-20T10:00:00Z
+  ```
+
+  Then bring the themes and the risks up to date. A copy older than the last one is refused.
+- A page that could not be read changes nothing here. Only the failed visit is recorded, by the monitoring.
 - Domain dates can be read automatically. `domain_since()` reads a registry's RDAP answer, such as `https://rdap.verisign.com/com/v1/domain/<name>`.
 - Trustpilot, Google, Facebook, Instagram and Reddit restrict automated reading. A scheduled job must use their official APIs. Until those are connected, reviews are refreshed in research sessions.
+
+## What changed, and what to look at
+
+`trust.update()` scores every supplier again and returns the content of `trust.json` on the `live-data` branch. A new entry is written only when the score, its class or its coverage moved. Each entry says why: a review page, a finding, a risk, the shop's own record, age alone, or a change in our method.
+
+It also raises flags for a person to look at, with the limits in `watch` in `data/scoring.json`: a falling rating, more one-star reviews, reviews that disappeared, many reviews at once, repeated recent complaints about refunds, cancellations, allocations or pre-orders, and a falling score. A flag never changes the score and never calls a business fraudulent.
+
+In a review theme, `cards` is true when the buyers write about card games and false when they write only about other goods. Leave it out when the page does not say.
 
 ## Not covered yet
 

@@ -25,12 +25,17 @@ class FetchError(Exception):
         self.retry_after = retry_after
 
 
+class Unchanged(Exception):
+    """The site says the page is the one that was read last time."""
+
+
 @dataclass(frozen=True)
 class Response:
     status: int
     text: str
     location: str | None
     retry_after: int | None
+    etag: str | None = None
 
 
 class Fetcher:
@@ -40,20 +45,27 @@ class Fetcher:
         hosts: set[str],
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
+        etags: dict[str, str] | None = None,
     ) -> None:
+        """With `etags`, a page that did not change is not sent again and raises Unchanged. The
+        caller drops the entry of a page it could not make sense of."""
         self.client = client
         self.hosts = hosts
         self.clock = clock
         self.sleep = sleep
+        self.etags = etags
         self._last: dict[str, float] = {}
         self._robots: dict[str, tuple[float, Protego]] = {}
 
     def get(self, url: str) -> str:
+        asked = url
         for _ in range(MAX_REDIRECTS + 1):
             self._check_host(url)
             if not self._robots_for(url).can_fetch(url, USER_AGENT):
                 raise FetchError("robots.txt does not allow this page")
-            response = self._request(url)
+            response = self._request(url, (self.etags or {}).get(url))
+            if response.status == 304:
+                raise Unchanged
             if response.location:
                 url = urljoin(url, response.location)
                 continue
@@ -61,6 +73,10 @@ class Fetcher:
                 raise FetchError(
                     f"the site answered {response.status}", response.status, response.retry_after
                 )
+            if self.etags is not None:
+                self.etags.pop(url, None)
+                if response.etag and url == asked:
+                    self.etags[url] = response.etag
             return response.text
         raise FetchError("too many redirects")
 
@@ -88,13 +104,14 @@ class Fetcher:
         self._robots[host] = (self.clock(), robots)
         return robots
 
-    def _request(self, url: str) -> Response:
+    def _request(self, url: str, etag: str | None = None) -> Response:
         host = urlsplit(url).hostname or ""
         wait = self._last.get(host, float("-inf")) + HOST_GAP - self.clock()
         if wait > 0:
             self.sleep(wait)
         try:
-            with self.client.stream("GET", url, headers={"User-Agent": USER_AGENT}) as response:
+            headers = {"User-Agent": USER_AGENT} | ({"If-None-Match": etag} if etag else {})
+            with self.client.stream("GET", url, headers=headers) as response:
                 body = bytearray()
                 for chunk in response.iter_bytes():
                     body += chunk
@@ -106,6 +123,7 @@ class Fetcher:
                     text=body.decode(response.encoding or "utf-8", errors="replace"),
                     location=response.headers.get("location") if response.is_redirect else None,
                     retry_after=int(retry_after) if retry_after.isdecimal() else None,
+                    etag=response.headers.get("etag"),
                 )
         except httpx.HTTPError as error:
             raise FetchError(f"could not reach the site ({type(error).__name__})") from error

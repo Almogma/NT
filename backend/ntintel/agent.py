@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from ntintel.dataset import DATA_DIR
+from ntintel.dataset import DATA_DIR, Topic
 
 ZONE = ZoneInfo("Asia/Jerusalem")
 
@@ -42,7 +42,7 @@ class MonitorSettings(Model):
 
 class ResearchSettings(Model):
     paused: bool = False
-    daily_at: Clock = "06:30"  # the scheduled research corrects its own schedule to match
+    daily_at: Clock = "06:23"  # the scheduled research corrects its own schedule to match
 
 
 class ReportSettings(Model):
@@ -64,6 +64,20 @@ class Thresholds(Model):
         return self
 
 
+# Hours a record of each kind stays fresh, unless data/agent.json says otherwise.
+FRESH_FOR: dict[Topic, int] = {
+    "listing": 24,
+    "shipping": 168,
+    "payments": 168,
+    "reviews": 168,
+    "contact": 720,
+    "product": 24,
+    "msrp": 24,
+    "event": 72,
+    "channel": 336,
+}
+
+
 class AgentSettings(Model):
     version: Literal[1]
     monitor: MonitorSettings
@@ -71,6 +85,7 @@ class AgentSettings(Model):
     report: ReportSettings
     weights: dict[Factor, Percent]
     thresholds: Thresholds
+    freshness: dict[Topic, Annotated[int, Field(ge=1, le=8760)]] = FRESH_FOR
     countries: list[Annotated[str, Field(pattern=r"^[A-Z]{2}$")]]
     languages: list[Annotated[str, Field(pattern=r"^[a-z]{2}$")]]
     keywords: list[Annotated[str, Field(min_length=2, max_length=120)]] = Field(min_length=1)
@@ -88,6 +103,11 @@ class AgentSettings(Model):
             "official_site",
         ]
     ]
+
+    @field_validator("freshness")
+    @classmethod
+    def _every_topic(cls, hours: dict[Topic, int]) -> dict[Topic, int]:
+        return FRESH_FOR | hours
 
     @field_validator("weights")
     @classmethod

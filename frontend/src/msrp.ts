@@ -44,6 +44,8 @@ export interface OfficialReading {
   url: string;
   first_seen_at: string;
   checked_at: string;
+  /** The prices this one replaced, oldest first. */
+  history?: Pick<OfficialReading, "amount_minor" | "currency" | "tax_included" | "url" | "first_seen_at">[];
 }
 
 export const msrpRecords = msrpJson as MsrpRecord[];
@@ -58,38 +60,49 @@ const round = (amount: number, currency: string): number => {
   return Math.round(amount * per) / per;
 };
 
-/** Takes in newer prices from the monitoring. The price each one replaces moves to the history. */
+/** When the current price took effect, as far as anyone knows. */
+const began = (r: MsrpRecord): string | null => r.announced_on ?? r.seen_at;
+
+/** Takes in newer prices from the monitoring. Every price that was replaced stays in the history. */
 export function applyOfficialReadings(readings: OfficialReading[], records = msrpRecords): void {
-  for (const now of readings) {
-    if (!now.unit) continue;
-    const source: Source = { url: now.url, checked_at: now.checked_at, kind: "official_statement" };
-    const price = { amount: fromMinor(now.amount_minor, now.currency), currency: now.currency };
-    const same = (r: MsrpRecord) => r.product === now.product && r.region === now.region;
+  for (const reading of readings) {
+    if (!reading.unit) continue;
+    const same = (r: MsrpRecord) => r.product === reading.product && r.region === reading.region;
     // The entry that said "coming soon" becomes the price, whatever unit it was filed under.
-    const record = records.find((r) => same(r) && r.unit === now.unit) ?? records.find((r) => same(r) && !r.price);
+    let record = records.find((r) => same(r) && r.unit === reading.unit) ?? records.find((r) => same(r) && !r.price);
+    if (record && Date.parse(reading.checked_at) <= Date.parse(record.source.checked_at)) continue;
     if (!record) {
-      records.push({
-        product: now.product, unit: now.unit, region: now.region, state: "published", price,
-        tax_included: now.tax_included, quote: null, announced_on: null, seen_at: now.first_seen_at, source, history: [],
-      });
-      continue;
+      record = {
+        product: reading.product, unit: reading.unit, region: reading.region, state: "coming_soon", price: null, tax_included: null,
+        quote: null, announced_on: null, seen_at: null, source: { url: reading.url, checked_at: reading.checked_at, kind: "official_statement" }, history: [],
+      };
+      records.push(record);
     }
-    if (Date.parse(now.checked_at) <= Date.parse(record.source.checked_at)) continue;
-    const old = record.price;
-    if (old && old.amount === price.amount && old.currency === price.currency && record.tax_included === now.tax_included) {
-      record.source = { ...record.source, checked_at: now.checked_at };
-      continue;
-    }
-    if (old && record.seen_at)
-      record.history.push({
-        price: old, tax_included: record.tax_included, seen_at: record.seen_at,
-        replaced_at: now.first_seen_at, url: record.source.url,
-      });
-    Object.assign(record, {
-      unit: now.unit, state: "published", price, tax_included: now.tax_included, quote: null,
-      seen_at: now.first_seen_at, source,
-    });
+    for (const step of [...(reading.history ?? []), reading]) replacePrice(record, step, reading);
   }
+}
+
+function replacePrice(record: MsrpRecord, step: NonNullable<OfficialReading["history"]>[number], reading: OfficialReading): void {
+  const price = { amount: fromMinor(step.amount_minor, step.currency), currency: step.currency };
+  const source: Source = { url: step.url, checked_at: reading.checked_at, kind: "official_statement" };
+  const old = record.price;
+  if (old?.amount === price.amount && old.currency === price.currency && record.tax_included === step.tax_included) {
+    record.source = source;
+    return;
+  }
+  const since = began(record);
+  let from = step.first_seen_at;
+  if (old && since) {
+    if (Date.parse(from) <= Date.parse(since)) {
+      if (step !== reading) return; // Research already knows a newer price.
+      from = reading.checked_at; // The latest look at the page disagrees with research, so it wins from then on.
+    }
+    record.history.push({ price: old, tax_included: record.tax_included, seen_at: since, replaced_at: from, url: record.source.url });
+  }
+  Object.assign(record, {
+    unit: reading.unit, state: "published", price, tax_included: step.tax_included, quote: null, announced_on: null,
+    seen_at: from, source,
+  });
 }
 
 // ---------- Packaging ----------
@@ -163,7 +176,7 @@ function inForce(record: MsrpRecord, at: string | null): Dated | null {
   const time = Date.parse(at);
   const old = record.history.find((h) => Date.parse(h.seen_at) <= time && time < Date.parse(h.replaced_at));
   if (old) return old;
-  const since = record.announced_on ?? record.seen_at;
+  const since = began(record);
   return record.price && since && Date.parse(since) <= time ? { price: record.price, tax_included: record.tax_included } : null;
 }
 
@@ -203,6 +216,29 @@ export function reference(product: Product, unit: string, region = homeRegion(pr
     return make(from, amount, [...new Set([...target.packaging, ...size.packaging])]);
   }
   return null;
+}
+
+export interface MsrpStep {
+  /** null on the first step: older asking prices are measured against the first price Bandai gave. */
+  from: string | null;
+  reference: Reference;
+}
+
+/** Every official price a unit has had in one region, oldest first. */
+export function msrpSteps(product: Product, unit: string, region = homeRegion(product.language), records = msrpRecords): MsrpStep[] {
+  const times = officialPrices(product.id, records)
+    .filter((r) => r.region === region)
+    .flatMap((r) => [...r.history.map((h) => h.seen_at), began(r)])
+    .filter((at) => at !== null)
+    .toSorted((a, b) => Date.parse(a) - Date.parse(b));
+  const steps: MsrpStep[] = [];
+  for (const at of times) {
+    const now = reference(product, unit, region, { records, at });
+    const last = steps.at(-1)?.reference;
+    if (!now || (last && last.amount === now.amount && last.currency === now.currency && last.tax_included === now.tax_included)) continue;
+    steps.push({ from: steps.length ? at : null, reference: now });
+  }
+  return steps;
 }
 
 // ---------- Bands ----------
@@ -397,8 +433,10 @@ export interface PremiumPoint {
 export interface PremiumHistory {
   currency: string;
   points: PremiumPoint[];
-  /** The MSRP line. null when there is no official price. */
+  /** The latest MSRP. null when there is no official price. */
   msrp: number | null;
+  /** The MSRP line, one entry for each official price. The first has no date and holds from the start. */
+  msrp_line: { from: string | null; amount: number }[];
   lowest: number | null;
   highest: number | null;
   /** Weighted by how long each price stood, up to `until`. */
@@ -407,39 +445,58 @@ export interface PremiumHistory {
 }
 
 /**
- * One listing's price over time against one official price. Old prices are converted at
- * today's rate, so a line moves only when the seller moved it.
+ * One listing's price over time against the official price: a single one, or every step from
+ * msrpSteps(). With steps, each moment is measured against the price then in force, and a new
+ * official price adds a point even though the seller did nothing. Old prices are converted at
+ * today's rate, so a line never moves because of the currency.
  */
 export function premiumHistory(
   points: PricePoint[],
-  official: Money | null,
+  official: Money | MsrpStep[] | null,
   { currency, until = new Date().toISOString(), table = rates() }: { currency?: string; until?: string; table?: Rates | null } = {},
 ): PremiumHistory {
-  const shown = currency ?? official?.currency ?? points.find((p) => p.currency)?.currency ?? "ILS";
-  const msrp = official && convert(official, shown, table);
+  const steps = Array.isArray(official)
+    ? official.map(({ from, reference: r }) => ({ from, price: r as Money }))
+    : official ? [{ from: null, price: official }] : [];
+  const shown = currency ?? steps.at(-1)?.price.currency ?? points.find((p) => p.currency)?.currency ?? "ILS";
+  const line = steps.flatMap(({ from, price }) => {
+    const amount = convert(price, shown, table);
+    return amount === null ? [] : [{ from, amount }];
+  });
+  const msrp = line.at(-1)?.amount ?? null;
+  const msrpAt = (at: string) => line.findLast((s) => s.from === null || Date.parse(s.from) <= Date.parse(at))?.amount ?? null;
   const sorted = points.toSorted((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  for (const { from } of line) {
+    const standing = from && sorted.findLast((p) => Date.parse(p.at) <= Date.parse(from));
+    if (standing && standing.at !== from) sorted.push({ ...standing, at: from });
+  }
+  sorted.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   const out = sorted.map(({ at, price_minor, currency: code }): PremiumPoint => {
     const price = price_minor && code ? { amount: fromMinor(price_minor, code), currency: code } : null;
     const amount = price && convert(price, shown, table);
-    return { at, price, amount, percent: amount !== null && msrp ? tidy((amount / msrp - 1) * 100) : null };
+    const against = msrpAt(at);
+    return { at, price, amount, percent: amount !== null && against ? tidy((amount / against - 1) * 100) : null };
   });
   const known = out.flatMap((p, i) => {
     if (p.amount === null) return [];
     const ends = Date.parse(out[i + 1]?.at ?? until);
-    return [{ amount: p.amount, time: Math.max(0, ends - Date.parse(p.at)) }];
+    return [{ amount: p.amount, percent: p.percent, time: Math.max(0, ends - Date.parse(p.at)) }];
   });
   const time = known.reduce((sum, k) => sum + k.time, 0);
-  const average = known.length
-    ? time ? known.reduce((sum, k) => sum + k.amount * k.time, 0) / time : mean(known.map((k) => k.amount))
-    : null;
+  const weigh = (values: number[]) => (time ? values.reduce((sum, v, i) => sum + v * known[i]!.time, 0) / time : mean(values));
+  const average = known.length ? weigh(known.map((k) => k.amount)) : null;
+  const percents = known.flatMap((k) => (k.percent === null ? [] : [k.percent]));
+  // Either every price was measured or none was: the first official price holds from the start.
+  const averagePercent = percents.length ? weigh(percents) : null;
   return {
     currency: shown,
     points: out,
     msrp,
+    msrp_line: line,
     lowest: known.length ? Math.min(...known.map((k) => k.amount)) : null,
     highest: known.length ? Math.max(...known.map((k) => k.amount)) : null,
     average,
-    average_percent: average !== null && msrp ? tidy((average / msrp - 1) * 100) : null,
+    average_percent: averagePercent === null ? null : tidy(averagePercent),
   };
 }
 
