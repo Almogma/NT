@@ -1,11 +1,12 @@
 /** What changed about a supplier: its review pages, its score, and what a person should look at. */
 import type { ReviewProfile } from "../credibility";
+import { stepLine } from "../charts";
 import { formatDate, formatMonth, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, t, term, tn } from "../i18n";
 import { research } from "../research";
 import type { TrustEntry, TrustFlag, TrustReason } from "../trust";
-import { outside, section } from "../view";
+import { outside, section, waiting } from "../view";
 
 const day = (moment: string): string => formatDate(moment.slice(0, 10));
 const source = (url: string | null): Html | false => url !== null && html` ${outside(url, new URL(url).hostname.replace(/^www\./, ""), "source")}`;
@@ -51,16 +52,22 @@ function reasonText(r: TrustReason): string {
 
 const scoreText = (e: TrustEntry): string => (e.score === null ? t("trust.noscore") : String(e.score));
 
+/** Drawn only from readings that gave a score. A time without one is in the list, never on the line. */
+function scoreLine(entries: TrustEntry[]): Html | false {
+  const points = entries.flatMap((e) => (e.score === null ? [] : [{ at: e.at, value: e.score }])).toReversed();
+  return points.length > 1 && entries[0]!.score !== null && stepLine(points, formatNumber, t("trust.history"), null, research.trust!.generated_at);
+}
+
 /** Every recorded score, the newest first, with what moved it. */
 export function scoreHistory(id: string): Html {
   const entries = research.trust?.suppliers[id]?.entries ?? [];
   const body = !research.loaded
-    ? html`<p class="quiet">${t("trust.history.loading")}</p>`
+    ? waiting(t("trust.history.loading"), 1)
     : !entries.length
       ? html`<p class="quiet">${t(research.failed ? "trust.history.failed" : "trust.history.none")}</p>`
       : entries.length === 1
         ? html`<p>${t("trust.history.steady", { date: day(entries[0]!.at) })}</p>`
-        : html`<ol class="claims score-log">${entries.map((e, i) => {
+        : html`${scoreLine(entries)}<ol class="claims score-log">${entries.map((e, i) => {
             const old = entries[i + 1];
             return html`<li>
               <b>${old ? t("change.fromto", { before: scoreText(old), after: scoreText(e) }) : scoreText(e)}</b>

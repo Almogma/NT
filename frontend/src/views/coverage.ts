@@ -5,7 +5,7 @@ import { formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, pick, t } from "../i18n";
 import { isDue, lifecycle } from "../lifecycle";
-import { empty, outside, select } from "../view";
+import { empty, outside, select, waiting } from "../view";
 import { freshBadge, whyNot } from "./fresh";
 
 const share = (part: number, all: number): number => (all ? Math.floor((100 * part) / all) : 0);
@@ -18,7 +18,7 @@ export const dayChecks = (topics: Partial<Record<Topic, CheckCount>>): Html => h
 const SHOWN = 80;
 export function coverage(params: URLSearchParams): Html {
   const file = lifecycle.file;
-  if (!file) return empty(t(lifecycle.state === "waiting" ? "agent.loading" : lifecycle.state === "failed" ? "agent.failed" : "fresh.none"), undefined, "clock");
+  if (!file) return lifecycle.state === "waiting" ? waiting(t("agent.loading"), 9) : empty(t(lifecycle.state === "failed" ? "agent.failed" : "fresh.none"), undefined, "clock");
   const live = file.records.filter((r) => r.status !== "archived");
   const current = live.filter((r) => r.status === "fresh" || r.status === "expiring").length;
   const [topic, status] = [params.get("topic") ?? "", params.get("status") ?? ""];

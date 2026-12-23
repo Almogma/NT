@@ -50,6 +50,10 @@ export const tabs = (label: string, items: { text: string; hash: string; on: boo
 export const empty = (text: string, action?: { text: string; hash: string }, name: Icon = "search"): Html =>
   html`<div class="empty">${icon(name)}<p>${text}</p>${action && html`<a class="button" href="${action.hash}">${action.text}</a>`}</div>`;
 
+/** Grey shapes where cards are about to be. A screen reader hears the words instead. */
+export const waiting = (text: string, cards = 6): Html =>
+  html`<div class="waiting" role="status"><span class="sr">${text}</span>${Array.from({ length: cards }, () => html`<div class="ghost" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`)}</div>`;
+
 export function sourceLink(source: Pick<Source, "url" | "checked_at">, text?: string): Html {
   const host = new URL(source.url).hostname.replace(/^www\./, "");
   return html`<a class="source" href="${href(source.url)}" target="_blank" rel="noopener noreferrer"

@@ -15,7 +15,7 @@ import { opportunityName } from "./opportunities";
 import { needFreshness } from "../lifecycle";
 import { research } from "../research";
 import { load, save } from "../store";
-import { empty, header, kept, link, outside, params as current, rerender, section, tabs, type View } from "../view";
+import { empty, header, kept, link, outside, params as current, rerender, section, tabs, type View, waiting } from "../view";
 
 const saved = settingsFile as AgentSettings;
 const URLS: Record<AgentId, string> = { monitor: MONITOR_URL, research: RESEARCH_URL };
@@ -177,11 +177,11 @@ export const agentsView: View = {
   render(params) {
     const tab = params.get("tab") ?? "";
     const view = (value: string, text: string) => ({ text, hash: link("agents", new URLSearchParams(), { tab: value }), on: tab === value });
-    const waiting = (): Html => empty(t(!research.loaded ? "agent.loading" : research.failed ? "agent.failed" : "agent.none"), { text: t("agent.control"), hash: MONITOR_URL });
+    const nothing = (): Html => !research.loaded ? waiting(t("agent.loading"), 4) : empty(t(research.failed ? "agent.failed" : "agent.none"), { text: t("agent.control"), hash: MONITOR_URL });
     return html`
       ${header(t("nav.agents"), t("agent.lead"))}
       ${tabs(t("agent.tabs"), [view("", t("agent.tab.overview")), view("coverage", t("cover.title")), view("history", t("agent.tab.history")), view("changes", t("agent.tab.changes")), view("settings", t("agent.tab.settings"))])}
-      ${tab === "coverage" ? coverage(params) : tab === "settings" ? settings() : tab === "changes" ? changeTab() : !research.runs ? waiting() : tab === "history" ? history(params) : overview()}
+      ${tab === "coverage" ? coverage(params) : tab === "settings" ? settings() : tab === "changes" ? changeTab() : !research.runs ? nothing() : tab === "history" ? history(params) : overview()}
     `;
   },
   mount(root) {

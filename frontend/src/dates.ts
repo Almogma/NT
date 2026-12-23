@@ -38,18 +38,20 @@ export function formatRange(start: string, end: string | null): string {
   return end ? t("date.range", { from: formatShortDate(start), to: formatDate(end) }) : formatDate(start);
 }
 
+/** Browsers write the Hebrew dual as "in two days (2)". The number adds nothing there. */
+const relative = (value: number, unit: "minute" | "hour" | "day", numeric: "always" | "auto"): string =>
+  new Intl.RelativeTimeFormat(locale(), { numeric }).format(value, unit).replace(/ \(2\)$/, "");
+
 /** "today", "tomorrow", "in 5 days", "5 days ago". */
 export function relativeDays(from: string, to: string): string {
   const days = daysBetween(from, to);
-  const numeric = Math.abs(days) > 1 ? "always" : "auto";
-  return new Intl.RelativeTimeFormat(locale(), { numeric }).format(days, "day");
+  return relative(days, "day", Math.abs(days) > 1 ? "always" : "auto");
 }
 
 /** "3 hours ago", for how old a reading is. */
 export function ago(iso: string, now = Date.now()): string {
   const minutes = Math.round((Date.parse(iso) - now) / 60_000);
-  const relative = new Intl.RelativeTimeFormat(locale(), { numeric: "auto" });
-  if (Math.abs(minutes) < 60) return relative.format(Math.min(minutes, 0), "minute");
-  if (Math.abs(minutes) < 48 * 60) return relative.format(Math.round(minutes / 60), "hour");
-  return relative.format(Math.round(minutes / 1440), "day");
+  if (Math.abs(minutes) < 60) return relative(Math.min(minutes, 0), "minute", "auto");
+  if (Math.abs(minutes) < 48 * 60) return relative(Math.round(minutes / 60), "hour", "auto");
+  return relative(Math.round(minutes / 1440), "day", "auto");
 }

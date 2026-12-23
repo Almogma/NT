@@ -5,9 +5,9 @@ import { alertHash, itemsIn, listHash, newIn, type SavedList } from "../lists";
 
 /** One saved list: its name, how many fit now and what is new since it was last opened. */
 export function listRow(list: SavedList, tools = false): Html {
-  const fresh = newIn(list).length;
+  const [fresh, count] = [newIn(list).length, itemsIn(list)?.length];
   return html`<li class="list-row">
-    <a href="${listHash(list)}"><b dir="auto">${list.name}</b><small>${t("lists.count", { n: formatNumber(itemsIn(list).length) })}</small></a>
+    <a href="${listHash(list)}"><b dir="auto">${list.name}</b>${count !== undefined && html`<small>${t("lists.count", { n: formatNumber(count) })}</small>`}</a>
     ${fresh > 0 && html`<span class="tag urgent">${tn("lists.new", fresh)}</span>`}
     ${tools && html`<span class="list-tools">
       <a class="button icon-only" href="${alertHash(list)}" aria-label="${t("do.alert")}: ${list.name}" title="${t("do.alert")}">${icon("bell")}</a>
