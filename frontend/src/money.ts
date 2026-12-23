@@ -1,4 +1,5 @@
 import type { Money } from "./data";
+import { lang, locale } from "./i18n";
 import { load, save } from "./store";
 
 export const CURRENCIES = ["USD", "ILS", "EUR", "JPY", "GBP", "AUD", "CAD", "SGD", "MYR", "PHP", "HKD", "THB"];
@@ -61,19 +62,27 @@ export function convert(money: Money, to: string, table = rates()): number | nul
   return from && target ? (money.amount * from) / target : null;
 }
 
+/** Keeps an amount in one piece when it stands inside text of the other direction. */
+const isolate = (text: string): string => (lang() === "he" ? `\u2068${text}\u2069` : text);
+
 export function formatMoney(amount: number, currency: string): string {
   const whole = currency === "JPY" || Number.isInteger(amount);
-  return new Intl.NumberFormat("en", {
-    style: "currency",
-    currency,
-    currencyDisplay: "narrowSymbol",
-    minimumFractionDigits: whole ? 0 : 2,
-    maximumFractionDigits: whole ? 0 : 2,
-  }).format(amount);
+  return isolate(
+    new Intl.NumberFormat(lang() === "he" ? locale() : "en", {
+      style: "currency",
+      currency,
+      currencyDisplay: "narrowSymbol",
+      minimumFractionDigits: whole ? 0 : 2,
+      maximumFractionDigits: whole ? 0 : 2,
+    }).format(amount),
+  );
 }
 
 /** Several dollars share a sign, so name the currency wherever it could be misread. */
 export function formatPrice({ amount, currency }: Money): string {
   const ambiguous = ["CAD", "AUD", "SGD", "HKD", "USD"].includes(currency);
-  return formatMoney(amount, currency) + (ambiguous ? ` ${currency}` : "");
+  return ambiguous ? isolate(`${formatMoney(amount, currency)} ${currency}`) : formatMoney(amount, currency);
 }
+
+/** Converted amounts are estimates, so they are shown without cents. */
+export const formatAbout = (amount: number, currency: string): string => formatMoney(Math.round(amount), currency);

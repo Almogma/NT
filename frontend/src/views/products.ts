@@ -1,72 +1,151 @@
-import { offers, products, type Product } from "../data";
-import { formatDate, relativeDays, today } from "../dates";
-import { href, html, type Html } from "../html";
-import { countOf, kindName, language, seal } from "../labels";
-import { formatPrice } from "../money";
-import { header, options, sourceLink, type View } from "../view";
+import { productArt } from "../art";
+import { leadCard, productCard } from "../cards";
+import { events, offers, productById, products, type Product } from "../data";
+import { formatDate, formatMonth, formatRange, relativeDays, today } from "../dates";
+import { html, type Html } from "../html";
+import { pick, t, tn, tr } from "../i18n";
+import { icon } from "../icons";
+import { countOf, countryName, flag, kindName, language, languageName, seal } from "../labels";
+import { formatAbout, formatPrice } from "../money";
+import { byPrice, displayCurrency, toLead } from "../offers";
+import { posts } from "../social";
+import { empty, followButton, header, link, outside, section, select, sourceLink, tabs, type View } from "../view";
 
-function card(p: Product): Html {
-  const listed = offers.filter((o) => o.product === p.id);
-  const open = listed.filter((o) => o.state === "preorder" || o.state === "in_stock").length;
-  return html`<article class="product product-${p.language}" id="${p.id}">
-    <div class="product-code" aria-hidden="true">${p.code ?? kindName(p.kind)}</div>
-    <div class="product-body">
-      <h2>${p.name}</h2>
-      ${p.name_ja && html`<p class="ja" lang="ja">${p.name_ja}</p>`}
-      <p class="tags">${language(p.language)} ${seal(p.status)}</p>
-      <dl>
-        <div><dt>Type</dt><dd>${kindName(p.kind)}</dd></div>
-        <div>
-          <dt>Release</dt>
-          <dd>
-            ${p.release_date
-              ? html`${formatDate(p.release_date)} <small>${relativeDays(today(), p.release_date)}</small>`
-              : "No date given"}
-          </dd>
+/** The same product in the other language shares an id apart from its ending. */
+const family = (p: Product): string => p.id.replace(/-(en|ja)$/, "");
+const edition = (p: Product, code: "en" | "ja"): Product | undefined => productById.get(`${family(p)}-${code}`);
+
+const releaseText = (p: Product): Html | string =>
+  p.release_date ? html`${formatDate(p.release_date)} <small>${relativeDays(today(), p.release_date)}</small>` : t("date.none");
+
+/** Pictures of each unit somebody has documented, so an unknown case size is never drawn as fact. */
+const unitsOf = (p: Product): string[] => [p.kind, ...p.units.map((u) => u.kind)];
+
+function compareTable(pair: (Product | undefined)[]): Html {
+  const dash = html`<span class="muted" aria-label="${t("unknown")}">–</span>`;
+  const row = (label: string, cell: (p: Product) => Html | string | null) =>
+    html`<tr><th scope="row">${label}</th>${pair.map((p) => html`<td>${(p && cell(p)) ?? dash}</td>`)}</tr>`;
+  const kinds = [...new Set(pair.flatMap((p) => p?.units.map((u) => u.kind) ?? []))];
+  return html`<div class="table-wrap"><table class="versus">
+    <thead><tr><td></td>${(["en", "ja"] as const).map((code) => html`<th scope="col">${language(code)}</th>`)}</tr></thead>
+    <tbody>
+      ${row(t("product.name"), (p) => html`<a href="#/products?id=${p.id}">${p.name}</a>${p.name_ja && html`<span class="ja block" lang="ja">${p.name_ja}</span>`}`)}
+      ${row(t("event.release"), (p) => (p.release_date ? formatDate(p.release_date) : null))}
+      ${row(t("product.msrp"), (p) => (p.msrp ? formatPrice(p.msrp) : null))}
+      ${kinds.map((kind) => row(kindName(kind), (p) => {
+        const unit = p.units.find((u) => u.kind === kind);
+        return unit ? html`${countOf(unit.quantity, unit.contains)} ${seal(unit.status)}` : null;
+      }))}
+      ${row(t("product.contents"), (p) => (p.contents.length ? html`${p.contents.map((c) => html`${tr(c.text)} ${seal(c.status)}`)}` : null))}
+      ${row(t("product.listings.title"), (p) => {
+        const n = offers.filter((o) => o.product === p.id).length;
+        return n ? html`<a href="#/hunter?product=${p.id}&state=all">${tn("product.listings", n)}</a>` : null;
+      })}
+    </tbody>
+  </table></div>`;
+}
+
+function detail(p: Product, params: URLSearchParams): Html {
+  const leads = offers.filter((o) => o.product === p.id).map((o) => toLead(o)).toSorted(byPrice);
+  const boxes = leads.map((l) => l.perBox).filter((x) => x !== null);
+  const countries = [...new Set(leads.map((l) => l.supplier.country).filter((c) => c !== null))];
+  const about = posts.filter((post) => post.products.includes(p.id));
+  const dates = events.filter((e) => e.language === p.language && e.start === p.release_date);
+  const other = edition(p, p.language === "en" ? "ja" : "en");
+  const missing = p.language === "en" ? "ja" : "en";
+  const views = unitsOf(p);
+  const shown = views.includes(params.get("unit") ?? "") ? params.get("unit")! : p.kind;
+  const currency = displayCurrency();
+  return html`
+    <a class="back" href="#/products">${t("products.gallery")}</a>
+    <article class="detail">
+      <div class="stage stage-${p.language}">
+        ${productArt(p, shown)}
+        ${views.length > 1 && html`<div class="thumbs" role="group" aria-label="${t("product.gallery")}">${views.map((u) => html`<a href="${link("products", params, { unit: u })}" ${u === shown && "aria-current=true"} title="${kindName(u)}">${productArt(p, u)}<span>${kindName(u)}</span></a>`)}</div>`}
+        <p class="fine">${t("art.note")}. ${p.official_url && outside(p.official_url, t("art.official"))}</p>
+      </div>
+      <div class="detail-body">
+        <p class="tags">${language(p.language)} ${seal(p.status)}</p>
+        <h1 tabindex="-1">${p.code && html`<span class="code">${p.code}</span> `}${p.name}</h1>
+        ${p.name_ja && html`<p class="ja" lang="ja">${p.name_ja}</p>`}
+        <dl class="facts big">
+          <div><dt>${t("filter.type")}</dt><dd>${kindName(p.kind)}</dd></div>
+          <div><dt>${t("event.release")}</dt><dd>${releaseText(p)}</dd></div>
+          <div><dt>${t("product.msrp")}</dt><dd>${p.msrp ? formatPrice(p.msrp) : t("product.msrp.none")}</dd></div>
+          ${boxes.length > 0 && html`<div><dt>${t("product.range")}</dt><dd>${t("product.range.value", { low: formatAbout(Math.min(...boxes), currency), high: formatAbout(Math.max(...boxes), currency) })}</dd></div>`}
+          ${countries.length > 0 && html`<div><dt>${t("product.countries")}</dt><dd class="flags">${countries.map((c) => html`<a href="#/suppliers?country=${c}" title="${countryName(c)}">${flag(c)}<span class="sr">${countryName(c)}</span></a>`)}</dd></div>`}
+        </dl>
+        <div class="actions">
+          ${followButton("product", p.id, p.name)}
+          <a class="button" href="#/alerts?product=${p.id}">${icon("bell")}${t("do.alert")}</a>
+          <button type="button" data-inquire="" data-product="${p.id}">${icon("mail")}${t("do.inquiry")}</button>
         </div>
-        <div><dt>Official price</dt><dd>${p.msrp ? formatPrice(p.msrp) : "Not announced"}</dd></div>
-        ${p.units.map(
-          (u) =>
-            html`<div><dt>${kindName(u.kind)}</dt><dd>${countOf(u.quantity, u.contains)} ${seal(u.status)}</dd></div>`,
-        )}
-        ${p.contents.map((c) => html`<div><dt>Contents</dt><dd>${c.text} ${seal(c.status)}</dd></div>`)}
-      </dl>
-      ${p.note && html`<p class="note">${p.note}</p>`}
-      <p class="product-links">
-        ${listed.length > 0 &&
-        html`<a href="#/prices?product=${p.id}">${listed.length} shop ${listed.length === 1 ? "listing" : "listings"}, ${open} open</a>`}
-        ${p.official_url &&
-        html`<a href="${href(p.official_url)}" target="_blank" rel="noopener noreferrer">Bandai page and artwork</a>`}
-      </p>
-      <details>
-        <summary>Sources</summary>
-        <ul>
-          ${[...p.sources, ...p.units.flatMap((u) => u.sources), ...p.contents.map((c) => c.source)]
-            .filter((s, i, all) => all.findIndex((o) => o.url === s.url) === i)
-            .map((s) => html`<li>${sourceLink(s)}</li>`)}
-        </ul>
-      </details>
-    </div>
-  </article>`;
+        ${p.note && html`<p class="note">${tr(p.note)}</p>`}
+        <h2>${t("product.packaging")}</h2>
+        ${p.units.length
+          ? html`<ul class="claims">${p.units.map((u) => html`<li><b>${kindName(u.kind)}</b>: ${countOf(u.quantity, u.contains)} ${seal(u.status)} ${u.sources.map((s) => sourceLink(s))}</li>`)}</ul>`
+          : html`<p class="muted">${t("product.packaging.none")}</p>`}
+        ${p.contents.length > 0 && html`<h2>${t("product.contents")}</h2><ul class="claims">${p.contents.map((c) => html`<li>${tr(c.text)} ${seal(c.status)} ${sourceLink(c.source)}</li>`)}</ul>`}
+      </div>
+    </article>
+    ${section(t("product.listings.title"), leads.length ? html`<ul class="leads">${leads.map((l) => leadCard(l))}</ul>` : html`<p class="quiet">${t("product.nolistings")}</p>`, leads.length ? { text: t("nav.prices"), hash: `#/prices?product=${p.id}` } : null)}
+    ${section(t("product.editions"), html`${!other && html`<p class="quiet">${t("product.edition.none", { language: languageName(missing) })}</p>`}${compareTable([edition(p, "en"), edition(p, "ja")])}`)}
+    ${about.length > 0 && section(t("product.posts"), html`<ul class="claims">${about.map((post) => html`<li>${pick(post.summary)} ${sourceLink(post)}</li>`)}</ul>`)}
+    ${dates.length > 0 && section(t("product.dates"), html`<ul class="claims">${dates.map((e) => html`<li>${tr(e.title)}, ${formatRange(e.start, e.end)} ${sourceLink(e.source)}</li>`)}</ul>`)}
+    ${section(t("product.sources"), html`<ul class="claims">${p.sources.map((s) => html`<li>${sourceLink(s)}</li>`)}</ul>`)}
+  `;
+}
+
+function timeline(shown: Product[]): Html {
+  const dated = Map.groupBy(shown.toSorted((a, b) => (a.release_date ?? "9").localeCompare(b.release_date ?? "9")), (p) => p.release_date ?? "");
+  let month = "";
+  return html`<ol class="timeline">${[...dated].map(([date, group]) => {
+    const title = date ? formatMonth(date) : t("products.undated");
+    const heading = title !== month && html`<h2>${title}</h2>`;
+    month = title;
+    return html`<li>${heading}
+      <div class="timeline-day"><time datetime="${date}">${date && html`<b>${formatDate(date)}</b><small>${relativeDays(today(), date)}</small>`}</time>
+      <div class="shelf">${group.map((p) => html`<a class="shelf-item" href="#/products?id=${p.id}">${productArt(p)}<b>${p.code ?? kindName(p.kind)}</b><span>${p.name}</span>${language(p.language)}</a>`)}</div></div></li>`;
+  })}</ol>`;
 }
 
 export const productsView: View = {
-  title: "Products",
   render(params) {
+    const id = params.get("id");
+    if (id !== null) {
+      const product = productById.get(id);
+      return product ? detail(product, params) : empty(t("products.missing"), { text: t("nav.products"), hash: "#/products" });
+    }
+    const mode = params.get("view") ?? "";
     const lang = params.get("language") ?? "";
     const kind = params.get("kind") ?? "";
-    const shown = products.filter((p) => (!lang || p.language === lang) && (!kind || p.kind === kind));
+    const shown = products.filter(
+      (p) => (!lang || p.language === lang) && (!kind || p.kind === kind) && (mode !== "upcoming" || (p.release_date !== null && p.release_date >= today())),
+    );
     const kinds = [...new Set(products.map((p) => p.kind))];
+    const families = [...new Set(products.filter((p) => !kind || p.kind === kind).map(family))];
+    const tab = (value: string, text: string) => ({ text, hash: link("products", params, { view: value }), on: mode === value });
     return html`
-      ${header("Products", "Every product announced so far. Bandai has published dates, but not booster or deck prices.")}
+      ${header(t("nav.products"), t("products.lead"))}
+      ${tabs(t("products.view"), [tab("", t("products.gallery")), tab("upcoming", t("products.upcoming")), tab("timeline", t("products.timeline")), tab("compare", t("products.compare"))])}
       <form class="filters" data-filters>
-        <label>Language <select name="language">${options([["", "All"], ["en", "English"], ["ja", "Japanese"]], lang)}</select></label>
-        <label>Type <select name="kind">${options([["", "All"], ...kinds.map((k): [string, string] => [k, kindName(k)])], kind)}</select></label>
-        <output>${shown.length} of ${products.length}</output>
+        <input type="hidden" name="view" value="${mode}" />
+        ${mode !== "compare" && select(t("filter.language"), "language", [["", t("filter.all")], ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
+        ${select(t("filter.type"), "kind", [["", t("filter.all")], ...kinds.map((k): [string, string] => [k, kindName(k)])], params)}
+        <output>${t("filter.count", { n: mode === "compare" ? families.length : shown.length, total: mode === "compare" ? new Set(products.map(family)).size : products.length })}</output>
       </form>
-      ${shown.length
-        ? html`<div class="products">${shown.map(card)}</div>`
-        : html`<p class="empty">No product matches. Clear a filter to see more.</p>`}
+      ${mode === "compare"
+        ? html`<p class="muted">${t("products.compare.lead")}</p>${families.map((f) => {
+            const pair = [productById.get(`${f}-en`), productById.get(`${f}-ja`)];
+            const some = (pair[0] ?? pair[1])!;
+            return html`<section class="block pair"><div class="pair-art">${productArt(some)}<h2>${some.code ?? some.name}</h2></div>${compareTable(pair)}</section>`;
+          })}`
+        : !shown.length
+          ? empty(t("products.none"), { text: t("do.clear.filters"), hash: "#/products" })
+          : mode === "timeline"
+            ? timeline(shown)
+            : html`<div class="products">${(mode === "upcoming" ? shown.toSorted((a, b) => a.release_date!.localeCompare(b.release_date!)) : shown).map(productCard)}</div>`}
+      <p class="fine">${t("art.note")}.</p>
     `;
   },
 };

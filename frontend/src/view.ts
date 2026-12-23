@@ -1,32 +1,77 @@
 import type { Source } from "./data";
 import { formatStamp } from "./dates";
 import { href, html, type Html } from "./html";
+import { t, type Key } from "./i18n";
+import { icon, type Icon } from "./icons";
+import { isFollowed, type Followed } from "./mine";
 
 /** One screen: its markup, and an optional hook that wires up events. */
 export interface View {
-  title: string;
   render(params: URLSearchParams): Html;
   mount?(root: HTMLElement): void;
 }
 
-export function header(title: string, lead: Html | string): Html {
+export const params = (): URLSearchParams => new URLSearchParams(location.hash.split("?")[1]);
+export const path = (): string => location.hash.replace(/^#\/?/, "").split("?")[0]!;
+
+/** The address of a page with some of its current settings changed. An empty value drops the setting. */
+export function link(page: string, now: URLSearchParams, change: Record<string, string>): string {
+  const next = new URLSearchParams(now);
+  for (const [key, value] of Object.entries(change)) {
+    if (value) next.set(key, value);
+    else next.delete(key);
+  }
+  return `#/${page}${next.size ? `?${next}` : ""}`;
+}
+
+/** Draws the page again after something it shows has changed. */
+export const rerender = (): void => void window.dispatchEvent(new HashChangeEvent("hashchange"));
+
+export function header(title: string, lead: Html | string, extra?: Html | null): Html {
   return html`<header class="page-head">
-    <h1 tabindex="-1">${title}</h1>
-    <p>${lead}</p>
+    <div><h1 tabindex="-1">${title}</h1><p>${lead}</p></div>
+    ${extra}
   </header>`;
 }
+
+export const section = (title: string, body: Html, more?: { text: string; hash: string } | null, name = ""): Html =>
+  html`<section class="block ${name}">
+    <div class="section-head"><h2>${title}</h2>${more && html`<a href="${more.hash}">${more.text}</a>`}</div>
+    ${body}
+  </section>`;
+
+/** Views of one page. They are links, so each has an address and the back button works. */
+export const tabs = (label: string, items: { text: string; hash: string; on: boolean; count?: number }[]): Html =>
+  html`<nav class="tabs" aria-label="${label}">
+    ${items.map((i) => html`<a href="${i.hash}" ${i.on && "aria-current=page"}>${i.text}${i.count !== undefined && html`<span class="tab-count">${i.count}</span>`}</a>`)}
+  </nav>`;
+
+export const empty = (text: string, action?: { text: string; hash: string }, name: Icon = "search"): Html =>
+  html`<div class="empty">${icon(name)}<p>${text}</p>${action && html`<a class="button" href="${action.hash}">${action.text}</a>`}</div>`;
 
 export function sourceLink(source: Pick<Source, "url" | "checked_at">, text?: string): Html {
   const host = new URL(source.url).hostname.replace(/^www\./, "");
   return html`<a class="source" href="${href(source.url)}" target="_blank" rel="noopener noreferrer"
-    >${text ?? host}<span class="checked"> checked ${formatStamp(source.checked_at)}</span></a
+    ><bdi>${text ?? host}</bdi><span class="checked"> ${t("date.checked", { when: formatStamp(source.checked_at) })}</span></a
   >`;
 }
+
+export const outside = (url: string, text: Html | string, className = ""): Html =>
+  html`<a class="${className}" href="${href(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
 export function options(entries: [string, string][], selected: string): Html {
   return html`${entries.map(
     ([value, label]) => html`<option value="${value}" ${value === selected && "selected"}>${label}</option>`,
   )}`;
+}
+
+export const select = (label: string, name: string, entries: [string, string][], now: URLSearchParams): Html =>
+  html`<label>${label} <select name="${name}">${options(entries, now.get(name) ?? "")}</select></label>`;
+
+/** The click is handled in actions.ts, on any page. */
+export function followButton(kind: Followed, id: string, name: string, small = false): Html {
+  const on = isFollowed(kind, id);
+  return html`<button type="button" class="follow ${small && "icon-only"}" data-follow="${kind}:${id}" aria-pressed="${String(on)}" aria-label="${t("do.follow.name", { name })}" title="${t("do.follow.name", { name })}">${icon("star")}${!small && html`<span>${t(on ? "do.following" : "do.follow")}</span>`}</button>`;
 }
 
 export function toast(message: string, action?: { label: string; run: () => void }): void {
@@ -48,12 +93,18 @@ export function toast(message: string, action?: { label: string; run: () => void
   region.append(item);
 }
 
+/** Says so when the browser refused to keep something. */
+export function kept(stored: boolean, message?: Key): void {
+  if (!stored) toast(t("storage.blocked"));
+  else if (message) toast(t(message));
+}
+
 export function download(name: string, type: string, content: string): void {
   const url = URL.createObjectURL(new Blob([content], { type }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = name;
+  anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 

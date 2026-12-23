@@ -1,3 +1,5 @@
+import { locale, t } from "./i18n";
+
 const DAY = 86_400_000;
 
 /** Calendar dates are plain YYYY-MM-DD strings, compared in UTC to avoid time zone drift. */
@@ -14,26 +16,40 @@ export function today(now = new Date()): string {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
-const long = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const short = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-const stamp = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-});
-
-export const formatDate = (iso: string): string => long.format(utc(iso));
-export const formatShortDate = (iso: string): string => short.format(utc(iso));
-export const formatStamp = (iso: string): string => stamp.format(new Date(iso));
-
-export function formatRange(start: string, end: string | null): string {
-  return end ? `${formatShortDate(start)} to ${formatDate(end)}` : formatDate(start);
+const formats = new Map<string, Intl.DateTimeFormat>();
+function format(value: number | Date, options: Intl.DateTimeFormatOptions): string {
+  const key = locale() + JSON.stringify(options);
+  if (!formats.has(key)) formats.set(key, new Intl.DateTimeFormat(locale(), options));
+  return formats.get(key)!.format(value);
 }
 
+export const formatDate = (iso: string): string =>
+  format(utc(iso), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+export const formatShortDate = (iso: string): string =>
+  format(utc(iso), { day: "numeric", month: "short", timeZone: "UTC" });
+export const formatMonth = (iso: string, month: "long" | "short" = "long"): string =>
+  format(utc(iso), month === "long" ? { month, year: "numeric", timeZone: "UTC" } : { month, timeZone: "UTC" });
+export const formatWeekday = (iso: string): string => format(utc(iso), { weekday: "short", timeZone: "UTC" });
+/** A moment, in the reader's own time zone. */
+export const formatStamp = (iso: string): string =>
+  format(new Date(iso), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+export function formatRange(start: string, end: string | null): string {
+  return end ? t("date.range", { from: formatShortDate(start), to: formatDate(end) }) : formatDate(start);
+}
+
+/** "today", "tomorrow", "in 5 days", "5 days ago". */
 export function relativeDays(from: string, to: string): string {
   const days = daysBetween(from, to);
-  if (days === 0) return "today";
-  if (days === 1) return "tomorrow";
-  return days > 0 ? `in ${days} days` : `${-days} days ago`;
+  const numeric = Math.abs(days) > 1 ? "always" : "auto";
+  return new Intl.RelativeTimeFormat(locale(), { numeric }).format(days, "day");
+}
+
+/** "3 hours ago", for how old a reading is. */
+export function ago(iso: string, now = Date.now()): string {
+  const minutes = Math.round((Date.parse(iso) - now) / 60_000);
+  const relative = new Intl.RelativeTimeFormat(locale(), { numeric: "auto" });
+  if (Math.abs(minutes) < 60) return relative.format(Math.min(minutes, 0), "minute");
+  if (Math.abs(minutes) < 48 * 60) return relative.format(Math.round(minutes / 60), "hour");
+  return relative.format(Math.round(minutes / 1440), "day");
 }

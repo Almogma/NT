@@ -1,0 +1,17 @@
+import { alerts } from "./alerts";
+import { calculator } from "./calculator";
+import { command } from "./command";
+import { common } from "./common";
+import { crm } from "./crm";
+import { feed } from "./feed";
+import { market } from "./market";
+import { products } from "./products";
+import { suppliers } from "./suppliers";
+import { system } from "./system";
+
+/** Every text of the interface, as [English, Hebrew], so neither can be added without the other. */
+export const messages = {
+  ...common, ...command, ...products, ...suppliers, ...market, ...calculator, ...crm, ...alerts, ...feed, ...system,
+} as const;
+
+export type Key = keyof typeof messages;
