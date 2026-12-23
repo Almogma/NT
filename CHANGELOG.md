@@ -13,6 +13,7 @@
 - More filters in the feed (platform, country, product, reliability, date, still open), the map (eight layers) and the Pre-order Hunter (highest price, only what is followed)
 - Store pages show the user's own deals with the store and its price history
 - Blocks of the Command Center can be switched off
+- New pages: ranked opportunities with a score, its reasons and a separate place for what still needs verification; daily reports with an archive; the agents, their runs, their failures and their settings
 - Calculator compares shipping offers, plans a deposit and saves scenarios
 - Backup and restore of everything kept in the browser
 - Official price records for every product and region, with Bandai's page as evidence, and the premium of each asking price over them

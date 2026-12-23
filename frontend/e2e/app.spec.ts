@@ -320,10 +320,12 @@ test("saves a filtered page as a list and says what is new in it", async ({ page
   await expect(page.locator("#sheet [name=name]")).toHaveValue(/NT-01, English, Booster box/);
   await page.locator("#sheet [name=name]").fill("My boxes");
   await page.locator("#sheet [type=submit]").click();
-  await page.evaluate(() => {
+  const all = await page.evaluate(() => {
     const lists = JSON.parse(localStorage.getItem("nt.lists")!);
+    const { length } = lists[0].seen;
     lists[0].seen = lists[0].seen.slice(1);
     localStorage.setItem("nt.lists", JSON.stringify(lists));
+    return length;
   });
   await page.goto("#/watchlist");
   await page.reload();
@@ -331,7 +333,7 @@ test("saves a filtered page as a list and says what is new in it", async ({ page
   await expect(row).toContainText("1 new");
   await row.locator("a").first().click();
   await expect(page.locator("#main .lead").first()).toBeVisible();
-  await expect.poll(() => page.evaluate(() => { const [l] = JSON.parse(localStorage.getItem("nt.lists")!); return l.seen.length; })).toBeGreaterThan(1);
+  await expect.poll(() => page.evaluate(() => { const [l] = JSON.parse(localStorage.getItem("nt.lists")!); return l.seen.length; })).toBe(all);
   await page.goto("#/watchlist");
   await expect(row).not.toContainText("new");
   await row.getByRole("link", { name: /Alert me/ }).click();

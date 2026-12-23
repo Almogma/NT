@@ -1,3 +1,4 @@
+import { agent } from "./agent";
 import { alerts } from "./alerts";
 import { calculator } from "./calculator";
 import { command } from "./command";
@@ -13,7 +14,7 @@ import { system } from "./system";
 
 /** Every text of the interface, as [English, Hebrew], so neither can be added without the other. */
 export const messages = {
-  ...common, ...command, ...products, ...suppliers, ...market, ...msrp, ...calculator, ...crm, ...alerts, ...feed, ...system, ...personal,
+  ...common, ...command, ...products, ...suppliers, ...market, ...msrp, ...calculator, ...crm, ...alerts, ...feed, ...system, ...personal, ...agent,
 } as const;
 
 export type Key = keyof typeof messages;

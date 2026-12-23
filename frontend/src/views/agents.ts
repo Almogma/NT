@@ -1,0 +1,187 @@
+import settingsFile from "../../../data/agent.json";
+import {
+  AGENTS, FACTORS, MONITOR_URL, RESEARCH_URL, SETTINGS_EDIT_URL, SOURCE_KINDS, agentHealth, settingsProblems, settingsText, total,
+  type AgentId, type AgentInfo, type AgentRun, type AgentSettings, type FactorId,
+} from "../agent";
+import { copy } from "../actions";
+import { ago, formatStamp } from "../dates";
+import { html, type Html } from "../html";
+import { formatNumber, pick, t, tn } from "../i18n";
+import { icon } from "../icons";
+import { countryName, languageName } from "../labels";
+import { changeLog } from "./changes";
+import { opportunityName } from "./opportunities";
+import { research } from "../research";
+import { load, save } from "../store";
+import { empty, header, kept, link, outside, rerender, section, tabs, type View } from "../view";
+
+const saved = settingsFile as AgentSettings;
+const URLS: Record<AgentId, string> = { monitor: MONITOR_URL, research: RESEARCH_URL };
+const GOOD = ["running"];
+const COUNTS = ["sources_checked", "searches", "new_suppliers", "new_opportunities", "records_updated", "duplicates_prevented"] as const;
+
+function duration(run: AgentRun): string {
+  const seconds = Math.max(1, Math.round((Date.parse(run.finished_at) - Date.parse(run.started_at)) / 1000));
+  return seconds < 60 ? tn("agent.seconds", seconds) : tn("agent.minutes", Math.round(seconds / 60));
+}
+
+const errors = (run: AgentRun): Html | null =>
+  run.errors.length > 0 ? html`<details class="run-errors"><summary>${tn("agent.errors", run.errors.length)}</summary><ul class="claims">${run.errors.map((e) => html`<li>${e.url ? outside(e.url, e.source) : html`<b>${e.source}</b>`} <bdi>${e.message}</bdi></li>`)}</ul></details>` : null;
+
+function agentCard(info: AgentInfo, runs: AgentRun[]): Html {
+  const mine = runs.filter((r) => r.agent === info.id);
+  const last = mine[0];
+  const success = mine.find((r) => r.status !== "failed");
+  const health = agentHealth(info, runs);
+  const week = mine.filter((r) => Date.now() - Date.parse(r.started_at) < 7 * 86_400_000);
+  const fact = (label: string, value: Html | string) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`;
+  return html`<li class="agent">
+    <h2>${t(`agent.${info.id}`)}</h2>
+    <p>${t(`agent.${info.id}.what`)}</p>
+    <p class="live-line ${GOOD.includes(health) ? "live-ok" : health === "never" ? "" : "live-bad"}">${t(`agent.health.${health}`)}</p>
+    <dl class="facts">
+      ${fact(t("agent.last"), success ? html`${formatStamp(success.finished_at)} <small class="muted">${ago(success.finished_at)}</small>` : t("agent.never"))}
+      ${fact(t("agent.next"), info.paused ? t("agent.health.paused") : info.next_run_at ? formatStamp(info.next_run_at) : t("unknown"))}
+      ${fact(t("agent.schedule"), info.every_minutes ? t("agent.every", { n: info.every_minutes }) : info.daily_at ? t("agent.daily", { time: info.daily_at }) : t("unknown"))}
+      ${last && fact(t("agent.duration"), duration(last))}
+    </dl>
+    ${last && last.errors.length > 0 && html`<p class="muted">${t("agent.lastrun")}</p>${errors(last)}`}
+    ${week.length > 0 && html`<h3>${tn("agent.week", week.length)}</h3>
+      <dl class="facts">${COUNTS.map((k) => fact(t(`agent.count.${k}`), formatNumber(week.reduce((sum, r) => sum + r[k], 0))))}
+        ${fact(t("agent.count.sources_failed"), formatNumber(week.reduce((sum, r) => sum + r.sources_failed, 0)))}</dl>`}
+    <div class="actions">${outside(URLS[info.id], html`${icon("link")}${t("agent.control")}`, "button")}</div>
+    <p class="fine">${t(`agent.${info.id}.control`)}</p>
+  </li>`;
+}
+
+function overview(): Html {
+  const file = research.runs!;
+  return html`<ul class="agents">${file.agents.map((a) => agentCard(a, file.runs))}</ul>
+    ${section(t("agent.where"), html`<p>${t("agent.where.text")}</p><p>${t("agent.where.missing")} <a href="#/sources?tab=methods">${t("sources.tab.methods")}</a></p>`)}`;
+}
+
+function history(params: URLSearchParams): Html {
+  const runs = research.runs!.runs.filter((r) => !params.get("agent") || r.agent === params.get("agent"));
+  return html`
+    <p class="chip-links">${[["", t("filter.all")], ...AGENTS.map((a) => [a, t(`agent.${a}`)])].map(([value, text]) => html`<a class="chip-link" href="${link("agents", params, { agent: value! })}" ${(params.get("agent") ?? "") === value && "aria-current=true"}>${text}</a>`)}</p>
+    ${runs.length ? html`<ol class="runs">${runs.map((r) => html`<li>
+      <div class="run-head"><b>${t(`agent.${r.agent}`)}</b> <span class="run run-${r.status}">${t(`agent.status.${r.status}`)}</span> <time datetime="${r.started_at}">${formatStamp(r.started_at)}</time></div>
+      <p class="muted">${t(`agent.trigger.${r.trigger}`)}, ${duration(r)}. ${tn("agent.sources", r.sources_checked)}${r.sources_failed > 0 && html`, ${tn("agent.failures", r.sources_failed)}`}.
+        ${r.published !== null && t(r.published ? "agent.published" : "agent.unpublished")}</p>
+      <p class="tags">${COUNTS.filter((k) => k !== "sources_checked" && r[k] > 0).map((k) => html`<span class="tag">${t(`agent.count.${k}`)}: ${formatNumber(r[k])}</span>`)}</p>
+      ${r.note && html`<p>${pick(r.note)}</p>`}
+      ${errors(r)}
+      ${r.url && outside(r.url, t("agent.run.open"), "source")}
+    </li>`)}</ol>` : html`<p class="quiet">${t("agent.runs.none")}</p>`}`;
+}
+
+const changeTab = (): Html => {
+  const items = research.changes?.items ?? [];
+  return items.length ? html`<p class="muted">${t("agent.changes.lead")}</p>${changeLog(items.slice(0, 100))}` : html`<p class="quiet">${t("agent.changes.none")}</p>`;
+};
+
+// ---------- Settings ----------
+
+/** Kept in this browser until the owner saves it in the repository, and dropped once the two match. */
+const draft = (): AgentSettings => load<AgentSettings | null>("agentDraft", null) ?? structuredClone(saved);
+const lines = (text: string): string[] => [...new Set(text.split("\n").map((l) => l.trim()).filter(Boolean))];
+const codes = (text: string): string[] => [...new Set(text.split(/[\s,]+/).filter(Boolean))];
+
+function preview(now: AgentSettings): Html {
+  const items = research.opportunities?.items.filter((i) => i.tier !== "expired") ?? [];
+  if (!items.length) return html`<p class="quiet">${t("agent.preview.none")}</p>`;
+  const ranked = items.map((item) => ({ item, ...total(item.factors, now.weights) })).toSorted((a, b) => b.score - a.score).slice(0, 6);
+  return html`<ol class="preview">${ranked.map((r) => html`<li><a href="#/opportunities?id=${encodeURIComponent(r.item.id)}">${opportunityName(r.item)}, <bdi>${r.item.supplier_name}</bdi></a> <b>${formatNumber(r.score)}</b><small class="muted">${r.score === r.item.score ? t("agent.preview.same") : t("agent.preview.was", { n: formatNumber(r.item.score) })}</small></li>`)}</ol>`;
+}
+
+const NAMES: Record<string, () => string> = {
+  weights: () => t("agent.weights"), thresholds: () => t("agent.thresholds"), countries: () => t("agent.countries"), languages: () => t("agent.languages"),
+  keywords: () => t("agent.keywords"), sources: () => t("agent.kinds"), research: () => t("agent.research.time"), report: () => t("agent.report.time"),
+};
+
+function applyBox(now: AgentSettings): Html {
+  const wrong = [...new Set(settingsProblems(now).map((p) => NAMES[p.split(".")[0]!]?.() ?? p))];
+  const same = settingsText(now) === settingsText(saved);
+  return html`<p class="${wrong.length ? "warn" : same ? "ok" : "warn"}">${wrong.length ? t("agent.apply.wrong", { list: wrong.join(", ") }) : t(same ? "agent.apply.same" : "agent.apply.changed")}</p>
+    <div class="actions"><button type="button" class="primary" data-copy-settings ${(wrong.length > 0 || same) && "disabled"}>${icon("copy")}${t("agent.apply.copy")}</button>
+      ${outside(SETTINGS_EDIT_URL, html`${icon("link")}${t("agent.apply.open")}`, "button")}
+      ${!same && html`<button type="button" data-discard>${t("agent.apply.discard")}</button>`}</div>`;
+}
+
+function settings(): Html {
+  const now = draft();
+  const number = (name: string, label: string, value: number, max: number) => html`<label>${label}<input type="number" inputmode="numeric" min="0" max="${max}" step="1" name="${name}" value="${value}" /></label>`;
+  return html`<form class="stack agent-settings">
+    <p>${t("agent.settings.lead")}</p>
+    ${section(t("agent.schedule"), html`<div class="fields">
+      <label>${t("agent.research.time")}<input type="time" name="research.daily_at" value="${now.research.daily_at}" /></label>
+      <label>${t("agent.report.time")}<input type="time" name="report.daily_at" value="${now.report.daily_at}" /></label></div>
+      <label class="check"><input type="checkbox" name="monitor.paused" ${now.monitor.paused && "checked"} />${t("agent.pause.monitor")}</label>
+      <label class="check"><input type="checkbox" name="research.paused" ${now.research.paused && "checked"} />${t("agent.pause.research")}</label>
+      <label class="check"><input type="checkbox" name="report.send" ${now.report.send && "checked"} />${t("agent.report.send")}</label>`)}
+    ${section(t("agent.weights"), html`<p class="muted">${t("agent.weights.help")}</p><div class="fields">${FACTORS.map((id) => number(`weight.${id}`, t(`opp.factor.${id}`), now.weights[id], 100))}</div>
+      <h3>${t("agent.preview")}</h3><div data-preview>${preview(now)}</div>`)}
+    ${section(t("agent.thresholds"), html`<div class="fields">${(["hot", "good", "min_credibility", "min_coverage", "stale_days"] as const).map((k) => number(`threshold.${k}`, t(`agent.threshold.${k}`), now.thresholds[k], k === "stale_days" ? 60 : 100))}</div>`)}
+    ${section(t("agent.search"), html`
+      <label>${t("agent.keywords")}<textarea name="keywords" rows="8" dir="auto">${now.keywords.join("\n")}</textarea></label>
+      <label>${t("agent.countries")}<input name="countries" dir="ltr" value="${now.countries.join(", ")}" /><small>${now.countries.filter((c) => /^[A-Z]{2}$/.test(c)).map(countryName).join(", ")}</small></label>
+      <label>${t("agent.languages")}<input name="languages" dir="ltr" value="${now.languages.join(", ")}" /><small>${now.languages.filter((c) => /^[a-z]{2}$/.test(c)).map(languageName).join(", ")}</small></label>
+      <fieldset class="checks"><legend>${t("agent.kinds")}</legend>${SOURCE_KINDS.map((k) => html`<label><input type="checkbox" name="sources" value="${k}" ${now.sources.includes(k) && "checked"} />${t(`agent.kind.${k}`)}</label>`)}</fieldset>
+      <p><a href="#/sources">${t("agent.pages")}</a></p>`)}
+    ${section(t("agent.apply"), html`<p>${t("agent.apply.text")}</p><div data-apply>${applyBox(now)}</div>`)}
+  </form>`;
+}
+
+function read(form: HTMLFormElement): AgentSettings {
+  const data = new FormData(form);
+  const text = (name: string) => String(data.get(name) ?? "");
+  // An empty field is a mistake to point out, not a zero.
+  const number = (name: string) => (text(name) === "" ? NaN : Number(text(name)));
+  return {
+    version: 1,
+    monitor: { paused: data.has("monitor.paused") },
+    research: { paused: data.has("research.paused"), daily_at: text("research.daily_at") },
+    report: { daily_at: text("report.daily_at"), send: data.has("report.send") },
+    weights: Object.fromEntries(FACTORS.map((id) => [id, number(`weight.${id}`)])) as Record<FactorId, number>,
+    thresholds: {
+      hot: number("threshold.hot"), good: number("threshold.good"), min_credibility: number("threshold.min_credibility"),
+      min_coverage: number("threshold.min_coverage"), stale_days: number("threshold.stale_days"),
+    },
+    countries: codes(text("countries").toUpperCase()),
+    languages: codes(text("languages").toLowerCase()),
+    keywords: lines(text("keywords")),
+    sources: data.getAll("sources") as AgentSettings["sources"],
+  };
+}
+
+export const agentsView: View = {
+  render(params) {
+    const tab = params.get("tab") ?? "";
+    const view = (value: string, text: string) => ({ text, hash: link("agents", new URLSearchParams(), { tab: value }), on: tab === value });
+    const waiting = (): Html => empty(t(!research.loaded ? "agent.loading" : research.failed ? "agent.failed" : "agent.none"), { text: t("agent.control"), hash: MONITOR_URL });
+    return html`
+      ${header(t("nav.agents"), t("agent.lead"))}
+      ${tabs(t("agent.tabs"), [view("", t("agent.tab.overview")), view("history", t("agent.tab.history")), view("changes", t("agent.tab.changes")), view("settings", t("agent.tab.settings"))])}
+      ${tab === "settings" ? settings() : tab === "changes" ? changeTab() : !research.runs ? waiting() : tab === "history" ? history(params) : overview()}
+    `;
+  },
+  mount(root) {
+    const form = root.querySelector<HTMLFormElement>(".agent-settings");
+    if (!form) return;
+    form.addEventListener("input", () => {
+      const now = read(form);
+      const fine = !settingsProblems(now).length;
+      if (fine) save("agentDraft", settingsText(now) === settingsText(saved) ? null : now);
+      form.querySelector("[data-apply]")!.innerHTML = String(applyBox(now));
+      if (fine) form.querySelector("[data-preview]")!.innerHTML = String(preview(now));
+    });
+    form.addEventListener("click", (event) => {
+      const button = (event.target as Element).closest("button");
+      if (button && "copySettings" in button.dataset) void copy(settingsText(read(form)));
+      if (button && "discard" in button.dataset) {
+        kept(save("agentDraft", null));
+        rerender();
+      }
+    });
+  },
+};
