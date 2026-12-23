@@ -52,6 +52,7 @@ In Asia, Bandai [sells the Japanese edition](https://www.naruto-cardgame.com/asi
 - **Shops** can lag behind the carriers. HobbyLink Japan's suspension notice from March gives no date for resuming.
 - **Forwarders** with an address abroad that name Israel are in `data/forwarders.json`. ShipMyCards accepts sealed boxes and cases but does not say whether it serves Israel.
 - **How a shop is confirmed:** Israel appears in its policy or in its checkout country list. "Worldwide" alone does not count. No shop has been asked directly.
+- **Hong Kong shops** take pre-orders for the Japanese edition at about HK$400 to HK$500 a box (23 December 2026). Up Next has Israel in its checkout list and a flat international rate, but is sold out. ACardTCG charges overseas orders without naming countries. Shumiya and Dream Trading Card do not reach Israel, and PochaCards takes only a local payment method.
 
 ## Paying early
 
