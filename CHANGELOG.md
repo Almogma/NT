@@ -22,4 +22,26 @@
 - Alerts when Bandai publishes or changes an official price, and rules for the gap between an asking price and the official one
 - Reminders before deadlines, sales and releases, and news when research adds a shop or confirms shipping to Israel
 - A list of records that need a second look: old prices, prices that changed, missing pages, passed dates
+- Opportunity score from thirteen weighted parts, with what is unknown shown as unknown, and a separate group for what still needs verification
+- Daily report with an archive, a public change history, and a log of every run of both agents, failures included
+- Daily research on the web by Claude, published to the site only after every check passes
 - A credibility score with its evidence coverage for every supplier, and a verification report with review summaries, background facts, risks and questions to ask. Method in [CREDIBILITY.md](CREDIBILITY.md)
+- Gameology is no longer followed publicly, because its terms bar publishing
+
+## 0.2.0, 23 December 2026
+
+- Worker that reads Bandai pages and shops whose terms allow it, with robots.txt, pacing and back-off
+- Live feed of price changes, restocks and Bandai page updates, with source health
+- Read-only local API; the site shows live prices when served by it
+- The whole platform starts with one Docker Compose command
+- Terms of eleven shops reviewed and recorded in `data/watch.json`
+
+## 0.1.0, 23 December 2026
+
+First version: Phase 1.
+
+- Dataset of 15 products, 44 suppliers, 26 listings, 11 events and 14 candidate monitoring sources, each with its source and check time
+- Website with Command Center, suppliers, prices, calculator, products, calendar and monitoring sources
+- Search, keyboard shortcuts, dark and light themes, phone layout, offline use
+- PostgreSQL schema with evidence rules, dataset checks and a repeatable loader
+- Automatic checks and deployment to GitHub Pages
