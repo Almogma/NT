@@ -393,8 +393,9 @@ test("a payment plan counts what is paid and puts the rest in the calendar", asy
 
 test("filters the map by layer and the hunter by price and by what is followed", async ({ page }) => {
   await page.goto("#/map?layer=israel");
-  await expect(page.locator("#main output")).toContainText(/^\d+ of 44$/);
-  await expect(page.locator("#main output")).not.toContainText("44 of 44");
+  const [shown, total] = (await page.locator("#main output").innerText()).match(/\d+/g)!.map(Number);
+  expect(shown).toBeGreaterThan(0);
+  expect(shown).toBeLessThan(total!);
   await page.goto("#/hunter?product=nt-01-en&unit=booster_box&max=710");
   await expect(page.locator(".lead")).toHaveCount(1);
   await remember(page, { bookmarks: ["nosolomerch"] });

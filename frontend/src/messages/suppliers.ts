@@ -36,6 +36,7 @@ export const suppliers = {
   "supplier.shipping": ["Shipping to Israel", "משלוח לישראל"],
   "supplier.payment": ["Payment", "תשלום"],
   "supplier.terms": ["Wholesale and order terms", "תנאי סיטונאות והזמנה"],
+  "ship.confirmed.basis": ["Based on what the store publishes, most often the country list at its checkout. The store was not asked, so check the cost and that this product can be sent before you pay.", "מבוסס על מה שהחנות מפרסמת, לרוב רשימת המדינות בקופה. לא פנינו לחנות, ולכן כדאי לוודא את העלות ושאפשר לשלוח את המוצר הזה לפני שמשלמים."],
   "supplier.contact": ["Contact", "יצירת קשר"],
   "supplier.links": ["Links", "קישורים"],
   "supplier.games": ["Bandai games sold", "משחקי בנדאי שנמכרים"],

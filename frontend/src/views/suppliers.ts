@@ -169,7 +169,7 @@ function profile(s: Supplier): Html {
       <div>
         ${section(
           t("supplier.shipping"),
-          html`<p>${shippingTag(s)}</p>${claimList(ship.evidence)}
+          html`<p>${shippingTag(s)}</p>${shippingStatus(s) === "confirmed" && html`<p class="fine">${t("ship.confirmed.basis")}</p>`}${claimList(ship.evidence)}
             <dl class="facts">
               ${ship.carriers.length > 0 && html`<div><dt>${t("ship.carriers")}</dt><dd><bdi>${ship.carriers.join(", ")}</bdi></dd></div>`}
               ${details.map((k) => html`<div><dt>${t(`ship.${k}`)}</dt><dd>${own(ship[k]!)} ${sourceLink(ship[k]!)}</dd></div>`)}
