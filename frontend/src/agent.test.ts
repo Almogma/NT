@@ -117,6 +117,9 @@ it("judges an agent by the age and the end of its last run", () => {
   expect(after(1, { ...manual, status: "failed" })).toBe("failing");
   // A run by hand does not hide that the schedule has stopped.
   expect(agentHealth(agent, [{ ...manual, started_at: "2026-12-28T04:30:00Z" }, run], Date.parse("2026-12-28T05:30:00Z"))).toBe("stopped");
+  const often = { ...agent, every_hours: 6 };
+  const planned = (hours: number) => agentHealth(often, [run], Date.parse(run.started_at) + hours * 3_600_000);
+  expect([planned(8), planned(10), planned(16)]).toEqual(["running", "late", "stopped"]);
   expect(agentHealth({ ...agent, paused: true }, [run])).toBe("paused");
 });
 
