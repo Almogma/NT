@@ -37,7 +37,7 @@
     "event": 72,
     "channel": 336
   },
-  "countries": ["IL", "JP", "US", "CA", "GB", "DE", "FR", "ES", "IT", "NL", "BE", "PL", "SE", "MY", "SG", "TH", "PH", "ID", "HK", "TW", "KR", "AU", "NZ"],
+  "countries": ["IL", "JP", "US", "CA", "GB", "DE", "FR", "ES", "IT", "NL", "BE", "PL", "SE", "MY", "SG", "TH", "PH", "ID", "HK", "TW", "KR", "AU", "NZ", "GR", "CY", "RO", "BG", "TR"],
   "languages": ["en", "ja", "zh", "ms", "th", "ko", "he", "es", "fr", "de", "it"],
   "keywords": [
     "Naruto Card Game pre-order",
