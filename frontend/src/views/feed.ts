@@ -13,8 +13,10 @@ const isOfficial = (item: { status: string }) => item.status === "verified";
 
 function readingMatches(item: FeedItem, kind: string): boolean {
   if (kind === "official") return isOfficial(item);
-  if (kind === "sold_out") return item.kind === "other" && !isOfficial(item);
-  if (kind === "offers") return ["preorder_open", "restock", "price_change"].includes(item.kind);
+  // A backend of your own names these two differently from the scheduled job.
+  if (kind === "sold_out") return item.kind === kind || (item.kind === "other" && !isOfficial(item));
+  if (kind === "price_change") return ["price_change", "price_down", "price_up"].includes(item.kind);
+  if (kind === "offers") return ["preorder_open", "restock", "price_change", "price_down", "price_up", "new_listing"].includes(item.kind);
   return !kind || item.kind === kind;
 }
 const OFFERS = ["preorder", "interest_list", "allocation", "restock"];
@@ -27,8 +29,8 @@ function postMatches(p: Post, kind: string): boolean {
 }
 
 const reading = (item: FeedItem): Html => html`<li class="post reading ${item.priority === 1 && "urgent-post"}">
-  <div class="post-head"><span class="post-channel">${platformIcon("rss")}<b>${t(isOfficial(item) ? "feed.kind.official" : "feed.reading")}</b></span>${item.language && language(item.language)} ${seal(item.status)}</div>
-  <h2>${outside(item.url, item.title)}</h2>
+  <div class="post-head"><span class="post-channel">${platformIcon("rss")}<b>${term("item", item.kind)}</b></span>${item.language && language(item.language)} ${seal(item.status)}</div>
+  <h2>${outside(item.url, pick(item.title))}</h2>
   ${item.summary && html`<blockquote dir="auto">${item.summary}</blockquote>`}
   <p class="post-foot"><time class="muted" datetime="${item.discovered_at}">${formatStamp(item.discovered_at)}</time></p>
 </li>`;
@@ -39,7 +41,7 @@ function updates(params: URLSearchParams): Html {
   const words = (params.get("q") ?? "").trim().toLowerCase();
   const items = [
     ...live.feed
-      .filter((i) => readingMatches(i, kind) && (!lang || i.language === lang) && `${i.title} ${i.summary ?? ""}`.toLowerCase().includes(words))
+      .filter((i) => readingMatches(i, kind) && (!lang || i.language === lang) && `${i.title.en} ${i.title.he} ${i.summary ?? ""}`.toLowerCase().includes(words))
       .map((i) => ({ at: i.discovered_at, priority: i.priority, card: reading(i) })),
     ...posts
       .filter((p) => postMatches(p, kind) && (!lang || p.language === lang) && `${p.summary.en} ${p.summary.he} ${p.original} ${p.products.join(" ")}`.toLowerCase().includes(words))

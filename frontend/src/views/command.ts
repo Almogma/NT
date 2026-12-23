@@ -165,7 +165,7 @@ export const command: View = {
         { text: t("command.products.all"), hash: "#/products" },
       )}
 
-      ${official.length > 0 && section(t("command.official"), html`<ul class="plain">${official.map((i) => html`<li>${outside(i.url, i.title)} ${seal(i.status)} <time class="muted">${formatStamp(i.discovered_at)}</time></li>`)}</ul>`, { text: t("nav.feed"), hash: "#/feed" })}
+      ${official.length > 0 && section(t("command.official"), html`<ul class="plain">${official.map((i) => html`<li>${outside(i.url, pick(i.title))} ${seal(i.status)} <time class="muted">${formatStamp(i.discovered_at)}</time></li>`)}</ul>`, { text: t("nav.feed"), hash: "#/feed" })}
       ${latestPosts.length > 0 && section(t("command.social"), html`<ul class="plain posts-brief">${latestPosts.map((p) => html`<li>${outside(p.url, pick(p.summary))} ${language(p.language === "ja" ? "ja" : "en")}</li>`)}</ul>`, { text: t("nav.feed"), hash: link("feed", params, {}) })}
     `;
   },

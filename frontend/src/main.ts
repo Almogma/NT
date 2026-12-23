@@ -6,7 +6,7 @@ import "./style.css";
 import { isDark, mountActions, otherLang, setTheme, switchLang } from "./actions";
 import { record, sinceLastVisit } from "./activity";
 import { html } from "./html";
-import { applyLang, LANGS, t } from "./i18n";
+import { applyLang, LANGS, pick, t } from "./i18n";
 import { icon } from "./icons";
 import { connect } from "./live";
 import { CURRENCIES, rates, refreshRates } from "./money";
@@ -23,6 +23,7 @@ function shell(): void {
     html`<a class="nav" href="#/${p.path}" data-path="${p.path}"><span class="kanji" aria-hidden="true">${p.kanji}</span><span>${t(p.title)}</span></a>`;
   const news = sinceLastVisit().length;
   document.querySelector("#app")!.innerHTML = String(html`
+    <button type="button" class="skip" data-skip>${t("app.skip")}</button>
     <nav class="rail" aria-label="${t("nav.main")}">
       <a class="brand" href="#/command"><img src="./icon.svg" alt="" width="38" height="38" /><span>${t("app.short")}</span></a>
       ${groups.map(
@@ -61,6 +62,7 @@ function shell(): void {
   more.addEventListener("click", (event) => {
     if (event.target === more || (event.target as Element).closest("a,[data-close]")) more.close();
   });
+  document.querySelector("[data-skip]")!.addEventListener("click", () => document.querySelector<HTMLElement>("#main h1")?.focus());
   document.querySelector("[data-search]")!.addEventListener("click", openPalette);
   document.querySelector("#language")!.addEventListener("click", () => switchLang(otherLang()));
   document.querySelector("#theme")!.addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
@@ -156,7 +158,7 @@ connect((news) => {
   record();
   if (!busy()) void render();
   if (news[0]) {
-    const text = news.length === 1 ? news[0].title : t("feed.news", { n: news.length });
+    const text = news.length === 1 ? pick(news[0].title) : t("feed.news", { n: news.length });
     toast(text, { label: t("feed.open"), run: () => (location.hash = "#/feed") });
   }
 });

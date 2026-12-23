@@ -1,9 +1,13 @@
 // Pages come from the network first so data stays current, and from the cache offline.
 // Built assets have hashed names, so a cached copy is always the right one.
-const CACHE = "nt-v1";
+importScripts("./push.js");
+
+// The build fills these in. See vite.config.ts.
+const CACHE = "nt-__BUILD__";
+const FILES = ["__FILES__"].flat();
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./theme.js", "./icon.svg"])));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./theme.js", "./icon.svg", ...FILES])));
 });
 
 self.addEventListener("activate", (event) => {
