@@ -329,8 +329,10 @@ class Review:
 
     def _add_lost(self, item: Opportunity) -> None:
         """Only for an offer the owner was told about, and why it is hot no longer."""
-        if self.state.told.get(item.id) is None:
+        last = self.state.told.get(item.id)
+        if last is None or last.lost:
             return
+        last.lost = True
         name = history.label(item, self.data)
         because = item.tier_changed.because if item.tier_changed else []
         words = [LOST[b] for b in because if b in LOST] or [LOST["score"]]

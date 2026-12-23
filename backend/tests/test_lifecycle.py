@@ -206,7 +206,7 @@ def test_what_matters_now_is_read_more_often(days, data):
     item.deadline = NOW.date() + timedelta(days=1)
     review._set_pace(ranked)
     assert 60 <= run.minutes(watch) < usual
-    item.deadline, item.tier = None, "watch"
+    item.deadline, item.tier = None, "standard"
     run._history(watch).points[-1].at = NOW - timedelta(days=30)
     review._set_pace(ranked)
     assert run.minutes(watch) > usual

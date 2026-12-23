@@ -29,7 +29,7 @@ git fetch origin claude/project-thread-d43y0l live-data
 git checkout -B BRANCH origin/claude/project-thread-d43y0l   # the branch this session was given
 date -u +%FT%TZ                      # the start time for the record
 mkdir -p /tmp/live
-for f in live freshness; do git show origin/live-data:$f.json > /tmp/live/$f.json; done
+for f in live freshness opportunities; do git show origin/live-data:$f.json > /tmp/live/$f.json; done
 cd backend && uv sync --locked && uv run python -m ntintel.research due /tmp/live
 ```
 
@@ -43,20 +43,22 @@ than half an hour, and you have a tool that updates scheduled tasks, set that ta
 Work through the list `due` printed, in this order. Stop when the budget is spent; tomorrow's list goes on.
 
 1. **Problems the monitoring found.** Read the page again and correct the record.
-2. **Listings to read again.** Price, stock, quantity, deposit, shipping, deadline. Correct the record and
+2. **Hot offers** first and in full, on the shop's own pages. What you cannot confirm today, note as failed:
+   the offer then loses its class by itself.
+3. **Listings to read again.** Price, stock, quantity, deposit, shipping, deadline. Correct the record and
    update its `checked_at` only when you really read the page.
-3. **Search** for each keyword, and for news of the last days about the game: pre-orders, sealed cases,
+4. **Search** for each keyword, and for news of the last days about the game: pre-orders, sealed cases,
    wholesale, allocations, registration of interest, distributors, restocks, new products. Search in the
    language of the keyword. Limit some searches to x.com, reddit.com, facebook.com or instagram.com:
    the result itself is public even where the page may not be read. What you know only from a search
    result is `unverified`.
-4. **Suppliers** in the list, for the topics it names: shipping, payment methods and refund rules, reviews,
+5. **Suppliers** in the list, for the topics it names: shipping, payment methods and refund rules, reviews,
    contact and company details. A Shopify shop's `/meta.json` lists `ships_to_countries`; only a list that
    names IL confirms Israel.
-5. **Reviews and background** in the list. Trustpilot, Google and Facebook restrict automated reading: when a
+6. **Reviews and background** in the list. Trustpilot, Google and Facebook restrict automated reading: when a
    page refuses, note it as `barred` and go on.
-6. **Official pages** and **channels** in the list: new products, dates, prices, events, announcements.
-7. **Backlog** entries: promote one to a supplier once you read its own site, or write in `next_step`
+7. **Official pages** and **channels** in the list: new products, dates, prices, events, announcements.
+8. **Backlog** entries: promote one to a supplier once you read its own site, or write in `next_step`
    what is still missing.
 
 After each look at a record from the list, write down how it went:

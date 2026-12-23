@@ -179,6 +179,7 @@ class Seen(Model):
 class Told(Model):
     tier: str
     at: AwareDatetime
+    lost: bool = False  # and it was told that it is hot no longer
 
 
 class State(Model):
