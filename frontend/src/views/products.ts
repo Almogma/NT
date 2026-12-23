@@ -13,7 +13,7 @@ import { historySection } from "./news";
 import { countOf, countryName, flag, kindName, language, languageName, seal } from "../labels";
 import { formatAbout } from "../money";
 import { byPrice, displayCurrency, toLead } from "../offers";
-import { bestPremium, officialPrice, officialTable, premiumBadge } from "../premiums";
+import { bestPremium, officialPrice, estimateTable, officialTable, premiumBadge } from "../premiums";
 import { allPosts } from "../finds";
 import { empty, followButton, header, layoutOf, link, outside, params as current, resultBar, saveListButton, section, select, sourceLink, tabs, type View } from "../view";
 
@@ -95,6 +95,7 @@ function detail(p: Product, params: URLSearchParams): Html {
       </div>
     </article>
     ${section(t("msrp.official.title"), officialTable([p]), { text: t("msrp.tab"), hash: `#/prices?tab=msrp&product=${p.id}` })}
+    ${estimateTable([p])}
     ${section(t("product.listings.title"), leads.length ? html`<ul class="leads">${leads.map((l) => leadCard(l))}</ul>` : html`<p class="quiet">${t("product.nolistings")}</p>`, leads.length ? { text: t("nav.prices"), hash: `#/prices?product=${p.id}` } : null)}
     ${live.history.some((h) => h.product === p.id) && section(t("supplier.history"), historyOf((h) => h.product === p.id))}
     ${historySection({ product: p.id })}
@@ -120,11 +121,11 @@ function timeline(shown: Product[]): Html {
 }
 
 const table = (shown: Product[]): Html => html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("nav.products")}"><table class="price-table">
-  <thead><tr><th>${t("product.name")}</th><th>${t("filter.language")}</th><th>${t("filter.type")}</th><th>${t("event.release")}</th><th>${t("product.msrp")}</th><th>${t("msrp.official")}</th><th>${t("product.listings.title")}</th></tr></thead>
+  <thead><tr><th>${t("product.name")}</th><th>${t("filter.language")}</th><th>${t("filter.type")}</th><th>${t("event.release")}</th><th>${t("product.msrp")}</th><th>${t("msrp.against")}</th><th>${t("product.listings.title")}</th></tr></thead>
   <tbody>${shown.map((p) => {
     const best = bestPremium(p.id);
     const n = offers.filter((o) => o.product === p.id).length;
-    return html`<tr><td><a href="#/products?id=${p.id}">${p.code && `${p.code} `}<bdi>${p.name}</bdi></a></td><td>${language(p.language)}</td><td>${kindName(p.kind)}</td><td data-label="${t("event.release")}">${releaseText(p)}</td><td data-label="${t("product.msrp")}">${officialPrice(p)}</td><td data-label="${t("msrp.official")}">${best && premiumBadge(best)}</td><td>${n > 0 ? html`<a href="#/hunter?product=${p.id}&state=all">${tn("product.listings", n)}</a>` : t("product.nolistings")}</td></tr>`;
+    return html`<tr><td><a href="#/products?id=${p.id}">${p.code && `${p.code} `}<bdi>${p.name}</bdi></a></td><td>${language(p.language)}</td><td>${kindName(p.kind)}</td><td data-label="${t("event.release")}">${releaseText(p)}</td><td data-label="${t("product.msrp")}">${officialPrice(p)}</td><td data-label="${t("msrp.against")}">${best && premiumBadge(best)}</td><td>${n > 0 ? html`<a href="#/hunter?product=${p.id}&state=all">${tn("product.listings", n)}</a>` : t("product.nolistings")}</td></tr>`;
   })}</tbody></table></div>`;
 
 export function matchProducts(params: URLSearchParams): Product[] {

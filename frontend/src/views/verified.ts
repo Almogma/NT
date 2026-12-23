@@ -1,44 +1,64 @@
-/** Only stores that passed every condition, and why. */
+/** Only stores that passed every condition. The rule itself is in backend/ntintel/sites.py, so the page and the agent cannot disagree. */
 import { storeCard } from "../cards";
-import { credibilityOf, RULES } from "../credibility";
-import type { Supplier } from "../data";
+import { RULES } from "../credibility";
+import { suppliers, type Supplier } from "../data";
 import { formatDate } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, own, t } from "../i18n";
 import { icon } from "../icons";
 import { countryName, flag } from "../labels";
+import { research } from "../research";
+import { CONDITIONS, isListed, type ConditionId, type SiteCheck, type SiteRecord } from "../sites";
 import { reachesIsrael, takesPaypal } from "../stores";
-import { identityProof, missing, nearlyVerified, siteCheck, verifiedStores } from "../verified";
-import { empty, header, section, select, sourceLink, type View } from "../view";
+import { empty, header, outside, section, select, type View, waiting } from "../view";
 
-function proof(s: Supplier): Html {
-  const found = identityProof(s.id)!;
-  const site = siteCheck(s.id)!;
-  return html`<div class="proof"><b>${icon("shield")}${t(found.kind === "official_statement" ? "ver.proof.official" : "ver.proof.outside")}</b><p>${own(found)} ${sourceLink(found)}</p>
-    <b>${icon("shield")}${t("ver.site", { when: formatDate(site.checked_at) })}</b>
-    <details><summary>${t("ver.site.more")}</summary><ul class="claims">${site.checks.map((c) => html`<li>${icon(c.result === "passed" ? "check" : c.result === "failed" ? "cross" : "question")} ${own(c)} ${sourceLink(c)}</li>`)}</ul></details></div>`;
+const MARK = { passed: "check", failed: "cross", unknown: "question" } as const;
+const condition = (id: ConditionId): string => t(`listing.${id}`, { n: RULES.listing.score });
+const checkRow = (c: SiteCheck): Html => html`<li class="check-${c.result}">${icon(MARK[c.result])}<span><b>${t(`sitecheck.${c.id}`)}: ${t(`siteresult.${c.result}`)}</b> ${own(c)} ${c.url && outside(c.url, new URL(c.url).hostname.replace(/^www\./, ""))}</span></li>`;
+
+const proof = (r: SiteRecord): Html => html`<div class="proof"><b>${icon("shield")}${t("ver.site", { when: formatDate(r.checked_at!) })}</b>
+  <details><summary>${t("ver.site.more")}</summary><ul class="checks">${r.checks.map(checkRow)}</ul></details></div>`;
+
+/** The fewest conditions missing come first. A store that sells only to businesses is not on its way here. */
+function near(records: Record<string, SiteRecord>): { s: Supplier; r: SiteRecord }[] {
+  return suppliers.flatMap((s) => {
+    const r = records[s.id];
+    const passed = (id: ConditionId) => r?.conditions.find((c) => c.id === id)?.result === "passed";
+    return r && !r.listed && passed("score") && passed("consumer") ? [{ s, r }] : [];
+  }).toSorted((a, b) => open(a.r).length - open(b.r).length || a.s.name.localeCompare(b.s.name));
 }
+const open = (r: SiteRecord) => r.conditions.filter((c) => c.result !== "passed");
 
 export const verifiedView: View = {
   render(params) {
-    const all = verifiedStores();
+    const file = research.sites;
+    const all = suppliers.filter((s) => isListed(file, s.id));
     const country = params.get("country") ?? "";
     const shown = all.filter((s) => (!country || s.country === country) && (!params.has("israel") || reachesIsrael(s)) && (!params.has("paypal") || takesPaypal(s) === true) && (!params.has("naruto") || s.naruto_listed));
-    const near = nearlyVerified();
+    const close = file ? near(file.suppliers) : [];
     const toggle = (name: string, text: string) => html`<label class="toggle"><input type="checkbox" name="${name}" value="1" ${params.has(name) && "checked"} /><span>${text}</span></label>`;
     const codes = [...new Set(all.map((s) => s.country).filter((c) => c !== null))];
+    const old = file && Date.now() - Date.parse(file.generated_at) > 3 * 86_400_000;
     return html`
       ${header(t("nav.verified"), t("ver.lead"))}
       <details class="card how" ${!all.length && "open"}><summary>${t("ver.how")}</summary>
-        <ul class="checks">${[t("ver.how.sells"), t("ver.how.business"), t("ver.how.site"), t("ver.how.score", { n: RULES.bands.credible }), t("ver.how.risk")].map((x) => html`<li>${icon("check")}<span>${x}</span></li>`)}</ul>
-        <p class="fine">${t("ver.how.note")}</p></details>
+        <ul class="checks">${CONDITIONS.map((id) => html`<li>${icon("check")}<span>${condition(id)}</span></li>`)}</ul>
+        <p class="fine">${t("siteresult.note")} ${t("ver.pay")}</p></details>
       ${all.length > 0 && html`<form class="filters" data-filters>
         ${select(t("filter.country"), "country", [["", t("filter.all")], ...codes.map((c): [string, string] => [c, countryName(c)])], params)}
         ${toggle("israel", t("suppliers.israel"))}${toggle("paypal", t("card.paypal"))}${toggle("naruto", t("ver.naruto"))}
       </form>`}
-      ${!all.length ? empty(t("ver.none"), undefined, "shield") : shown.length ? html`<ul class="suppliers verified">${shown.map((s) => storeCard(s, null, proof(s)))}</ul>` : empty(t("ver.none.filter"), { text: t("ver.clear"), hash: "#/verified" }, "shield")}
-      ${near.length > 0 && section(t("ver.near"), html`<p class="muted">${t("ver.near.lead")}</p>
-        <ul class="lines to-verify">${near.map((s) => html`<li><span>${flag(s.country)} <a href="#/suppliers?report=${s.id}">${s.name}</a></span><span class="muted">${missing(s)!.map((m) => t(`ver.missing.${m}`)).join(". ")}</span><b>${formatNumber(credibilityOf(s.id).score!)}</b></li>`)}</ul>`)}
+      ${!research.loaded ? waiting(t("agent.loading"), 3)
+        : !all.length ? empty(t(!file ? (research.failed ? "agent.failed" : "ver.notyet") : old ? "ver.old" : "ver.none"), undefined, "shield")
+        : shown.length ? html`<ul class="suppliers verified">${shown.map((s) => storeCard(s, null, proof(file!.suppliers[s.id]!)))}</ul>`
+        : empty(t("ver.none.filter"), { text: t("ver.clear"), hash: "#/verified" }, "shield")}
+      ${close.length > 0 && section(`${t("ver.near")} (${formatNumber(close.length)})`, html`<p class="muted">${t("ver.near.lead")}</p>
+        <ul class="lines to-verify">${close.map(({ s, r }) => {
+          const failed = r.checks.filter((c) => c.result === "failed");
+          return html`<li><span>${flag(s.country)} <a href="#/suppliers?report=${s.id}">${s.name}</a></span>
+            <div><p class="tags">${open(r).map((c) => html`<span class="tag">${icon(MARK[c.result])}${condition(c.id)}: ${t(`siteresult.${c.result}`)}</span>`)}</p>
+            ${failed.length > 0 && html`<details><summary>${t("ver.suspicion")}</summary><ul class="checks">${failed.map(checkRow)}</ul></details>`}</div></li>`;
+        })}</ul>`)}
     `;
   },
 };

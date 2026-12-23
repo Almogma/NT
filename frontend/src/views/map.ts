@@ -92,7 +92,7 @@ function stores(params: URLSearchParams): Html {
     <p class="fine">${t("map.help")} ${nowhere.length > 0 && t("map.unplaced", { names: list(nowhere.map((s) => s.name)) })}</p>
     ${here.length > 0 && section(`${countryName(country)}: ${tn("map.stores", here.length)}`, html`<ul class="suppliers">${here.map((s) => html`<li class="supplier status-edge-${s.status}">${supplierHead(s)}</li>`)}</ul>`, { text: t("nav.suppliers"), hash: `#/suppliers?country=${country}` })}
     ${rows.length > 0 && section(t("map.table"), html`<div class="table-wrap"><table>
-      <thead><tr><th>${t("filter.country")}</th><th class="num">${t("prices.cheapest")}</th><th>${t("msrp.official")}</th><th class="num">${t("map.col.open")}</th><th class="num">${t("map.col.stores")}</th><th class="num">${t("map.col.naruto")}</th><th class="num">${t("map.col.israel")}</th></tr></thead>
+      <thead><tr><th>${t("filter.country")}</th><th class="num">${t("prices.cheapest")}</th><th>${t("msrp.against")}</th><th class="num">${t("map.col.open")}</th><th class="num">${t("map.col.stores")}</th><th class="num">${t("map.col.naruto")}</th><th class="num">${t("map.col.israel")}</th></tr></thead>
       <tbody>${rows.map((r) => html`<tr class="${r.code === country && "on"}"><td>${flag(r.code)} <a href="${link("map", params, { country: r.code })}">${countryName(r.code)}</a></td><td class="num">${r.best === null ? html`<span class="muted">–</span>` : formatAbout(r.best, currency)}</td><td>${r.premium && premiumBadge(r.premium)}</td>${[r.open, r.stores, r.naruto, r.israel].map((n) => html`<td class="num">${formatNumber(n)}</td>`)}</tr>`)}</tbody>
     </table></div>`)}`;
 }
