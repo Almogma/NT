@@ -14699,5 +14699,1217 @@
     "terms": [],
     "discovered_at": "2026-12-23T22:26:00Z",
     "verified_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "mythic-vault-gr",
+    "name": "Mythic Vault (Greece)",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://mythicvault.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@mythicvault.com",
+        "source": {
+          "url": "https://www.trustpilot.com/review/mythicvault.com",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "third_party_report"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.trustpilot.com/review/mythicvault.com",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "third_party_report",
+        "text": "Address: Ermou 105, 38333 Volos, Greece.",
+        "text_he": "כתובת: Ermou 105, 38333 Volos, יוון.",
+        "quote": null
+      },
+      {
+        "url": "https://thecomiccon.gr/exhibitors/mythic-vault/?lang=en",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "third_party_report",
+        "text": "A collectibles shop that also holds events and tournaments at its store in Volos.",
+        "text_he": "חנות אספנות שמקיימת גם אירועים וטורנירים בחנות הפיזית שלה ב-Volos.",
+        "quote": null
+      },
+      {
+        "url": "https://www.scamadviser.com/check-website/mythicvault.com",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "third_party_report",
+        "text": "The web address was registered in March 2021.",
+        "text_he": "כתובת האתר נרשמה במרץ 2021.",
+        "quote": null
+      },
+      {
+        "url": "https://mythicvault.com/product-category/trading-card-games/one-piece-tcg/sealed-boxes-one-piece-tcg/",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Search results show sealed One Piece boxes on its site. The site refuses automated reading, so prices, stock and shipping were not read.",
+        "text_he": "בתוצאות החיפוש מופיעות קופסאות One Piece אטומות באתר. האתר חוסם קריאה אוטומטית, ולכן מחירים, מלאי ומשלוח לא נקראו.",
+        "quote": null
+      }
+    ],
+    "risks": [
+      {
+        "url": "https://www.trustpilot.com/review/mythicvault.com",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "third_party_report",
+        "text": "One reviewer says the shop cancelled a booster case pre-order, placed six months early, a week before release. No reply is shown.",
+        "text_he": "מבקר אחד כתב שהחנות ביטלה הזמנה מוקדמת של קרטון, שנעשתה חצי שנה מראש, שבוע לפני ההשקה. לא מוצגת תגובה של החנות.",
+        "quote": null,
+        "rule": "cancelled_preorder",
+        "severity": 3
+      }
+    ],
+    "city": "Volos",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/mythicvault"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/mythicvault/"
+      },
+      {
+        "kind": "x",
+        "url": "https://twitter.com/mythicvault"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-23T23:25:00Z",
+    "verified_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "mythic-vault-uk",
+    "name": "Mythic Vault (UK)",
+    "country": "GB",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://mythicvault.co.uk/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "Contact@MythicVault.co.uk",
+        "source": {
+          "url": "https://mythicvault.co.uk/policies/contact-information",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+44 7394 036756",
+        "source": {
+          "url": "https://mythicvault.co.uk/policies/contact-information",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://mythicvault.co.uk/policies/contact-information",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Run by NXTGN Ltd, company number 13776333, VAT number GB397173947, 128 City Road, London.",
+        "text_he": "מופעלת על ידי NXTGN Ltd, מספר חברה 13776333, מספר מע\"מ GB397173947, ‏128 City Road, London.",
+        "quote": null
+      },
+      {
+        "url": "https://mythicvault.co.uk/",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Sells One Piece cards.",
+        "text_he": "מוכרת קלפי One Piece.",
+        "quote": null
+      },
+      {
+        "url": "https://uk.trustpilot.com/review/mythicvault.co.uk",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "third_party_report",
+        "text": "Says it has no connection to the shop of the same name in Greece.",
+        "text_he": "אומרת שאין לה קשר לחנות באותו שם ביוון.",
+        "quote": null
+      },
+      {
+        "url": "https://mythicvault.co.uk/policies/terms-of-service",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms forbid automated crawling, so it is not monitored.",
+        "text_he": "התנאים שלה אוסרים סריקה אוטומטית, ולכן היא לא מנוטרת.",
+        "quote": "spider, crawl, or scrape"
+      }
+    ],
+    "risks": [],
+    "city": "London",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://mythicvault.co.uk/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://mythicvault.co.uk/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://mythicvault.co.uk/meta.json",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        },
+        {
+          "url": "https://mythicvault.co.uk/policies/shipping-policy",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy has no terms for Israel.",
+          "text_he": "במדיניות המשלוחים אין תנאים לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://mythicvault.co.uk/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://mythicvault.co.uk/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://mythicvault.co.uk/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://mythicvault.co.uk/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://mythicvault.co.uk/policies/refund-policy",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Returns can be requested within 14 days of delivery. Refunds are paid within 10 business days.",
+        "text_he": "אפשר לבקש החזרה תוך 14 יום מהמסירה. ההחזר משולם תוך 10 ימי עסקים.",
+        "quote": "We have a 14-day return policy",
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-23T23:25:00Z",
+    "verified_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "krystalkollectz",
+    "name": "KrystalKollectz",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://krystalkollectz.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "contact@krystalkollectz.com",
+        "source": {
+          "url": "https://krystalkollectz.com/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://krystalkollectz.com/collections/one-piece-products",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Has a One Piece collection next to Pokémon and Yu-Gi-Oh.",
+        "text_he": "יש בה קטגוריה של One Piece לצד Pokémon ו-Yu-Gi-Oh.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "New York",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "youtube",
+        "url": "https://www.youtube.com/@KrystalKollectz"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/krystalkollectz/"
+      },
+      {
+        "kind": "x",
+        "url": "https://x.com/KrystalKollectz"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://krystalkollectz.com/policies/shipping-policy"
+      },
+      {
+        "kind": "products",
+        "url": "https://krystalkollectz.com/collections/one-piece-products"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://krystalkollectz.com/meta.json",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        },
+        {
+          "url": "https://krystalkollectz.com/policies/shipping-policy",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy covers international orders but has no terms for Israel.",
+          "text_he": "מדיניות המשלוחים כוללת הזמנות לחו\"ל, אבל אין בה תנאים לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://krystalkollectz.com/policies/shipping-policy",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Calculated at checkout.",
+        "text_he": "מחושב בקופה.",
+        "quote": null
+      },
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://krystalkollectz.com/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://krystalkollectz.com/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://krystalkollectz.com/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://krystalkollectz.com/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T23:25:00Z",
+    "verified_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "retro-gaming-of-denver",
+    "name": "Retro Gaming of Denver",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://retrogamingofdenver.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://retrogamingofdenver.com/",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Lists One Piece and Gundam single cards. Sealed boxes were not seen.",
+        "text_he": "מציגה קלפים בודדים של One Piece ו-Gundam. קופסאות אטומות לא נראו.",
+        "quote": null
+      },
+      {
+        "url": "https://retrogamingofdenver.com/",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Address: 4149 Gibraltar Street, Denver.",
+        "text_he": "כתובת: 4149 Gibraltar Street, Denver.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Denver",
+    "bandai_games": [
+      "one_piece",
+      "gundam",
+      "digimon"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://retrogamingofdenver.com/meta.json",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://retrogamingofdenver.com/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://retrogamingofdenver.com/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://retrogamingofdenver.com/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://retrogamingofdenver.com/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T23:25:00Z",
+    "verified_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "athens-collectibles",
+    "name": "Athens Collectibles",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.athenscollectibles.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": false,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+30 210 902 5318",
+        "source": {
+          "url": "https://www.athenscollectibles.gr/en",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.athenscollectibles.gr/en",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Four card shops in Athens and Chania.",
+        "text_he": "ארבע חנויות קלפים באתונה ובחאניה.",
+        "quote": null
+      },
+      {
+        "url": "https://www.athenscollectibles.gr/en",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Tax number 802323265, registry number 164758303000.",
+        "text_he": "מספר מס 802323265, מספר רישום 164758303000.",
+        "quote": null
+      }
+    ],
+    "risks": [
+      {
+        "url": "https://www.athenscollectibles.gr/en/oroi-xrisis",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "After 24 hours, a pre-order cannot be cancelled and the shop may keep the payment.",
+        "text_he": "אחרי 24 שעות אי אפשר לבטל הזמנה מוקדמת, והחנות רשאית להשאיר אצלה את התשלום.",
+        "quote": null,
+        "rule": "one_sided_cancellation",
+        "severity": 3
+      }
+    ],
+    "city": "Athens",
+    "bandai_games": [
+      "one_piece",
+      "digimon",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.athenscollectibles.gr/en/allaghes-epistrofes"
+      },
+      {
+        "kind": "products",
+        "url": "https://www.athenscollectibles.gr/en/trading-card-games/one-piece"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "The delivery page describes only Greece and does not mention Israel.",
+          "text_he": "דף המשלוחים מתאר רק את יוון ולא מזכיר את ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer appears among the payment methods.",
+          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.athenscollectibles.gr/en/oroi-xrisis",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders need an account.",
+        "text_he": "להזמנה מוקדמת צריך חשבון באתר.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.athenscollectibles.gr/en/oroi-xrisis",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled only within 24 hours. After that, the shop may keep the payment.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת רק תוך 24 שעות. אחרי זה החנות רשאית להשאיר אצלה את התשלום.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.athenscollectibles.gr/en/oroi-xrisis",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Does not sell wholesale. Orders above its limits may be cancelled without notice.",
+        "text_he": "לא מוכרת בסיטונאות. הזמנה מעל המגבלות שלה עשויה להתבטל בלי הודעה.",
+        "quote": null,
+        "topic": "wholesale_account"
+      }
+    ],
+    "discovered_at": "2026-12-23T23:25:00Z",
+    "verified_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "buzzer-gr",
+    "name": "Buzzer",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://buzzer.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@buzzer.gr",
+        "source": {
+          "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+30 211 001 3265",
+        "source": {
+          "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Lists 139 One Piece products, 28 of them in stock.",
+        "text_he": "מציגה 139 מוצרי One Piece, מתוכם 28 במלאי.",
+        "quote": null
+      },
+      {
+        "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Address: 86 Grigoriou Lambraki, Tavros.",
+        "text_he": "כתובת: 86 Grigoriou Lambraki, Tavros.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Tavros",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/buzzer.gr"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@buzzer.gr"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://buzzer.gr/en/tropoi-exoda-apostolis/"
+      },
+      {
+        "kind": "products",
+        "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Cash on delivery is offered.",
+          "text_he": "אפשר לשלם במזומן בעת המסירה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Unopened products can be returned within 14 days of delivery.",
+        "text_he": "אפשר להחזיר מוצר סגור תוך 14 יום מהמסירה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-23T23:25:00Z",
+    "verified_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "hikaru-distribution",
+    "name": "Hikaru Distribution",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://hikarudistribution.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@hikarudistribution.com",
+        "source": {
+          "url": "https://hikarudistribution.com/",
+          "checked_at": "2026-12-23T08:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://hikarudistribution.com/",
+        "checked_at": "2026-12-23T08:43:00Z",
+        "kind": "retailer_page",
+        "text": "Imports Japanese and French cards since 2022 and sells One Piece boxes.",
+        "text_he": "מייבאת קלפים ביפנית ובצרפתית מאז 2022 ומוכרת קופסאות One Piece.",
+        "quote": null
+      },
+      {
+        "url": "https://hikarudistribution.com/",
+        "checked_at": "2026-12-23T08:43:00Z",
+        "kind": "retailer_page",
+        "text": "Has a page for business accounts.",
+        "text_he": "יש לה דף לחשבונות עסקיים.",
+        "quote": "B2B - Compte Pro"
+      },
+      {
+        "url": "https://hikarudistribution.com/",
+        "checked_at": "2026-12-23T08:43:00Z",
+        "kind": "retailer_page",
+        "text": "Address: 1 rue Royale, 92210 Saint-Cloud.",
+        "text_he": "כתובת: 1 rue Royale, 92210 Saint-Cloud.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Saint-Cloud",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://hikarudistribution.com/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://hikarudistribution.com/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://hikarudistribution.com/meta.json",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout list of 29 countries.",
+          "text_he": "ישראל לא מופיעה ברשימת 29 המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://hikarudistribution.com/",
+          "checked_at": "2026-12-23T08:43:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://hikarudistribution.com/",
+          "checked_at": "2026-12-23T08:43:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://hikarudistribution.com/",
+          "checked_at": "2026-12-23T08:43:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://hikarudistribution.com/",
+          "checked_at": "2026-12-23T08:43:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.trustpilot.com/review/hikarudistribution.com",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "third_party_report",
+        "text": "Reviewers report a fee of about 3.75% for cancelling a pre-order. The shop says it covers payment costs.",
+        "text_he": "מבקרים מדווחים על עמלה של כ-3.75% על ביטול הזמנה מוקדמת. החנות אומרת שהיא מכסה עלויות תשלום.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-23T08:43:00Z",
+    "verified_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "le-coin-des-barons",
+    "name": "Le Coin des Barons",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.lecoindesbarons.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "form",
+        "value": "https://lecoindesbarons.com/nous-contacter/",
+        "source": {
+          "url": "https://www.lecoindesbarons.com/",
+          "checked_at": "2026-12-23T14:32:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.lecoindesbarons.com/",
+        "checked_at": "2026-12-23T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "Says it has 19 shops in France, Belgium and Spain.",
+        "text_he": "מציינת שיש לה 19 חנויות בצרפת, בבלגיה ובספרד.",
+        "quote": null
+      },
+      {
+        "url": "https://www.lecoindesbarons.com/",
+        "checked_at": "2026-12-23T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "Address: 3 Place du Palais, 33000 Bordeaux.",
+        "text_he": "כתובת: 3 Place du Palais, 33000 Bordeaux.",
+        "quote": null
+      },
+      {
+        "url": "https://www.lecoindesbarons.com/",
+        "checked_at": "2026-12-23T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "Its Naruto products are Naruto Mythos and Kayou, not Bandai's game.",
+        "text_he": "מוצרי הנארוטו שלה הם Naruto Mythos ו-Kayou, לא המשחק של Bandai.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Bordeaux",
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "digimon",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/LecoindesBarons/"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/lecoindesbaronstcg/"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@lecoindesbaronstcg"
+      },
+      {
+        "kind": "discord",
+        "url": "https://discord.com/invite/CRDTYrNZjq"
+      },
+      {
+        "kind": "youtube",
+        "url": "https://www.youtube.com/channel/UCiSlOphdLthOlTGI60orWnw"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.lecoindesbarons.com/",
+          "checked_at": "2026-12-23T14:32:00Z",
+          "kind": "retailer_page",
+          "text": "The home page names carriers but no destination countries, so Israel is unknown.",
+          "text_he": "דף הבית מציין חברות משלוח אבל לא מדינות יעד, ולכן לא ידוע לגבי ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Mondial Relay",
+        "Colissimo"
+      ],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-23T14:32:00Z",
+    "verified_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "destocktcg",
+    "name": "DestockTCG",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.destocktcg.fr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.destocktcg.fr/",
+        "checked_at": "2026-12-23T23:25:00Z",
+        "kind": "retailer_page",
+        "text": "Sells One Piece cards. Its Naruto products are Naruto Mythos and Kayou, not Bandai's game.",
+        "text_he": "מוכרת קלפי One Piece. מוצרי הנארוטו שלה הם Naruto Mythos ו-Kayou, לא המשחק של Bandai.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": null,
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.destocktcg.fr/page/livraisons"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.destocktcg.fr/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "The home page says it ships from France but names no destination countries, so Israel is unknown.",
+          "text_he": "דף הבית מציין משלוח מצרפת אבל לא מדינות יעד, ולכן לא ידוע לגבי ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Colissimo"
+      ],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.destocktcg.fr/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.destocktcg.fr/",
+          "checked_at": "2026-12-23T23:25:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-23T23:25:00Z",
+    "verified_at": "2026-12-23T23:25:00Z"
   }
 ]

@@ -1,5 +1,16 @@
 [
   {
+    "id": "atlas-tcg-cy",
+    "name": "Atlas TCG",
+    "country": "CY",
+    "website": "https://atlastcg.store/",
+    "reason": "A card shop in Cyprus, close to Israel. Its site did not answer.",
+    "reason_he": "חנות קלפים בקפריסין, קרוב לישראל. האתר שלה לא ענה.",
+    "next_step": "Try again, and check shipping to Israel.",
+    "next_step_he": "לנסות שוב, ולבדוק משלוח לישראל.",
+    "found_at": "2026-12-23T23:25:00Z"
+  },
+  {
     "id": "bangkok-tcg",
     "name": "Bangkok TCG",
     "country": "TH",
@@ -20,6 +31,28 @@
     "next_step": "Read its Naruto and shipping pages.",
     "next_step_he": "לקרוא את דפי הנארוטו והמשלוחים שלה.",
     "found_at": "2026-12-23T22:26:00Z"
+  },
+  {
+    "id": "beanie-games",
+    "name": "Beanie Games",
+    "country": "GB",
+    "website": "https://beaniegames.co.uk/",
+    "reason": "Found next to other card shops that buyers looked at. Its checkout ships only to the UK.",
+    "reason_he": "נמצאה לצד חנויות קלפים אחרות שקונים חיפשו. הקופה שלה שולחת רק אל בריטניה.",
+    "next_step": "Low priority. Add it only for use with a UK forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מבריטניה.",
+    "found_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "card-fiends",
+    "name": "Card Fiends",
+    "country": "GB",
+    "website": "https://cardfiends.co.uk/",
+    "reason": "Found next to other card shops that buyers looked at. Its checkout ships only to the UK, the US, Canada and Australia.",
+    "reason_he": "נמצאה לצד חנויות קלפים אחרות שקונים חיפשו. הקופה שלה שולחת רק אל בריטניה, ארה\"ב, קנדה ואוסטרליה.",
+    "next_step": "Low priority. Add it only for use with a UK forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מבריטניה.",
+    "found_at": "2026-12-23T23:25:00Z"
   },
   {
     "id": "cardcosmos",
@@ -44,6 +77,17 @@
     "found_at": "2026-12-23T22:26:00Z"
   },
   {
+    "id": "cards-hive-gr",
+    "name": "CardsHive",
+    "country": "GR",
+    "website": null,
+    "reason": "A card seller in Thessaloniki, found among convention exhibitors. No website was found.",
+    "reason_he": "מוכר קלפים בסלוניקי שנמצא בין המציגים בכנס. לא נמצא אתר.",
+    "next_step": "Find its website.",
+    "next_step_he": "למצוא את האתר שלו.",
+    "found_at": "2026-12-23T23:25:00Z"
+  },
+  {
     "id": "cardstore-nl",
     "name": "Cardstore.nl",
     "country": "NL",
@@ -66,6 +110,17 @@
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
+    "id": "clownfish-games",
+    "name": "Clownfish Games",
+    "country": "GB",
+    "website": "https://clownfish-games.co.uk/",
+    "reason": "Found next to other card shops that buyers looked at. Its checkout ships only to the UK, Jersey and the Isle of Man.",
+    "reason_he": "נמצאה לצד חנויות קלפים אחרות שקונים חיפשו. הקופה שלה שולחת רק אל בריטניה, ג'רזי והאי מאן.",
+    "next_step": "Low priority. Add it only for use with a UK forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מבריטניה.",
+    "found_at": "2026-12-23T23:25:00Z"
+  },
+  {
     "id": "collectors-cache",
     "name": "Collector's Cache",
     "country": "US",
@@ -86,6 +141,17 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:19:00Z"
+  },
+  {
+    "id": "efantasy-gr",
+    "name": "eFantasy",
+    "country": "GR",
+    "website": "https://www.efantasy.gr/",
+    "reason": "A Greek games shop with One Piece and Digimon, open to the public. Shipping abroad was not found.",
+    "reason_he": "חנות משחקים יוונית עם One Piece ו-Digimon, פתוחה לקהל הרחב. לא נמצא מידע על משלוח לחו\"ל.",
+    "next_step": "Read its shipping page and its Bandai products.",
+    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
+    "found_at": "2026-12-23T23:25:00Z"
   },
   {
     "id": "gamecorner-nz",
@@ -207,6 +273,17 @@
     "next_step": "Open the site; check Bandai card lines, account terms and export.",
     "next_step_he": "לפתוח את האתר ולבדוק מוצרי Bandai, תנאי חשבון וייצוא.",
     "found_at": "2026-12-23T19:00:09Z"
+  },
+  {
+    "id": "hampton-hobbies",
+    "name": "Hampton Hobbies and Games",
+    "country": "GB",
+    "website": "https://hamptonhobbiesandgames.co.uk/",
+    "reason": "Found next to other card shops that buyers looked at. Its checkout ships only to the UK.",
+    "reason_he": "נמצאה לצד חנויות קלפים אחרות שקונים חיפשו. הקופה שלה שולחת רק אל בריטניה.",
+    "next_step": "Low priority. Add it only for use with a UK forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מבריטניה.",
+    "found_at": "2026-12-23T23:25:00Z"
   },
   {
     "id": "hobbixchange-nz",
@@ -363,6 +440,28 @@
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
+    "id": "obsidia-tcg",
+    "name": "Obsidia TCG",
+    "country": "GB",
+    "website": "https://obsidia-tcg.store/",
+    "reason": "Found next to other card shops that buyers looked at. Its checkout ships only to the UK.",
+    "reason_he": "נמצאה לצד חנויות קלפים אחרות שקונים חיפשו. הקופה שלה שולחת רק אל בריטניה.",
+    "next_step": "Low priority. Add it only for use with a UK forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מבריטניה.",
+    "found_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "one-more-go-gaming",
+    "name": "1 More Go Gaming",
+    "country": "GB",
+    "website": "https://1moregogaming.co.uk/",
+    "reason": "Found next to other card shops that buyers looked at. Its checkout ships only to the UK.",
+    "reason_he": "נמצאה לצד חנויות קלפים אחרות שקונים חיפשו. הקופה שלה שולחת רק אל בריטניה.",
+    "next_step": "Low priority. Add it only for use with a UK forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מבריטניה.",
+    "found_at": "2026-12-23T23:25:00Z"
+  },
+  {
     "id": "orion-game-tw",
     "name": "Orion Game",
     "country": "TW",
@@ -394,6 +493,17 @@
     "next_step": "Read its Bandai products and payment methods.",
     "next_step_he": "לקרוא את מוצרי Bandai ואת אמצעי התשלום.",
     "found_at": "2026-12-23T19:00:00Z"
+  },
+  {
+    "id": "parabox-games",
+    "name": "Parabox Games",
+    "country": "GB",
+    "website": "https://parabox.co.uk/",
+    "reason": "Found next to other card shops that buyers looked at. Its checkout ships only to the UK.",
+    "reason_he": "נמצאה לצד חנויות קלפים אחרות שקונים חיפשו. הקופה שלה שולחת רק אל בריטניה.",
+    "next_step": "Low priority. Add it only for use with a UK forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מבריטניה.",
+    "found_at": "2026-12-23T23:25:00Z"
   },
   {
     "id": "piecepack",
@@ -495,6 +605,28 @@
     "found_at": "2026-12-23T20:59:00Z"
   },
   {
+    "id": "tcg-company-nl",
+    "name": "TCG Company",
+    "country": "NL",
+    "website": "https://tcgcompany.nl/",
+    "reason": "A Dutch card shop found through review pages. Its site did not answer.",
+    "reason_he": "חנות קלפים הולנדית שנמצאה דרך דפי ביקורות. האתר שלה לא ענה.",
+    "next_step": "Read its shipping page and its Bandai products.",
+    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
+    "found_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "tcg-dragon",
+    "name": "TCG Dragon",
+    "country": "GB",
+    "website": "https://tcgdragon.co.uk/",
+    "reason": "Found next to other card shops that buyers looked at. Its checkout ships only to the UK.",
+    "reason_he": "נמצאה לצד חנויות קלפים אחרות שקונים חיפשו. הקופה שלה שולחת רק אל בריטניה.",
+    "next_step": "Low priority. Add it only for use with a UK forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מבריטניה.",
+    "found_at": "2026-12-23T23:25:00Z"
+  },
+  {
     "id": "tcg-seoul",
     "name": "TCG Seoul (티씨지서울 주식회사)",
     "country": "KR",
@@ -515,6 +647,17 @@
     "next_step": "Open the shop's product and shipping pages.",
     "next_step_he": "לפתוח את עמודי המוצרים והמשלוחים של החנות.",
     "found_at": "2026-12-23T19:07:30Z"
+  },
+  {
+    "id": "tcgshop-be",
+    "name": "TCGshop",
+    "country": "BE",
+    "website": "https://tcgshop.eu/",
+    "reason": "A Belgian card shop rated 4.5 in 127 reviews. Its own site did not answer.",
+    "reason_he": "חנות קלפים בלגית עם ציון 4.5 ב-127 ביקורות. האתר שלה לא ענה.",
+    "next_step": "Read its shipping page and its Bandai products.",
+    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
+    "found_at": "2026-12-23T23:25:00Z"
   },
   {
     "id": "the-card-shop-th",
@@ -570,5 +713,16 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:00:00Z"
+  },
+  {
+    "id": "ygo-gr",
+    "name": "YGO.gr",
+    "country": "GR",
+    "website": "https://ygo.gr/",
+    "reason": "A Greek card shop that sells One Piece. Shipping abroad was not found.",
+    "reason_he": "חנות קלפים יוונית שמוכרת One Piece. לא נמצא מידע על משלוח לחו\"ל.",
+    "next_step": "Read its shipping page and its Bandai products.",
+    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
+    "found_at": "2026-12-23T23:25:00Z"
   }
 ]
