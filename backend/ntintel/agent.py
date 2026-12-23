@@ -37,6 +37,7 @@ class MonitorSettings(Model):
 class ResearchSettings(Model):
     paused: bool = False
     daily_at: Clock = "06:23"  # the scheduled research corrects its own schedule to match
+    every_hours: Literal[6, 8, 12, 24] = 24  # counted from daily_at
 
 
 class ReportSettings(Model):
@@ -132,11 +133,22 @@ def read_settings(directory: Path = DATA_DIR) -> AgentSettings:
     return AgentSettings.model_validate_json((directory / "agent.json").read_text("utf-8"))
 
 
-def next_daily(clock: str, after: datetime) -> datetime:
-    """The next time it is `clock` in Israel, across changes to and from summer time."""
+def next_daily(clock: str, after: datetime, every_hours: int = 24) -> datetime:
+    """The next turn in Israel, across changes to and from summer time."""
     hour, minute = map(int, re.findall(r"\d+", clock))
-    local = after.astimezone(ZONE)
-    moment = datetime.combine(local.date(), time(hour, minute), ZONE)
-    if moment <= after:
-        moment = datetime.combine(local.date() + timedelta(days=1), time(hour, minute), ZONE)
-    return moment
+    today = after.astimezone(ZONE).date()
+    turns = [
+        datetime.combine(today + timedelta(days=day), time(h, minute), ZONE)
+        for day in (0, 1)
+        for h in range(hour % every_hours, 24, every_hours)
+    ]
+    return next(moment for moment in turns if moment > after)
+
+
+def turn_number(settings: ResearchSettings, now: datetime) -> int:
+    """Counts the turns of the research, so that each one takes up where the last one stopped."""
+    hour, minute = map(int, re.findall(r"\d+", settings.daily_at))
+    local = now.astimezone(ZONE)
+    # A run that starts a little early still belongs to its own turn.
+    passed = local.toordinal() * 24 + local.hour + local.minute / 60 - hour - minute / 60 + 0.25
+    return int(passed // settings.every_hours)

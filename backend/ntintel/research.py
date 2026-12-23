@@ -1,6 +1,6 @@
-"""Tools of the daily research, whose steps are in research/AGENT.md.
+"""Tools of the research, whose steps are in research/AGENT.md.
 
-    python -m ntintel.research due [LIVE_DATA_DIR]   what to look at today
+    python -m ntintel.research due [LIVE_DATA_DIR]   what to look at now
     python -m ntintel.research note TOPIC ID RESULT  one look at a record: ok, or why it failed
     python -m ntintel.research known URL...          which addresses are already recorded
     python -m ntintel.research check BASE            what changed since a git revision, and
@@ -27,7 +27,7 @@ from pathlib import Path
 from pydantic import HttpUrl, TypeAdapter
 
 from ntintel import trust
-from ntintel.agent import ZONE, AgentSettings, read_settings
+from ntintel.agent import AgentSettings, read_settings, turn_number
 from ntintel.cloud import Live
 from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_dataset
 from ntintel.freshness import Freshness, Record, note, overdue
@@ -36,6 +36,7 @@ from ntintel.runs import Failure, Run, identity, write
 
 ROOT = DATA_DIR.parent
 RECORD = "research/run.json"
+PLACES_FILE = ROOT / "research/places.json"
 MAY_CHANGE = {
     f"data/{name}.json"
     for name in (
@@ -68,10 +69,19 @@ KEPT = (
     "checks",
     "accounts",
 )
-MOST_ADDED = 60  # of one kind in one day; more than this means something went wrong
+MOST_ADDED = 60  # of one kind in one run; more than this means something went wrong
 MOST_CHANGED = 150
 
-SEARCHES, LISTINGS, SUPPLIERS, REVIEWS, OFFICIAL, CHANNELS, BACKLOG = 8, 20, 8, 6, 6, 4, 6
+PLACES, SEARCHES, LISTINGS, SUPPLIERS, REVIEWS, OFFICIAL, CHANNELS, BACKLOG = (
+    4,
+    8,
+    20,
+    8,
+    6,
+    6,
+    4,
+    6,
+)
 SUPPLIER_TOPICS = ("shipping", "payments", "contact")
 
 
@@ -98,8 +108,8 @@ def due(
     now: datetime,
     ranked: Opportunities | None = None,
 ) -> str:
-    """Today's work. Every record gets its turn."""
-    today = now.astimezone(ZONE).date()
+    """The work of one run. Every record and every place gets its turn."""
+    number = turn_number(settings.research, now)
     lines: list[str] = []
 
     def section(title: str, rows: Iterable[str]) -> None:
@@ -107,11 +117,13 @@ def due(
         lines.extend([f"## {title}", *(f"- {r}" for r in rows or ["nothing"]), ""])
 
     def turn(rows: list, size: int) -> list:
-        """A few of them, the next few tomorrow. Some lead nowhere and must not block the rest."""
-        start = today.toordinal() * size
+        """A few of them, the next few in the next run: some lead nowhere and must not block."""
+        start = number * size
         return [rows[(start + i) % len(rows)] for i in range(min(size, len(rows)))]
 
     section("Search for", turn(settings.keywords, SEARCHES))
+    places = json.loads(PLACES_FILE.read_text("utf-8"))
+    section("Search in these places this time", map(_place, turn(places, PLACES)))
     lines += [
         f"Countries: {', '.join(settings.countries)}. Languages: {', '.join(settings.languages)}.",
         f"Kinds of source: {', '.join(settings.sources)}.",
@@ -177,6 +189,13 @@ def due(
         [f"{b.id} ({b.country}) {b.website}: {b.next_step}" for b in turn(backlog, BACKLOG)],
     )
     return "\n".join(lines)
+
+
+def _place(place: dict) -> str:
+    about = [", ".join(place["countries"]), " ".join(place["sites"])]
+    if not place["open_pages"]:
+        about.append("search results only, do not open its pages")
+    return f"{place['id']}: {place['name']}. " + "; ".join(filter(None, about))
 
 
 def _pages(records: list[Record]) -> list[Record]:

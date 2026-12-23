@@ -1,4 +1,5 @@
 {
+  "Browse API, shown apart from the ranking. Until then only what a web search shows": "ה-Browse API, בתצוגה נפרדת מהדירוג. עד אז רק מה שמופיע בחיפוש ברשת",
   "Bandai has not published a price or the pack count. Box and case sizes come from an official distributor and from shops.": "בנדאי לא פרסמה מחיר או כמות קלפים בחבילה. גודל הקופסה והקרטון מגיע ממפיץ רשמי ומחנויות.",
   "12 cards per pack": "12 קלפים בחבילה",
   "Some shops call this product a \"Beginners Deck\".": "חלק מהחנויות קוראות למוצר הזה \"Beginners Deck\".",
@@ -73,8 +74,8 @@
   "Facebook groups": "קבוצות Facebook",
   "Paste a link or text by hand": "הדבקה ידנית של קישור או טקסט",
   "Meta removed the Groups API in April 2024. No permitted automatic access exists.": "Meta הסירה את ה-API של הקבוצות באפריל 2024. אין גישה אוטומטית מותרת.",
-  "Production access needs approval through the eBay Partner Network.": "גישה מלאה דורשת אישור דרך eBay Partner Network.",
-  "An eBay developer and partner account": "חשבון מפתחים ושותפים ב-eBay",
+  "Its user agreement bars robots and AI agents on the site itself. The API needs approval, listings may be at most 6 hours old, and its license bars using them to compare eBay with other shops.": "תנאי השימוש של האתר אוסרים על רובוטים וסוכני AI. ה-API דורש אישור, המודעות יכולות להיות בנות 6 שעות לכל היותר, והרישיון אוסר להשתמש בהן להשוואה בין eBay לחנויות אחרות.",
+  "An eBay developer account, and approval through the eBay Partner Network": "חשבון מפתחים ב-eBay ואישור דרך eBay Partner Network",
   "Needs a free application ID and access key. Repeated identical requests get blocked for a while.": "דורש מזהה אפליקציה ומפתח גישה חינמיים. בקשות זהות חוזרות נחסמות לזמן מה.",
   "A Rakuten developer key": "מפתח מפתחים של Rakuten",
   "About one request per second.": "בערך בקשה אחת בשנייה.",
