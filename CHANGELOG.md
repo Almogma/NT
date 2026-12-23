@@ -28,6 +28,7 @@
 - Daily report with an archive, a public change history, and a log of every run of both agents, failures included
 - An agent counts as running on schedule only after a planned run, not after one started by hand
 - Daily research on the web by Claude, published to the site only after every check passes
+- History of each supplier's score with the reason for every change, earlier review readings, and prompts to look closer when reviews turn
 - A credibility score with its evidence coverage for every supplier, and a verification report with review summaries, background facts, risks and questions to ask. Method in [CREDIBILITY.md](CREDIBILITY.md)
 - Gameology is no longer followed publicly, because its terms bar publishing
 

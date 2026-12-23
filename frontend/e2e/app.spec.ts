@@ -1,4 +1,4 @@
-import { cloud, expect, INNER, PAGES, remember, test } from "./site";
+import { agents, cloud, expect, INNER, PAGES, remember, test } from "./site";
 
 for (const language of ["en", "he"] as const) {
   test.describe(language, () => {
@@ -470,4 +470,22 @@ test("credibility weights can be changed and put back", async ({ page }) => {
   await page.goto("#/settings");
   await page.locator("[data-reset-weights]").click();
   expect(await score()).toBe(before);
+});
+
+test("a report says how the score changed and what to look at", async ({ page }) => {
+  await agents(page);
+  await page.goto("#/suppliers?report=jumpichiban");
+  const history = page.locator(".score-log > li");
+  await expect(history).toHaveCount(2);
+  await expect(history.first()).toContainText("The review page went from");
+  await expect(page.getByText("The rating fell from")).toBeVisible();
+  await expect(page.getByText("They are not proof of anything")).toBeVisible();
+  await page.goto("#/suppliers?report=cardotaku");
+  await expect(page.getByText("No change since we began to record")).toBeVisible();
+  await expect(page.locator(".score-log")).toHaveCount(0);
+});
+
+test("a report says so when no score history was published", async ({ page }) => {
+  await page.goto("#/suppliers?report=jumpichiban");
+  await expect(page.getByText("No score history was recorded yet.")).toBeVisible();
 });

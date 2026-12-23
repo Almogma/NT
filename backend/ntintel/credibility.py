@@ -46,10 +46,13 @@ DELIVERS = {
     "packaging",
     "sealed",
     "preorder",
+    "allocation",
     "refund",
     "cancellation",
     "authenticity",
 }
+
+PROMISED = {"preorder", "allocation"}  # closest to what is bought here, so they count double
 
 
 @dataclass(frozen=True)
@@ -187,7 +190,7 @@ def _fulfilment(record: Credibility | None, today: date) -> Category:
                 if theme.topic not in DELIVERS:
                     continue
                 weight = 3.0 if theme.reports == "several" else 1.0
-                weight *= 2.0 if theme.topic == "preorder" else 1.0
+                weight *= 2.0 if theme.topic in PROMISED else 1.0
                 weight *= 1.0 if is_recent(theme, today) else 0.5
                 if theme.direction == "positive":
                     good += weight

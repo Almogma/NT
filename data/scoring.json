@@ -17,5 +17,17 @@
   "severe_cap": 59,
   "recent_months": 12,
   "full_history_years": 8,
-  "price_rules": ["price_outlier"]
+  "price_rules": ["price_outlier"],
+  "recheck_days": { "active": 1, "reviews": 7, "background": 30 },
+  "watch": {
+    "days": 180,
+    "rating_drop": 0.3,
+    "one_star_rise": 5,
+    "count_loss_percent": 10,
+    "burst_percent": 50,
+    "burst_days": 30,
+    "burst_least": 20,
+    "complaint_months": 3,
+    "score_drop": 10
+  }
 }

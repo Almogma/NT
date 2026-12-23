@@ -228,6 +228,7 @@
       "topic": "delivery",
       "direction": "negative",
       "reports": "several",
+      "cards": true,
       "latest": "2026-06",
       "text": "Two buyers report paid orders that never came, one a One Piece box. The store says it found no matching order.",
       "text_he": "שני קונים מדווחים על הזמנות ששולמו ולא הגיעו, אחת מהן קופסת One Piece. החנות אומרת שלא מצאה הזמנה מתאימה."
@@ -697,6 +698,7 @@
       "topic": "packaging",
       "direction": "positive",
       "reports": "several",
+      "cards": true,
       "latest": "2025-11",
       "text": "Careful packing, cards arrived in good condition.",
       "text_he": "אריזה קפדנית, והקלפים הגיעו במצב טוב."
@@ -705,6 +707,7 @@
       "topic": "authenticity",
       "direction": "positive",
       "reports": "several",
+      "cards": true,
       "latest": "2023-12",
       "text": "Buyers describe the cards as genuine.",
       "text_he": "קונים מתארים את הקלפים כמקוריים."
@@ -713,6 +716,7 @@
       "topic": "authenticity",
       "direction": "negative",
       "reports": "one",
+      "cards": true,
       "latest": "2023-11",
       "text": "One buyer of promo cards called the store a scam over off-centre cards.",
       "text_he": "קונה אחד של קלפי פרומו כינה את החנות הונאה בגלל קלפים לא ממורכזים."
@@ -1018,6 +1022,7 @@
       "topic": "preorder",
       "direction": "negative",
       "reports": "several",
+      "cards": true,
       "latest": "2022-01",
       "text": "In 2021 and 2022 Pokémon pre-orders were months late and some were cancelled.",
       "text_he": "ב-2021 וב-2022 הזמנות מוקדמות של פוקימון איחרו בחודשים וחלקן בוטלו."
@@ -1085,6 +1090,7 @@
       "topic": "sealed",
       "direction": "negative",
       "reports": "one",
+      "cards": true,
       "latest": "2026-11",
       "text": "One booster looked re-sealed to the buyer.",
       "text_he": "בוסטר אחד נראה לקונה כאילו נסגר מחדש."
@@ -1257,6 +1263,7 @@
       "topic": "authenticity",
       "direction": "negative",
       "reports": "one",
+      "cards": true,
       "latest": "2024-10",
       "text": "One claim of fake cards, which the store denied.",
       "text_he": "טענה אחת על קלפים מזויפים, שהחנות הכחישה."
@@ -1583,6 +1590,7 @@
       "topic": "cancellation",
       "direction": "negative",
       "reports": "several",
+      "cards": true,
       "latest": "2026-09",
       "text": "Orders were cancelled after payment, booster boxes included, with the store citing pricing errors.",
       "text_he": "הזמנות בוטלו אחרי התשלום, כולל בוסטר בוקסים, והחנות הסבירה זאת בטעויות מחיר."
@@ -1591,6 +1599,7 @@
       "topic": "preorder",
       "direction": "negative",
       "reports": "one",
+      "cards": true,
       "latest": "2026-08",
       "text": "A booster box pre-order had no dispatch update for weeks after release, until the buyer asked.",
       "text_he": "בהזמנה מוקדמת של בוסטר בוקס לא היה עדכון משלוח שבועות אחרי היציאה, עד שהקונה פנה."
@@ -1845,6 +1854,7 @@
       "topic": "refund",
       "direction": "negative",
       "reports": "one",
+      "cards": false,
       "latest": "2026-09",
       "text": "A defective figure was answered with €12 store credit and no refund.",
       "text_he": "על דמות פגומה הוצע זיכוי של 12 אירו לחנות, בלי החזר כספי."
@@ -2433,6 +2443,7 @@
       "topic": "delivery",
       "direction": "negative",
       "reports": "one",
+      "cards": true,
       "latest": "2026-06",
       "text": "Three of four One Piece decks were missing. They were refunded after the buyer wrote.",
       "text_he": "שלושה מתוך ארבעה דקים של One Piece היו חסרים. הם הוחזרו כספית אחרי שהקונה פנה."
@@ -3101,6 +3112,7 @@
       "topic": "delivery",
       "direction": "positive",
       "reports": "one",
+      "cards": true,
       "latest": "2025-01",
       "text": "One buyer received a full case of another card game.",
       "text_he": "קונה אחד קיבל קרטון שלם של משחק קלפים אחר."
@@ -3413,6 +3425,7 @@
       "topic": "sealed",
       "direction": "negative",
       "reports": "one",
+      "cards": true,
       "latest": "2026-08",
       "text": "A One Piece box arrived slightly damaged.",
       "text_he": "קופסת One Piece הגיעה עם נזק קל."
@@ -3421,6 +3434,7 @@
       "topic": "price",
       "direction": "negative",
       "reports": "one",
+      "cards": true,
       "latest": "2026-07",
       "text": "One Piece and Pokémon prices seen as above retail.",
       "text_he": "מחירי One Piece ופוקימון נתפסים כגבוהים ממחיר המדף."
@@ -3710,6 +3724,7 @@
       "topic": "authenticity",
       "direction": "negative",
       "reports": "one",
+      "cards": true,
       "latest": "2025-10",
       "text": "A buyer of two boxes, €204 in all, says one held cards that were not official.",
       "text_he": "קונה של שתי קופסאות, 204 אירו בסך הכול, טוען שבאחת היו קלפים לא רשמיים."
