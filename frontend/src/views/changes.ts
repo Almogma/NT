@@ -4,7 +4,7 @@ import { html, type Html } from "../html";
 import { lang, pick, t, term } from "../i18n";
 import { outside } from "../view";
 
-const GROUP: Partial<Record<Change["field"], string>> = { israel: "ship", status: "vendor", state: "state", tier: "opp.tier", stage: "opp.stage", health: "log.health" };
+const GROUP: Partial<Record<Change["field"], string>> = { israel: "ship", status: "vendor", state: "state", tier: "opp.tier", stage: "opp.stage", health: "log.health", flag: "log.flag" };
 
 /** A value as the site calls it elsewhere. Prices and scores come written out. */
 function value(field: Change["field"], raw: string | null): string {
@@ -20,6 +20,7 @@ const side = (field: Change["field"], raw: string | null, hebrew?: string | null
   value(field, (lang() === "he" && hebrew) || raw);
 
 export const changeText = (c: Pick<Change, "field" | "before" | "after"> & Partial<Change>): string =>
+  c.field === "flag" ? `${t("log.field.flag")}: ${value("flag", c.after)}` :
   c.field === "added" || c.field === "removed"
     ? t(`log.field.${c.field}`)
     : `${t(`log.field.${c.field}`)}: ${t("change.fromto", { before: side(c.field, c.before, c.before_he), after: side(c.field, c.after, c.after_he) })}`;

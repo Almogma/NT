@@ -1,5 +1,5 @@
 /** Everything that changed, from the published history and from what this browser saw between visits, as one list. */
-import type { Change as Published } from "./agent";
+import type { Change as Published, Importance } from "./agent";
 import { changes, previousVisit, type Change as Seen, type ChangeKind } from "./activity";
 import { supplierById } from "./data";
 import { today } from "./dates";
@@ -8,52 +8,56 @@ import type { Icon } from "./icons";
 import { deals, isFollowed } from "./mine";
 import { research } from "./research";
 
-export const IMPORTANCE = ["critical", "high", "medium", "low"] as const;
-export type Importance = (typeof IMPORTANCE)[number];
 export const TOPICS = ["new", "cheaper", "dearer", "stock", "closed", "trust", "shipping", "policy", "official", "other"] as const;
 export type Topic = (typeof TOPICS)[number];
 export const TOPIC_ICON: Record<Topic, Icon> = { new: "sparkle", cheaper: "down", dearer: "up", stock: "box", closed: "cross", trust: "shield", shipping: "plane", policy: "card", official: "tag", other: "note" };
 
-/** Added by newer monitoring runs. Older files do without. */
-interface Details {
-  importance?: Importance;
-  method?: string;
-  evidence?: "verified" | "corroborated" | "unverified" | null;
-  price?: { before_minor: number | null; after_minor: number | null; currency: string; percent: number | null; premium_before: number | null; premium_after: number | null } | null;
-}
 export type News = { at: string; topic: Topic; importance: Importance; mine: boolean } & (
-  | { published: Published & Details; seen?: never }
+  | { published: Published; seen?: never }
   | { seen: Seen; published?: never }
 );
 
 const amount = (text: string | null): number => Number((text ?? "").replace(/[^\d.]/g, ""));
 const isOpenState = (state: string | null) => state === "preorder" || state === "in_stock";
 
-export function topicOf(c: Published & Details): Topic {
-  switch (c.field as string) {
+export function topicOf(c: Published): Topic {
+  switch (c.field) {
     case "added":
       return "new";
     case "removed":
       return "closed";
-    case "price": {
-      const change = c.price?.percent ?? amount(c.after) - amount(c.before);
-      return !c.before || !c.after ? "other" : change < 0 ? "cheaper" : "dearer";
-    }
+    case "price":
+      if (c.record === "msrp") return "official";
+      return !c.before || !c.after ? "other" : (c.price?.percent ?? amount(c.after) - amount(c.before)) < 0 ? "cheaper" : "dearer";
     case "state":
       return isOpenState(c.after) ? "stock" : c.after === "sold_out" ? "closed" : "other";
-    case "tier":
-      return c.after === "expired" ? "closed" : "other";
+    case "stage":
+      return c.after === "active" && c.before !== "pending" ? "stock" : c.after === "active" ? "trust" : "closed";
     case "status":
     case "credibility":
+    case "flag":
+    case "risks":
       return "trust";
     case "israel":
+    case "carriers":
+    case "shipping_cost":
+    case "restrictions":
+    case "israel_rate":
       return "shipping";
     case "paypal":
     case "payments":
-    case "terms":
+    case "wholesale_account":
+    case "bulk_discount":
+    case "minimum_quantity":
+    case "minimum_order":
+    case "allocation":
+    case "preorder":
+    case "cancellation":
+    case "refund":
+    case "deposit":
       return "policy";
     default:
-      return (c.record as string) === "msrp" || (c.record as string) === "event" ? "official" : "other";
+      return c.record === "product" || c.record === "msrp" || c.record === "event" ? "official" : "other";
   }
 }
 const SEEN: Record<ChangeKind, Topic> = {
@@ -89,7 +93,7 @@ const sameThing = (c: Seen, p: Published): boolean => {
 };
 
 export function allNews(): News[] {
-  const published = (research.changes?.items ?? []) as (Published & Details)[];
+  const published = research.changes?.items ?? [];
   return [
     ...published.map((p): News => {
       const topic = topicOf(p);
