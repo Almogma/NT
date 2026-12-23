@@ -6,8 +6,9 @@ import { html, type Html } from "../html";
 import { pick, t, tn, tr } from "../i18n";
 import { icon } from "../icons";
 import { countOf, countryName, flag, kindName, language, languageName, seal } from "../labels";
-import { formatAbout, formatPrice } from "../money";
+import { formatAbout } from "../money";
 import { byPrice, displayCurrency, toLead } from "../offers";
+import { officialPrice, officialTable } from "../premiums";
 import { posts } from "../social";
 import { empty, followButton, header, link, outside, section, select, sourceLink, tabs, type View } from "../view";
 
@@ -29,9 +30,9 @@ function compareTable(pair: (Product | undefined)[]): Html {
   return html`<div class="table-wrap"><table class="versus">
     <thead><tr><td></td>${(["en", "ja"] as const).map((code) => html`<th scope="col">${language(code)}</th>`)}</tr></thead>
     <tbody>
-      ${row(t("product.name"), (p) => html`<a href="#/products?id=${p.id}">${p.name}</a>${p.name_ja && html`<span class="ja block" lang="ja">${p.name_ja}</span>`}`)}
+      ${row(t("product.name"), (p) => html`<a href="#/products?id=${p.id}"><bdi>${p.name}</bdi></a>${p.name_ja && html`<span class="ja block" lang="ja"><bdi>${p.name_ja}</bdi></span>`}`)}
       ${row(t("event.release"), (p) => (p.release_date ? formatDate(p.release_date) : null))}
-      ${row(t("product.msrp"), (p) => (p.msrp ? formatPrice(p.msrp) : null))}
+      ${row(t("product.msrp"), officialPrice)}
       ${kinds.map((kind) => row(kindName(kind), (p) => {
         const unit = p.units.find((u) => u.kind === kind);
         return unit ? html`${countOf(unit.quantity, unit.contains)} ${seal(unit.status)}` : null;
@@ -66,12 +67,12 @@ function detail(p: Product, params: URLSearchParams): Html {
       </div>
       <div class="detail-body">
         <p class="tags">${language(p.language)} ${seal(p.status)}</p>
-        <h1 tabindex="-1">${p.code && html`<span class="code">${p.code}</span> `}${p.name}</h1>
-        ${p.name_ja && html`<p class="ja" lang="ja">${p.name_ja}</p>`}
+        <h1 tabindex="-1">${p.code && html`<span class="code">${p.code}</span> `}<bdi>${p.name}</bdi></h1>
+        ${p.name_ja && html`<p class="ja" lang="ja"><bdi>${p.name_ja}</bdi></p>`}
         <dl class="facts big">
           <div><dt>${t("filter.type")}</dt><dd>${kindName(p.kind)}</dd></div>
           <div><dt>${t("event.release")}</dt><dd>${releaseText(p)}</dd></div>
-          <div><dt>${t("product.msrp")}</dt><dd>${p.msrp ? formatPrice(p.msrp) : t("product.msrp.none")}</dd></div>
+          <div><dt>${t("product.msrp")}</dt><dd>${officialPrice(p)}</dd></div>
           ${boxes.length > 0 && html`<div><dt>${t("product.range")}</dt><dd>${t("product.range.value", { low: formatAbout(Math.min(...boxes), currency), high: formatAbout(Math.max(...boxes), currency) })}</dd></div>`}
           ${countries.length > 0 && html`<div><dt>${t("product.countries")}</dt><dd class="flags">${countries.map((c) => html`<a href="#/suppliers?country=${c}" title="${countryName(c)}">${flag(c)}<span class="sr">${countryName(c)}</span></a>`)}</dd></div>`}
         </dl>
@@ -88,6 +89,7 @@ function detail(p: Product, params: URLSearchParams): Html {
         ${p.contents.length > 0 && html`<h2>${t("product.contents")}</h2><ul class="claims">${p.contents.map((c) => html`<li>${tr(c.text)} ${seal(c.status)} ${sourceLink(c.source)}</li>`)}</ul>`}
       </div>
     </article>
+    ${section(t("msrp.official.title"), officialTable([p]), { text: t("msrp.tab"), hash: `#/prices?tab=msrp&product=${p.id}` })}
     ${section(t("product.listings.title"), leads.length ? html`<ul class="leads">${leads.map((l) => leadCard(l))}</ul>` : html`<p class="quiet">${t("product.nolistings")}</p>`, leads.length ? { text: t("nav.prices"), hash: `#/prices?product=${p.id}` } : null)}
     ${section(t("product.editions"), html`${!other && html`<p class="quiet">${t("product.edition.none", { language: languageName(missing) })}</p>`}${compareTable([edition(p, "en"), edition(p, "ja")])}`)}
     ${about.length > 0 && section(t("product.posts"), html`<ul class="claims">${about.map((post) => html`<li>${pick(post.summary)} ${sourceLink(post)}</li>`)}</ul>`)}
@@ -105,7 +107,7 @@ function timeline(shown: Product[]): Html {
     month = title;
     return html`<li>${heading}
       <div class="timeline-day"><time datetime="${date}">${date && html`<b>${formatDate(date)}</b><small>${relativeDays(today(), date)}</small>`}</time>
-      <div class="shelf">${group.map((p) => html`<a class="shelf-item" href="#/products?id=${p.id}">${productArt(p)}<b>${p.code ?? kindName(p.kind)}</b><span>${p.name}</span>${language(p.language)}</a>`)}</div></div></li>`;
+      <div class="shelf">${group.map((p) => html`<a class="shelf-item" href="#/products?id=${p.id}">${productArt(p)}<b>${p.code ?? kindName(p.kind)}</b><span><bdi>${p.name}</bdi></span>${language(p.language)}</a>`)}</div></div></li>`;
   })}</ol>`;
 }
 

@@ -8,9 +8,12 @@ import { icon } from "../icons";
 import { countryName, flag, kindName, languageName, state } from "../labels";
 import { formatAbout, formatPrice } from "../money";
 import { byPrice, comparable, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
+import { withinPremium } from "../msrp";
+import { known, offerPremium, premiumBadge } from "../premiums";
 import { isClosed, postCard } from "../posts";
 import { posts } from "../social";
 import { empty, header, link, params as current, section, select, tabs, toast, type View } from "../view";
+import { reasonNote } from "./against";
 import { reachesIsrael, shippingStatus } from "./suppliers";
 
 const TABS = {
@@ -21,6 +24,12 @@ const TABS = {
   all: () => true,
 };
 type Tab = keyof typeof TABS;
+
+const LIMITS = ["0", "25", "50", "100"] as const;
+const premiumWithin = (o: Offer, limit: number): boolean => {
+  const p = offerPremium(o);
+  return withinPremium(known(p) ? p.percent : null, limit);
+};
 
 const chosen = (params: URLSearchParams): Offer[] => {
   const keys = (params.get("compare") ?? "").split(",");
@@ -42,6 +51,7 @@ function compareTable(leads: Lead[], params: URLSearchParams): Html {
         ${row(t("filter.country"), (l) => html`${flag(l.supplier.country)} ${place(l.supplier)}`)}
         ${row(t("hunter.price"), (l) => (l.offer.price ? formatPrice(l.offer.price) : t("price.none")))}
         ${row(t("hunter.converted", { currency }), (l) => (l.converted === null ? "–" : html`<b class="${l.converted === best && "best"}">${formatAbout(l.converted, currency)}</b>`))}
+        ${row(t("msrp.official"), (l) => premiumBadge(offerPremium(l.offer)))}
         <tr><th scope="row">${t("hunter.landed")}</th>${landed.map((c) => html`<td>${c ? formatAbout(c.total, "ILS") : "–"}</td>`)}</tr>
         ${row(t("hunter.state"), (l) => state(l.offer.state))}
         ${row(t("hunter.quantity"), (l) => (l.offer.quantity === null ? t("unknown") : formatNumber(l.offer.quantity)))}
@@ -60,6 +70,7 @@ function compareTable(leads: Lead[], params: URLSearchParams): Html {
 export const hunterView: View = {
   render(params) {
     const [product, unit, language, country] = ["product", "unit", "language", "country"].map((k) => params.get(k) ?? "");
+    const limit = params.get("premium") ?? "";
     const wanted = offers
       .map((o) => toLead(o))
       .filter(
@@ -68,6 +79,7 @@ export const hunterView: View = {
           (!unit || l.offer.unit === unit) &&
           (!language || l.product.language === language) &&
           (!country || l.supplier.country === country) &&
+          (limit === "" || premiumWithin(l.offer, Number(limit))) &&
           (!params.has("israel") || reachesIsrael(l.supplier)),
       )
       .toSorted(byPrice);
@@ -91,6 +103,7 @@ export const hunterView: View = {
         ${select(t("hunter.unit"), "unit", [all, ...[...new Set(offers.map((o) => o.unit))].map((u): [string, string] => [u, kindName(u)])], params)}
         ${select(t("filter.language"), "language", [all, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
         ${select(t("filter.country"), "country", [all, ...countries.map((c): [string, string] => [c, countryName(c)])], params)}
+        ${select(t("msrp.filter"), "premium", [all, ...LIMITS.map((n): [string, string] => [n, t(`msrp.filter.${n}`)])], params)}
         <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>
       </form>
       ${picked.length > 0 && compareTable(picked.map((o) => toLead(o)), params)}
@@ -101,6 +114,7 @@ export const hunterView: View = {
             return leadCard(l, html`<button type="button" class="small" data-compare="${key}" aria-pressed="${String(on)}">${icon("scale")}${t("do.compare")}</button>`);
           })}</ul>`
         : empty(t("hunter.none"), { text: t("do.clear.filters"), hash: "#/hunter?state=all" })}
+      ${reasonNote(shown)}
       <p class="fine">${t("command.best.fine")}</p>
       ${social.length > 0 && section(t("hunter.social"), html`<p class="muted">${t("hunter.social.lead")}</p><ul class="posts">${social.map(postCard)}</ul>`, { text: t("nav.feed"), hash: "#/feed" })}
     `;

@@ -9,6 +9,7 @@ import { icon } from "./icons";
 import { age, countryName, flag, kindInText, kindName, language, seal, state, supplierStatus } from "./labels";
 import { formatAbout, formatMoney, formatPrice } from "./money";
 import { displayCurrency, isOpen, offerKey, type Lead } from "./offers";
+import { bestPremium, known, offerPremium, officialPrice, premiumBadge, premiumDetails } from "./premiums";
 import { followButton, outside } from "./view";
 
 export const place = (s: Supplier): string =>
@@ -19,17 +20,20 @@ export const offerTitle = (product: Product, unit: string): string => `${product
 
 export function leadCard({ offer: o, product, supplier, converted, perBox }: Lead, extra?: Html | null): Html {
   const currency = displayCurrency();
+  const measured = offerPremium(o);
   return html`<li class="lead">
     <div class="lead-art">${productArt(product, o.unit)}</div>
     <div class="lead-main">
       <p class="lead-title">${outside(o.url, offerTitle(product, o.unit), "lead-name")} ${language(product.language)}</p>
       <p class="lead-shop">${flag(supplier.country)} <a href="#/suppliers?id=${supplier.id}">${supplier.name}</a><span class="muted">${place(supplier)}</span></p>
       <p class="tags">${state(o.state)}${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}${age(o.checked_at)}</p>
+      ${known(measured) && premiumDetails(measured)}
       ${o.note && html`<p class="note">${tr(o.note)}</p>`}
       ${supplier.risks[0] && html`<p class="warn">${icon("question")}<span>${own(supplier.risks[0])}</span></p>`}
     </div>
     <div class="lead-price">
       <strong>${o.price ? formatPrice(o.price) : t("price.none")}</strong>
+      ${o.price && premiumBadge(measured)}
       ${converted !== null && o.price?.currency !== currency && html`<span>${t("price.about", { price: formatAbout(converted, currency) })}</span>`}
       ${perBox !== null && o.unit === "booster_case" && html`<span>${t("price.perbox", { price: formatAbout(perBox, currency) })}</span>`}
       <span class="muted">${t("date.checked", { when: formatStamp(o.checked_at) })}</span>
@@ -42,16 +46,18 @@ export function leadCard({ offer: o, product, supplier, converted, perBox }: Lea
 export function productCard(p: Product): Html {
   const listed = offers.filter((o) => o.product === p.id);
   const open = listed.filter(isOpen).length;
+  const best = bestPremium(p.id);
   return html`<article class="product product-${p.language}" id="${p.id}">
     <a class="product-art" href="#/products?id=${p.id}" tabindex="-1" aria-hidden="true">${productArt(p)}</a>
     <div class="product-body">
       <p class="tags">${language(p.language)} ${seal(p.status)}</p>
-      <h2><a href="#/products?id=${p.id}">${p.code && html`<span class="code">${p.code}</span> `}${p.name}</a></h2>
-      ${p.name_ja && html`<p class="ja" lang="ja">${p.name_ja}</p>`}
+      <h2><a href="#/products?id=${p.id}">${p.code && html`<span class="code">${p.code}</span> `}<bdi>${p.name}</bdi></a></h2>
+      ${p.name_ja && html`<p class="ja" lang="ja"><bdi>${p.name_ja}</bdi></p>`}
       <dl>
         <div><dt>${t("filter.type")}</dt><dd>${kindName(p.kind)}</dd></div>
         <div><dt>${t("event.release")}</dt><dd>${p.release_date ? html`${formatDate(p.release_date)} <small>${relativeDays(today(), p.release_date)}</small>` : t("date.none")}</dd></div>
-        <div><dt>${t("product.msrp")}</dt><dd>${p.msrp ? formatPrice(p.msrp) : t("product.msrp.none")}</dd></div>
+        <div><dt>${t("product.msrp")}</dt><dd>${officialPrice(p)}</dd></div>
+        ${best && html`<div><dt>${t("prices.low")}</dt><dd>${premiumBadge(best)}</dd></div>`}
       </dl>
       <div class="product-foot">
         ${listed.length > 0

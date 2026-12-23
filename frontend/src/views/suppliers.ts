@@ -9,6 +9,7 @@ import { formatAbout, formatPrice } from "../money";
 import { bookmarks, load, save } from "../store";
 import { byPrice, displayCurrency, toLead } from "../offers";
 import { channels, posts } from "../social";
+import { offerPremium, premiumBadge } from "../premiums";
 import { download, empty, followButton, header, kept, link, outside, params as current, section, select, sourceLink, toCsv, type View } from "../view";
 
 const STATUS_ORDER = ["verified_supplier", "trusted_candidate", "needs_verification", "high_risk", "blacklisted"];
@@ -70,6 +71,7 @@ const chosen = (params: URLSearchParams): string[] => (params.get("compare") ?? 
 function card(s: Supplier, picked: string[]): Html {
   const box = cheapestBox(s);
   const pays = paymentNames(s);
+  const priced = offers.filter((o) => o.supplier === s.id && o.price).toSorted((a, b) => Number(b.unit === "booster_box") - Number(a.unit === "booster_box"))[0];
   const on = picked.includes(s.id);
   return html`<li class="supplier status-edge-${s.status}">
     ${supplierHead(s)}
@@ -79,6 +81,7 @@ function card(s: Supplier, picked: string[]): Html {
       ${pays.length > 0 && html`<li><span class="ship">${icon("card")}${list(pays.slice(0, 3))}</span></li>`}
       ${s.wholesale && html`<li><span class="ship">${icon("box")}${t("supplier.wholesale")}</span></li>`}
       ${box !== null && html`<li><span class="ship">${icon("tag")}${t("price.perbox", { price: formatAbout(box, displayCurrency()) })}</span></li>`}
+      ${priced && html`<li>${premiumBadge(offerPremium(priced))}</li>`}
     </ul>
     ${s.risks[0] && html`<p class="warn">${icon("question")}<span>${own(s.risks[0])}</span></p>`}
     <div class="card-foot">
@@ -186,7 +189,7 @@ function compareTable(picked: Supplier[], params: URLSearchParams): Html {
         ${row(t("supplier.payment"), (s) => paymentNames(s).join(", ") || t("unknown"))}
         ${row(t("supplier.wholesale"), (s) => yesNo(s.wholesale))}
         ${row(t("supplier.cases"), (s) => yesNo(s.sells_cases))}
-        ${row(t("supplier.listings"), (s) => html`${offers.filter((o) => o.supplier === s.id).map((o) => { const l = toLead(o); return html`<span class="block">${l.product.code ?? l.product.name} ${kindName(o.unit)}: ${o.price ? formatPrice(o.price) : t("price.none")}</span>`; })}`)}
+        ${row(t("supplier.listings"), (s) => html`${offers.filter((o) => o.supplier === s.id).map((o) => { const l = toLead(o); return html`<span class="block">${l.product.code ?? l.product.name} ${kindName(o.unit)}: ${o.price ? formatPrice(o.price) : t("price.none")} ${o.price && premiumBadge(offerPremium(o))}</span>`; })}`)}
         ${row(t("supplier.risks"), (s) => (s.risks.length ? list(s.risks.map(own)) : "–"))}
       </tbody>
     </table></div>`,

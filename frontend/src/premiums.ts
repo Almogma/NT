@@ -1,0 +1,112 @@
+/** How the distance from Bandai's official price is shown, on every page that shows a price. */
+import { offers, productById, supplierById, type Offer, type Product } from "./data";
+import { formatDate } from "./dates";
+import { html, type Html } from "./html";
+import { formatNumber, t } from "./i18n";
+import { kindInText } from "./labels";
+import type { FeedItem } from "./live";
+import { formatAbout, formatMoney, formatPrice } from "./money";
+import { badge, BAND_IDS, bands, homeRegion, officialPrices, premium, type MsrpRecord, type NoPremium, type OfferLike, type Premium } from "./msrp";
+import type { Post } from "./social";
+import { load } from "./store";
+import { sourceLink } from "./view";
+
+export type Result = Premium | NoPremium;
+export const known = (p: Result): p is Premium => p.band !== "unavailable";
+export const crossRegion = (): boolean => load("msrpCrossRegion", true);
+
+export const measure = (offer: OfferLike): Result => premium(offer, { crossRegion: crossRegion() });
+export const asOfferLike = (o: Offer): OfferLike & { seller: string } => ({
+  product: o.product, unit: o.unit, price: o.price, country: supplierById.get(o.supplier)!.country, seller: o.supplier,
+});
+export const offerPremium = (o: Offer): Result => measure(asOfferLike(o));
+
+const signed = (amount: number, currency: string): string => `${amount > 0 ? "+" : ""}${formatMoney(amount, currency)}`;
+
+export function badgeText(p: Result): string {
+  const b = badge(p);
+  if (b.key === "below" || b.key === "above") return t(`msrp.${b.key}`, { n: formatNumber(b.percent) });
+  return b.key === "multiple" ? t("msrp.multiple", { n: formatNumber(b.times) }) : t(`msrp.${b.key}`);
+}
+
+/** Everything the reader needs to judge the figure, one short sentence each. */
+function conditions(p: Premium): string[] {
+  const r = p.reference;
+  return [
+    r.basis === "calculated" ? t("msrp.calculated", { price: formatPrice(r.published.price), unit: kindInText(r.published.unit) }) : t("msrp.published"),
+    ...(p.cross_region ? [t("msrp.cross", { region: t(`msrp.region.${r.region}`) })] : []),
+    ...(p.tax_adjusted ? [t("msrp.tax.adjusted")] : p.tax_mismatch === null ? [t("msrp.tax.unknown")] : p.tax_mismatch ? [t("msrp.tax.mismatch")] : []),
+    ...(p.rate_date ? [t("msrp.converted", { date: formatDate(p.rate_date) })] : []),
+  ];
+}
+
+export function premiumBadge(p: Result): Html {
+  const why = known(p) ? `${formatPrice(p.reference)}. ${conditions(p).join(". ")}` : t(`msrp.reason.${p.reason}`);
+  return html`<span class="premium band-${p.band}" title="${why}">${badgeText(p)}</span>`;
+}
+
+/** The full comparison for one price, with the way to Bandai's own page. */
+export function premiumDetails(p: Result): Html {
+  if (!known(p)) return html`<p class="fine">${t(`msrp.reason.${p.reason}`)}</p>`;
+  const r = p.reference;
+  const abroad = r.currency !== p.msrp.currency;
+  return html`<details class="premium-details"><summary>${t("msrp.official")}: ${formatPrice(r)}</summary>
+    <dl class="facts">
+      ${abroad && html`<div><dt>${t("hunter.converted", { currency: p.msrp.currency })}</dt><dd>${formatAbout(p.msrp.amount, p.msrp.currency)}</dd></div>`}
+      <div><dt>${t("msrp.difference")}</dt><dd>${signed(p.difference.offer.amount, p.difference.offer.currency)}${abroad && ` (${signed(p.difference.msrp.amount, p.difference.msrp.currency)})`}</dd></div>
+      <div><dt>${t("msrp.col.multiplier")}</dt><dd>${formatNumber(Math.round(p.multiplier * 100) / 100)}x</dd></div>
+    </dl>
+    <ul class="plain">${conditions(p).map((c) => html`<li>${c}</li>`)}</ul>
+    <p>${r.sources.map((s) => sourceLink(s, t("msrp.evidence")))} ${r.packaging.flatMap((u) => u.sources).map((s) => sourceLink(s))}</p>
+  </details>`;
+}
+
+const taxText = (included: boolean | null): string => t(included === null ? "msrp.tax.unknown" : included ? "msrp.tax.in" : "msrp.tax.out");
+
+/** What to print where a page has room for one official price: the one from the edition's own region. */
+export function officialPrice(p: Product): Html | string {
+  const home = officialPrices(p.id).find((r) => r.region === homeRegion(p.language) && r.price);
+  return home ? html`${formatPrice(home.price!)} ${sourceLink(home.source, t("msrp.evidence"))}` : t("product.msrp.none");
+}
+
+const row = (r: MsrpRecord, first: Html | null): Html => html`<tr>
+  ${first}
+  <td>${t(`msrp.region.${r.region}`)}</td>
+  <td>${r.price ? html`<b>${formatPrice(r.price)}</b> <small>/ ${kindInText(r.unit)}</small>${r.quote && html`<small class="block muted"><bdi>${r.quote}</bdi></small>`}` : html`<span class="muted">${t(`msrp.state.${r.state === "coming_soon" ? "coming_soon" : "not_shown"}`)}</span>`}
+    ${r.history.map((h) => html`<small class="block muted">${t("msrp.official.earlier", { price: formatPrice(h.price), date: formatDate(h.replaced_at) })}</small>`)}</td>
+  <td>${r.price && taxText(r.tax_included)}</td>
+  <td>${sourceLink(r.source, t("msrp.evidence"))}</td>
+</tr>`;
+
+/** Official prices, one line for each region Bandai sells in. */
+export function officialTable(list: Product[]): Html {
+  const many = list.length > 1;
+  return html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("msrp.official.title")}"><table>
+    <thead><tr>${many && html`<th>${t("filter.product")}</th>`}<th>${t("msrp.region")}</th><th>${t("msrp.official")}</th><th>${t("msrp.tax")}</th><th>${t("msrp.checked")}</th></tr></thead>
+    <tbody>${list.flatMap((p) => officialPrices(p.id).map((r, i) => row(r, many ? html`<td>${i === 0 && html`<a href="#/products?id=${p.id}">${p.code ?? p.name}</a> <small class="muted">${t(`lang.${p.language}`)}</small>`}</td>` : null)))}</tbody>
+  </table></div>`;
+}
+
+/** The colours and where each one ends. */
+export function bandLegend(): Html {
+  const { at, edges } = bands();
+  const range = ["", `±${at}%`, ...edges.map((e, i) => `${i === 0 ? at : edges[i - 1]}–${e}%`), `>${edges[3]}%`];
+  return html`<ul class="legend">${BAND_IDS.map((id, i) => html`<li><span class="premium band-${id}">${t(`msrp.band.${id}`)}</span> ${range[i] && html`<bdi dir="ltr">${range[i]}</bdi>`}</li>`)}<li><span class="premium band-unavailable">${t("msrp.band.unavailable")}</span></li></ul>`;
+}
+
+/** A post may name several products, and each has its own official price. A deposit is never measured. */
+export function postPremiums(post: Post, country: string | null): Html | null {
+  if (!post.price) return null;
+  const found = post.products.map((id) => ({ id, result: measure({ product: id, unit: post.unit, price: post.price, country }) }));
+  return html`${found.map(({ id, result }) => html`<span class="nowrap">${found.length > 1 && html`<small>${productById.get(id)?.code} </small>`}${premiumBadge(result)}</span>`)}`;
+}
+
+export const itemPremium = (i: FeedItem): Html | null =>
+  i.product && i.price ? premiumBadge(measure({ product: i.product, unit: i.unit, price: i.price, country: i.country })) : null;
+
+/** The listing with the lowest premium, or the reason none can be measured. */
+export function bestPremium(product: string): Result | null {
+  const all = offers.filter((o) => o.product === product && o.price).map(offerPremium);
+  if (!all.length) return null;
+  return all.filter(known).toSorted((a, b) => a.percent - b.percent)[0] ?? all[0]!;
+}
