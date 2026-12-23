@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-23T22:40:57.954657Z",
+ "generated_at": "2026-12-23T22:44:56.774767Z",
  "counts": {
   "interesting": 1,
   "standard": 2,
@@ -10,42 +10,50 @@
  "blockers": [
   {
    "gate": "supplier_unrated",
-   "count": 37
+   "count": 46
   },
   {
    "gate": "no_reviews",
-   "count": 36
+   "count": 45
   },
   {
    "gate": "identity_unverified",
-   "count": 33
+   "count": 35
   },
   {
    "gate": "not_attractive",
-   "count": 29
+   "count": 34
   },
   {
    "gate": "israel_unconfirmed",
-   "count": 28
+   "count": 33
   },
   {
    "gate": "low_coverage",
-   "count": 28
+   "count": 29
   },
   {
    "gate": "not_orderable",
    "count": 21
   },
   {
+   "gate": "israel_no",
+   "count": 20
+  },
+  {
    "gate": "no_price",
    "count": 18
   },
   {
-   "gate": "israel_no",
-   "count": 16
+   "gate": "no_msrp",
+   "count": 13
   },
   {
    "gate": "supplier_unknown",
+   "count": 11
+  },
+  {
+   "gate": "risk_unchecked",
    "count": 11
   },
   {
@@ -55,14 +63,6 @@
   {
    "gate": "few_reviews",
    "count": 10
-  },
-  {
-   "gate": "risk_unchecked",
-   "count": 9
-  },
-  {
-   "gate": "no_msrp",
-   "count": 9
   },
   {
    "gate": "state_unknown",
@@ -139,7 +139,7 @@
    "coverage": 60,
    "tier": "interesting",
    "tier_changed": {
-    "at": "2026-12-23T22:40:57.954657Z",
+    "at": "2026-12-23T22:44:56.774767Z",
     "before": "needs_verification",
     "after": "interesting",
     "because": [
@@ -1422,7 +1422,7 @@
    "verified_at": "2026-12-23T20:59:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-23T22:40:57.954657Z",
+   "changed_at": "2026-12-23T22:44:56.774767Z",
    "monitored": false,
    "reviews": null,
    "route": "none",
@@ -1499,7 +1499,7 @@
    "checks": [
     {
      "id": "supplier",
-     "passed": null,
+     "passed": true,
      "url": "https://brintsco.com/",
      "at": null
     },
@@ -1553,7 +1553,7 @@
     },
     {
      "id": "risk",
-     "passed": null,
+     "passed": true,
      "url": null,
      "at": null
     },
@@ -1565,13 +1565,11 @@
     }
    ],
    "gates": [
-    "identity_unverified",
     "supplier_unrated",
     "no_reviews",
     "msrp_estimated",
     "not_attractive",
-    "israel_no",
-    "risk_unchecked"
+    "israel_no"
    ],
    "reasons": [
     {
@@ -1614,6 +1612,221 @@
    ]
   },
   {
+   "id": "offer:acardtcg/st-01-ja/starter_deck",
+   "origin": "offer",
+   "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+   "also_at": [],
+   "supplier": "acardtcg",
+   "supplier_name": "ACardTCG",
+   "country": "HK",
+   "product": "st-01-ja",
+   "language": "ja",
+   "unit": "starter_deck",
+   "state": "preorder",
+   "price_minor": 10000,
+   "currency": "HKD",
+   "quantity": null,
+   "max_per_customer": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "international_unconfirmed",
+   "paypal": true,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-23T22:26:00Z",
+   "verified_at": "2026-12-23T22:26:00Z",
+   "closed_at": null,
+   "reopened_at": null,
+   "changed_at": "2026-12-23T22:44:56.774767Z",
+   "monitored": false,
+   "reviews": null,
+   "route": "unknown",
+   "prices": {
+    "msrp": null,
+    "estimate": {
+     "minor": 1139,
+     "currency": "JPY",
+     "kind": "estimate",
+     "url": "https://sec.carddass.com/club/products/detail/4549660824022"
+    },
+    "estimate_premium": 81.1,
+    "multiplier": null,
+    "previous": null,
+    "lowest_minor": 10000,
+    "comparable": null,
+    "landed": {
+     "goods_ils": 42.39,
+     "shipping_ils": null,
+     "unknown": [
+      "shipping",
+      "payment_fee",
+      "taxes"
+     ]
+    }
+   },
+   "score": 31,
+   "coverage": 60,
+   "tier": "needs_verification",
+   "tier_changed": null,
+   "promising": false,
+   "stage": "pending",
+   "flags": [
+    "updated"
+   ],
+   "conflicts": [],
+   "factors": [
+    {
+     "id": "price",
+     "weight": 30,
+     "earned": 0.0
+    },
+    {
+     "id": "credibility",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "shipping",
+     "weight": 15,
+     "earned": 4.5
+    },
+    {
+     "id": "reviews",
+     "weight": 10,
+     "earned": null
+    },
+    {
+     "id": "availability",
+     "weight": 10,
+     "earned": 9.0
+    },
+    {
+     "id": "payment",
+     "weight": 5,
+     "earned": 5.0
+    },
+    {
+     "id": "quantity",
+     "weight": 5,
+     "earned": null
+    }
+   ],
+   "checks": [
+    {
+     "id": "supplier",
+     "passed": null,
+     "url": "https://www.acardtcg.com/",
+     "at": null
+    },
+    {
+     "id": "credibility",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "reviews",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "listing",
+     "passed": true,
+     "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+     "at": "2026-12-23T22:26:00Z"
+    },
+    {
+     "id": "availability",
+     "passed": true,
+     "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+     "at": "2026-12-23T22:26:00Z"
+    },
+    {
+     "id": "price",
+     "passed": true,
+     "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+     "at": "2026-12-23T22:26:00Z"
+    },
+    {
+     "id": "msrp",
+     "passed": true,
+     "url": "https://sec.carddass.com/club/products/detail/4549660824022",
+     "at": null
+    },
+    {
+     "id": "attractive",
+     "passed": false,
+     "url": "https://sec.carddass.com/club/products/detail/4549660824022",
+     "at": null
+    },
+    {
+     "id": "israel",
+     "passed": null,
+     "url": "https://www.acardtcg.com/about/delivery-policy",
+     "at": "2026-12-23T22:26:00Z"
+    },
+    {
+     "id": "risk",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "recent",
+     "passed": true,
+     "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+     "at": "2026-12-23T22:26:00Z"
+    }
+   ],
+   "gates": [
+    "identity_unverified",
+    "supplier_unrated",
+    "no_reviews",
+    "msrp_estimated",
+    "not_attractive",
+    "israel_unconfirmed",
+    "risk_unchecked"
+   ],
+   "reasons": [
+    {
+     "id": "paypal",
+     "value": null,
+     "url": null
+    }
+   ],
+   "limits": [
+    {
+     "id": "above_estimate",
+     "value": 81.1,
+     "url": "https://sec.carddass.com/club/products/detail/4549660824022"
+    },
+    {
+     "id": "msrp_estimated",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "shipping_cost_unknown",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "allocation_terms",
+     "value": null,
+     "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai"
+    },
+    {
+     "id": "deposit_terms",
+     "value": null,
+     "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai"
+    }
+   ]
+  },
+  {
    "id": "offer:universe-tcg/dp-01-en/double_pack",
    "origin": "offer",
    "url": "https://www.universetcg.com/products/naruto-card-game-double-pack-set-vol-1-dp-01-pre-order-english",
@@ -1642,7 +1855,7 @@
    "verified_at": "2026-12-23T20:59:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-23T22:40:57.954657Z",
+   "changed_at": "2026-12-23T22:44:56.774767Z",
    "monitored": false,
    "reviews": null,
    "route": "direct",
@@ -1823,18 +2036,20 @@
    ]
   },
   {
-   "id": "offer:universe-tcg/st-01-en/starter_deck",
-   "origin": "offer",
-   "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-01-pre-order-english",
-   "also_at": [],
-   "supplier": "universe-tcg",
-   "supplier_name": "Universe TCG",
-   "country": "ES",
-   "product": "st-01-en",
+   "id": "post:it-jumanji-double-pack",
+   "origin": "post",
+   "url": "https://t.me/jumanjigamesit/2492",
+   "also_at": [
+    "https://t.me/jumanjigamesit/2513"
+   ],
+   "supplier": "jumanji",
+   "supplier_name": "Jumanji Games",
+   "country": "IT",
+   "product": "dp-01-en",
    "language": "en",
-   "unit": "starter_deck",
-   "state": "announced",
-   "price_minor": 2490,
+   "unit": "double_pack",
+   "state": "preorder",
+   "price_minor": 1699,
    "currency": "EUR",
    "quantity": null,
    "max_per_customer": null,
@@ -1843,33 +2058,28 @@
    "premium": null,
    "market_gap": null,
    "credibility": null,
-   "ships_to_israel": "confirmed",
+   "ships_to_israel": "inquiry",
    "paypal": true,
    "deadline": null,
    "status": "unverified",
-   "discovered_at": "2026-12-22T22:07:00Z",
-   "verified_at": "2026-12-23T20:59:00Z",
+   "discovered_at": "2026-12-23T19:11:00Z",
+   "verified_at": "2026-12-23T19:11:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-23T22:40:57.954657Z",
+   "changed_at": null,
    "monitored": false,
    "reviews": null,
-   "route": "direct",
+   "route": "unknown",
    "prices": {
     "msrp": null,
-    "estimate": {
-     "minor": 1379,
-     "currency": "USD",
-     "kind": "estimate",
-     "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php"
-    },
-    "estimate_premium": 93.1,
+    "estimate": null,
+    "estimate_premium": null,
     "multiplier": null,
     "previous": null,
-    "lowest_minor": 2490,
+    "lowest_minor": 1699,
     "comparable": null,
     "landed": {
-     "goods_ils": 88.49,
+     "goods_ils": 60.38,
      "shipping_ils": null,
      "unknown": [
       "shipping",
@@ -1878,21 +2088,19 @@
      ]
     }
    },
-   "score": 29,
-   "coverage": 60,
+   "score": 50,
+   "coverage": 30,
    "tier": "needs_verification",
    "tier_changed": null,
    "promising": false,
    "stage": "pending",
-   "flags": [
-    "updated"
-   ],
+   "flags": [],
    "conflicts": [],
    "factors": [
     {
      "id": "price",
      "weight": 30,
-     "earned": 0.0
+     "earned": null
     },
     {
      "id": "credibility",
@@ -1902,7 +2110,7 @@
     {
      "id": "shipping",
      "weight": 15,
-     "earned": 10.5
+     "earned": 4.5
     },
     {
      "id": "reviews",
@@ -1912,7 +2120,7 @@
     {
      "id": "availability",
      "weight": 10,
-     "earned": 2.0
+     "earned": 5.4
     },
     {
      "id": "payment",
@@ -1928,8 +2136,8 @@
    "checks": [
     {
      "id": "supplier",
-     "passed": null,
-     "url": "https://www.universetcg.com/",
+     "passed": true,
+     "url": "https://www.jumanjigames.it/",
      "at": null
     },
     {
@@ -1946,21 +2154,231 @@
     },
     {
      "id": "listing",
-     "passed": true,
-     "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-01-pre-order-english",
-     "at": "2026-12-23T20:59:00Z"
+     "passed": null,
+     "url": "https://t.me/jumanjigamesit/2492",
+     "at": "2026-12-23T19:11:00Z"
     },
     {
      "id": "availability",
-     "passed": false,
-     "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-01-pre-order-english",
-     "at": "2026-12-23T20:59:00Z"
+     "passed": true,
+     "url": "https://t.me/jumanjigamesit/2492",
+     "at": "2026-12-23T19:11:00Z"
     },
     {
      "id": "price",
      "passed": true,
-     "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-01-pre-order-english",
-     "at": "2026-12-23T20:59:00Z"
+     "url": "https://t.me/jumanjigamesit/2492",
+     "at": "2026-12-23T19:11:00Z"
+    },
+    {
+     "id": "msrp",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "attractive",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "israel",
+     "passed": null,
+     "url": "https://www.jumanjigames.it/page/shipping-policy",
+     "at": "2026-12-23T22:26:00Z"
+    },
+    {
+     "id": "risk",
+     "passed": true,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "recent",
+     "passed": true,
+     "url": "https://t.me/jumanjigamesit/2492",
+     "at": "2026-12-23T19:11:00Z"
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "no_reviews",
+    "listing_unconfirmed",
+    "no_msrp",
+    "israel_unconfirmed",
+    "low_coverage"
+   ],
+   "reasons": [
+    {
+     "id": "paypal",
+     "value": null,
+     "url": null
+    }
+   ],
+   "limits": [
+    {
+     "id": "msrp_unknown",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "shipping_cost_unknown",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "allocation_terms",
+     "value": null,
+     "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng"
+    },
+    {
+     "id": "refund_unknown",
+     "value": null,
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "post:it-jumanji-starters/st-01-en",
+   "origin": "post",
+   "url": "https://t.me/jumanjigamesit/2489",
+   "also_at": [
+    "https://t.me/jumanjigamesit/2490",
+    "https://t.me/jumanjigamesit/2491"
+   ],
+   "supplier": "jumanji",
+   "supplier_name": "Jumanji Games",
+   "country": "IT",
+   "product": "st-01-en",
+   "language": "en",
+   "unit": "starter_deck",
+   "state": "preorder",
+   "price_minor": 1999,
+   "currency": "EUR",
+   "quantity": null,
+   "max_per_customer": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "inquiry",
+   "paypal": true,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-23T19:11:00Z",
+   "verified_at": "2026-12-23T19:11:00Z",
+   "closed_at": null,
+   "reopened_at": null,
+   "changed_at": null,
+   "monitored": false,
+   "reviews": null,
+   "route": "unknown",
+   "prices": {
+    "msrp": null,
+    "estimate": {
+     "minor": 1379,
+     "currency": "USD",
+     "kind": "estimate",
+     "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php"
+    },
+    "estimate_premium": 55.0,
+    "multiplier": null,
+    "previous": null,
+    "lowest_minor": 1999,
+    "comparable": null,
+    "landed": {
+     "goods_ils": 71.04,
+     "shipping_ils": null,
+     "unknown": [
+      "shipping",
+      "payment_fee",
+      "taxes"
+     ]
+    }
+   },
+   "score": 25,
+   "coverage": 60,
+   "tier": "needs_verification",
+   "tier_changed": null,
+   "promising": false,
+   "stage": "pending",
+   "flags": [],
+   "conflicts": [],
+   "factors": [
+    {
+     "id": "price",
+     "weight": 30,
+     "earned": 0.0
+    },
+    {
+     "id": "credibility",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "shipping",
+     "weight": 15,
+     "earned": 4.5
+    },
+    {
+     "id": "reviews",
+     "weight": 10,
+     "earned": null
+    },
+    {
+     "id": "availability",
+     "weight": 10,
+     "earned": 5.4
+    },
+    {
+     "id": "payment",
+     "weight": 5,
+     "earned": 5.0
+    },
+    {
+     "id": "quantity",
+     "weight": 5,
+     "earned": null
+    }
+   ],
+   "checks": [
+    {
+     "id": "supplier",
+     "passed": true,
+     "url": "https://www.jumanjigames.it/",
+     "at": null
+    },
+    {
+     "id": "credibility",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "reviews",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "listing",
+     "passed": null,
+     "url": "https://t.me/jumanjigamesit/2489",
+     "at": "2026-12-23T19:11:00Z"
+    },
+    {
+     "id": "availability",
+     "passed": true,
+     "url": "https://t.me/jumanjigamesit/2489",
+     "at": "2026-12-23T19:11:00Z"
+    },
+    {
+     "id": "price",
+     "passed": true,
+     "url": "https://t.me/jumanjigamesit/2489",
+     "at": "2026-12-23T19:11:00Z"
     },
     {
      "id": "msrp",
@@ -1976,9 +2394,9 @@
     },
     {
      "id": "israel",
-     "passed": true,
-     "url": "https://www.universetcg.com/meta.json",
-     "at": "2026-12-23T19:53:06Z"
+     "passed": null,
+     "url": "https://www.jumanjigames.it/page/shipping-policy",
+     "at": "2026-12-23T22:26:00Z"
     },
     {
      "id": "risk",
@@ -1989,24 +2407,19 @@
     {
      "id": "recent",
      "passed": true,
-     "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-01-pre-order-english",
-     "at": "2026-12-23T20:59:00Z"
+     "url": "https://t.me/jumanjigamesit/2489",
+     "at": "2026-12-23T19:11:00Z"
     }
    ],
    "gates": [
-    "identity_unverified",
     "supplier_unrated",
     "no_reviews",
-    "not_orderable",
+    "listing_unconfirmed",
     "msrp_estimated",
-    "not_attractive"
+    "not_attractive",
+    "israel_unconfirmed"
    ],
    "reasons": [
-    {
-     "id": "ships_to_israel",
-     "value": null,
-     "url": "https://www.universetcg.com/meta.json"
-    },
     {
      "id": "paypal",
      "value": null,
@@ -2016,7 +2429,7 @@
    "limits": [
     {
      "id": "above_estimate",
-     "value": 93.1,
+     "value": 55.0,
      "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php"
     },
     {
@@ -2032,12 +2445,12 @@
     {
      "id": "allocation_terms",
      "value": null,
-     "url": "https://www.universetcg.com/policies/refund-policy"
+     "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng"
     },
     {
-     "id": "cancellation_terms",
+     "id": "refund_unknown",
      "value": null,
-     "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english"
+     "url": null
     }
    ]
   },
@@ -2233,426 +2646,6 @@
     },
     {
      "id": "paypal_unknown",
-     "value": null,
-     "url": null
-    }
-   ]
-  },
-  {
-   "id": "post:it-jumanji-double-pack",
-   "origin": "post",
-   "url": "https://t.me/jumanjigamesit/2492",
-   "also_at": [
-    "https://t.me/jumanjigamesit/2513"
-   ],
-   "supplier": "jumanji",
-   "supplier_name": "Jumanji Games",
-   "country": "IT",
-   "product": "dp-01-en",
-   "language": "en",
-   "unit": "double_pack",
-   "state": "preorder",
-   "price_minor": 1699,
-   "currency": "EUR",
-   "quantity": null,
-   "max_per_customer": null,
-   "deposit_minor": null,
-   "deposit_currency": null,
-   "premium": null,
-   "market_gap": null,
-   "credibility": null,
-   "ships_to_israel": "not_investigated",
-   "paypal": true,
-   "deadline": null,
-   "status": "unverified",
-   "discovered_at": "2026-12-23T19:11:00Z",
-   "verified_at": "2026-12-23T19:11:00Z",
-   "closed_at": null,
-   "reopened_at": null,
-   "changed_at": null,
-   "monitored": false,
-   "reviews": null,
-   "route": "unknown",
-   "prices": {
-    "msrp": null,
-    "estimate": null,
-    "estimate_premium": null,
-    "multiplier": null,
-    "previous": null,
-    "lowest_minor": 1699,
-    "comparable": null,
-    "landed": {
-     "goods_ils": 60.38,
-     "shipping_ils": null,
-     "unknown": [
-      "shipping",
-      "payment_fee",
-      "taxes"
-     ]
-    }
-   },
-   "score": 69,
-   "coverage": 15,
-   "tier": "needs_verification",
-   "tier_changed": null,
-   "promising": false,
-   "stage": "pending",
-   "flags": [],
-   "conflicts": [],
-   "factors": [
-    {
-     "id": "price",
-     "weight": 30,
-     "earned": null
-    },
-    {
-     "id": "credibility",
-     "weight": 25,
-     "earned": null
-    },
-    {
-     "id": "shipping",
-     "weight": 15,
-     "earned": null
-    },
-    {
-     "id": "reviews",
-     "weight": 10,
-     "earned": null
-    },
-    {
-     "id": "availability",
-     "weight": 10,
-     "earned": 5.4
-    },
-    {
-     "id": "payment",
-     "weight": 5,
-     "earned": 5.0
-    },
-    {
-     "id": "quantity",
-     "weight": 5,
-     "earned": null
-    }
-   ],
-   "checks": [
-    {
-     "id": "supplier",
-     "passed": true,
-     "url": "https://www.jumanjigames.it/",
-     "at": null
-    },
-    {
-     "id": "credibility",
-     "passed": null,
-     "url": null,
-     "at": null
-    },
-    {
-     "id": "reviews",
-     "passed": null,
-     "url": null,
-     "at": null
-    },
-    {
-     "id": "listing",
-     "passed": null,
-     "url": "https://t.me/jumanjigamesit/2492",
-     "at": "2026-12-23T19:11:00Z"
-    },
-    {
-     "id": "availability",
-     "passed": true,
-     "url": "https://t.me/jumanjigamesit/2492",
-     "at": "2026-12-23T19:11:00Z"
-    },
-    {
-     "id": "price",
-     "passed": true,
-     "url": "https://t.me/jumanjigamesit/2492",
-     "at": "2026-12-23T19:11:00Z"
-    },
-    {
-     "id": "msrp",
-     "passed": null,
-     "url": null,
-     "at": null
-    },
-    {
-     "id": "attractive",
-     "passed": null,
-     "url": null,
-     "at": null
-    },
-    {
-     "id": "israel",
-     "passed": null,
-     "url": null,
-     "at": null
-    },
-    {
-     "id": "risk",
-     "passed": true,
-     "url": null,
-     "at": null
-    },
-    {
-     "id": "recent",
-     "passed": true,
-     "url": "https://t.me/jumanjigamesit/2492",
-     "at": "2026-12-23T19:11:00Z"
-    }
-   ],
-   "gates": [
-    "supplier_unrated",
-    "no_reviews",
-    "listing_unconfirmed",
-    "no_msrp",
-    "israel_unconfirmed",
-    "low_coverage"
-   ],
-   "reasons": [
-    {
-     "id": "paypal",
-     "value": null,
-     "url": null
-    }
-   ],
-   "limits": [
-    {
-     "id": "msrp_unknown",
-     "value": null,
-     "url": null
-    },
-    {
-     "id": "shipping_cost_unknown",
-     "value": null,
-     "url": null
-    },
-    {
-     "id": "allocation_terms",
-     "value": null,
-     "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng"
-    },
-    {
-     "id": "refund_unknown",
-     "value": null,
-     "url": null
-    }
-   ]
-  },
-  {
-   "id": "post:it-jumanji-starters/st-01-en",
-   "origin": "post",
-   "url": "https://t.me/jumanjigamesit/2489",
-   "also_at": [
-    "https://t.me/jumanjigamesit/2490",
-    "https://t.me/jumanjigamesit/2491"
-   ],
-   "supplier": "jumanji",
-   "supplier_name": "Jumanji Games",
-   "country": "IT",
-   "product": "st-01-en",
-   "language": "en",
-   "unit": "starter_deck",
-   "state": "preorder",
-   "price_minor": 1999,
-   "currency": "EUR",
-   "quantity": null,
-   "max_per_customer": null,
-   "deposit_minor": null,
-   "deposit_currency": null,
-   "premium": null,
-   "market_gap": null,
-   "credibility": null,
-   "ships_to_israel": "not_investigated",
-   "paypal": true,
-   "deadline": null,
-   "status": "unverified",
-   "discovered_at": "2026-12-23T19:11:00Z",
-   "verified_at": "2026-12-23T19:11:00Z",
-   "closed_at": null,
-   "reopened_at": null,
-   "changed_at": null,
-   "monitored": false,
-   "reviews": null,
-   "route": "unknown",
-   "prices": {
-    "msrp": null,
-    "estimate": {
-     "minor": 1379,
-     "currency": "USD",
-     "kind": "estimate",
-     "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php"
-    },
-    "estimate_premium": 55.0,
-    "multiplier": null,
-    "previous": null,
-    "lowest_minor": 1999,
-    "comparable": null,
-    "landed": {
-     "goods_ils": 71.04,
-     "shipping_ils": null,
-     "unknown": [
-      "shipping",
-      "payment_fee",
-      "taxes"
-     ]
-    }
-   },
-   "score": 23,
-   "coverage": 45,
-   "tier": "needs_verification",
-   "tier_changed": null,
-   "promising": false,
-   "stage": "pending",
-   "flags": [],
-   "conflicts": [],
-   "factors": [
-    {
-     "id": "price",
-     "weight": 30,
-     "earned": 0.0
-    },
-    {
-     "id": "credibility",
-     "weight": 25,
-     "earned": null
-    },
-    {
-     "id": "shipping",
-     "weight": 15,
-     "earned": null
-    },
-    {
-     "id": "reviews",
-     "weight": 10,
-     "earned": null
-    },
-    {
-     "id": "availability",
-     "weight": 10,
-     "earned": 5.4
-    },
-    {
-     "id": "payment",
-     "weight": 5,
-     "earned": 5.0
-    },
-    {
-     "id": "quantity",
-     "weight": 5,
-     "earned": null
-    }
-   ],
-   "checks": [
-    {
-     "id": "supplier",
-     "passed": true,
-     "url": "https://www.jumanjigames.it/",
-     "at": null
-    },
-    {
-     "id": "credibility",
-     "passed": null,
-     "url": null,
-     "at": null
-    },
-    {
-     "id": "reviews",
-     "passed": null,
-     "url": null,
-     "at": null
-    },
-    {
-     "id": "listing",
-     "passed": null,
-     "url": "https://t.me/jumanjigamesit/2489",
-     "at": "2026-12-23T19:11:00Z"
-    },
-    {
-     "id": "availability",
-     "passed": true,
-     "url": "https://t.me/jumanjigamesit/2489",
-     "at": "2026-12-23T19:11:00Z"
-    },
-    {
-     "id": "price",
-     "passed": true,
-     "url": "https://t.me/jumanjigamesit/2489",
-     "at": "2026-12-23T19:11:00Z"
-    },
-    {
-     "id": "msrp",
-     "passed": true,
-     "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php",
-     "at": null
-    },
-    {
-     "id": "attractive",
-     "passed": false,
-     "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php",
-     "at": null
-    },
-    {
-     "id": "israel",
-     "passed": null,
-     "url": null,
-     "at": null
-    },
-    {
-     "id": "risk",
-     "passed": true,
-     "url": null,
-     "at": null
-    },
-    {
-     "id": "recent",
-     "passed": true,
-     "url": "https://t.me/jumanjigamesit/2489",
-     "at": "2026-12-23T19:11:00Z"
-    }
-   ],
-   "gates": [
-    "supplier_unrated",
-    "no_reviews",
-    "listing_unconfirmed",
-    "msrp_estimated",
-    "not_attractive",
-    "israel_unconfirmed",
-    "low_coverage"
-   ],
-   "reasons": [
-    {
-     "id": "paypal",
-     "value": null,
-     "url": null
-    }
-   ],
-   "limits": [
-    {
-     "id": "above_estimate",
-     "value": 55.0,
-     "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php"
-    },
-    {
-     "id": "msrp_estimated",
-     "value": null,
-     "url": null
-    },
-    {
-     "id": "shipping_cost_unknown",
-     "value": null,
-     "url": null
-    },
-    {
-     "id": "allocation_terms",
-     "value": null,
-     "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng"
-    },
-    {
-     "id": "refund_unknown",
      "value": null,
      "url": null
     }
@@ -3069,9 +3062,9 @@
    "deposit_currency": null,
    "premium": null,
    "market_gap": null,
-   "credibility": null,
-   "ships_to_israel": "not_investigated",
-   "paypal": null,
+   "credibility": 89,
+   "ships_to_israel": "confirmed",
+   "paypal": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T17:43:00Z",
@@ -3086,7 +3079,7 @@
     "url": "https://www.trustpilot.com/review/oupi.eu",
     "at": "2026-12-23T20:32:00Z"
    },
-   "route": "unknown",
+   "route": "direct",
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -3097,16 +3090,15 @@
     "comparable": null,
     "landed": {
      "goods_ils": 57.75,
-     "shipping_ils": null,
+     "shipping_ils": 149.26,
      "unknown": [
-      "shipping",
       "payment_fee",
       "taxes"
      ]
     }
    },
-   "score": 100,
-   "coverage": 10,
+   "score": 87,
+   "coverage": 55,
    "tier": "expired",
    "tier_changed": null,
    "promising": false,
@@ -3122,12 +3114,12 @@
     {
      "id": "credibility",
      "weight": 25,
-     "earned": null
+     "earned": 22.25
     },
     {
      "id": "shipping",
      "weight": 15,
-     "earned": null
+     "earned": 10.5
     },
     {
      "id": "reviews",
@@ -3142,7 +3134,7 @@
     {
      "id": "payment",
      "weight": 5,
-     "earned": null
+     "earned": 5.0
     },
     {
      "id": "quantity",
@@ -3153,13 +3145,13 @@
    "checks": [
     {
      "id": "supplier",
-     "passed": null,
+     "passed": true,
      "url": "https://oupi.eu/",
      "at": null
     },
     {
      "id": "credibility",
-     "passed": null,
+     "passed": true,
      "url": null,
      "at": null
     },
@@ -3201,9 +3193,9 @@
     },
     {
      "id": "israel",
-     "passed": null,
-     "url": null,
-     "at": null
+     "passed": true,
+     "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+     "at": "2026-12-23T22:26:00Z"
     },
     {
      "id": "risk",
@@ -3219,18 +3211,29 @@
     }
    ],
    "gates": [
-    "identity_unverified",
-    "supplier_unrated",
     "not_orderable",
-    "no_msrp",
-    "israel_unconfirmed",
-    "low_coverage"
+    "no_msrp"
    ],
    "reasons": [
+    {
+     "id": "credible",
+     "value": 89.0,
+     "url": null
+    },
     {
      "id": "good_reviews",
      "value": 4.9,
      "url": "https://www.trustpilot.com/review/oupi.eu"
+    },
+    {
+     "id": "ships_to_israel",
+     "value": null,
+     "url": "https://oupi.eu/en/content/1-shipping-and-returns"
+    },
+    {
+     "id": "paypal",
+     "value": null,
+     "url": null
     }
    ],
    "limits": [
@@ -3240,24 +3243,9 @@
      "url": null
     },
     {
-     "id": "shipping_cost_unknown",
-     "value": null,
-     "url": null
-    },
-    {
      "id": "allocation_terms",
      "value": null,
      "url": "https://oupi.eu/en/566-naruto-card-game"
-    },
-    {
-     "id": "refund_unknown",
-     "value": null,
-     "url": null
-    },
-    {
-     "id": "paypal_unknown",
-     "value": null,
-     "url": null
     }
    ]
   },
@@ -3290,7 +3278,7 @@
    "verified_at": "2026-12-23T17:43:00Z",
    "closed_at": "2026-12-23T17:43:00Z",
    "reopened_at": null,
-   "changed_at": "2026-12-23T22:40:57.954657Z",
+   "changed_at": "2026-12-23T22:44:56.774767Z",
    "monitored": false,
    "reviews": null,
    "route": "us_forwarding",
@@ -3421,7 +3409,7 @@
     },
     {
      "id": "risk",
-     "passed": null,
+     "passed": true,
      "url": null,
      "at": null
     },
@@ -3439,7 +3427,6 @@
     "not_orderable",
     "msrp_estimated",
     "israel_no",
-    "risk_unchecked",
     "low_coverage"
    ],
    "reasons": [
@@ -3497,9 +3484,9 @@
    "deposit_currency": null,
    "premium": null,
    "market_gap": 8.2,
-   "credibility": null,
-   "ships_to_israel": "not_investigated",
-   "paypal": null,
+   "credibility": 89,
+   "ships_to_israel": "confirmed",
+   "paypal": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T17:43:00Z",
@@ -3514,7 +3501,7 @@
     "url": "https://www.trustpilot.com/review/oupi.eu",
     "at": "2026-12-23T20:32:00Z"
    },
-   "route": "unknown",
+   "route": "direct",
    "prices": {
     "msrp": null,
     "estimate": {
@@ -3530,16 +3517,15 @@
     "comparable": null,
     "landed": {
      "goods_ils": 5969.93,
-     "shipping_ils": null,
+     "shipping_ils": 149.26,
      "unknown": [
-      "shipping",
       "payment_fee",
       "taxes"
      ]
     }
    },
-   "score": 54,
-   "coverage": 45,
+   "score": 74,
+   "coverage": 90,
    "tier": "expired",
    "tier_changed": null,
    "promising": false,
@@ -3555,12 +3541,12 @@
     {
      "id": "credibility",
      "weight": 25,
-     "earned": null
+     "earned": 22.25
     },
     {
      "id": "shipping",
      "weight": 15,
-     "earned": null
+     "earned": 15.0
     },
     {
      "id": "reviews",
@@ -3575,7 +3561,7 @@
     {
      "id": "payment",
      "weight": 5,
-     "earned": null
+     "earned": 5.0
     },
     {
      "id": "quantity",
@@ -3586,13 +3572,13 @@
    "checks": [
     {
      "id": "supplier",
-     "passed": null,
+     "passed": true,
      "url": "https://oupi.eu/",
      "at": null
     },
     {
      "id": "credibility",
-     "passed": null,
+     "passed": true,
      "url": null,
      "at": null
     },
@@ -3634,9 +3620,9 @@
     },
     {
      "id": "israel",
-     "passed": null,
-     "url": null,
-     "at": null
+     "passed": true,
+     "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+     "at": "2026-12-23T22:26:00Z"
     },
     {
      "id": "risk",
@@ -3652,22 +3638,33 @@
     }
    ],
    "gates": [
-    "identity_unverified",
-    "supplier_unrated",
     "not_orderable",
     "msrp_estimated",
-    "not_attractive",
-    "israel_unconfirmed",
-    "low_coverage"
+    "not_attractive"
    ],
    "reasons": [
+    {
+     "id": "credible",
+     "value": 89.0,
+     "url": null
+    },
     {
      "id": "good_reviews",
      "value": 4.9,
      "url": "https://www.trustpilot.com/review/oupi.eu"
     },
     {
+     "id": "ships_to_israel",
+     "value": null,
+     "url": "https://oupi.eu/en/content/1-shipping-and-returns"
+    },
+    {
      "id": "sealed_case",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "paypal",
      "value": null,
      "url": null
     }
@@ -3684,24 +3681,9 @@
      "url": null
     },
     {
-     "id": "shipping_cost_unknown",
-     "value": null,
-     "url": null
-    },
-    {
      "id": "allocation_terms",
      "value": null,
      "url": "https://oupi.eu/en/566-naruto-card-game"
-    },
-    {
-     "id": "refund_unknown",
-     "value": null,
-     "url": null
-    },
-    {
-     "id": "paypal_unknown",
-     "value": null,
-     "url": null
     }
    ]
   },
@@ -3725,9 +3707,9 @@
    "deposit_currency": null,
    "premium": null,
    "market_gap": null,
-   "credibility": null,
-   "ships_to_israel": "not_investigated",
-   "paypal": null,
+   "credibility": 89,
+   "ships_to_israel": "confirmed",
+   "paypal": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T17:43:00Z",
@@ -3742,7 +3724,7 @@
     "url": "https://www.trustpilot.com/review/oupi.eu",
     "at": "2026-12-23T20:32:00Z"
    },
-   "route": "unknown",
+   "route": "direct",
    "prices": {
     "msrp": null,
     "estimate": {
@@ -3758,16 +3740,15 @@
     "comparable": null,
     "landed": {
      "goods_ils": 82.91,
-     "shipping_ils": null,
+     "shipping_ils": 149.26,
      "unknown": [
-      "shipping",
       "payment_fee",
       "taxes"
      ]
     }
    },
-   "score": 25,
-   "coverage": 40,
+   "score": 56,
+   "coverage": 85,
    "tier": "expired",
    "tier_changed": null,
    "promising": false,
@@ -3783,12 +3764,12 @@
     {
      "id": "credibility",
      "weight": 25,
-     "earned": null
+     "earned": 22.25
     },
     {
      "id": "shipping",
      "weight": 15,
-     "earned": null
+     "earned": 10.5
     },
     {
      "id": "reviews",
@@ -3803,7 +3784,7 @@
     {
      "id": "payment",
      "weight": 5,
-     "earned": null
+     "earned": 5.0
     },
     {
      "id": "quantity",
@@ -3814,13 +3795,13 @@
    "checks": [
     {
      "id": "supplier",
-     "passed": null,
+     "passed": true,
      "url": "https://oupi.eu/",
      "at": null
     },
     {
      "id": "credibility",
-     "passed": null,
+     "passed": true,
      "url": null,
      "at": null
     },
@@ -3862,9 +3843,9 @@
     },
     {
      "id": "israel",
-     "passed": null,
-     "url": null,
-     "at": null
+     "passed": true,
+     "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+     "at": "2026-12-23T22:26:00Z"
     },
     {
      "id": "risk",
@@ -3880,19 +3861,30 @@
     }
    ],
    "gates": [
-    "identity_unverified",
-    "supplier_unrated",
     "not_orderable",
     "msrp_estimated",
-    "not_attractive",
-    "israel_unconfirmed",
-    "low_coverage"
+    "not_attractive"
    ],
    "reasons": [
+    {
+     "id": "credible",
+     "value": 89.0,
+     "url": null
+    },
     {
      "id": "good_reviews",
      "value": 4.9,
      "url": "https://www.trustpilot.com/review/oupi.eu"
+    },
+    {
+     "id": "ships_to_israel",
+     "value": null,
+     "url": "https://oupi.eu/en/content/1-shipping-and-returns"
+    },
+    {
+     "id": "paypal",
+     "value": null,
+     "url": null
     }
    ],
    "limits": [
@@ -3907,24 +3899,9 @@
      "url": null
     },
     {
-     "id": "shipping_cost_unknown",
-     "value": null,
-     "url": null
-    },
-    {
      "id": "allocation_terms",
      "value": null,
      "url": "https://oupi.eu/en/566-naruto-card-game"
-    },
-    {
-     "id": "refund_unknown",
-     "value": null,
-     "url": null
-    },
-    {
-     "id": "paypal_unknown",
-     "value": null,
-     "url": null
     }
    ]
   }

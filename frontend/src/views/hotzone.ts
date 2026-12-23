@@ -1,5 +1,5 @@
 /** The hot section of the home page. When nothing earns the name, it says what is missing and what comes closest. */
-import { HOT_TIERS, TIERS, type Opportunity, type Tier } from "../agent";
+import { agentHealth, HOT_TIERS, TIERS, type Opportunity, type Tier } from "../agent";
 import { ago, formatStamp, today } from "../dates";
 import { fitsPrefs, generalPrefs, productsWithPrefs } from "../hotprefs";
 import { html, type Html } from "../html";
@@ -18,10 +18,16 @@ const FIXED: Shelf[] = ["drops", "restocks", "cases", "preorders"];
 
 const all = (query: string): string => `#/opportunities${query && `?${query}`}`;
 
-/** Says the monitoring is active only while its checks really arrive. */
-const monitoring = (): Html => live.trusted && live.ranAt !== null
-  ? html`<p class="live-line live-ok">${t("hot.live.on", { when: ago(live.ranAt) })}</p>`
-  : html`<p class="live-line live-bad">${live.ranAt ? t("hot.live.late", { when: ago(live.ranAt) }) : t("hot.live.off")}</p>`;
+/** Says the monitoring is active only while its planned checks really arrive. A pass started by hand proves no schedule. */
+function monitoring(): Html {
+  if (live.ranAt === null) return html`<p class="live-line live-bad">${t("hot.live.off")}</p>`;
+  const when = { when: ago(live.ranAt) };
+  const { agents = [], runs = [] } = research.runs ?? {};
+  const monitor = agents.find((a) => a.id === "monitor");
+  const health = monitor && agentHealth(monitor, runs);
+  if (live.trusted && health === "running") return html`<p class="live-line live-ok">${t("hot.live.on", when)}</p>`;
+  return html`<p class="live-line live-bad">${t(health === "manual" ? "hot.live.manual" : "hot.live.late", when)}</p>`;
+}
 
 const count = (n: number, tier: Tier): Html => html`<a class="hot-count tier-${tier} ${n > 0 && "on"}" href="${all(`tier=${tier}`)}"><strong>${formatNumber(n)}</strong><span>${t(`opp.tier.${tier}`)}</span></a>`;
 

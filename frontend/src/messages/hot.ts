@@ -9,6 +9,7 @@ export const hot = {
   "hot.none.rules.two": ["{n} hot offers are hidden by your rules", "שתי הצעות חמות מוסתרות לפי הכללים שלך"],
   "hot.none.rules.other": ["{n} hot offers are hidden by your rules", "{n} הצעות חמות מוסתרות לפי הכללים שלך"],
   "hot.live.on": ["Monitoring remains active. Last check {when}.", "הניטור ממשיך לפעול. בדיקה אחרונה {when}."],
+  "hot.live.manual": ["Last check {when}, started by hand. Planned checks have not started yet.", "בדיקה אחרונה {when}, בהפעלה ידנית. בדיקות לפי לוח זמנים עוד לא התחילו."],
   "hot.live.late": ["Monitoring is not running on schedule. Last check {when}.", "הניטור לא פועל לפי לוח הזמנים. בדיקה אחרונה {when}."],
   "hot.live.off": ["No automatic monitoring is reaching this page right now.", "כרגע לא מגיע לכאן מידע מניטור אוטומטי."],
   "hot.blockers": ["What holds offers back", "מה עוצר את ההצעות"],

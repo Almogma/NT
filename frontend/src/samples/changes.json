@@ -2,8 +2,8 @@
  "version": 1,
  "items": [
   {
-   "id": "74e61ff475c26869",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "c3f1809ad308bf6b",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "tcg-factory",
    "field": "allocation",
@@ -25,8 +25,146 @@
    "because": []
   },
   {
-   "id": "3b598c6a6a5ea1c1",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "6c2b09231c0abae3",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "nosolomerch",
+   "field": "risks",
+   "before": "no_legal_identity",
+   "after": null,
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NoSoloMerch",
+    "he": "NoSoloMerch"
+   },
+   "url": "https://nosolomerch.com/",
+   "supplier": "nosolomerch",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "c98a4efd367fb2aa",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "nosolomerch",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "no",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NoSoloMerch",
+    "he": "NoSoloMerch"
+   },
+   "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+   "supplier": "nosolomerch",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "medium",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "055a08fc0322408c",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "nosolomerch",
+   "field": "carriers",
+   "before": null,
+   "after": "UPS",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NoSoloMerch",
+    "he": "NoSoloMerch"
+   },
+   "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+   "supplier": "nosolomerch",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "4f762425b4058bb0",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "nosolomerch",
+   "field": "shipping_cost",
+   "before": "Free shipping over €100. The site lists no destination countries.",
+   "after": "€5 within Spain, free from €99.",
+   "before_he": "משלוח חינם בהזמנה מעל 100 אירו. האתר לא מפרט מדינות יעד.",
+   "after_he": "5 אירו בתוך ספרד, חינם מ-99 אירו.",
+   "title": {
+    "en": "NoSoloMerch",
+    "he": "NoSoloMerch"
+   },
+   "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+   "supplier": "nosolomerch",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "medium",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "ca673ec9b0b100d9",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "nosolomerch",
+   "field": "paypal",
+   "before": null,
+   "after": "yes",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NoSoloMerch",
+    "he": "NoSoloMerch"
+   },
+   "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+   "supplier": "nosolomerch",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "3a7b4e659040bb23",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "nosolomerch",
+   "field": "payments",
+   "before": null,
+   "after": "bank_transfer, card, paypal",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NoSoloMerch",
+    "he": "NoSoloMerch"
+   },
+   "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+   "supplier": "nosolomerch",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "8e8950ad4635db39",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "universe-tcg",
    "field": "contact",
@@ -48,8 +186,8 @@
    "because": []
   },
   {
-   "id": "37dc261bf56b514d",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "e35f47b704b880a4",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "universe-tcg",
    "field": "allocation",
@@ -71,8 +209,215 @@
    "because": []
   },
   {
-   "id": "c7c94ca8a714176d",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "fed8bd8770b1dfba",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "jumanji",
+   "field": "israel",
+   "before": "not_investigated",
+   "after": "inquiry",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Jumanji Games",
+    "he": "Jumanji Games"
+   },
+   "url": "https://www.jumanjigames.it/page/shipping-policy",
+   "supplier": "jumanji",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "medium",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "22da668fa1b520f1",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "jumanji",
+   "field": "shipping_cost",
+   "before": null,
+   "after": "€5 within Italy, free from €30.",
+   "before_he": null,
+   "after_he": "5 אירו בתוך איטליה, חינם מ-30 אירו.",
+   "title": {
+    "en": "Jumanji Games",
+    "he": "Jumanji Games"
+   },
+   "url": "https://www.jumanjigames.it/page/shipping-policy",
+   "supplier": "jumanji",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "e8b8640c39c1472a",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "oupi",
+   "field": "credibility",
+   "before": null,
+   "after": "89",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/",
+   "supplier": "oupi",
+   "product": null,
+   "method": "calculation",
+   "evidence": null,
+   "importance": "high",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "cdc52ea071cb0318",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "oupi",
+   "field": "israel_rate",
+   "before": null,
+   "after": "EUR 42.00",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+   "supplier": "oupi",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "b252811ab5672cb2",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "oupi",
+   "field": "paypal",
+   "before": null,
+   "after": "yes",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/en/",
+   "supplier": "oupi",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "701d2603076c6ff9",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "oupi",
+   "field": "payments",
+   "before": null,
+   "after": "card, paypal",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/en/",
+   "supplier": "oupi",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "622cb4c8ebc104d5",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "oupi",
+   "field": "wholesale_account",
+   "before": null,
+   "after": "These terms cover private buyers only, not businesses.",
+   "before_he": null,
+   "after_he": "התנאים האלה חלים רק על קונים פרטיים, לא על עסקים.",
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+   "supplier": "oupi",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "4d6ba41a154d62bc",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "oupi",
+   "field": "preorder",
+   "before": null,
+   "after": "A pre-order is held only after full payment, in order of purchase. An item that cannot be supplied is refunded.",
+   "before_he": null,
+   "after_he": "הזמנה מוקדמת נשמרת רק אחרי תשלום מלא, לפי סדר הרכישה. פריט שלא ניתן לספק מוחזר.",
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+   "supplier": "oupi",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "4b9c7fbc3b87393a",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "supplier",
+   "ref": "oupi",
+   "field": "refund",
+   "before": null,
+   "after": "Returns are accepted within 30 days, and refunds are paid within 14 days.",
+   "before_he": null,
+   "after_he": "החזרות מתקבלות תוך 30 יום, וההחזר משולם תוך 14 יום.",
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+   "supplier": "oupi",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "3d350592aa11ca9c",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "gameology",
    "field": "credibility",
@@ -94,8 +439,8 @@
    "because": []
   },
   {
-   "id": "84430d2f6a921b01",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "31f136ab3a208798",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "gameology",
    "field": "contact",
@@ -117,8 +462,8 @@
    "because": []
   },
   {
-   "id": "d6d3f18c0328e3e5",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "3e954784c24c5657",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "gameology",
    "field": "cancellation",
@@ -140,31 +485,8 @@
    "because": []
   },
   {
-   "id": "54d9723048ef36e2",
-   "at": "2026-12-23T22:40:57.954657Z",
-   "record": "supplier",
-   "ref": "sc-collection",
-   "field": "payments",
-   "before": null,
-   "after": "apple_pay, card, google_pay",
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "SC Collection",
-    "he": "SC Collection"
-   },
-   "url": "https://www.sc-collection.sg/policies/refund-policy",
-   "supplier": "sc-collection",
-   "product": null,
-   "method": "research",
-   "evidence": "verified",
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "140ce4cb2c391100",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "672b0e3fd7ebbf92",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "sc-collection",
    "field": "deposit",
@@ -186,8 +508,8 @@
    "because": []
   },
   {
-   "id": "6b08a8614f04a7ae",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "49e7a459188f2d81",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "ktcg",
    "field": "risks",
@@ -209,8 +531,8 @@
    "because": []
   },
   {
-   "id": "3a33bed856e95621",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "40c212063e671c77",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "ktcg",
    "field": "refund",
@@ -232,8 +554,8 @@
    "because": []
   },
   {
-   "id": "c88687f9ba536921",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "161590055ead7014",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "game-academia",
    "field": "preorder",
@@ -255,100 +577,8 @@
    "because": []
   },
   {
-   "id": "71fa32b62690c29c",
-   "at": "2026-12-23T22:40:57.954657Z",
-   "record": "supplier",
-   "ref": "tcghobby",
-   "field": "risks",
-   "before": null,
-   "after": "one_sided_cancellation",
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "TCGHOBBY",
-    "he": "TCGHOBBY"
-   },
-   "url": "https://www.tcghobby.com/",
-   "supplier": "tcghobby",
-   "product": null,
-   "method": "research",
-   "evidence": null,
-   "importance": "medium",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "f1d5b8c7b399991a",
-   "at": "2026-12-23T22:40:57.954657Z",
-   "record": "supplier",
-   "ref": "tcghobby",
-   "field": "paypal",
-   "before": null,
-   "after": "yes",
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "TCGHOBBY",
-    "he": "TCGHOBBY"
-   },
-   "url": "https://www.tcghobby.com/policies/refund-policy",
-   "supplier": "tcghobby",
-   "product": null,
-   "method": "research",
-   "evidence": "verified",
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "a01a8b30d90a2a70",
-   "at": "2026-12-23T22:40:57.954657Z",
-   "record": "supplier",
-   "ref": "tcghobby",
-   "field": "payments",
-   "before": null,
-   "after": "apple_pay, card, google_pay, paypal",
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "TCGHOBBY",
-    "he": "TCGHOBBY"
-   },
-   "url": "https://www.tcghobby.com/policies/refund-policy",
-   "supplier": "tcghobby",
-   "product": null,
-   "method": "research",
-   "evidence": "verified",
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "8996790631c62d7d",
-   "at": "2026-12-23T22:40:57.954657Z",
-   "record": "supplier",
-   "ref": "tcghobby",
-   "field": "preorder",
-   "before": null,
-   "after": "Pre-orders and backorders are final sale and cannot be cancelled or refunded.",
-   "before_he": null,
-   "after_he": "הזמנות מוקדמות והזמנות מלאי עתידי הן סופיות, בלי ביטול ובלי החזר.",
-   "title": {
-    "en": "TCGHOBBY",
-    "he": "TCGHOBBY"
-   },
-   "url": "https://www.tcghobby.com/policies/refund-policy",
-   "supplier": "tcghobby",
-   "product": null,
-   "method": "research",
-   "evidence": "verified",
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "477505485227fa7f",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "b0fb6c669b1b045e",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "tcghobby",
    "field": "cancellation",
@@ -370,54 +600,8 @@
    "because": []
   },
   {
-   "id": "9b6b8368ee7218bf",
-   "at": "2026-12-23T22:40:57.954657Z",
-   "record": "supplier",
-   "ref": "tcg-corner",
-   "field": "refund",
-   "before": null,
-   "after": "Returns can be requested within 30 days of delivery. Refunds are paid within 10 business days.",
-   "before_he": null,
-   "after_he": "אפשר לבקש החזרה תוך 30 יום מהמסירה. ההחזר משולם תוך 10 ימי עסקים.",
-   "title": {
-    "en": "TCG Corner",
-    "he": "TCG Corner"
-   },
-   "url": "https://tcg-corner.com/policies/refund-policy",
-   "supplier": "tcg-corner",
-   "product": null,
-   "method": "research",
-   "evidence": "verified",
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "7a4df9ead540f00d",
-   "at": "2026-12-23T22:40:57.954657Z",
-   "record": "supplier",
-   "ref": "baruzcard",
-   "field": "paypal",
-   "before": null,
-   "after": "yes",
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "BaruZcard Tcg & Accessori",
-    "he": "BaruZcard Tcg & Accessori"
-   },
-   "url": "https://baruzcard.it/policies/refund-policy",
-   "supplier": "baruzcard",
-   "product": null,
-   "method": "research",
-   "evidence": "verified",
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "9ef4c1321e7e6efd",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "fb9b1b729cf00be4",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "baruzcard",
    "field": "deposit",
@@ -439,8 +623,8 @@
    "because": []
   },
   {
-   "id": "aa124f9d34155fae",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "0e6d04bc1f7bdc8a",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "new-realm-games",
    "field": "carriers",
@@ -462,31 +646,8 @@
    "because": []
   },
   {
-   "id": "b2d7a10a24e4bb90",
-   "at": "2026-12-23T22:40:57.954657Z",
-   "record": "supplier",
-   "ref": "new-realm-games",
-   "field": "shipping_cost",
-   "before": null,
-   "after": "International shipping is calculated at checkout.",
-   "before_he": null,
-   "after_he": "עלות המשלוח לחו\"ל מחושבת בקופה.",
-   "title": {
-    "en": "New Realm Games",
-    "he": "New Realm Games"
-   },
-   "url": "https://newrealmgames.com/policies/shipping-policy",
-   "supplier": "new-realm-games",
-   "product": null,
-   "method": "research",
-   "evidence": "verified",
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "146fc77ca9366027",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "f20c0bf4d4442bd1",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "masterpacks",
    "field": "added",
@@ -508,8 +669,8 @@
    "because": []
   },
   {
-   "id": "a4c9316a682c84b4",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "f0bf126bdda3c690",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "supplier",
    "ref": "stalozaidimai",
    "field": "added",
@@ -531,8 +692,8 @@
    "because": []
   },
   {
-   "id": "76ea09962b1d19b2",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "204ca21b5dc7bb9b",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "opportunity",
    "ref": "offer:gameology/nt-01-en/booster_box",
    "field": "tier",
@@ -556,8 +717,8 @@
    ]
   },
   {
-   "id": "6f48dbf43ad6f5dc",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "ea43e2ae764dcea7",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "opportunity",
    "ref": "offer:brints/nt-01-en/booster_case",
    "field": "added",
@@ -579,8 +740,8 @@
    "because": []
   },
   {
-   "id": "afbe9e3c8cff4282",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "ff51d7dfb9fbc39b",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/nt-01-en/booster_case",
    "field": "quantity",
@@ -602,8 +763,8 @@
    "because": []
   },
   {
-   "id": "34f2481465b67467",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "c04d1ceb848956ac",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "opportunity",
    "ref": "offer:brints/nt-01-en/booster_box",
    "field": "added",
@@ -625,8 +786,8 @@
    "because": []
   },
   {
-   "id": "c44d164d8cf2eea4",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "2972153687655e28",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/dp-01-en/double_pack",
    "field": "state",
@@ -648,8 +809,8 @@
    "because": []
   },
   {
-   "id": "78220d1292f9fcec",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "0055676cb62fb53e",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/st-01-en/starter_deck",
    "field": "state",
@@ -671,8 +832,31 @@
    "because": []
   },
   {
-   "id": "ca65014a9b8738e2",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "f02b697851e15207",
+   "at": "2026-12-23T22:44:56.774767Z",
+   "record": "product",
+   "ref": "nt-01-ja",
+   "field": "packaging",
+   "before": null,
+   "after": "booster_box=24 booster_pack, booster_case=12 booster_box",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NT-01 Booster Pack Enter: Naruto Uzumaki!",
+    "he": "NT-01 Booster Pack Enter: Naruto Uzumaki!"
+   },
+   "url": "https://www.naruto-cardgame.com/jp/products/boosters/nt01.php",
+   "supplier": null,
+   "product": "nt-01-ja",
+   "method": "research",
+   "evidence": null,
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "0eb58b39db83f8a0",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "event",
    "ref": "tcg-factory-deadline",
    "field": "added",
@@ -694,8 +878,8 @@
    "because": []
   },
   {
-   "id": "b5bd51fdd36945c3",
-   "at": "2026-12-23T22:40:57.954657Z",
+   "id": "8fc3486b31a6bc55",
+   "at": "2026-12-23T22:44:56.774767Z",
    "record": "event",
    "ref": "brints-deadline",
    "field": "added",
@@ -709,75 +893,6 @@
    },
    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
    "supplier": null,
-   "product": null,
-   "method": "research",
-   "evidence": null,
-   "importance": "medium",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "2259fc5ddc9d5297",
-   "at": "2026-12-23T21:45:49.514205Z",
-   "record": "supplier",
-   "ref": "gameology",
-   "field": "credibility",
-   "before": "74",
-   "after": null,
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "Gameology",
-    "he": "Gameology"
-   },
-   "url": "https://www.gameology.com.au/",
-   "supplier": "gameology",
-   "product": null,
-   "method": "calculation",
-   "evidence": null,
-   "importance": "medium",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "c99faf1dc1c64d69",
-   "at": "2026-12-23T21:45:49.514205Z",
-   "record": "supplier",
-   "ref": "new-realm-games",
-   "field": "carriers",
-   "before": "Canada Post",
-   "after": null,
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "New Realm Games",
-    "he": "New Realm Games"
-   },
-   "url": "https://newrealmgames.com/meta.json",
-   "supplier": "new-realm-games",
-   "product": null,
-   "method": "research",
-   "evidence": "verified",
-   "importance": "medium",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "f4d81c91842a1ea1",
-   "at": "2026-12-23T21:45:49.514205Z",
-   "record": "supplier",
-   "ref": "new-realm-games",
-   "field": "shipping_cost",
-   "before": "International shipping is calculated at checkout.",
-   "after": null,
-   "before_he": "עלות המשלוח לחו\"ל מחושבת בקופה.",
-   "after_he": null,
-   "title": {
-    "en": "New Realm Games",
-    "he": "New Realm Games"
-   },
-   "url": "https://newrealmgames.com/",
-   "supplier": "new-realm-games",
    "product": null,
    "method": "research",
    "evidence": null,
@@ -970,52 +1085,6 @@
    "method": "research",
    "evidence": null,
    "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "04eabef401c38899",
-   "at": "2026-12-23T21:06:37.521420Z",
-   "record": "supplier",
-   "ref": "mypops-ca",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "international_unconfirmed",
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "MyPops",
-    "he": "MyPops"
-   },
-   "url": "https://www.mypops.ca/",
-   "supplier": "mypops-ca",
-   "product": null,
-   "method": "research",
-   "evidence": null,
-   "importance": "medium",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "a51e123f01483462",
-   "at": "2026-12-23T21:06:37.521420Z",
-   "record": "supplier",
-   "ref": "new-realm-games",
-   "field": "israel",
-   "before": "not_investigated",
-   "after": "confirmed",
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "New Realm Games",
-    "he": "New Realm Games"
-   },
-   "url": "https://newrealmgames.com/",
-   "supplier": "new-realm-games",
-   "product": null,
-   "method": "research",
-   "evidence": null,
-   "importance": "medium",
    "price": null,
    "because": []
   }

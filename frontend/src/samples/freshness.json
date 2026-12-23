@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-23T22:40:57.954657Z",
+ "generated_at": "2026-12-23T22:44:56.774767Z",
  "records": [
   {
    "record": "opportunity",
@@ -33,7 +33,7 @@
    "discovered_at": "2026-12-23T02:54:00Z",
    "attempted_at": "2026-12-23T02:54:00Z",
    "verified_at": "2026-12-23T02:54:00Z",
-   "changed_at": "2026-12-23T22:40:57.954657Z",
+   "changed_at": "2026-12-23T22:44:56.774767Z",
    "next_check_at": "2026-12-24T02:54:00Z",
    "failures": 0,
    "status": "expiring",
@@ -72,7 +72,7 @@
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T22:40:57.954657Z",
+   "next_check_at": "2026-12-23T22:44:56.774767Z",
    "failures": 0,
    "status": "stale",
    "reason": null,
@@ -91,7 +91,7 @@
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T22:40:57.954657Z",
+   "next_check_at": "2026-12-23T22:44:56.774767Z",
    "failures": 0,
    "status": "stale",
    "reason": null,
@@ -129,7 +129,7 @@
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T22:40:57.954657Z",
+   "next_check_at": "2026-12-23T22:44:56.774767Z",
    "failures": 0,
    "status": "stale",
    "reason": null,
@@ -175,6 +175,25 @@
   },
   {
    "record": "supplier",
+   "ref": "nosolomerch",
+   "topic": "payments",
+   "title": {
+    "en": "NoSoloMerch",
+    "he": "NoSoloMerch"
+   },
+   "url": "https://nosolomerch.com/",
+   "discovered_at": "2026-12-23T17:43:00Z",
+   "attempted_at": "2026-12-23T22:26:00Z",
+   "verified_at": "2026-12-23T22:26:00Z",
+   "changed_at": "2026-12-23T22:44:56.774767Z",
+   "next_check_at": "2026-12-30T22:26:00Z",
+   "failures": 0,
+   "status": "fresh",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "supplier",
    "ref": "kritik",
    "topic": "reviews",
    "title": {
@@ -186,28 +205,9 @@
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T22:40:57.954657Z",
+   "next_check_at": "2026-12-23T22:44:56.774767Z",
    "failures": 0,
    "status": "stale",
-   "reason": null,
-   "by": "research"
-  },
-  {
-   "record": "supplier",
-   "ref": "universe-tcg",
-   "topic": "payments",
-   "title": {
-    "en": "Universe TCG",
-    "he": "Universe TCG"
-   },
-   "url": "https://www.universetcg.com/",
-   "discovered_at": "2026-12-22T19:41:00Z",
-   "attempted_at": "2026-12-22T19:41:00Z",
-   "verified_at": "2026-12-22T19:41:00Z",
-   "changed_at": "2026-12-23T21:45:49.514205Z",
-   "next_check_at": "2026-12-29T19:41:00Z",
-   "failures": 0,
-   "status": "fresh",
    "reason": null,
    "by": "research"
   },
@@ -330,43 +330,43 @@
   "date": "2026-12-24",
   "topics": {
    "listing": {
-    "total": 77,
-    "checked": 0,
-    "verified": 0,
+    "total": 87,
+    "checked": 10,
+    "verified": 10,
     "failed": 0,
     "pending": 6,
     "manual": 0
    },
    "shipping": {
-    "total": 112,
-    "checked": 0,
-    "verified": 0,
+    "total": 124,
+    "checked": 16,
+    "verified": 16,
     "failed": 0,
-    "pending": 32,
+    "pending": 27,
     "manual": 0
    },
    "payments": {
-    "total": 112,
-    "checked": 0,
-    "verified": 0,
+    "total": 124,
+    "checked": 10,
+    "verified": 10,
     "failed": 0,
-    "pending": 55,
+    "pending": 57,
     "manual": 0
    },
    "reviews": {
-    "total": 112,
-    "checked": 0,
-    "verified": 0,
+    "total": 124,
+    "checked": 19,
+    "verified": 19,
     "failed": 0,
-    "pending": 20,
+    "pending": 15,
     "manual": 0
    },
    "contact": {
-    "total": 112,
-    "checked": 0,
-    "verified": 0,
+    "total": 124,
+    "checked": 10,
+    "verified": 10,
     "failed": 0,
-    "pending": 42,
+    "pending": 43,
     "manual": 0
    },
    "product": {

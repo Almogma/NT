@@ -2,7 +2,7 @@
  "version": 1,
  "week": "2026-W52",
  "since": "2026-12-16T21:44:49.514205Z",
- "generated_at": "2026-12-23T22:40:58.026123Z",
+ "generated_at": "2026-12-23T22:44:56.883270Z",
  "runs": {
   "monitor": 6,
   "research": 1,
@@ -16,13 +16,17 @@
    "measured": 0
   },
   "ja": {
-   "listings": 4,
-   "orderable": 2,
+   "listings": 14,
+   "orderable": 11,
    "average_premium": 120.7,
    "measured": 1
   }
  },
  "countries": [
+  [
+   "HK",
+   10
+  ],
   [
    "SG",
    8
@@ -37,10 +41,6 @@
   ],
   [
    "CA",
-   1
-  ],
-  [
-   "HK",
    1
   ],
   [
@@ -283,6 +283,150 @@
   },
   {
    "title": {
+    "en": "Up Next",
+    "he": "Up Next"
+   },
+   "url": "https://zh.up-next.com.hk/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "up-next-hk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "ACardTCG",
+    "he": "ACardTCG"
+   },
+   "url": "https://www.acardtcg.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "acardtcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "PochaCards",
+    "he": "PochaCards"
+   },
+   "url": "https://www.pochacards.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "pochacards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dream Trading Card",
+    "he": "Dream Trading Card"
+   },
+   "url": "https://dreamtradingcard.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "dream-trading-card",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Shumiya",
+    "he": "Shumiya"
+   },
+   "url": "https://shumiya.com.hk/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "shumiya",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "General Card Shop",
+    "he": "General Card Shop"
+   },
+   "url": "https://www.generalcardshop.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "general-card-shop-hk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Battle City",
+    "he": "Battle City"
+   },
+   "url": "https://www.battlecity.com.tw/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "battle-city-tw",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Cherry Collectables",
+    "he": "Cherry Collectables"
+   },
+   "url": "https://www.cherrycollectables.com.au/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "cherry-collectables",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Ozzie Collectables",
+    "he": "Ozzie Collectables"
+   },
+   "url": "https://www.ozziecollectables.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "ozzie-collectables",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Hype Vault",
+    "he": "Hype Vault"
+   },
+   "url": "https://hypevault.co/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "hypevault",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Heavyarm",
+    "he": "Heavyarm"
+   },
+   "url": "https://heavyarm-asia.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "heavyarm-asia",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kitadex",
+    "he": "Kitadex"
+   },
+   "url": "https://kitadex.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kitadex-id",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
     "en": "The Card Vault",
     "he": "The Card Vault"
    },
@@ -499,6 +643,25 @@
   }
  ],
  "credibility": [
+  {
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "oupi",
+   "product": null,
+   "opportunity": null
+  },
   {
    "title": {
     "en": "Gameology",

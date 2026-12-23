@@ -14,11 +14,13 @@ function hot(...tiers: string[]): File {
   }));
   return file;
 }
+const runs = agentFiles["runs.json"] as { runs: Record<string, unknown>[] };
+const planned = { ...runs, runs: [{ ...runs.runs[0], agent: "monitor", trigger: "schedule", status: "ok", started_at: "2026-12-24T08:49:00Z", finished_at: "2026-12-24T08:50:00Z" }] };
 const zone = "#main .hot-zone";
 
 test("with nothing hot, the home page says so and shows what holds offers back", async ({ page }) => {
   await cloud(page);
-  await agents(page);
+  await agents(page, { "runs.json": planned });
   await page.goto("#/command");
   await expect(page.locator(zone)).toContainText("No verified hot opportunities currently match your preferences.");
   await expect(page.locator(zone)).toContainText("Monitoring remains active.");
@@ -27,9 +29,17 @@ test("with nothing hot, the home page says so and shows what holds offers back",
   await expect(page.locator(`${zone} .near li`)).toHaveCount(3);
 });
 
+test("a check started by hand does not make the monitoring active", async ({ page }) => {
+  await cloud(page);
+  await agents(page, { "runs.json": { ...planned, runs: [{ ...planned.runs[0], trigger: "manual" }] } });
+  await page.goto("#/command");
+  await expect(page.locator(zone)).toContainText("started by hand");
+  await expect(page.locator(zone)).not.toContainText("Monitoring remains active");
+});
+
 test("monitoring that stopped is never called active", async ({ page }) => {
   await cloud(page, { ran_at: "2026-12-22T08:50:00Z" });
-  await agents(page);
+  await agents(page, { "runs.json": planned });
   await page.goto("#/command");
   await expect(page.locator(zone)).toBeVisible();
   await expect(page.locator(zone)).not.toContainText("Monitoring remains active");
