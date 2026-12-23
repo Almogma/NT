@@ -55,6 +55,7 @@ class Reference:
     region: Region
     calculated: bool
     tax_included: bool | None
+    url: str | None = None
 
 
 def reference(
@@ -82,6 +83,28 @@ def reference(
     return None
 
 
+def official_price(
+    data: Dataset, product: str, unit: str | None, country: str | None, at: datetime | None = None
+) -> Reference | None:
+    """The official price a listing is measured against."""
+    item = next((p for p in data.products if p.id == product), None)
+    if item is None or not unit:
+        return None
+    home: Region = "japan" if item.language == "ja" else "global"
+    # A Japanese edition has one official price wherever it is sold: Japan's.
+    first = home if item.language == "ja" or not country else region_of(country)
+    records = data.msrp if at is None else records_at(data.msrp, at)
+    order: list[Region] = [first, *(r for r in ("global", "asia", "japan") if r != first)]
+    return next((f for r in order if (f := reference(records, item, unit, r))), None)
+
+
+def estimated_price(
+    data: Dataset, product: str, unit: str | None, country: str | None
+) -> Reference | None:
+    """The owner's reference for a unit that has no official price yet. None: there is none."""
+    return None
+
+
 def premium(
     data: Dataset,
     product: str,
@@ -99,16 +122,8 @@ def premium(
     `rates` holds units of each currency for one shekel. A deposit is not a price.
     `at` measures against the official price in force at that time instead of the current one.
     """
-    item = next((p for p in data.products if p.id == product), None)
-    if item is None or not unit or not price_minor or not currency:
-        return None
-    home: Region = "japan" if item.language == "ja" else "global"
-    # A Japanese edition has one official price wherever it is sold: Japan's.
-    first = home if item.language == "ja" or not country else region_of(country)
-    records = data.msrp if at is None else records_at(data.msrp, at)
-    order: list[Region] = [first, *(r for r in ("global", "asia", "japan") if r != first)]
-    found = next((f for r in order if (f := reference(records, item, unit, r))), None)
-    if found is None:
+    found = official_price(data, product, unit, country, at)
+    if found is None or not price_minor or not currency:
         return None
     amount = found.price.amount
     if tax_included is False and found.tax_included and found.region == "japan":

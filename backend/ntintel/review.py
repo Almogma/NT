@@ -2,30 +2,53 @@
 
 import time
 from datetime import UTC, date, datetime, timedelta
+from urllib.parse import quote
 
 from ntintel import alerts, daily, freshness, history, trust
 from ntintel import runs as run_log
-from ntintel.agent import ZONE, AgentSettings, Factor
-from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, Pass, _hebrew
+from ntintel.agent import ZONE, AgentSettings
+from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, Pass, Told, _hebrew
 from ntintel.connectors import OPEN
 from ntintel.items import Text, listing_title, money
 from ntintel.msrp import merge_readings
-from ntintel.opportunities import Opportunities, Opportunity, Ranking, Rating, reasons
+from ntintel.opportunities import HOT, Opportunities, Opportunity, Ranking, Rating
 
-WHY: dict[Factor, Text] = {
-    "premium": Text(en="price near or below official", he="מחיר קרוב למחיר הרשמי או מתחתיו"),
-    "market": Text(en="cheaper than other sellers", he="זול ממוכרים אחרים"),
-    "credibility": Text(en="credible seller", he="מוכר אמין"),
-    "evidence": Text(en="well evidenced", he="ראיות טובות"),
-    "sealed_case": Text(en="sealed case", he="קרטון סגור"),
-    "quantity": Text(en="large quantity", he="כמות גדולה"),
-    "allocation": Text(en="in stock", he="במלאי"),
-    "israel": Text(en="ships to Israel", he="משלוח לישראל"),
-    "international": Text(en="ships abroad", he="משלוח בינלאומי"),
-    "forwarder": Text(en="reachable by a forwarder", he="אפשר דרך חברת שילוח"),
-    "paypal": Text(en="accepts PayPal", he="מקבל PayPal"),
-    "deadline": Text(en="closes soon", he="נסגר בקרוב"),
-    "landed": Text(en="low cost to Israel", he="עלות נמוכה עד ישראל"),
+T = Text
+TIERS = {
+    "super_hot": T(en="Super hot", he="חמה במיוחד"),
+    "hot": T(en="Hot", he="חמה"),
+    "hot_forwarding": T(en="Hot through a US warehouse", he="חמה דרך מחסן בארה״ב"),
+}
+WHY = {
+    "below_msrp": T(en="{n}% below the official price", he="{n}% מתחת למחיר הרשמי"),
+    "at_msrp": T(en="at the official price", he="במחיר הרשמי"),
+    "near_msrp": T(en="only {n}% above the official price", he="רק {n}% מעל המחיר הרשמי"),
+    "below_estimate": T(en="{n}% below our estimated price", he="{n}% מתחת למחיר המשוער"),
+    "at_estimate": T(en="at our estimated price", he="במחיר המשוער"),
+    "near_estimate": T(en="{n}% above our estimated price", he="{n}% מעל המחיר המשוער"),
+    "price_drop": T(en="the price fell by {n}%", he="המחיר ירד ב-{n}%"),
+    "good_reviews": T(en="rated {n} of 5 by buyers", he="דירוג {n} מתוך 5 אצל קונים"),
+    "sealed_case": T(en="sealed case", he="קרטון סגור"),
+    "in_stock": T(en="in stock", he="במלאי"),
+    "paypal": T(en="accepts PayPal", he="מקבל PayPal"),
+}
+LOST = {
+    "not_orderable": T(en="orders are closed", he="ההזמנות נסגרו"),
+    "deadline": T(en="the deadline passed", he="המועד האחרון עבר"),
+    "not_attractive": T(en="the price rose", he="המחיר עלה"),
+    "no_price": T(en="the price is no longer shown", he="המחיר כבר לא מוצג"),
+    "no_msrp": T(en="there is no reference price", he="אין מחיר ייחוס"),
+    "stale": T(en="it was not verified lately", he="לא אומתה לאחרונה"),
+    "not_recent": T(en="it was not verified lately", he="לא אומתה לאחרונה"),
+    "state_unknown": T(en="the stock is unclear", he="המלאי לא ברור"),
+    "israel_no": T(en="no shipping to Israel", he="אין משלוח לישראל"),
+    "israel_unconfirmed": T(
+        en="shipping to Israel is no longer confirmed", he="המשלוח לישראל כבר לא מאושר"
+    ),
+    "supplier_low": T(en="the seller's credibility fell", he="אמינות המוכר ירדה"),
+    "supplier_high_risk": T(en="a serious risk was found", he="נמצא סיכון חמור"),
+    "weak_reviews": T(en="the buyers' rating fell", he="דירוג הקונים ירד"),
+    "score": T(en="its score fell", he="הציון ירד"),
 }
 FIELDS = {
     "credibility": Text(en="credibility score", he="ציון האמינות"),
@@ -45,7 +68,7 @@ FIELDS = {
 SHORT = 40  # a longer value is a sentence, and the message then says only that it changed
 SOON = timedelta(days=3)
 QUIET = timedelta(days=14)
-FASTER, SLOWER = 1 / 3, 2.0
+HOTTEST, FASTER, SLOWER = 0.0, 1 / 3, 2.0  # 0: as often as is polite
 
 
 def review(
@@ -198,8 +221,14 @@ class Review:
         was, items = history.opportunities(earlier), history.opportunities(ranked)
         for item in ranked.items:
             old = was.get(item.id)
-            if item.tier == "hot" and (old is None or old.tier != "hot"):
-                self._add_opportunity(item)
+            before = old.tier if old else None
+            if item.tier in HOT:
+                better = before not in HOT or HOT.index(item.tier) < HOT.index(before)
+                if better and self._may_tell(item):
+                    self._add_opportunity(item)
+            elif before in HOT:
+                self._add_lost(item)
+        self._describe_news(ranked)
         # What the monitoring read itself is already news, and so are new records.
         news = [
             c
@@ -251,6 +280,7 @@ class Review:
                 "currency": item.currency,
                 "premium": item.premium,
                 "due": item.deadline,
+                **_ranked(item),
             }
         key = f"change:{change.id}"
         if item and change.field in ("state", "price") and (kind := _listing_kind(change)):
@@ -273,23 +303,55 @@ class Review:
             return
         self.pass_._add(key, kind="record_changed", title=change_title(change), **about)
 
+    def _may_tell(self, item: Opportunity) -> bool:
+        """Not twice within the cooldown, unless the offer became better than what was told."""
+        last = self.state.told.get(item.id)
+        wait = timedelta(hours=self.settings.alerts.cooldown_hours)
+        if last and self.now - last.at < wait and HOT.index(item.tier) >= HOT.index(last.tier):
+            return False
+        self.state.told[item.id] = Told(tier=item.tier, at=self.now)
+        return True
+
     def _add_opportunity(self, item: Opportunity) -> None:
+        name, tier = history.label(item, self.data), TIERS[item.tier]
+        self._add_about(
+            item,
+            kind="opportunity",
+            priority=1,
+            title=Text(
+                en=f"{tier.en}, {item.score} of 100: {name.en}",
+                he=f"{tier.he}, {item.score} מתוך 100: {name.he}",
+            ),
+            details=Text(
+                en="\n".join(self._lines(item, "en")), he="\n".join(self._lines(item, "he"))
+            ),
+        )
+
+    def _add_lost(self, item: Opportunity) -> None:
+        """Only for an offer the owner was told about, and why it is hot no longer."""
+        if self.state.told.get(item.id) is None:
+            return
         name = history.label(item, self.data)
-        strong = [WHY[factor] for factor in reasons(item)[:4]]
+        because = item.tier_changed.because if item.tier_changed else []
+        words = [LOST[b] for b in because if b in LOST] or [LOST["score"]]
+        self._add_about(
+            item,
+            kind="opportunity_lost",
+            priority=2,
+            title=Text(
+                en=f"No longer hot: {name.en}: {', '.join(w.en for w in words)}",
+                he=f"כבר לא חמה: {name.he}: {', '.join(w.he for w in words)}",
+            ),
+        )
+
+    def _add_about(self, item: Opportunity, **fields) -> None:
         supplier = self.pass_.suppliers.get(item.supplier or "")
         self.pass_._add(
-            f"opportunity:{item.id}",
-            kind="opportunity",
-            title=Text(
-                en=f"Strong opportunity, {item.score} of 100: {name.en}"
-                f" ({', '.join(w.en for w in strong)})",
-                he=f"הזדמנות חזקה, {item.score} מתוך 100: {name.he}"
-                f" ({', '.join(w.he for w in strong)})",
-            ),
-            url=item.url,
+            f"{fields['kind']}:{item.id}",
+            **fields,
+            url=f"{alerts.SITE}#/opportunities?id={quote(item.id, safe='')}",
             source="dataset",
             status=item.status,
-            priority=1,
             product=item.product,
             supplier=item.supplier,
             unit=item.unit,
@@ -301,7 +363,55 @@ class Review:
             premium=item.premium,
             due=item.deadline,
             wholesale=bool(supplier and supplier.wholesale),
+            **_ranked(item),
         )
+
+    def _lines(self, item: Opportunity, language: str) -> list[str]:
+        """What a message about a hot offer says below its title."""
+
+        def words(en: str, he: str) -> str:
+            return en if language == "en" else he
+
+        lines = [words("English edition", "מהדורה אנגלית")]
+        if item.language == "ja":
+            lines = [words("Japanese edition", "מהדורה יפנית")]
+        if price := money(item.price_minor, item.currency):
+            lines.append(words(f"Price: {price}", f"מחיר: {price}"))
+        why = [
+            getattr(WHY[r.id], language).format(n=f"{r.value:g}" if r.value is not None else "")
+            for r in item.reasons
+            if r.id in WHY and not isinstance(r.value, str)
+        ]
+        if why:
+            lines.append(words("Why: ", "למה: ") + ", ".join(why))
+        if item.credibility is not None:
+            lines.append(
+                words(
+                    f"Seller credibility: {item.credibility} of 100",
+                    f"אמינות המוכר: {item.credibility} מתוך 100",
+                )
+            )
+        lines.append(
+            words("Ships to Israel: confirmed", "משלוח לישראל: מאושר")
+            if item.route == "direct"
+            else words("Only through a US warehouse", "רק דרך מחסן בארה״ב")
+        )
+        if any(w.id == "shipping_cost_unknown" for w in item.limits):
+            lines.append(words("Shipping cost: not known", "עלות המשלוח: לא ידועה"))
+        if item.deadline:
+            day = f"{item.deadline:%d.%m.%Y}"
+            lines.append(words(f"Order by {day}", f"להזמין עד {day}"))
+        return lines
+
+    def _describe_news(self, ranked: Opportunities) -> None:
+        """Add what the ranking knows to news the pages themselves gave, so that rules about the
+        seller hold for them too."""
+        known = {(o.supplier, o.product, o.unit): o for o in ranked.items if o.supplier}
+        for news in self.pass_.found:
+            item = known.get((news.supplier, news.product, news.unit))
+            if item and news.tier is None:
+                for name, value in _ranked(item).items():
+                    setattr(news, name, value)
 
     def _miss_research(self) -> None:
         """Say once a day that the daily research did not run. It cannot say so itself."""
@@ -361,7 +471,9 @@ class Review:
             key = (watch.offer.supplier, watch.offer.product, watch.offer.unit)
             item = items[f"offer:{'/'.join(key)}"]
             left = (item.deadline or date.max) - today
-            if item.tier in ("hot", "good") or timedelta() <= left <= SOON:
+            if item.tier in HOT:
+                pace[watch.id] = HOTTEST
+            elif item.tier == "interesting" or timedelta() <= left <= SOON:
                 pace[watch.id] = FASTER
             elif key in points and self.now - points[key] > QUIET:
                 pace[watch.id] = SLOWER
@@ -509,6 +621,19 @@ class Review:
                 for w in failed
             ],
         )
+
+
+def _ranked(item: Opportunity) -> dict:
+    return {
+        "tier": item.tier,
+        "score": item.score,
+        "credibility": item.credibility,
+        "reviews": item.reviews.count if item.reviews else None,
+        "rating": item.reviews.rating if item.reviews else None,
+        "ships_to_israel": item.ships_to_israel,
+        "paypal": item.paypal,
+        "quantity": item.quantity,
+    }
 
 
 def _listing_kind(change: history.Change) -> str | None:

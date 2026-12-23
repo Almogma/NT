@@ -37,7 +37,7 @@ from ntintel.connectors import (
     read_product_links,
     read_site_links,
 )
-from ntintel.credibility import credibility
+from ntintel.credibility import RULES, credibility, open_risks
 from ntintel.dataset import (
     DATA_DIR,
     Dataset,
@@ -73,6 +73,7 @@ KNOWN_LINES = 3000
 PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
 FASTEST = {"official_site": 30, "retailer": 60}  # minutes between two readings of one page
+HOT_EVERY = 30  # minutes, for the one page of a hot offer
 READ_WHOLE = timedelta(hours=24)
 PROBLEM_AFTER = 5  # failures in a row
 DEADLINE_DAYS = (14, 3, 1, 0)
@@ -175,6 +176,11 @@ class Seen(Model):
     posts: list[str] | None = None  # None in files from before posts were followed
 
 
+class Told(Model):
+    tier: str
+    at: AwareDatetime
+
+
 class State(Model):
     version: Literal[1] = 1
     sources: dict[str, SourceState] = {}
@@ -183,6 +189,7 @@ class State(Model):
     pending: dict[str, list[str]] = {}
     facts: Facts | None = None  # as the last pass knew them; None before they were followed
     pace: dict[str, float] = {}  # by watch: how much longer or shorter than usual it waits
+    told: dict[str, Told] = {}  # by opportunity: the last message about it
     etags: dict[str, str] = {}  # by address, so that an unchanged page is not sent again
     rates: dict[str, float] = {}  # the last ones received, for when the service is down
     research_missed: date | None = None  # the last day its absence was reported
@@ -296,6 +303,8 @@ class Pass:
     def minutes(self, watch: Watch) -> int:
         """How often a page is read: its own pace, but never faster than is polite."""
         least = FASTEST[watch.kind]
+        if self._pace(watch) == 0:  # a hot offer
+            return min(HOT_EVERY, watch.every_minutes)
         return max(min(least, watch.every_minutes), int(watch.every_minutes * self._pace(watch)))
 
     def _pace(self, watch: Watch) -> float:
@@ -1038,8 +1047,20 @@ def notify(
 
 
 def credibility_ratings(data: Dataset, now: datetime) -> dict[str, Rating]:
-    found = {s.id: credibility(data, s.id, now) for s in data.suppliers}
-    return {name: Rating(each.score, each.band) for name, each in found.items()}
+    records = {c.supplier: c for c in data.credibility}
+    ratings = {}
+    for supplier in data.suppliers:
+        found = credibility(data, supplier.id, now)
+        risks = open_risks(supplier, records.get(supplier.id))
+        severe = [str(r.url) for r in risks if r.severity >= RULES["severe_from"]]
+        ratings[supplier.id] = Rating(
+            found.score,
+            found.band,
+            identity=found.categories["identity"].value,
+            severe=severe[0] if severe else None,
+            researched=found.checked,
+        )
+    return ratings
 
 
 def _rates_once(client: httpx.Client):

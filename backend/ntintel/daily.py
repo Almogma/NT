@@ -19,7 +19,7 @@ from ntintel.dataset import Dataset, Topic
 from ntintel.freshness import Count, Freshness
 from ntintel.history import POLICIES, SHIPPING, Change, Changes, Importance, PriceChange, label
 from ntintel.items import Item, Text, days_left, money
-from ntintel.opportunities import Current, Opportunities, Opportunity
+from ntintel.opportunities import HOT, Current, Opportunities, Opportunity
 from ntintel.trust import Trust
 
 KEEP_REPORTS = 365
@@ -291,7 +291,7 @@ def build_report(
             sections["deadlines"].append(
                 _item(item, Text(en=f"{name.en}: {when.en}", he=f"{name.he}: {when.he}"))
             )
-    best = [o for o in ranked.items if o.tier in ("hot", "good")][:TOP]
+    best = [o for o in ranked.items if o.tier in (*HOT, "interesting")][:TOP]
     sections["top"] = [_item(o, _with_price(label(o, data), o)) for o in best]
 
     for run in runs.runs:

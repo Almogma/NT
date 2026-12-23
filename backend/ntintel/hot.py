@@ -1,0 +1,371 @@
+"""What makes an offer hot: the checks it must pass, what it is compared with, and why.
+
+A score alone never makes an offer hot. Every check has to pass first, and each says plainly
+whether it passed, failed, or could not be settled. Missing evidence is not held against anyone's
+name, but it keeps an offer from being called hot. No network and no database here.
+"""
+
+from collections.abc import Iterable
+from datetime import datetime, timedelta
+from typing import TYPE_CHECKING, Literal
+
+from pydantic import AwareDatetime, BaseModel, ConfigDict
+
+from ntintel.connectors import OPEN
+from ntintel.dataset import Credibility, Supplier
+from ntintel.msrp import AT
+
+if TYPE_CHECKING:
+    from ntintel.agent import Thresholds
+    from ntintel.opportunities import Opportunity, Rating
+
+CheckId = Literal[
+    "supplier",  # who runs the shop
+    "credibility",
+    "reviews",
+    "listing",
+    "availability",
+    "price",
+    "msrp",
+    "attractive",
+    "israel",
+    "risk",
+    "recent",
+]
+Route = Literal["direct", "us_forwarding", "none", "unknown"]
+SHIPPING_PROOF = timedelta(days=30)  # an older look at the shipping page proves nothing today
+PRICE_NEWS = timedelta(days=7)
+MANY = 6  # boxes; from here a quantity is worth a word
+WAREHOUSE = "US"  # where the owner's forwarding warehouse is
+
+# Any of these sends an offer to "needs verification", whatever its price or score.
+VERIFY_GATES = {
+    "supplier_unknown",
+    "supplier_unrated",
+    "supplier_low",
+    "supplier_high_risk",
+    "stale",
+    "state_unknown",
+    "listing_unconfirmed",
+}
+
+
+class Model(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+
+class Check(Model):
+    id: CheckId
+    passed: bool | None  # None: not known
+    url: str | None = None
+    at: AwareDatetime | None = None
+
+
+class Said(Model):
+    """A reason or a limitation, for the site to put into words."""
+
+    id: str
+    value: float | str | None = None
+    url: str | None = None
+
+
+class Official(Model):
+    minor: int
+    currency: str
+    # calculated: from the official price of another unit. estimate: not Bandai's price at all, but
+    # the reference the owner chose for as long as there is none.
+    kind: Literal["official", "calculated", "estimate"]
+    url: str | None
+
+
+class Previous(Model):
+    minor: int
+    at: AwareDatetime  # when the change was noticed
+    percent: float
+
+
+class Comparable(Model):
+    """Open offers of other sellers that are credible enough."""
+
+    count: int
+    lowest_ils: float
+    median_ils: float
+    gap: float  # percent from the median
+
+
+class Landed(Model):
+    """What is known of the cost at the door in Israel."""
+
+    goods_ils: float
+    shipping_ils: float | None
+    unknown: list[Literal["shipping", "payment_fee", "taxes"]]
+
+
+class Prices(Model):
+    msrp: Official | None = None
+    estimate: Official | None = None  # only where there is no official price
+    estimate_premium: float | None = None  # percent above the estimate
+    multiplier: float | None = None
+    previous: Previous | None = None
+    lowest_minor: int | None = None  # that was seen so far, in the same currency
+    comparable: Comparable | None = None
+    landed: Landed | None = None
+
+
+class Reviews(Model):
+    rating: float  # out of 5
+    count: int
+    url: str  # the page with the most reviews
+    at: AwareDatetime
+
+
+class TierChange(Model):
+    at: AwareDatetime
+    before: str
+    after: str
+    because: list[str]  # gates, or "score"
+
+
+def premium_of(item: "Opportunity") -> float | None:
+    """Percent above the official price, or above the estimate where there is none."""
+    return item.premium if item.prices.msrp else item.prices.estimate_premium
+
+
+def read_reviews(record: Credibility | None) -> Reviews | None:
+    """All review pages as one, each weighing as much as it has reviews."""
+    if record is None or not record.reviews:
+        return None
+    count = sum(r.count for r in record.reviews)
+    rating = sum(r.rating / r.scale * 5 * r.count for r in record.reviews) / count
+    main = max(record.reviews, key=lambda r: r.count)
+    return Reviews(rating=round(rating, 2), count=count, url=str(main.url), at=main.checked_at)
+
+
+def route(item: "Opportunity") -> Route:
+    if item.ships_to_israel == "confirmed":
+        return "direct"
+    if item.country == WAREHOUSE and item.supplier:
+        return "us_forwarding"
+    return "none" if item.ships_to_israel == "no" else "unknown"
+
+
+def run_checks(
+    item: "Opportunity",
+    supplier: Supplier | None,
+    rating: "Rating | None",
+    limits: "Thresholds",
+    now: datetime,
+) -> tuple[list[Check], list[str]]:
+    """Every check, and the names of what stands in the way."""
+    checks: list[Check] = []
+    gates: list[str] = []
+
+    def check(
+        name: CheckId,
+        passed: bool | None,
+        gate: str,
+        url: object = None,
+        at: datetime | None = None,
+    ) -> None:
+        checks.append(Check(id=name, passed=passed, url=str(url) if url else None, at=at))
+        if not passed:
+            gates.append(gate)
+
+    identity = rating.identity if rating else None
+    if supplier is None:
+        check("supplier", None, "supplier_unknown")
+    else:
+        # A little evidence is still too little, which is not the same as evidence against.
+        known = None if identity is None or 0 < identity < 0.6 else identity >= 0.6
+        check("supplier", known, "identity_unverified", supplier.website)
+    score = item.credibility
+    if supplier is None:
+        checks.append(Check(id="credibility", passed=None))
+    else:
+        enough = None if score is None else score >= limits.min_credibility
+        check("credibility", enough, "supplier_unrated" if score is None else "supplier_low")
+
+    seen = item.reviews
+    if seen is None:
+        check("reviews", None, "no_reviews")
+    elif seen.count < limits.min_reviews:
+        check("reviews", None, "few_reviews", seen.url, seen.at)
+    else:
+        good = seen.rating >= limits.min_rating
+        check("reviews", good, "weak_reviews", seen.url, seen.at)
+
+    # A listing in the shop itself exists. A post is hearsay until something else confirms it.
+    exists = True if item.origin == "offer" or item.status != "unverified" else None
+    check("listing", exists, "listing_unconfirmed", item.url, item.verified_at)
+    if item.state == "unknown":
+        check("availability", None, "state_unknown", item.url, item.verified_at)
+    else:
+        check("availability", item.state in OPEN, "not_orderable", item.url, item.verified_at)
+    check("price", True if item.price_minor else None, "no_price", item.url, item.verified_at)
+
+    measure = item.prices.msrp or item.prices.estimate
+    if measure is item.prices.msrp or limits.estimate_allows == "interesting":
+        passed = True if item.prices.msrp else None
+        check("msrp", passed, "no_msrp", measure.url if measure else None)
+    else:
+        checks.append(Check(id="msrp", passed=True, url=measure.url if measure else None))
+        if limits.estimate_allows == "hot":
+            gates.append("msrp_estimated")
+    if measure is None or not item.price_minor:  # "no_msrp" or "no_price" says it already.
+        checks.append(Check(id="attractive", passed=None))
+    else:
+        above = premium_of(item)
+        near = None if above is None else above <= limits.max_premium
+        gate = "price_unmeasured" if near is None else "not_attractive"
+        check("attractive", near, gate, measure.url)
+
+    _israel(check, item, supplier, now)
+    bad = supplier is not None and supplier.status in ("high_risk", "blacklisted")
+    if bad or (rating and rating.severe):
+        check("risk", False, "supplier_high_risk", rating.severe if rating else None)
+    elif supplier is not None and rating and rating.researched:
+        check("risk", True, "")
+    elif supplier is not None:
+        check("risk", None, "risk_unchecked")
+    else:
+        checks.append(Check(id="risk", passed=None))
+
+    age = now - item.verified_at
+    recent = age <= timedelta(hours=limits.max_age_hours)
+    gone_stale = age > timedelta(days=limits.stale_days)
+    check("recent", recent, "stale" if gone_stale else "not_recent", item.url, item.verified_at)
+    if item.coverage < limits.min_coverage:
+        gates.append("low_coverage")
+    return checks, gates
+
+
+def _israel(check, item: "Opportunity", supplier: Supplier | None, now: datetime) -> None:
+    proof = supplier.shipping.evidence[-1] if supplier and supplier.shipping.evidence else None
+    about = (proof.url, proof.checked_at) if proof else (None, None)
+    if item.ships_to_israel == "confirmed":
+        proven = proof is not None and now - proof.checked_at <= SHIPPING_PROOF
+        check("israel", proven or None, "israel_old_proof", *about)
+    elif item.ships_to_israel in ("no", "forwarder"):
+        check("israel", False, "israel_no", *about)
+    else:
+        check("israel", None, "israel_unconfirmed", *about)
+
+
+def classify(item: "Opportunity", limits: "Thresholds") -> str:
+    """The tier of an offer that is still open."""
+    gates = set(item.gates)
+    if VERIFY_GATES & gates:
+        return "needs_verification"
+    if "low_coverage" in gates:
+        return "standard"
+    if not gates and item.score >= limits.super_hot:
+        return "super_hot"
+    gates.discard("msrp_estimated")  # It bars only the highest class.
+    if not gates and item.score >= limits.hot:
+        return "hot"
+    abroad = {"israel_no", "israel_unconfirmed", "israel_old_proof"}
+    if gates and gates <= abroad and item.route == "us_forwarding" and item.score >= limits.hot:
+        return "hot_forwarding"
+    return "interesting" if item.score >= limits.interesting else "standard"
+
+
+def is_promising(item: "Opportunity", limits: "Thresholds") -> bool:
+    """Worth the work of verifying. Cheap means near Bandai's price: being below sellers who all
+    ask far more proves nothing, so without a reference price nothing is called promising."""
+    return (
+        item.tier == "needs_verification"
+        and item.state in (*OPEN, "unknown")
+        and (above := premium_of(item)) is not None
+        and above <= limits.max_premium
+        and "supplier_high_risk" not in item.gates
+    )
+
+
+def explain(
+    item: "Opportunity", supplier: Supplier | None, limits: "Thresholds", now: datetime
+) -> tuple[list[Said], list[Said]]:
+    """What speaks for an offer, and what a buyer must know before paying."""
+    why: list[Said] = []
+    but: list[Said] = []
+    prices, seen = item.prices, item.reviews
+    above, measure = premium_of(item), prices.msrp or prices.estimate
+    if above is not None and measure:
+        # Never the same words for Bandai's price and for our estimate of it.
+        name, url = "msrp" if prices.msrp else "estimate", measure.url
+        if above < -AT:
+            why.append(Said(id=f"below_{name}", value=abs(above), url=url))
+        elif above <= AT:
+            why.append(Said(id=f"at_{name}", url=url))
+        elif above <= limits.max_premium:
+            why.append(Said(id=f"near_{name}", value=above, url=url))
+        else:
+            but.append(Said(id=f"above_{name}", value=above, url=url))
+    if item.price_minor and not prices.msrp:
+        but.append(Said(id="msrp_estimated" if prices.estimate else "msrp_unknown"))
+    if prices.previous and now - prices.previous.at <= PRICE_NEWS:
+        moved = Said(id="price_drop", value=abs(prices.previous.percent), url=item.url)
+        if prices.previous.percent < 0:
+            why.append(moved)
+        else:
+            but.append(moved.model_copy(update={"id": "price_rise"}))
+    if prices.comparable and prices.landed:
+        if prices.landed.goods_ils < prices.comparable.lowest_ils:
+            why.append(Said(id="lowest_credible", value=prices.comparable.count))
+    if item.credibility is not None and item.credibility >= limits.min_credibility:
+        why.append(Said(id="credible", value=item.credibility))
+    if seen and seen.count >= limits.min_reviews and seen.rating >= limits.min_rating:
+        why.append(Said(id="good_reviews", value=seen.rating, url=seen.url))
+    if item.route == "direct":
+        proof = next((c for c in item.checks if c.id == "israel"), None)
+        why.append(Said(id="ships_to_israel", url=proof.url if proof else None))
+    if item.state == "in_stock":
+        why.append(Said(id="in_stock", url=item.url))
+    if item.unit == "booster_case":
+        why.append(Said(id="sealed_case"))
+    if item.quantity and item.quantity >= MANY:
+        why.append(Said(id="quantity", value=item.quantity, url=item.url))
+    if item.paypal:
+        why.append(Said(id="paypal"))
+
+    if item.route == "us_forwarding":
+        but.append(Said(id="forwarding_only"))
+    if prices.landed is None or prices.landed.shipping_ils is None:
+        but.append(Said(id="shipping_cost_unknown"))
+    said = {t.topic: t for t in supplier.terms} if supplier else {}
+    if "allocation" in said:
+        but.append(Said(id="allocation_terms", url=str(said["allocation"].url)))
+    elif item.state in ("preorder", "interest_list", "announced"):
+        but.append(Said(id="allocation_unknown"))
+    if item.deposit_minor:
+        but.append(Said(id="deposit", value=item.deposit_minor, url=item.url))
+    elif "deposit" in said:
+        but.append(Said(id="deposit_terms", url=str(said["deposit"].url)))
+    if "cancellation" in said:
+        but.append(Said(id="cancellation_terms", url=str(said["cancellation"].url)))
+    if supplier and "refund" not in said:
+        but.append(Said(id="refund_unknown"))
+    if item.paypal is False:
+        but.append(Said(id="no_paypal"))
+    elif item.paypal is None:
+        but.append(Said(id="paypal_unknown"))
+    if item.max_per_customer:
+        but.append(Said(id="limit_per_customer", value=item.max_per_customer, url=item.url))
+    if item.deadline:
+        but.append(Said(id="deadline", value=item.deadline.isoformat(), url=item.url))
+    if item.conflicts:
+        but.append(Said(id="sources_disagree"))
+    but += [Said(id=f, url=item.url) for f in item.flags if f == "unreachable"]
+    return why, but
+
+
+def tier_change(
+    before: str, was: Iterable[str], item: "Opportunity", now: datetime
+) -> TierChange | None:
+    if before == item.tier:
+        return None
+    was, gates = set(was), set(item.gates)
+    # Whatever now stands in the way, or no longer does. Otherwise only the score moved.
+    because = [g for g in item.gates if g not in was] or sorted(was - gates)
+    if item.tier == "expired":
+        because = ["not_orderable" if item.state == "sold_out" else "deadline"]
+    return TierChange(at=now, before=before, after=item.tier, because=because or ["score"])
