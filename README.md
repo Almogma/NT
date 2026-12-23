@@ -2,7 +2,7 @@
 
 A sourcing command center for the Bandai Naruto Card Game (launching June 2027), covering the English and Japanese editions. It shows official releases and deadlines, shops and distributors, asking prices, and what a box costs once it lands in Israel. Every record links to its source and shows when it was checked.
 
-**Site:** https://almogma.github.io/nt/
+**Site:** https://almogma.github.io/NT/
 
 ## What works today
 
