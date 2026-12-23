@@ -10,5 +10,7 @@
   {"id": "israel", "name": "Shops in Israel and shops that send there", "countries": ["IL"], "sites": [], "open_pages": true, "reason": null},
   {"id": "wholesale", "name": "Distributors, wholesale and allocations", "countries": ["US", "CA", "GB", "DE", "NL", "SG", "HK", "JP"], "sites": [], "open_pages": true, "reason": null},
   {"id": "social", "name": "Public posts", "countries": [], "sites": ["x.com", "reddit.com", "facebook.com", "instagram.com", "tiktok.com", "youtube.com"], "open_pages": false, "reason": null},
-  {"id": "news-deals", "name": "Card game news, deal and price sites", "countries": [], "sites": [], "open_pages": true, "reason": null}
+  {"id": "news-deals", "name": "Card game news, deal and price sites", "countries": [], "sites": [], "open_pages": true, "reason": null},
+  {"id": "near-israel", "name": "Card, comic and hobby shops in Greece, Cyprus and other countries near Israel", "countries": ["GR", "CY", "RO", "BG", "TR"], "sites": [], "open_pages": true, "reason": null},
+  {"id": "similar-shops", "name": "Shops like the best rated ones: follow the trail in AGENT.md", "countries": [], "sites": [], "open_pages": true, "reason": null}
 ]
