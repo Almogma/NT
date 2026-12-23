@@ -2,8 +2,8 @@
  "version": 1,
  "items": [
   {
-   "id": "c3f1809ad308bf6b",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "d7814800f8b48286",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "tcg-factory",
    "field": "allocation",
@@ -25,8 +25,8 @@
    "because": []
   },
   {
-   "id": "6c2b09231c0abae3",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "559bea6c63b51bf0",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "risks",
@@ -48,8 +48,8 @@
    "because": []
   },
   {
-   "id": "c98a4efd367fb2aa",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "b48015add5aa5ae3",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "israel",
@@ -71,8 +71,8 @@
    "because": []
   },
   {
-   "id": "055a08fc0322408c",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "f918d429396afd9d",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "carriers",
@@ -94,8 +94,8 @@
    "because": []
   },
   {
-   "id": "4f762425b4058bb0",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "090012d07b6eb287",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "shipping_cost",
@@ -117,8 +117,8 @@
    "because": []
   },
   {
-   "id": "ca673ec9b0b100d9",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "f4fbcb4c9bf3619b",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "paypal",
@@ -140,8 +140,8 @@
    "because": []
   },
   {
-   "id": "3a7b4e659040bb23",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "5217a71587540a29",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "payments",
@@ -163,8 +163,8 @@
    "because": []
   },
   {
-   "id": "8e8950ad4635db39",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "fffd3f5a861f136f",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "universe-tcg",
    "field": "contact",
@@ -186,8 +186,8 @@
    "because": []
   },
   {
-   "id": "e35f47b704b880a4",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "e5d12a82ff98d0ac",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "universe-tcg",
    "field": "allocation",
@@ -209,8 +209,8 @@
    "because": []
   },
   {
-   "id": "fed8bd8770b1dfba",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "99cc68dee15d70e3",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "jumanji",
    "field": "israel",
@@ -232,8 +232,8 @@
    "because": []
   },
   {
-   "id": "22da668fa1b520f1",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "7ddc685786b8cc6b",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "jumanji",
    "field": "shipping_cost",
@@ -255,8 +255,8 @@
    "because": []
   },
   {
-   "id": "e8b8640c39c1472a",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "afa903bc8c210d57",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "credibility",
@@ -278,8 +278,8 @@
    "because": []
   },
   {
-   "id": "cdc52ea071cb0318",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "92e490199146d2a8",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "israel_rate",
@@ -301,8 +301,8 @@
    "because": []
   },
   {
-   "id": "b252811ab5672cb2",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "57f0ddd3458c8443",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "paypal",
@@ -324,8 +324,8 @@
    "because": []
   },
   {
-   "id": "701d2603076c6ff9",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "6ce179d7a49cc0c3",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "payments",
@@ -347,8 +347,8 @@
    "because": []
   },
   {
-   "id": "622cb4c8ebc104d5",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "e45e78627d386084",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "wholesale_account",
@@ -370,8 +370,8 @@
    "because": []
   },
   {
-   "id": "4d6ba41a154d62bc",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "cf980af83846b4bb",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "preorder",
@@ -393,8 +393,8 @@
    "because": []
   },
   {
-   "id": "4b9c7fbc3b87393a",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "21825a19e9e7934a",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "refund",
@@ -416,8 +416,8 @@
    "because": []
   },
   {
-   "id": "3d350592aa11ca9c",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "6162ed6eebde8efa",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "gameology",
    "field": "credibility",
@@ -439,8 +439,8 @@
    "because": []
   },
   {
-   "id": "31f136ab3a208798",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "04c0d4812dae1a8a",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "gameology",
    "field": "contact",
@@ -462,8 +462,8 @@
    "because": []
   },
   {
-   "id": "3e954784c24c5657",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "06e639c4bd4d5759",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "gameology",
    "field": "cancellation",
@@ -485,8 +485,8 @@
    "because": []
   },
   {
-   "id": "672b0e3fd7ebbf92",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "4a918ad54ac25b75",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "sc-collection",
    "field": "deposit",
@@ -508,8 +508,8 @@
    "because": []
   },
   {
-   "id": "49e7a459188f2d81",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "6093536dab0a14e3",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "ktcg",
    "field": "risks",
@@ -531,8 +531,8 @@
    "because": []
   },
   {
-   "id": "40c212063e671c77",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "941f3a4e067eba38",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "ktcg",
    "field": "refund",
@@ -554,8 +554,8 @@
    "because": []
   },
   {
-   "id": "161590055ead7014",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "2ed2ef74b8e8407b",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "game-academia",
    "field": "preorder",
@@ -577,8 +577,8 @@
    "because": []
   },
   {
-   "id": "b0fb6c669b1b045e",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "0f94df02d90af260",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "tcghobby",
    "field": "cancellation",
@@ -600,8 +600,8 @@
    "because": []
   },
   {
-   "id": "fb9b1b729cf00be4",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "f422230e43abc257",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "baruzcard",
    "field": "deposit",
@@ -623,8 +623,8 @@
    "because": []
   },
   {
-   "id": "0e6d04bc1f7bdc8a",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "29d7df575dd5cad5",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "new-realm-games",
    "field": "carriers",
@@ -646,8 +646,8 @@
    "because": []
   },
   {
-   "id": "f20c0bf4d4442bd1",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "c8562e4c6e410c35",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "masterpacks",
    "field": "added",
@@ -669,8 +669,8 @@
    "because": []
   },
   {
-   "id": "f0bf126bdda3c690",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "30598e8bdab4ab1d",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "supplier",
    "ref": "stalozaidimai",
    "field": "added",
@@ -692,8 +692,8 @@
    "because": []
   },
   {
-   "id": "204ca21b5dc7bb9b",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "3633395902f91a94",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "opportunity",
    "ref": "offer:gameology/nt-01-en/booster_box",
    "field": "tier",
@@ -717,8 +717,8 @@
    ]
   },
   {
-   "id": "ea43e2ae764dcea7",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "792491c5622e9843",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "opportunity",
    "ref": "offer:brints/nt-01-en/booster_case",
    "field": "added",
@@ -740,8 +740,8 @@
    "because": []
   },
   {
-   "id": "ff51d7dfb9fbc39b",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "f12a5b1be247e8e3",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/nt-01-en/booster_case",
    "field": "quantity",
@@ -763,8 +763,8 @@
    "because": []
   },
   {
-   "id": "c04d1ceb848956ac",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "67caeb5014dbe449",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "opportunity",
    "ref": "offer:brints/nt-01-en/booster_box",
    "field": "added",
@@ -786,8 +786,8 @@
    "because": []
   },
   {
-   "id": "2972153687655e28",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "729d30ec36194e53",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/dp-01-en/double_pack",
    "field": "state",
@@ -809,8 +809,8 @@
    "because": []
   },
   {
-   "id": "0055676cb62fb53e",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "cecdb0959fabe100",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/st-01-en/starter_deck",
    "field": "state",
@@ -832,8 +832,8 @@
    "because": []
   },
   {
-   "id": "f02b697851e15207",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "1ae359253e6bb845",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "product",
    "ref": "nt-01-ja",
    "field": "packaging",
@@ -855,8 +855,8 @@
    "because": []
   },
   {
-   "id": "0eb58b39db83f8a0",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "b05fdf48b0a2b840",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "event",
    "ref": "tcg-factory-deadline",
    "field": "added",
@@ -878,8 +878,8 @@
    "because": []
   },
   {
-   "id": "8fc3486b31a6bc55",
-   "at": "2026-12-23T22:44:56.774767Z",
+   "id": "df6e5ea5e767fc58",
+   "at": "2026-12-23T23:07:49.104559Z",
    "record": "event",
    "ref": "brints-deadline",
    "field": "added",

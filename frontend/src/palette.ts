@@ -36,6 +36,7 @@ function index(): Entry[] {
     { id: "cmd:theme", group: "command", label: t("search.cmd.theme"), detail: "", words: "theme dark light מצב כהה בהיר", run: () => setTheme(isDark() ? "light" : "dark") },
     { id: "cmd:language", group: "command", label: t("search.cmd.language", { name: LANGS[other] }), detail: "", words: "language hebrew english שפה עברית אנגלית", run: () => switchLang(other) },
     { id: "cmd:deal", group: "command", label: t("search.cmd.deal"), detail: "", hash: "#/crm?new=1" },
+    { id: "cmd:collection", group: "command", label: t("search.cmd.collection"), detail: "", words: "inventory מלאי", hash: "#/collection?new=1" },
     { id: "cmd:find", group: "command", label: t("find.new"), detail: "", hash: "#/feed?add=1" },
     ...load<{ id: string; name: string; page: string; query: string }[]>("lists", []).map((l): Entry => ({ id: `list:${l.id}`, group: "page", label: l.name, detail: t("lists.title"), hash: `#/${l.page}?${l.query}` })),
     { id: "cmd:backup", group: "command", label: t("search.cmd.backup"), detail: "", hash: "#/settings" },

@@ -1,0 +1,14 @@
+[
+  {"id": "ebay", "name": "eBay", "countries": ["US", "CA", "GB", "DE", "FR", "IT", "ES", "AU"], "sites": ["ebay.com", "ebay.co.uk", "ebay.de", "ebay.fr", "ebay.it", "ebay.es", "ebay.ca", "ebay.com.au"], "open_pages": false, "reason": "Its user agreement bars robots and AI agents without permission. The official API needs the owner's own account."},
+  {"id": "us-card-markets", "name": "Card marketplaces in America", "countries": ["US", "CA"], "sites": ["tcgplayer.com", "whatnot.com", "mercari.com", "amazon.com", "amazon.ca", "walmart.com"], "open_pages": false, "reason": null},
+  {"id": "eu-markets", "name": "Marketplaces in Europe", "countries": ["DE", "FR", "IT", "ES", "NL", "PL", "GB"], "sites": ["cardmarket.com", "amazon.de", "amazon.fr", "amazon.it", "amazon.es", "amazon.co.uk", "vinted.com", "allegro.pl", "bol.com"], "open_pages": false, "reason": null},
+  {"id": "jp-markets", "name": "Marketplaces in Japan", "countries": ["JP"], "sites": ["rakuten.co.jp", "shopping.yahoo.co.jp", "auctions.yahoo.co.jp", "jp.mercari.com", "amazon.co.jp", "snkrdunk.com"], "open_pages": false, "reason": null},
+  {"id": "jp-shops", "name": "Hobby and card shops in Japan", "countries": ["JP"], "sites": ["suruga-ya.jp", "amiami.jp", "amiami.com", "hobby-genki.com", "cardrush.jp", "yuyu-tei.jp", "joshinweb.jp", "yodobashi.com", "biccamera.com", "p-bandai.jp"], "open_pages": true, "reason": null},
+  {"id": "sea-markets", "name": "Marketplaces in Southeast Asia", "countries": ["SG", "MY", "TH", "PH", "ID"], "sites": ["carousell.sg", "carousell.com.my", "carousell.ph", "shopee.sg", "shopee.com.my", "shopee.co.th", "shopee.ph", "lazada.sg", "lazada.com.my", "tokopedia.com"], "open_pages": false, "reason": null},
+  {"id": "china-taiwan-hk", "name": "Marketplaces in Hong Kong, Taiwan and Korea", "countries": ["HK", "TW", "KR"], "sites": ["carousell.com.hk", "ruten.com.tw", "shopee.tw", "tw.bid.yahoo.com", "smartstore.naver.com", "coupang.com", "bunjang.co.kr"], "open_pages": false, "reason": null},
+  {"id": "independent-shops", "name": "Independent card shops that sell to anyone", "countries": ["US", "CA", "GB", "DE", "FR", "IT", "ES", "NL", "BE", "PL", "SE", "AU", "NZ"], "sites": [], "open_pages": true, "reason": null},
+  {"id": "israel", "name": "Shops in Israel and shops that send there", "countries": ["IL"], "sites": [], "open_pages": true, "reason": null},
+  {"id": "wholesale", "name": "Distributors, wholesale and allocations", "countries": ["US", "CA", "GB", "DE", "NL", "SG", "HK", "JP"], "sites": [], "open_pages": true, "reason": null},
+  {"id": "social", "name": "Public posts", "countries": [], "sites": ["x.com", "reddit.com", "facebook.com", "instagram.com", "tiktok.com", "youtube.com"], "open_pages": false, "reason": null},
+  {"id": "news-deals", "name": "Card game news, deal and price sites", "countries": [], "sites": [], "open_pages": true, "reason": null}
+]

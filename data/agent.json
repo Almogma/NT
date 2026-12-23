@@ -1,7 +1,7 @@
 {
   "version": 1,
   "monitor": { "paused": false },
-  "research": { "paused": false, "daily_at": "06:23" },
+  "research": { "paused": false, "daily_at": "06:23", "every_hours": 6 },
   "report": { "daily_at": "08:00", "send": true },
   "weights": {
     "price": 30,
@@ -51,7 +51,13 @@
     "Naruto TCG prapesan kotak booster",
     "การ์ดเกม นารูโตะ NT-01 พรีออเดอร์",
     "나루토 카드게임 NT-01 예약",
-    "נארוטו קלפים Bandai הזמנה מוקדמת"
+    "נארוטו קלפים Bandai הזמנה מוקדמת",
+    "NARUTO カードゲーム NT-01 BOX 通販",
+    "Naruto Card Game Bandai sealed booster box in stock",
+    "Naruto Kartenspiel Bandai Booster Display vorbestellen",
+    "Naruto jeu de cartes Bandai display précommande",
+    "Naruto juego de cartas Bandai caja de sobres preventa",
+    "Naruto gioco di carte Bandai box preordine"
   ],
   "sources": ["supplier_site", "distributor", "marketplace", "facebook", "instagram", "discord", "telegram", "reddit", "x", "official_site"]
 }

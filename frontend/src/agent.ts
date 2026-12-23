@@ -240,6 +240,8 @@ export interface AgentInfo {
   every_minutes: number | null;
   /** HH:MM in Israel. */
   daily_at: string | null;
+  /** Counted from daily_at. Missing in a file from before 24 December 2026. */
+  every_hours?: number | null;
   /** When it is due. GitHub and Claude may start it later. */
   next_run_at: string | null;
 }
@@ -580,10 +582,10 @@ export function agentHealth(
   // A run started by hand says nothing about the schedule, so only planned runs count for it.
   const last = mine.find((run) => run.trigger === "schedule");
   if (!last) return mine[0]!.status === "failed" ? "failing" : "manual";
-  const turn = (agent.every_minutes ?? 1440) * 60_000;
+  const turn = (agent.every_minutes ?? (agent.every_hours ?? 24) * 60) * 60_000;
   const turns = (now - Date.parse(last.started_at)) / turn;
   // GitHub often starts a job late, so a half-hourly turn or two may be missing.
-  const [late, stopped] = agent.every_minutes ? [3, 12] : [1.15, 2.5];
+  const [late, stopped] = agent.every_minutes ? [3, 12] : [1 + 3 / (agent.every_hours ?? 24), 2.5];
   if (turns > stopped) return "stopped";
   if (turns > late) return "late";
   return mine[0]!.status === "failed" ? "failing" : "running";
@@ -630,7 +632,7 @@ export interface AgentSettings {
   version: 1;
   monitor: { paused: boolean };
   /** Times are HH:MM in Israel. */
-  research: { paused: boolean; daily_at: string };
+  research: { paused: boolean; daily_at: string; every_hours: 6 | 8 | 12 | 24 };
   report: { daily_at: string; send: boolean };
   weights: Record<FactorId, number>;
   thresholds: {
@@ -676,6 +678,7 @@ export function settingsProblems(settings: AgentSettings): string[] {
   const percent = (value: number) => Number.isInteger(value) && value >= 0 && value <= 100;
   const clock = (value: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
   check("research.daily_at", clock(settings.research.daily_at));
+  check("research.every_hours", [6, 8, 12, 24].includes(settings.research.every_hours));
   check("report.daily_at", clock(settings.report.daily_at));
   for (const id of FACTORS) check(`weights.${id}`, percent(settings.weights[id]));
   check("weights", FACTORS.some((id) => settings.weights[id] > 0));
