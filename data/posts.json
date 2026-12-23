@@ -613,5 +613,32 @@
     "deposit": null,
     "deadline": null,
     "status": "verified"
+  },
+  {
+    "id": "starter-leaders",
+    "channel": "x-official-en",
+    "url": "https://x.com/narutotcg_eng/status/2134209653290463544",
+    "also_at": [],
+    "published_on": "2026-12-19",
+    "discovered_at": "2026-12-23T20:59:00Z",
+    "checked_at": "2026-12-23T20:59:00Z",
+    "language": "en",
+    "original": "The three Leaders: Naruto Uzumaki, Sasuke Uchiha, and Gaara, each feature artwork from the original NARUTO manga!",
+    "summary": {
+      "en": "Bandai shows the three starter deck leaders, with art from the original manga.",
+      "he": "Bandai חושפת את שלושת המנהיגים של חפיסות ההתחלה, עם איורים מהמנגה המקורית."
+    },
+    "products": [
+      "st-01-en",
+      "st-02-en",
+      "st-03-en"
+    ],
+    "kind": "announcement",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "unverified"
   }
 ]
