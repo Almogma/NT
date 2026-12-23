@@ -1,0 +1,50 @@
+// Pages come from the network first so data stays current, and from the cache offline.
+// Built assets have hashed names, so a cached copy is always the right one.
+const CACHE = "nt-v1";
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./theme.js", "./icon.svg"])));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      for (const key of await caches.keys()) if (key !== CACHE) await caches.delete(key);
+      await self.clients.claim();
+    })(),
+  );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data === "activate") self.skipWaiting();
+});
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET" || new URL(request.url).origin !== location.origin) return;
+  const hashed = new URL(request.url).pathname.includes("/assets/");
+  event.respondWith(hashed ? cacheFirst(request) : networkFirst(request));
+});
+
+async function cacheFirst(request) {
+  return (await caches.match(request)) ?? store(request, await fetch(request));
+}
+
+async function networkFirst(request) {
+  try {
+    return await store(request, await fetch(request, { signal: AbortSignal.timeout(5000) }));
+  } catch (error) {
+    const cached = await caches.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    if (request.mode === "navigate") return caches.match("./");
+    throw error;
+  }
+}
+
+async function store(request, response) {
+  if (response.ok) {
+    const cache = await caches.open(CACHE);
+    await cache.put(request, response.clone());
+  }
+  return response;
+}

@@ -1,0 +1,79 @@
+import type { Money } from "./data";
+import { load, save } from "./store";
+
+export const CURRENCIES = ["USD", "ILS", "EUR", "JPY", "GBP", "AUD", "CAD", "SGD", "MYR", "PHP", "HKD", "THB"];
+
+/** ILS value of one unit of each currency, with where it came from. */
+export interface Rates {
+  ilsPer: Record<string, number>;
+  date: string;
+  source: string;
+}
+
+interface Row {
+  date: string;
+  quote: string;
+  rate: number;
+}
+
+/** The feed quotes how much of each currency one shekel buys. */
+export function parseRates(rows: Row[]): Rates {
+  const ilsPer: Record<string, number> = { ILS: 1 };
+  for (const { quote, rate } of rows) if (rate > 0) ilsPer[quote.toUpperCase()] = 1 / rate;
+  const date = rows.map((r) => r.date).toSorted().at(-1);
+  if (!date || !ilsPer.USD) throw new Error("The rate feed returned no usable rates");
+  return { ilsPer, date, source: "frankfurter.dev" };
+}
+
+let feed: Rates | null = load<Rates | null>("rates", null);
+export let overrides = load<Record<string, number>>("rateOverrides", {});
+
+/** Current rates with the user's own on top, or null when there are none yet. */
+export function rates(): Rates | null {
+  if (!feed && !Object.keys(overrides).length) return null;
+  return {
+    ilsPer: { ILS: 1, ...feed?.ilsPer, ...overrides },
+    date: feed?.date ?? "",
+    source: feed?.source ?? "your own rates",
+  };
+}
+
+export function setOverride(currency: string, ilsPerUnit: number | null): void {
+  const next = { ...overrides };
+  if (ilsPerUnit && ilsPerUnit > 0) next[currency] = ilsPerUnit;
+  else delete next[currency];
+  overrides = next;
+  save("rateOverrides", next);
+}
+
+export async function refreshRates(): Promise<void> {
+  const quotes = CURRENCIES.filter((c) => c !== "ILS").join(",");
+  const response = await fetch(`https://api.frankfurter.dev/v2/rates?base=ILS&quotes=${quotes}`);
+  if (!response.ok) throw new Error(`Rate feed answered ${response.status}`);
+  feed = parseRates((await response.json()) as Row[]);
+  save("rates", feed);
+}
+
+export function convert(money: Money, to: string, table = rates()): number | null {
+  if (money.currency === to) return money.amount;
+  const from = table?.ilsPer[money.currency];
+  const target = table?.ilsPer[to];
+  return from && target ? (money.amount * from) / target : null;
+}
+
+export function formatMoney(amount: number, currency: string): string {
+  const whole = currency === "JPY" || Number.isInteger(amount);
+  return new Intl.NumberFormat("en", {
+    style: "currency",
+    currency,
+    currencyDisplay: "narrowSymbol",
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: whole ? 0 : 2,
+  }).format(amount);
+}
+
+/** Several dollars share a sign, so name the currency wherever it could be misread. */
+export function formatPrice({ amount, currency }: Money): string {
+  const ambiguous = ["CAD", "AUD", "SGD", "HKD", "USD"].includes(currency);
+  return formatMoney(amount, currency) + (ambiguous ? ` ${currency}` : "");
+}

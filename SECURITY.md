@@ -1,0 +1,31 @@
+# Security
+
+## What must never be in this repository
+
+It is public, and so is its history. Keep out: API keys and passwords, private supplier terms and prices, orders, payments, Discord or Telegram messages, and personal details. Commit messages are public too.
+
+The dataset holds only what shops and distributors publish on their own pages, including business contact details, each with its link.
+
+## In place now
+
+- The site has no server, account or secret. Notes and saved suppliers stay in the browser's local storage and are never sent. Anyone using the same browser profile can read them, and clearing site data deletes them.
+- Every value placed in a page is escaped, and links to outside pages must use `https`.
+- A content security policy allows scripts from the site itself only, and connections only to the exchange-rate service.
+- That service (`api.frankfurter.dev`) receives currency codes and the visitor's IP address, as with any web request.
+- The workflow token is read-only except in the deploy step. The only action from outside GitHub is pinned to a commit. Dependencies are locked, audited on each push, and updated weekly by Dependabot.
+
+GitHub Pages cannot set HTTP headers, so the policy is a meta tag. It therefore cannot stop other sites from framing the page.
+
+## Rules for the backend (Phase 2 onward)
+
+1. **Secrets** live in the server's environment, never in the browser or the database in plain text.
+2. **Private data** is served only after sign-in. It is not published to Pages, even encrypted.
+3. **Outside content is data.** Fetched pages and messages are never treated as instructions. A model that reads them has no tools, returns a fixed structure, and must quote the text behind each fact. The quote is checked against the stored page.
+4. **Fetching** is limited to approved hosts, refuses private network addresses, and caps size, time and redirects.
+5. **Terms come first.** No source is enabled before its terms and robots.txt are reviewed. No logins are shared, no CAPTCHA is bypassed, no personal account is automated.
+6. **Messages to suppliers** are drafts. Nothing is sent without the owner approving that message.
+7. **Changes** to orders, payments and settings are recorded in `audit_log`.
+
+## Reporting a problem
+
+Use **Security, Report a vulnerability** on GitHub if it is offered, or open an issue without the details and ask for a private channel.

@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "gts",
+    "name": "GTS Distribution",
+    "country": "US",
+    "region": "North America",
+    "kind": "distributor",
+    "website": "https://www.gtsdistribution.com/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (North America)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "universal-us",
+    "name": "Universal Distribution USA",
+    "country": "US",
+    "region": "North America",
+    "kind": "distributor",
+    "website": "https://us.universaldist.com/home/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (North America)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "phd",
+    "name": "PHD Games",
+    "country": "US",
+    "region": "North America",
+    "kind": "distributor",
+    "website": "https://www.phdgames.com/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (North America)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "southern-hobby",
+    "name": "Southern Hobby Distribution",
+    "country": "US",
+    "region": "North America",
+    "kind": "distributor",
+    "website": "https://www.southernhobby.com/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (North America)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "universal-ca",
+    "name": "Universal Distribution Canada",
+    "country": "CA",
+    "region": "North America",
+    "kind": "distributor",
+    "website": "https://www.universaldist.com/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (North America)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "blackfire",
+    "name": "ADC Blackfire Entertainment",
+    "country": "DE",
+    "region": "Europe",
+    "kind": "distributor",
+    "website": "https://www.blackfire.eu/en-gb/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (Europe)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "asmodee-nordics",
+    "name": "Asmodee Nordics",
+    "country": null,
+    "region": "Europe",
+    "kind": "distributor",
+    "website": "https://www.asmodeenordics.com/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (Europe)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "asmodee-nl",
+    "name": "Asmodee The Netherlands",
+    "country": "NL",
+    "region": "Europe",
+    "kind": "distributor",
+    "website": "https://webshopnl.asmodee.com/nl-nl/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (Europe)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "asmodee-uk",
+    "name": "Asmodee UK",
+    "country": "GB",
+    "region": "Europe",
+    "kind": "distributor",
+    "website": "https://www.asmodee.co.uk/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (Europe)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "gametrade",
+    "name": "Gametrade Distribuzione",
+    "country": "IT",
+    "region": "Europe",
+    "kind": "distributor",
+    "website": "https://www.gametrade.it/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": true,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (Europe)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      },
+      {
+        "text": "NT-01 box can be ordered only by stores active on Bandai TCG+. Quantities are subject to allocation.",
+        "url": "https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)",
+        "checked_at": "2026-12-23T07:11:00Z",
+        "kind": "supplier_document"
+      },
+      {
+        "text": "Order deadline shown as 1/5/2027. The same page writes the release as 6/25/2027, so this reads as 5 January 2027.",
+        "url": "https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)",
+        "checked_at": "2026-12-23T07:11:00Z",
+        "kind": "supplier_document"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "tcg-factory",
+    "name": "TCG Factory",
+    "country": "ES",
+    "region": "Europe",
+    "kind": "distributor",
+    "website": "https://tcgfactory.com/en/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (Europe)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      },
+      {
+        "text": "TCGFACTORY OCIO S.L.U., tax ID B99486292, Zaragoza",
+        "url": "https://tcgfactory.com/en/",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "lets-play",
+    "name": "Let's Play Games Distribution",
+    "country": "AU",
+    "region": "Oceania",
+    "kind": "distributor",
+    "website": "https://letsplaygames.com.au/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (Oceania)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "coqui",
+    "name": "Coqui Hobby Distribution",
+    "country": null,
+    "region": "Latin America",
+    "kind": "distributor",
+    "website": "https://www.coquihobby.com/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (Latin America)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "cartinha",
+    "name": "Cartinha",
+    "country": "BR",
+    "region": "Latin America",
+    "kind": "distributor",
+    "website": "https://www.coquihobbybrasil.com.br/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (Latin America)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "jazeel",
+    "name": "Jazeel",
+    "country": null,
+    "region": "Middle East",
+    "kind": "distributor",
+    "website": "https://jazeelme.com/",
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (Middle East)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      },
+      {
+        "text": "Bandai's One Piece page for the Middle East covers Bahrain, Saudi Arabia, Kuwait, Qatar and the UAE. It does not mention Israel.",
+        "url": "https://en.onepiece-cardgame.com/news/middle-eastern.html",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "active-gulf",
+    "name": "Active Gulf",
+    "country": null,
+    "region": "Middle East",
+    "kind": "distributor",
+    "website": null,
+    "status": "verified_supplier",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@active-gulf.com",
+        "source": {
+          "url": "https://www.naruto-cardgame.com/en/retailers/",
+          "checked_at": "2026-12-23T15:22:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Named by Bandai as an official NARUTO CARD GAME distributor (Middle East)",
+        "url": "https://www.naruto-cardgame.com/en/retailers/",
+        "checked_at": "2026-12-23T15:22:00Z",
+        "kind": "official_statement"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "nosolomerch",
+    "name": "NoSoloMerch",
+    "country": "ES",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://nosolomerch.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "hola@nosolomerch.com",
+        "source": {
+          "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "whatsapp",
+        "value": "673902175",
+        "source": {
+          "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Buying 12 boxes gets a sealed case. Limit of one case per customer.",
+        "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Free shipping over €100. The site lists no destination countries.",
+        "url": "https://nosolomerch.com/",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": [
+      {
+        "rule": "no_legal_identity",
+        "severity": 2,
+        "text": "No legal company name or address found on the product page or home page.",
+        "url": "https://nosolomerch.com/",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "tcghaven",
+    "name": "TCG Haven",
+    "country": "NL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://tcghaven.nl/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@tcghaven.nl",
+        "source": {
+          "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "MNJCollective, trade register 98598643, VAT NL005342916B27",
+        "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+        "checked_at": "2026-12-23T01:20:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Delivery expected 4 to 12 weeks after release. Cancelling is generally not possible until 12 weeks after release.",
+        "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+        "checked_at": "2026-12-23T01:20:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Country selector lists 27 EU countries. Israel is not among them.",
+        "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+        "checked_at": "2026-12-23T01:20:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": [
+      {
+        "rule": "long_lockup",
+        "severity": 2,
+        "text": "Payment can be locked for up to 12 weeks after release, and a later refund may be at market price.",
+        "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+        "checked_at": "2026-12-23T01:20:00Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "turol",
+    "name": "Turol Games",
+    "country": "ES",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.turolgames.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@turolgames.com",
+        "source": {
+          "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "620 355 979",
+        "source": {
+          "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "C/ Concepción Gimeno Gil 5, 44600 Alcañiz, Teruel",
+        "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Free shipping over €70 to mainland Spain. No other destinations are shown.",
+        "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "kritik",
+    "name": "Llibreria Kritik",
+    "country": "ES",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.llibreriakritik.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "931 359 585",
+        "source": {
+          "url": "https://www.llibreriakritik.com/botiga/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-reserva/",
+          "checked_at": "2026-12-22T19:41:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "whatsapp",
+        "value": "637 74 84 41",
+        "source": {
+          "url": "https://www.llibreriakritik.com/botiga/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-reserva/",
+          "checked_at": "2026-12-22T19:41:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Carrer de Cardona 5, 08500 Vic",
+        "url": "https://www.llibreriakritik.com/botiga/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-reserva/",
+        "checked_at": "2026-12-22T19:41:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "universe-tcg",
+    "name": "Universe TCG",
+    "country": "ES",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.universetcg.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "States that it ships worldwide from Spain. Israel appears in the country list.",
+        "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+        "checked_at": "2026-12-22T19:41:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Orders are charged when placed, and buyers cannot cancel after 24 hours.",
+        "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+        "checked_at": "2026-12-22T19:41:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Carrer de Gaietà Ventalló 34, Mollet del Vallès, Barcelona",
+        "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+        "checked_at": "2026-12-22T22:07:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": [
+      {
+        "rule": "one_sided_cancellation",
+        "severity": 3,
+        "text": "The shop may cancel any pre-order while the buyer may not after 24 hours.",
+        "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+        "checked_at": "2026-12-22T19:41:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "rule": "price_outlier",
+        "severity": 2,
+        "text": "Box price is well over twice the €140 to €146 asked by other European shops.",
+        "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+        "checked_at": "2026-12-22T19:41:00Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "teostore",
+    "name": "TeoStore",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://teostore.it/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "The distributor may deliver fewer boxes than ordered.",
+        "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "jumanji",
+    "name": "Jumanji Games",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.jumanjigames.it/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@jumanjigames.it",
+        "source": {
+          "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "whatsapp",
+        "value": "+39 331 2382991",
+        "source": {
+          "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Maximum 3 boxes per person. Waiting list through WhatsApp, no deposit.",
+        "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Via Matteo Ricci 12, 60126 Ancona",
+        "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "oupi",
+    "name": "Oupi",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://oupi.eu/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Lists a sealed case of 12 boxes. Says allocations are not confirmed by the distributor.",
+        "url": "https://oupi.eu/en/566-naruto-card-game",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "fantasiacards",
+    "name": "FantasiaCards",
+    "country": "DE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://fantasiacards.de/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@fantasiacards.de",
+        "source": {
+          "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+          "checked_at": "2026-12-23T08:56:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "email",
+        "value": "b2b@fantasiacards.de",
+        "source": {
+          "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+          "checked_at": "2026-12-23T08:56:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Pre-orders start only after an allocation is received. 12 displays make a sealed case.",
+        "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+        "checked_at": "2026-12-23T08:56:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Has a separate business contact address.",
+        "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+        "checked_at": "2026-12-23T08:56:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "arcane",
+    "name": "Arcane Maid Café",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://arcanecafe.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "ops@arcanecafe.com",
+        "source": {
+          "url": "https://arcanecafe.com/product/naruto-card-game-enter-naruto-uzumaki-nt01-nt-01-booster-box-english-24-packs/",
+          "checked_at": "2026-12-23T03:03:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "626-600-0452",
+        "source": {
+          "url": "https://arcanecafe.com/product/naruto-card-game-enter-naruto-uzumaki-nt01-nt-01-booster-box-english-24-packs/",
+          "checked_at": "2026-12-23T03:03:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "171 E Live Oak Ave, Suite D, Arcadia, CA 91006",
+        "url": "https://arcanecafe.com/product/naruto-card-game-enter-naruto-uzumaki-nt01-nt-01-booster-box-english-24-packs/",
+        "checked_at": "2026-12-23T03:03:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "skyfox",
+    "name": "Skyfox Games",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://skyfoxgames.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@skyfoxgames.com",
+        "source": {
+          "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+          "checked_at": "2026-12-23T05:40:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "905-720-3377",
+        "source": {
+          "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+          "checked_at": "2026-12-23T05:40:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Final allocations are not confirmed. Buyers who miss out get a full refund.",
+        "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+        "checked_at": "2026-12-23T05:40:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "401-games",
+    "name": "401 Games",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://store.401games.ca/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Offers restock notifications for when the listing goes live.",
+        "url": "https://store.401games.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box",
+        "checked_at": "2026-12-23T01:20:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "banana-games",
+    "name": "Banana Games & Hobby",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://bananagames.ca/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Ships from Toronto to the US. No other destinations are listed.",
+        "url": "https://bananagames.ca/en-us/collections/naruto-card-game",
+        "checked_at": "2026-12-23T02:52:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "gameology",
+    "name": "Gameology",
+    "country": "AU",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.gameology.com.au/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Pre-orders not open yet. Opening will be announced by newsletter and social media.",
+        "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+        "checked_at": "2026-12-23T05:19:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "brodepot",
+    "name": "Brodepot Official Outlet (eBay)",
+    "country": "HK",
+    "region": null,
+    "kind": "marketplace_seller",
+    "website": "https://www.ebay.com/itm/801059201802",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "99.8% positive feedback, Kwai Hing, Hong Kong. No returns.",
+        "url": "https://www.ebay.com/itm/801059201802",
+        "checked_at": "2026-12-21T01:57:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": [
+      {
+        "rule": "delivery_before_release",
+        "severity": 4,
+        "text": "Estimated delivery is 26 February to 7 April 2027, before the 26 June 2027 Japanese release.",
+        "url": "https://www.ebay.com/itm/801059201802",
+        "checked_at": "2026-12-21T01:57:00Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "jct",
+    "name": "JCT Store",
+    "country": "JP",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://jctstore.jp/en",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@jctstore.jp",
+        "source": {
+          "url": "https://jctstore.jp/en",
+          "checked_at": "2026-12-23T03:07:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+81 90-2280-9299",
+        "source": {
+          "url": "https://jctstore.jp/en",
+          "checked_at": "2026-12-23T03:07:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Osaka. Secondhand dealer licence, Osaka Prefectural Public Safety Commission No. 62112R082175.",
+        "url": "https://jctstore.jp/en",
+        "checked_at": "2026-12-23T03:07:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Wholesale from one box. Deposit and balance terms possible after a first completed order.",
+        "url": "https://jctstore.jp/wholesale",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Naruto marked \"Coming soon\". A January 2027 pre-order is listed for the CHAKRA set.",
+        "url": "https://jctstore.jp/en",
+        "checked_at": "2026-12-23T03:07:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Israel is not in the list of destinations, but the shop says it ships beyond that list.",
+        "url": "https://jctstore.jp/en",
+        "checked_at": "2026-12-23T03:07:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "japan-tcg-direct",
+    "name": "Japan TCG Direct",
+    "country": "JP",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://japantcgdirect.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "whatsapp",
+        "value": "+81 80-2827-1055",
+        "source": {
+          "url": "https://japantcgdirect.com/",
+          "checked_at": "2026-12-23T05:21:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Xero Place Co., Ltd., Omiya, Saitama. Sells One Piece and Dragon Ball.",
+        "url": "https://japantcgdirect.com/",
+        "checked_at": "2026-12-23T05:21:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Says it ships to more than 50 countries. No country list is shown.",
+        "url": "https://japantcgdirect.com/",
+        "checked_at": "2026-12-23T05:21:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "nippon-tcg",
+    "name": "Nippon TCG",
+    "country": "JP",
+    "region": null,
+    "kind": "wholesaler",
+    "website": "https://nippontcg.com/",
+    "status": "high_risk",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": false,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@nippontcg.com",
+        "source": {
+          "url": "https://nippontcg.com/",
+          "checked_at": "2026-12-23T05:34:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Sells One Piece wholesale with volume pricing and claims shipping to more than 50 countries.",
+        "url": "https://nippontcg.com/",
+        "checked_at": "2026-12-23T05:34:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": [
+      {
+        "rule": "irreversible_payment_only",
+        "severity": 4,
+        "text": "Accepts only bank transfer and cryptocurrency, with a discount for crypto. Neither has buyer protection.",
+        "url": "https://nippontcg.com/",
+        "checked_at": "2026-12-23T05:34:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "rule": "no_legal_identity",
+        "severity": 3,
+        "text": "No company name or street address on the home page.",
+        "url": "https://nippontcg.com/",
+        "checked_at": "2026-12-23T05:34:00Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "sc-collection",
+    "name": "SC Collection",
+    "country": "SG",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.sc-collection.sg/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+65 8388 2200",
+        "source": {
+          "url": "https://www.sc-collection.sg/collections/one-piece-english-products",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Has sold English One Piece booster cases for the Asian market.",
+        "url": "https://www.sc-collection.sg/collections/one-piece-english-products",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Named in Bandai's 2023 list of 56 participating One Piece shops in Singapore.",
+        "url": "https://asia-en.onepiece-cardgame.com/pdf/boosterpacks-purchase-campaign-storelist_sg_230929.pdf",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "official_statement"
+      },
+      {
+        "text": "Site header offers international shipping. Destinations not checked.",
+        "url": "https://www.sc-collection.sg/collections/one-piece-english-products",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "hobbytown-my",
+    "name": "Hobby Town Malaysia",
+    "country": "MY",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://hobbytown.com.my/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "hello@hobbytown.com.my",
+        "source": {
+          "url": "https://hobbytown.com.my/collections/one-piece-trading-card-game",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+60 11-5117 0689",
+        "source": {
+          "url": "https://hobbytown.com.my/collections/one-piece-trading-card-game",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Hobby Town (M) Sdn. Bhd. Sells One Piece booster boxes and a sealed premium case.",
+        "url": "https://hobbytown.com.my/collections/one-piece-trading-card-game",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "brave-soul",
+    "name": "Brave Soul TCG",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.bravesoulcard.com/en/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Store in San Po Kong, Kowloon. Sells One Piece, Dragon Ball, Digimon and Gundam.",
+        "url": "https://www.bravesoulcard.com/en/",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Says international orders are welcome. Israel is not named.",
+        "url": "https://www.bravesoulcard.com/en/",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "hobbydigi",
+    "name": "HobbyDigi",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.hobbydigi.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Hong Kong shop with a One Piece Card Game category, shipping to Malaysia.",
+        "url": "https://www.hobbydigi.com/my/tcg/game/one-piece-card-game",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "kira-cards",
+    "name": "Kira Cards",
+    "country": "TH",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.kira-cards.com/en",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Kira Cards Co., Ltd., Phuket. Sells One Piece. Its Naruto stock is Naruto Mythos, a different game from Bandai's.",
+        "url": "https://www.kira-cards.com/en",
+        "checked_at": "2026-12-23T11:05:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "text": "Delivers within Thailand only.",
+        "url": "https://www.kira-cards.com/en",
+        "checked_at": "2026-12-23T11:05:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "ktcg",
+    "name": "KTCG",
+    "country": "KR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://ktcg.kr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Sells Korean One Piece products and ships worldwide. Israel is in its country list.",
+        "url": "https://ktcg.kr/",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "carta",
+    "name": "Carta Distribution",
+    "country": null,
+    "region": null,
+    "kind": "wholesaler",
+    "website": "https://cartadistribution.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "text": "Minimum order $250. Sells One Piece, Digimon and Gundam. Makes no claim to be an authorised Bandai distributor.",
+        "url": "https://cartadistribution.com/wholesale/asia",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "rotemz",
+    "name": "Rotemz",
+    "country": "IL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.rotemz.co.il/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "whatsapp",
+        "value": "052-229-5237",
+        "source": {
+          "url": "https://www.rotemz.co.il/one-piece",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "One Piece shop in Rishon LeZion, 19 David Sacharov St.",
+        "url": "https://www.rotemz.co.il/one-piece",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "card-master",
+    "name": "Card Master",
+    "country": "IL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.cardmaster.co.il/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "whatsapp",
+        "value": "054-545-4037",
+        "source": {
+          "url": "https://www.cardmaster.co.il/",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Sells One Piece, Digimon and Dragon Ball. Describes itself as selling directly from the importer.",
+        "url": "https://www.cardmaster.co.il/",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  },
+  {
+    "id": "bdv",
+    "name": "BDV Trading",
+    "country": "IL",
+    "region": null,
+    "kind": "marketplace_seller",
+    "website": "https://www.bdvtrading.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "whatsapp",
+        "value": "+972 55-241-7904",
+        "source": {
+          "url": "https://www.bdvtrading.com/onepiece/",
+          "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "text": "Card marketplace with sealed One Piece stock under its own name. States it is not affiliated with publishers.",
+        "url": "https://www.bdvtrading.com/onepiece/",
+        "checked_at": "2026-12-23T17:43:00Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "risks": []
+  }
+]

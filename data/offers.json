@@ -1,0 +1,397 @@
+[
+  {
+    "supplier": "nosolomerch",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 140,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": 27,
+    "max_per_customer": 12,
+    "note": "12 boxes ship as one sealed case.",
+    "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "tcghaven",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 145.95,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": 71,
+    "max_per_customer": null,
+    "note": "The page gives a release date of 2 July 2027.",
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "checked_at": "2026-12-23T01:20:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "turol",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 120,
+      "currency": "EUR"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page shows both pre-order and out-of-stock labels. Ask before relying on it.",
+    "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "kritik",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Price not readable on the page.",
+    "url": "https://www.llibreriakritik.com/botiga/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-reserva/",
+    "checked_at": "2026-12-22T19:41:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 360,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": 19,
+    "max_per_customer": null,
+    "note": "Standard tier. A priority tier costs €480.",
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "checked_at": "2026-12-22T19:41:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "nt-01-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 4320,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "checked_at": "2026-12-22T19:41:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 24.9,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+    "checked_at": "2026-12-22T22:07:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 24.9,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+    "checked_at": "2026-12-22T22:07:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 24.9,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+    "checked_at": "2026-12-22T22:07:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "dp-01-en",
+    "unit": "double_pack",
+    "price": {
+      "amount": 34.9,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+    "checked_at": "2026-12-22T22:07:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "teostore",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 149.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "jumanji",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": 3,
+    "note": "First-day copies are gone. Waiting list only.",
+    "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "oupi",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 139.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "oupi",
+    "product": "nt-01-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 1679.88,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "oupi",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 23.33,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "oupi",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 23.33,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "oupi",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 23.33,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "oupi",
+    "product": "dp-01-en",
+    "unit": "double_pack",
+    "price": {
+      "amount": 16.25,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "announced",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "checked_at": "2026-12-23T08:56:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "arcane",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 359.28,
+      "currency": "USD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://arcanecafe.com/product/naruto-card-game-enter-naruto-uzumaki-nt01-nt-01-booster-box-english-24-packs/",
+    "checked_at": "2026-12-23T03:03:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "skyfox",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 499.99,
+      "currency": "CAD"
+    },
+    "state": "preorder",
+    "quantity": 4,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "checked_at": "2026-12-23T05:40:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "401-games",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://store.401games.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box",
+    "checked_at": "2026-12-23T01:20:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "banana-games",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://bananagames.ca/en-us/collections/naruto-card-game",
+    "checked_at": "2026-12-23T02:52:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "gameology",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 279.95,
+      "currency": "AUD"
+    },
+    "state": "announced",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "checked_at": "2026-12-23T05:19:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "brodepot",
+    "product": "nt-01-ja",
+    "unit": "booster_pack",
+    "price": null,
+    "state": "preorder",
+    "quantity": 10,
+    "max_per_customer": null,
+    "note": "Shown at $88.99, but the listing mixes pack, box and carton, so the unit for that price is unclear.",
+    "url": "https://www.ebay.com/itm/801059201802",
+    "checked_at": "2026-12-21T01:57:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "jct",
+    "product": "pcc-00-ja",
+    "unit": "premium",
+    "price": null,
+    "state": "announced",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://jctstore.jp/en",
+    "checked_at": "2026-12-23T03:07:00Z",
+    "status": "unverified"
+  }
+]

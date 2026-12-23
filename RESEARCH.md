@@ -1,0 +1,44 @@
+# Research
+
+Read on 23 December 2026. Each figure links to where it was read. "Not verified" marks what could not be confirmed.
+
+## Releases
+
+Bandai revealed the game on 18 June 2026.
+
+| Product | English | Japanese |
+|---|---|---|
+| Limited Starter Set | 9 April 2027 | 10 April 2027 |
+| Booster NT-01 and starter decks ST-01, ST-02, ST-03 | 25 June 2027 | 26 June 2027 |
+
+Source: the [English](https://www.naruto-cardgame.com/en/) and Japanese product pages. Bandai still lists prices for these as "coming soon", so every price in the dataset is a shop's own.
+
+The Premium Card Collection vol.00 CHAKRA set is $20 / ¥1,650 and the playmat $40 / ¥3,850. Japan sells them in [timed windows](https://www.bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html) through Premium Bandai; the general one runs 8 to 17 January 2027.
+
+## Packaging
+
+A box holds 24 packs of 12 cards, and a case holds 12 boxes, according to [Gametrade](https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)), an Italian distributor. Bandai has not confirmed this. Gametrade sells to TCG+ stores only and gives an order deadline of "1/5/2027", read here as 5 January.
+
+## Supply
+
+Bandai [names 16 distributors](https://www.naruto-cardgame.com/en/retailers/) for North America, Europe, Oceania, Latin America and the Middle East. None is named for Israel or Asia. How to become a TCG+ store for this game is still to be announced.
+
+For comparison, Bandai's [One Piece store requirements](https://en.onepiece-cardgame.com/forstore/) include play space for eight, TCG+ membership and ordering about six months ahead. Naruto may differ.
+
+A [fan site](https://hokagetcg.com/shop) says Taiwan, Hong Kong and Korea get the Japanese edition, while Singapore, Thailand, Malaysia, Indonesia and the Philippines get the English one. Not verified with Bandai.
+
+## Importing to Israel
+
+- **Personal import** is [exempt from VAT up to $75](https://www.vtaxlaw.co.il/en/insights/tax-regulation-news/personal-import-vat-exemption); above that, 18% VAT applies.
+- **Goods for resale** are a commercial import at any value, so the exemption does not apply.
+- **Duty** on trading cards: not verified. Ask a customs broker.
+
+## Paying early
+
+[PayPal's buyer protection](https://www.paypal.com/il/legalhub/paypal/buyer-protection) gives 180 days from payment to report a missing item. Paying on 23 December 2026 ends that window on 21 June 2027, before the launch. Items bought for resale are not covered. The calculator warns about both.
+
+## What this means
+
+1. Distributor allocation is the way to case quantities, and it depends on store status. That conversation is worth starting now.
+2. A shop pre-order paid today may have no PayPal cover by release day. A deposit or a card with its own protection is safer.
+3. No source gives reliable stock for this game yet. Listed quantities are the shops' claims.
