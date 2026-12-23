@@ -286,6 +286,93 @@ class Watch(Model):
     allowed: bool
 
 
+class Bilingual(Model):
+    en: str = Field(min_length=1)
+    he: str = Field(min_length=1)
+
+
+class Audience(Model):
+    count: int = Field(gt=0)
+    as_of: date
+
+
+class ChannelEvidence(Model):
+    text: str = Field(min_length=1)
+    text_he: str = Field(min_length=1)
+    url: HttpUrl
+    checked_at: AwareDatetime
+
+
+SocialLanguage = Annotated[str, Field(pattern=r"^[a-z]{2}$")]
+
+
+class Channel(Model):
+    """A public page, account, group or feed where offers and news appear."""
+
+    id: Slug
+    platform: Literal[
+        "facebook_group",
+        "facebook_page",
+        "instagram",
+        "discord",
+        "telegram",
+        "whatsapp",
+        "reddit",
+        "x",
+        "youtube",
+        "rss",
+        "newsletter",
+        "forum",
+        "marketplace",
+        "website",
+    ]
+    name: str = Field(min_length=1)
+    url: HttpUrl
+    country: Country | None
+    languages: list[SocialLanguage] = Field(min_length=1)
+    owner: Literal["official", "distributor", "retailer", "community", "creator", "marketplace"]
+    supplier: Slug | None
+    topics: list[Literal["naruto", "one_piece", "bandai_tcg", "tcg"]] = Field(min_length=1)
+    uses: list[
+        Literal["announcements", "preorders", "restocks", "buy_sell", "wholesale", "discussion"]
+    ] = Field(min_length=1)
+    # What the platform permits, not what is running. Running monitors are in watch.json.
+    monitoring: Literal["automatic", "authorization", "manual"]
+    monitoring_source: Slug | None
+    access: Literal["public", "join", "unknown"]
+    audience: Audience | None
+    # confirmed: the owner's own site links to it. backlog: not yet worth relying on.
+    status: Literal["confirmed", "found", "backlog"]
+    note: Bilingual | None
+    discovered_at: AwareDatetime
+    evidence: list[ChannelEvidence] = Field(min_length=1)
+
+
+class Post(Model):
+    """One real post. `also_at` holds the same news posted elsewhere."""
+
+    id: Slug
+    channel: Slug
+    url: HttpUrl
+    also_at: list[HttpUrl]
+    published_on: date | None
+    discovered_at: AwareDatetime
+    checked_at: AwareDatetime
+    language: SocialLanguage
+    original: str = Field(min_length=1, max_length=300)  # a short quote, never the full post
+    summary: Bilingual
+    products: list[Slug]
+    kind: Literal[
+        "announcement", "preorder", "interest_list", "allocation", "restock", "event", "warning"
+    ]
+    price: Money | None
+    unit: str | None
+    quantity: int | None = Field(ge=0)
+    deposit: Money | None
+    deadline: date | None
+    status: Verification
+
+
 class Dataset(Model):
     products: list[Product]
     suppliers: list[Supplier]
@@ -295,6 +382,8 @@ class Dataset(Model):
     watch: list[Watch]
     forwarders: list[Forwarder]
     research_backlog: list[BacklogEntry]
+    channels: list[Channel]
+    posts: list[Post]
 
 
 def read_dataset(directory: Path = DATA_DIR) -> Dataset:
@@ -321,6 +410,8 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
         "watch",
         "forwarders",
         "research_backlog",
+        "channels",
+        "posts",
     ):
         ids = [record.id for record in getattr(data, name)]
         problems += [
@@ -389,6 +480,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
         if watch.url.scheme != "https":
             problems.append(f"watch {watch.id}: needs https")
 
+    problems += _social_problems(data)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
     ]
@@ -428,12 +520,61 @@ def _supplier_conflicts(supplier: Supplier) -> list[str]:
     return problems
 
 
+def _social_problems(data: Dataset) -> list[str]:
+    problems: list[str] = []
+    suppliers = {s.id for s in data.suppliers}
+    products = {p.id for p in data.products}
+    units = {p.kind for p in data.products} | {u.kind for p in data.products for u in p.units}
+    methods = {m.id for m in data.monitoring}
+    channels = {c.id: c for c in data.channels}
+
+    urls = [str(c.url).rstrip("/").lower() for c in data.channels]
+    problems += [
+        f"channels: listed twice: {u}" for u in sorted({u for u in urls if urls.count(u) > 1})
+    ]
+    for channel in data.channels:
+        label = f"channel {channel.id}"
+        if channel.supplier and channel.supplier not in suppliers:
+            problems.append(f"{label}: unknown supplier")
+        if channel.monitoring_source and channel.monitoring_source not in methods:
+            problems.append(f"{label}: unknown monitoring source")
+
+    seen: dict[tuple[str, str | None], str] = {}
+    for post in data.posts:
+        label = f"post {post.id}"
+        channel = channels.get(post.channel)
+        if channel is None:
+            problems.append(f"{label}: unknown channel")
+        elif post.status == "verified" and (channel.owner, channel.status) != (
+            "official",
+            "confirmed",
+        ):
+            problems.append(f"{label}: verified without an official source")
+        if unknown := set(post.products) - products:
+            problems.append(f"{label}: unknown product {', '.join(sorted(unknown))}")
+        if post.unit and post.unit not in units:
+            problems.append(f"{label}: unknown unit")
+        if (post.price or post.deposit) and not post.unit:
+            problems.append(f"{label}: a price needs a unit")
+        if post.published_on and post.published_on > post.discovered_at.date():
+            problems.append(f"{label}: published after it was found")
+        # One listing may price a box and a case, so the unit is part of the key.
+        for url in (post.url, *post.also_at):
+            first = seen.setdefault((str(url), post.unit), post.id)
+            if first != post.id:
+                problems.append(f"{label}: same post as {first}")
+    return problems
+
+
 def _has_primary(sources: list[Source] | list[Claim]) -> bool:
     return any(s.kind == "official_statement" for s in sources)
 
 
-def _all_sources(data: Dataset) -> list[Source]:
-    found: list[Source] = []
+def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
+    found: list[Source | ChannelEvidence | Post] = [
+        *(e for c in data.channels for e in c.evidence),
+        *data.posts,
+    ]
     for p in data.products:
         found += [
             *p.sources,

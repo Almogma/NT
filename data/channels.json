@@ -1,0 +1,4957 @@
+[
+  {
+    "id": "x-official-en",
+    "platform": "x",
+    "name": "NARUTO CARD GAME English Version",
+    "url": "https://x.com/narutotcg_eng",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from Bandai's game website",
+        "text_he": "מקושר מאתר המשחק של Bandai",
+        "url": "https://www.naruto-cardgame.com/en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-official-en",
+    "platform": "facebook_page",
+    "name": "Naruto Card Game English Version",
+    "url": "https://www.facebook.com/narutotcgeng/",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from Bandai's game website",
+        "text_he": "מקושר מאתר המשחק של Bandai",
+        "url": "https://www.naruto-cardgame.com/en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-official-en",
+    "platform": "instagram",
+    "name": "narutotcg_en",
+    "url": "https://www.instagram.com/narutotcg_en/",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from Bandai's game website",
+        "text_he": "מקושר מאתר המשחק של Bandai",
+        "url": "https://www.naruto-cardgame.com/en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-official-en",
+    "platform": "youtube",
+    "name": "NARUTO CARD GAME English Version",
+    "url": "https://www.youtube.com/@NARUTO_TCG_EN",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from Bandai's game website",
+        "text_he": "מקושר מאתר המשחק של Bandai",
+        "url": "https://www.naruto-cardgame.com/en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-official-ja",
+    "platform": "x",
+    "name": "【公式】NARUTOカードゲーム",
+    "url": "https://x.com/narutotcg_jp",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from Bandai's game website",
+        "text_he": "מקושר מאתר המשחק של Bandai",
+        "url": "https://www.naruto-cardgame.com/jp/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-official-ja",
+    "platform": "youtube",
+    "name": "NARUTOカードゲーム",
+    "url": "https://www.youtube.com/@naruto_tcg_jp",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from Bandai's game website",
+        "text_he": "מקושר מאתר המשחק של Bandai",
+        "url": "https://www.naruto-cardgame.com/jp/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-official-asia",
+    "platform": "facebook_page",
+    "name": "NARUTO CARD GAME for Asia",
+    "url": "https://www.facebook.com/NARUTOTCG.forAsia/",
+    "country": null,
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from Bandai's game website",
+        "text_he": "מקושר מאתר המשחק של Bandai",
+        "url": "https://www.naruto-cardgame.com/asia-en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "web-official-en",
+    "platform": "website",
+    "name": "Bandai news, English",
+    "url": "https://www.naruto-cardgame.com/en/news/article-list.php",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": "bandai",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "One of the region editions in the site's own language menu",
+        "text_he": "אחת ממהדורות האזור בתפריט השפות של האתר",
+        "url": "https://www.naruto-cardgame.com/en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "web-official-ja",
+    "platform": "website",
+    "name": "Bandai news, Japanese",
+    "url": "https://www.naruto-cardgame.com/jp/news/article-list.php",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": "bandai",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "One of the region editions in the site's own language menu",
+        "text_he": "אחת ממהדורות האזור בתפריט השפות של האתר",
+        "url": "https://www.naruto-cardgame.com/jp/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "web-official-asia-en",
+    "platform": "website",
+    "name": "Bandai news, Asia in English",
+    "url": "https://www.naruto-cardgame.com/asia-en/news/article-list.php",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": "bandai",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "One of the region editions in the site's own language menu",
+        "text_he": "אחת ממהדורות האזור בתפריט השפות של האתר",
+        "url": "https://www.naruto-cardgame.com/asia-en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "web-official-asia-tc",
+    "platform": "website",
+    "name": "Bandai news, Traditional Chinese",
+    "url": "https://www.naruto-cardgame.com/asia-tc/news/article-list.php",
+    "country": null,
+    "languages": [
+      "zh"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": "bandai",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "One of the region editions in the site's own language menu",
+        "text_he": "אחת ממהדורות האזור בתפריט השפות של האתר",
+        "url": "https://www.naruto-cardgame.com/asia-tc/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-naruto-official",
+    "platform": "x",
+    "name": "NARUTO・BORUTO【原作公式】",
+    "url": "https://x.com/NARUTO_kousiki",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the official NARUTO website",
+        "text_he": "מקושר מהאתר הרשמי של נארוטו",
+        "url": "https://naruto-official.com/news/01_2723",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-naruto-official",
+    "platform": "youtube",
+    "name": "NARUTO/BORUTO official channel",
+    "url": "https://www.youtube.com/@naruto_boruto_officialchannel",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the official NARUTO website",
+        "text_he": "מקושר מהאתר הרשמי של נארוטו",
+        "url": "https://naruto-official.com/news/01_2723",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-bandai-asia",
+    "platform": "facebook_page",
+    "name": "Bandai Card Games for Asia",
+    "url": "https://www.facebook.com/Bandai.Card.Games.Asia/",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "bandai_tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Named as an official page in search results. Bandai's link to it was not checked",
+        "text_he": "מופיע כעמוד רשמי בתוצאות החיפוש. הקישור מצד Bandai לא נבדק",
+        "url": "https://www.facebook.com/Bandai.Card.Games.Asia/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-onepiece-en",
+    "platform": "facebook_page",
+    "name": "One Piece Card Game English Version",
+    "url": "https://www.facebook.com/onepiecetcgen/",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Named as an official page in search results. Bandai's link to it was not checked",
+        "text_he": "מופיע כעמוד רשמי בתוצאות החיפוש. הקישור מצד Bandai לא נבדק",
+        "url": "https://www.facebook.com/onepiecetcgen/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-gundam-en",
+    "platform": "facebook_page",
+    "name": "Gundam Card Game English Version",
+    "url": "https://www.facebook.com/gundamgcgen/",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "bandai_tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Named as an official page in search results. Bandai's link to it was not checked",
+        "text_he": "מופיע כעמוד רשמי בתוצאות החיפוש. הקישור מצד Bandai לא נבדק",
+        "url": "https://www.facebook.com/gundamgcgen/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-onepiece-kr",
+    "platform": "x",
+    "name": "【공식】원피스 카드게임",
+    "url": "https://x.com/ONEPIECE_tcg_KR",
+    "country": "KR",
+    "languages": [
+      "ko"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Names itself the official Korean account. Bandai's link to it was not checked",
+        "text_he": "מציג את עצמו כחשבון הקוריאני הרשמי. הקישור מצד Bandai לא נבדק",
+        "url": "https://x.com/ONEPIECE_tcg_KR",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-naruto-bandai",
+    "platform": "discord",
+    "name": "Naruto Card Game - Bandai 🍥",
+    "url": "https://mee6.xyz/en/i/JG3KiYF7D4",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "discussion"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "access": "join",
+    "audience": {
+      "count": 2557,
+      "as_of": "2026-12-23"
+    },
+    "status": "found",
+    "note": {
+      "en": "The largest server found for this game. Not confirmed as Bandai's.",
+      "he": "השרת הגדול ביותר שנמצא למשחק הזה. לא אושר כשרת של Bandai."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Public invite page shows the name and 2,557 members",
+        "text_he": "עמוד ההזמנה הציבורי מציג את השם ו-2,557 חברים",
+        "url": "https://mee6.xyz/en/i/JG3KiYF7D4",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-hokage",
+    "platform": "discord",
+    "name": "Hokage TCG",
+    "url": "https://discord.com/invite/Ay5Ygty6Yt",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "preorders",
+      "discussion"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "access": "join",
+    "audience": {
+      "count": 113,
+      "as_of": "2026-12-23"
+    },
+    "status": "confirmed",
+    "note": {
+      "en": "Run by a fan site that compares shop prices.",
+      "he": "מופעל על ידי אתר מעריצים שמשווה מחירי חנויות."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://hokagetcg.com/shop",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-hokage",
+    "platform": "facebook_page",
+    "name": "Hokage TCG",
+    "url": "https://www.facebook.com/profile.php?id=61596316630354",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "preorders"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://hokagetcg.com/shop",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "web-hokage",
+    "platform": "website",
+    "name": "Hokage TCG shop comparison",
+    "url": "https://hokagetcg.com/shop",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "preorders"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": {
+      "en": "A useful lead list. Each shop still has to be checked.",
+      "he": "רשימת כיוונים שימושית. עדיין צריך לבדוק כל חנות."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "The page lists about 85 shops with this game",
+        "text_he": "העמוד מציג כ-85 חנויות שמוכרות את המשחק",
+        "url": "https://hokagetcg.com/shop",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-exburst",
+    "platform": "discord",
+    "name": "ExBurst.dev",
+    "url": "https://discord.com/invite/nvB83e62Cb",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "bandai_tcg"
+    ],
+    "uses": [
+      "discussion"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "access": "join",
+    "audience": {
+      "count": 3475,
+      "as_of": "2026-10-23"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://exburst.dev/naruto/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-naruto-sim",
+    "platform": "discord",
+    "name": "Naruto TCG Sim",
+    "url": "https://discord.com/invite/FBZw6p9uMU",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "discussion"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "access": "join",
+    "audience": {
+      "count": 166,
+      "as_of": "2026-10-23"
+    },
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Public invite page shows the name and 166 members",
+        "text_he": "עמוד ההזמנה הציבורי מציג את השם ו-166 חברים",
+        "url": "https://discord.com/invite/FBZw6p9uMU",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "rd-naruto-card-game",
+    "platform": "reddit",
+    "name": "r/NarutoCardGame",
+    "url": "https://www.reddit.com/r/NarutoCardGame/",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "discussion"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "reddit",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": {
+      "en": "Reddit could not be read from here, so its activity was not checked.",
+      "he": "לא היה אפשר לקרוא את Reddit מכאן, ולכן הפעילות בו לא נבדקה."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "A TCG news site calls it the community hub for simulators, rules and events",
+        "text_he": "אתר חדשות TCG מתאר אותו כמרכז הקהילה לסימולטורים, חוקים ואירועים",
+        "url": "https://www.shonentcg.com/blog/naruto-card-game-how-to-play-before-release",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-mythras",
+    "platform": "discord",
+    "name": "GamerTag Mythras",
+    "url": "https://discord.gg/mFg8mbxtTS",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "discussion"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://gamertagmythras.com/blog/naruto-tcg/naruto-card-game-distributors",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-mythras",
+    "platform": "youtube",
+    "name": "GamerTag Mythras",
+    "url": "https://www.youtube.com/channel/UCGp83Usm4riRWlAYa9F2diQ",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://gamertagmythras.com/blog/naruto-tcg/naruto-card-game-distributors",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-team-hokage",
+    "platform": "youtube",
+    "name": "Team Hokage TCG (Bandai Naruto)",
+    "url": "https://www.youtube.com/@HokageJS/videos",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://www.youtube.com/@HokageJS/videos",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "rss-kunai",
+    "platform": "rss",
+    "name": "Kunai.gg news",
+    "url": "https://kunai.gg/en/rss.xml",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "Fan news site. Independent of Bandai.",
+      "he": "אתר חדשות של מעריצים, בלי קשר ל-Bandai."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "The site publishes this feed. Latest item: 20 December 2026",
+        "text_he": "האתר מפרסם את הפיד הזה. הפריט האחרון: 20 בדצמבר 2026",
+        "url": "https://kunai.gg/en/rss.xml",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "web-narutoreca",
+    "platform": "website",
+    "name": "narutoreca pre-order and lottery tracker",
+    "url": "https://narutoreca.com/en/products/preorders/",
+    "country": "JP",
+    "languages": [
+      "ja",
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "preorders",
+      "announcements"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": {
+      "en": "The best single list of Japanese windows found so far.",
+      "he": "הרשימה המרוכזת הטובה ביותר שנמצאה עד כה לחלונות המכירה ביפן."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "The page tracks sale windows and lotteries and links to Bandai for each",
+        "text_he": "העמוד עוקב אחרי חלונות מכירה והגרלות ומקשר ל-Bandai בכל אחד",
+        "url": "https://narutoreca.com/en/products/preorders/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-narutoreca",
+    "platform": "x",
+    "name": "narutoreca",
+    "url": "https://x.com/narutoreca",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "preorders",
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://narutoreca.com/en/products/preorders/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "web-ninmarket",
+    "platform": "website",
+    "name": "忍市 NINMARKET",
+    "url": "https://naruto-tcg-asia.com/preorder",
+    "country": "TW",
+    "languages": [
+      "zh"
+    ],
+    "owner": "marketplace",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "preorders",
+      "buy_sell"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": {
+      "en": "Not authorized by Bandai, by its own statement. The country is read from the operator's name and language.",
+      "he": "לפי הצהרתו אינו מורשה על ידי Bandai. המדינה הוסקה משם המפעיל ומהשפה."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "The site describes itself as an independent trading platform with a free launch pre-order sign-up",
+        "text_he": "האתר מתאר את עצמו כפלטפורמת מסחר עצמאית עם הרשמה חינם להזמנה מוקדמת",
+        "url": "https://naruto-tcg-asia.com/guide/naruto-card-game",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fo-bahamut",
+    "platform": "forum",
+    "name": "巴哈姆特 火影忍者 哈啦板",
+    "url": "https://forum.gamer.com.tw/C.php?bsn=4889&snA=68440",
+    "country": "TW",
+    "languages": [
+      "zh"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "discussion",
+      "announcements"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Search shows a thread about the June 2027 worldwide release",
+        "text_he": "בחיפוש מופיע שרשור על ההשקה העולמית ביוני 2027",
+        "url": "https://forum.gamer.com.tw/C.php?bsn=4889&snA=68440",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fo-dcinside-op",
+    "platform": "forum",
+    "name": "원피스 카드 게임 마이너 갤러리",
+    "url": "https://gall.dcinside.com/mgallery/board/view/?id=onepiececardgame&no=5217",
+    "country": "KR",
+    "languages": [
+      "ko"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "discussion"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=onepiececardgame&no=5217",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fo-daangn-op",
+    "platform": "forum",
+    "name": "원피스카드 커뮤니티",
+    "url": "https://cafe.daangn.com/wonpiseukadeu-k",
+    "country": "KR",
+    "languages": [
+      "ko"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "discussion",
+      "buy_sell"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://cafe.daangn.com/wonpiseukadeu-k",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "web-naruto-tcg-news-de",
+    "platform": "website",
+    "name": "naruto-tcg-news.de",
+    "url": "https://naruto-tcg-news.de/",
+    "country": "DE",
+    "languages": [
+      "de"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "The site says it is an independent fan project",
+        "text_he": "האתר מציין שהוא פרויקט מעריצים עצמאי",
+        "url": "https://naruto-tcg-news.de/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "web-supertcg",
+    "platform": "website",
+    "name": "SUPER TCG",
+    "url": "https://supertcg.club/actualites/naruto-card-game-annonce-nouveau-tcg-bandai/",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "A French card game news site that covers this game",
+        "text_he": "אתר חדשות צרפתי למשחקי קלפים שמסקר את המשחק",
+        "url": "https://supertcg.club/actualites/naruto-card-game-annonce-nouveau-tcg-bandai/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-meisy",
+    "platform": "x",
+    "name": "トレカ最新情報＠MEISY",
+    "url": "https://x.com/Meisy_TCG_News",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "preorders",
+      "restocks",
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Its posts about this game appear in public search",
+        "text_he": "הפוסטים שלו על המשחק מופיעים בחיפוש ציבורי",
+        "url": "https://x.com/Meisy_TCG_News",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-torecamap",
+    "platform": "x",
+    "name": "トレカの地図【トレチズ】",
+    "url": "https://x.com/torecamap",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Its posts about this game appear in public search",
+        "text_he": "הפוסטים שלו על המשחק מופיעים בחיפוש ציבורי",
+        "url": "https://x.com/torecamap",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-naruto-sokuho",
+    "platform": "x",
+    "name": "NARUTOカードゲーム速報まとめ",
+    "url": "https://x.com/DRAGON_BALL_TCG",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Its posts about this game appear in public search",
+        "text_he": "הפוסטים שלו על המשחק מופיעים בחיפוש ציבורי",
+        "url": "https://x.com/DRAGON_BALL_TCG",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-toreca-style",
+    "platform": "x",
+    "name": "トレカスタイル",
+    "url": "https://x.com/gamesearch1",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "preorders",
+      "restocks"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": {
+      "en": "Some posts are paid promotions.",
+      "he": "חלק מהפוסטים הם פרסומת בתשלום."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Its posts about this game appear in public search",
+        "text_he": "הפוסטים שלו על המשחק מופיעים בחיפוש ציבורי",
+        "url": "https://x.com/gamesearch1",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-dengeki",
+    "platform": "x",
+    "name": "電撃オンライン",
+    "url": "https://x.com/dengekionline",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Its posts about this game appear in public search",
+        "text_he": "הפוסטים שלו על המשחק מופיעים בחיפוש ציבורי",
+        "url": "https://x.com/dengekionline",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-orangesamurai",
+    "platform": "x",
+    "name": "OrangeSamuraiD",
+    "url": "https://x.com/OrangeSamuraiD",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Its posts about this game appear in public search",
+        "text_he": "הפוסטים שלו על המשחק מופיעים בחיפוש ציבורי",
+        "url": "https://x.com/OrangeSamuraiD",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-pokehex",
+    "platform": "x",
+    "name": "PokeHEX",
+    "url": "https://x.com/PokeHEX5555",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Its posts about this game appear in public search",
+        "text_he": "הפוסטים שלו על המשחק מופיעים בחיפוש ציבורי",
+        "url": "https://x.com/PokeHEX5555",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-andycollectz",
+    "platform": "x",
+    "name": "Andy Collectz",
+    "url": "https://x.com/AndyCollectz",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "preorders"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": {
+      "en": "Some posts are paid promotions.",
+      "he": "חלק מהפוסטים הם פרסומת בתשלום."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Its posts about this game appear in public search",
+        "text_he": "הפוסטים שלו על המשחק מופיעים בחיפוש ציבורי",
+        "url": "https://x.com/AndyCollectz",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-pokecop",
+    "platform": "x",
+    "name": "Pokecop",
+    "url": "https://x.com/Pokecop_",
+    "country": null,
+    "languages": [
+      "fr"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "preorders"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Its posts about this game appear in public search",
+        "text_he": "הפוסטים שלו על המשחק מופיעים בחיפוש ציבורי",
+        "url": "https://x.com/Pokecop_",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-crocodeal",
+    "platform": "x",
+    "name": "Le CrocoDeal",
+    "url": "https://x.com/le_crocodeal",
+    "country": null,
+    "languages": [
+      "fr"
+    ],
+    "owner": "creator",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "preorders",
+      "restocks"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Its posts about this game appear in public search",
+        "text_he": "הפוסטים שלו על המשחק מופיעים בחיפוש ציבורי",
+        "url": "https://x.com/le_crocodeal",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-dragonstar-ikebukuro",
+    "platform": "x",
+    "name": "ドラゴンスター池袋店",
+    "url": "https://x.com/ds_ikebukur0",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "bandai_tcg",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "restocks"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "Hosts Bandai's demo event on 16 January 2027.",
+      "he": "מארחת את אירוע ההדגמה של Bandai ב-16 בינואר 2027."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://dorasuta.jp/shop/detail?scd=17",
+        "checked_at": "2026-12-23T19:06:00Z"
+      },
+      {
+        "text": "Bandai lists the shop as a demo event venue",
+        "text_he": "Bandai מציינת את החנות כמקום לאירוע הדגמה",
+        "url": "https://www.naruto-cardgame.com/jp/news/premier-demo-deck-event.php",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-dragonstar-akiba",
+    "platform": "x",
+    "name": "ドラゴンスター秋葉原駅前店",
+    "url": "https://x.com/ds_akiba_ekimae",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "restocks"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://x.com/ds_akiba_ekimae",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-grimshop",
+    "platform": "x",
+    "name": "GRIM SHOP",
+    "url": "https://x.com/Grim_shop",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "preorders"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Its Naruto pre-orders seen so far are for Kayou cards, not Bandai's game",
+        "text_he": "ההזמנות המוקדמות שלו לנארוטו שנראו עד כה הן לקלפי Kayou, לא למשחק של Bandai",
+        "url": "https://x.com/Grim_shop/status/2082184638068658652",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-cardlabo-ikebukuro",
+    "platform": "x",
+    "name": "カードラボ池袋店",
+    "url": "https://x.com/ikebukuro_labo",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": {
+      "en": "Hosts Bandai's demo event on 31 January 2027.",
+      "he": "מארחת את אירוע ההדגמה של Bandai ב-31 בינואר 2027."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://x.com/ikebukuro_labo",
+        "checked_at": "2026-12-23T19:06:00Z"
+      },
+      {
+        "text": "Bandai lists the shop as a demo event venue",
+        "text_he": "Bandai מציינת את החנות כמקום לאירוע הדגמה",
+        "url": "https://www.naruto-cardgame.com/jp/news/premier-demo-deck-event.php",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-hobbystation-omiya",
+    "platform": "x",
+    "name": "ホビーステーション大宮店",
+    "url": "https://x.com/hbst_omiya",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": {
+      "en": "Hosts Bandai's demo event on 17 January 2027.",
+      "he": "מארחת את אירוע ההדגמה של Bandai ב-17 בינואר 2027."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://x.com/hbst_omiya",
+        "checked_at": "2026-12-23T19:06:00Z"
+      },
+      {
+        "text": "Bandai lists the shop as a demo event venue",
+        "text_he": "Bandai מציינת את החנות כמקום לאירוע הדגמה",
+        "url": "https://www.naruto-cardgame.com/jp/news/premier-demo-deck-event.php",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "rss-shonentcg",
+    "platform": "rss",
+    "name": "Shonen TCG",
+    "url": "https://www.shonentcg.com/rss.xml",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "bandai_tcg",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.shonentcg.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "nl-sc-collection",
+    "platform": "newsletter",
+    "name": "SC Collection weekly newsletter",
+    "url": "https://www.sc-collection.sg/",
+    "country": "SG",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "sc-collection",
+    "topics": [
+      "one_piece",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "preorders"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "email",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "The shop also has a Telegram group. Its link could not be read.",
+      "he": "לחנות יש גם קבוצת טלגרם. לא היה אפשר לקרוא את הקישור."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Sign-up form on the shop's own site",
+        "text_he": "טופס הרשמה באתר החנות",
+        "url": "https://www.sc-collection.sg/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "tg-turol",
+    "platform": "telegram",
+    "name": "Turol Games",
+    "url": "https://t.me/turolgames2023",
+    "country": "ES",
+    "languages": [
+      "es"
+    ],
+    "owner": "retailer",
+    "supplier": "turol",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "telegram",
+    "access": "public",
+    "audience": {
+      "count": 492,
+      "as_of": "2026-12-23"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.turolgames.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "wa-turol",
+    "platform": "whatsapp",
+    "name": "Turol Games",
+    "url": "https://whatsapp.com/channel/0029Vb7C9KyK0IBZMdmXhm0M",
+    "country": "ES",
+    "languages": [
+      "es"
+    ],
+    "owner": "retailer",
+    "supplier": "turol",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.turolgames.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-turol",
+    "platform": "facebook_page",
+    "name": "Turol Games",
+    "url": "https://www.facebook.com/turolgames",
+    "country": "ES",
+    "languages": [
+      "es"
+    ],
+    "owner": "retailer",
+    "supplier": "turol",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.turolgames.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-turol",
+    "platform": "instagram",
+    "name": "Turol Games",
+    "url": "https://www.instagram.com/turolgames/",
+    "country": "ES",
+    "languages": [
+      "es"
+    ],
+    "owner": "retailer",
+    "supplier": "turol",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.turolgames.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-turol",
+    "platform": "x",
+    "name": "Turol Games",
+    "url": "https://x.com/TurolGames",
+    "country": "ES",
+    "languages": [
+      "es"
+    ],
+    "owner": "retailer",
+    "supplier": "turol",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.turolgames.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-hobbytown-my",
+    "platform": "instagram",
+    "name": "Hobby Town Malaysia",
+    "url": "https://www.instagram.com/hobbytown_my",
+    "country": "MY",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "hobbytown-my",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://hobbytown.com.my/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-hobbytown-my",
+    "platform": "facebook_page",
+    "name": "Hobby Town Malaysia",
+    "url": "https://www.facebook.com/profile.php?id=61578961247925",
+    "country": "MY",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "hobbytown-my",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://hobbytown.com.my/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-brave-soul",
+    "platform": "facebook_page",
+    "name": "Brave Soul TCG",
+    "url": "https://www.facebook.com/bravesoulcard",
+    "country": "HK",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "brave-soul",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.bravesoulcard.com/en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-brave-soul",
+    "platform": "instagram",
+    "name": "Brave Soul TCG",
+    "url": "https://www.instagram.com/bravesoul_tcg",
+    "country": "HK",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "brave-soul",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.bravesoulcard.com/en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-kira-cards",
+    "platform": "instagram",
+    "name": "Kira Cards",
+    "url": "https://www.instagram.com/kiracardsTCG/",
+    "country": "TH",
+    "languages": [
+      "th",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "kira-cards",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.kira-cards.com/en",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-kira-cards",
+    "platform": "facebook_page",
+    "name": "Kira Cards",
+    "url": "https://www.facebook.com/KiracardsTCG",
+    "country": "TH",
+    "languages": [
+      "th",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "kira-cards",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.kira-cards.com/en",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-japan-tcg-direct",
+    "platform": "instagram",
+    "name": "Japan TCG Direct",
+    "url": "https://www.instagram.com/japantcgdirect/",
+    "country": "JP",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "japan-tcg-direct",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://japantcgdirect.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-jct",
+    "platform": "instagram",
+    "name": "JCT Store",
+    "url": "https://www.instagram.com/japantcgpulse/",
+    "country": "JP",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "jct",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://jctstore.jp/en",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-jct",
+    "platform": "youtube",
+    "name": "JCT Store",
+    "url": "https://www.youtube.com/@JCTStore",
+    "country": "JP",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "jct",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://jctstore.jp/en",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-card-master",
+    "platform": "facebook_page",
+    "name": "Card Master",
+    "url": "https://www.facebook.com/CardMasterIL",
+    "country": "IL",
+    "languages": [
+      "he"
+    ],
+    "owner": "retailer",
+    "supplier": "card-master",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.cardmaster.co.il/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-bdv",
+    "platform": "facebook_page",
+    "name": "BDV Trading",
+    "url": "https://www.facebook.com/profile.php?id=61554545384026",
+    "country": "IL",
+    "languages": [
+      "he"
+    ],
+    "owner": "retailer",
+    "supplier": "bdv",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.bdvtrading.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-bdv",
+    "platform": "instagram",
+    "name": "BDV Trading",
+    "url": "https://www.instagram.com/BDVTrading",
+    "country": "IL",
+    "languages": [
+      "he"
+    ],
+    "owner": "retailer",
+    "supplier": "bdv",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.bdvtrading.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-oupi",
+    "platform": "facebook_page",
+    "name": "Oupi",
+    "url": "https://www.facebook.com/oupi.eu/",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": "oupi",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://oupi.eu/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-oupi",
+    "platform": "instagram",
+    "name": "Oupi",
+    "url": "https://www.instagram.com/oupi_fr/",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": "oupi",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://oupi.eu/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "tg-jumanji",
+    "platform": "telegram",
+    "name": "Jumanji Games",
+    "url": "https://t.me/jumanjigamesit",
+    "country": "IT",
+    "languages": [
+      "it"
+    ],
+    "owner": "retailer",
+    "supplier": "jumanji",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "telegram",
+    "access": "public",
+    "audience": {
+      "count": 50,
+      "as_of": "2026-12-23"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.jumanjigames.it/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-jumanji",
+    "platform": "facebook_page",
+    "name": "Jumanji Games",
+    "url": "https://www.facebook.com/jumanji.moschinisamuele/",
+    "country": "IT",
+    "languages": [
+      "it"
+    ],
+    "owner": "retailer",
+    "supplier": "jumanji",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.jumanjigames.it/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-jumanji",
+    "platform": "instagram",
+    "name": "Jumanji Games",
+    "url": "https://www.instagram.com/jumanji_by_moschini_samuele/",
+    "country": "IT",
+    "languages": [
+      "it"
+    ],
+    "owner": "retailer",
+    "supplier": "jumanji",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.jumanjigames.it/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "wa-teostore",
+    "platform": "whatsapp",
+    "name": "TeoStore",
+    "url": "https://chat.whatsapp.com/Hx3c0KuA2VaEG3Tjbb1NJH",
+    "country": "IT",
+    "languages": [
+      "it"
+    ],
+    "owner": "retailer",
+    "supplier": "teostore",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://teostore.it/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-tcghaven",
+    "platform": "instagram",
+    "name": "TCG Haven",
+    "url": "https://www.instagram.com/tcghavennl/",
+    "country": "NL",
+    "languages": [
+      "nl",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "tcghaven",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcghaven.nl/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-skyfox",
+    "platform": "discord",
+    "name": "Skyfox Games",
+    "url": "https://discord.gg/KmaPXucC",
+    "country": "CA",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "skyfox",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://skyfoxgames.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-skyfox",
+    "platform": "facebook_page",
+    "name": "Skyfox Games",
+    "url": "https://www.facebook.com/SkyfoxGames/",
+    "country": "CA",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "skyfox",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://skyfoxgames.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-skyfox",
+    "platform": "instagram",
+    "name": "Skyfox Games",
+    "url": "https://www.instagram.com/skyfoxgamesoshawa/",
+    "country": "CA",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "skyfox",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://skyfoxgames.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-skyfox",
+    "platform": "youtube",
+    "name": "Skyfox Games",
+    "url": "https://www.youtube.com/@SkyfoxGamesTCG",
+    "country": "CA",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "skyfox",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://skyfoxgames.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-arcane",
+    "platform": "discord",
+    "name": "Arcane Maid Café",
+    "url": "https://discord.gg/m4akY5rpyv",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "arcane",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://arcanecafe.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-arcane",
+    "platform": "facebook_page",
+    "name": "Arcane Maid Café",
+    "url": "https://facebook.com/arcanecafe",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "arcane",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://arcanecafe.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-arcane",
+    "platform": "instagram",
+    "name": "Arcane Maid Café",
+    "url": "https://instagram.com/arcanemaidcafe",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "arcane",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://arcanecafe.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-arcane",
+    "platform": "x",
+    "name": "Arcane Maid Café",
+    "url": "https://twitter.com/arcanemaidcafe",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "arcane",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://arcanecafe.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-gametrade",
+    "platform": "facebook_page",
+    "name": "Gametrade Distribuzione",
+    "url": "https://www.facebook.com/gametrade.it",
+    "country": "IT",
+    "languages": [
+      "it"
+    ],
+    "owner": "distributor",
+    "supplier": "gametrade",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.gametrade.it/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-gametrade",
+    "platform": "instagram",
+    "name": "Gametrade Distribuzione",
+    "url": "https://www.instagram.com/gametrade_distribuzione/",
+    "country": "IT",
+    "languages": [
+      "it"
+    ],
+    "owner": "distributor",
+    "supplier": "gametrade",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.gametrade.it/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-tcg-factory",
+    "platform": "facebook_page",
+    "name": "TCG Factory",
+    "url": "https://www.facebook.com/tcgfactory",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "tcg-factory",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcgfactory.com/en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-tcg-factory",
+    "platform": "instagram",
+    "name": "TCG Factory",
+    "url": "https://www.instagram.com/tcgfactory/",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "tcg-factory",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcgfactory.com/en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-tcg-factory",
+    "platform": "x",
+    "name": "TCG Factory",
+    "url": "https://twitter.com/tcgfactory",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "tcg-factory",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcgfactory.com/en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-tcg-factory",
+    "platform": "youtube",
+    "name": "TCG Factory",
+    "url": "https://www.youtube.com/channel/UCuan5zd3htnP6HZUQcjxSLQ",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "tcg-factory",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcgfactory.com/en/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-southern-hobby",
+    "platform": "facebook_page",
+    "name": "Southern Hobby Distribution",
+    "url": "https://www.facebook.com/SouthernHobbyDistribution/",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "southern-hobby",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.southernhobby.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-southern-hobby",
+    "platform": "instagram",
+    "name": "Southern Hobby Distribution",
+    "url": "https://www.instagram.com/southernhobby/",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "southern-hobby",
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.southernhobby.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-ninpo",
+    "platform": "instagram",
+    "name": "Ninpo Store",
+    "url": "https://www.instagram.com/ninpostoretcg",
+    "country": "ES",
+    "languages": [
+      "es"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://ninpostore.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-ninpo",
+    "platform": "x",
+    "name": "Ninpo Store",
+    "url": "https://x.com/ninpostore",
+    "country": "ES",
+    "languages": [
+      "es"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://ninpostore.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "wa-ninpo",
+    "platform": "whatsapp",
+    "name": "Ninpo Store",
+    "url": "https://chat.whatsapp.com/Hw09rB5C6XcIInrH6zGrZN",
+    "country": "ES",
+    "languages": [
+      "es"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://ninpostore.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-toywiz",
+    "platform": "x",
+    "name": "ToyWiz",
+    "url": "https://x.com/toywizdotcom",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://toywiz.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-toywiz",
+    "platform": "facebook_page",
+    "name": "ToyWiz",
+    "url": "https://www.facebook.com/toywizdotcom",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://toywiz.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-toywiz",
+    "platform": "instagram",
+    "name": "ToyWiz",
+    "url": "https://instagram.com/toywizdotcom/",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://toywiz.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-onepiece-vault",
+    "platform": "facebook_page",
+    "name": "The One Piece Vault",
+    "url": "https://www.facebook.com/TheOnePieceVault",
+    "country": "RO",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.theonepiecevault.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-onepiece-vault",
+    "platform": "instagram",
+    "name": "The One Piece Vault",
+    "url": "https://www.instagram.com/theonepiecevault/",
+    "country": "RO",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.theonepiecevault.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-rgfk",
+    "platform": "facebook_page",
+    "name": "RGFK",
+    "url": "https://www.facebook.com/profile.php?id=61575859288506",
+    "country": "PL",
+    "languages": [
+      "pl"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://rgfk.pl/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-lorenzone",
+    "platform": "discord",
+    "name": "LorenZone",
+    "url": "https://discord.gg/yaWYPVE5BC",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "access": "join",
+    "audience": {
+      "count": 1437,
+      "as_of": "2026-12-23"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://lorenzone.fr/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-lorenzone",
+    "platform": "facebook_page",
+    "name": "LorenZone",
+    "url": "https://www.facebook.com/profile.php?id=61551477920855",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://lorenzone.fr/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-lorenzone",
+    "platform": "instagram",
+    "name": "LorenZone",
+    "url": "https://instagram.com/lorenzone.fr",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://lorenzone.fr/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-lorenzone",
+    "platform": "youtube",
+    "name": "LorenZone",
+    "url": "https://www.youtube.com/@LorenZone_fr",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://lorenzone.fr/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-metamorph",
+    "platform": "instagram",
+    "name": "Metamorph Center",
+    "url": "https://instagram.com/metamorph_tcg",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://metamorphcenter.com/en",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-metamorph",
+    "platform": "x",
+    "name": "Metamorph Center",
+    "url": "https://x.com/metamorphcenter",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://metamorphcenter.com/en",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "wa-metamorph",
+    "platform": "whatsapp",
+    "name": "Metamorph Center",
+    "url": "https://chat.whatsapp.com/ER9WdtpqjBS4jvyXG8yc2I",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://metamorphcenter.com/en",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-chococards",
+    "platform": "instagram",
+    "name": "ChocoCards",
+    "url": "https://www.instagram.com/chococards.be",
+    "country": "BE",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://chococards.be/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-altair",
+    "platform": "instagram",
+    "name": "Altair TCG",
+    "url": "https://www.instagram.com/altairtcg/",
+    "country": "ES",
+    "languages": [
+      "es"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://altairtcg.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-altair",
+    "platform": "youtube",
+    "name": "Altair TCG",
+    "url": "https://www.youtube.com/@AltairTcg",
+    "country": "ES",
+    "languages": [
+      "es"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://altairtcg.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-metagames-ch",
+    "platform": "instagram",
+    "name": "Metagames",
+    "url": "https://instagram.com/metagames.ch",
+    "country": "CH",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://metagames.ch/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-metagames-ch",
+    "platform": "x",
+    "name": "Metagames",
+    "url": "https://twitter.com/MetaGames_CH",
+    "country": "CH",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://metagames.ch/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-lootable",
+    "platform": "facebook_page",
+    "name": "Lootable",
+    "url": "https://www.facebook.com/lootablecards/",
+    "country": "AU",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://lootable.com.au/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-lootable",
+    "platform": "instagram",
+    "name": "Lootable",
+    "url": "https://www.instagram.com/lootablecards/",
+    "country": "AU",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://lootable.com.au/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-cartell",
+    "platform": "discord",
+    "name": "Cartell Games",
+    "url": "https://discord.gg/VbNkv5p4Ch",
+    "country": "AU",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.cartellgames.com.au/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-cartell",
+    "platform": "facebook_page",
+    "name": "Cartell Games",
+    "url": "https://www.facebook.com/profile.php?id=61577502121256",
+    "country": "AU",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.cartellgames.com.au/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-cartell",
+    "platform": "instagram",
+    "name": "Cartell Games",
+    "url": "https://www.instagram.com/cartellgames",
+    "country": "AU",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.cartellgames.com.au/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-cartell",
+    "platform": "youtube",
+    "name": "Cartell Games",
+    "url": "https://www.youtube.com/@cartellgames/shorts",
+    "country": "AU",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.cartellgames.com.au/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-thesix",
+    "platform": "discord",
+    "name": "TheSix TCGs Markham",
+    "url": "https://discord.gg/8md5rbv8V",
+    "country": "CA",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://thesixtcgsmarkham.ca/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-thesix",
+    "platform": "facebook_page",
+    "name": "TheSix TCGs Markham",
+    "url": "https://www.facebook.com/people/6ix-TCGs/61591251791407/",
+    "country": "CA",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://thesixtcgsmarkham.ca/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-thesix",
+    "platform": "instagram",
+    "name": "TheSix TCGs Markham",
+    "url": "https://www.instagram.com/thesixtcgsmarkham/",
+    "country": "CA",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://thesixtcgsmarkham.ca/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-tcgisrael",
+    "platform": "instagram",
+    "name": "TCGisrael",
+    "url": "https://www.instagram.com/tcgisrael",
+    "country": "IL",
+    "languages": [
+      "he"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcgisrael.co.il/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-tcgisrael",
+    "platform": "facebook_page",
+    "name": "TCGisrael",
+    "url": "https://www.facebook.com/profile.php?id=61594261048810",
+    "country": "IL",
+    "languages": [
+      "he"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcgisrael.co.il/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-anime-market-il",
+    "platform": "instagram",
+    "name": "Anime Market",
+    "url": "https://www.instagram.com/animemarketisrael",
+    "country": "IL",
+    "languages": [
+      "he"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "No Naruto listing was seen on its site yet. It sells other card games.",
+      "he": "עדיין לא נראה באתר מוצר נארוטו. החנות מוכרת משחקי קלפים אחרים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://anime-market.co.il/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-tcg-ph",
+    "platform": "facebook_page",
+    "name": "TCG Philippines",
+    "url": "https://www.facebook.com/profile.php?id=61592780844119",
+    "country": "PH",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcg-ph.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fg-tcg-ph",
+    "platform": "facebook_group",
+    "name": "TCG Philippines group",
+    "url": "https://www.facebook.com/share/g/1H3cndoVCt/",
+    "country": "PH",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "naruto",
+      "one_piece",
+      "tcg"
+    ],
+    "uses": [
+      "preorders",
+      "buy_sell"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": "facebook-groups",
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcg-ph.com/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fg-collector-deals",
+    "platform": "facebook_group",
+    "name": "Collector Deals groups",
+    "url": "https://collectordeals.co.il/",
+    "country": "IL",
+    "languages": [
+      "he"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "one_piece",
+      "tcg"
+    ],
+    "uses": [
+      "buy_sell"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": "facebook-groups",
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "The shop's home page links to six Facebook groups. Their names could not be read. Nothing about Naruto was seen.",
+      "he": "דף הבית של החנות מקשר לשש קבוצות פייסבוק. לא היה אפשר לקרוא את שמותיהן. לא נראה שם דבר על נארוטו."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://collectordeals.co.il/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fg-sg-onepiece",
+    "platform": "facebook_group",
+    "name": "Singapore One Piece Trading Card Game Marketplace",
+    "url": "https://www.facebook.com/groups/1161433044705408/",
+    "country": "SG",
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "buy_sell"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": "facebook-groups",
+    "access": "unknown",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://www.facebook.com/groups/1161433044705408/posts/2052331638948873/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-japstore-ph",
+    "platform": "facebook_page",
+    "name": "JapStore PH Cards & Hobbies",
+    "url": "https://www.facebook.com/p/JapStore-PH-Cards-Hobbies-100094538074584/",
+    "country": "PH",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "preorders"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "backlog",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://www.facebook.com/p/JapStore-PH-Cards-Hobbies-100094538074584/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-gh-cardgames",
+    "platform": "facebook_page",
+    "name": "GH Cardgames",
+    "url": "https://www.facebook.com/GHcard.th/",
+    "country": "TH",
+    "languages": [
+      "th"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "preorders"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "backlog",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://www.facebook.com/GHcard.th/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-cardmarket-op",
+    "platform": "facebook_page",
+    "name": "Cardmarket - One Piece",
+    "url": "https://www.facebook.com/CardmarketOP/",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "marketplace",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://www.facebook.com/CardmarketOP/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "tg-gamewerks",
+    "platform": "telegram",
+    "name": "Gamewerks",
+    "url": "https://t.me/GamewerksSG",
+    "country": "SG",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "bandai_tcg",
+      "tcg"
+    ],
+    "uses": [
+      "preorders",
+      "restocks"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "telegram",
+    "access": "public",
+    "audience": {
+      "count": 2270,
+      "as_of": "2026-12-23"
+    },
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Public channel preview read. No Naruto post on the latest page",
+        "text_he": "תצוגת הערוץ הציבורית נקראה. אין פוסט על נארוטו בעמוד האחרון",
+        "url": "https://t.me/s/GamewerksSG",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "tg-mugi",
+    "platform": "telegram",
+    "name": "Mugi TCG",
+    "url": "https://t.me/mugitcg",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "preorders",
+      "restocks"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "telegram",
+    "access": "public",
+    "audience": {
+      "count": 15300,
+      "as_of": "2026-12-23"
+    },
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Public channel preview read. No Naruto post on the latest page",
+        "text_he": "תצוגת הערוץ הציבורית נקראה. אין פוסט על נארוטו בעמוד האחרון",
+        "url": "https://t.me/s/mugitcg",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "tg-sg-onepiece",
+    "platform": "telegram",
+    "name": "One Piece TCG Maketplace 🇸🇬",
+    "url": "https://t.me/+e_6LiSEet1YwNGJl",
+    "country": "SG",
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "buy_sell"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "telegram",
+    "access": "join",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://t.me/+e_6LiSEet1YwNGJl",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "tg-cosmic-vault",
+    "platform": "telegram",
+    "name": "Cosmic Vault TCG @ Gambas",
+    "url": "https://t.me/cosmic_vault",
+    "country": "SG",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "preorders",
+      "restocks"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "telegram",
+    "access": "public",
+    "audience": null,
+    "status": "backlog",
+    "note": {
+      "en": "The page could not be read. The country is taken from the place name Gambas.",
+      "he": "לא היה אפשר לקרוא את העמוד. המדינה הוסקה משם המקום Gambas."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://t.me/s/cosmic_vault?before=440",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "tg-op-pokemon",
+    "platform": "telegram",
+    "name": "One Piece and pokemon TCG",
+    "url": "https://t.me/+y3l_xIvF04hmNmFk",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "buy_sell"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "telegram",
+    "access": "join",
+    "audience": {
+      "count": 305,
+      "as_of": "2026-10-13"
+    },
+    "status": "backlog",
+    "note": {
+      "en": "No business name or address is given. Do not pay here before the seller is identified.",
+      "he": "אין שם עסק או כתובת. לא לשלם שם לפני שמזהים את המוכר."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Public invite page shows 305 members and offers worldwide shipping",
+        "text_he": "עמוד ההזמנה הציבורי מציג 305 חברים ומציע משלוח לכל העולם",
+        "url": "https://t.me/+y3l_xIvF04hmNmFk",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "tg-shippuden-il",
+    "platform": "telegram",
+    "name": "שיפודן ישראל",
+    "url": "https://t.me/ShippudenIsrael",
+    "country": "IL",
+    "languages": [
+      "he"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "discussion"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "telegram",
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "The Israeli Naruto fan community. Manga and anime, not cards.",
+      "he": "קהילת מעריצי נארוטו בישראל. מנגה ואנימה, לא קלפים."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://shippuden.co.il/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-shippuden-il",
+    "platform": "facebook_page",
+    "name": "שיפודן ישראל",
+    "url": "https://www.facebook.com/shippudenil/",
+    "country": "IL",
+    "languages": [
+      "he"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "discussion"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://shippuden.co.il/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "mp-carousell-sg",
+    "platform": "marketplace",
+    "name": "Carousell Singapore, Naruto TCG",
+    "url": "https://www.carousell.sg/toys-collectibles/card-boxes-cases/naruto-tcg/q-8014/",
+    "country": "SG",
+    "languages": [
+      "en"
+    ],
+    "owner": "marketplace",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "preorders",
+      "buy_sell"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": {
+      "en": "Private and small sellers. A listing does not prove an allocation.",
+      "he": "מוכרים פרטיים וקטנים. מודעה אינה הוכחה להקצאה."
+    },
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "Live search page with pre-orders for this game",
+        "text_he": "עמוד חיפוש פעיל עם הזמנות מוקדמות למשחק",
+        "url": "https://www.carousell.sg/toys-collectibles/card-boxes-cases/naruto-tcg/q-8014/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  },
+  {
+    "id": "mp-carousell-hk",
+    "platform": "marketplace",
+    "name": "Carousell Hong Kong, 火影忍者咭",
+    "url": "https://www.carousell.com.hk/%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%92%AD/q/",
+    "country": "HK",
+    "languages": [
+      "zh"
+    ],
+    "owner": "marketplace",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "buy_sell"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "backlog",
+    "note": null,
+    "discovered_at": "2026-12-23T19:06:00Z",
+    "evidence": [
+      {
+        "text": "The page exists in search but could not be read",
+        "text_he": "העמוד מופיע בחיפוש אך לא היה אפשר לקרוא אותו",
+        "url": "https://www.carousell.com.hk/%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%92%AD/q/",
+        "checked_at": "2026-12-23T19:06:00Z"
+      }
+    ]
+  }
+]
