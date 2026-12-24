@@ -46,9 +46,11 @@ const CHAINS: Record<string, [string, string, string]> = {
   booster_pack: ["booster_pack", "booster_box", "booster_case"],
   starter_deck: ["starter_deck", "starter_display", "starter_case"],
   double_pack: ["double_pack", "display", "double_case"],
+  // A blister has no display of its own: whatever holds many of them is the case.
+  blister: ["blister", "blister_case", "blister_case"],
 };
 /** Kinds whose name says more than a code beside it: a double pack is often listed with NT-01. */
-const OWN_NAME = ["double_pack", "starter_set", "premium", "accessory"];
+const OWN_NAME = ["double_pack", "blister", "starter_set", "premium", "accessory"];
 const UNSAFE = new Set(["unit_mixed", "unit_mismatch", "unit_unclear", "several_units", "packaging_mismatch", "not_genuine", "empty_box", "mystery", "digital", "product_mismatch"]);
 const DOUBTFUL = new Set(["language_unstated", "language_both", "code_and_name", "barcode_conflict"]);
 /** Further below the reference than this, a price is often a deposit or one pack. */
@@ -103,7 +105,7 @@ export function validBarcode(value: string): boolean {
 
 /** The known packages of a product, from the smallest. `packed` is null where no source states the size. */
 export function packaging(product: Product): { kind: string; packed: Unit | null }[] {
-  const chain = CHAINS[product.kind] ?? [product.kind];
+  const chain = [...new Set(CHAINS[product.kind] ?? [product.kind])];
   return chain.map((kind) => ({ kind, packed: product.units.find((u) => u.kind === kind) ?? null }));
 }
 
@@ -187,7 +189,7 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
   function byName(): { base: string; strong: boolean } | null {
     const spelled = listing.code ? [...plain(listing.code).matchAll(pattern(rules.codes))] : text.all(rules.codes);
     const codes = [...new Set(spelled.map((m) => `${m[1]}-${m[2]}`.toUpperCase()))];
-    const byCode = new Map(catalogue.filter((p) => p.code).map((p) => [p.code!, p]));
+    const byCode = new Map(catalogue.filter((p) => p.code && p.kind !== "blister").map((p) => [p.code!, p]));
     // A code in the title settles it, whatever the address says about another product.
     const places = search(rules.codes, text.places[0]) ? text.places.slice(0, 1) : text.places;
     const kinds = rules.kinds as [string, string][];
@@ -209,7 +211,8 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
     }
     if (ours.length) {
       const [code] = ours as [string];
-      const product = byCode.get(code)!;
+      // One set has its packs in boxes and its blisters under the same code.
+      const product = catalogue.find((p) => p.code === code && p.kind === kind) ?? byCode.get(code)!;
       const agrees = kind === null || kind === product.kind;
       if (!agrees) warn("code_and_name", code);
       if (agrees || !OWN_NAME.includes(kind!)) {
@@ -269,7 +272,10 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
       warn("language_both");
       return editions.get("en") ?? any[0]!;
     }
-    if (any.length === 1) return any[0]!;
+    if (any.length === 1) {
+      if (!["en", "ja"].includes(any[0]!.language)) warn("language_unstated");
+      return any[0]!;
+    }
     if (search(rules.kana, text.places[0])) {
       reason("language", "ja");
       return editions.get("ja")!;
@@ -319,14 +325,14 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
     }
     const [single, box, crate] = chain;
     const size = new Map(units.map((u) => [u.kind, u.quantity]));
-    const booster = kind === "booster_pack";
+    const booster = kind === "booster_pack" || kind === "blister";
     let inside = text.number(booster ? rules.counts.booster_pack : rules.counts.starter_deck);
     if (!booster && !(inside && inside > 1)) inside = text.number(rules.counts.in_display);
     const boxes = text.number(rules.counts.booster_box);
     // The title decides first, and in it the largest package named.
     const level = text.places.flatMap((place) => (["case", "box", "single"] as const).filter((name) => search(rules.levels[name], place)))[0];
     if (level === "case") {
-      compareSize(size.get(crate), boxes);
+      compareSize(size.get(crate), crate === box ? inside : boxes);
       return crate;
     }
     if (level === "box") {
@@ -344,7 +350,7 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
       return single;
     }
     // "Naruto ST-01" alone, or with a barcode, says nothing about one deck or a whole display.
-    const named = !booster && text.find((rules.kinds as [string, string][]).find(([id]) => id === kind)![1]);
+    const named = kind !== "booster_pack" && text.find((rules.kinds as [string, string][]).find(([id]) => id === kind)![1]);
     return level || named ? single : null;
   }
 
@@ -376,6 +382,6 @@ export function findingText({ id, value }: Finding): string {
     return t(key, { said, known });
   }
   const units = ["unit", "unit_mismatch", "barcode_other_unit"];
-  const isLanguage = value === "en" || value === "ja";
+  const isLanguage = value === "en" || value === "ja" || value === "fr";
   return t(key, { value: value === null ? "" : units.includes(id) ? kindName(value) : isLanguage ? languageName(value) : value });
 }

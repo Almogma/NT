@@ -155,6 +155,9 @@ textarea:placeholder-shown { direction: inherit; unicode-bidi: normal; }
 .brand.small { display: none; padding: 0; }
 .brand .logo { width: auto; height: 42px; border-radius: 10px; border: 1px solid var(--line); }
 .brand.small .logo { height: 36px; }
+/* A square logo holds its name in small letters. */
+[data-game="one-piece"] .brand:not(.small) .logo { height: 56px; }
+[data-game="one-piece"] .brand.small .logo { height: 44px; border-radius: 8px; }
 .fold { border: 0; background: none; color: var(--ink-3); width: 36px; min-height: 36px; }
 [dir="rtl"] .fold .icon { scale: -1 1; }
 .nav-group { margin-bottom: 12px; }
@@ -265,6 +268,7 @@ section.open-block { background: none; border: 0; box-shadow: none; padding: 0; 
 .tag.urgent { background: var(--warn-soft); color: var(--warn); }
 .lang { font-weight: 650; }
 .lang-en { background: var(--cool-soft); color: var(--cool); }
+.lang-fr { background: var(--raised); color: var(--ink-2); }
 .lang-ja { background: var(--violet-soft); color: var(--violet); }
 .state-preorder, .state-in_stock { background: var(--good-soft); color: var(--good); }
 .state-sold_out { background: var(--bad-soft); color: var(--bad); }

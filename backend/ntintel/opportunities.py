@@ -18,7 +18,7 @@ from ntintel.agent import FACTORS, ZONE, AgentSettings, Factor
 from ntintel.allocation import Allocation, allocation_of
 from ntintel.checkout import Purchase, checkout_of
 from ntintel.connectors import OPEN, ZERO_DECIMAL
-from ntintel.dataset import Dataset, Money, Offer, Post, Supplier
+from ntintel.dataset import Dataset, Language, Money, Offer, Post, Supplier
 from ntintel.hot import (
     Check,
     Comparable,
@@ -108,7 +108,7 @@ class Opportunity(Model):
     supplier_name: str
     country: str | None
     product: str
-    language: Literal["en", "ja"]
+    language: Language
     unit: str | None
     state: str
     price_minor: int | None

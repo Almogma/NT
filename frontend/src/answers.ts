@@ -65,14 +65,14 @@ interface Scope {
   product: string | null;
   country: string | null;
 }
-const UNITS: [string, RegExp][] = [["booster_case", /\bcases?\b|carton|קרטונ|קרטון|קייס/], ["booster_box", /\bbox(es)?\b|קופס|בוקס/], ["starter_deck", /starter|deck|חפיס|סטארטר/], ["booster_pack", /\bpacks?\b|חבילת|חבילה|בוסטר בודד/]];
+const UNITS: [string, RegExp][] = [["blister_case", /(cases?|carton|קייס).{0,12}(blister|בליסטר)|blister (case|carton)/], ["blister", /blister|בליסטר/], ["booster_case", /\bcases?\b|carton|קרטונ|קרטון|קייס/], ["booster_box", /\bbox(es)?\b|קופס|בוקס/], ["starter_deck", /starter|deck|חפיס|סטארטר/], ["booster_pack", /\bpacks?\b|חבילת|חבילה|בוסטר בודד/]];
 const JAPAN = /japan|יפנ|יפן/;
 
 export function scopeOf(text: string, question: Question | null): Scope {
   const code = products.filter((p) => p.code && text.includes(p.code.toLowerCase()));
   // "Japanese distributors" are in Japan, while "a Japanese box" is an edition.
   const place = question === "distributors" || question === "allocation" || question === "paypal" || question === "israel";
-  const language = /english|אנגלי/.test(text) ? "en" : !place && JAPAN.test(text) ? "ja" : null;
+  const language = /english|אנגלי/.test(text) ? "en" : /\bfrench\b|(^|\s)[בה]?צרפתית/.test(text) ? "fr" : !place && JAPAN.test(text) ? "ja" : null;
   const codes = [...new Set(shownSuppliers.map((s) => s.country).filter((c) => c !== null))].filter((c) => c !== "IL");
   const country = (place && JAPAN.test(text) ? "JP" : codes.find((c) => countryWords(c).toLowerCase().split(" ").some((w) => w.length > 3 && text.includes(w)) && !(c === "JP" && language === "ja"))) ?? null;
   return { language, unit: UNITS.find(([, words]) => words.test(text))?.[0] ?? null, product: (code.find((p) => !language || p.language === language) ?? null)?.code ?? null, country };

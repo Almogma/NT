@@ -1,3 +1,4 @@
+import { EDITIONS } from "../data";
 import { agenda, type Dated, type DateKind } from "../agenda";
 import { addDays, formatMonth, formatRange, formatShortDate, formatWeekday, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
@@ -85,7 +86,7 @@ export const calendarView: View = {
       ${tabs(t("calendar.tabs"), [tab("", t("calendar.tab.month")), tab("list", t("calendar.tab.list")), tab("timeline", t("calendar.tab.timeline"))])}
       <form class="filters" data-filters>
         <input type="hidden" name="month" value="${params.get("month")}" /><input type="hidden" name="view" value="${view}" />
-        ${select(t("filter.language"), "language", [all, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
+        ${select(t("filter.language"), "language", [all, ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
         ${select(t("filter.type"), "kind", [all, ...KINDS.map((k): [string, string] => [k, t(`event.${k}`)])], params)}
         ${select(t("calendar.origin"), "origin", [all, ...(["official", "retailer", "personal"] as const).map((o): [string, string] => [o, t(`calendar.origin.${o}`)])], params)}
       </form>

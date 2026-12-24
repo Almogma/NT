@@ -1,5 +1,5 @@
 import { fetchLive, pulse, type CloudChannel, type CloudHistory, type CloudOffer, type CloudProblem, type Ranked } from "./cloud";
-import { offers, type Money, type OfferState } from "./data";
+import { offers, type Money, type OfferState, type Language } from "./data";
 import { game } from "./game";
 import { applyShipping } from "./shippinglive";
 import { ago } from "./dates";
@@ -20,7 +20,7 @@ export interface FeedItem extends Ranked {
   title: { en: string; he: string };
   summary: string | null;
   url: string;
-  language: "en" | "ja" | null;
+  language: Language | null;
   status: "unverified" | "corroborated" | "verified";
   priority: number;
   discovered_at: string;

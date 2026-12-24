@@ -41,5 +41,6 @@
   {"host": "thecardvault.co.uk", "reason": "Its robots.txt refuses automated reading."},
   {"host": "dacardworld.com", "reason": "Its terms bar robots, spiders and scrapers without written permission."},
   {"host": "acardtcg.com", "reason": "Its terms bar web spiders and scraping."},
-  {"host": "mypops.ca", "reason": "Its terms bar crawling and scraping."}
+  {"host": "mypops.ca", "reason": "Its terms bar crawling and scraping."},
+  {"host": "destocktcg.fr", "reason": "Its terms bar bots, automated tools and monitoring of prices or stock."}
 ]

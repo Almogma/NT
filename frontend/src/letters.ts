@@ -1,5 +1,6 @@
 /** Letters to a supplier, in the supplier's language. They are only written here. The user reads, changes and sends them. */
-import { productById } from "./data";
+import { productById, type Language } from "./data";
+import { game } from "./game";
 
 export const LETTERS = ["inquiry", "more", "negotiate", "plan", "refund", "followup", "partner"] as const;
 export type Letter = (typeof LETTERS)[number];
@@ -33,7 +34,7 @@ interface Words {
   me: string;
   item: string;
   quantity: string;
-  edition: { en: string; ja: string };
+  edition: Record<Language, string>;
   subject: Record<Letter, string>;
   /** What the letter asks. The product and the quantity stand between the two parts. */
   before: Record<Letter, string>;
@@ -43,7 +44,7 @@ interface Words {
 }
 
 const EN: Words = {
-  name: "[Your name]", item: "Product", quantity: "Quantity", edition: { en: "English edition", ja: "Japanese edition" },
+  name: "[Your name]", item: "Product", quantity: "Quantity", edition: { en: "English edition", ja: "Japanese edition", fr: "French edition" },
   hello: { friendly: (s) => `Hello${s ? ` ${s} team` : ""},`, formal: (s) => (s ? `Dear ${s} team,` : "Dear Sir or Madam,") },
   bye: { friendly: "Thank you, and I look forward to your reply.", formal: "Thank you for your time. I look forward to your reply.\n\nKind regards," },
   me: "I am a buyer in Israel.",
@@ -66,11 +67,11 @@ const EN: Words = {
     shipping: "Whether you ship to Israel, with which carrier, and what it costs. If not, whether you ship to a forwarding address in your country",
     payment: "Whether you accept PayPal (Goods and Services) or a credit card", wholesale: "Whether you offer wholesale terms, and what you need to open an account",
   },
-  units: { booster_pack: "booster pack(s)", booster_box: "booster box(es)", booster_case: "sealed case(s)", starter_deck: "starter deck(s)", starter_display: "starter deck display(s)", starter_case: "starter deck case(s)", double_case: "double pack case(s)", starter_set: "set(s)", double_pack: "double pack(s)", display: "display(s)", premium: "set(s)", accessory: "piece(s)" },
+  units: { booster_pack: "booster pack(s)", booster_box: "booster box(es)", booster_case: "sealed case(s)", starter_deck: "starter deck(s)", starter_display: "starter deck display(s)", starter_case: "starter deck case(s)", double_case: "double pack case(s)", blister: "blister(s)", blister_case: "case(s) of blisters", starter_set: "set(s)", double_pack: "double pack(s)", display: "display(s)", premium: "set(s)", accessory: "piece(s)" },
 };
 
 const JA: Words = {
-  name: "[お名前]", item: "商品", quantity: "希望数量", edition: { en: "英語版", ja: "日本語版" },
+  name: "[お名前]", item: "商品", quantity: "希望数量", edition: { en: "英語版", ja: "日本語版", fr: "フランス語版" },
   hello: { friendly: (s) => (s ? `${s} ご担当者様\n\nこんにちは。` : "ご担当者様\n\nこんにちは。"), formal: (s) => (s ? `${s} ご担当者様\n\nお世話になっております。` : "ご担当者様\n\nお世話になっております。") },
   bye: { friendly: "ご返信をお待ちしております。\nよろしくお願いいたします。", formal: "お忙しいところ恐縮ですが、ご返信をお待ちしております。\n何卒よろしくお願い申し上げます。" },
   me: "イスラエル在住の[お名前]と申します。",
@@ -92,11 +93,11 @@ const JA: Words = {
     deposit: "前金の有無、残金のお支払い時期、および発売延期や減数の場合の返金条件", shipping: "イスラエルへの発送の可否、配送業者と送料。不可の場合は、日本国内の転送業者の住所への発送の可否",
     payment: "PayPal（商品・サービスの支払い）またはクレジットカードでのお支払いの可否", wholesale: "卸売でのお取引の可否と、口座開設に必要な書類",
   },
-  units: { booster_pack: "パック", booster_box: "BOX", booster_case: "カートン", starter_deck: "個", starter_display: "BOX", starter_case: "スターターデッキのカートン", double_case: "ダブルパックのカートン", starter_set: "セット", double_pack: "個", display: "BOX", premium: "個", accessory: "個" },
+  units: { booster_pack: "パック", booster_box: "BOX", booster_case: "カートン", starter_deck: "個", starter_display: "BOX", starter_case: "スターターデッキのカートン", double_case: "ダブルパックのカートン", blister: "ブリスターパック", blister_case: "ブリスターパックのカートン", starter_set: "セット", double_pack: "個", display: "BOX", premium: "個", accessory: "個" },
 };
 
 const DE: Words = {
-  name: "[Ihr Name]", item: "Produkt", quantity: "Menge", edition: { en: "englische Ausgabe", ja: "japanische Ausgabe" },
+  name: "[Ihr Name]", item: "Produkt", quantity: "Menge", edition: { en: "englische Ausgabe", ja: "japanische Ausgabe", fr: "französische Ausgabe" },
   hello: { friendly: (s) => `Hallo${s ? ` ${s}-Team` : ""},`, formal: () => "Sehr geehrte Damen und Herren," },
   bye: { friendly: "Vielen Dank, ich freue mich auf Ihre Antwort.", formal: "Vielen Dank für Ihre Mühe. Ich freue mich auf Ihre Antwort.\n\nMit freundlichen Grüßen" },
   me: "ich kaufe von Israel aus ein.",
@@ -118,11 +119,11 @@ const DE: Words = {
     deposit: "welche Anzahlung Sie brauchen, wann der Rest fällig ist und wie Sie bei Verschiebung oder Kürzung erstatten", shipping: "ob Sie nach Israel liefern, mit wem und zu welchem Preis, oder sonst an eine Weiterleitungsadresse in Ihrem Land",
     payment: "ob Sie PayPal (Waren und Dienstleistungen) oder Kreditkarte annehmen", wholesale: "ob Sie an Wiederverkäufer liefern und was Sie für ein Konto brauchen",
   },
-  units: { booster_pack: "Booster", booster_box: "Booster-Display(s)", booster_case: "versiegelte(r) Karton(s)", starter_deck: "Starter-Deck(s)", starter_display: "Starter-Deck-Display(s)", starter_case: "Karton(s) Starter-Decks", double_case: "Karton(s) Doppelpacks", starter_set: "Set(s)", double_pack: "Doppelpack(s)", display: "Display(s)", premium: "Set(s)", accessory: "Stück" },
+  units: { booster_pack: "Booster", booster_box: "Booster-Display(s)", booster_case: "versiegelte(r) Karton(s)", starter_deck: "Starter-Deck(s)", starter_display: "Starter-Deck-Display(s)", starter_case: "Karton(s) Starter-Decks", double_case: "Karton(s) Doppelpacks", blister: "Blister", blister_case: "Karton(s) Blister", starter_set: "Set(s)", double_pack: "Doppelpack(s)", display: "Display(s)", premium: "Set(s)", accessory: "Stück" },
 };
 
 const FR: Words = {
-  name: "[Votre nom]", item: "Produit", quantity: "Quantité", edition: { en: "édition anglaise", ja: "édition japonaise" },
+  name: "[Votre nom]", item: "Produit", quantity: "Quantité", edition: { en: "édition anglaise", ja: "édition japonaise", fr: "édition française" },
   hello: { friendly: (s) => `Bonjour${s ? ` à l'équipe ${s}` : ""},`, formal: () => "Madame, Monsieur," },
   bye: { friendly: "Merci, et dans l'attente de votre réponse.", formal: "Je vous remercie de votre attention et reste dans l'attente de votre réponse.\n\nCordialement," },
   me: "J'achète depuis Israël.",
@@ -144,11 +145,11 @@ const FR: Words = {
     deposit: "l'acompte demandé, la date du solde et vos conditions de remboursement en cas de retard ou de réduction", shipping: "si vous livrez en Israël, avec quel transporteur et à quel prix, ou sinon à une adresse de réexpédition dans votre pays",
     payment: "si vous acceptez PayPal (biens et services) ou la carte bancaire", wholesale: "si vous proposez des conditions de gros et ce qu'il faut pour ouvrir un compte",
   },
-  units: { booster_pack: "booster(s)", booster_box: "boîte(s) de boosters", booster_case: "carton(s) scellé(s)", starter_deck: "deck(s) de démarrage", starter_display: "présentoir(s) de decks", starter_case: "carton(s) de decks de démarrage", double_case: "carton(s) de double packs", starter_set: "coffret(s)", double_pack: "double pack(s)", display: "présentoir(s)", premium: "coffret(s)", accessory: "pièce(s)" },
+  units: { booster_pack: "booster(s)", booster_box: "boîte(s) de boosters", booster_case: "carton(s) scellé(s)", starter_deck: "deck(s) de démarrage", starter_display: "présentoir(s) de decks", starter_case: "carton(s) de decks de démarrage", double_case: "carton(s) de double packs", blister: "blister(s)", blister_case: "carton(s) de blisters", starter_set: "coffret(s)", double_pack: "double pack(s)", display: "présentoir(s)", premium: "coffret(s)", accessory: "pièce(s)" },
 };
 
 const ES: Words = {
-  name: "[Su nombre]", item: "Producto", quantity: "Cantidad", edition: { en: "edición en inglés", ja: "edición en japonés" },
+  name: "[Su nombre]", item: "Producto", quantity: "Cantidad", edition: { en: "edición en inglés", ja: "edición en japonés", fr: "edición en francés" },
   hello: { friendly: (s) => `Hola${s ? `, equipo de ${s}` : ""}:`, formal: () => "Estimados señores:" },
   bye: { friendly: "Gracias, quedo a la espera de su respuesta.", formal: "Les agradezco su atención y quedo a la espera de su respuesta.\n\nAtentamente," },
   me: "Compro desde Israel.",
@@ -170,11 +171,11 @@ const ES: Words = {
     deposit: "la señal que piden, cuándo se paga el resto y las condiciones de reembolso si hay retraso o recorte", shipping: "si envían a Israel, con qué transportista y a qué precio, o si no, a una dirección de reenvío en su país",
     payment: "si aceptan PayPal (bienes y servicios) o tarjeta", wholesale: "si ofrecen condiciones de mayorista y qué hace falta para abrir una cuenta",
   },
-  units: { booster_pack: "sobre(s)", booster_box: "caja(s) de sobres", booster_case: "cartón(es) precintado(s)", starter_deck: "mazo(s) de inicio", starter_display: "expositor(es) de mazos", starter_case: "cartón(es) de mazos de inicio", double_case: "cartón(es) de packs dobles", starter_set: "set(s)", double_pack: "pack(s) doble(s)", display: "expositor(es)", premium: "set(s)", accessory: "unidad(es)" },
+  units: { booster_pack: "sobre(s)", booster_box: "caja(s) de sobres", booster_case: "cartón(es) precintado(s)", starter_deck: "mazo(s) de inicio", starter_display: "expositor(es) de mazos", starter_case: "cartón(es) de mazos de inicio", double_case: "cartón(es) de packs dobles", blister: "blíster(es)", blister_case: "cartón(es) de blísteres", starter_set: "set(s)", double_pack: "pack(s) doble(s)", display: "expositor(es)", premium: "set(s)", accessory: "unidad(es)" },
 };
 
 const IT: Words = {
-  name: "[Il suo nome]", item: "Prodotto", quantity: "Quantità", edition: { en: "edizione inglese", ja: "edizione giapponese" },
+  name: "[Il suo nome]", item: "Prodotto", quantity: "Quantità", edition: { en: "edizione inglese", ja: "edizione giapponese", fr: "edizione francese" },
   hello: { friendly: (s) => `Buongiorno${s ? ` al team di ${s}` : ""},`, formal: (s) => (s ? `Spettabile ${s},` : "Gentili Signori,") },
   bye: { friendly: "Grazie, resto in attesa di una vostra risposta.", formal: "Vi ringrazio per l'attenzione e resto in attesa di un vostro riscontro.\n\nCordiali saluti," },
   me: "acquisto da Israele.",
@@ -196,7 +197,7 @@ const IT: Words = {
     deposit: "l'acconto richiesto, la scadenza del saldo e le condizioni di rimborso in caso di ritardo o riduzione", shipping: "se spedite in Israele, con quale corriere e a quale costo, o altrimenti a un indirizzo di inoltro nel vostro paese",
     payment: "se accettate PayPal (beni e servizi) o carta di credito", wholesale: "se offrite condizioni all'ingrosso e che cosa serve per aprire un account",
   },
-  units: { booster_pack: "busta/e", booster_box: "box di buste", booster_case: "case sigillato/i", starter_deck: "starter deck", starter_display: "display di starter deck", starter_case: "case di starter deck", double_case: "case di double pack", starter_set: "set", double_pack: "double pack", display: "display", premium: "set", accessory: "pezzo/i" },
+  units: { booster_pack: "busta/e", booster_box: "box di buste", booster_case: "case sigillato/i", starter_deck: "starter deck", starter_display: "display di starter deck", starter_case: "case di starter deck", double_case: "case di double pack", blister: "blister", blister_case: "case di blister", starter_set: "set", double_pack: "double pack", display: "display", premium: "set", accessory: "pezzo/i" },
 };
 const WORDS: Record<LetterLang, Words> = { en: EN, ja: JA, de: DE, fr: FR, es: ES, it: IT };
 
@@ -207,7 +208,7 @@ export function compose(q: Inquiry): { subject: string; body: string } {
   const product = productById.get(q.product)!;
   const w = WORDS[q.language];
   const ja = q.language === "ja";
-  const title = ["NARUTO CARD GAME", product.code, ja ? (product.name_ja ?? product.name) : product.name].filter(Boolean).join(" ");
+  const title = [game.official_name.toUpperCase(), product.code, ja ? (product.name_ja ?? product.name) : product.name].filter(Boolean).join(" ");
   const colon = ja ? "：" : q.language === "fr" ? " : " : ": ";
   const lines = [
     `${w.item}${colon}${title}${ja ? `（${w.edition[product.language]}）` : ` (${w.edition[product.language]})`}`,
@@ -216,7 +217,7 @@ export function compose(q: Inquiry): { subject: string; body: string } {
   const asked = q.kind === "inquiry" ? `\n${q.topics.map((topic) => `${ja ? "・" : "- "}${w.topics[topic]}`).join("\n")}` : "";
   const open = [FIRST.includes(q.kind) && w.me, w.before[q.kind]].filter(Boolean).join(ja ? "\n" : " ");
   return {
-    subject: `${ja ? "" : `${w.subject[q.kind]}${colon}`}${["NARUTO CARD GAME", product.code ?? product.name].join(" ")}${ja ? ` ${w.subject[q.kind]}` : ""}`,
+    subject: `${ja ? "" : `${w.subject[q.kind]}${colon}`}${[game.official_name.toUpperCase(), product.code ?? product.name].join(" ")}${ja ? ` ${w.subject[q.kind]}` : ""}`,
     body: [w.hello[q.tone](q.store), open, lines.join("\n"), `${w.after[q.kind]}${asked}`, w.bye[q.tone], w.name].join("\n\n"),
   };
 }

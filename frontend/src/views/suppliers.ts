@@ -2,7 +2,7 @@
 import { offerTitle, place } from "../cards";
 import { collections } from "../collections";
 import { credibilityOf, RULES } from "../credibility";
-import { supplierById, suppliers, type Supplier } from "../data";
+import { EDITIONS, supplierById, suppliers, type Supplier } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import {
   answers, DESTINATION_CHOICES, factsOf, matches, PRICE_CHOICES, sorted, SORTS, tally, WEIGHTS, type Choice, type Facts,
@@ -12,7 +12,7 @@ import { needFreshness } from "../lifecycle";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t, term, tn } from "../i18n";
 import { icon } from "../icons";
-import { countryName, flag, kindName, language, supplierStatusName, yesNo } from "../labels";
+import { languageName, countryName, flag, kindName, language, supplierStatusName, yesNo } from "../labels";
 import type { SavedList } from "../lists";
 import { formatPrice } from "../money";
 import { displayCurrency } from "../offers";
@@ -117,7 +117,7 @@ function facets(params: URLSearchParams, shown: number): Html {
       ${boxes("wholesale", [["1", t("suppliers.only.wholesale")]])}
       ${boxes("found", [["1", t("dash.found")]])}
       ${select(t("filter.checked"), "checked", checkedOptions(), params)}`)}
-    ${group("products", html`${words("stock", STOCKS, (v) => t(`stock.${v as "open"}`), t("stock.label"))}${words("edition", ["en", "ja"], (l) => t(l === "en" ? "lang.en" : "lang.ja"), t("suppliers.edition"))}${words("sells", ["naruto", "preorder", "boxes", "cases", "decks", "upcoming", "later"], said("facet.sells"), t("facet.products"))}`)}
+    ${group("products", html`${words("stock", STOCKS, (v) => t(`stock.${v as "open"}`), t("stock.label"))}${words("edition", EDITIONS, (l) => languageName(l), t("suppliers.edition"))}${words("sells", ["naruto", "preorder", "boxes", "cases", "decks", "upcoming", "later"], said("facet.sells"), t("facet.products"))}`)}
     ${group("prices", html`${number("max", t("facet.max", { currency: displayCurrency() }))}${number("landed", t("facet.landed"))}
       ${select(t("facet.premium"), "premium", [["", t("filter.all")], ...PRICE_CHOICES.map((p): [string, string] => [p, p === "below" ? t("facet.premium.below") : t("facet.premium.up", { n: p })])], params)}
       ${boxes("drop", [["1", t("facet.drop")]])}`)}

@@ -6,7 +6,7 @@ import { cover } from "../cover";
 import { eventRow, leadCard, productCard } from "../cards";
 import { storeCard } from "./storecard";
 import { credibilityOf } from "../credibility";
-import { events, lastChecked, mainProduct, offers, productById, products, shownSuppliers, supplierById, suppliers, type CalendarEvent, type Language } from "../data";
+import { events, lastChecked, mainProduct, offers, productById, products, shownSuppliers, supplierById, suppliers, type CalendarEvent } from "../data";
 import { game } from "../game";
 import { addDays, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
@@ -32,7 +32,7 @@ import { kept, outside, rerender, section as plainSection, type View } from "../
 
 const byId = (id: string) => events.find((e) => e.id === id);
 /** The release to count down to: the one named for the game, or the next one in that language. */
-const release = (language: Language): CalendarEvent | undefined =>
+const release = (language: CalendarEvent["language"]): CalendarEvent | undefined =>
   game.launch ? byId(game.launch[language]) : events.find((e) => e.kind === "release" && e.language === language && e.start >= today());
 const launch = release("en");
 const launchJa = release("ja");

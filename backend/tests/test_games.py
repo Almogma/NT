@@ -104,3 +104,20 @@ def test_a_stores_own_rules_hold_for_every_game():
     assert row.basis is None and row.reducible is None
     assert row.cancellation and row.cancellation.value == "no"
     assert row.deposit and row.deposit.value == "refundable"
+
+
+CASES = json.loads((ROOT / "frontend/src/samples/blister_cases.json").read_text("utf-8"))
+
+
+@pytest.mark.parametrize("case", CASES["cases"], ids=lambda c: c["title"])
+def test_a_blister_is_never_taken_for_something_else(monkeypatch, case):
+    from ntintel import identity
+
+    rules = json.loads((ROOT / GAMES["one-piece"].data / "recognition.json").read_text("utf-8"))
+    monkeypatch.setattr(identity, "_rules", lambda: rules)
+    raw = {"products": CASES["products"]}
+    data = Dataset.model_validate({name: raw.get(name, []) for name in Dataset.model_fields})
+    found = identity.identify(data, case["title"])
+    assert {name: getattr(found, name) for name in ("product", "unit", "comparable")} == {
+        name: case[name] for name in ("product", "unit", "comparable")
+    }
