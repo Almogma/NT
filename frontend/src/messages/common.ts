@@ -1,10 +1,10 @@
 export const common = {
-  "app.name": ["NT Command Center", "NT מרכז פיקוד"],
-  "app.short": ["NT Command", "NT פיקוד"],
+  "app.name": ["NT", "NT"],
+  "app.short": ["NT", "NT"],
   "app.skip": ["Skip to content", "דילוג לתוכן"],
   "app.footer": [
-    "Independent fan-made tool, not affiliated with Bandai. Product pictures are our own illustrations. What you save stays in this browser.",
-    "כלי עצמאי של מעריצים, ללא קשר לבנדאי. תמונות המוצרים הן איורים שלנו. מה ששמרת נשאר בדפדפן הזה.",
+    "This is an unofficial fan site. It is not run by Bandai or connected to it. The logo and the poster belong to their rights holders. Product pictures are our own illustrations. What you save stays in this browser.",
+    "זה אתר מעריצים לא רשמי. בנדאי לא מפעילה אותו ואין לו קשר אליה. הלוגו והפוסטר שייכים לבעלי הזכויות. תמונות המוצרים הן איורים שלנו. מה ששמרת נשאר בדפדפן הזה.",
   ],
   "app.loading": ["Loading the page", "העמוד נטען"],
   "app.failed": ["This page could not be shown", "לא ניתן להציג את העמוד"],

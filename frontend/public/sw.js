@@ -7,7 +7,7 @@ const CACHE = "nt-__BUILD__";
 const FILES = ["__FILES__"].flat();
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./theme.js", "./icon.svg", ...FILES])));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./theme.js", "./icon.svg", "./logo.png", ...FILES])));
 });
 
 self.addEventListener("activate", (event) => {

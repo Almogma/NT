@@ -66,6 +66,7 @@ form{display:grid;gap:12px}.pair{display:grid;grid-template-columns:repeat(auto-
     <div class="row" id="batch" hidden></div>
     <div class="cards" id="stores"></div>
   </div></section>
+  <section class="band"><div class="in"><h2 id="h-replies"></h2><p class="muted" id="replies-lead"></p><div id="replies"></div></div></section>
   <section class="band"><div class="in"><h2 id="h-ship"></h2><p class="muted" id="ship-lead"></p><div class="two" id="addresses"></div><div class="card" id="routes"></div></div></section>
   <section class="band"><div class="in"><div class="row between"><h2 id="h-prices"></h2><button id="add-price" type="button"></button></div><p class="muted" id="prices-lead"></p><div id="prices"></div></div></section>
   <section class="band"><div class="in"><div class="row between"><h2 id="h-carts"></h2><button id="add-cart" type="button"></button></div><p class="muted" id="carts-lead"></p><div id="carts"></div></div></section>
@@ -96,10 +97,11 @@ prices:["מחיר אורח מול מחיר חבר","Guest price and member price
 "t.guest":["אורח","Guest"],"t.registered":["לקוח רשום","Registered"],"t.membership":["חברות בתשלום","Paid membership"],"t.wholesale":["סיטונאות","Wholesale"],"t.quantity":["הנחת כמות","Quantity discount"],store:["חנות","Store"],product:["מוצר","Product"],tier:["סוג מחיר","Kind of price"],price:["מחיר","Price"],currency:["מטבע","Currency"],shipping:["משלוח","Shipping"],total:["סך הכול","Total"],saving:["חיסכון מול אורח","Saved against guest"],msrp:["מול מחיר רשמי","Against official price"],nomsrp:["אין מחיר רשמי","No official price"],when:["נקרא","Read on"],earlier:["{n} קריאות קודמות","{n} earlier readings"],official:["מחיר רשמי של בנדאי, אם פורסם","Bandai's official price, if published"],
 carts:["בדיקת עגלה ומשלוח","Cart and shipping checks"],cartslead:["רישום באתר לא אומר שאפשר לקנות. מוסיפים את המוצר לעגלה, ממשיכים עד שרואים את המשלוח, רושמים כאן מה הופיע, ועוצרים לפני התשלום. בסוף מוציאים את המוצר מהעגלה.","A listing does not mean it can be bought. Put the product in the cart, go on until you see shipping, write down what it showed, and stop before payment. Take it out of the cart when you are done."],addcart:["רישום בדיקה","Record a check"],nocarts:["עוד לא נרשמה בדיקה.","No check was recorded yet."],listing:["מוצר בחנות","Product at a store"],seenas:["איך נכנסת","How you were browsing"],"as.guest":["כאורח","As a guest"],"as.member":["מחובר לחשבון","Signed in"],"y.":["לא בדקתי","Not checked"],"y.yes":["כן","Yes"],"y.no":["לא","No"],
 "k.add_to_cart":["העגלה קיבלה את המוצר","The cart took it"],"k.sealed_case":["אפשר קרטון סגור","Sealed case possible"],"k.login_required":["חייבים להתחבר","Sign-in required"],"k.ships_to_israel":["משלוח לישראל","Ships to Israel"],"k.ships_to_us":["משלוח למחסן בארה״ב","Ships to the US warehouse"],"k.max_quantity":["כמות מרבית","Highest quantity"],"k.shipping_cost":["עלות משלוח","Shipping cost"],"k.handling_fees":["עמלות נוספות","Other fees"],"k.total":["סך הכול בקופה","Total at checkout"],"k.shipping_options":["אפשרויות משלוח","Shipping options"],"k.discounts":["הנחות","Discounts"],"k.payment_options":["אמצעי תשלום","Payment options"],cartdue:["עברו יותר משבעה ימים, כדאי לבדוק שוב","Older than seven days, check again"],cartempty:["צריך למלא לפחות דבר אחד שראית.","Fill in at least one thing you saw."],"l.cart":["נרשמה בדיקת עגלה","A cart check was recorded"],
+replies:["תשובות מחנויות","Store replies"],replieslead:["מה שכל חנות כתבה לך במייל, מילה במילה, כהוכחה. התשובות נשארות בעמוד הפרטי הזה.","What each store wrote to you by email, word for word, as proof. The replies stay on this private page."],noreplies:["עוד לא נשאלה חנות.","No store was asked yet."],"i.yes":["כותבת ששולחת לישראל","Says it ships to Israel"],"i.no":["כותבת שלא שולחת לישראל","Says it does not ship to Israel"],"i.":["לא ענתה על המשלוח לישראל","Did not say if it ships to Israel"],asked:["נשאלה","Asked"],answered:["ענתה","Answered"],mail:["פתיחת המייל","Open the email"],waiting:["עוד לא ענו ({n})","No answer yet ({n})"],
 log:["יומן","Log"],nolog:["עוד לא קרה כלום.","Nothing happened yet."],"l.approved":["אישרת הרשמה","You approved registration"],"l.withdrawn":["ביטלת את האישור","You withdrew approval"],"l.status":["הסטטוס השתנה ל: {s}","Status changed to: {s}"],"l.price":["נוסף מחיר","A price was added"]};
 let L=0,view="all",q="",db=null,ready={},picked=new Set(),dlg=null;
 try{L=localStorage.getItem("desk.lang")==="en"?1:0}catch{}
-const D={stores:[],accounts:{},addresses:{},readings:[],carts:[],log:[]};
+const D={stores:[],accounts:{},addresses:{},readings:[],carts:[],replies:[],log:[]};
 const $=i=>document.getElementById(i),t=(k,v={})=>(T[k]?.[L]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??"");
 const e=x=>String(x??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const link=u=>/^https:\/\//.test(u??"")?e(u):"";
@@ -129,11 +131,11 @@ function card(s){
 }
 function draw(){
   document.documentElement.lang=L?"en":"he";document.documentElement.dir=L?"ltr":"rtl";
-  for(const[i,k]of[["title","title"],["lead","lead"],["h-stores","stores"],["h-ship","ship"],["ship-lead","shiplead"],["h-prices","prices"],["prices-lead","priceslead"],["add-price","addprice"],["h-carts","carts"],["carts-lead","cartslead"],["add-cart","addcart"],["h-log","log"]])$(i).textContent=t(k);
+  for(const[i,k]of[["title","title"],["lead","lead"],["h-stores","stores"],["h-replies","replies"],["replies-lead","replieslead"],["h-ship","ship"],["ship-lead","shiplead"],["h-prices","prices"],["prices-lead","priceslead"],["add-price","addprice"],["h-carts","carts"],["carts-lead","cartslead"],["add-cart","addcart"],["h-log","log"]])$(i).textContent=t(k);
   $("lang").textContent=L?"עברית":"English";$("find").placeholder=t("find");$("find").setAttribute("aria-label",t("find"));
   $("counts").innerHTML=["all","register","approval","created","active","manual","email","sms","stale","barred","paid","business"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}"><b>${ready.stores?D.stores.filter(F[k]).length:"–"}</b><span>${t("c."+k)}</span></button>`).join("");
   $("wait").hidden=!!ready.stores&&D.stores.length>0;$("wait").textContent=t(ready.failed?"offline":ready.stores?"empty":"loading");
-  drawStores();drawAddresses();drawPrices();drawCarts();
+  drawStores();drawReplies();drawAddresses();drawPrices();drawCarts();
   $("log").innerHTML=D.log.length?`<ul>${D.log.slice(0,40).map(l=>`<li class="row" style="border-top:1px solid var(--line);padding:8px 0"><span class="muted">${e(day(l.at))}</span><b><bdi>${e(D.stores.find(s=>s.id===l.store)?.name??l.store)}</bdi></b><span>${e(l.kind==="status"?t("l.status",{s:t("s."+l.to)}):t("l."+l.kind))}</span></li>`).join("")}</ul>`:`<p class="muted">${t("nolog")}</p>`;
 }
 function drawStores(){
@@ -141,6 +143,11 @@ function drawStores(){
     .sort((a,b)=>(WORK[stat(b)]?1:0)-(WORK[stat(a)]?1:0)||ORDER.indexOf(a.advice)-ORDER.indexOf(b.advice)||(b.score??-1)-(a.score??-1)||a.name.localeCompare(b.name));
   $("stores").innerHTML=show.map(card).join("")||(D.stores.length?`<p class="muted">${t("nothing")}</p>`:"");
   $("batch").hidden=!picked.size;$("batch").innerHTML=`<button class="go" data-batch>${t("batch.go",{n:picked.size})}</button><span class="muted">${t("batch.note")}</span>`;
+}
+function drawReplies(){
+  const said=D.replies.filter(r=>r.at).sort((a,b)=>b.at.localeCompare(a.at)),silent=D.replies.filter(r=>!r.at).sort((a,b)=>a.name.localeCompare(b.name));
+  const ships=r=>r.ships_to_israel==null?"":r.ships_to_israel?"yes":"no";
+  $("replies").innerHTML=D.replies.length?`${said.length?`<div class="cards">${said.map(r=>`<article class="card"><h3><bdi>${e(r.name)}</bdi></h3><span class="muted small">${e(country(r.country))}</span><div class="row"><span class="pill ${{yes:"good",no:"bad"}[ships(r)]??"warn"}">${t("i."+ships(r))}</span></div><blockquote dir="auto" style="margin:0;white-space:pre-line;overflow-wrap:anywhere">${e(r.text)}</blockquote><dl class="f"><div><dt>${t("asked")}</dt><dd>${e(day(r.asked))}</dd></div><div><dt>${t("answered")}</dt><dd>${e(day(r.at))}</dd></div></dl>${link(r.link)&&`<div class="foot"><a class="btn" href="${link(r.link)}" target="_blank" rel="noopener">${t("mail")}</a></div>`}</article>`).join("")}</div>`:""}${silent.length?`<details><summary>${t("waiting",{n:silent.length})}</summary><ul>${silent.map(r=>`<li><bdi>${e(r.name)}</bdi> <span class="muted small">${e(country(r.country))}</span></li>`).join("")}</ul></details>`:""}`:`<p class="muted">${t("noreplies")}</p>`;
 }
 const FIELDS=["name","line1","line2","city","state","zip","country","phone","email"];
 function drawAddresses(){
@@ -226,7 +233,7 @@ async function listen(){
   db=await window.claude?.use?.("db")??null;if(!db){clearTimeout(timer);ready.failed=true;draw();return}
   const on=(name,put)=>db.collection(name).onSnapshot(s=>{put(s.docs.map(d=>[d.id,d.data()]));ready[name]=true;if(name==="stores"){ready.failed=false;clearTimeout(timer)}draw()},x=>{console.error(x);if(name==="stores"){ready.failed=true;draw()}});
   on("stores",r=>D.stores=r.map(x=>x[1]));on("accounts",r=>D.accounts=Object.fromEntries(r));on("addresses",r=>D.addresses=Object.fromEntries(r));
-  on("readings",r=>D.readings=r.map(x=>x[1]));on("carts",r=>D.carts=r.map(x=>x[1]).sort((a,b)=>b.at.localeCompare(a.at)));on("log",r=>D.log=r.map(x=>x[1]).sort((a,b)=>b.at.localeCompare(a.at)));
+  on("readings",r=>D.readings=r.map(x=>x[1]));on("carts",r=>D.carts=r.map(x=>x[1]).sort((a,b)=>b.at.localeCompare(a.at)));on("replies",r=>D.replies=r.map(x=>x[1]));on("log",r=>D.log=r.map(x=>x[1]).sort((a,b)=>b.at.localeCompare(a.at)));
 }
 const start=s=>{if(s?.view in F)view=s.view;if(s?.q)q=$("find").value=s.q;draw();if(s?.cmp)for(const[k,v]of Object.entries(s.cmp))$("c-"+k).value=v;compare();listen();
   if(s?.dlg)setTimeout(()=>show(s.dlg.kind,s.dlg.id,s.values),1200)};

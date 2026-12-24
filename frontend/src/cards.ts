@@ -171,7 +171,7 @@ export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null):
       ${reachTiles(s)}
       ${proofBox(s)}
       ${note}
-      <p class="tags">${!note && s.status !== "needs_verification" && supplierStatus(s.status)}${s.naruto_languages.map((l) => language(l))}</p>
+      ${((!note && s.status !== "needs_verification") || s.naruto_languages.length > 0) && html`<p class="tags">${!note && s.status !== "needs_verification" && supplierStatus(s.status)}${s.naruto_languages.map((l) => language(l))}</p>`}
       ${reviewLine(s)}
       ${storeSigns(s)}
       ${first

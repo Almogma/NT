@@ -256,6 +256,19 @@ describe("the vault", () => {
     await vault.wipe();
     expect(docs.size).toBe(0);
   });
+  it("keeps stores' replies in the backup, and never overwrites or deletes them", async () => {
+    const { vault, docs } = memory();
+    docs.set("replies/shop", { store: "shop", at: null, text: null });
+    docs.set("replies/gone", { store: "gone", at: "2026-12-23", text: "yes" });
+    const backup = checkBackup(JSON.parse(JSON.stringify(await vault.everything())));
+    docs.set("replies/shop", { store: "shop", at: "2026-12-24", text: "we do" });
+    docs.delete("replies/gone");
+    expect(await vault.restore(backup, true)).toBe(1);
+    expect(docs.get("replies/shop")).toMatchObject({ text: "we do" });
+    expect(docs.get("replies/gone")).toEqual({ store: "gone", at: "2026-12-23", text: "yes" });
+    await vault.wipe();
+    expect([...docs.keys()].toSorted()).toEqual(["replies/gone", "replies/shop"]);
+  });
   it("refuses a backup that is not one", () => {
     expect(() => checkBackup({ app: "nt-private-desk", version: 1, data: { orders: { "../accounts/x": {} } } })).toThrow();
     expect(() => checkBackup({ app: "other" })).toThrow();

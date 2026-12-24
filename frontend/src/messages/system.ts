@@ -83,5 +83,5 @@ export const system = {
   "settings.keys": ["Keyboard", "מקלדת"],
   "settings.keys.search": ["Search everything", "חיפוש בכל האתר"],
   "settings.about": ["About", "על האתר"],
-  "settings.about.text": ["This is a fan site, not an official Bandai site. The poster on the first page belongs to its rights holders and was chosen by the site's owner. Product pictures are drawn for this site, and every product links to its official page. Store initials stand in for logos.", "זה אתר מעריצים ולא אתר רשמי של בנדאי. הפוסטר בעמוד הראשון שייך לבעלי הזכויות, ובעל האתר בחר בו. תמונות המוצרים צוירו עבור האתר, וכל מוצר מקשר לעמוד הרשמי שלו. ראשי תיבות מחליפים את הלוגואים של החנויות."],
+  "settings.about.text": ["This is a fan site, not an official Bandai site. The logo and the poster on the first page belong to their rights holders and were chosen by the site's owner. Product pictures are drawn for this site, and every product links to its official page. Store initials stand in for logos.", "זה אתר מעריצים ולא אתר רשמי של בנדאי. הלוגו והפוסטר בעמוד הראשון שייכים לבעלי הזכויות, ונבחרו עבור האתר. תמונות המוצרים צוירו עבור האתר, וכל מוצר מקשר לעמוד הרשמי שלו. ראשי תיבות מחליפים את הלוגואים של החנויות."],
 } as const satisfies Record<string, readonly [string, string]>;

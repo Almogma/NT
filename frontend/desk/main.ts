@@ -56,7 +56,8 @@ function draw(): void {
   root.dataset.tab = tab;
   if (!same) return;
   for (const [id, value] of typed) if (id && $(id)) ($(id) as HTMLInputElement).value = value;
-  for (const [id, f] of files) if (f.files?.length) $(id)?.replaceWith(f);
+  // The same field stays, because its file window may be open: a new one would never hear what was chosen.
+  for (const [id, f] of files) $(id)?.replaceWith(f);
   root.querySelectorAll("details").forEach((d, i) => (d.open = d.open || opened.has(i)));
   if (at?.id && $(at.id) && root.contains($(at.id))) {
     $(at.id).focus({ preventScroll: true });
