@@ -1,7 +1,3 @@
-import { geoCentroid, geoNaturalEarth1, geoPath } from "d3-geo";
-import { feature } from "topojson-client";
-import type { GeometryCollection, Topology } from "topojson-specification";
-import world from "world-atlas/countries-110m.json";
 import { supplierHead } from "../cards";
 import { credibilityOf } from "../credibility";
 import { forwarders, offers, products, shownSuppliers, suppliers, type Supplier } from "../data";
@@ -13,43 +9,8 @@ import { displayCurrency, isOpen, toLead, type Lead } from "../offers";
 import { known, offerPremium, premiumBadge } from "../premiums";
 import { empty, header, link, outside, section, select, sourceLink, tabs, type View } from "../view";
 import { reachesIsrael } from "../stores";
+import { worldMap } from "../worldmap";
 import { bandOptions, passesBand } from "./report";
-
-const [WIDTH, HEIGHT] = [960, 470];
-const topology = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
-const land = feature(topology, topology.objects.countries).features.filter((f) => f.properties.name !== "Antarctica");
-const projection = geoNaturalEarth1().fitSize([WIDTH, HEIGHT], { type: "FeatureCollection", features: land });
-const draw = geoPath(projection);
-
-/** Where each country's circle stands: near most of its people, since a middle point misplaces wide countries. */
-const SPOTS: Record<string, [number, number]> = {
-  US: [-98, 39], CA: [-100, 54], HK: [114.2, 22.3], SG: [103.8, 1.35], FR: [2.5, 46.7], NL: [5.3, 52.2], IL: [35, 31.5],
-  GB: [-1.8, 52.8], JP: [138, 36], IT: [12.5, 42.8], ES: [-3.7, 40.2], DE: [10.3, 51], AU: [134, -25], BR: [-52, -11],
-  MY: [102.2, 4], TH: [101, 15.5], KR: [127.8, 36.4], TW: [121, 23.7], PH: [122, 12.5], ID: [113, -1], CN: [104, 35],
-  AE: [54.3, 24], GR: [22.5, 39.3], AT: [14.3, 47.6], BE: [4.6, 50.7], CH: [8.2, 46.8], PL: [19.3, 52.1], PT: [-8, 39.6],
-  RO: [25, 45.9], SE: [15.5, 60], DK: [9.4, 56], MX: [-102, 23.5], CY: [33.2, 35], CZ: [15.4, 49.8], HU: [19.4, 47.1], TR: [35, 39],
-};
-function spot(code: string): [number, number] | null {
-  const known = SPOTS[code];
-  if (known) return projection(known);
-  const name = new Intl.DisplayNames(["en"], { type: "region" }).of(code);
-  const shape = land.find((f) => f.properties.name === name);
-  return shape ? projection(geoCentroid(shape)) : null;
-}
-
-function worldMap(counts: Map<string, number>, selected: string, query: string): Html {
-  const most = Math.max(...counts.values(), 1);
-  const circles = [...counts].toSorted((a, b) => b[1] - a[1]).map(([code, n]) => {
-    const at = spot(code);
-    if (!at) return null;
-    const r = 8 + 12 * Math.sqrt(n / most);
-    const text = `${countryName(code)}: ${formatNumber(n)}, ${tn("map.stores", n)}`;
-    return html`<a href="#/map?${query && `${query}&`}country=${code}" aria-label="${text}" class="${code === selected && "on"}"><title>${text}</title><circle class="hit" cx="${at[0]}" cy="${at[1]}" r="${Math.max(r, 14)}" /><circle cx="${at[0]}" cy="${at[1]}" r="${r}" /><text x="${at[0]}" y="${at[1] + 4}" text-anchor="middle">${n}</text></a>`;
-  });
-  return html`<div class="map-wrap" tabindex="0" role="region" aria-label="${t("map.label")}"><svg class="map" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="group" aria-label="${t("map.label")}" direction="ltr">
-    <g class="land">${land.map((f) => html`<path d="${draw(f)}" />`)}</g><g class="spots">${circles}</g>
-  </svg></div>`;
-}
 
 /** The lowest premium in a country, or why none can be measured. */
 function bestOf(leads: Lead[]): ReturnType<typeof offerPremium> | null {
@@ -99,7 +60,7 @@ function stores(params: URLSearchParams): Html {
       ${select(t("cred.filter"), "trust", bandOptions(), params)}
       ${select(t("map.layer"), "layer", [["", t("filter.all")], ...(Object.keys(LAYERS) as Layer[]).map((k): [string, string] => [k, t(`map.layer.${k}`)])], params)}
       <output>${t("filter.count", { n: chosen.length, total: shownSuppliers.length })}</output></form>
-    ${worldMap(counts, country, String(kept))}
+    ${worldMap(counts, country, (code) => link("map", kept, { country: code }))}
     ${!chosen.length && html`<p class="quiet">${t("map.none")}</p>`}
     <p class="fine">${t("map.help")} ${nowhere.length > 0 && t("map.unplaced", { names: list(nowhere.map((s) => s.name)) })}</p>
     ${here.length > 0 && section(`${countryName(country)}: ${tn("map.stores", here.length)}`, html`<ul class="suppliers">${here.map((s) => html`<li class="supplier status-edge-${s.status}">${supplierHead(s)}</li>`)}</ul>`, { text: t("nav.suppliers"), hash: `#/suppliers?country=${country}` })}
@@ -117,7 +78,7 @@ function warehouses(params: URLSearchParams): Html {
   const shown = forwarders.filter((f) => !country || f.warehouses.includes(country));
   const claims = (title: string, list_: (typeof forwarders)[number]["fees"]) =>
     list_.length > 0 && html`<h3>${title}</h3><ul class="claims">${list_.map((c) => html`<li>${own(c)} ${sourceLink(c)}</li>`)}</ul>`;
-  return html`${worldMap(counts, country, "tab=forwarders")}
+  return html`${worldMap(counts, country, (code) => `#/map?tab=forwarders&country=${code}`)}
     <p class="muted">${t("ship.forwarders.lead")} <a href="#/calculator?view=routes">${t("calc.view.routes")}</a></p>
     <ul class="suppliers">${shown.map((f) => html`<li class="supplier">
       <h2>${outside(f.website, f.name)}</h2>

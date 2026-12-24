@@ -82,15 +82,15 @@ export function followButton(kind: Followed, id: string, name: string, small = f
 }
 
 /** Lists open as cards. Whoever compares many rows can switch a page to a table, and it stays that way. */
-export type Layout = "cards" | "table";
-export const layoutOf = (page: string): Layout => (load<Record<string, Layout>>("layouts", {})[page] === "table" ? "table" : "cards");
-const layoutSwitch = (page: string): Html => html`<div class="switch" role="group" aria-label="${t("layout.label")}">
-  ${(["cards", "table"] as const).map((kind) => html`<button type="button" data-layout="${page}:${kind}" aria-pressed="${String(layoutOf(page) === kind)}" title="${t(`layout.${kind}`)}">${icon(kind === "cards" ? "grid" : "rows")}<span>${t(`layout.${kind}`)}</span></button>`)}
+export type Layout = "cards" | "table" | "map";
+export const layoutOf = (page: string): Layout => load<Record<string, Layout>>("layouts", {})[page] ?? "cards";
+const layoutSwitch = (page: string, kinds: readonly Layout[]): Html => html`<div class="switch" role="group" aria-label="${t("layout.label")}">
+  ${kinds.map((kind) => html`<button type="button" data-layout="${page}:${kind}" aria-pressed="${String(layoutOf(page) === kind)}" title="${t(`layout.${kind}`)}">${icon(kind === "cards" ? "grid" : kind === "table" ? "rows" : "globe")}<span>${t(`layout.${kind}`)}</span></button>`)}
 </div>`;
 
 /** Above a list: how many fit, the filters in use, and cards or a table. The filters are filled in by filters.ts. */
-export const resultBar = (page: string, shown: number, total: number, extra?: Html | null): Html => html`<div class="result-bar">
-  <output>${t("filter.count", { n: formatNumber(shown), total: formatNumber(total) })}</output><div class="chosen" data-chosen></div>${extra}${layoutSwitch(page)}
+export const resultBar = (page: string, shown: number, total: number, extra?: Html | null, kinds: readonly Layout[] = ["cards", "table"]): Html => html`<div class="result-bar">
+  <output>${t("filter.count", { n: formatNumber(shown), total: formatNumber(total) })}</output><div class="chosen" data-chosen></div>${extra}${layoutSwitch(page, kinds)}
 </div>`;
 
 /** Saves the page with its filters as a named list. The click is handled in main.ts. */

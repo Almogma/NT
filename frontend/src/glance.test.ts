@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { suppliers, type Supplier } from "./data";
 import { delivers, deliveryClaims } from "./stores";
-import { filterSuppliers } from "./views/suppliers";
+import { filterSuppliers } from "./explorer";
 import { deliveryNote, proof, scoreProof } from "./views/glance";
 
 const shop = suppliers.find((s) => s.shipping.status === "confirmed")!;

@@ -1,6 +1,6 @@
 /** Questions in plain words, answered from the records alone. */
 import { answer, QUESTIONS, type Answer, type Fact } from "../answers";
-import { storeCard } from "../cards";
+import { storeCard } from "./storecard";
 import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { t, type Key } from "../i18n";
