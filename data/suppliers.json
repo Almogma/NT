@@ -21205,8 +21205,8 @@
           "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
           "checked_at": "2026-12-24T11:32:00Z",
           "kind": "retailer_page",
-          "text": "Delivers by courier to an address in Israel. Pickup from the shop is possible.",
-          "text_he": "שולחת עם שליח לכתובת בישראל. אפשר גם לאסוף מהחנות.",
+          "text": "Delivers by courier to an address in Israel.",
+          "text_he": "שולחת עם שליח לכתובת בישראל.",
           "quote": null
         }
       ],
