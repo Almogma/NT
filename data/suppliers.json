@@ -4595,6 +4595,24 @@
         "text_he": "אם אי אפשר לספק הזמנה מוקדמת, המקדמה מוחזרת במלואה. אין החזרה בגלל חרטה.",
         "quote": "If SC Collection can't fulfil your preorder, we'll refund your deposit in full.",
         "topic": "deposit"
+      },
+      {
+        "url": "https://www.sc-collection.sg/pages/preorder-collection-policy",
+        "checked_at": "2026-12-24T14:03:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders depend on the supplier. If one cannot be filled the deposit is returned, and it can be held for up to 6 months after release until that is known. Goods not collected within 30 days may be cancelled.",
+        "text_he": "הזמנות מוקדמות תלויות בספק. אם אי אפשר לספק, המקדמה מוחזרת, והחנות יכולה להחזיק בה עד 6 חודשים אחרי היציאה עד שזה מתברר. הזמנה שלא נאספה תוך 30 יום עלולה להתבטל.",
+        "quote": "If SC Collection is unable to fulfil the preorder, we will provide a full refund of the deposit amount paid.",
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.sc-collection.sg/policies/refund-policy",
+        "checked_at": "2026-12-24T14:03:00Z",
+        "kind": "retailer_page",
+        "text": "A wrong or damaged item is replaced, or refunded in full to the original payment method. There are no change-of-mind returns.",
+        "text_he": "מוצר שגוי או פגום מוחלף, או שהכסף מוחזר במלואו לאמצעי התשלום המקורי. אין החזרה בגלל חרטה.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-23T17:43:00Z",
@@ -4707,7 +4725,26 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "bravesoulcard@gmail.com",
+        "source": {
+          "url": "https://www.bravesoulcard.com/about",
+          "checked_at": "2026-12-24T14:03:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "whatsapp",
+        "value": "+852 6986 3966",
+        "source": {
+          "url": "https://www.bravesoulcard.com/about",
+          "checked_at": "2026-12-24T14:03:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.bravesoulcard.com/en/",
@@ -4808,7 +4845,17 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.bravesoulcard.com/about/policy",
+        "checked_at": "2026-12-24T14:03:00Z",
+        "kind": "retailer_page",
+        "text": "Cards cannot be returned or exchanged once sold. Refunds for other goods go back to the card used.",
+        "text_he": "אי אפשר להחזיר או להחליף קלפים אחרי המכירה. החזר על מוצרים אחרים חוזר לכרטיס ששימש לתשלום.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T17:43:00Z",
     "verified_at": "2026-12-23T20:01:29Z"
   },
@@ -8486,7 +8533,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@sgames.at",
+        "source": {
+          "url": "https://s-games.at/policies/contact-information",
+          "checked_at": "2026-12-24T14:03:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
@@ -8610,7 +8667,35 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://s-games.at/policies/refund-policy",
+        "checked_at": "2026-12-24T14:03:00Z",
+        "kind": "retailer_page",
+        "text": "Payments are refunded within 30 days of a withdrawal. The buyer pays for the return.",
+        "text_he": "התשלום מוחזר תוך 30 יום מביטול העסקה. הקונה משלם על ההחזרה.",
+        "quote": "innerhalb von 30 Tagen",
+        "topic": "refund"
+      },
+      {
+        "url": "https://s-games.at/policies/refund-policy",
+        "checked_at": "2026-12-24T14:03:00Z",
+        "kind": "retailer_page",
+        "text": "The buyer can withdraw within two weeks without giving a reason.",
+        "text_he": "הקונה יכול לבטל תוך שבועיים בלי לנמק.",
+        "quote": "innerhalb von zwei Wochen ohne Angabe von Gründen in Textform",
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://s-games.at/policies/terms-of-service",
+        "checked_at": "2026-12-24T14:03:00Z",
+        "kind": "retailer_page",
+        "text": "The contract takes effect only after a deposit of at least 50%.",
+        "text_he": "ההסכם נכנס לתוקף רק אחרי מקדמה של 50% לפחות.",
+        "quote": null,
+        "topic": "deposit"
+      }
+    ],
     "discovered_at": "2026-12-23T19:00:00Z",
     "verified_at": "2026-12-23T19:00:00Z"
   },
@@ -8771,7 +8856,26 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://chococards.be/policies/refund-policy",
+        "checked_at": "2026-12-24T14:03:00Z",
+        "kind": "retailer_page",
+        "text": "The buyer can withdraw within 14 days of receiving the order. Opened sealed products cannot be returned.",
+        "text_he": "הקונה יכול לבטל תוך 14 יום מקבלת ההזמנה. אי אפשר להחזיר מוצר אטום שנפתח.",
+        "quote": "vous disposez d'un délai de 14 jours à compter de la réception de votre commande.",
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://chococards.be/policies/refund-policy",
+        "checked_at": "2026-12-24T14:03:00Z",
+        "kind": "retailer_page",
+        "text": "An approved return is refunded within 14 days to the original payment method. The buyer pays for the return unless the shop erred.",
+        "text_he": "החזרה שאושרה מזוכה תוך 14 יום לאמצעי התשלום המקורי. הקונה משלם על ההחזרה, אלא אם החנות טעתה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T19:00:00Z",
     "verified_at": "2026-12-23T19:00:00Z"
   },
@@ -19317,6 +19421,24 @@
         "kind": "retailer_page",
         "text": "Has a 14-day return policy.",
         "text_he": "אפשר להחזיר תוך 14 יום.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://magicisland.store/terms-and-conditions/",
+        "checked_at": "2026-12-24T14:03:00Z",
+        "kind": "retailer_page",
+        "text": "If the shop cannot supply an item it may cancel, with a full refund to the original payment method. Cancelling by the buyer is not mentioned.",
+        "text_he": "אם החנות לא יכולה לספק מוצר היא רשאית לבטל, עם החזר מלא לאמצעי התשלום המקורי. ביטול מצד הקונה לא מוזכר.",
+        "quote": "a full refund will be issued to the original payment method",
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://magicisland.store/refund_returns/",
+        "checked_at": "2026-12-24T14:03:00Z",
+        "kind": "retailer_page",
+        "text": "Unopened goods can be returned within 14 days of delivery. The buyer pays for the return, and damage must be reported within 48 hours.",
+        "text_he": "אפשר להחזיר מוצרים סגורים תוך 14 יום מהמסירה. הקונה משלם על ההחזרה, ועל נזק צריך להודיע תוך 48 שעות.",
         "quote": null,
         "topic": "refund"
       }
