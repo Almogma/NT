@@ -3195,5 +3195,56 @@
     "checked_at": "2026-12-24T11:48:37Z",
     "status": "unverified",
     "title": "The Dominance of God Booster Box (OP18)"
+  },
+  {
+    "supplier": "gamescape-gr",
+    "product": "op-18-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 138,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op18-the-dominance-of-god-4th-anniversary-booster-box-24-packs-en-pre-order/",
+    "checked_at": "2026-12-24T14:00:50Z",
+    "status": "unverified",
+    "title": "One Piece Card Game – OP18 The Dominance of God 4th Anniversary Booster Box (24 Packs) – EN"
+  },
+  {
+    "supplier": "gamescape-gr",
+    "product": "op-17-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 350,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op17-the-worlds-strongest-warriors-booster-box-24-packs-en/",
+    "checked_at": "2026-12-24T13:59:10Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP17 The World's Strongest Warriors Booster Box (24 packs) - EN"
+  },
+  {
+    "supplier": "gamescape-gr",
+    "product": "op-15-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 280,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op15-booster-box-24-boosters-en/",
+    "checked_at": "2026-12-24T13:59:10Z",
+    "status": "unverified",
+    "title": "ONE PIECE CARD GAME - OP15 Booster Box (24 boosters) - EN"
   }
 ]
