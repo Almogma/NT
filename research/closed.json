@@ -59,5 +59,6 @@
   {"host": "gamestimeaversa.com", "reason": "Its terms bar robots or scraping."},
   {"host": "isengard.com.cy", "reason": "Its terms bar robots or scraping."},
   {"host": "spellboundgames.co.uk", "reason": "Its terms bar robots or scraping."},
-  {"host": "nerdragegaming.com", "reason": "Its robots.txt refuses our reader."}
+  {"host": "nerdragegaming.com", "reason": "Its robots.txt refuses our reader."},
+  {"host": "opshop.it", "reason": "Its terms bar scraping that burdens the service or breaks the law, and publishing its content. Treated as closed to be safe."}
 ]
