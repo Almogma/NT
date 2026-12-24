@@ -1,0 +1,77 @@
+name: Quick check
+
+# Between two whole passes of monitor.yml, reads only a few pages: boxes, cases and blisters at
+# reliable shops, and first what is sold out there. The bot's Worker starts it every ten minutes.
+# It starts nothing itself, so the chain of whole passes goes on as if it were not there.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  free:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: { actions: read }
+    outputs:
+      free: ${{ steps.look.outputs.free }}
+    steps:
+      # A whole pass that runs or is about to reads the same pages. A run that waits for its place
+      # would also be cancelled by this one, and with it the passes after it.
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          free=true
+          for status in queued in_progress pending requested; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/monitor.yml/runs?status=$status&per_page=1" -q .total_count)
+            [ "$count" = 0 ] || free=false
+          done
+          echo "free=$free" >> "$GITHUB_OUTPUT"
+
+  read:
+    needs: free
+    if: needs.free.outputs.free == 'true'
+    concurrency: { group: monitor, cancel-in-progress: false }
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked --no-dev
+        working-directory: backend
+      - run: .github/scripts/live-data.sh load "$RUNNER_TEMP/live"
+      - name: Check the awaited pages
+        working-directory: backend
+        env:
+          QUICK: "true"
+          SHOPS_BUSY: ${{ runner.temp }}/shops-busy
+          NOTIFY_RULES: ${{ secrets.NOTIFY_RULES }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_SMTP_HOST: ${{ secrets.EMAIL_SMTP_HOST }}
+          WEB_PUSH: ${{ secrets.WEB_PUSH }}
+        run: timeout 150 uv run --no-sync python -m ntintel.cloud "$RUNNER_TEMP/live"
+      - name: Check the awaited pages of the other games
+        continue-on-error: true
+        working-directory: backend
+        env:
+          QUICK: "true"
+          SHOPS_BUSY: ${{ runner.temp }}/shops-busy
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          while read -r game folder; do
+            [ "$folder" = . ] && continue
+            NT_GAME=$game timeout 120 uv run --no-sync python -m ntintel.cloud "$RUNNER_TEMP/live/$folder" < /dev/null || echo "::warning::$game was not read"
+          done < <(uv run --no-sync python -m ntintel.games)
+      - name: Publish what was read
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/live-data.sh save "$RUNNER_TEMP/live"

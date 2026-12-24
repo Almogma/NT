@@ -1,6 +1,7 @@
 """What reaches the owner's bot: one event for one thing, kept until it is sent, never twice."""
 
 import json
+from collections import Counter
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
@@ -14,7 +15,9 @@ from test_daily import NOW, OFFER, Days, edit_offer, make_settings
 from ntintel import alerts, cloud, daily, discord, health, outbox
 from ntintel.alerts import AlertError
 from ntintel.cards import Cards
+from ntintel.cloud import Pass
 from ntintel.dataset import Money, read_dataset
+from ntintel.fetch import FetchError, Unchanged
 from ntintel.games import GAME
 from ntintel.history import Change
 from ntintel.items import Item, Text
@@ -287,6 +290,67 @@ def test_what_is_sold_out_at_a_good_shop_is_read_in_every_pass(days, data, score
     Review(run, days.files, make_settings(), {})._set_pace(ranked)
     assert run.state.pace.get(watch.id) == waits
     assert run.live.health.due_at is None  # it needs no pass of its own
+
+
+class Answers:
+    """Every page is as it was, except those that refuse."""
+
+    def __init__(self, refuse=False) -> None:
+        self.asked, self.refuse = [], refuse
+
+    def get(self, url: str) -> str:
+        self.asked.append(url)
+        if self.refuse:
+            raise FetchError("the site answered 429", 429)
+        raise Unchanged
+
+
+def test_a_short_pass_reads_only_what_is_awaited(days, data):
+    days.check(hours=1)
+    shops = {w.offer.supplier for w in data.watch if w.offer}
+    ratings = {s: Rating(90, "excellent", identity=1.0, researched=True) for s in shops}
+    days.check(hours=1, ratings=ratings)
+    before, state, ran = days.files.health.worker, days.state, days.live.ran_at
+    assert state.quick
+    watches = {w.id: w for w in data.watch}
+    for source in state.sources.values():
+        source.failures, source.next_run_at = 0, days.now + timedelta(minutes=30)
+    for name in state.quick:
+        state.sources[name].next_run_at = days.now
+
+    def go(answers, now):
+        run = Pass(data, days.live, state, answers, now, dict, patience=1, quick=True)
+        run.run()
+        Review(run, days.files, make_settings(), ratings).run(False)
+        return run
+
+    site = Answers()
+    run = go(site, days.now)
+    assert 0 < len(site.asked) <= cloud.QUICK_PAGES
+    assert max(Counter(httpx.URL(u).host for u in site.asked).values()) <= cloud.QUICK_OF_A_SHOP
+    assert set(site.asked) <= {str(watches[n].url) for n in state.quick}
+    # It neither shows that the whole passes come, nor hides that they stopped.
+    assert (run.live.ran_at, days.files.health.worker) == (ran, before)
+    first = next(w for w in run.read if w.kind == "retailer")
+    source = state.sources[first.id]
+    assert run.minutes(first) == 10
+    assert source.next_run_at == days.now + timedelta(minutes=10)
+    # A shop that refuses is asked less and less, and its page goes back to its own pace.
+    waits, now = [], days.now
+    for _ in range(6):
+        now = max(now, source.next_run_at)
+        for name in state.quick:
+            state.sources[name].next_run_at = now + 10 * HOUR
+        source.next_run_at = now
+        state.quick_at = now
+        state.quick = [first.id]
+        go(Answers(refuse=True), now)
+        waits.append((source.next_run_at - now) / timedelta(minutes=1))
+    assert waits[0] == 20 and waits == sorted(waits)
+    assert waits[-1] <= 2 * first.every_minutes
+    # When the short passes stop, a page says its usual interval again.
+    late = Pass(data, days.live, state, Answers(), now + 2 * HOUR, dict)
+    assert late.minutes(first) > 10
 
 
 # ---------- Every channel ----------
