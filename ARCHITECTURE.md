@@ -51,6 +51,7 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 
 - **The price** is measured against Bandai's. Until Bandai publishes one, the owner's estimate stands in: One Piece launch prices plus 15% (`data/estimates.json`). It has its own fields and words, and `estimate_allows` sets the best class it can lead to. Other sellers' prices are shown beside it but earn nothing: cheaper than an inflated price is not cheap.
 - **An unknown cost** of shipping is listed as a limitation, never guessed.
+- **The cart** (`checkout.py`) never lowers an offer that nobody tried; the offer says so. One that was tried up to the cart or the shipping step comes first in its class. A cart that refused it after the listing was last read counts as closed orders.
 - **A lost check** takes the class away on the next pass. `tier_changed` and the change log keep what caused it, and an offer the owner was alerted about gets a second message.
 - **Alerts** come once for an offer and class within `alerts.cooldown_hours`, and sooner only when the class rises.
 - **A hot offer's page** is due every 30 minutes instead of every 3 hours, where the shop's terms allow monitoring. The daily research verifies the other hot offers first.

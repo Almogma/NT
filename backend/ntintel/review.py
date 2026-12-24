@@ -31,6 +31,8 @@ WHY = {
     "good_reviews": T(en="rated {n} of 5 by buyers", he="דירוג {n} מתוך 5 אצל קונים"),
     "sealed_case": T(en="sealed case", he="קרטון סגור"),
     "in_stock": T(en="in stock", he="במלאי"),
+    "shipping_verified": T(en="tried up to the shipping step", he="נבדקה עד לשלב המשלוח"),
+    "checkout_verified": T(en="tried up to the cart", he="נבדקה עד לעגלה"),
     "paypal": T(en="accepts PayPal", he="מקבל PayPal"),
 }
 LOST = {
