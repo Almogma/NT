@@ -28,7 +28,7 @@
     "max_per_customer": null,
     "note": "The page gives a release date of 2 July 2027.",
     "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
-    "checked_at": "2026-12-24T04:30:02Z",
+    "checked_at": "2026-12-24T13:34:30Z",
     "status": "unverified"
   },
   {
@@ -51,13 +51,16 @@
     "supplier": "kritik",
     "product": "nt-01-en",
     "unit": "booster_box",
-    "price": null,
-    "state": "preorder",
+    "price": {
+      "amount": 130,
+      "currency": "EUR"
+    },
+    "state": "unknown",
     "quantity": null,
     "max_per_customer": null,
-    "note": "Price not readable on the page.",
+    "note": "The page has an order button, but its data says out of stock. The price is from that data. Ask before relying on it.",
     "url": "https://www.llibreriakritik.com/botiga/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-reserva/",
-    "checked_at": "2026-12-24T00:42:00Z",
+    "checked_at": "2026-12-24T13:34:28Z",
     "status": "unverified"
   },
   {
@@ -198,7 +201,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://oupi.eu/en/naruto-booster-boxes-packs/8604-sealed-booster-box-enter-naruto-uzumaki-nt-01-24-booster-packs-english-naruto-card-game.html",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:00:32Z",
     "status": "unverified"
   },
   {
@@ -214,7 +217,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://oupi.eu/en/naruto-sealed-cases/8607-sealed-case-of-12-booster-boxes-enter-naruto-uzumaki-nt-01-english-naruto-card-game.html",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:00:37Z",
     "status": "unverified"
   },
   {
@@ -230,7 +233,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://oupi.eu/en/naruto-starter-decks/8609-naruto-uzumaki-beginners-deck-st-01-english-naruto-card-game.html",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:00:42Z",
     "status": "unverified"
   },
   {
@@ -246,7 +249,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://oupi.eu/en/naruto-starter-decks/8610-sasuke-uchiha-beginners-deck-st-02-english-naruto-card-game.html",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:00:47Z",
     "status": "unverified"
   },
   {
@@ -262,7 +265,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://oupi.eu/en/naruto-starter-decks/8611-gaara-beginners-deck-st-03-english-naruto-card-game.html",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:00:52Z",
     "status": "unverified"
   },
   {
@@ -278,7 +281,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://oupi.eu/en/naruto-double-packs/8608-double-pack-set-vol01-enter-naruto-uzumaki-dp-01-english-naruto-card-game.html",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:00:57Z",
     "status": "unverified"
   },
   {
@@ -420,7 +423,7 @@
     "max_per_customer": null,
     "note": "The page takes orders and shows 7 in stock, but the supplier has not confirmed an allocation, so an order may be cancelled.",
     "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:00:48Z",
     "status": "unverified"
   },
   {
@@ -436,7 +439,7 @@
     "max_per_customer": null,
     "note": "Marked \"Derzeit nicht bestellbar\"; title says \"TCG+ Only\".",
     "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
-    "checked_at": "2026-12-24T08:04:00Z",
+    "checked_at": "2026-12-24T13:01:18Z",
     "status": "unverified"
   },
   {
@@ -484,7 +487,7 @@
     "max_per_customer": null,
     "note": "Listed release date 2027-07-02.",
     "url": "https://aquitaz.se/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-eng",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:01:50Z",
     "status": "unverified"
   },
   {
@@ -603,7 +606,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://masterpacks.pt/pt/produto/trading-card-games/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-bandai-3050",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:00:12Z",
     "status": "unverified"
   },
   {
@@ -635,7 +638,7 @@
     "max_per_customer": null,
     "note": "Pre-orders close on 28 December 2026. Allocation is not guaranteed.",
     "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:35:48Z",
     "status": "unverified"
   },
   {
@@ -651,7 +654,7 @@
     "max_per_customer": null,
     "note": "Pre-orders close on 28 December 2026. Allocation is not guaranteed.",
     "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:35:48Z",
     "status": "unverified"
   },
   {
@@ -667,7 +670,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:36:18Z",
     "status": "unverified"
   },
   {
@@ -675,7 +678,7 @@
     "product": "nt-01-en",
     "unit": "booster_box",
     "price": {
-      "amount": 234,
+      "amount": 230,
       "currency": "USD"
     },
     "state": "preorder",
@@ -683,7 +686,7 @@
     "max_per_customer": null,
     "note": "Price shown to a visitor from the US. Paid in full in advance.",
     "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
-    "checked_at": "2026-12-23T20:59:00Z",
+    "checked_at": "2026-12-24T13:36:38Z",
     "status": "unverified"
   },
   {
@@ -747,7 +750,7 @@
     "max_per_customer": null,
     "note": "The page takes orders but does not say how many boxes it has.",
     "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:38:10Z",
     "status": "unverified"
   },
   {
@@ -861,7 +864,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:38:30Z",
     "status": "unverified"
   },
   {
@@ -877,7 +880,7 @@
     "max_per_customer": null,
     "note": "The shop removes the seal before shipping.",
     "url": "https://www.avacynstcg.com/products/preorder-naruto-tcg-enter-naruto-uzumaki",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:38:55Z",
     "status": "unverified"
   },
   {
@@ -904,12 +907,12 @@
       "amount": 183,
       "currency": "CAD"
     },
-    "state": "preorder",
+    "state": "sold_out",
     "quantity": null,
     "max_per_customer": null,
-    "note": "Pre-order, in full or with a deposit. The price is an estimate and may change at release.",
+    "note": "The price is an estimate and may change at release.",
     "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:39:21Z",
     "status": "unverified",
     "title": "NARUTO CG NT-01 ENTER: NARUTO UZUMAKI BOOSTER"
   },
@@ -1022,7 +1025,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.pochacards.com/shop/box-nt-01",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:00:51Z",
     "status": "unverified",
     "title": "NT-01 火影忍者咭牌遊戲 補充包第一彈 漩渦鳴人登場！（日版原盒／原箱）"
   },
@@ -1039,7 +1042,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.pochacards.com/shop/deck-st-01",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:00:56Z",
     "status": "unverified",
     "title": "ST-01 火影忍者咭牌遊戲 起始卡組－漩渦鳴人（日版）"
   },
@@ -1056,7 +1059,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.pochacards.com/shop/deck-st-02",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:01:00Z",
     "status": "unverified"
   },
   {
@@ -1072,7 +1075,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.pochacards.com/shop/deck-st-03",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:01:05Z",
     "status": "unverified"
   },
   {
@@ -1199,7 +1202,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T13:43:43Z",
     "status": "unverified"
   },
   {

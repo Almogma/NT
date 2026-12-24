@@ -207,5 +207,7 @@
   "The page takes orders but does not say how many boxes it has.": "הדף מקבל הזמנות אבל לא אומר כמה קופסאות יש.",
   "The page does not name the language, read here as English.": "הדף לא מציין את השפה, וכאן היא נקראה כאנגלית.",
   "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.": "התנאים אוסרים העתקה של התוכן ולא אומרים דבר נגד קריאה אוטומטית. נשמרים רק המחיר והזמינות, אף פעם לא הטקסט.",
-  "Terms say nothing against automated reading. Only price and availability are kept, never the text.": "התנאים לא אומרים דבר נגד קריאה אוטומטית. נשמרים רק המחיר והזמינות, אף פעם לא הטקסט."
+  "Terms say nothing against automated reading. Only price and availability are kept, never the text.": "התנאים לא אומרים דבר נגד קריאה אוטומטית. נשמרים רק המחיר והזמינות, אף פעם לא הטקסט.",
+  "The page has an order button, but its data says out of stock. The price is from that data. Ask before relying on it.": "בעמוד יש כפתור הזמנה, אבל לפי הנתונים שלו המוצר אזל מהמלאי. המחיר לקוח מאותם נתונים. כדאי לשאול לפני שמסתמכים עליו.",
+  "The price is an estimate and may change at release.": "המחיר הוא הערכה ועשוי להשתנות עם היציאה."
 }
