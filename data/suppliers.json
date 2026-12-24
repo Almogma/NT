@@ -4314,7 +4314,26 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://japantcgdirect.com/policies/refund-policy",
+        "checked_at": "2026-12-24T15:16:00Z",
+        "kind": "retailer_page",
+        "text": "An order cannot be cancelled once placed, even before it ships.",
+        "text_he": "אי אפשר לבטל הזמנה אחרי שבוצעה, גם לפני המשלוח.",
+        "quote": "Cancellation of an order once it has been placed, including before it ships.",
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://japantcgdirect.com/policies/refund-policy",
+        "checked_at": "2026-12-24T15:16:00Z",
+        "kind": "retailer_page",
+        "text": "Damaged, wrong or inauthentic items are replaced or refunded in full, with shipping and import taxes, if reported within 30 days. The no-cost remedy requires an unedited video of the opening.",
+        "text_he": "מוצר פגום, שגוי או לא מקורי מוחלף או מזוכה במלואו, כולל משלוח ומסי יבוא, אם מדווחים תוך 30 יום. כדי לקבל זאת בלי עלות צריך סרטון לא ערוך של הפתיחה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T05:21:00Z",
     "verified_at": "2026-12-23T05:21:00Z"
   },
@@ -24175,7 +24194,17 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.primegame.it/termini",
+        "checked_at": "2026-12-24T15:16:00Z",
+        "kind": "retailer_page",
+        "text": "The shop replaces goods or refunds their price at the customer's request. The terms do not say how long the buyer has.",
+        "text_he": "החנות מחליפה מוצרים או מחזירה את מחירם לפי בקשת הלקוח. בתקנון לא כתוב כמה זמן יש לקונה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-24T14:01:20Z",
     "verified_at": "2026-12-24T14:01:20Z"
   },
@@ -24550,7 +24579,7 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": true,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -24660,7 +24689,30 @@
         ]
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://funside.it/policies/terms-of-service",
+          "checked_at": "2026-12-24T15:16:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://funside.it/policies/terms-of-service",
+          "checked_at": "2026-12-24T15:16:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://funside.it/policies/terms-of-service",
@@ -24797,7 +24849,41 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://gamescape.gr/en/payment-methods/",
+          "checked_at": "2026-12-24T15:16:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://gamescape.gr/en/payment-methods/",
+          "checked_at": "2026-12-24T15:16:00Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://gamescape.gr/en/payment-methods/",
+          "checked_at": "2026-12-24T15:16:00Z",
+          "kind": "retailer_page",
+          "text": "Cash on delivery is among the payment methods the shop lists.",
+          "text_he": "תשלום במסירה מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://gamescape.gr/en/terms-of-use/",
@@ -24807,6 +24893,15 @@
         "text_he": "אפשר לבטל הזמנה עד שהיא נשלחת.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://gamescape.gr/en/product-return-policy/",
+        "checked_at": "2026-12-24T15:16:00Z",
+        "kind": "retailer_page",
+        "text": "Goods can be returned within 14 days of delivery. The page gives two refund times, 7 and 14 business days.",
+        "text_he": "אפשר להחזיר מוצרים תוך 14 יום מהמסירה. בעמוד מופיעים שני זמנים להחזר הכסף, 7 ו-14 ימי עסקים.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-24T13:59:10Z",
