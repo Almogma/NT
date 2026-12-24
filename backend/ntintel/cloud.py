@@ -407,6 +407,8 @@ class Pass:
         change = describe_change(before, now)
         if change is None:
             return
+        if change.kind == "price_change" and source.last_checked_at is None:
+            return  # A person read the earlier one, and may have been shown another price.
         kind = {"other": "sold_out"}.get(change.kind, change.kind)
         if kind == "price_change":
             down = (now.price_minor or 0) < (before.price_minor or 0)

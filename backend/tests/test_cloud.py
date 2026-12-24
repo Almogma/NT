@@ -375,6 +375,7 @@ def test_an_official_price_without_a_unit_is_told_but_not_used(site):
     [item] = official(site.check({LIST: product_list("5 USD")}))
     assert "unit not stated" in item.title.en and "היחידה לא צוינה" in item.title.he
     assert (item.unit, item.premium) == (None, None)
+    site.check({"shop-nosolomerch": shop_page("140", "PreOrder")})
     run = site.check({"shop-nosolomerch": shop_page("110", "PreOrder")})
     assert [i.premium for i in run.found if i.kind == "price_down"] == [None]
 
