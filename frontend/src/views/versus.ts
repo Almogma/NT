@@ -7,7 +7,7 @@ import { factsOf, type Facts } from "../explorer";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t, term, tn } from "../i18n";
 import { icon } from "../icons";
-import { flag, kindName, language, supplierStatus, yesNo } from "../labels";
+import { flag, kindName, language, state, supplierStatus, yesNo } from "../labels";
 import { formatAbout, formatPrice } from "../money";
 import { offerPremium, premiumBadge } from "../premiums";
 import { takesPaypal } from "../stores";
@@ -16,7 +16,7 @@ import { empty, header, link } from "../view";
 import { allocationTags } from "./allocation";
 import { originLine, routeOf, statusPill } from "./delivery";
 import { credibilityBadge } from "./report";
-import { editionsOf, reviewFigure } from "./storecard";
+import { editionsOf, reviewFigure, stockPill } from "./storecard";
 
 export const MOST = 4;
 export const picked = (params: URLSearchParams): string[] => (params.get("compare") ?? "").split(",").filter((id) => supplierById.has(id)).slice(-MOST);
@@ -52,14 +52,15 @@ const ROWS: Record<"where" | "trust" | "goods" | "money", Row[]> = {
   ],
   goods: [
     [() => t("filter.type"), (f) => html`${kindName(f.s.kind)}`],
+    [() => t("stock.label"), (f) => stockPill(f.stock)],
     [() => t("versus.listed"), (f) => html`${f.leads.length ? tn("product.listings", f.leads.length) : t("card.stores.none")}`],
     [() => t("col.languages"), (f) => maybe(editionsOf(f).length > 0 && html`${editionsOf(f).map((l) => language(l))}`)],
-    [() => t("facet.sells.preorder"), (f) => html`${formatNumber(f.leads.filter((l) => l.offer.state === "preorder").length)}`],
+    [() => t("facet.sells.preorder"), (f) => html`${formatNumber(f.open.filter((l) => l.offer.state === "preorder").length)}`],
     [() => t("supplier.cases"), (f) => html`${yesNo(f.s.sells_cases)}`],
     [() => t("supplier.wholesale"), (f) => html`${yesNo(f.s.wholesale)}`],
   ],
   money: [
-    [() => t("supplier.listings"), (f) => maybe(f.leads.length > 0 && html`${f.leads.map(({ offer: o, product }) => html`<span class="versus-line">${offerTitle(product, o.unit)}: <b>${o.price ? formatPrice(o.price) : t("price.none")}</b> ${o.price && premiumBadge(offerPremium(o))}</span>`)}`)],
+    [() => t("supplier.listings"), (f) => maybe(f.leads.length > 0 && html`${f.leads.map(({ offer: o, product }) => html`<span class="versus-line">${offerTitle(product, o.unit)}: ${state(o.state)} <b>${o.price ? formatPrice(o.price) : t("price.none")}</b> ${o.price && premiumBadge(offerPremium(o))}</span>`)}`)],
     [() => t("fact.landed"), (f) => maybe(f.landed !== null && formatAbout(f.landed, "ILS"))],
     [() => t("supplier.payment"), (f) => maybe(f.s.payments.map((p) => term("pay", p.method)).join(", "))],
     [() => t("supplier.paypal"), (f) => html`${yesNo(takesPaypal(f.s))}`],

@@ -167,3 +167,50 @@ test("the panel, the table and the comparison read right to left in Hebrew", asy
     await expect(page.locator("#main")).not.toContainText(/undefined|\{\w+\}/);
   }
 });
+
+test("a store that is sold out says so before its price, and stands apart from those that can be ordered from", async ({ page }) => {
+  await page.goto("./#/suppliers?set=nt-01");
+  await expect(page.locator(".group-title").first()).toContainText("Can be ordered now");
+  await expect(page.locator(".group-title", { hasText: "Sold out" })).toBeVisible();
+  await page.locator('[data-stock="out"]').click();
+  await expect(page.locator(".group-title")).toHaveCount(1);
+  const cards = page.locator("#main .supplier");
+  const shop = cards.filter({ has: page.locator('h2 a[href="#/suppliers?id=punkouter-games"]') });
+  await expect(shop.locator(".stock-head")).toHaveText("Sold out");
+  await expect(shop.locator(".stock")).toContainText("Price on the sold out page:");
+  // Nothing on the card may look like a price to pay.
+  await expect(shop.locator(".low")).toHaveCount(0);
+  await expect(page.locator("#main .supplier .low")).toHaveCount(0);
+  await page.locator('[data-stock="open"]').click();
+  await expect(cards.first().locator(".stock-head")).toHaveText("Can be ordered now");
+  await expect(cards.filter({ has: page.locator('h2 a[href="#/suppliers?id=punkouter-games"]') })).toHaveCount(0);
+});
+
+test("the set is chosen from a list or by its code, and only credible stores can be kept", async ({ page }) => {
+  await page.goto("./#/suppliers");
+  await page.locator("select[name=set]").selectOption("st-01");
+  await expect(page).toHaveURL(/set=st-01/);
+  await expect(page.locator("#main .supplier .stock").first()).toContainText("ST-01");
+  await expect(page.locator("#main .supplier .stock a", { hasText: "NT-01" })).toHaveCount(0);
+  await page.goto("./#/suppliers?q=NT-01");
+  await expect(page.locator("select[name=set]")).toHaveValue("nt-01");
+  await page.locator("[data-credible]").click();
+  await expect(page).toHaveURL(/trust=credible/);
+  await expect(page.locator("#main .supplier .stock").first()).toBeVisible();
+  await expect(page.locator("#main .supplier .cred-unrated")).toHaveCount(0);
+  // With nothing to order in the list, the page says so instead of only showing the rest.
+  const open = await page.locator('[data-stock="open"]').count();
+  await expect(page.locator(".no-open")).toHaveCount(open ? 0 : 1);
+});
+
+test("on a narrow phone nothing in the top bar covers the name", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const language of ["en", "he"]) {
+    await page.addInitScript((l) => localStorage.setItem("nt.language", JSON.stringify(l)), language);
+    await page.goto("./#/suppliers");
+    await page.reload();
+    await expect(page.locator(".brand.small")).toBeVisible();
+    const [name, search] = [await page.locator(".brand.small span").boundingBox(), await page.locator(".search-open").boundingBox()];
+    expect(name!.x + name!.width <= search!.x || search!.x + search!.width <= name!.x).toBe(true);
+  }
+});

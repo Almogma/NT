@@ -11,10 +11,11 @@ import type { Part } from "./landed";
 import { kindName, countryWords } from "./labels";
 import { messages } from "./messages";
 import { deals } from "./mine";
-import { isOpen, toLead, byPrice, type Lead } from "./offers";
+import { toLead, byPrice, type Lead } from "./offers";
 import { estimateOf, known, offerPremium } from "./premiums";
 import { research } from "./research";
 import { isListed } from "./sites";
+import { askedSet, bestStock, byStock, setOf, stockOf, STOCKS, type Stock } from "./stock";
 import { blocked, bookmarks } from "./store";
 import { outOfFive, storeChecked } from "./stores";
 
@@ -32,7 +33,9 @@ export interface Facts {
   trust: Assessment;
   reviews: Reviews | null;
   leads: Lead[];
+  /** Those that can be ordered now, as read within the last day. */
   open: Lead[];
+  stock: Stock;
   /** The listing whose price stands on the card. */
   low: Lead | null;
   /** Percent above the official price, or above the marked estimate where Bandai published none. */
@@ -51,16 +54,22 @@ export function reviewsOf(id: string): Reviews | null {
   return count ? { count, rating: Math.round((pages.reduce((n, r) => n + outOfFive(r) * r.count, 0) / count) * 10) / 10 } : null;
 }
 
-function gather(s: Supplier): Facts {
-  const leads = offers.filter((o) => o.supplier === s.id).map((o) => toLead(o)).toSorted(byPrice);
-  const open = leads.filter((l) => isOpen(l.offer));
-  const low = open.find((l) => l.offer.price) ?? leads.find((l) => l.offer.price) ?? null;
-  const measured = low && offerPremium(low.offer);
-  const cost = low?.offer.price ? landedUnit(low.offer.price) : null;
+/** What the listings say. A price that nobody can pay is still shown, but it is not compared with anything. */
+function goodsOf(s: Supplier, leads: Lead[]): Pick<Facts, "leads" | "open" | "low" | "stock" | "premium" | "landed" | "left"> {
+  const low = leads.filter((l) => l.offer.price).toSorted(byStock)[0] ?? null;
+  const buyable = low && stockOf(low.offer) !== "out" ? low : null;
+  const measured = buyable && offerPremium(buyable.offer);
+  const cost = buyable && landedUnit(buyable.offer.price!);
   return {
-    s, leads, open, low, to: destinationsOf(s), trust: credibilityOf(s.id), reviews: reviewsOf(s.id),
+    leads, open: leads.filter((l) => stockOf(l.offer) === "open"), low, stock: bestStock(leads, s.naruto_listed),
     premium: measured ? (known(measured) ? measured.percent : (estimateOf(measured)?.percent ?? null)) : null,
     landed: cost?.total ?? null, left: cost?.missing ?? [],
+  };
+}
+
+function gather(s: Supplier): Facts {
+  return {
+    s, ...goodsOf(s, offers.filter((o) => o.supplier === s.id).map((o) => toLead(o)).toSorted(byPrice)), to: destinationsOf(s), trust: credibilityOf(s.id), reviews: reviewsOf(s.id),
     origins: [...new Set((s.shipping.origins ?? []).map((o) => o.country))], checked: storeChecked(s),
   };
 }
@@ -75,6 +84,17 @@ export function factsOf(s: Supplier): Facts {
   let found = kept.get(s.id);
   if (!found) kept.set(s.id, (found = gather(s)));
   return found;
+}
+
+/** Every store, seen only through the set and the edition that are asked for. */
+export function storesFor(params: URLSearchParams, without?: string): Facts[] {
+  const set = without === "set" ? null : askedSet(params);
+  const editions = without === "edition" ? [] : (answers(params).get("edition") ?? []);
+  const wanted = (l: Lead) => (!set || setOf(l.product) === set) && (!editions.length || editions.includes(l.product.language));
+  return suppliers.map((s) => {
+    const f = factsOf(s);
+    return !set && !editions.length ? f : { ...f, ...goodsOf(s, f.leads.filter(wanted)) };
+  });
 }
 
 export const reaches = (f: Facts, place: Place): "1" | "no" | "unknown" => {
@@ -93,7 +113,7 @@ export const goesTo = (f: Facts, choice: Choice): boolean => {
 const edition = (f: Facts, language: string): boolean => (f.s.naruto_languages as string[]).includes(language) || f.leads.some((l) => l.product.language === language);
 const SELLS: Record<string, (f: Facts) => boolean> = {
   naruto: (f) => f.s.naruto_listed,
-  preorder: (f) => f.leads.some((l) => l.offer.state === "preorder"),
+  preorder: (f) => f.open.some((l) => l.offer.state === "preorder"),
   boxes: (f) => f.leads.some((l) => l.offer.unit === "booster_box"),
   cases: (f) => f.s.sells_cases === true || f.leads.some((l) => l.offer.unit === "booster_case"),
   decks: (f) => f.leads.some((l) => ["starter_deck", "starter_display", "double_pack"].includes(l.offer.unit)),
@@ -134,10 +154,13 @@ const ASK: Record<string, (f: Facts, value: string) => boolean> = {
   rating: (f, v) => f.reviews !== null && f.reviews.rating >= Number(v),
   reviews: (f, v) => f.reviews !== null && f.reviews.count >= Number(v),
   edition: (f, v) => edition(f, v),
+  stock: (f, v) => f.stock === v,
+  // A store that lists Naruto may carry a set that nobody has looked for there yet.
+  set: (f) => f.s.naruto_listed || f.leads.length > 0,
   sells: (f, v) => SELLS[v]?.(f) ?? true,
   cases: (f) => SELLS.cases!(f),
   premium: (f, v) => f.premium !== null && (v === "below" ? f.premium < 0 : f.premium <= Number(v)),
-  max: (f, v) => f.leads.some((l) => (l.perBox ?? l.converted ?? Infinity) <= Number(v)),
+  max: (f, v) => f.leads.some((l) => stockOf(l.offer) !== "out" && (l.perBox ?? l.converted ?? Infinity) <= Number(v)),
   landed: (f, v) => f.landed !== null && f.landed <= Number(v),
   drop: (f) => f.leads.some((l) => { const move = priceMove(l.offer); return move !== null && move !== "same" && move.percent < 0; }),
   pay: (f, v) => f.s.payments.some((p) => p.method === v) || (v === "paypal" && f.s.accepts_paypal === true),
@@ -177,8 +200,8 @@ function haystack(f: Facts): string {
     text = plain([
       s.name, s.city, s.region, countryWords(s.country), ...(s.country ? LANGUAGES.map((l) => l.of(s.country!)) : []), s.website && new URL(s.website).hostname,
       s.kind, kindName(s.kind), both(`kind.${s.kind}`), ...f.origins.flatMap((c) => LANGUAGES.map((l) => l.of(c))),
-      ...f.leads.flatMap((l) => [l.product.code, l.product.name, l.product.name_ja]),
-      ...["en", "ja"].filter((l) => edition(f, l)).map((l) => EDITION_WORDS[l]),
+      ...factsOf(s).leads.flatMap((l) => [l.product.code, l.product.name, l.product.name_ja]),
+      ...["en", "ja"].filter((l) => edition(factsOf(s), l)).map((l) => EDITION_WORDS[l]),
       ...s.claims.flatMap((c) => [c.text, c.text_he]),
     ].filter(Boolean).join(" "));
     texts.set(s.id, text);
@@ -193,7 +216,7 @@ export function matches(params: URLSearchParams, without?: string): Facts[] {
   const asked = [...answers(params)].filter(([key]) => key !== without);
   const showBlocked = (answers(params).get("mine") ?? []).includes("blocked");
   const to = (params.get("to") ?? "all") as Choice;
-  return suppliers.map(factsOf).filter((f) =>
+  return storesFor(params, without).filter((f) =>
     (without === "to" || goesTo(f, to)) && (blocked.has(f.s.id) ? showBlocked : true) &&
     asked.every(([key, values]) => values.some((v) => ASK[key]!(f, v))) &&
     (!words.length || words.every((w) => haystack(f).includes(w))));
@@ -207,10 +230,11 @@ export function tally(params: URLSearchParams, key: string, values: string[]): M
 /** The parts of the default order. They are printed on the page, so it is never a secret. */
 export const WEIGHTS = { shipping: 40, trust: 30, products: 20, price: 10 } as const;
 const REACH = { verified: 1, policy: 0.85, reverify: 0.5, restricted: 0.3, inquiry: 0.3, login: 0.3, unknown: 0.2, unsupported: 0 } as const;
+const GOODS: Record<Stock, number> = { open: 1, lapsed: 0.7, soon: 0.6, unknown: 0.4, out: 0.2, none: 0 };
 export function fit(f: Facts, choice: Choice): number {
   const places: Place[] = choice === "usa" ? ["usa"] : choice === "shipmycards" ? ["shipmycards"] : choice === "both" ? ["israel", "shipmycards"] : ["israel"];
   const reach = places.reduce((n, p) => n + REACH[f.to[p].status], 0) / places.length;
-  const goods = f.open.length ? 1 : f.s.naruto_listed ? 0.6 : 0;
+  const goods = GOODS[f.stock];
   // A price counts only beside a store that has a score, so a cheap unknown store gains nothing by it.
   const price = f.trust.score === null || f.premium === null ? 0 : f.premium <= 0 ? 1 : f.premium <= 25 ? 0.7 : f.premium <= 50 ? 0.4 : 0;
   return WEIGHTS.shipping * reach + WEIGHTS.trust * ((f.trust.score ?? 0) / 100) + WEIGHTS.products * goods + WEIGHTS.price * price;
@@ -232,14 +256,15 @@ export function sorted(all: Facts[], sort: string, choice: Choice): Facts[] {
     groups: byScore, trust: byScore, name: byName,
     reviews: rise((f) => (f.reviews ? -f.reviews.count : null)), rating: rise((f) => (f.reviews ? -f.reviews.rating : null)),
     israel: rise((f) => ANSWER_ORDER.indexOf(reaches(f, "israel"))), usa: rise((f) => ANSWER_ORDER.indexOf(reaches(f, "usa"))),
-    premium: rise((f) => f.premium), landed: rise((f) => f.landed), price: rise((f) => f.leads.find((l) => l.perBox !== null)?.perBox ?? null),
+    premium: rise((f) => f.premium), landed: rise((f) => f.landed), price: rise((f) => f.leads.find((l) => l.perBox !== null && stockOf(l.offer) !== "out")?.perBox ?? null),
     checked: rise((f) => (f.checked ? -Date.parse(f.checked) : null)), newest: rise((f) => (f.s.discovered_at ? -Date.parse(f.s.discovered_at) : null)),
-    preorders: rise((f) => -f.leads.filter((l) => l.offer.state === "preorder").length),
+    preorders: rise((f) => -f.open.filter((l) => l.offer.state === "preorder").length),
     status: (a, b) => STATUS_ORDER.indexOf(a.s.status) - STATUS_ORDER.indexOf(b.s.status) || byName(a, b),
     country: (a, b) => (a.s.country ?? "~").localeCompare(b.s.country ?? "~") || byName(a, b),
   };
   const points = new Map(order[sort] ? [] : all.map((f) => [f, fit(f, choice)]));
-  return all.toSorted(order[sort] ?? ((a, b) => points.get(b)! - points.get(a)! || byScore(a, b)));
+  // The best match is first of all a store that can be ordered from.
+  return all.toSorted(order[sort] ?? ((a, b) => STOCKS.indexOf(a.stock) - STOCKS.indexOf(b.stock) || points.get(b)! - points.get(a)! || byScore(a, b)));
 }
 
 export const filterSuppliers = (params: URLSearchParams): Supplier[] =>

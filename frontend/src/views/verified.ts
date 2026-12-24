@@ -1,5 +1,6 @@
 /** Only stores that passed every condition. The rule itself is in backend/ntintel/sites.py, so the page and the agent cannot disagree. */
-import { storeCard } from "./storecard";
+import { byStockGroup, storeCard } from "./storecard";
+import { factsOf } from "../explorer";
 import { RULES } from "../credibility";
 import { shownSuppliers, type Supplier } from "../data";
 import { formatDate } from "../dates";
@@ -50,7 +51,7 @@ export const verifiedView: View = {
       </form>`}
       ${!research.loaded ? waiting(t("agent.loading"), 3)
         : !all.length ? empty(t(!file ? (research.failed ? "agent.failed" : "ver.notyet") : old ? "ver.old" : "ver.none"), undefined, "shield")
-        : shown.length ? html`<ul class="suppliers verified">${shown.map((s) => storeCard(s, null, proof(file!.suppliers[s.id]!)))}</ul>`
+        : shown.length ? byStockGroup(shown, (s) => factsOf(s).stock, (some) => html`<ul class="suppliers verified">${some.map((s) => storeCard(s, null, proof(file!.suppliers[s.id]!)))}</ul>`)
         : empty(t("ver.none.filter"), { text: t("ver.clear"), hash: "#/verified" }, "shield")}
       ${close.length > 0 && section(`${t("ver.near")} (${formatNumber(close.length)})`, html`<p class="muted">${t("ver.near.lead")}</p>
         <ul class="lines to-verify">${close.map(({ s, r }) => {
