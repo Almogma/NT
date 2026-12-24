@@ -159,13 +159,13 @@
     "id": "ebay",
     "name": "eBay",
     "kind": "marketplace",
-    "method": "Browse API, shown apart from the ranking. Until then only what a web search shows",
+    "method": "Browse API, built and switched off until there are keys, shown apart from the ranking. Until then only what a web search shows",
     "feasibility": "permission",
     "limits": "Its user agreement bars robots and AI agents on the site itself. The API needs approval, listings may be at most 6 hours old, and its license bars using them to compare eBay with other shops.",
     "ai_allowed": "no",
     "terms_url": "https://www.developer.ebay.com/api-docs/buy/buy-requirements.html",
     "phase": 3,
-    "needs_from_you": "An eBay developer account, and approval through the eBay Partner Network",
+    "needs_from_you": "Two keys from a free eBay developer account, by the steps in EBAY.md. eBay may also ask for approval",
     "state": "not_connected"
   },
   {

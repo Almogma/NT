@@ -6,7 +6,8 @@ import { balance } from "../src/mine";
 import { active, alerts, committed, delivered, dues, exposure, firmness, money, progress, timeline, unscheduled, type Alert, type Exposure } from "./calc";
 import { CHANNELS, QUOTE_FIELDS, type Order, type Quote, type QuoteLine } from "./model";
 import { outcomeCard, percent } from "./parts";
-import { earlier, priceOf, problems, productOf, supplierOf } from "./quotes";
+import { findingText } from "../src/identity";
+import { doubts, earlier, priceOf, problems, productOf, supplierOf } from "./quotes";
 import { above, outcome } from "./scenario";
 import { app, bar, cash, cashOf, choose, country, day, fact, FACTS_ON, fromSite, he, ils, instalments, lastRelease, limits, orders, pill, plan, productName, quotes, rates, rows, say, scenarios, scores, short, stageName, sum, targets, unitName } from "./state";
 import { text } from "./forms";
@@ -108,6 +109,7 @@ function quoteLine(q: Quote, line: QuoteLine, i: number): Html {
       const v = line[f]!;
       return fact(w(`f.${f}`), html`<span dir="auto">${show(f, v.value)}</span>${v.said && v.said !== v.value && html`<small class="k-said" dir="auto">“${v.said}”</small>`}${!v.found && html`<small class="k-check">${w(q.text ? "q.notfound" : "q.picture")}</small>`}`);
     })}</dl>
+    ${!approved && doubts(line).map((f) => html`<p class="note warn">${findingText(f)}</p>`)}
     ${!approved && lacks.length > 0 && html`<p class="note warn">${w("q.missing", { what: lacks.map((p) => w(`f.${p}`)).join(", ") })}</p>`}
     ${!approved && q.state === "waiting" && html`<div class="row"><button type="button" class="go" data-do="approve" data-value="${q.id}:${i}" ${lacks.length > 0 && "disabled"}>${w("q.approve")}</button>${button("quote", w("q.fix"), `${q.id}:${i}`)}</div>`}</div>`;
 }

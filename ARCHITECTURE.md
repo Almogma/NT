@@ -35,6 +35,10 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 | `reports/` | `daily.py` | One report a day for a year, one a week for two years, and an index |
 | `runs.json` | `runs.py` | Real runs of both agents, failures too |
 
+### eBay
+
+`ebay.py` asks eBay's official API, only when the owner's keys are set, in a step of its own that alone sees them. Its listings are at most six hours old, hold nothing about the seller, and never reach the ranking, the history, the evidence, the reports or the log. eBay's rules allow no history, and a commit that was pushed over can still be opened by its address, so they are not on the `live-data` branch: they are the text of one release, `ebay-listings`, which is replaced as a whole and deleted when the keys are removed.
+
 ### The opportunity score
 
 Seven parts, each with a weight from `data/agent.json`: price 30, seller credibility 25, shipping to Israel 15, reviews 10, availability 10, payment 5, quantity 5. A part that is not known is left out of the score and lowers the **coverage**, so an unknown never counts as zero or as good. The seller's credibility is worked out elsewhere. `total` exists in Python and in TypeScript, so other weights can be tried in the browser.
@@ -140,7 +144,7 @@ Personal data lives in local storage under `nt.`. `src/activity.ts` compares the
 
 The private purchasing page (`desk/`) reuses the site's modules for prices, landed cost and credibility, and is built apart from the site into `dist-desk`. [PRIVATE.md](PRIVATE.md) explains it.
 
-Visual identity: warm charcoal and orange, Dela Gothic One headings, and a kanji for each section. The red seal marks Bandai statements and nothing else. Product pictures are our own drawings. The poster on the home page is Bandai's, chosen by the owner; `frontend/src/cover.ts` swaps or removes it.
+Visual identity: warm charcoal and orange, Dela Gothic One headings, and a kanji for each section. The red seal marks Bandai statements and nothing else. Product pictures are our own drawings. The poster on the home page is Bandai's, chosen by the owner; `frontend/src/cover.ts` swaps or removes it. So is the logo in the header, in `frontend/src/logo.ts`.
 
 The PWA patterns (relative paths, network-first page, safe-area spacing, touch sizes) are reused from an earlier project by the same owner.
 

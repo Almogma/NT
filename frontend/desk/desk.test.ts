@@ -3,7 +3,7 @@ import { products, supplierById, suppliers, type Offer } from "../src/data";
 import type { Rates } from "../src/money";
 import { alerts, baselineOf, confirmedUnits, exposure, money, progress, ratio, timeline, unscheduled } from "./calc";
 import { LIMITS, newOrder, NO_PLAN, type Order } from "./model";
-import { earlier, fingerprint, fromClaude, fromTable, fromText, priceOf, problems, productOf, toCurrency, toDate, tidy, toLanguage, toNumber, toOrder, unitOf } from "./quotes";
+import { doubts, earlier, fingerprint, fromClaude, fromTable, fromText, priceOf, problems, productOf, toCurrency, toDate, tidy, toLanguage, toNumber, toOrder, unitOf } from "./quotes";
 import { blankScenario, fill, lineFrom, outcome } from "./scenario";
 import { fromCsv, fromMail, fromXlsx, toXlsx, unzip, zip } from "./sheets";
 import { checkBackup, Clash, joinSettings, lock, merge, split, unlock, Vault, type Data, type Db } from "./vault";
@@ -158,6 +158,15 @@ Valid until 15 January 2027`;
   it("reads a price list", () => {
     const lines = fromTable(fromCsv('Price list;;;\nItem;Edition;Packaging;Price;Qty\nNT-01 booster;English;Case;"1.600,00 €";4\nNT-01 booster;Japanese;Box;12.000 ¥;\nTotal;;;;\n'));
     expect(lines.map((l) => [productOf(l), l.unit?.value, priceOf(l), l.currency?.value, l.quantity?.value])).toEqual([["nt-01-en", "case", 1600, "EUR", "4"], ["nt-01-ja", "box", 12000, "JPY", undefined]]);
+  });
+  it("knows a product by its name, and says what does not fit", () => {
+    const read = (product: string, language?: string) => ({ product: { value: product, said: "", found: true }, ...(language && { language: { value: language, said: "", found: true } }) });
+    expect(productOf(read("Naruto Card Game Booster Pack ENTER: Naruto Uzumaki", "en"))).toBe("nt-01-en");
+    expect(productOf(read("Naruto Card Game Booster Pack ENTER: Naruto Uzumaki"))).toBeNull();
+    expect(productOf(read("One Piece Card Game OP-01 booster box", "en"))).toBeNull();
+    expect(doubts(read("One Piece Card Game OP-01 booster box", "en")).map((f) => f.id)).toEqual(["not_this_game"]);
+    expect(doubts(read("Naruto Kayou booster box", "en")).map((f) => f.id)).toEqual(["other_game"]);
+    expect(doubts(read("NT-01 booster", "en"))).toEqual([]);
   });
   it("marks what Claude says that the message does not", () => {
     const [line] = fromClaude({ lines: [{ casePrice: { value: 1600, said: "€1,600 per case" }, quantity: { value: "99", said: "99 cases ready" }, currency: { value: "XYZ", said: "x" }, evil: { value: "1", said: "" } }] }, mail);

@@ -211,6 +211,13 @@ class IsraelRate(Model):
     source: Source
 
 
+class Delivery(Model):
+    """Whether a shop delivers inside one country, and the pages that say so."""
+
+    answer: Literal["yes", "no"]
+    evidence: Annotated[list[Claim], Field(min_length=1)]
+
+
 class Shipping(Model):
     """Whether goods can reach Israel, and on what terms."""
 
@@ -226,6 +233,7 @@ class Shipping(Model):
     carriers: list[str] = []
     cost: Claim | None = None
     israel_rate: IsraelRate | None = None
+    usa: Delivery | None = None
     delivery_time: Claim | None = None
     minimum_order: Claim | None = None
     restrictions: Claim | None = None
@@ -1354,6 +1362,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
             *s.risks,
             *(c.source for c in s.contacts),
             *shipping.evidence,
+            *(shipping.usa.evidence if shipping.usa else []),
             *(d for d in details if d),
             *([shipping.israel_rate.source] if shipping.israel_rate else []),
             *(p.evidence for p in s.payments),
