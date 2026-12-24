@@ -553,11 +553,11 @@
     "requires_tcg_plus": null,
     "contacts": [
       {
-        "channel": "form",
-        "value": "https://www.asmodeenordics.com/contact-us/",
+        "channel": "email",
+        "value": "salesnordics@asmodee.com",
         "source": {
-          "url": "https://www.asmodeenordics.com/",
-          "checked_at": "2026-12-23T18:59:55Z",
+          "url": "https://www.asmodeenordics.com/contact-us/",
+          "checked_at": "2026-12-24T14:52:00Z",
           "kind": "supplier_document"
         }
       }
@@ -8271,10 +8271,10 @@
         },
         "delivery_time": {
           "url": "https://tcg-korea.com/policies/shipping-policy",
-          "checked_at": "2026-12-24T08:22:00Z",
+          "checked_at": "2026-12-24T14:52:00Z",
           "kind": "retailer_page",
-          "text": "2 to 6 business days, to every destination.",
-          "text_he": "2 עד 6 ימי עסקים, לכל היעדים.",
+          "text": "1 to 2 business days to prepare, then 2 to 6 business days on the way, to every destination.",
+          "text_he": "הכנה של יום עד 2 ימי עסקים, ואז 2 עד 6 ימי עסקים בדרך, לכל היעדים.",
           "quote": "2 – 6 Business days (Monday to Friday)."
         }
       }
@@ -9678,7 +9678,20 @@
           "text_he": "שולחת מברצלונה.",
           "quote": "envío 24-72 h desde Barcelona."
         }
-      ]
+      ],
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://metamorphcenter.com/meta.json",
+            "checked_at": "2026-12-24T14:52:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -10104,10 +10117,10 @@
       "evidence": [
         {
           "url": "https://www.onytcg.it/en/spedizioni",
-          "checked_at": "2026-12-24T04:30:02Z",
+          "checked_at": "2026-12-24T14:52:00Z",
           "kind": "retailer_page",
-          "text": "Says it ships worldwide, but gives prices only for Italy, the EU, five other European countries, the USA and Canada. Israel is not named.",
-          "text_he": "מציינת משלוח לכל העולם, אבל נותנת מחירים רק לאיטליה, לאיחוד האירופי, לחמש מדינות נוספות באירופה, לארה\"ב ולקנדה. ישראל לא מוזכרת.",
+          "text": "Says it ships worldwide, but gives prices only for Italy, the EU, five other European countries, the USA, Canada, Australia and New Zealand. Israel is not named.",
+          "text_he": "כותבת שהיא שולחת לכל העולם, אבל נותנת מחירים רק לאיטליה, לאיחוד האירופי, לחמש מדינות נוספות באירופה, לארה״ב, לקנדה, לאוסטרליה ולניו זילנד. ישראל לא מוזכרת.",
           "quote": null
         }
       ],
@@ -10123,20 +10136,20 @@
         "evidence": [
           {
             "url": "https://www.onytcg.it/en/spedizioni",
-            "checked_at": "2026-10-21T19:25:00Z",
+            "checked_at": "2026-12-24T14:52:00Z",
             "kind": "retailer_page",
-            "text": "Ships to the United States for €33.90, plus €4.90 per kg.",
-            "text_he": "שולחת לארה״ב ב-33.90 אירו, ועוד 4.90 אירו לכל ק״ג.",
-            "quote": "We ship to the United States and Canada."
+            "text": "Ships to the United States for €34.90, plus €4.90 per kg.",
+            "text_he": "שולחת לארה״ב ב-34.90 אירו, ועוד 4.90 אירו לכל ק״ג.",
+            "quote": null
           }
         ],
         "cost": {
           "url": "https://www.onytcg.it/en/spedizioni",
-          "checked_at": "2026-10-21T19:25:00Z",
+          "checked_at": "2026-12-24T14:52:00Z",
           "kind": "retailer_page",
-          "text": "Ships to the United States for €33.90, plus €4.90 per kg.",
-          "text_he": "שולחת לארה״ב ב-33.90 אירו, ועוד 4.90 אירו לכל ק״ג.",
-          "quote": "We ship to the United States and Canada."
+          "text": "Ships to the United States for €34.90, plus €4.90 per kg.",
+          "text_he": "שולחת לארה״ב ב-34.90 אירו, ועוד 4.90 אירו לכל ק״ג.",
+          "quote": null
         }
       }
     },
