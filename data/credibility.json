@@ -1,7 +1,7 @@
 [
  {
   "supplier": "401-games",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -69,7 +69,18 @@
     }
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/401games.ca",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address 401games.ca was registered on 2004-06-17.",
+    "text_he": "הכתובת 401games.ca נרשמה בתאריך 2004-06-17.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2004-06-17"
+   }
+  ],
   "risks": [
    {
     "url": "https://nz.trustpilot.com/review/401games.ca",
@@ -835,8 +846,35 @@
  },
  {
   "supplier": "ccorea",
-  "checked_at": "2026-12-23T20:50:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T12:55:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/ccorea.com",
+    "rating": 2.9,
+    "scale": 5,
+    "count": 3,
+    "recent_count": 1,
+    "one_star_percent": 67,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers say parcels were declared above the price paid, which raised their customs charges.",
+      "text_he": "שני קונים טוענים שהחבילות הוצהרו בערך גבוה מהמחיר ששולם, וזה הגדיל את תשלומי המכס.",
+      "latest": "2025-12"
+     }
+    ],
+    "checked_at": "2026-12-24T12:55:00Z",
+    "as_of": "2026-12-24T12:55:00Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/com/v1/domain/ccorea.com",
@@ -854,7 +892,7 @@
  },
  {
   "supplier": "chaos-cards",
-  "checked_at": "2026-12-23T20:50:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -922,6 +960,56 @@
      "en": "Trustpilot shows 3.6 although 93% gave five stars, because it gives recent reviews more weight and few are recent.",
      "he": "Trustpilot מציג 3.6 אף ש-93% נתנו חמישה כוכבים, כי הוא נותן משקל גדול יותר לביקורות חדשות, ויש מעט כאלה."
     }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.feefo.com/en-GB/reviews/ftk-gaming-network-ltd-ta-chaos-cards",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 37015,
+    "recent_count": 7956,
+    "one_star_percent": 0,
+    "invited": true,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery, one the next day.",
+      "text_he": "משלוח מהיר, פעם אחת כבר למחרת.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Items arrive well packed.",
+      "text_he": "הפריטים מגיעים ארוזים היטב.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A hard to find pre-order arrived before Christmas, as promised.",
+      "text_he": "הזמנה מוקדמת של משחק קשה להשגה הגיעה לפני חג המולד, כמו שהובטח.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Reward tiers and stock levels make ordering harder.",
+      "text_he": "דרגות החברות ורמת המלאי מקשות על ההזמנה.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-24T12:55:00Z",
+    "as_of": "2026-12-24T12:55:00Z",
+    "caution": {
+     "en": "Feefo collects reviews from buyers the shop invites. In the last year, 29 of 7,956 gave one star.",
+     "he": "Feefo אוספת ביקורות מקונים שהחנות מזמינה לכתוב. בשנה האחרונה 29 מתוך 7,956 נתנו כוכב אחד."
+    }
    }
   ],
   "findings": [
@@ -982,7 +1070,7 @@
  },
  {
   "supplier": "datablitz-ph",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -992,32 +1080,40 @@
     "count": 35,
     "recent_count": 14,
     "one_star_percent": 80,
-    "as_of": "2026-12-23T20:32:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
+    "as_of": "2026-12-24T12:55:00Z",
+    "checked_at": "2026-12-24T12:55:00Z",
     "themes": [
      {
       "topic": "refund",
       "direction": "negative",
       "reports": "several",
-      "latest": "2025-08",
-      "text": "Refund requests went unanswered.",
-      "text_he": "בקשות להחזר נותרו בלי מענה."
+      "text": "Refunds were late or refused.",
+      "text_he": "החזרים התעכבו או נדחו.",
+      "latest": "2026-12"
      },
      {
       "topic": "delivery",
       "direction": "negative",
       "reports": "several",
-      "latest": "2024-11",
-      "text": "Late orders and faulty electronics.",
-      "text_he": "הזמנות מאוחרות ומוצרי אלקטרוניקה תקולים."
+      "text": "Late orders, some without an answer from support.",
+      "text_he": "הזמנות מאוחרות, חלקן בלי מענה מהתמיכה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Some online orders arrived fast.",
+      "text_he": "חלק מההזמנות באתר הגיעו מהר.",
+      "latest": "2026-05"
      },
      {
       "topic": "preorder",
       "direction": "positive",
       "reports": "one",
-      "latest": "2023-12",
       "text": "One buyer praised its pre-order notices.",
-      "text_he": "קונה אחד שיבח את ההודעות על הזמנות מוקדמות."
+      "text_he": "קונה אחד שיבח את ההודעות על הזמנות מוקדמות.",
+      "latest": "2023-12"
      }
     ],
     "caution": {
@@ -1197,7 +1293,7 @@
  },
  {
   "supplier": "flagship-games-sg",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -1217,6 +1313,25 @@
     "text_he": "עסק פעיל בסינגפור בשם Flagship Games, מספר UEN 53367776M, מוכר משחקים וצעצועים. הכתובת הרשומה, ביישון, שונה מזו של החנות, ולכן כדאי לבקש מהחנות את המספר שלה.",
     "topic": "registration",
     "direction": "neutral"
+   },
+   {
+    "url": "https://rdap.sgnic.sg/rdap/domain/flagshipgames.sg",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address flagshipgames.sg was registered on 2020-01-29.",
+    "text_he": "הכתובת flagshipgames.sg נרשמה בתאריך 2020-01-29.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-01-29"
+   },
+   {
+    "url": "https://www.getgo.sg/blog/best-tcg-card-shops-in-singapore",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "A Singapore guide from May 2026 lists the shop at 214 Bishan Street 23, with a play area for up to 64 players.",
+    "text_he": "מדריך סינגפורי ממאי 2026 מציג את החנות ב-214 Bishan Street 23, עם אזור משחק לעד 64 שחקנים.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -1499,7 +1614,7 @@
  },
  {
   "supplier": "gts",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -1510,6 +1625,16 @@
     "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
     "topic": "bandai_history",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/gtsdistribution.com",
+    "checked_at": "2026-10-05T01:57:00Z",
+    "kind": "third_party_report",
+    "text": "The address gtsdistribution.com was registered on 2005-12-14.",
+    "text_he": "הכתובת gtsdistribution.com נרשמה בתאריך 2005-12-14.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2005-12-14"
    }
   ],
   "risks": [],
@@ -1542,7 +1667,7 @@
  },
  {
   "supplier": "hobbylink-japan",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -1611,6 +1736,16 @@
     "text_he": "החנות מציינת את אותה כתובת ואומרת שאין לה מיקום אחר.",
     "topic": "address",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/hlj.com",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address hlj.com was registered on 1996-10-09.",
+    "text_he": "הכתובת hlj.com נרשמה בתאריך 1996-10-09.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1996-10-09"
    }
   ],
   "risks": [],
@@ -1835,7 +1970,7 @@
  },
  {
   "supplier": "jumanji",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -1846,6 +1981,15 @@
     "text_he": "מספר מע\"מ (P.Iva) 02966860427.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/02966860427",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register shows the shop's number as active, but for Moschini Farmaceutici S.R.L. in Ancona, the shop's town. The shop's site does not mention that name, so this does not confirm who runs it.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מראה שהמספר של החנות פעיל, אבל על שם Moschini Farmaceutici S.R.L. באנקונה, העיר של החנות. האתר לא מזכיר את השם הזה, ולכן זה לא מאמת מי מפעיל אותה.",
+    "topic": "registration",
+    "direction": "neutral"
    }
   ],
   "risks": [],
@@ -2122,7 +2266,7 @@
  },
  {
   "supplier": "lorenzone",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -2184,6 +2328,25 @@
     "topic": "trading",
     "direction": "supports",
     "since": "2022-12-31"
+   },
+   {
+    "url": "https://rdap.nic.fr/domain/lorenzone.fr",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address lorenzone.fr was registered on 2023-09-07.",
+    "text_he": "הכתובת lorenzone.fr נרשמה בתאריך 2023-09-07.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-09-07"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/25934440645",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the number in the shop's legal notice as active, for LorenZone at the same address in Paris.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר שבעמוד המשפטי של החנות פעיל, על שם LorenZone ובאותה כתובת בפריז.",
+    "topic": "registration",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -2216,9 +2379,20 @@
  },
  {
   "supplier": "mypops-ca",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/mypops.ca",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address mypops.ca was registered on 2019-04-02.",
+    "text_he": "הכתובת mypops.ca נרשמה בתאריך 2019-04-02.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2019-04-02"
+   }
+  ],
   "risks": [],
   "searched": [
    {
@@ -2534,8 +2708,51 @@
  },
  {
   "supplier": "onytcg",
-  "checked_at": "2026-12-23T20:32:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T12:55:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/onytcg.it",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 23,
+    "recent_count": 18,
+    "one_star_percent": 0,
+    "invited": true,
+    "as_of": "2026-10-25T21:23:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping and quick replies.",
+      "text_he": "משלוח מהיר ותשובות מהירות.",
+      "latest": "2026-03"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Secure packaging.",
+      "text_he": "אריזה בטוחה.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A pre-order was refunded on request, although it had already gone to the supplier.",
+      "text_he": "הזמנה מוקדמת הוחזרה לבקשת הקונה, אף שכבר הועברה לספק.",
+      "latest": "2026-04"
+     }
+    ],
+    "checked_at": "2026-12-24T12:55:00Z",
+    "caution": {
+     "en": "Few reviews, and most of those shown were written by invitation.",
+     "he": "מעט ביקורות, ורוב אלה שמוצגות נכתבו בהזמנה של החנות."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-box-eng-24-buste",
@@ -2544,6 +2761,15 @@
     "text": "The page shows VAT number 01560090118 and an address at Piazza Domenico Chiodo 5, La Spezia.",
     "text_he": "בעמוד מופיעים מספר מע\"מ 01560090118 וכתובת ב-Piazza Domenico Chiodo 5, La Spezia.",
     "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/01560090118",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's number as active, for a sole trader in La Spezia, the shop's town.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר של החנות פעיל, על שם עוסק יחיד ב-La Spezia, העיר של החנות.",
+    "topic": "registration",
     "direction": "supports"
    }
   ],
@@ -2624,7 +2850,7 @@
  },
  {
   "supplier": "phd",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -2635,6 +2861,16 @@
     "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
     "topic": "bandai_history",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/phdgames.com",
+    "checked_at": "2026-10-05T01:57:00Z",
+    "kind": "third_party_report",
+    "text": "The address phdgames.com was registered on 2004-05-12.",
+    "text_he": "הכתובת phdgames.com נרשמה בתאריך 2004-05-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2004-05-12"
    }
   ],
   "risks": [],
@@ -2919,9 +3155,20 @@
  },
  {
   "supplier": "sakuraplay-sg",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://rdap.sgnic.sg/rdap/domain/sakuraplay.sg",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address sakuraplay.sg was registered on 2025-07-31.",
+    "text_he": "הכתובת sakuraplay.sg נרשמה בתאריך 2025-07-31.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-07-31"
+   }
+  ],
   "risks": [],
   "searched": [
    {
@@ -3012,7 +3259,7 @@
  },
  {
   "supplier": "sc-collection",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -3023,6 +3270,16 @@
     "text_he": "מופיעים ברשימת Bandai משנת 2023 של 56 חנויות One Piece משתתפות בסינגפור.",
     "topic": "bandai_history",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.sgnic.sg/rdap/domain/sc-collection.sg",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address sc-collection.sg was registered on 2023-04-22.",
+    "text_he": "הכתובת sc-collection.sg נרשמה בתאריך 2023-04-22.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-04-22"
    }
   ],
   "risks": [],
@@ -3133,7 +3390,7 @@
  },
  {
   "supplier": "solaris-japan",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -3205,6 +3462,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2008-04-30"
+   },
+   {
+    "url": "https://solarisjapan.com/pages/tokuteishotorihikiho",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "supplier_document",
+    "text": "The page required by Japanese trade law names Solaris Japan Co., Ltd. (株式会社Solaris Japan) and an address in Kodaira, Tokyo.",
+    "text_he": "העמוד שהחוק היפני מחייב מציין את Solaris Japan Co., Ltd. (株式会社Solaris Japan) וכתובת בקודאירה, טוקיו.",
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -3212,7 +3478,7 @@
  },
  {
   "supplier": "southern-hobby",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -3233,6 +3499,16 @@
     "topic": "trading",
     "direction": "supports",
     "since": "1995-12-31"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/southernhobby.com",
+    "checked_at": "2026-10-05T01:57:00Z",
+    "kind": "third_party_report",
+    "text": "The address southernhobby.com was registered on 1999-01-23.",
+    "text_he": "הכתובת southernhobby.com נרשמה בתאריך 1999-01-23.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1999-01-23"
    }
   ],
   "risks": [],
@@ -3371,7 +3647,7 @@
  },
  {
   "supplier": "tcg-pro-japan",
-  "checked_at": "2026-12-23T20:50:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -3405,11 +3681,17 @@
     "severity": 2
    }
   ],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T12:55:00Z"
+   }
+  ]
  },
  {
   "supplier": "tcghaven",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -3420,6 +3702,16 @@
     "text_he": "MNJCollective, מספר רשם מסחרי 98598643, מע\"מ NL005342916B27",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.sidn.nl/domain/tcghaven.nl",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address tcghaven.nl was registered on 2025-09-09.",
+    "text_he": "הכתובת tcghaven.nl נרשמה בתאריך 2025-09-09.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-09-09"
    }
   ],
   "risks": [],
@@ -3941,7 +4233,7 @@
  },
  {
   "supplier": "universal-ca",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -3962,6 +4254,16 @@
     "topic": "trading",
     "direction": "supports",
     "since": "1989-01-01"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/universaldist.com",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address universaldist.com was registered on 1999-09-04.",
+    "text_he": "הכתובת universaldist.com נרשמה בתאריך 1999-09-04.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1999-09-04"
    }
   ],
   "risks": [],
@@ -3969,7 +4271,7 @@
  },
  {
   "supplier": "universal-us",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -3980,6 +4282,16 @@
     "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
     "topic": "bandai_history",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/universaldist.com",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address universaldist.com was registered on 1999-09-04.",
+    "text_he": "הכתובת universaldist.com נרשמה בתאריך 1999-09-04.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1999-09-04"
    }
   ],
   "risks": [],
@@ -4092,8 +4404,43 @@
  },
  {
   "supplier": "masterpacks",
-  "checked_at": "2026-12-23T20:59:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T12:55:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/masterpacks.pt",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 36,
+    "recent_count": 36,
+    "one_star_percent": 3,
+    "invited": false,
+    "as_of": "2026-10-03T17:39:00Z",
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Items were packed well and securely.",
+      "text_he": "הפריטים נארזו היטב.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Some delays in sending products.",
+      "text_he": "עיכובים מסוימים בשליחה.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-24T12:55:00Z",
+    "caution": {
+     "en": "All 36 reviews are from the last year, and only one could be read in full.",
+     "he": "כל 36 הביקורות מהשנה האחרונה, ורק אחת מהן ניתנה לקריאה מלאה."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://www.deco.proteste.pt/reclamar/todas-as-reclamacoes/v-C3-A1rias-encomendas-masterpacks-/129d46007a06761f2b",
@@ -4113,6 +4460,15 @@
     "text_he": "החנות מציינת את החברה שמאחוריה ואת מספר המע\"מ שלה.",
     "quote": null,
     "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/PT/vat/518332225",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's number as active, for the one-person company named on its site.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר של החנות פעיל, על שם חברת היחיד שמופיעה באתר שלה.",
+    "topic": "registration",
     "direction": "supports"
    }
   ],
@@ -4489,8 +4845,35 @@
  },
  {
   "supplier": "trinity-hobby",
-  "checked_at": "2026-12-23T22:30:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T12:55:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/trinityhobby.com",
+    "rating": 3.2,
+    "scale": 5,
+    "count": 1,
+    "recent_count": 0,
+    "one_star_percent": 100,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A paid order had no updates for a week, and messages went unanswered.",
+      "text_he": "הזמנה ששולמה נשארה שבוע בלי עדכון, והודעות לא נענו.",
+      "latest": "2024-08"
+     }
+    ],
+    "checked_at": "2026-12-24T12:55:00Z",
+    "as_of": "2026-12-24T12:55:00Z",
+    "caution": {
+     "en": "A single review. It cannot show a pattern.",
+     "he": "ביקורת אחת בלבד. היא לא יכולה להראות דפוס."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/com/v1/domain/trinityhobby.com",
@@ -4508,8 +4891,51 @@
  },
  {
   "supplier": "many-realms",
-  "checked_at": "2026-12-23T23:21:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T12:55:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/manyrealms.com",
+    "rating": 3.1,
+    "scale": 5,
+    "count": 2,
+    "recent_count": 2,
+    "one_star_percent": 50,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "The product shipped fine.",
+      "text_he": "המוצר נשלח בלי בעיות.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Prices were called too high for a game shop.",
+      "text_he": "המחירים תוארו כגבוהים מדי לחנות משחקים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A visitor to its events says refunds came only as store credit.",
+      "text_he": "משתתף באירועים שלה טוען שהחזרים ניתנו רק כזיכוי בחנות.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-24T12:55:00Z",
+    "as_of": "2026-12-24T12:55:00Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/com/v1/domain/manyrealms.com",
@@ -4536,7 +4962,7 @@
  },
  {
   "supplier": "dream-trading-card",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -4551,7 +4977,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T12:55:00Z"
+   }
+  ]
  },
  {
   "supplier": "opss-market",
@@ -4741,9 +5173,20 @@
  },
  {
   "supplier": "kitadex-id",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kitadex.com",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address kitadex.com was registered on 2026-03-11.",
+    "text_he": "הכתובת kitadex.com נרשמה בתאריך 2026-03-11.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-03-11"
+   }
+  ],
   "risks": [],
   "searched": [
    {
@@ -4755,7 +5198,7 @@
  },
  {
   "supplier": "cherry-collectables",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -4821,13 +5264,23 @@
     }
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://www.cherrycollectables.com.au/policies/refund-policy",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "supplier_document",
+    "text": "The shop names Cherry Collectables Pty Ltd, 115 Batman St, West Melbourne, without a company number.",
+    "text_he": "החנות מציינת את Cherry Collectables Pty Ltd, 115 Batman St, West Melbourne, בלי מספר חברה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
   "risks": [],
   "searched": []
  },
  {
   "supplier": "heavyarm-asia",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -4847,14 +5300,30 @@
     "text_he": "רשומה בשם Heavyarm U Garage Store, מספר 201103186200, מאז 2011.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/heavyarm-asia.com",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address heavyarm-asia.com was registered on 2015-08-13.",
+    "text_he": "הכתובת heavyarm-asia.com נרשמה בתאריך 2015-08-13.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2015-08-13"
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T12:55:00Z"
+   }
+  ]
  },
  {
   "supplier": "pokioh",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -4868,11 +5337,17 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T12:55:00Z"
+   }
+  ]
  },
  {
   "supplier": "brints",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -4883,14 +5358,30 @@
     "text_he": "החברה: BRINTS Pte. Ltd., עם חנות ב-11 Lorong 21A Geylang.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/brintsco.com",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address brintsco.com was registered on 2023-07-26.",
+    "text_he": "הכתובת brintsco.com נרשמה בתאריך 2023-07-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-07-26"
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T12:55:00Z"
+   }
+  ]
  },
  {
   "supplier": "tcg-europe",
-  "checked_at": "2026-12-23T23:09:27Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -4913,11 +5404,17 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T12:55:00Z"
+   }
+  ]
  },
  {
   "supplier": "ita-casa",
-  "checked_at": "2026-12-23T23:10:40Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -4937,6 +5434,16 @@
     "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם IT HOME S.R.L.S. בפדובה, החברה והעיר שהחנות מציינת. הרחוב שונה.",
     "topic": "registration",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/agingros.com",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address agingros.com was registered on 2024-06-18.",
+    "text_he": "הכתובת agingros.com נרשמה בתאריך 2024-06-18.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-06-18"
    }
   ],
   "risks": [],
@@ -4962,7 +5469,7 @@
  },
  {
   "supplier": "hypevault",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -4976,7 +5483,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T12:55:00Z"
+   }
+  ]
  },
  {
   "supplier": "punkouter-games",
@@ -5032,7 +5545,7 @@
  },
  {
   "supplier": "dragon-eye-gaming",
-  "checked_at": "2026-12-23T23:21:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -5056,7 +5569,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T12:55:00Z"
+   }
+  ]
  },
  {
   "supplier": "p-rex-hobby",
@@ -5304,7 +5823,7 @@
  },
  {
   "supplier": "athens-collectibles",
-  "checked_at": "2026-12-24T06:40:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -5327,7 +5846,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T12:55:00Z"
+   }
+  ]
  },
  {
   "supplier": "hikaru-distribution",
@@ -5608,7 +6133,7 @@
  },
  {
   "supplier": "destocktcg",
-  "checked_at": "2026-12-23T23:32:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -5635,7 +6160,18 @@
     ]
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://rdap.nic.fr/domain/destocktcg.fr",
+    "checked_at": "2026-10-09T02:10:00Z",
+    "kind": "third_party_report",
+    "text": "The address destocktcg.fr was registered on 2023-09-17.",
+    "text_he": "הכתובת destocktcg.fr נרשמה בתאריך 2023-09-17.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-09-17"
+   }
+  ],
   "risks": [],
   "searched": []
  },
@@ -5683,7 +6219,7 @@
  },
  {
   "supplier": "a-jogar",
-  "checked_at": "2026-12-24T04:30:02Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -5706,7 +6242,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T12:55:00Z"
+   }
+  ]
  },
  {
   "supplier": "avacyn-tcg",
@@ -5972,7 +6514,7 @@
  },
  {
   "supplier": "magic-island-cy",
-  "checked_at": "2026-12-24T06:40:00Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [
    {
     "platform": "other",
@@ -6015,6 +6557,16 @@
     "text_he": "ליגת Magic אירופית מציגה את magicisland.store כמארגנת אירועים ב-Ermou 27, לרנקה.",
     "topic": "premises",
     "direction": "supports"
+   },
+   {
+    "url": "https://rdap.radix.host/rdap/domain/magicisland.store",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address magicisland.store was registered on 2023-11-20.",
+    "text_he": "הכתובת magicisland.store נרשמה בתאריך 2023-11-20.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-11-20"
    }
   ],
   "risks": [],
@@ -6273,7 +6825,7 @@
  },
  {
   "supplier": "kritik",
-  "checked_at": "2026-12-24T07:51:30Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
   "findings": [
    {
@@ -6288,13 +6840,30 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T12:55:00Z"
+   }
+  ]
  },
  {
   "supplier": "hope-club",
-  "checked_at": "2026-12-24T07:51:30Z",
+  "checked_at": "2026-12-24T12:55:00Z",
   "reviews": [],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/hopeclubshop.ca",
+    "checked_at": "2026-12-24T12:55:00Z",
+    "kind": "third_party_report",
+    "text": "The address hopeclubshop.ca was registered on 2023-05-29.",
+    "text_he": "הכתובת hopeclubshop.ca נרשמה בתאריך 2023-05-29.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-05-29"
+   }
+  ],
   "risks": [],
   "searched": [
    {

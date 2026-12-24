@@ -130,7 +130,12 @@ export function assess(s: Supplier, record: CredibilityRecord | undefined, day: 
   let score = Math.max(0, Math.floor((100 * earned) / known + 0.5) - penalty);
   if (risks.some((r) => r.severity >= rulesJson.severe_from)) score = Math.min(score, rulesJson.severe_cap);
   if (coverage < rulesJson.high_min_coverage) score = Math.min(score, rulesJson.bands.high - 1); // the top class needs most of the picture
+  if (fewReviews(record)) score = Math.min(score, rulesJson.bands.credible - 1); // papers in order do not show that buyers were served
   return { score, band: BANDS.find((b) => score >= rulesJson.bands[b])!, ...rest };
+}
+
+export function fewReviews(record?: CredibilityRecord): boolean {
+  return (record?.reviews ?? []).reduce((n, r) => n + r.count, 0) < rulesJson.credible_min_reviews;
 }
 
 function identity(s: Supplier, record?: CredibilityRecord): Category {

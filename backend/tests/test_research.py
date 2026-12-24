@@ -11,6 +11,7 @@ import pytest
 from ntintel import research
 from ntintel.agent import read_settings
 from ntintel.closed import why_closed
+from ntintel.credibility import credibility
 from ntintel.dataset import read_dataset
 from ntintel.research import MOST_ADDED, addresses, compare, count, due, files_refused, settle
 from ntintel.runs import Run
@@ -277,3 +278,11 @@ def test_a_data_file_must_stay_an_ordinary_file(repository):
 
     outcome, reason = repository.publish(repository.research(link))
     assert (outcome, "ordinary file" in reason) == ("refused", True)
+
+
+def test_stores_without_a_score_are_listed_with_the_nearest_first(data):
+    rows = research._unrated(data, NOW)
+    unrated = [s.id for s in data.suppliers if credibility(data, s.id, NOW).score is None]
+    assert sorted(row.split()[0] for row in rows) == sorted(unrated)
+    known = [int(row.split(" : ")[1].split("%")[0]) for row in rows]
+    assert known == sorted(known, reverse=True)

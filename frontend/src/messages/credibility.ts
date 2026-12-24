@@ -16,6 +16,7 @@ export const credibility = {
   "cred.penalty": ["{n} points were taken off for risk indicators.", "הורדו {n} נקודות בגלל סימני סיכון."],
   "cred.capped": ["A serious risk indicator keeps the score at {n} or below.", "סימן סיכון חמור מגביל את הציון ל-{n} לכל היותר."],
   "cred.topcap": ["The top class needs evidence coverage of at least {n}%.", "הדירוג הגבוה ביותר דורש כיסוי ראיות של {n}% לפחות."],
+  "cred.fewcap": ["With fewer than {n} buyer reviews the score stops here, even when the store's papers are in order.", "כשיש פחות מ-{n} ביקורות של קונים הציון נעצר כאן, גם כשהמסמכים של החנות תקינים."],
   "cred.sort": ["Credibility", "אמינות"],
   "cred.filter": ["Credibility", "אמינות"],
   "cred.filter.min": ["{band} or better", "{band} ומעלה"],
