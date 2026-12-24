@@ -190,7 +190,8 @@ def test_the_first_pass_is_a_starting_point_not_news(days):
     assert days.files.index.reports == []
     assert (days.record.new_suppliers, days.record.records_updated) == (0, 0)
     assert days.record.status == "partial"  # no page answered
-    assert days.record.sources_failed == days.record.sources_checked == len(days.record.errors)
+    assert days.record.sources_failed == days.record.sources_checked
+    assert len(days.record.errors) == min(days.record.sources_failed, runs.ERRORS)
 
 
 def test_changes_are_logged_counted_and_reported_once(days, data):

@@ -76,6 +76,7 @@ KNOWN_LINES = 3000
 PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
 FASTEST = {"official_site": 30, "retailer": 60}  # minutes between two readings of one page
+CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
 HOT_EVERY = 30  # minutes, for the one page of a hot offer
 READ_WHOLE = timedelta(hours=24)
 PROBLEM_AFTER = 5  # failures in a row
@@ -366,6 +367,11 @@ class Pass:
         last = history.points[-1]
         before = Listing(last.state, last.price_minor, last.currency)
         now = settle(before, now, watch.status_reliable)
+        if source.last_checked_at is None and now.state in OPEN and before.state in CLOSED:
+            # Some shops' data always says "in stock". Someone read this page and saw otherwise,
+            # so it takes another look at the page itself before buyers are sent there.
+            self.live.history.remove(history)
+            raise Unreadable("the page's data says it can be ordered, but the page said it cannot")
         if now == before:
             return
         history.points.append(Point(at=self.now, **vars(now)))

@@ -91,6 +91,22 @@ def test_a_listing_through_its_changes(site):
     ]
 
 
+def test_a_first_reading_does_not_reopen_what_a_reader_saw_closed(site):
+    page = {"shop-punkouter-games": shop_page("179.99", "InStock")}
+    [offer] = [o for o in site.data.offers if o.supplier == "punkouter-games"]
+    site.data.offers[site.data.offers.index(offer)] = offer.model_copy(update={"state": "sold_out"})
+    run = site.check(page)
+    assert news(run) == [] and run.live.offers == []
+    [source] = [s for s in run.live.sources if s.watch == "shop-punkouter-games"]
+    assert source.health == "failing" and "the page said it cannot" in source.last_error
+
+    # Read as sold out once, an opening is believed.
+    assert news(site.check({"shop-punkouter-games": shop_page("179.99", "OutOfStock")})) == []
+    assert ("restock", "NT-01 booster box at PunkOuter Games: available again, EUR 179.99") in news(
+        site.check(page)
+    )
+
+
 def test_official_news_is_announced_but_its_text_is_never_published(site):
     page = "<main><p>First article [NT-01]</p>{}</main>"
     assert news(site.check({NEWS: page.format("")})) == []

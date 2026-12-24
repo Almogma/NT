@@ -166,7 +166,6 @@
   "The shop's terms bar republishing its price. See its page.": "תנאי השימוש של החנות אוסרים לפרסם את המחיר שלה. ראו בדף החנות.",
   "The page shows sold out, with pre-orders unavailable.": "הדף מציג \"אזל\", וההזמנה המוקדמת לא זמינה.",
   "Pre-orders have not started. The page does not name the edition, read here as Japanese.": "ההזמנה המוקדמת עוד לא נפתחה. הדף לא מציין מהדורה, וכאן היא נקראת כיפנית.",
-  "Page shows both \"sold out\" and \"7 in stock\"; allocation not confirmed by the supplier.": "הדף מציג גם \"אזל\" וגם \"7 במלאי\". ההקצאה עוד לא אושרה על ידי הספק.",
   "Marked \"Derzeit nicht bestellbar\"; title says \"TCG+ Only\".": "מסומן כלא זמין להזמנה כרגע, ובכותרת כתוב \"TCG+ Only\".",
   "Marked \"Bientôt disponible\"; online sale not open yet.": "מסומן \"בקרוב\". המכירה באתר עוד לא נפתחה.",
   "First delivery fully booked (\"Första leveransen fullbokad\").": "כל המקומות במשלוח הראשון נתפסו.",
@@ -179,7 +178,6 @@
   "The page shows both sold out and a pre-order button.": "בדף מופיעים גם \"אזל\" וגם כפתור להזמנה מוקדמת.",
   "Ships in August 2027, by the page.": "לפי הדף, נשלח באוגוסט 2027.",
   "The page shows both 1,500 available and sold out. No proof of such an allocation was found.": "בדף מופיע גם שיש 1,500 קופסאות וגם שהמוצר אזל. לא נמצאה הוכחה להקצאה כזו.",
-  "The page does not state whether it can be ordered.": "הדף לא מציין אם אפשר להזמין.",
   "For shops and distributors only. Order by 4 January 2027, subject to allocation. The page shows 119.76 without a currency.": "לחנויות ולמפיצים בלבד. הזמנה עד 4 בינואר 2027, בכפוף להקצאה. בדף מופיע 119.76 בלי מטבע.",
   "TCG Factory order deadline for NT-01": "מועד אחרון להזמנת NT-01 אצל TCG Factory",
   "Shops and distributors only.": "לחנויות ולמפיצים בלבד.",
@@ -198,10 +196,15 @@
   "Supply is not guaranteed. The page does not state the edition, read here as Japanese.": "האספקה לא מובטחת. הדף לא מציין מהדורה, וכאן היא נקראת כיפנית.",
   "A free waiting list, not a sale. No price or quantity has been announced.": "רשימת המתנה בחינם, לא מכירה. עוד לא פורסמו מחיר או כמות.",
   "Available on order as a pre-order, shipping in June 2027.": "זמין לפי הזמנה, כהזמנה מוקדמת, למשלוח ביוני 2027.",
-  "Labelled as a pre-order, in full or with a deposit, but the page does not show that it can be ordered now. The price is an estimate and may change at release.": "מסומן כהזמנה מוקדמת, בתשלום מלא או במקדמה, אבל לא ברור מהדף שאפשר להזמין עכשיו. המחיר משוער ועשוי להשתנות בהשקה.",
   "The display and case sizes come from one Hong Kong shop that does not name the edition, read here as Japanese.": "גודל המארז והקייס נלקח מחנות אחת בהונג קונג שלא מציינת את המהדורה, ונקרא כאן כיפני.",
   "Terms say nothing against automated reading. Only the answers about shipping are kept, never the text.": "התנאים לא אוסרים קריאה אוטומטית. נשמרות רק התשובות לגבי משלוח, לא הטקסט.",
   "Terms bar copying the content and say nothing against automated reading. Only the answers about shipping are kept, never the text.": "התנאים אוסרים להעתיק את התוכן ולא אוסרים קריאה אוטומטית. נשמרות רק התשובות לגבי משלוח, לא הטקסט.",
   "US orders": "הזמנות לארה״ב",
-  "Canadian orders": "הזמנות לקנדה"
+  "Canadian orders": "הזמנות לקנדה",
+  "The page takes orders and shows 7 in stock, but the supplier has not confirmed an allocation, so an order may be cancelled.": "הדף מקבל הזמנות ומציג 7 במלאי, אבל הספק עוד לא אישר הקצאה, ולכן הזמנה עלולה להתבטל.",
+  "Pre-order, in full or with a deposit. The price is an estimate and may change at release.": "הזמנה מראש, בתשלום מלא או במקדמה. המחיר הוא הערכה ועשוי להשתנות ביציאה.",
+  "The page takes orders but does not say how many boxes it has.": "הדף מקבל הזמנות אבל לא אומר כמה קופסאות יש.",
+  "The page does not name the language, read here as English.": "הדף לא מציין את השפה, וכאן היא נקראה כאנגלית.",
+  "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.": "התנאים אוסרים העתקה של התוכן ולא אומרים דבר נגד קריאה אוטומטית. נשמרים רק המחיר והזמינות, אף פעם לא הטקסט.",
+  "Terms say nothing against automated reading. Only price and availability are kept, never the text.": "התנאים לא אומרים דבר נגד קריאה אוטומטית. נשמרים רק המחיר והזמינות, אף פעם לא הטקסט."
 }

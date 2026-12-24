@@ -23,14 +23,14 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 | Watchlist, deals and allocations, collection, private notes, blocked stores, backup | Working, stored only in your browser |
 | Purchase planning, quote inbox, exposure to each supplier, scenarios and backups on a private page ([method](PRIVATE.md)) | Built. The records stay under the owner's Claude account |
 | Install as an app, open offline | Working |
-| Scheduled monitoring of Bandai's pages in four regions and four shops | Built. Runs on GitHub with no server, about every 30 minutes once the [timer](#the-timer) is set |
+| Scheduled monitoring of Bandai's pages in four regions and 23 shops | Built. Runs on GitHub with no server, about every 30 minutes once the [timer](#the-timer) is set |
 | Alerts by Telegram, Discord, email and browser push, with rules and quiet hours | Built. Each needs a key from you: [setup, in Hebrew](ALERTS.md) |
 | Opportunity scores and life cycle, change history, freshness of every record, daily and weekly reports | Built |
 | Daily research on the web by Claude, published only after every check passes | Built. It starts from a scheduled task in the owner's Claude account and uses that plan's quota |
 | The same monitoring in a private database, plus one more shop | Working, on your computer |
 | Reading Discord and Telegram channels, sending the site's own notes to other devices without a file | **Not built.** See [ROADMAP.md](ROADMAP.md) |
 
-Scheduled checks are not real time: shops are read every 3 hours, and GitHub can start a run late or skip one.
+Scheduled checks are not real time: shops are read about every hour and a half, and GitHub can start a run late or skip one.
 
 ## Scheduled monitoring
 
@@ -74,7 +74,7 @@ docker compose logs -f worker   # what it is doing
 docker compose down             # stop, keeping the history
 ```
 
-Bandai pages are read every 30 to 60 minutes and shops every 3 hours. Checks missed while the computer was off run when it comes back.
+Bandai pages are read every 30 to 60 minutes and shops about every hour and a half. Checks missed while the computer was off run when it comes back.
 
 ## Develop
 

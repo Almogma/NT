@@ -49,6 +49,9 @@ class Model(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
 
+ERRORS = 50
+
+
 class Failure(Model):
     source: str = Field(max_length=120)
     message: str = Field(max_length=300)
@@ -86,7 +89,7 @@ class Run(Model):
     workers: list[Worker] = Field(default=[], max_length=14)
     published: bool | None = None  # research only: whether its changes reached the site
     note: Text | None = None
-    errors: list[Failure] = Field(default=[], max_length=50)
+    errors: list[Failure] = Field(default=[], max_length=ERRORS)  # the first ones
     url: Https | None = None
 
     @model_validator(mode="after")

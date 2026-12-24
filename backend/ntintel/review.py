@@ -759,7 +759,7 @@ class Review:
                     message=(self.state.sources[w.id].last_error or "")[:300],
                     url=str(w.url),
                 )
-                for w in failed
+                for w in failed[: run_log.ERRORS]
             ],
         )
 

@@ -60,7 +60,7 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 - **What is sold** (`identity.py`): a deposit, or a title that names another product or package, is not measured against any price, and other sellers are not compared with it. Where no title was recorded nothing changes.
 - **A lost check** takes the class away on the next pass. `tier_changed` and the change log keep what caused it, and an offer the owner was alerted about gets a second message.
 - **Alerts** come once for an offer and class within `alerts.cooldown_hours`, and sooner only when the class rises.
-- **A hot offer's page** is due every 30 minutes instead of every 3 hours, where the shop's terms allow monitoring. The daily research verifies the other hot offers first.
+- **A hot offer's page** is due every 30 minutes instead of every hour and a half, where the shop's terms allow monitoring. The daily research verifies the other hot offers first.
 
 ### Rules of the history
 

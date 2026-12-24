@@ -28,7 +28,7 @@ import { proof } from "./glance";
 import { historyOf } from "./history";
 import { historySection } from "./news";
 import { credibilitySummary, review } from "./report";
-import { goods, lowPrice, reliability } from "./storecard";
+import { goods, lowPrice, reliability, stockBox } from "./storecard";
 import { scoreHistory, trustFlags } from "./trust";
 
 const TABS = ["overview", "products", "shipping", "reviews", "prices", "evidence", "social", "history", "account", "notes"] as const;
@@ -149,7 +149,7 @@ export function profile(s: Supplier, params: URLSearchParams): Html {
       <div class="profile-head">
         <div class="store-top">${monogram(s.name)}<div><h1 tabindex="-1">${s.name}</h1><p class="muted">${flag(s.country)} ${place(s)}, ${kindName(s.kind)}</p>
           <p class="tags">${s.status !== "needs_verification" && supplierStatus(s.status)}${s.verified_at && html`<span class="muted">${t("date.checked", { when: formatStamp(s.verified_at) })}</span>`}</p></div></div>
-        <div class="profile-grid"><div>${reliability(f)}${goods(f)}${lowPrice(f)}</div><div>${destinationRows(f)}${routeBox(f, "all")}</div></div>
+        <div class="profile-grid"><div>${stockBox(f, 6)}${reliability(f)}${goods(f)}${lowPrice(f)}</div><div>${destinationRows(f)}${routeBox(f, "all")}</div></div>
         <div class="actions">
           ${s.website ? outside(s.website, html`${icon("link")}${t("supplier.visit")}`, "button primary") : html`<span class="muted">${t("supplier.website")}: ${t("supplier.website.none")}</span>`}
           ${shop && outside(shop.url, html`${icon("box")}${t("site.products")}`, "button")}
