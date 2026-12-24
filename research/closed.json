@@ -97,5 +97,11 @@
   {"host": "herotcg.eu", "reason": "Its terms bar automated reading."},
   {"host": "collectorscache.com", "reason": "Its robots.txt or its protection keeps programs out."},
   {"host": "wargenwargames.com", "reason": "Its robots.txt or its protection keeps programs out."},
-  {"host": "blowoutcards.com", "reason": "Its robots.txt or its protection keeps programs out."}
+  {"host": "blowoutcards.com", "reason": "Its robots.txt or its protection keeps programs out."},
+  {"host": "bigbadtoystore.com", "reason": "Its terms bar automated reading."},
+  {"host": "itsukijapan.com", "reason": "Its terms bar automated reading."},
+  {"host": "sakurascardshop.com", "reason": "Its terms bar automated reading."},
+  {"host": "japantradingcardstore.com", "reason": "Its terms bar automated reading."},
+  {"host": "doublesleeved.co.uk", "reason": "Its terms bar automated reading."},
+  {"host": "goblingaming.co.uk", "reason": "Its robots.txt keeps programs out of its policy pages, so its terms can't be read. Treated as closed to be safe."}
 ]
