@@ -52,6 +52,7 @@ jobs:
         env:
           TEST_NOTIFICATION: ${{ inputs.test_notification }}
           PLANNED: ${{ inputs.planned }}
+          SHOPS_BUSY: ${{ runner.temp }}/shops-busy
           REPORT_NOW: ${{ inputs.report_now }}
           RESEARCH_RUN: ${{ inputs.research_run }}
           NOTIFY_RULES: ${{ secrets.NOTIFY_RULES }}
@@ -72,6 +73,7 @@ jobs:
         working-directory: backend
         env:
           PLANNED: ${{ inputs.planned }}
+          SHOPS_BUSY: ${{ runner.temp }}/shops-busy
         run: |
           failed=0
           while read -r game folder; do

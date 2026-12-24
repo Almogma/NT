@@ -273,7 +273,7 @@ class Pass:
     def run(self) -> None:
         for watch in self._due():
             shop = watch.kind == "retailer"
-            if not (shop and self._told_to_slow_down()):
+            if not (shop and self.told_to_slow_down()):
                 self._check(watch, self.state.sources[watch.id])
         self._lay_shipping()
         ids = {w.id for w in self.watched}
@@ -293,10 +293,10 @@ class Pass:
         shops = [w for w in due if w.kind == "retailer"]
         first = datetime.min.replace(tzinfo=UTC)
         shops.sort(key=lambda w: self.state.sources[w.id].next_run_at or first)
-        left_out = {w.id for w in shops[self.shop_pages :]} if self.shop_pages else set()
+        left_out = set() if self.shop_pages is None else {w.id for w in shops[self.shop_pages :]}
         return _alternate([w for w in due if w.id not in left_out])
 
-    def _told_to_slow_down(self) -> bool:
+    def told_to_slow_down(self) -> bool:
         """Several shops answered "too many requests": the rest are left for the next pass."""
         busy = sum(
             self.state.sources[w.id].last_status == 429 for w in self.read if w.kind == "retailer"
@@ -1230,6 +1230,11 @@ def main() -> int:
         return 0
     hosts = {w.url.host for w in data.watch if w.allowed and w.publish and w.url.host}
     problems: list[str] = []
+    # The games are read one after another from one address. When the shops told one of them to slow
+    # down, it leaves this file, and the next reads no shop page.
+    busy = Path(env["SHOPS_BUSY"]) if env.get("SHOPS_BUSY") else None
+    if resting := bool(busy and busy.exists()):
+        log.info("the shops asked for fewer requests: none of their pages is read")
     with httpx.Client(timeout=20, follow_redirects=False) as client:
         run = Pass(
             data,
@@ -1238,9 +1243,11 @@ def main() -> int:
             Fetcher(client, hosts, etags=state.etags, gap=ANY_GAP),
             datetime.now(UTC),
             _rates_once(client),
-            shop_pages=SHOP_PAGES,
+            shop_pages=0 if resting else SHOP_PAGES,
         )
         run.run()
+        if busy and run.told_to_slow_down():
+            busy.touch()
         ratings = credibility_ratings(data, run.now, files.sites)
         me = run_log.identity(env)
         now = env.get("REPORT_NOW") == "true"

@@ -131,6 +131,12 @@ def test_shops_are_read_a_few_at_a_time_and_left_alone_when_busy(site):
     second.run()
     assert sum(url in shops for url in Busy.asked) == 3
     assert not {w.id for w in read} & {w.id for w in second.read if w.kind == "retailer"}
+    assert second.told_to_slow_down()
+
+    # Then the next game reads none.
+    Busy.asked.clear()
+    Pass(site.data, None, State(), Busy(), START, shop_pages=0).run()
+    assert Busy.asked and not any(url in shops for url in Busy.asked)
 
 
 def test_official_news_is_announced_but_its_text_is_never_published(site):

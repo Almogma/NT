@@ -124,6 +124,16 @@ def test_booster_price_needs_a_stated_unit(data):
     assert read(data, card(path, "$119.76 / BOX"))[0].unit == "booster_box"
 
 
+def test_reads_a_price_that_is_only_a_line_of_text(data):
+    def line(text: str) -> str:
+        return f'<a href="./accessories/playmat001.php"><p>Others</p><p>Item</p><p>{text}</p></a>'
+
+    [found] = read(data, line("MSRP $40.00"))
+    assert (found.product, found.amount_minor, found.currency) == ("playmat-001-en", 4000, "USD")
+    [found] = read(data, line("メーカー希望小売価格 4,730円(税込)"))
+    assert (found.amount_minor, found.currency, found.tax_included) == (4730, "JPY", True)
+
+
 def test_all_coming_soon_differs_from_a_missing_list(data):
     assert read(data, card("/en/products/boosters/nt01.php", "COMING SOON")) == []
     assert read(data, card("/asia-en/products/boosters/nt01.php", None)) == []
