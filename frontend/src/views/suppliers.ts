@@ -23,7 +23,7 @@ import { download, empty, header, kept, layoutOf, link, options, params as curre
 import { originLine, SIGN, statusText, TONE } from "./delivery";
 import { profile } from "./profile";
 import { bandOptions, credibilityBadge, report } from "./report";
-import { byStockGroup, editionsOf, reviewFigure, stockPill, storeCard } from "./storecard";
+import { byStockGroup, editionsOf, reviewFigure, stockPill, storeRow } from "./storecard";
 import { askedSet, SETS, STOCKS, stockOf } from "../stock";
 import { MOST, picked, tray, versus } from "./versus";
 
@@ -46,19 +46,25 @@ function destinations(params: URLSearchParams): Html {
   return html`<nav class="to-nav" aria-label="${t("to.label")}">${DESTINATION_CHOICES.map((c) => html`<a href="${link("suppliers", params, { to: c })}" data-destination="${c}" ${c === now && html`aria-current="true"`}>${MARK[c]()}<span>${t(`to.${c}`)}</span><b>${formatNumber(counts.get(c)!)}</b></a>`)}</nav>`;
 }
 
-/** The first question about any store: can the set be ordered now? */
-function stockBar(params: URLSearchParams): Html {
-  const [chosen, set, counts] = [answers(params).get("stock") ?? [], askedSet(params), tally(params, "stock", [...STOCKS])];
-  const credible = (answers(params).get("trust") ?? []).includes("credible");
-  const local = (answers(params).get("country") ?? []).includes("IL");
-  const total = [...counts.values()].reduce((n, x) => n + x, 0);
-  const tab = (value: string, label: string, n: number, on: boolean) => html`<a href="${link("suppliers", params, { stock: value })}" data-stock="${value || "all"}" ${on && html`aria-current="true"`}><span>${label}</span><b>${formatNumber(n)}</b></a>`;
-  return html`<div class="stock-bar"><label>${t("stock.set")} <select form="explorer" name="set">${options([["", t("stock.set.all")], ...[...SETS].toReversed().map(([id, p]): [string, string] => [id, p.code ? `${p.code} ${p.name}` : p.name])], set ?? "")}</select></label>
-    <nav class="to-nav" aria-label="${t("stock.label")}">${tab("", t("filter.all"), total, !chosen.length)}${STOCKS.filter((s) => counts.get(s) || chosen.includes(s)).map((s) => tab(s, t(`stock.${s}`), counts.get(s)!, chosen.includes(s)))}</nav>
-    <a class="button small" data-credible href="${link("suppliers", params, { trust: credible ? "" : "credible" })}" ${credible && html`aria-current="true"`}>${icon(credible ? "check" : "shield")}${t("stock.credible")} <b>${formatNumber(tally(params, "trust", ["credible"]).get("credible")!)}</b></a>
-    <a class="button small" data-local href="${link("suppliers", params, { country: local ? "" : "IL" })}" ${local && html`aria-current="true"`}>${flag("IL")}${t("stock.local")} <b>${formatNumber(tally(params, "country", ["IL"]).get("IL")!)}</b></a></div>
-    <p class="fine">${t("stock.help")}</p>`;
+/** Where a store is and where it ships are two questions, and the two that are asked most. Each number is what a press shows. */
+function quick(params: URLSearchParams): Html {
+  const local = (answers(params).get("country") ?? []).join() === "IL";
+  const to = choiceOf(params);
+  const pick = (mark: Html | null, label: string, change: { to: string; country: string }, on: boolean) => {
+    const hash = link("suppliers", params, change);
+    return html`<a href="${hash}" data-destination="${change.to}" ${change.country && "data-local"} ${on && html`aria-current="true"`}>${mark}<span>${label}</span><b>${formatNumber(matches(new URLSearchParams(hash.split("?")[1])).length)}</b></a>`;
+  };
+  const kept = local ? "" : (params.get("country") ?? "");
+  return html`<nav class="quick" aria-label="${t("quick.label")}">
+    ${pick(icon("globe"), t("to.all"), { to: "all", country: kept }, to === "all" && !local)}
+    ${pick(flag("IL"), t("quick.local"), { to: "all", country: "IL" }, local)}
+    ${pick(icon("plane"), t("dash.israel"), { to: "israel", country: kept }, to === "israel" && !local)}
+    ${pick(icon("box"), t("home.reach.shipmycards"), { to: "shipmycards", country: kept }, to === "shipmycards" && !local)}</nav>`;
 }
+const openOnly = (params: URLSearchParams): Html => {
+  const on = (answers(params).get("stock") ?? []).join() === "open";
+  return html`<a class="button small" data-stock="open" href="${link("suppliers", params, { stock: on ? "" : "open" })}" ${on && html`aria-current="true"`}>${icon("check")}${t("stock.open")} <b>${formatNumber(tally(params, "stock", ["open"]).get("open")!)}</b></a>`;
+};
 
 /** Each number counts the stores in the data, and pressing it shows exactly those. */
 const TILES: [name: "listed" | "israel" | "usa" | "shipmycards" | "both" | "ja" | "en" | "wholesale" | "cases" | "found" | "check", key: string, value: string][] = [
@@ -78,7 +84,7 @@ function dashboard(params: URLSearchParams): Html {
 }
 
 /** Which groups of filters are open, and whether the panel is, outlive a redraw: every choice draws the page again. */
-const unfolded = new Set(["shipping", "origin", "supplier", "products"]);
+const unfolded = new Set<string>();
 const panel = { open: false, scroll: 0 };
 
 type Option = [value: string, label: Html | string];
@@ -108,10 +114,14 @@ function facets(params: URLSearchParams, shown: number): Html {
     <input type="hidden" name="to" value="${params.get("to")}" /><input type="hidden" name="compare" value="${picked(params).join(",")}" /><input type="hidden" name="mapby" value="${params.get("mapby")}" />
     <div class="facets-head"><h2>${t("facet.title")}</h2><button type="button" class="icon-only" data-panel="close" aria-label="${t("do.close")}">${icon("cross")}</button></div>
     ${params.get("stores") && html`<label class="facet"><input type="checkbox" name="stores" value="${params.get("stores")}" checked /><span>${tn("facet.stores", params.get("stores")!.split(",").length)}</span></label>`}
+    <div class="facets-first">
+      <label>${t("stock.set")} <select name="set">${options([["", t("stock.set.all")], ...[...SETS].toReversed().map(([id, p]): [string, string] => [id, p.code ? `${p.code} ${p.name}` : p.name])], askedSet(params) ?? "")}</select></label>
+      <label>${t("filter.sort")} <select name="sort">${SORTS.map((s) => html`<option value="${s}" ${s === (params.get("sort") ?? "") && "selected"}>${t(`sort.${s || "groups"}`)}</option>`)}</select></label>
+      ${select(t("cred.filter"), "trust", bandOptions(), params)}
+      ${words("stock", STOCKS, (v) => t(`stock.${v as "open"}`), t("stock.label"))}<p class="fine">${t("stock.help")}</p></div>
     ${group("shipping", html`${reach("israel")}${reach("usa")}${reach("shipmycards")}${boxes("shipcheck", [["1", t("facet.shipcheck")]])}`)}
     ${group("origin", html`${boxes("origin", [...some(all.flatMap((f) => f.origins)).map(land), ["unknown", t("facet.origin.unknown")]])}${boxes("country", countries.map(land), t("facet.country"), 6)}`)}
     ${group("supplier", html`${words("verified", ["listed", "bandai", "check"], said("facet.verified"), t("facet.verified"))}
-      ${select(t("cred.filter"), "trust", bandOptions(), params)}
       ${select(t("filter.rating"), "rating", [["", t("filter.all")], ["0", t("filter.rating.any")], ...["3", "4", "4.5"].map((n): [string, string] => [n, t("filter.rating.min", { n })])], params)}
       ${select(t("facet.reviews"), "reviews", [["", t("filter.all")], ...["10", "50", "100", "500"].map((n): [string, string] => [n, t("facet.reviews.min", { n })])], params)}
       ${words("kind", ["retailer", "distributor", "wholesaler", "marketplace_seller"], kindName, t("filter.type"))}
@@ -119,7 +129,7 @@ function facets(params: URLSearchParams, shown: number): Html {
       ${boxes("wholesale", [["1", t("suppliers.only.wholesale")]])}
       ${boxes("found", [["1", t("dash.found")]])}
       ${select(t("filter.checked"), "checked", checkedOptions(), params)}`)}
-    ${group("products", html`${words("stock", STOCKS, (v) => t(`stock.${v as "open"}`), t("stock.label"))}${words("edition", EDITIONS, (l) => languageName(l), t("suppliers.edition"))}${words("sells", ["naruto", "preorder", "boxes", "cases", "decks", "upcoming", "later"], said("facet.sells"), t("facet.products"))}`)}
+    ${group("products", html`${words("edition", EDITIONS, (l) => languageName(l), t("suppliers.edition"))}${words("sells", ["naruto", "preorder", "boxes", "cases", "decks", "upcoming", "later"], said("facet.sells"), t("facet.products"))}`)}
     ${group("prices", html`${number("max", t("facet.max", { currency: displayCurrency() }))}${number("landed", t("facet.landed"))}
       ${select(t("facet.premium"), "premium", [["", t("filter.all")], ...PRICE_CHOICES.map((p): [string, string] => [p, p === "below" ? t("facet.premium.below") : t("facet.premium.up", { n: p })])], params)}
       ${boxes("drop", [["1", t("facet.drop")]])}`)}
@@ -190,18 +200,22 @@ const views = (): Html | false => {
   return saved.length > 0 && html`<p class="chip-links saved-views"><b>${t("facet.views")}</b>${saved.map((l) => html`<a class="button small" href="#/suppliers${l.query && `?${l.query}`}"><bdi>${l.name}</bdi></a>`)}</p>`;
 };
 
+const FIRST = 20;
 function cards(shown: Facts[], params: URLSearchParams): Html {
   const [chosen, to, sort] = [picked(params), choiceOf(params), params.get("sort")];
-  const grid = (all: Facts[]) => html`<ul class="suppliers">${all.map((f) => storeCard(f.s, compareButton(f.s, chosen), null, to, f))}</ul>`;
+  const lines = (all: Facts[]) => html`<ul class="orders">${all.map((f) => storeRow(f, compareButton(f.s, chosen), to))}</ul>`;
+  const grid = (all: Facts[]) => html`${lines(all.slice(0, FIRST))}${all.length > FIRST && html`<details class="orders-rest"><summary>${tn("stores.more", all.length - FIRST)}</summary>${lines(all.slice(FIRST))}</details>`}`;
   if (sort === "status") return html`${STATUS_GROUPS.map(([key, test]) => {
     const group = shown.filter((f) => test(f.s));
     return group.length > 0 && html`<h2 class="group-title">${t(`suppliers.group.${key}`)} <span class="tab-count">${group.length}</span></h2>${grid(group)}`;
   })}`;
-  if (sort === "groups") return html`${GROUPS.map(([key, n, test]) => {
-    const group = shown.filter((f) => test(f.s, f.trust.score));
+  // Stores where nothing of the game was found stand last, whatever their score.
+  const without = shown.filter((f) => f.stock === "none");
+  if (!sort || sort === "groups") return html`${GROUPS.map(([key, n, test]) => {
+    const group = shown.filter((f) => f.stock !== "none").filter((f) => test(f.s, f.trust.score));
     return group.length > 0 && html`<h2 class="group-title">${t(`glance.group.${key}`)} <span class="tab-count">${group.length}</span></h2><p class="group-why">${t(`glance.group.${key}.why`, { n })}</p>${grid(group)}`;
-  })}`;
-  if (!sort) return byStockGroup(shown, (f) => f.stock, grid, answers(params).has("stock"));
+  })}${without.length > 0 && html`<h2 class="group-title">${t("stock.none")} <span class="tab-count">${without.length}</span></h2><p class="group-why">${t("stock.none.why")}</p>${grid(without)}`}`;
+  if (sort === "best") return byStockGroup(shown, (f) => f.stock, grid, answers(params).has("stock"));
   return grid(shown);
 }
 
@@ -219,22 +233,21 @@ export const suppliersView: View = {
     const layout = layoutOf("suppliers");
     return html`
       ${header(t("nav.suppliers"), t("explore.lead"))}
-      ${dashboard(params)}
-      ${stockBar(params)}
-      ${destinations(params)}
+      ${quick(params)}
       <div class="explorer">
         ${facets(params, shown.length)}
         <div class="explorer-main">
           <div class="find-bar">
             <label class="grow"><span class="sr">${t("filter.search")}</span>${icon("search")}<input form="explorer" type="search" name="q" value="${params.get("q")}" placeholder="${t("facet.search")}" /></label>
             <button type="button" class="filters-fold" data-panel="open" aria-expanded="${String(panel.open)}">${icon("filter")}<span>${t("do.filters")}</span>${answers(params).size > 0 && html`<b class="tab-count">${answers(params).size}</b>`}</button>
-            <label class="sort">${t("filter.sort")} <select form="explorer" name="sort">${SORTS.map((s) => html`<option value="${s}" ${s === (params.get("sort") ?? "") && "selected"}>${t(`sort.${s || "best"}`)}</option>`)}</select></label>
           </div>
           ${views()}
-          ${resultBar("suppliers", shown.length, suppliers.length, null, ["cards", "table", "map"])}
-          ${!params.get("sort") && html`<details class="how-best"><summary>${t("sort.why")}</summary><p class="fine">${t("sort.why.text", { ...WEIGHTS, place: t(`place.${to === "usa" ? "usa" : to === "shipmycards" ? "shipmycards" : "israel"}`) })}</p></details>`}
+          ${resultBar("suppliers", shown.length, suppliers.length, openOnly(params), ["cards", "table", "map"])}
+          ${params.get("sort") === "best" && html`<details class="how-best"><summary>${t("sort.why")}</summary><p class="fine">${t("sort.why.text", { ...WEIGHTS, place: t(`place.${to === "usa" ? "usa" : to === "shipmycards" ? "shipmycards" : "israel"}`) })}</p></details>`}
+          ${askedSet(params) && params.get("sort") !== "best" && !answers(params).has("stock") && shown.length > 0 && !shown.some((f) => f.stock === "open") && html`<p class="notice no-open">${icon("clock")}<span>${t("stock.noopen")}</span></p>`}
           ${layout === "map" && mapSwitch(params, shown)}
           ${!shown.length ? empty(t("suppliers.none"), { text: t("do.clear.filters"), hash: "#/suppliers?to=all" }) : layout === "table" ? table(shown, picked(params)) : cards(shown, params)}
+          <details class="orders-rest numbers"><summary>${t("quick.numbers")}</summary>${dashboard(params)}${destinations(params)}</details>
           <p><a href="#/map?tab=forwarders">${t("ship.forwarders")}</a></p>
         </div>
       </div>
@@ -285,8 +298,6 @@ function mountPanel(root: HTMLElement, form: HTMLFormElement): void {
     opener.setAttribute("aria-expanded", String(open));
     (open ? form.querySelector<HTMLElement>("[data-panel]")! : opener).focus();
   };
-  // A window wide enough shows the panel beside the list, where nothing has to be closed.
-  if (panel.open && !opener.checkVisibility()) set(false);
   root.addEventListener("click", (event) => {
     const button = (event.target as Element).closest<HTMLElement>("[data-panel]");
     if (button) set(button.dataset.panel === "open");
@@ -294,7 +305,8 @@ function mountPanel(root: HTMLElement, form: HTMLFormElement): void {
   form.addEventListener("keydown", (event) => {
     if (!panel.open) return;
     if (event.key === "Escape") set(false);
-    if (event.key !== "Tab") return;
+    // Only where the panel covers the page must the focus stay in it.
+    if (event.key !== "Tab" || getComputedStyle(form).position !== "fixed") return;
     const stops = [...form.querySelectorAll<HTMLElement>("button,a,input:not([type=hidden]),select,summary")].filter((x) => x.checkVisibility());
     const [first, last] = [stops[0]!, stops.at(-1)!];
     if (document.activeElement === (event.shiftKey ? first : last)) {

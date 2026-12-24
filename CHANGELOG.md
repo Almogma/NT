@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Links to the site that end after a week, through a free Cloudflare Worker ([how](SHARING.md))
+- Simpler orders and stores pages, in every game. Orders open on what can be ordered now, from the highest reliability score down, one line for each offer with the rest behind it. Stores say at the top how many stand in Israel, ship to Israel or can be reached through ShipMyCards, and one press shows them. All other filters, numbers and layouts are still there, behind one button
 - The home page of each game now answers five questions: how the market of boxes and cases stands today and which way it moved, what reliable stores ask against the reference price, which sets come next, which reliable stores sell them, and what is new. Everything that stood there before can be added again under "Customise this page", and has its own page
 - Prices in zloty, crowns, francs and Mexican pesos are converted too, so those stores are compared like the others
 - A price in Mexican pesos, New Taiwan dollars or Scandinavian crowns names its currency, so "$4,500" is not read as US dollars
@@ -11,6 +11,7 @@
 - One Piece: 132 listings of 19 stores, each page read again on its own, and the allocation and refund rules of 22 stores
 - One Piece: blisters are a kind of product of their own, never compared with a box or a single pack. 15 French blisters, with 33 listings of 7 stores in France and Belgium
 - One press shows only stores in Israel, among the stores and among the pre-orders. One Piece has 24 booster boxes of five Israeli stores, priced in shekels
+- Links to the site that end after a week, through a free Cloudflare Worker ([how](SHARING.md))
 - One Piece: the owner's logo in the header and as the app icon
 - Letters to suppliers name the game they are about
 - The platform is called TCG MA. In Hebrew a case is "קייס"

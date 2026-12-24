@@ -7267,5 +7267,44 @@
     "checked_at": "2026-12-24T11:41:00Z"
    }
   ]
+ },
+ {
+  "supplier": "game-nerdz",
+  "checked_at": "2026-12-24T12:40:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/gamenerdz.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 16071,
+    "recent_count": null,
+    "one_star_percent": 2,
+    "as_of": "2026-12-24T12:40:00Z",
+    "checked_at": "2026-12-24T12:40:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-08",
+      "text": "Slow dispatch, or a parcel without a tracking number.",
+      "text_he": "משלוח איטי, או חבילה בלי מספר מעקב."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-07",
+      "text": "An order made through TCGplayer never arrived and messages went unanswered.",
+      "text_he": "הזמנה דרך TCGplayer לא הגיעה, ולא ענו להודעות."
+     }
+    ],
+    "caution": null
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
  }
 ]

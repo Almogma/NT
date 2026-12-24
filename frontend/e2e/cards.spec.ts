@@ -5,13 +5,21 @@ for (const [path, card] of [["hunter", ".lead"], ["suppliers", ".supplier"], ["p
     await agents(page);
     await page.goto(`#/${path}`);
     const cards = page.locator(`#main ${card}.card`);
+    // The orders keep this choice behind their filters.
+    const reach = async () => {
+      if (path !== "hunter") return;
+      if (!(await page.locator("#main form.open").count())) await openFilters(page);
+      if (!(await page.locator(".more-filters[open]").count())) await page.locator(".more-filters > summary").click();
+    };
     await expect(cards.first()).toBeVisible();
+    await reach();
     await page.locator('#main [data-layout$=":table"]').click();
     await expect(cards).toHaveCount(0);
     await expect(page.locator("#main table tbody tr").first()).toBeVisible();
     await page.reload();
     await expect(page.locator('#main [data-layout$=":table"]')).toHaveAttribute("aria-pressed", "true");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await reach();
     await page.locator('#main [data-layout$=":cards"]').click();
     await expect(cards.first()).toBeVisible();
   });

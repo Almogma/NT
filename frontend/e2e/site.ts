@@ -62,6 +62,12 @@ export const remember = (page: Page, data: Record<string, unknown>) =>
 export { expect };
 
 /** On a phone the filters are folded behind a button. */
+/** The lists show one line for each store or offer. This opens every line, to look at what is behind it. */
+export async function openRows(page: Page): Promise<void> {
+  await page.locator(".order").first().waitFor();
+  await page.locator(".order > details, .orders-rest").evaluateAll((all) => all.forEach((x) => { (x as HTMLDetailsElement).open = true; }));
+}
+
 export async function openFilters(page: Page): Promise<void> {
   await page.locator("#main h1").waitFor();
   const fold = page.locator(".filters-fold");

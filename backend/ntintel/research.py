@@ -133,7 +133,9 @@ def due(
 
     section("Search for", turn(settings.keywords, SEARCHES))
     places = json.loads(PLACES_FILE.read_text("utf-8"))
-    section("Search in these places this time", map(_place, turn(places, PLACES)))
+    always = [p for p in places if p.get("every_run")]
+    others = [p for p in places if not p.get("every_run")]
+    section("Search in these places this time", map(_place, always + turn(others, PLACES)))
     lines += [
         f"Countries: {', '.join(settings.countries)}. Languages: {', '.join(settings.languages)}.",
         f"Kinds of source: {', '.join(settings.sources)}.",

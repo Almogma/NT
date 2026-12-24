@@ -21425,5 +21425,140 @@
     ],
     "discovered_at": "2026-12-24T11:32:00Z",
     "verified_at": "2026-12-24T11:34:00Z"
+  },
+  {
+    "id": "game-nerdz",
+    "name": "Game Nerdz",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.gamenerdz.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.gamenerdz.com/faq",
+        "checked_at": "2026-10-19T11:18:00Z",
+        "kind": "retailer_page",
+        "text": "The warehouse and local pick-up point is at 3110 Shiloh Road, Suite 100, Richardson, Texas 75082.",
+        "text_he": "המחסן ונקודת האיסוף נמצאים ב-3110 Shiloh Road, Suite 100, Richardson, טקסס 75082.",
+        "quote": null
+      },
+      {
+        "url": "https://www.gamenerdz.com/terms-and-conditions",
+        "checked_at": "2026-10-21T03:17:00Z",
+        "kind": "retailer_page",
+        "text": "The terms bar robots and any collection of listings or prices, so no program follows this shop. A person has to look.",
+        "text_he": "התקנון אוסר על רובוטים ועל איסוף של מוצרים או מחירים, ולכן שום תוכנה לא עוקבת אחרי החנות. צריך לבדוק בה ידנית.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Richardson",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.gamenerdz.com/shipping-returns"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.gamenerdz.com/shipping-returns",
+          "checked_at": "2026-10-26T17:07:00Z",
+          "kind": "retailer_page",
+          "text": "Ships only to the 48 contiguous states of the US, so not to Israel.",
+          "text_he": "שולחת רק ל-48 המדינות הרצופות של ארה״ב, ולכן לא לישראל.",
+          "quote": "We do not ship internationally at this time."
+        }
+      ],
+      "carriers": [
+        "FedEx"
+      ],
+      "cost": {
+        "url": "https://www.gamenerdz.com/shipping-returns",
+        "checked_at": "2026-10-26T17:07:00Z",
+        "kind": "retailer_page",
+        "text": "Most orders of $75 or more ship free inside the US. Smaller orders pay $6.",
+        "text_he": "רוב ההזמנות של 75 דולר ומעלה נשלחות בתוך ארה״ב בחינם. על הזמנות קטנות יותר משלמים 6 דולר.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://www.gamenerdz.com/shipping-returns",
+        "checked_at": "2026-10-26T17:07:00Z",
+        "kind": "retailer_page",
+        "text": "Does not ship to Alaska, Hawaii, Puerto Rico, Guam, P.O. boxes or APO addresses.",
+        "text_he": "לא שולחת לאלסקה, הוואי, פוארטו ריקו, גואם, תיבות דואר וכתובות APO.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.gamenerdz.com/shipping-returns",
+            "checked_at": "2026-10-26T17:07:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to the 48 contiguous states of the US.",
+            "text_he": "שולחת ל-48 המדינות הרצופות של ארה״ב.",
+            "quote": null
+          },
+          {
+            "url": "https://www.gamenerdz.com/terms-and-conditions",
+            "checked_at": "2026-10-21T03:17:00Z",
+            "kind": "retailer_page",
+            "text": "The terms allow for buyers who use a freight forwarding company, but the shop is not responsible for damage then.",
+            "text_he": "התקנון מתייחס לקונים שמשתמשים בחברת שילוח, אבל אז החנות לא אחראית לנזק.",
+            "quote": "If you are using a freight forwarding company (or similar service), we are not responsible for any damages"
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.gamenerdz.com/shipping-returns",
+        "checked_at": "2026-10-26T17:07:00Z",
+        "kind": "retailer_page",
+        "text": "Trading card games cannot be returned.",
+        "text_he": "אי אפשר להחזיר משחקי קלפים.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.gamenerdz.com/shipping-returns",
+        "checked_at": "2026-10-26T17:07:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled for a full refund within 120 days of the purchase.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת ולקבל החזר מלא תוך 120 יום מהקנייה.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.gamenerdz.com/shipping-returns",
+        "checked_at": "2026-10-26T17:07:00Z",
+        "kind": "retailer_page",
+        "text": "An order waits until everything in it is available, so a pre-order is better placed separately.",
+        "text_he": "הזמנה מחכה עד שכל מה שבה זמין, ולכן כדאי להזמין הזמנה מוקדמת בנפרד.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-24T12:40:00Z",
+    "verified_at": "2026-10-26T17:07:00Z"
   }
 ]

@@ -1,5 +1,5 @@
 export const explorer = {
-  "explore.lead": ["Who sells {game}, where they really ship from, and whether a parcel can reach you.", "מי מוכר {game}, מאיפה באמת שולחים, והאם חבילה יכולה להגיע אליך."],
+  "explore.lead": ["Who sells {game}, from the most credible store down.", "מי מוכר {game}, מהחנות האמינה ביותר ומטה."],
 
   "to.label": ["Where should it arrive?", "לאן זה צריך להגיע?"],
   "to.all": ["All stores", "כל החנויות"],
@@ -140,6 +140,12 @@ export const explorer = {
   "facet.views": ["Saved views", "תצוגות שמורות"],
   "facet.search": ["Name, country, city, website or product code", "שם, מדינה, עיר, אתר או קוד מוצר"],
 
+  "quick.label": ["Which stores?", "אילו חנויות?"],
+  "quick.local": ["Located in Israel", "נמצאות בישראל"],
+  "quick.numbers": ["All the numbers", "כל המספרים"],
+  "store.local": ["Located in Israel", "נמצאת בישראל"],
+  "stores.more.one": ["One more store", "עוד חנות אחת"],
+  "stores.more.other": ["{n} more stores", "עוד {n} חנויות"],
   "stock.label": ["Stock", "מלאי"],
   "stock.set": ["Set", "סט"],
   "stock.set.all": ["Every set", "כל הסטים"],

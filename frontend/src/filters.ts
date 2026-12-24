@@ -15,7 +15,10 @@ function label(field: Field): string {
 /**
  * Every filtered page gets the same tools from its form: the filters in use as chips that can be removed,
  * one button that clears them all, and on a phone a button that folds the form away.
+ * A form with data-tucked is folded away on every screen.
  */
+let tuckedOpen = ""; // The page whose tucked filters are open. It starts closed, whatever other pages remember.
+
 export function dressFilters(root: HTMLElement): void {
   const form = root.querySelector<HTMLFormElement>("form[data-filters]:not([data-plain])");
   if (!form) return;
@@ -47,7 +50,10 @@ export function dressFilters(root: HTMLElement): void {
   } else if (!root.querySelector(".result-bar")) place.remove();
 
   if (fields.length < 3 || "ownFold" in form.dataset) return;
-  const open = load("filtersOpen", false);
+  const tucked = "tucked" in form.dataset;
+  const page = location.hash.split("?")[0]!;
+  if (tuckedOpen !== page) tuckedOpen = "";
+  const open = tucked ? tuckedOpen === page : load("filtersOpen", false);
   form.classList.add("foldable");
   form.classList.toggle("open", open);
   const fold = document.createElement("button");
@@ -58,7 +64,8 @@ export function dressFilters(root: HTMLElement): void {
   fold.addEventListener("click", () => {
     const now = form.classList.toggle("open");
     fold.setAttribute("aria-expanded", String(now));
-    save("filtersOpen", now);
+    if (tucked) tuckedOpen = now ? page : "";
+    else save("filtersOpen", now);
   });
   form.before(fold);
 }
