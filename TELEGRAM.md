@@ -12,7 +12,7 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 
 | File | What it does |
 | --- | --- |
-| `render.ts` | News and offers as messages. The site's preview calls the same code. |
+| `render.ts` | News and offers as messages. The site's preview (`#/alerts?tab=telegram`) calls the same code. |
 | `screens.ts` | Menu, lists, shops, prices, status, briefing, settings, and the answer to a forwarded post. |
 | `settings.ts` | The owner's choices, their code in a link, and which news to send when. |
 | `deliver.ts` | The queue: send, answer an earlier message, rewrite it, try again, the briefing, the watch on the monitoring. |
@@ -34,7 +34,7 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 
 - **Who may use it:** one chat. It becomes the owner's with a link that works once and for a short time. The database holds only the hash of that link.
 - **Who may call it:** Telegram only. Each call carries a secret that follows from the token.
-- **Secrets:** `TELEGRAM_BOT_TOKEN`, and `GITHUB_TOKEN` if wanted, are secrets of the Worker. They are never in this repository, in a log or in an error.
+- **Secrets:** `TELEGRAM_BOT_TOKEN`, `ADDRESS` (where Telegram finds the Worker; it names its owner's Cloudflare account), and `GITHUB_TOKEN` if wanted, are secrets of the Worker. They are never in this repository, in a log or in an error.
 - **Private:** the settings, saved offers and muted shops are in the database and nowhere else. `/health` shows counts only.
 - **Links from the site** (`?start=test_…`, `?start=set_…`) hold no secret. Settings from a link are shown first and change only after a press.
 - Text from shops and posts is escaped, and only `https` addresses become buttons. A forwarded post is not stored. No AI reads anything here.
