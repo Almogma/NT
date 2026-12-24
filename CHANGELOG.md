@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A form that opens from its address no longer closes at once when live data redraws the page in the same moment
 - Simpler orders and stores pages, in every game. Orders open on what can be ordered now, from the highest reliability score down, one line for each offer with the rest behind it. Stores say at the top how many stand in Israel, ship to Israel or can be reached through ShipMyCards, and one press shows them. All other filters, numbers and layouts are still there, behind one button
 - The home page of each game now answers five questions: how the market of boxes and cases stands today and which way it moved, what reliable stores ask against the reference price, which sets come next, which reliable stores sell them, and what is new. Everything that stood there before can be added again under "Customise this page", and has its own page
 - Prices in zloty, crowns, francs and Mexican pesos are converted too, so those stores are compared like the others
