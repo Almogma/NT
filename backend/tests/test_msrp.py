@@ -15,6 +15,7 @@ from ntintel.msrp import (
     estimated_price,
     merge_readings,
     note_reading,
+    of_another_edition,
     parse_price,
     premium,
     read_official_prices,
@@ -22,6 +23,7 @@ from ntintel.msrp import (
     within_premium,
 )
 
+PRICE_JA = "メーカー希望小売価格 240円(税込)"
 SAMPLES = Path(__file__).parents[2] / "frontend/src/samples"
 SAMPLE = json.loads((SAMPLES / "premium_cases.json").read_text("utf-8"))
 CATALOGUE = json.loads((SAMPLES / "msrp_catalogue.json").read_text("utf-8"))
@@ -130,8 +132,41 @@ def test_reads_a_price_that_is_only_a_line_of_text(data):
 
     [found] = read(data, line("MSRP $40.00"))
     assert (found.product, found.amount_minor, found.currency) == ("playmat-001-en", 4000, "USD")
-    [found] = read(data, line("メーカー希望小売価格 4,730円(税込)"))
-    assert (found.amount_minor, found.currency, found.tax_included) == (4730, "JPY", True)
+    with pytest.raises(Unreadable):  # An edition's price does not move to another currency.
+        read(data, line("メーカー希望小売価格 4,730円(税込)"))
+    assert parse_price("4,730円(税込)") == (4730, "JPY", True)
+
+
+def test_the_same_path_on_two_sites_is_two_editions(data):
+    """The Japanese One Piece prices were once replaced by those of the English site."""
+    raw = data.model_dump(mode="json")
+    model = next(r for r in raw["msrp"] if r["product"] == "nt-01-en" and r["region"] == "global")
+
+    def record(product: str, region: str, host: str, price: dict) -> dict:
+        source = {**model["source"], "url": f"https://{host}/products/nt01.html"}
+        known = {"unit": "booster_pack", "state": "published", "price": price, "source": source}
+        return {**model, **known, "product": product, "region": region}
+
+    raw["msrp"] = [
+        record("nt-01-en", "global", "en.cards.example", {"amount": 4.99, "currency": "USD"}),
+        record("nt-01-ja", "japan", "www.cards.example", {"amount": 240, "currency": "JPY"}),
+    ]
+    both = Dataset.model_validate(raw)
+
+    def one(host: str, text: str) -> OfficialPrice:
+        page = f'<a href="/products/nt01.html"><p>NT-01</p><p>{text}</p></a>'
+        [found] = read_official_prices(page, f"https://{host}/products/", both)
+        return found
+
+    english, japanese = one("en.cards.example", "MSRP $4.99"), one("www.cards.example", PRICE_JA)
+    assert (english.product, english.amount_minor) == ("nt-01-en", 499)
+    assert (japanese.product, japanese.amount_minor) == ("nt-01-ja", 240)
+    # The list does not say that the price is of a pack, but the product's own page did.
+    assert english.unit == japanese.unit == "booster_pack"
+    assert one("www.cards.example", PRICE_JA.replace("240", "260")).unit is None
+    assert of_another_edition(both.msrp, "nt-01-ja", english.url)
+    assert not of_another_edition(both.msrp, "nt-01-ja", japanese.url)
+    assert not of_another_edition(both.msrp, "nt-01-ja", "https://www.cards.example/products/x")
 
 
 def test_all_coming_soon_differs_from_a_missing_list(data):
