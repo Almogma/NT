@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from ntintel.allocation import LIMITS, allocation, terms_of
+from ntintel.allocation import LIMITS, allocation, allocation_of, terms_of
 from ntintel.dataset import (
     AllocationTerms,
     Credibility,
@@ -108,3 +108,14 @@ def test_a_row_for_the_product_comes_before_the_general_one():
 def test_every_class_has_a_value_and_more_proof_is_worth_more():
     values = list(LIMITS["base"].values())
     assert values == sorted(values, reverse=True)
+
+
+def test_reads_an_offer_from_the_dataset(data):
+    row = AllocationTerms.model_validate(ROW | {"basis": answer("retailer_confirmed")})
+    known = data.model_copy(update={"allocations": [row], "credibility": []})
+    result = allocation_of(known, "cardotaku", "nt-01-en", "preorder", date(2026, 12, 24))
+    assert (result.kind, result.confidence) == ("retailer_confirmed", 65)
+    assert result.reasons[0].url == SOURCE["url"]
+    assert result.reasons[0].checked_at == datetime(2026, 12, 20, 12, tzinfo=UTC)
+    nobody = allocation_of(known, "nobody", "nothing", "preorder", date(2026, 12, 24))
+    assert (nobody.kind, nobody.confidence) == ("unconfirmed", None)
