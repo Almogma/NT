@@ -27966,6 +27966,24 @@
         "text_he": "הזמנה מוקדמת משולמת במלואה מראש, ומעכבת את שאר ההזמנה עד ההשקה.",
         "quote": null,
         "topic": "preorder"
+      },
+      {
+        "url": "https://www.miniaturemarket.com/utility/customer-service",
+        "checked_at": "2026-12-24T21:44:00Z",
+        "kind": "retailer_page",
+        "text": "Every cancellation carries a 15% fee, which may be waived when a pre-order is delayed. After 30 days the refund is store credit only.",
+        "text_he": "על כל ביטול יש עמלה של 15%, ואפשר לוותר עליה כשהזמנה מוקדמת מתעכבת. אחרי 30 יום ההחזר הוא רק בזיכוי לחנות.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.miniaturemarket.com/utility/customer-service",
+        "checked_at": "2026-12-24T21:44:00Z",
+        "kind": "retailer_page",
+        "text": "Sales of trading cards are final, except for wrong or damaged cards reported within 7 days.",
+        "text_he": "מכירות של קלפי משחק הן סופיות, חוץ מקלפים שגויים או פגומים שדווחו בתוך 7 ימים.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-24T21:34:40Z",
@@ -28126,7 +28144,17 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.nobleknight.com/return-policy",
+        "checked_at": "2026-12-24T21:44:00Z",
+        "kind": "retailer_page",
+        "text": "Returns within 30 days with no restocking fee. The buyer pays the postage unless the item is faulty.",
+        "text_he": "החזרה בתוך 30 יום בלי עמלה. הקונה משלם על המשלוח, אלא אם המוצר פגום.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-24T21:35:20Z",
     "verified_at": "2026-12-24T21:35:20Z"
   },
@@ -28143,7 +28171,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "450-227-6904",
+        "source": {
+          "url": "https://carddynasty.ca/policies/refund-policy",
+          "checked_at": "2026-12-24T21:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://hokagetcg.com/shop",
@@ -28223,8 +28261,39 @@
         }
       }
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://carddynasty.ca/policies/terms-of-service",
+          "checked_at": "2026-12-24T21:44:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://carddynasty.ca/policies/refund-policy",
+        "checked_at": "2026-12-24T21:44:00Z",
+        "kind": "retailer_page",
+        "text": "Cancelling a pre-order costs 10%, or nothing when the money stays as store credit.",
+        "text_he": "ביטול הזמנה מוקדמת עולה 10%, או בלי עלות אם הכסף נשאר כזיכוי לחנות.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://carddynasty.ca/policies/refund-policy",
+        "checked_at": "2026-12-24T21:44:00Z",
+        "kind": "retailer_page",
+        "text": "Sealed goods can be returned within 30 days. Cancelling an order of goods in stock costs 5%.",
+        "text_he": "מוצרים אטומים אפשר להחזיר בתוך 30 יום. ביטול הזמנה של מוצרים במלאי עולה 5%.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-24T21:34:20Z",
     "verified_at": "2026-12-24T21:34:20Z"
   },
@@ -28238,7 +28307,7 @@
     "status": "needs_verification",
     "naruto_listed": true,
     "ships_to_israel": false,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -28345,8 +28414,59 @@
         }
       }
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://titantoyz.com/policies/terms-of-service",
+          "checked_at": "2026-12-24T21:44:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://titantoyz.com/policies/terms-of-service",
+          "checked_at": "2026-12-24T21:44:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://titantoyz.com/policies/refund-policy",
+        "checked_at": "2026-12-24T21:44:00Z",
+        "kind": "retailer_page",
+        "text": "Deposits are not returned.",
+        "text_he": "מקדמות לא מוחזרות.",
+        "quote": null,
+        "topic": "deposit"
+      },
+      {
+        "url": "https://titantoyz.com/policies/refund-policy",
+        "checked_at": "2026-12-24T21:44:00Z",
+        "kind": "retailer_page",
+        "text": "On cancellation the shop gives a full refund, store credit, or a refund less 15%.",
+        "text_he": "בביטול החנות נותנת החזר מלא, זיכוי לחנות או החזר בניכוי 15%.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://titantoyz.com/policies/refund-policy",
+        "checked_at": "2026-12-24T21:44:00Z",
+        "kind": "retailer_page",
+        "text": "If the manufacturer cuts the quantity, the buyer is offered another option or a full refund.",
+        "text_he": "אם היצרן מקטין את הכמות, הקונה מקבל הצעה חלופית או החזר מלא.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
     "discovered_at": "2026-12-24T21:35:50Z",
     "verified_at": "2026-12-24T21:35:50Z"
   }
