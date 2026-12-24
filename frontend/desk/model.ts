@@ -89,7 +89,7 @@ export interface ScenarioLine {
   /** For one unit. null while the price is not known. */
   price: number | null;
   currency: string;
-  /** For the whole line. */
+  /** Of the store's parcel: to Israel, or to the forwarder's warehouse. Lines from one store that go the same way are one order, and their amounts are added. */
   shipping: Money | null;
   allocation: Allocation | null;
   route: "israel" | "forwarder" | null;
@@ -101,12 +101,23 @@ export interface SavedScenario {
   /** Built from the orders themselves, so it is weighed against the whole budget: what is left already excludes them. */
   own?: boolean;
   lines: ScenarioLine[];
-  /** Forwarding, warehouse and consolidation fees together. */
+  /** The owner's own figure for all the forwarder's fees. It replaces the published ones. */
   forwarding: Money | null;
+  /** Id of a forwarder from the data. Without one, nothing is known of its fees. */
+  forwarder?: string | null;
+  plan?: string | null;
+  warehouse?: string | null;
+  /** Everything at the warehouse leaves as one shipment. */
+  combine?: boolean;
+  /** From the warehouse to Israel. */
+  onward?: Money | null;
+  purpose?: "personal" | "resale";
+  carrier?: string | null;
+  storageDays?: number | null;
+  insured?: boolean;
   paymentFeePercent: number | null;
   conversionFeePercent: number | null;
   dutyPercent: number | null;
-  vatPercent: number | null;
 }
 
 export const QUOTE_FIELDS = [

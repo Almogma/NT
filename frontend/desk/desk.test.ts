@@ -2,10 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { products, supplierById, suppliers, type Offer } from "../src/data";
 import type { Rates } from "../src/money";
 import { alerts, baselineOf, confirmedUnits, exposure, money, progress, ratio, timeline, unscheduled } from "./calc";
-import { LIMITS, newOrder, NO_PLAN, type Order } from "./model";
+import { LIMITS, newOrder, NO_PLAN, type Order, type SavedScenario } from "./model";
 import { doubts, earlier, fingerprint, fromClaude, fromTable, fromText, priceOf, problems, productOf, toCurrency, toDate, tidy, toLanguage, toNumber, toOrder, unitOf } from "./quotes";
-import { blankScenario, fill, lineFrom, outcome } from "./scenario";
+import { blankScenario, fill, lineFrom, otherWays, outcome, reroute } from "./scenario";
 import { fromCsv, fromMail, fromXlsx, toXlsx, unzip, zip } from "./sheets";
+import { find, forSite, joinCollection, joinNote, readCollections, relation, storesFor, type Collection, type Shelf } from "./shelf";
 import { checkBackup, Clash, joinSettings, lock, merge, split, unlock, Vault, type Data, type Db } from "./vault";
 
 const rates: Rates = { ilsPer: { ILS: 1, USD: 4, EUR: 5, JPY: 0.025 }, date: "2026-12-24", source: "test" };
@@ -111,9 +112,10 @@ describe("scenarios", () => {
   const offer = (supplier: string, amount: number, over: Partial<Offer> = {}): Offer => ({ supplier, product: "nt-01-en", unit: "booster_box", price: { amount, currency: "USD" }, state: "preorder", quantity: null, max_per_customer: null, note: null, url: "https://shop.example", checked_at: "2026-12-24T00:00:00Z", status: "unverified", ...over });
   const target = { id: "t", product: "nt-01-en", unit: "booster_case", quantity: 2 };
   it("adds a whole route up, and says what it leaves out", () => {
-    const s = { ...blankScenario("a", [{ ...lineFrom(offer(shop.id, 100), 24), shipping: { amount: 50, currency: "USD" }, allocation: "physical", depositPercent: 50 }]), vatPercent: 18, paymentFeePercent: 0, conversionFeePercent: 0, dutyPercent: 0 };
+    const s = { ...blankScenario("a", [{ ...lineFrom(offer(shop.id, 100), 24), shipping: { amount: 50, currency: "USD" }, allocation: "physical", depositPercent: 50 }]), paymentFeePercent: 0, conversionFeePercent: 0, dutyPercent: 0 };
     const o = outcome(s, rates, { budget: 90_000, left: 20_000 });
-    expect([o.goods, o.shipping, o.missing, o.boxes, o.depositNow, o.firmShare]).toEqual([9600, 200, [], 24, 4800, 100]);
+    const part = (x: typeof o, key: string) => x.parts.find((p) => p.key === key)!;
+    expect([o.goods, part(o, "international_shipping").ils, o.missing, o.boxes, o.depositNow, o.firmShare]).toEqual([9600, 200, ["clearance"], 24, 4800, 100]);
     expect(o.total).toBeCloseTo(9800 * 1.18);
     expect(o.perBox).toBeCloseTo((9800 * 1.18) / 24);
     expect(o.perCase).toBeCloseTo((9800 * 1.18) / 2);
@@ -121,9 +123,28 @@ describe("scenarios", () => {
     // The orders themselves are weighed against the whole budget. What is left excludes them already.
     expect(outcome({ ...s, own: true }, rates, { budget: 90_000, left: 20_000 }).left! - o.left!).toBeCloseTo(70_000);
     expect(outcome({ ...s, lines: [{ ...s.lines[0]!, quantity: 0 }] }, rates, { budget: null, left: null }).missing).toContain("quantity");
-    const open = outcome({ ...s, vatPercent: null, lines: [...s.lines, { ...s.lines[0]!, id: "2", price: null, shipping: null, route: "forwarder" }] }, rates, { budget: null, left: null });
-    expect(open.missing.toSorted()).toEqual(["forwarding", "price", "shipping", "vat"]);
+    const open = outcome({ ...s, dutyPercent: null, lines: [...s.lines, { ...s.lines[0]!, id: "2", price: null, shipping: null }] }, rates, { budget: null, left: null });
+    expect(open.missing).toEqual(["price", "duty", "vat", "clearance"]);
     expect([open.perBox, open.depositNow]).toEqual([null, null]);
+  });
+  it("brings the same purchase through a forwarder, with its published fees and the gaps", () => {
+    const nobody = { budget: null, left: null };
+    const s = { ...blankScenario("a", [shop, other].map((x) => ({ ...lineFrom(offer(x.id, 100), 2), shipping: { amount: 25, currency: "USD" } }))), paymentFeePercent: 0, conversionFeePercent: 0, dutyPercent: 0 };
+    const through = reroute(s, "planet-express");
+    expect([through.combine, through.lines.map((l) => [l.route, l.shipping])]).toEqual([true, [["forwarder", null], ["forwarder", null]]]);
+    const part = (x: SavedScenario, key: string) => outcome(x, rates, nobody).parts.find((p) => p.key === key)!;
+    expect(part(through, "domestic_shipping").status).toBe("missing");
+    expect(part(through, "international_shipping")).toMatchObject({ ils: null, status: "missing" });
+    expect(part(through, "consolidation").sources.length + part(through, "forwarding").sources.length).toBeGreaterThan(0);
+    // The owner's own figure for all the fees replaces the published ones, and is not added to them.
+    const quoted = { ...through, onward: { amount: 60, currency: "USD" }, forwarding: { amount: 15, currency: "USD" } };
+    expect([part(quoted, "international_shipping").ils, part(quoted, "forwarding").ils, part(quoted, "warehouse").ils, part(quoted, "consolidation").ils]).toEqual([240, 60, 0, 0]);
+    // Two journeys, one bill.
+    const mixed = { ...s, forwarder: null, lines: [s.lines[0]!, { ...s.lines[1]!, route: "forwarder" as const }] };
+    expect([part(mixed, "goods").ils, part(mixed, "domestic_shipping").ils, part(mixed, "international_shipping")]).toMatchObject([1600, 100, { ils: 100, status: "missing" }]);
+    expect(otherWays(s).map((x) => x.forwarder)).not.toContain(null);
+    expect(otherWays(through).map((x) => x.forwarder)).toContain(null);
+    expect(otherWays(through).map((x) => x.forwarder)).not.toContain("planet-express");
   });
   it("fills a target within each shop's limits and admits what is short", () => {
     const all = [offer(shop.id, 100, { max_per_customer: 6 }), offer(other.id, 120)];
@@ -301,6 +322,65 @@ describe("the vault", () => {
     const both = { bookmarks: ["a", "b"], language: "en", notes: { x: "1", y: "new" }, lists: [{ id: "1", n: 2 }, { id: "2" }], only: 1 };
     expect(joinSettings(old, next).data).toEqual(both);
     expect(joinSettings(next, old).data).toEqual({ ...both, bookmarks: ["a", "b"] });
+  });
+});
+
+describe("the owner's supplier lists", () => {
+  const scores = () => ({ score: 80, risks: [] });
+  const set = (over: Partial<Collection> = {}): Collection => ({ id: "c1", name: "Japan", stores: ["a", "b"], createdAt: "2026-12-01", changedAt: "2026-12-10", deleted: false, ...over });
+  it("keeps the later change of a collection, and a deleted one stays deleted", () => {
+    const [file] = readCollections([{ id: "c1", name: "Japan", stores: ["a", "a", "<b>"], createdAt: "2026-12-01", updatedAt: "2026-12-11" }]);
+    expect(joinCollection(set(), file!).stores).toEqual(["a"]);
+    expect(joinCollection(set({ changedAt: "2026-12-12" }), file!).stores).toEqual(["a", "b"]);
+    expect(joinCollection(set({ deleted: true, stores: [], changedAt: "2026-12-12" }), file!).deleted).toBe(true);
+    const [gone] = readCollections([{ id: "c1", name: "", stores: [], updatedAt: "2026-12-13", deleted: true }]);
+    expect(joinCollection(set(), gone!).deleted).toBe(true);
+  });
+  it("only adds stores when the file does not say when it changed", () => {
+    const [file] = readCollections([{ id: "c1", name: "Old name", stores: ["c"], createdAt: "2026-12-01" }]);
+    expect(joinCollection(set(), file!)).toMatchObject({ name: "Japan", stores: ["a", "b", "c"] });
+    expect(joinCollection(set({ deleted: true, stores: [] }), file!).deleted).toBe(true);
+  });
+  it("reads only what looks like a collection, and writes it back in the site's shape", () => {
+    expect(readCollections([null, 1, { id: "../x", name: "n" }, { id: "ok" }, { id: "ok2", name: " " }])).toEqual([]);
+    expect(readCollections("no")).toEqual([]);
+    const all = [set(), set({ id: "c2", deleted: true })];
+    expect(forSite(all)).toEqual([{ id: "c1", name: "Japan", stores: ["a", "b"], createdAt: "2026-12-01", updatedAt: "2026-12-10" }, { id: "c2", name: "", stores: [], createdAt: "2026-12-01", updatedAt: "2026-12-10", deleted: true }]);
+    expect(readCollections(forSite(all))[0]).toEqual(all[0]);
+  });
+  it("loses no note, and brings the same wording only once", () => {
+    const first = joinNote(null, "call", "2026-12-10");
+    expect(joinNote(first, "call", "2026-12-11")).toBe(first);
+    expect(joinNote(first, "call on Monday", "2026-12-11").text).toBe("call on Monday");
+    const edited = { ...first, text: "sent a mail" };
+    expect(joinNote(edited, "call", "2026-12-12")).toBe(edited);
+    expect(joinNote(edited, "ask about cases", "2026-12-12").text).toBe("sent a mail\n\nask about cases");
+    const erased = { ...first, text: "" };
+    expect(joinNote(erased, "call", "2026-12-12").text).toBe("");
+    expect(joinNote(joinNote(first, "newer", "2026-12-11"), "older", "2026-12-01").text).toContain("newer");
+  });
+  it("says what the owner has with a store", () => {
+    const rows = (status: string) => [{ id: shop.id, data: { status } }];
+    const r = relation(shop.id, [order({ stage: "deposit_paid" }), order({ stage: "negotiating" }), order({ stage: "discovered" }), order({ stage: "fully_paid", cancelled: true })], rows("expired"), [{ id: shop.id, data: { ships_to_israel: true } }]);
+    expect(r).toMatchObject({ bought: 1, talking: 1, hasAccount: true, account: "expired", answered: true });
+    expect(relation(shop.id, [], rows("available"), [])).toMatchObject({ hasAccount: false, answered: null });
+    expect(relation(shop.id, [], rows("anything"), []).account).toBeNull();
+  });
+  it("filters by the owner's own marks, and fills an idea without risky or hidden stores", () => {
+    const shelf: Shelf = { collections: [set({ stores: [shop.id] })], notes: new Map([[other.id, { text: "very kind", seen: [], from: "" }]]), saved: [other.id], relation: (id) => relation(id, [], [], id === shop.id ? [{ id, data: { ships_to_israel: false } }] : []) };
+    const ids = (f: Partial<{ by: string; to: string; q: string }>) => find(shelf, { by: "", to: "", q: "", ...f }, (s) => s.name).map((s) => s.id);
+    expect(ids({ by: "col.c1" })).toEqual([shop.id]);
+    expect(ids({ by: "saved" })).toEqual([other.id]);
+    expect(ids({ q: "KIND very" })).toEqual([other.id]);
+    expect(ids({ by: "col.c1", to: "israel" })).toEqual([]);
+    expect(ids({ by: "col.gone" })).toEqual([]);
+    expect(ids({}).length).toBe(suppliers.length);
+    const all = storesFor("malaysia", shelf, scores, rates, [])!;
+    expect(all.length).toBeGreaterThan(0);
+    expect(all.every((id) => supplierById.get(id)!.country === "MY" && supplierById.get(id)!.status !== "high_risk")).toBe(true);
+    expect(storesFor("malaysia", shelf, scores, rates, [all[0]!])).toHaveLength(all.length - 1);
+    expect(storesFor("contact", shelf, scores, rates, [])).toBeNull();
+    for (const id of storesFor("usa", shelf, scores, rates, [])!) expect(supplierById.get(id)!.shipping.usa?.answer).toBe("yes");
   });
 });
 
