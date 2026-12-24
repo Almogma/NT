@@ -47,6 +47,10 @@ export const tabs = (label: string, items: { text: string; hash: string; on: boo
     ${items.map((i) => html`<a href="${i.hash}" ${i.on && "aria-current=page"}>${i.text}${i.count !== undefined && html`<span class="tab-count">${i.count}</span>`}</a>`)}
   </nav>`;
 
+/** A few choices in one strip, for what is asked most. */
+export const segments = (label: string, items: { text: string; hash: string; on: boolean }[]): Html =>
+  html`<p class="segments" role="group" aria-label="${label}">${items.map((i) => html`<a href="${i.hash}" ${i.on && "aria-current=true"}>${i.text}</a>`)}</p>`;
+
 export const empty = (text: string, action?: { text: string; hash: string }, name: Icon = "search"): Html =>
   html`<div class="empty">${icon(name)}<p>${text}</p>${action && html`<a class="button" href="${action.hash}">${action.text}</a>`}</div>`;
 
@@ -84,7 +88,7 @@ export function followButton(kind: Followed, id: string, name: string, small = f
 /** Lists open as cards. Whoever compares many rows can switch a page to a table, and it stays that way. */
 export type Layout = "cards" | "table" | "map";
 export const layoutOf = (page: string): Layout => load<Record<string, Layout>>("layouts", {})[page] ?? "cards";
-const layoutSwitch = (page: string, kinds: readonly Layout[]): Html => html`<div class="switch" role="group" aria-label="${t("layout.label")}">
+export const layoutSwitch = (page: string, kinds: readonly Layout[]): Html => html`<div class="switch" role="group" aria-label="${t("layout.label")}">
   ${kinds.map((kind) => html`<button type="button" data-layout="${page}:${kind}" aria-pressed="${String(layoutOf(page) === kind)}" title="${t(`layout.${kind}`)}">${icon(kind === "cards" ? "grid" : kind === "table" ? "rows" : "globe")}<span>${t(`layout.${kind}`)}</span></button>`)}
 </div>`;
 

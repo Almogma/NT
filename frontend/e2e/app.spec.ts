@@ -1,4 +1,4 @@
-import { agents, cloud, expect, openFilters, remember, test } from "./site";
+import { agents, cloud, expect, openFilters, openRows, remember, test } from "./site";
 
 test("counts down to the launch and lists the cheapest open box first", async ({ page }) => {
   await remember(page, { homeAdded: ["best"] });
@@ -53,10 +53,14 @@ test("follows a product and shows it on the watchlist after a reload", async ({ 
 
 test("compares only the same product in the same unit", async ({ page }) => {
   await page.goto("#/hunter?product=nt-01-en");
+  await openRows(page);
   await page.locator('[data-compare="nosolomerch~nt-01-en~booster_box"]').click();
+  await expect(page.locator(".compare-block")).toBeVisible();
+  await openRows(page);
   await page.locator('[data-compare="tcghaven~nt-01-en~booster_box"]').click();
   await expect(page.locator(".compare-block thead th")).toHaveCount(2);
   await expect(page.locator(".compare-block .best")).toContainText("₪700");
+  await openRows(page);
   await page.locator('[data-compare="universe-tcg~nt-01-en~booster_case"]').click();
   await expect(page.locator(".toast")).toContainText("Only the same product in the same unit");
   await expect(page.locator(".compare-block thead th")).toHaveCount(1);
@@ -122,8 +126,8 @@ test("rates listings as soon as the monitoring reads an official price", async (
   await row.locator("summary").click();
   await expect(row).toContainText("Calculated from $5 USD per booster pack");
   await page.goto("#/hunter?product=nt-01-en&premium=50");
-  await expect(page.locator(".leads")).toContainText("NoSoloMerch");
-  await expect(page.locator(".leads")).not.toContainText("Universe TCG");
+  await expect(page.locator(".leads-list")).toContainText("NoSoloMerch");
+  await expect(page.locator(".leads-list")).not.toContainText("Universe TCG");
 });
 
 test("price colours can be changed, and refuses limits out of order", async ({ page }) => {
@@ -295,6 +299,7 @@ test("reads the scheduled job, and stops calling it live once checks stop", asyn
 test("saves a filtered page as a list and says what is new in it", async ({ page }) => {
   await page.goto("#/hunter?product=nt-01-en&unit=booster_box");
   await openFilters(page);
+  await page.locator(".more-filters > summary").click();
   await page.locator("[data-save-list]").click();
   await expect(page.locator("#sheet [name=name]")).toHaveValue(/NT-01, English, Booster box/);
   await page.locator("#sheet [name=name]").fill("My boxes");
@@ -458,6 +463,7 @@ test("a verification report shows its evidence, and says when there is too littl
   await page.goto("#/suppliers?trust=credible");
   await expect(page.locator(".supplier").first()).toBeVisible();
   await expect(page.locator(".supplier .cred-unrated")).toHaveCount(0);
+  await openRows(page);
   await page.locator('.supplier a[href="#/suppliers?report=cardotaku"]').first().click();
   await expect(page.locator("h1")).toBeFocused();
   await expect(page.locator(".score strong").first()).toHaveText(/^\d+$/);
