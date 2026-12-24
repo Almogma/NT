@@ -1261,6 +1261,7 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .saved-views { margin-bottom: 14px; }
 
 /* The store card */
+.dest, .dest-cell { position: relative; }
 .store-top { display: flex; gap: 12px; align-items: flex-start; }
 .store-top > div { flex: 1; min-width: 0; }
 .store-top h2 { font: 700 1.12rem/1.3 var(--text); letter-spacing: 0; overflow-wrap: anywhere; }

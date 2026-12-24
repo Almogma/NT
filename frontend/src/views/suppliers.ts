@@ -137,7 +137,7 @@ const compareButton = (s: Supplier, chosen: string[]): Html =>
 
 const cell = (f: Facts, place: "israel" | "usa" | "shipmycards"): Html => {
   const a = f.to[place];
-  return html`<button type="button" class="dest-cell pill pill-${TONE[a.status]}" data-dest="${f.s.id}:${place}" aria-label="${t("reach.open", { place: t(`place.${place}`), status: statusText(a), name: f.s.name })}">${icon(SIGN[a.status])}<span>${statusText(a)}</span></button>${a.checkedAt && html`<small class="block muted">${formatDate(a.checkedAt.slice(0, 10))}</small>`}`;
+  return html`<button type="button" class="dest-cell pill pill-${TONE[a.status]}" data-dest="${f.s.id}:${place}">${icon(SIGN[a.status])}<span>${statusText(a)}</span><span class="sr">${t("reach.open.table", { place: t(`place.${place}`), name: f.s.name })}</span></button>${a.checkedAt && html`<small class="block muted">${formatDate(a.checkedAt.slice(0, 10))}</small>`}`;
 };
 const table = (shown: Facts[], chosen: string[]): Html => html`<div class="table-wrap explorer-table" tabindex="0" role="region" aria-label="${t("nav.suppliers")}"><table class="price-table">
   <thead><tr><th class="stick-0">${t("product.name")}</th><th>${t("filter.country")}</th><th>${t("loc.origin")}</th><th class="stick-1">${t("place.israel")}</th><th class="stick-2">${t("place.usa")}</th><th class="stick-3">${t("place.shipmycards")}</th><th>${t("cred.title")}</th><th>${t("filter.rating")}</th><th>${t("col.languages")}</th><th>${t("col.premium")}</th><th>${t("col.checked")}</th><th><span class="sr">${t("do.compare")}</span></th></tr></thead>
