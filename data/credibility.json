@@ -3900,7 +3900,7 @@
  },
  {
   "supplier": "universe-tcg",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T09:40:00Z",
   "reviews": [],
   "findings": [
    {
@@ -3912,6 +3912,24 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2024-09-30"
+   },
+   {
+    "url": "https://www.universetcg.com/policies/terms-of-service",
+    "checked_at": "2026-12-24T09:40:00Z",
+    "kind": "supplier_document",
+    "text": "The terms name Universe TCG with a personal Spanish tax number and the address in Mollet del Vallès, and mention no company.",
+    "text_he": "התנאים מציינים את Universe TCG עם מספר מס ספרדי אישי והכתובת ב-Mollet del Vallès, ולא מזכירים חברה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://topdeck.gg/universetcg",
+    "checked_at": "2026-12-24T09:40:00Z",
+    "kind": "third_party_report",
+    "text": "A tournament site lists it as an organiser at Carrer de Gaietà Ventalló 34, Mollet del Vallès, the same address as on its site.",
+    "text_he": "אתר טורנירים מציג אותה כמארגנת בכתובת Carrer de Gaietà Ventalló 34, Mollet del Vallès, אותה כתובת שמופיעה באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -3919,7 +3937,7 @@
    {
     "place": "trustpilot",
     "result": "nothing",
-    "checked_at": "2026-12-23T20:32:00Z"
+    "checked_at": "2026-12-24T09:40:00Z"
    }
   ]
  },
@@ -4016,7 +4034,7 @@
  },
  {
   "supplier": "the-one-piece-vault",
-  "checked_at": "2026-12-23T20:59:00Z",
+  "checked_at": "2026-12-24T09:40:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -4045,8 +4063,56 @@
     }
    }
   ],
-  "findings": [],
-  "risks": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/theonepiecevault.com",
+    "checked_at": "2026-12-24T09:40:00Z",
+    "kind": "third_party_report",
+    "text": "The address theonepiecevault.com was registered on 2026-05-09.",
+    "text_he": "הכתובת theonepiecevault.com נרשמה בתאריך 2026-05-09.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-05-09"
+   },
+   {
+    "url": "https://www.theonepiecevault.com/policies/legal-notice",
+    "checked_at": "2026-12-24T09:40:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice names Geocentric SRL, Martinesti, Romania, company number 26390136, as the operator.",
+    "text_he": "העמוד המשפטי מציין את Geocentric SRL, Martinesti, רומניה, מספר חברה 26390136, כמפעילת האתר.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://listafirme.ro/geocentric-srl-26390136/",
+    "checked_at": "2026-12-24T09:40:00Z",
+    "kind": "third_party_report",
+    "text": "A Romanian company information service lists Geocentric SRL with the same number and address, founded on 2010-01-12. Its main activity is engineering consulting, and it reported no employees in 2025. The company is much older than the store.",
+    "text_he": "שירות מידע רומני על חברות מציג את Geocentric SRL עם אותו מספר ואותה כתובת, מאז 2010-01-12. העיסוק העיקרי שלה הוא ייעוץ הנדסי, והיא דיווחה על אפס עובדים ב-2025. החברה ותיקה בהרבה מהחנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/RO/vat/26390136",
+    "checked_at": "2026-12-24T09:40:00Z",
+    "kind": "official_statement",
+    "text": "In October 2026 the EU VAT register did not list RO26390136 as valid for trade between member states. Small companies may be outside this register, so it does not count against the store.",
+    "text_he": "באוקטובר 2026 מרשם המע\"מ של האיחוד האירופי לא הציג את RO26390136 כתקף לסחר בין מדינות. חברות קטנות יכולות להיות מחוץ למרשם הזה, ולכן זה לא נזקף לחובת החנות.",
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/theonepiecevault.com",
+    "checked_at": "2026-12-24T09:40:00Z",
+    "kind": "third_party_report",
+    "text": "The address was registered in May 2026, only one independent review was found, and pre-orders are paid in full about six months before release.",
+    "text_he": "הכתובת נרשמה במאי 2026, נמצאה רק ביקורת עצמאית אחת, והזמנה מוקדמת משולמת במלואה כחצי שנה לפני ההשקה.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
   "searched": []
  },
  {

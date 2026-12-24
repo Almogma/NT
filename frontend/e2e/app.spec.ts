@@ -421,6 +421,34 @@ test("the back button closes an open form", async ({ page }) => {
   await expect(page.locator("#sheet [name=url]")).toBeVisible();
 });
 
+test("a form stays open when the address changes twice in a row", async ({ page }) => {
+  // On a busy computer the event of the second change arrives late, after the page was drawn for the first.
+  await page.addInitScript(() => {
+    let held = false;
+    addEventListener("hashchange", (event) => {
+      if (held || !event.newURL.endsWith("#/feed?add=1")) return;
+      held = true;
+      event.stopImmediatePropagation();
+      const { oldURL, newURL } = event;
+      setTimeout(() => {
+        dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL }));
+        document.documentElement.dataset.late = "";
+      }, 300);
+    }, true);
+  });
+  await page.goto("#/feed");
+  await expect(page.locator(".view-feed")).toBeVisible();
+  await page.goto("#/hunter");
+  await expect(page.locator(".view-hunter")).toBeVisible();
+  await page.evaluate(() => {
+    location.hash = "#/crm?new=1";
+    location.hash = "#/feed?add=1";
+  });
+  await expect(page.locator("html[data-late]")).toBeAttached();
+  await expect(page.locator("#sheet [name=url]")).toBeVisible();
+  await expect(page).toHaveURL(/#\/feed\?add=1$/);
+});
+
 test("a verification report shows its evidence, and says when there is too little of it", async ({ page }) => {
   await page.goto("#/suppliers?trust=credible");
   await expect(page.locator(".supplier").first()).toBeVisible();
