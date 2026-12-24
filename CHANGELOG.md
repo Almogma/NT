@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A connector for eBay's official API, switched off until the owner adds two keys, with the steps for getting them ([how](EBAY.md)). Its listings stand apart, expire after six hours and hold nothing about sellers
 - Launch center: one page for each release with its opening hours in Israel and at the seller, stores, limits, a checklist kept in the browser, and calendar reminders
 - Screens for all of this: a check of any listing's title or barcode, shipping routes side by side in the calculator, an evidence vault, and buying checks and allocation confidence on offers, stores, comparisons and the launch center
 - Evidence for every fact about a supplier, offer, product, official price and event: link, time, method, run, confidence, short excerpt and fingerprint, with the earlier readings beside it

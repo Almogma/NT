@@ -63,6 +63,8 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           EMAIL_SMTP_HOST: ${{ secrets.EMAIL_SMTP_HOST }}
           WEB_PUSH: ${{ secrets.WEB_PUSH }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
         run: uv run --no-sync python -m ntintel.cloud "$RUNNER_TEMP/live"
       - name: Publish this pass
         env:
