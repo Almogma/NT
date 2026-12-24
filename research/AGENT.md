@@ -92,6 +92,17 @@ list goes on.
    When a shop changed something, correct the fact: the history keeps the earlier one, and the owner is told.
 6. **Reviews and background** in the list. Trustpilot, Google and Facebook restrict automated reading: when a
    page refuses, note it as `barred` and go on.
+
+   Then the **stores without a score**: the list says which parts nothing is known about. Every run tries to
+   close some of those gaps, because the owner wants a score for each store. Never invent one: what stays
+   unknown stays missing. Check `research/closed.json` before you open a shop's own site. What worked:
+   - reviews: Trustpilot (when it has no page for the shop, say so in `searched`), Feefo, Trusted Shops,
+     ProductReview, Tripadvisor for a shop with premises, and local guides that quote Google;
+   - identity: the EU VAT register names the holder for most countries, but not for Germany and Spain. When the
+     name differs from the shop's, the finding is `neutral`. Never write down a private person's name;
+   - payment, policies and contact: the shop's own terms, returns, payment and contact pages. Japanese shops
+     have a page required by trade law (特定商取引法) with all three;
+   - history: the registry's RDAP answer for the address.
 7. **Official pages** and **channels** in the list: new products, dates, prices, events, announcements.
 8. **Backlog** entries: promote one to a supplier once you read its own site, or write in `next_step`
    what is still missing.

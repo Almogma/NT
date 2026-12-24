@@ -23,6 +23,7 @@ What the shop itself says about shipping, payments, terms and contacts stays in 
 - Each part has a value and a confidence. A part with no evidence is left out of the score and lowers the **coverage** instead. Missing is never counted as bad.
 - No score is given below 50% coverage, or when nothing comes from an independent source. A domain date alone is not enough.
 - "Highly credible" needs 75% coverage. Without it the score stops at 89.
+- "Credible" needs at least 5 reviews in all. With fewer the score stops at 74, because papers in order do not show that buyers were served.
 - Risks take off 1 to 25 points each by severity, 40 at most. A risk of severity 4 or 5 keeps the score at 59 or below.
 - A high price is not a credibility risk.
 - Reviews that a store asked for weigh half. Complaints older than 12 months, or with no date, weigh half.

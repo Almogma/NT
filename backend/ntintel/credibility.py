@@ -112,8 +112,15 @@ def assess(
         score = min(score, RULES["severe_cap"])
     if coverage < RULES["high_min_coverage"]:  # the top class needs most of the picture
         score = min(score, RULES["bands"]["high"] - 1)
+    if few_reviews(record):  # papers in order do not show that buyers were served
+        score = min(score, RULES["bands"]["credible"] - 1)
     band = next(name for name, floor_ in RULES["bands"].items() if score >= floor_)
     return Assessment(score, coverage, band, penalty, categories, record is not None)
+
+
+def few_reviews(record: Credibility | None) -> bool:
+    count = sum(r.count for r in record.reviews) if record else 0
+    return count < RULES["credible_min_reviews"]
 
 
 def open_risks(supplier: Supplier, record: Credibility | None) -> list[Risk]:
