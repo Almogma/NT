@@ -2765,12 +2765,12 @@
       "amount": 5.99,
       "currency": "EUR"
     },
-    "state": "in_stock",
+    "state": "sold_out",
     "quantity": null,
     "max_per_customer": null,
     "note": "Sold by Fnac itself. Its terms let it refuse orders of 3 or more of the same item.",
     "url": "https://www.fnac.com/Cartes-a-collectionner-One-Piece-OP18-Booster-Blister/a23540948/w-4",
-    "checked_at": "2026-12-21T06:42:00Z",
+    "checked_at": "2026-12-24T12:20:00Z",
     "status": "unverified",
     "title": "Cartes à collectionner One Piece OP18 Booster Blister"
   },
