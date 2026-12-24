@@ -118,6 +118,8 @@ SOON = timedelta(days=3)
 OPENING = timedelta(days=2)  # before and after an official date
 QUIET = timedelta(days=14)
 HOTTEST, FASTER, SLOWER = 0.0, 1 / 3, 2.0  # 0: as often as is polite
+EVERY_PASS = 0.75  # like FASTER, but no reason to start a pass early
+AWAITED = 75  # the owner waits for what is sold out at shops with this score
 
 
 def review(
@@ -577,18 +579,10 @@ class Review:
         return None
 
     def _tell_shops(self, found: list[tuple[Opportunity | None, Opportunity, Text]]) -> None:
-        """Every case, and the boxes nearest to the reference price. A batch becomes one line."""
-        boxes = [row for row in found if not row[1].unit.endswith("_case")]
-        above = {item.id: premium_of(item) for _, item, _ in boxes}
-        boxes.sort(key=lambda row: (above[row[1].id] is None, above[row[1].id] or 0))
-        left = boxes[BULK:]
-        for _, item, _ in found:
+        for old, item, what in found:
             self.state.shown[item.id] = Shown(
                 price_minor=item.price_minor, currency=item.currency, at=self.now
             )
-        for old, item, what in found:
-            if any(item is row[1] for row in left):
-                continue
             name, case = history.label(item, self.data), item.unit.endswith("_case")
             cheaper = old and old.state in OPEN and _cheaper(old, item)
             self._add_about(
@@ -601,19 +595,6 @@ class Review:
                     en="\n".join(self._good_lines(item, "en")),
                     he="\n".join(self._good_lines(item, "he")),
                 ),
-            )
-        if left:
-            self.pass_._add(
-                "batch:box_offer",
-                kind="box_offer",
-                title=Text(
-                    en=f"{len(left)} more boxes at credible shops",
-                    he=f"עוד {len(left)} בוקסים בחנויות אמינות",
-                ),
-                url=f"{alerts.SITE}#/changes",
-                source="dataset",
-                status="unverified",
-                priority=1,
             )
 
     def _good_lines(self, item: Opportunity, language: str) -> list[str]:
@@ -890,6 +871,13 @@ class Review:
                 or timedelta() <= left <= SOON
             ):
                 pace[watch.id] = FASTER
+            elif (
+                item.state == "sold_out"
+                and item.unit in outbox.WANTED
+                and outbox.trusted(item)
+                and (item.credibility or 0) >= AWAITED
+            ):
+                pace.setdefault(watch.id, EVERY_PASS)
             elif key in points and self.now - points[key] > QUIET:
                 pace.setdefault(watch.id, SLOWER)
         self.state.pace = pace
@@ -897,7 +885,7 @@ class Review:
             urgent = [
                 source.next_run_at
                 for name, wait in pace.items()
-                if wait < 1 and not (source := self.state.sources[name]).failures
+                if wait < EVERY_PASS and not (source := self.state.sources[name]).failures
             ]  # A page that can't be read is no reason to start a pass early.
             self.live.health.due_at = min(filter(None, urgent), default=None)
 

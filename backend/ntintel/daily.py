@@ -168,7 +168,7 @@ class Files:
     evidence: Vault | None = None
     outbox: Outbox | None = None
     health: Health | None = None
-    cards: Cards | None = None  # made anew by every pass
+    cards: Cards | None = None
     market: MarketToday | None = None  # made anew by every pass
     report: Report | None = None  # only when this pass wrote one
     weekly: Weekly | None = None  # the same
@@ -192,6 +192,7 @@ class Files:
             sites=read("sites.json", Sites),
             evidence=Vault(directory),
             outbox=read("outbox.json", Outbox),
+            cards=read("cards.json", Cards),
             health=read("health.json", Health),
         )
 
