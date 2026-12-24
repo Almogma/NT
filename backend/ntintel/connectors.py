@@ -5,6 +5,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
+from typing import Literal
 from urllib.parse import urljoin, urlsplit
 
 from selectolax.parser import HTMLParser
@@ -36,16 +37,28 @@ class Listing:
     currency: str | None
 
 
-def read_listing(html: str, released: bool) -> Listing:
+CASE_FROM = 6  # times the cheapest price on the page. A case holds at least that many boxes
+
+
+def read_listing(
+    html: str, released: bool, shared: Literal["single", "case"] | None = None
+) -> Listing:
     """Price and availability from the page's own structured data.
 
     Before release, shops mark pre-orders as "in stock", so that reads as a pre-order.
-    Several variants give the cheapest one that can be ordered, else the cheapest.
+    Several variants give the cheapest one that can be ordered, else the cheapest. Where a page is
+    `shared` by a box and a case, the price tells the two apart, because few shops name them there.
     """
     tree = HTMLParser(html)
     found = [*_json_ld(tree)] or [*_microdata(tree)] or [*_meta(tree)]
     if not found:
         raise Unreadable("no price or availability in the page's structured data")
+    if shared:
+        prices = [o.price_minor for o in found if o.price_minor]
+        limit = CASE_FROM * min(prices, default=1)
+        found = [o for o in found if ((o.price_minor or 0) >= limit) == (shared == "case")]
+        if not found:
+            raise Unreadable(f"the page's data has no price of a {shared} on a page of both")
     best = min(
         found,
         key=lambda o: (o.state not in OPEN, o.price_minor is None, o.price_minor or 0),

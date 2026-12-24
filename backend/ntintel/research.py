@@ -35,7 +35,8 @@ from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_datase
 from ntintel.freshness import Freshness, Record, note, overdue
 from ntintel.games import GAME, data_file, data_path
 from ntintel.identity import check_offer
-from ntintel.opportunities import HOT, Opportunities
+from ntintel.opportunities import HOT, Opportunities, Opportunity
+from ntintel.outbox import trusted
 from ntintel.runs import Failure, Run, identity, write
 
 ROOT = DATA_DIR.parent
@@ -151,7 +152,10 @@ def due(
     # Hot offers are read again every day, whatever else waits, and then those that may become hot.
     items = ranked.items if ranked else []
     hot = {o.id for o in items if o.tier in HOT}
-    first = {o.id: i for i, o in enumerate(o for o in items if o.id in hot or o.promising)}
+    first = {
+        o.id: i
+        for i, o in enumerate(o for o in items if o.id in hot or o.promising or _good_case(o))
+    }
     sellers = {o.supplier for o in items if o.id in first}
     open_ = [r for r in records if r.record == "opportunity" and r.ref in hot and r not in waiting]
     open_ += [r for r in waiting if r.record == "opportunity"]
@@ -416,6 +420,10 @@ def settle(run: Run, outcome: str, reason: str, url: str | None) -> Run:
 def _load(place: Path | None, name: str, model):
     path = place / name if place else None
     return model.model_validate_json(path.read_text("utf-8")) if path and path.exists() else None
+
+
+def _good_case(item: Opportunity) -> bool:
+    return (item.unit or "").endswith("_case") and trusted(item)
 
 
 def main() -> int:

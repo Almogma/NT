@@ -23,6 +23,20 @@ def product(**offer: object) -> dict:
     return {"@type": "Product", "name": "Box", "offers": {"@type": "Offer", **offer}}
 
 
+def test_a_box_and_its_case_on_one_page_are_told_apart_by_price():
+    def variant(price, state):
+        return {"@type": "Offer", "price": price, "priceCurrency": "SGD", "availability": state}
+
+    both = {"@type": "Product", "offers": [variant(180, "OutOfStock"), variant(2160, "InStock")]}
+    html = page(both)
+    assert read_listing(html, released=False, shared="case") == Listing("preorder", 216000, "SGD")
+    assert read_listing(html, released=False, shared="single") == Listing("sold_out", 18000, "SGD")
+    alone = page({"@type": "Product", "offers": [variant(180, "InStock")]})
+    assert read_listing(alone, released=False, shared="single").price_minor == 18000
+    with pytest.raises(Unreadable):
+        read_listing(alone, released=False, shared="case")
+
+
 def test_reads_price_and_availability():
     html = page(
         product(price="140.00", priceCurrency="EUR", availability="http://schema.org/PreOrder")

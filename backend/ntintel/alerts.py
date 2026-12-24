@@ -110,13 +110,14 @@ class Quiet(Model):
 
 
 class Settings(Model):
-    """The NOTIFY_RULES secret. Without it only offers worth a look now are sent, as the owner asked
-    on 24 December 2026: a good price at a credible shop. And word when the monitoring fails."""
+    """The NOTIFY_RULES secret. Without it only what the owner asked for on 24 December 2026 is
+    sent: a good price at a credible shop, every sealed case that opens or gets cheaper at one, and
+    word when the monitoring fails."""
 
     version: Literal[1] = 1
     language: Literal["en", "he"] = "he"
     quiet: Quiet | None = None
-    rules: list[Rule] = [Rule(kinds=["opportunity", "good_price", "health"])]
+    rules: list[Rule] = [Rule(kinds=["opportunity", "good_price", "case_offer", "health"])]
 
 
 def read_settings(env: Mapping[str, str]) -> Settings:

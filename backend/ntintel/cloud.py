@@ -283,6 +283,7 @@ class Pass:
         self.watched = [w for w in data.watch if w.allowed and w.publish]
         self.shipping_differs: list[str] = []
         self.read: list[Watch] = []  # tried in this pass
+        self.pages: dict[str, str | Exception] = {}  # by address, for this pass only
         self.seconds: dict[str, float] = {}  # how long each of them took
 
     def _take_back_editions(self) -> None:
@@ -365,7 +366,7 @@ class Pass:
         if old or watch.supplier:
             self.state.etags.pop(str(watch.url), None)
         try:
-            page = self.fetcher.get(str(watch.url))
+            page = self._page(str(watch.url))
             read = {
                 "product_page": self._read_offer,
                 "official_page": self._read_bandai,
@@ -407,6 +408,18 @@ class Pass:
             # of the page. It is asked half as often, not ever less.
             wait = 2 * every
         source.next_run_at = self.now + max(wait, timedelta(seconds=min(retry_after, 7 * 86_400)))
+
+    def _page(self, url: str) -> str:
+        """Asked for once in a pass, also where a box and its case are on one page."""
+        if url not in self.pages:
+            try:
+                self.pages[url] = self.fetcher.get(url)
+            except (Unchanged, FetchError) as answer:
+                self.pages[url] = answer
+        page = self.pages[url]
+        if isinstance(page, Exception):
+            raise page
+        return page
 
     def minutes(self, watch: Watch) -> int:
         """How often a page should be read, by how much depends on it now. See `Intervals`."""
@@ -461,7 +474,7 @@ class Pass:
         assert ref is not None
         product = self.products[ref.product]
         released = bool(product.release_date and product.release_date <= self.now.date())
-        now = read_listing(page, released=released)
+        now = read_listing(page, released=released, shared=self._shared(watch))
         history = self._history(watch)
         last = history.points[-1]
         before = Listing(last.state, last.price_minor, last.currency)
@@ -511,6 +524,19 @@ class Pass:
             previous_price_minor=before.price_minor if kind.startswith("price_") else None,
             currency=now.currency,
         )
+
+    def _shared(self, watch: Watch) -> Literal["single", "case"] | None:
+        """Which of the two this watch is about, where a box and its case share a page."""
+        units = {
+            o.unit.endswith("_case")
+            for o in self.data.offers
+            if watch.offer
+            and (o.supplier, o.product, o.url)
+            == (watch.offer.supplier, watch.offer.product, watch.url)
+        }
+        if len(units) < 2 or not watch.offer:
+            return None
+        return "case" if watch.offer.unit.endswith("_case") else "single"
 
     def _history(self, watch: Watch) -> History:
         """The listing's readings so far. They begin with the one in the dataset."""

@@ -55,7 +55,8 @@ Write in Hebrew, under 80 words: what happened, what to do, the price, and one w
 time the page was last read, in Israel time. Say what you could not check. Never state a guess as a fact.
 
 When `channels` in `/tmp/live/live.json` shows that Telegram is `configured`, the monitoring already sent the owner every
-good price there (kind `good_price` in the feed). Don't repeat such an offer unless you know something the message
+good price and every sealed case that opened or got cheaper at a credible shop (kinds `good_price` and `case_offer` in
+the feed). Don't repeat such an offer unless you know something the message
 didn't say, such as a reason not to buy.
 
 ## 4. A mail, only for something special

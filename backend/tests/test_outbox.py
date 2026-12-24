@@ -13,9 +13,10 @@ from test_daily import NOW, OFFER, Days, edit_offer, make_settings
 from ntintel import alerts, health
 from ntintel.alerts import AlertError
 from ntintel.cards import Cards
-from ntintel.dataset import read_dataset
+from ntintel.dataset import Money, read_dataset
 from ntintel.history import Change
 from ntintel.items import Item, Text
+from ntintel.opportunities import Rating
 from ntintel.outbox import Event, Outbox, build
 from ntintel.review import Review
 
@@ -110,6 +111,49 @@ def test_a_sealed_case_is_told_as_one():
     [case] = make([item(unit="booster_case", supplier="turol", wholesale=True)])
     assert (case.category, case.tags) == ("sealed_case", ["sealed_case", "wholesale"])
     assert (case.supplier, case.card, case.critical) == ({"id": "turol"}, None, False)
+
+
+CASE = "offer:brints/nt-01-en/booster_case"
+GOOD = {"brints": Rating(89, "excellent", identity=1.0, researched=True)}
+
+
+def edit_case(data, **fields):
+    offers = [
+        o.model_copy(update=fields) if (o.supplier, o.unit) == ("brints", "booster_case") else o
+        for o in data.offers
+    ]
+    # No page is read here, so that only the change counts.
+    return data.model_copy(update={"offers": offers, "watch": []})
+
+
+def case_news(days, **about) -> list[str]:
+    run = days.check(hours=1, **about)
+    return [i.title.en.split(":")[0] for i in run.found if i.kind == "case_offer"]
+
+
+def test_a_case_at_a_credible_shop_is_told_when_it_opens_or_gets_cheaper(days, data):
+    dear, cheap = (Money(amount=a, currency="SGD") for a in (4000, 3900))
+    days.data = edit_case(data, state="sold_out", price=dear)
+    assert case_news(days, ratings=GOOD) == []
+    days.data = edit_case(data, state="preorder", price=dear)
+    assert case_news(days, ratings=GOOD) == ["Case open for orders"]
+    assert case_news(days, ratings=GOOD) == []
+    days.data = edit_case(data, state="preorder", price=cheap)
+    assert case_news(days, ratings=GOOD) == ["Case got cheaper"]
+    told = [e for e in days.files.outbox.events if e.key == CASE]
+    assert {e.category for e in told if "trusted" in e.tags} == {"sealed_case"}
+    days.data = edit_case(data, state="preorder", price=dear)
+    assert case_news(days, ratings=GOOD) == []
+
+
+def test_a_case_at_an_unrated_shop_is_no_message_until_the_shop_is_credible(days, data):
+    price = Money(amount=2160, currency="SGD")
+    days.data = edit_case(data, state="sold_out", price=price)
+    days.check(hours=1)
+    days.data = edit_case(data, state="preorder", price=price)
+    assert case_news(days) == []
+    assert all("trusted" not in e.tags for e in days.files.outbox.events)
+    assert case_news(days, ratings=GOOD) == ["Case at a shop now found credible"]
 
 
 def test_a_pass_writes_the_events_the_cards_and_its_health(days, data):

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Every sealed case at a store scored 70 or more is told when it opens for orders, comes back or gets cheaper, also when it is no bargain. Where a box and its case share one page, both are now read
 - The monitoring keeps a queue of events with the full card of each offer, so a Telegram bot can send every one once, also after it was down. A message that fails is tried again
 - The monitoring records its own health: when it ran, when it is due, how old its readings are, what failed and when it worked again. Its stops and returns are told in Telegram
 - How often pages are read depends on how much hangs on them, and can be set under Agents

@@ -23,7 +23,7 @@ from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, GoodPrice, Pass, Told,
 from ntintel.connectors import OPEN
 from ntintel.dataset import Dataset, Watch
 from ntintel.games import GAME
-from ntintel.hot import Reviews, good_price, premium_of, read_reviews
+from ntintel.hot import CREDIBLE_SHOP, Reviews, good_price, premium_of, read_reviews, refused
 from ntintel.items import Text, listing_title, money
 from ntintel.msrp import merge_readings, of_another_edition
 from ntintel.opportunities import HOT, Opportunities, Opportunity, Ranking, Rating
@@ -370,7 +370,8 @@ class Review:
                     self._add_opportunity(item)
             elif before in HOT:
                 self._add_lost(item)
-            self._tell_good_price(item)
+            if not self._tell_good_price(item) and earlier:
+                self._tell_case(old, item)
         self._describe_news(ranked)
         self._tell_shipping(ranked)
         # What the monitoring read itself is already news, and so are new records.
@@ -524,25 +525,60 @@ class Review:
             ),
         )
 
-    def _tell_good_price(self, item: Opportunity) -> None:
-        """Again only once it became cheaper, or closed and opened again."""
+    def _tell_good_price(self, item: Opportunity) -> bool:
+        """Again only once it became cheaper, or closed and opened again. True when it was told."""
         if item.state not in OPEN:
             self.state.good.pop(item.id, None)
-            return
+            return False
         if not good_price(item, self.settings.thresholds, self.now):
-            return
+            return False
         told = self.state.good.get(item.id)
         if told and told.currency == item.currency and item.price_minor >= told.price_minor:
-            return
+            return False
         self.state.good[item.id] = GoodPrice(price_minor=item.price_minor, currency=item.currency)
         if item.tier in HOT:  # A message of its own says it.
-            return
+            return True
         name = history.label(item, self.data)
         self._add_about(
             item,
             kind="good_price",
             priority=1,
             title=Text(en=f"Good price: {name.en}", he=f"מחיר טוב: {name.he}"),
+            details=Text(
+                en="\n".join(self._good_lines(item, "en")),
+                he="\n".join(self._good_lines(item, "he")),
+            ),
+        )
+        return True
+
+    def _tell_case(self, old: Opportunity | None, item: Opportunity) -> None:
+        """Any sealed case at a credible shop, bargain or not, as the owner asked on 24 December."""
+        if not (item.unit or "").endswith("_case") or item.state not in OPEN:
+            return
+        if item.tier in HOT or not outbox.trusted(item) or refused(item, self.now):
+            return
+        was_open = old is not None and old.state in OPEN
+        cheaper = (
+            was_open
+            and old.currency == item.currency
+            and item.price_minor is not None
+            and old.price_minor is not None
+            and item.price_minor < old.price_minor
+        )
+        if not was_open:
+            what = Text(en="Case open for orders", he="קייס פתוח להזמנה")
+        elif cheaper:
+            what = Text(en="Case got cheaper", he="קייס הוזל")
+        elif (old.credibility or 0) < CREDIBLE_SHOP:
+            what = Text(en="Case at a shop now found credible", he="קייס בחנות שנמצאה אמינה")
+        else:
+            return
+        name = history.label(item, self.data)
+        self._add_about(
+            item,
+            kind="case_offer",
+            priority=1,
+            title=Text(en=f"{what.en}: {name.en}", he=f"{what.he}: {name.he}"),
             details=Text(
                 en="\n".join(self._good_lines(item, "en")),
                 he="\n".join(self._good_lines(item, "he")),
@@ -645,6 +681,10 @@ class Review:
             words("Ships to Israel: confirmed", "משלוח לישראל: מאושר")
             if item.route == "direct"
             else words("Only through a US warehouse", "רק דרך מחסן בארה״ב")
+            if item.route == "us_forwarding"
+            else words("Does not ship to Israel or the USA", "לא שולחת לישראל או לארה״ב")
+            if item.route == "none"
+            else words("Shipping to Israel: not confirmed", "משלוח לישראל: לא מאושר")
         )
         if any(w.id == "shipping_cost_unknown" for w in item.limits):
             lines.append(words("Shipping cost: not known", "עלות המשלוח: לא ידועה"))
@@ -813,7 +853,11 @@ class Review:
             left = (item.deadline or date.max) - today
             if item.tier in HOT:
                 pace[watch.id] = HOTTEST
-            elif item.tier == "interesting" or timedelta() <= left <= SOON:
+            elif (
+                item.tier == "interesting"
+                or ((item.unit or "").endswith("_case") and outbox.trusted(item))
+                or timedelta() <= left <= SOON
+            ):
                 pace[watch.id] = FASTER
             elif key in points and self.now - points[key] > QUIET:
                 pace.setdefault(watch.id, SLOWER)
