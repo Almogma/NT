@@ -65,7 +65,7 @@ WORDS = {
         "compare": "⚖️ Compare prices",
         "unknown": "not stated",
         "now": "🟢 Open now at reliable stores",
-        "now_text": "What can be ordered at this moment, not news. Stores with a credibility score"
+        "now_text": "Open for orders when last read, at the time on each card. Not news. Stores with a credibility score"
         " of 70 and above. ❔ means that shipping there is not confirmed.",
         "now_none": "Right now no reliable store that ships to Israel or the USA has a box or a"
         " case open.",
@@ -100,7 +100,7 @@ WORDS = {
         "compare": "⚖️ השוואת מחירים",
         "unknown": "לא צוין",
         "now": "🟢 פתוח עכשיו בחנויות אמינות",
-        "now_text": "מה שאפשר להזמין ברגע זה, לא חדשות. רק חנויות עם ציון אמינות 70 ומעלה."
+        "now_text": "מה שהיה פתוח להזמנה בבדיקה האחרונה, והשעה רשומה בכל כרטיס. לא חדשות. רק חנויות עם ציון אמינות 70 ומעלה."
         " ❔ פירושו שהמשלוח ליעד הזה לא אומת.",
         "now_none": "כרגע אין בוקס או קייס פתוח בחנות אמינה ששולחת לישראל או לארה״ב.",
         "waiting": "⏳ אזלו, ונמצאים במעקב",
