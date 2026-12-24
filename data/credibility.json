@@ -3467,15 +3467,25 @@
  },
  {
   "supplier": "tcgisrael",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T11:41:00Z",
   "reviews": [],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://geekguild.co.il/shops/tcgisrael",
+    "checked_at": "2026-12-24T11:41:00Z",
+    "kind": "third_party_report",
+    "text": "An Israeli hobby guide lists it as a small online store, with pickup by appointment at 11 Zhabotinsky, Givat Shmuel.",
+    "text_he": "מדריך תחביבים ישראלי מציג אותה כחנות אונליין קטנה, עם איסוף בתיאום בז'בוטינסקי 11, גבעת שמואל.",
+    "topic": "address",
+    "direction": "supports"
+   }
+  ],
   "risks": [],
   "searched": [
    {
     "place": "trustpilot",
     "result": "nothing",
-    "checked_at": "2026-12-23T20:32:00Z"
+    "checked_at": "2026-12-24T11:41:00Z"
    }
   ]
  },
@@ -7060,5 +7070,202 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "jed-cards",
+  "checked_at": "2026-12-24T11:41:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.israel.com/companies/517398020",
+    "checked_at": "2026-12-24T11:41:00Z",
+    "kind": "third_party_report",
+    "text": "A site that copies the Israeli company register lists Jed Cards Ltd, 517398020, Mevaseret Zion, as active and founded on 2026-08-25.",
+    "text_he": "אתר שמעתיק את רשם החברות מציג את ג'ד קארדס בע\"מ, 517398020, מבשרת ציון, כפעילה ורשומה מאז 2026-08-25.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/jedcards.com",
+    "checked_at": "2026-12-24T11:41:00Z",
+    "kind": "third_party_report",
+    "text": "The address jedcards.com was registered on 2025-03-18.",
+    "text_he": "הכתובת jedcards.com נרשמה בתאריך 2025-03-18.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-03-18"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T11:41:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "kaboom-il",
+  "checked_at": "2026-12-24T11:41:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.israel.com/companies/517140497",
+    "checked_at": "2026-12-24T11:41:00Z",
+    "kind": "third_party_report",
+    "text": "A site that copies the Israeli company register lists Y.M. Collectible Ltd, 517140497, Petah Tikva, as active and founded on 2025-03-24. The name and number match the store's terms.",
+    "text_he": "אתר שמעתיק את רשם החברות מציג את י.מ אספנות בע\"מ, 517140497, פתח תקווה, כפעילה ורשומה מאז 2025-03-24. השם והמספר תואמים לתקנון של החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T11:41:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "popiece-il",
+  "checked_at": "2026-12-24T11:41:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.kycisrael.com/companies/516877479/popiece-toys-ltd/",
+    "checked_at": "2026-12-24T11:41:00Z",
+    "kind": "third_party_report",
+    "text": "A company information service lists Popiece Toys Ltd, 516877479, Ashkelon, as active and founded on 2023-10-08. The number matches the store's terms.",
+    "text_he": "שירות מידע על חברות מציג את Popiece Toys Ltd, 516877479, אשקלון, כפעילה ורשומה מאז 2023-10-08. המספר תואם לתקנון של החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://il.pokehood.com/stores/popiece",
+    "checked_at": "2026-12-24T11:41:00Z",
+    "kind": "third_party_report",
+    "text": "An Israeli card collectors' guide lists 13 vending machines of the store in malls, among them Azrieli in Tel Aviv.",
+    "text_he": "מדריך ישראלי לאספני קלפים מציג 13 מכונות מכירה של החנות בקניונים, בין היתר בעזריאלי תל אביב.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T11:41:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "pizzacards-il",
+  "checked_at": "2026-12-24T11:41:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://geekguild.co.il/shops/pizza-cards-tlv",
+    "checked_at": "2026-12-24T11:41:00Z",
+    "kind": "third_party_report",
+    "text": "Two Israeli hobby guides list its shop at 50 Dizengoff, Dizengoff Center, Tel Aviv. This one is Geek Guild.",
+    "text_he": "שני מדריכי תחביבים ישראליים מציגים את החנות שלה בדיזנגוף 50, דיזנגוף סנטר, תל אביב. הקישור הוא ל-Geek Guild.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T11:41:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "mister-helium",
+  "checked_at": "2026-12-24T11:41:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://il.pokehood.com/stores/mister-helium",
+    "checked_at": "2026-12-24T11:41:00Z",
+    "kind": "third_party_report",
+    "text": "An Israeli card collectors' guide lists its shop at 4 Rehavam Ze'evi, Ashkelon.",
+    "text_he": "מדריך ישראלי לאספני קלפים מציג את החנות שלה ברחבעם זאבי 4, אשקלון.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T11:41:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "popimon-il",
+  "checked_at": "2026-12-24T11:41:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://il.pokehood.com/stores/popimon",
+    "checked_at": "2026-12-24T11:41:00Z",
+    "kind": "third_party_report",
+    "text": "An Israeli card collectors' guide lists it as an online store in Kfar Saba, without a street address.",
+    "text_he": "מדריך ישראלי לאספני קלפים מציג אותה כחנות אונליין בכפר סבא, בלי כתובת רחוב.",
+    "topic": "address",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://popimon.co.il/policies/terms-of-service",
+    "checked_at": "2026-12-24T11:41:00Z",
+    "kind": "supplier_document",
+    "text": "Its terms name three branches: 70 Weizmann in Kfar Saba, 32 Chaim Ozer in Petah Tikva and 39 Sokolov in Ramat HaSharon. They give no company number.",
+    "text_he": "בתקנון מופיעים שלושה סניפים: ויצמן 70 בכפר סבא, חיים עוזר 32 בפתח תקווה וסוקולוב 39 ברמת השרון. אין בו מספר חברה.",
+    "topic": "address",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T11:41:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "nexus-il",
+  "checked_at": "2026-12-24T11:41:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.pundak.co.il/threads/%D7%97%D7%A0%D7%95%D7%99%D7%95%D7%AA-%D7%92%D7%99%D7%A7%D7%99%D7%9D-%D7%91%D7%90%D7%A8%D7%A5.32408/",
+    "checked_at": "2026-12-24T11:41:00Z",
+    "kind": "third_party_report",
+    "text": "Members of a role-playing forum recommended its online store and its shop in Rishon LeZion on 2012-10-25.",
+    "text_he": "חברים בפורום משחקי תפקידים המליצו על החנות המקוונת שלה ועל החנות בראשון לציון בתאריך 2012-10-25.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2012-10-25"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T11:41:00Z"
+   }
+  ]
  }
 ]
