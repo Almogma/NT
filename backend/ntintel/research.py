@@ -30,6 +30,7 @@ from ntintel import trust
 from ntintel.agent import AgentSettings, read_settings, turn_number
 from ntintel.closed import why_closed
 from ntintel.cloud import Live
+from ntintel.credibility import credibility
 from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_dataset
 from ntintel.freshness import Freshness, Record, note, overdue
 from ntintel.games import GAME, data_file, data_path
@@ -80,6 +81,7 @@ KEPT = (
 MOST_ADDED = 60  # of one kind in one run; more than this means something went wrong
 MOST_CHANGED = 150
 
+UNRATED = 8  # stores without a score, a few in each run
 PLACES, SEARCHES, LISTINGS, SUPPLIERS, REVIEWS, OFFICIAL, CHANNELS, BACKLOG = (
     4,
     8,
@@ -201,6 +203,11 @@ def due(
         f"Reviews and background to read again ({len(reviews)} are due)",
         [f"reviews {d.supplier} ({d.reason}) {d.url or ''}" for d in reviews[:REVIEWS]],
     )
+    unrated = _unrated(data, now)
+    section(
+        f"Stores without a score, and what is missing ({len(unrated)} in all)",
+        turn(unrated, UNRATED),
+    )
     official = [r for r in waiting if r.topic in ("product", "msrp", "event")]
     section("Official pages to read again", map(_line, _pages(official)[:OFFICIAL]))
     channels = [r for r in waiting if r.topic == "channel"]
@@ -212,6 +219,19 @@ def due(
         [f"{b.id} ({b.country}) {b.website}: {b.next_step}" for b in turn(backlog, BACKLOG)],
     )
     return "\n".join(lines)
+
+
+def _unrated(data: Dataset, now: datetime) -> list[str]:
+    """Stores without a score, the nearest to one first, with the parts nothing is known about."""
+    rows = []
+    for supplier in data.suppliers:
+        found = credibility(data, supplier.id, now)
+        if found.score is None:
+            missing = [name for name, part in found.categories.items() if part.value is None]
+            gaps = f"nothing on {', '.join(missing)}" if missing else "something on every part"
+            line = f"{supplier.id} {supplier.website or ''} : {found.coverage}% known, {gaps}"
+            rows.append((-found.coverage, line))
+    return [line for _, line in sorted(rows)]
 
 
 def _place(place: dict) -> str:
