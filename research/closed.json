@@ -62,5 +62,6 @@
   {"host": "nerdragegaming.com", "reason": "Its robots.txt refuses our reader."},
   {"host": "t.me", "reason": "Telegram's content terms bar scraping, indexing and collecting what is on it."},
   {"host": "facebook.com", "reason": "Its robots.txt bars automated reading without written permission."},
-  {"host": "instagram.com", "reason": "Its robots.txt bars automated reading without written permission."}
+  {"host": "instagram.com", "reason": "Its robots.txt bars automated reading without written permission."},
+  {"host": "opshop.it", "reason": "Its terms bar scraping that burdens the service or breaks the law, and publishing its content. Treated as closed to be safe."}
 ]
