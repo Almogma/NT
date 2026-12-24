@@ -104,6 +104,7 @@ Claude, daily ──> its own claude/ branch ──> Check and deploy ──> Pu
 ### How a finding travels in the local copy
 
 1. The worker picks the source whose time has come (`source.next_run_at`), checks robots.txt and fetches the page.
+   Pages about shipping are read once a day (`shipping.py`), only at shops whose terms were read and allow it. `shipping_countries` reads the countries that a Shopify checkout accepts and answers for Israel and the USA. `shipping_page` keeps fingerprints of the lines about shipping, and a change there becomes a problem for research to read, because rules cannot understand a sentence. An answer counts after two equal readings some hours apart. It is laid over the dataset before ranking and published in `live.json` as `shipping`, so that the site shows the same. Three failed looks in a row set `reverify`; the answer itself stays. A checkout that contradicts the shop's own page is a problem to look into, not an answer. `shipnews.py` decides which changes are news. By the owner's rule a shop that ships to the USA counts as shipping to ShipMyCards, unless it says otherwise about forwarding companies (`reaches_warehouse`); the data keeps only what shops say themselves.
 2. A connector reads facts from it by fixed rules. `product_page` reads price and availability from the page's structured data. `official_page` reads the visible text. A page without the expected data is reported as failing, never guessed.
 3. A new reading goes into `raw_item`. For a shop, that is the price and status only, not the page.
 4. A changed price or status adds an `offer_observation`. Observations are only ever added, so price history comes for free.
@@ -147,6 +148,14 @@ The private purchasing page (`desk/`) reuses the site's modules for prices, land
 Visual identity: warm charcoal and orange, Dela Gothic One headings, and a kanji for each section. The red seal marks Bandai statements and nothing else. Product pictures are our own drawings. The poster on the home page is Bandai's, chosen by the owner; `frontend/src/cover.ts` swaps or removes it. So is the logo in the header, in `frontend/src/logo.ts`.
 
 The PWA patterns (relative paths, network-first page, safe-area spacing, touch sizes) are reused from an earlier project by the same owner.
+
+## Supplier explorer
+
+`frontend/src/explorer.ts` gathers what is known about each store and answers every question of the page: search, filters, the count beside each filter, and the order. Several answers to one filter widen the list, another filter narrows it. A count is worked out with all the other choices kept, so it is always what pressing it shows. The default order is a printed sum (`WEIGHTS`), and a price counts only beside a store that has a credibility score.
+
+`destinations.ts` gives one of eight answers for Israel, the USA, the Arizona address and ShipMyCards. An answer older than `scoring.recheck_days.background` has to be checked again and no longer counts as a yes. ShipMyCards follows from the USA (`fromUsa`) unless the store's own page says otherwise. `shippinglive.ts` lays the newest automatic readings over the records.
+
+The country of a business, the places its parcels leave from (`shipping.origins`) and its premises are separate fields. None is ever filled in from another. Collections (`collections.ts`) stay in the browser and join by the later change.
 
 ## Official prices and premiums
 

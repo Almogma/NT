@@ -170,6 +170,7 @@ class Gather:
             for w in data.watch
             if w.offer and w.allowed
         }
+        self.programs = {str(w.url): w.connector for w in data.watch if w.supplier and w.allowed}
         self.checkouts = {(c.supplier, c.product, c.unit): c for c in data.checkouts}
         self.offers = {(o.supplier, o.product, o.unit): o for o in data.offers}
         self.prices = {
@@ -265,6 +266,7 @@ class Gather:
             proof = shipping.evidence[-1]
             at = later(proof.checked_at)
             about.add("israel", self._claim(proof, shipping.status, at))
+            about.facts["israel"][-1].connector = self.programs.get(str(proof.url))
             if shipping.carriers:
                 about.add("carriers", self._claim(proof, ", ".join(sorted(shipping.carriers)), at))
         claims = {
@@ -278,6 +280,21 @@ class Gather:
         for name, claim in claims.items():
             if claim:
                 about.add(name, self._claim(claim, at=later(claim.checked_at)))
+        places = {
+            "usa": (shipping.usa, shipping.usa and shipping.usa.answer),
+            "arizona": (shipping.arizona, shipping.arizona and shipping.arizona.status),
+            "shipmycards": (
+                shipping.shipmycards,
+                shipping.shipmycards and shipping.shipmycards.status,
+            ),
+        }
+        for name, (place, value) in places.items():
+            if place:
+                proof = place.evidence[-1]
+                about.add(name, self._claim(proof, value))
+                about.facts[name][-1].connector = self.programs.get(str(proof.url))
+        if shipping.origins:
+            about.add("origin", self._claim(shipping.origins[-1], history.origins(shipping)))
         if rate := shipping.israel_rate:
             amount = _money(rate.price.minor, rate.price.currency)
             about.add(

@@ -9,7 +9,7 @@ export const CONFIDENCES = ["high", "medium", "low"] as const;
 export const EVIDENCE_FIELDS = [
   "title", "state", "price", "price_kind", "quantity", "max_per_customer", "deposit", "deadline",
   "wholesale_account", "bulk_discount", "minimum_quantity", "allocation", "allocation_terms", "preorder", "cancellation", "refund",
-  "israel", "carriers", "shipping_cost", "israel_rate", "delivery_time", "minimum_order", "restrictions", "insurance", "tracking",
+  "israel", "usa", "arizona", "shipmycards", "origin", "carriers", "shipping_cost", "israel_rate", "delivery_time", "minimum_order", "restrictions", "insurance", "tracking",
   "checkout", "payments", "risks", "reviews", "review_summary",
   "code", "name", "release_date", "packaging", "barcode", "sold_in", "start", "end",
 ] as const;

@@ -32,9 +32,9 @@ const NOT_READ: PlaceAnswer = { status: "unknown", before: null, evidence: [], c
 /** A Shopify store publishes the countries that its checkout accepts. */
 const fromCheckout = (evidence: Claim[]): boolean => evidence.some((c) => c.url.endsWith("/meta.json"));
 
-function answer(status: PlaceStatus, evidence: Claim[], now: string, extra: Pick<PlaceAnswer, "cost" | "deliveryTime">): PlaceAnswer {
+function answer(status: PlaceStatus, evidence: Claim[], now: string, extra: Pick<PlaceAnswer, "cost" | "deliveryTime">, failed = false): PlaceAnswer {
   const checkedAt = evidence.map((c) => c.checked_at).toSorted().at(-1) ?? null;
-  const old = status !== "unknown" && checkedAt !== null && daysBetween(checkedAt, now) > REVERIFY_AFTER_DAYS;
+  const old = status !== "unknown" && checkedAt !== null && (daysBetween(checkedAt, now) > REVERIFY_AFTER_DAYS || failed);
   return { status: old ? "reverify" : status, before: old ? status : null, evidence, checkedAt, ...extra };
 }
 
@@ -42,14 +42,14 @@ function toIsrael(s: Supplier, now: string): PlaceAnswer {
   const { evidence, cost, delivery_time: deliveryTime } = s.shipping;
   const yes = fromCheckout(evidence) ? "verified" : "policy";
   const status = ({ confirmed: yes, no: "unsupported", forwarder: "unsupported", inquiry: "inquiry", international_unconfirmed: "unknown", not_investigated: "unknown" } as const)[shippingStatus(s)];
-  return answer(status, evidence, now, { cost, deliveryTime });
+  return answer(status, evidence, now, { cost, deliveryTime }, s.shipping.reverify);
 }
 
 function toUsa(s: Supplier, now: string): PlaceAnswer {
   const usa = s.shipping.usa;
   if (!usa) return NOT_READ;
   const status = usa.answer === "no" ? "unsupported" : fromCheckout(usa.evidence) ? "verified" : "policy";
-  return answer(status, usa.evidence, now, { cost: usa.cost ?? null, deliveryTime: usa.delivery_time ?? null });
+  return answer(status, usa.evidence, now, { cost: usa.cost ?? null, deliveryTime: usa.delivery_time ?? null }, s.shipping.reverify);
 }
 
 const recorded = (place: DestinationRecord | null | undefined, now: string): PlaceAnswer =>

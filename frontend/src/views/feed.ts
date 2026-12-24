@@ -32,7 +32,7 @@ function postMatches(p: Post, kind: string): boolean {
   return !kind || p.kind === kind;
 }
 
-const READING: Record<string, Icon> = { price_change: "chart", price_down: "down", price_up: "up", restock: "box", preorder_open: "check", new_listing: "tag", sold_out: "cross", new_product: "cards", msrp_published: "tag", msrp_changed: "tag", new_supplier: "store", israel_shipping: "plane", deadline: "clock" };
+const READING: Record<string, Icon> = { price_change: "chart", price_down: "down", price_up: "up", restock: "box", preorder_open: "check", new_listing: "tag", sold_out: "cross", new_product: "cards", msrp_published: "tag", msrp_changed: "tag", new_supplier: "store", israel_shipping: "plane", ships_israel_new: "plane", shipmycards_confirmed: "box", shipping_cheaper: "down", route_new: "plane", origin_changed: "store", shipping_lost: "cross", deadline: "clock" };
 const reading = (item: FeedItem): Html => html`<li class="post card reading ${item.priority === 1 && "urgent-post"}">
   <div class="post-head"><span class="avatar">${icon(READING[item.kind] ?? "rss")}</span><div class="post-channel"><b>${term("item", item.kind)}</b><time class="muted" datetime="${item.discovered_at}">${formatStamp(item.discovered_at)}</time></div>${item.language && language(item.language)}</div>
   <p class="tags">${seal(item.status)}</p>

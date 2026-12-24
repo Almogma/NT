@@ -39,6 +39,10 @@ export function topicOf(c: Published): Topic {
     case "risks":
       return "trust";
     case "israel":
+    case "usa":
+    case "arizona":
+    case "shipmycards":
+    case "origin":
     case "carriers":
     case "shipping_cost":
     case "restrictions":

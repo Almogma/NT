@@ -1,5 +1,5 @@
 import type { OfficialReading } from "./msrp";
-import type { Language, OfferState, Verification } from "./data";
+import type { Claim, Language, OfferState, Shipping, ShippingStatus, Verification } from "./data";
 
 /** What the scheduled monitoring last published. Written by backend/ntintel/cloud.py. */
 export interface Live {
@@ -15,6 +15,16 @@ export interface Live {
   problems: CloudProblem[];
   /** Prices read on Bandai's own product lists. */
   msrp: OfficialReading[];
+  /** Shipping read after data/suppliers.json was written. */
+  shipping: LaidShipping[];
+}
+/** One supplier's newest reading. Null: what the site already has stands. See backend/ntintel/shipping.py. */
+export interface LaidShipping {
+  supplier: string;
+  israel: { status: ShippingStatus; evidence: Claim[] } | null;
+  usa: Shipping["usa"] | null;
+  /** The last looks failed, so what was known has to be checked again. It is not a no. */
+  reverify: boolean;
 }
 export interface CloudSource {
   watch: string;
@@ -55,7 +65,12 @@ export const ITEM_KINDS = [
   "official_update",
   "deadline",
   "new_supplier",
-  "israel_shipping",
+  "ships_israel_new",
+  "shipmycards_confirmed",
+  "shipping_cheaper",
+  "route_new",
+  "origin_changed",
+  "shipping_lost",
   "msrp_published",
   "msrp_changed",
   "social_post",
@@ -118,7 +133,7 @@ export interface CloudChannel {
   last_error: string | null;
 }
 export interface CloudProblem {
-  kind: "stale_price" | "price_differs" | "page_gone" | "event_passed";
+  kind: "stale_price" | "price_differs" | "page_gone" | "event_passed" | "shipping_differs" | "shipping_page_changed";
   /** "supplier/product/unit", or the id of a watch or an event. */
   record: string;
   url: string;
@@ -140,6 +155,7 @@ export async function fetchLive(url = LIVE_URL): Promise<Live | null> {
   const live = (await response.json()) as Live;
   if (live.version !== 1) throw new Error("Live data has a newer format than this page");
   live.msrp ??= []; // Absent from files published before official prices were followed.
+  live.shipping ??= []; // And from those before shipping was read every day.
   return live;
 }
 

@@ -112,6 +112,8 @@ export interface Shipping {
   shipmycards?: DestinationRecord | null;
   /** Where goods leave from. Empty means not known, and the shop's own country says nothing about it. */
   origins?: Origin[];
+  /** Never in the files. The last automatic looks failed, so the answers above must be checked again. */
+  reverify?: boolean;
 }
 export interface DestinationRecord {
   status: "verified" | "policy" | "unsupported" | "restricted" | "inquiry" | "login";

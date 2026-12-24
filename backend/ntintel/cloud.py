@@ -24,7 +24,7 @@ from zoneinfo import ZoneInfo
 import httpx
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
-from ntintel import alerts, daily
+from ntintel import alerts, daily, shipping
 from ntintel import runs as run_log
 from ntintel.agent import read_settings
 from ntintel.connectors import (
@@ -65,6 +65,7 @@ from ntintel.msrp import (
 )
 from ntintel.opportunities import Rating
 from ntintel.runs import EVERY_MINUTES
+from ntintel.shipping import Laid
 from ntintel.sites import Sites
 
 EARLY = timedelta(minutes=10)  # a pass may come a little early; do not skip a whole turn for it
@@ -137,7 +138,14 @@ class Channel(Model):
 class Problem(Model):
     """Something in the data that needs a second look."""
 
-    kind: Literal["stale_price", "price_differs", "page_gone", "event_passed"]
+    kind: Literal[
+        "stale_price",
+        "price_differs",
+        "page_gone",
+        "event_passed",
+        "shipping_differs",  # the checkout says otherwise than the shop's own page
+        "shipping_page_changed",  # its lines about shipping, which a person or research must read
+    ]
     record: str
     url: str
     since: AwareDatetime
@@ -154,6 +162,7 @@ class Live(Model):
     channels: list[Channel] = []
     problems: list[Problem] = []
     msrp: list[OfficialReading] = []
+    shipping: list[Laid] = []  # newer than data/suppliers.json
 
 
 class SourceState(Model):
@@ -167,6 +176,11 @@ class SourceState(Model):
     known: list[str] | None = None  # fingerprints or slugs; None before the first reading
     links: list[str] = []
     codes: list[str] = []
+    # Of a page about shipping. An answer counts once it was read twice in a row.
+    candidate: list[str] | None = None
+    agreed_at: AwareDatetime | None = None  # when `known` was last read
+    changed_at: AwareDatetime | None = None
+    changed: list[str] = []  # what the changed lines are about
 
 
 class Seen(Model):
@@ -174,7 +188,6 @@ class Seen(Model):
 
     products: list[str] = []
     suppliers: list[str] = []
-    to_israel: list[str] = []
     offers: list[str] = []
     posts: list[str] | None = None  # None in files from before posts were followed
 
@@ -247,6 +260,7 @@ class Pass:
         self.products = {p.id: p for p in data.products}
         self.suppliers = {s.id: s for s in data.suppliers}
         self.watched = [w for w in data.watch if w.allowed and w.publish]
+        self.shipping_differs: list[str] = []
         self.read: list[Watch] = []  # tried in this pass
         self.seconds: dict[str, float] = {}  # how long each of them took
 
@@ -255,6 +269,7 @@ class Pass:
             source = self.state.sources.setdefault(watch.id, SourceState())
             if source.next_run_at is None or source.next_run_at <= self.now + EARLY:
                 self._check(watch, source)
+        self._lay_shipping()
         ids = {w.id for w in self.watched}
         self.state.sources = {k: v for k, v in self.state.sources.items() if k in ids}
         self._compare_dataset()
@@ -267,7 +282,8 @@ class Pass:
         self.read.append(watch)
         started = time.monotonic()
         # Once a day a page is read whole even if it did not change, in case its reader did.
-        if source.read_whole_at is None or self.now - source.read_whole_at > READ_WHOLE:
+        old = source.read_whole_at is None or self.now - source.read_whole_at > READ_WHOLE
+        if old or watch.supplier:
             self.state.etags.pop(str(watch.url), None)
         try:
             page = self.fetcher.get(str(watch.url))
@@ -275,6 +291,8 @@ class Pass:
                 "product_page": self._read_offer,
                 "official_page": self._read_bandai,
                 "collection_page": self._read_collection,
+                "shipping_countries": self._read_shipping,
+                "shipping_page": self._read_shipping,
             }[watch.connector]
             read(watch, source, page)
         except Unchanged:
@@ -302,6 +320,8 @@ class Pass:
             if source.failures == PROBLEM_AFTER:
                 self._report_problem(watch)
         wait = min(every * 2 ** min(source.failures, 10), max(MAX_BACKOFF, every))
+        if watch.supplier and (source.failures or source.candidate is not None):
+            wait = min(shipping.LOOK_AGAIN * 2 ** min(max(source.failures - 1, 0), 10), every)
         source.next_run_at = self.now + max(wait, timedelta(seconds=min(retry_after, 7 * 86_400)))
 
     def minutes(self, watch: Watch) -> int:
@@ -444,6 +464,63 @@ class Pass:
                 language=found.language if found.confidence in ("certain", "likely") else None,
                 codes=read_codes(words),
             )
+
+    # ---------- Shipping ----------
+
+    def _read_shipping(self, watch: Watch, source: SourceState, page: str) -> None:
+        """Believe a new answer only when the next look, some hours later, reads the same."""
+        now = shipping.READERS[watch.connector](page)
+        if now == source.known:
+            source.candidate, source.agreed_at = None, self.now
+            return
+        if now != source.candidate:
+            source.candidate = now
+            return
+        if source.known is not None:
+            source.changed_at = self.now
+            source.changed = shipping.topics(source.known, now)
+        source.known, source.candidate, source.agreed_at = now, None, self.now
+
+    def _lay_shipping(self) -> None:
+        """Put the newest readings over the dataset, for everything that follows in this pass."""
+        readings, failures = [], {}
+        for watch in self.watched:
+            source = self.state.sources[watch.id]
+            if watch.connector != shipping.COUNTRIES or not watch.supplier:
+                continue
+            # A site that never let the monitoring in says nothing about what research read there.
+            failures[watch.supplier] = source.failures if source.known is not None else 0
+            if source.known is not None and source.agreed_at:
+                said = dict(mark.split(":") for mark in source.known)
+                readings.append(
+                    shipping.Reading(
+                        supplier=watch.supplier,
+                        url=str(watch.url),
+                        israel=said.get("israel"),
+                        usa=said.get("usa"),
+                        read_at=source.agreed_at,
+                    )
+                )
+        self.data, self.live.shipping, self.shipping_differs = shipping.lay(
+            self.data, readings, failures
+        )
+        self.suppliers = {s.id: s for s in self.data.suppliers}
+
+    def _shipping_problems(self) -> list[Problem]:
+        found = []
+        looked = {c.ref: c.verified_at for c in self.data.checks if c.topic == "shipping"}
+        for watch in self.watched:
+            if not watch.supplier:
+                continue
+            source, url = self.state.sources[watch.id], str(watch.url)
+            if watch.connector == shipping.PAGE:
+                read = looked.get(watch.supplier)
+                if source.changed_at and not (read and read > source.changed_at):
+                    found.append(("shipping_page_changed", watch.supplier, url, source.changed_at))
+            elif watch.supplier in self.shipping_differs:
+                since = source.changed_at or source.agreed_at or self.now
+                found.append(("shipping_differs", watch.supplier, url, since))
+        return [Problem(kind=k, record=r, url=u, since=s) for k, r, u, s in found]
 
     # ---------- Bandai ----------
 
@@ -616,7 +693,6 @@ class Pass:
         now = Seen(
             products=sorted(self.products),
             suppliers=sorted(self.suppliers),
-            to_israel=sorted(s.id for s in self.data.suppliers if s.ships_to_israel),
             offers=sorted(listings),
             posts=sorted(p.id for p in self.data.posts),
         )
@@ -642,16 +718,6 @@ class Pass:
             "new_supplier",
             Text(en="{n} shops and distributors were added", he="נוספו {n} חנויות ומפיצים"),
             "suppliers",
-        )
-        self._each_or_summary(
-            [self.suppliers[i] for i in now.to_israel if i not in before.to_israel],
-            self._add_israel,
-            "israel_shipping",
-            Text(
-                en="{n} more shops are confirmed to ship to Israel",
-                he="אושר משלוח לישראל בעוד {n} חנויות",
-            ),
-            "suppliers?israel=1",
         )
         self._each_or_summary(
             [o for o in fresh_offers if o not in cases],
@@ -719,22 +785,6 @@ class Pass:
             source="dataset",
             status="unverified",
             priority=2 if supplier.naruto_listed else 3,
-            supplier=supplier.id,
-            country=supplier.country,
-        )
-
-    def _add_israel(self, supplier: Supplier) -> None:
-        self._add(
-            f"israel:{supplier.id}",
-            kind="israel_shipping",
-            title=Text(
-                en=f"{supplier.name} is confirmed to ship to Israel",
-                he=f"{supplier.name}: אושר משלוח לישראל",
-            ),
-            url=str(supplier.website or supplier.claims[0].url),
-            source="dataset",
-            status="unverified",
-            priority=2,
             supplier=supplier.id,
             country=supplier.country,
         )
@@ -926,6 +976,7 @@ class Pass:
                 problems.append(
                     Problem(kind="page_gone", record=watch.id, url=str(watch.url), since=since)
                 )
+        problems += self._shipping_problems()
         for event in self.data.events:
             end = event.end or event.start
             if end < self.now.date():

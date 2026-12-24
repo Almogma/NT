@@ -179,12 +179,12 @@ function haystack(f: Facts): string {
       s.kind, kindName(s.kind), both(`kind.${s.kind}`), ...f.origins.flatMap((c) => LANGUAGES.map((l) => l.of(c))),
       ...f.leads.flatMap((l) => [l.product.code, l.product.name, l.product.name_ja]),
       ...["en", "ja"].filter((l) => edition(f, l)).map((l) => EDITION_WORDS[l]),
-      ...(["israel", "usa", "shipmycards"] as const).filter((p) => reaches(f, p) === "1").map((p) => PLACE_WORDS[p]),
       ...s.claims.flatMap((c) => [c.text, c.text_he]),
     ].filter(Boolean).join(" "));
     texts.set(s.id, text);
   }
-  return text;
+  // Shipping answers change while the page is open, so they are not kept.
+  return `${text} ${(["israel", "usa", "shipmycards"] as const).filter((p) => reaches(f, p) === "1").map((p) => PLACE_WORDS[p]).join(" ")}`;
 }
 
 /** `without` leaves one question out, to count what each of its answers would show. */
