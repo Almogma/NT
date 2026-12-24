@@ -1,6 +1,7 @@
 /** The bot's own pages: menu, lists, a shop, prices, settings, status and the daily briefing. Pure, like the messages. */
 import { CATEGORIES, CATEGORY_IDS, MODES, isCategory, type Category, type Mode } from "./categories";
 import { SITE, assemble, bold, chunk, hash, joined, line, links, premium, renderCard, shippingLine, shopLines, shopName, web, type Button, type Message } from "./render";
+import { MISSING, VERDICTS, WARNINGS, measured, readPost } from "./post";
 import { CURRENCIES, DESTINATIONS, DETAILS, FREQUENCIES, dayIn, encode, modeOf, type Marks, type Settings } from "./settings";
 import type { Card, Cards, Event, Health, ListedShop } from "./types";
 import { Voice, escape } from "./words";
@@ -115,9 +116,17 @@ const texts = {
   "set.applied": ["The settings were saved", "ההגדרות נשמרו"],
   "set.bad": ["This settings link is not valid.", "קישור ההגדרות הזה לא תקין."],
 
-  "help.text": ["Commands work at any hour. A forwarded post is read only here and is not kept. The bot never buys, pays or writes to a shop.", "הפקודות עובדות בכל שעה. הבוט אף פעם לא קונה, לא משלם ולא כותב לחנויות."],
+  "help.text": ["Commands work at any hour. You can also forward a sale post here, to see what it leaves out and what is risky. The post is not kept. The bot never buys, pays or writes to a shop.", "הפקודות עובדות בכל שעה. אפשר גם להעביר לכאן פוסט מכירה, ולקבל מה חסר בו ומה מסוכן. הפוסט לא נשמר. הבוט אף פעם לא קונה, לא משלם ולא כותב לחנויות."],
   "paired": ["Connected. Only this chat can use the bot.", "מחובר. רק הצ'אט הזה יכול להשתמש בבוט."],
   "private": ["This is a private bot.", "זה בוט פרטי."],
+  "post.title": ["The post you sent", "הפוסט ששלחת"],
+  "post.other": ["I found nothing about the Naruto game in this text. Forward a sale post, or open the menu.", "לא מצאתי בטקסט משהו על המשחק של נארוטו. אפשר להעביר לכאן פוסט מכירה, או לפתוח את התפריט."],
+  "post.empty": ["I read text only. Copy the words of the post and send them here.", "אני קורא רק טקסט. אפשר להעתיק את מילות הפוסט ולשלוח לכאן."],
+  "post.risks": ["Warning signs", "סימני אזהרה"],
+  "post.missing": ["Missing from the post", "חסר בפוסט"],
+  "post.shop": ["Links to the site of {name}", "מקשר לאתר של {name}"],
+  "post.named": ["Mentions {name}, which proves nothing", "מזכיר את {name}, וזה לא מוכיח כלום"],
+  "post.kept": ["Fixed rules read the text. It was not saved.", "הטקסט נקרא לפי כללים קבועים ולא נשמר."],
   "unknown": ["I don't know this command.", "אני לא מכיר את הפקודה הזאת."],
   "toast.saved": ["Saved", "נשמר"],
   "toast.unsaved": ["Removed from the list", "הוסר מהרשימה"],
@@ -420,6 +429,51 @@ export function proposal(proposed: Settings): Message {
   return plain(assemble(new Voice(proposed), [[bold(say(proposed, "set.proposed"))], summary(new Voice(proposed), proposed)]), [
     [{ text: say(proposed, "set.apply"), callback_data: `ap:${encode(proposed)}`, style: "success" }, { text: say(proposed, "set.cancel"), callback_data: "l:settings:0" }],
   ]);
+}
+
+// ---------- A post the owner sent ----------
+
+/** What a forwarded post leaves out and what is risky in it, beside our own prices. */
+export function postAnswer(w: World, text: string): Message {
+  const v = voice(w);
+  const s = w.settings;
+  const read = readPost(text, { products: w.data.products, shops: w.data.suppliers.map((x) => ({ id: x.id, name: x.name, site: x.url })) }, new Date(w.now));
+  if (!read.about) return plain(say(s, "post.other"), [menuRow(w)]);
+  const either = (pair: readonly [string, string]): string => pair[v.he ? 1 : 0];
+  const shopNamed = (id: string): string => shopName(v, w.data.suppliers.find((x) => x.id === id)?.name ?? id);
+  const same = w.data.cards.find((c) => c.product.id === read.product && c.product.unit === read.unit && c.price.reference);
+  const reference = same?.price.reference ?? null;
+  const ils = (m: { minor: number; currency: string }): number | null => {
+    const rate = m.currency === "ILS" ? 1 : w.data.rates[m.currency];
+    return rate ? (m.minor / (m.currency === "JPY" || m.currency === "KRW" ? 1 : 100)) * rate : null;
+  };
+  // A price of several boxes together must not be measured against one.
+  const asked = read.price && (read.quantity ?? 1) === 1 ? ils(read.price) : null;
+  const fair = reference && ils(reference);
+  const percent = asked !== null && fair ? (asked / fair - 1) * 100 : null;
+  const post = measured(read, percent);
+  const product = w.data.products.find((p) => p.id === post.product);
+  const against = percent === null || !reference ? null : { ...same!, price: { ...same!.price, premium: percent } };
+  const icon = { do_not_pay: "⛔", ask_first: "✋", reasonable: "👍" }[post.verdict];
+  return plain(
+    assemble(v, [
+      [say(s, "post.title"), `${icon} ${bold(either(VERDICTS[post.verdict]))}`],
+      [
+        joined([product && v.keep(escape(product.code ?? product.name)), v.unit(post.unit), post.language && v.edition(post.language), post.quantity && `×${post.quantity}`]) || null,
+        post.price && `💰 ${bold(v.both(post.price))}${against ? ` · ${premium(v, against)}` : ""}`,
+        post.deadline && `⏰ ${v.t("deadline", { date: v.day(post.deadline) })}`,
+        post.shop && `🏪 ${say(s, "post.shop", { name: shopNamed(post.shop) })}`,
+        ...post.named.slice(0, 3).map((id) => `🏪 ${say(s, "post.named", { name: shopNamed(id) })}`),
+      ],
+      post.warnings.length ? [bold(say(s, "post.risks")), ...post.warnings.map((x) => `⚠️ ${either(WARNINGS[x])}`)] : [],
+      post.missing.length ? [bold(say(s, "post.missing")), ...post.missing.map((x) => `• ${either(MISSING[x])}`)] : [],
+      [`<i>${say(s, "post.kept")}</i>`],
+    ]),
+    [
+      [...(post.product ? [{ text: v.t("button.compare"), url: links.prices(post.product) }] : []), ...(post.shop ? [{ text: v.t("button.shop"), callback_data: `s:${post.shop}` }] : [])],
+      menuRow(w),
+    ],
+  );
 }
 
 /** The page of a command, or null when there is none. */

@@ -7,7 +7,7 @@ import { CATEGORY_IDS, isCategory } from "./categories";
 import { daily, deliver, edit, newsSince, watch, type Sender } from "./deliver";
 import { exampleDay, exampleEvent } from "./examples";
 import { hash, renderEvent, type Button, type Message } from "./render";
-import { COMMANDS, briefing, card, categoriesPage, menu, open, press, prices, proposal, say, settingsPage, shop, type World } from "./screens";
+import { COMMANDS, briefing, card, categoriesPage, menu, open, postAnswer, press, prices, proposal, say, settingsPage, shop, type World } from "./screens";
 import { decode, type Settings } from "./settings";
 import { Store, type MarkKind } from "./store";
 import type { Cards, Health, Outbox } from "./types";
@@ -56,8 +56,12 @@ const WITHOUT_DATA = new Set(["settings", "help", "status", "start", "menu"]);
 
 // ---------- What the owner writes and presses ----------
 
+interface Entity {
+  type: string;
+  url?: string;
+}
 interface Update {
-  message?: { message_id: number; text?: string; caption?: string; chat: { id: number; type: string }; from?: { id: number } };
+  message?: { message_id: number; text?: string; caption?: string; entities?: Entity[]; caption_entities?: Entity[]; chat: { id: number; type: string }; from?: { id: number } };
   callback_query?: { id: string; data?: string; from: { id: number }; message?: { message_id: number; chat: { id: number; type: string }; reply_markup?: { inline_keyboard: Button[][] } } };
 }
 
@@ -99,7 +103,12 @@ export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: Non
     const category = isCategory(what) ? what : CATEGORY_IDS[0]!;
     return void (await reply(renderEvent(exampleEvent(category, new Date(now)), memory.settings, { rates: world.data.rates, example: true })));
   }
-  await reply((await page(env, store, memory, command.toLowerCase() || "menu", 0, now)) ?? text("unknown"));
+  if (!command) {
+    // A sale post the owner forwarded or pasted. It is answered and forgotten. An address behind words is only in the entities.
+    const post = [message.text ?? message.caption ?? "", ...(message.entities ?? message.caption_entities ?? []).flatMap((e) => e.url ?? [])].join("\n").trim();
+    return void (await reply(post ? postAnswer(await worldOf(env, store, memory, now, {}), post) : text("post.empty")));
+  }
+  await reply((await page(env, store, memory, command.toLowerCase(), 0, now)) ?? text("unknown"));
 }
 
 const MARKS: Record<string, { kind: MarkKind; on: Word; off: Word; said: [Parameters<typeof say>[1], Parameters<typeof say>[1]] }> = {

@@ -366,3 +366,15 @@ test("a message that is too long is cut between paragraphs", () => {
   expect(long.text.length).toBeLessThanOrEqual(4000);
   wellFormed(long.text);
 });
+
+test("a forwarded post is judged, and nothing of it is kept", async () => {
+  files.cards = { ...data, products: [{ id: "nt-01-en", name: "Booster Pack", code: "NT-01", language: "en", release_date: null, official_url: null, msrp: null }] };
+  await write("Naruto NT-01 English booster box, USD 40, PayPal friends and family only, DM me");
+  const { text } = calls.at(-1)!.body;
+  wellFormed(text);
+  expect(text).toContain("לא לשלם");
+  expect(text).toContain("65% מתחת לאומדן שלנו");
+  await write("hello there");
+  expect(calls.at(-1)!.body.text).toContain("לא מצאתי");
+  expect((await env.DB.prepare("SELECT value FROM meta").all<{ value: string }>()).results).toEqual([{ value: String(OWNER) }]);
+});
