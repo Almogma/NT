@@ -19,6 +19,7 @@ export interface Live {
   msrp: OfficialReading[];
   /** Shipping read after data/suppliers.json was written. */
   shipping: LaidShipping[];
+  health?: CloudHealth | null;
 }
 /** One supplier's newest reading. Null: what the site already has stands. See backend/ntintel/shipping.py. */
 export interface LaidShipping {
@@ -28,10 +29,18 @@ export interface LaidShipping {
   /** The last looks failed, so what was known has to be checked again. It is not a no. */
   reverify: boolean;
 }
+/** What only the monitoring itself can measure. Null, or missing, for what it does not measure. */
+export interface CloudHealth {
+  queue?: { waiting: number; retrying: number; dead: number; oldest_at: string | null } | null;
+  delivery?: { channel: ChannelName; sent_24h: number; failed_24h: number; last_error: string | null }[] | null;
+  usage?: { name: string; used: number; limit: number | null; period: string }[] | null;
+  /** Newest first. */
+  incidents?: { at: string; ended_at: string | null; what: { en: string; he: string } }[] | null;
+}
 export interface CloudSource {
   watch: string;
   name: string;
-  kind: "official_site" | "retailer";
+  kind: "official_site" | "retailer" | "news_site";
   url: string;
   every_minutes: number;
   health: "ok" | "failing" | "waiting";
@@ -82,6 +91,7 @@ export const ITEM_KINDS = [
   "opportunity_lost",
   "daily_report",
   "record_changed",
+  "health",
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 /** What the ranking knows about an offer, for the owner's rules. Missing where it was not asked, and in older copies. */

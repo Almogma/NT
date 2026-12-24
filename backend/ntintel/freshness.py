@@ -67,6 +67,7 @@ class Count(Model):
     failed: int = 0
     pending: int = 0  # due, and not yet tried today
     manual: int = 0
+    unauthorized: int = 0  # the site bars programs, or asks to sign in: only a person may look
 
 
 class Day(Model):
@@ -309,6 +310,7 @@ def survey(before: Freshness | None, records: list[Record], now: datetime) -> Fr
         count.verified += _on(record.verified_at, today)
         count.failed += tried and record.failures > 0
         count.manual += record.status == "manual"
+        count.unauthorized += record.reason == "barred" or bool(why_closed(record.url))
         count.pending += not tried and record.status in ("stale", "expiring", "unreachable")
     return Freshness(
         generated_at=now, records=records, today=Day(date=today, topics=topics), days=days

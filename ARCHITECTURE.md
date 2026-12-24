@@ -34,6 +34,9 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 | `freshness.json` | `freshness.py` | For each record: last attempt, last good reading, next check, failures in a row, status. And what was checked, failed, waiting or manual on each day |
 | `trust.json` | `trust.py` | Each supplier's score over time, with the reasons |
 | `reports/` | `daily.py` | One report a day for a year, one a week for two years, and an index |
+| `outbox.json` | `outbox.py` | One event for each thing that happened, for seven days. The bot sends from it |
+| `cards.json` | `cards.py` | Every open offer as the bot shows it |
+| `health.json` | `health.py` | When the last pass ran, when the next is due, and what failed. Also in live.json |
 | `runs.json` | `runs.py` | Real runs of both agents, failures too |
 
 ### eBay
@@ -48,9 +51,9 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 
 | Class | Needs |
 |---|---|
-| Super hot | 90 points, every check, and Bandai's own price |
+| Super hot | 90 points, every check, and Bandai's own price. Only a box, a display or a case, and only where the shop's cancellation or refund terms were read |
 | Hot | 80 points and every check. The price may be measured against the estimate |
-| Hot through a US warehouse | The same, but it reaches Israel only through a forwarder. Never called shipping to Israel |
+| Good through ShipMyCards (`hot_forwarding`) | The same, but it reaches Israel only through a forwarder. Never called shipping to Israel |
 | Interesting, standard | 65 points, or fewer. The offer says which checks it misses |
 | Needs verification | The seller is unknown, unrated, rated too low or high risk, or the page is old, a post only, or unclear about stock. The price can't outweigh it |
 
@@ -61,7 +64,8 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 - **What is sold** (`identity.py`): a deposit, or a title that names another product or package, is not measured against any price, and other sellers are not compared with it. Where no title was recorded nothing changes.
 - **A lost check** takes the class away on the next pass. `tier_changed` and the change log keep what caused it, and an offer the owner was alerted about gets a second message.
 - **Alerts** come once for an offer and class within `alerts.cooldown_hours`, and sooner only when the class rises.
-- **A hot offer's page** is due every 30 minutes instead of every hour and a half, where the shop's terms allow monitoring. The daily research verifies the other hot offers first.
+- **Within a class**, sealed cases, several cases, wholesale, PayPal, shops that already sell Bandai's games and large price drops come first.
+- **A hot offer's page** is read in every pass, where the shop's terms allow monitoring. The daily research verifies the other hot offers first.
 
 ### Rules of the history
 
@@ -70,9 +74,17 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 - Nothing is deleted. An opportunity goes from pending or active to unavailable or expired, is archived after 30 days, and comes back by itself when the listing opens again.
 - Where a shop's post and its listing disagree, both values are published with their links.
 - Important changes become messages; the rest stays in the log. What was filled in for the first time is not news.
-- Listings that are hot, good or about to close are read up to three times as often, and those that stood still for two weeks half as often. No page is read more than once an hour, or twice for Bandai's. A page is asked for with its ETag where the site gives one, and then not sent again if it did not change. None of the 16 pages followed on 23 December 2026 gave one.
+- How often a page should be read is set in `intervals` in `data/agent.json`: 5 minutes for a hot offer, 15 for a good one or a near deadline, 30 for open pre-orders and Bandai's pages, 60 for the rest, and half as often for what stood still for two weeks. These are targets. A pass comes about every half an hour, so a shorter one means every pass. Shopify's shops count all requests from GitHub together, so theirs stay at the pace in `data/watch.json` unless something urgent depends on them. A page is asked for with its ETag where the site gives one, and then not sent again if it did not change. None of the 16 pages followed on 23 December 2026 gave one.
 
-- Around a verified official sale or release, from two days before to two days after, Bandai's pages and the shops' pages of that edition are read up to three times as often, within the same limits. An unconfirmed date changes nothing.
+- Around a verified official sale or release, from two days before to two days after, Bandai's pages and the shops' pages of that edition are read as often as a good offer's. An unconfirmed date changes nothing.
+
+### Polling, events and what stops
+
+- **Shops and Bandai are polled.** None of them offers a public feed of changes, so nothing here learns of a change before it reads the page again. `latency_minutes` in `health.json` is the measured age of the readings.
+- **Events** are the owner's commands and buttons in Telegram, which arrive at the bot's Worker at once, and a finished research run, which starts a pass itself.
+- **A pass can't report that it did not come.** `health.json` says when the next is due, and the site and the Worker compare that with the clock. After 75 minutes the monitoring counts as stopped. The first pass after a gap records it as an incident.
+- **Nothing is lost between a pass and a message.** An event is written before it is sent and keeps its id, so a sender that was down finds what it missed and one that notes the ids it sent repeats nothing. If the machine stops before it publishes, the next pass finds the same changes again.
+- **One sender.** `alerts.telegram` in `data/agent.json` says who sends to Telegram: `github`, this job, or `worker`, the bot.
 
 ### The evidence vault
 

@@ -62,6 +62,7 @@ export const feed = {
   "item.opportunity_lost": ["No longer hot", "כבר לא חמה"],
   "item.daily_report": ["Daily report", "דוח יומי"],
   "item.record_changed": ["Changed detail", "פרט שהשתנה"],
+  "item.health": ["System health", "מצב המערכת"],
   "item.other": ["Update", "עדכון"],
 
   "live.off": ["No live monitoring is connected to this copy of the site.", "לא מחובר ניטור חי לעותק הזה של האתר."],

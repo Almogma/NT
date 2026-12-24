@@ -1,4 +1,4 @@
-import { fetchLive, pulse, type CloudChannel, type CloudHistory, type CloudOffer, type CloudProblem, type Ranked } from "./cloud";
+import { fetchLive, pulse, type CloudChannel, type CloudHealth, type CloudHistory, type CloudOffer, type CloudProblem, type Ranked } from "./cloud";
 import { offers, type Money, type OfferState, type Language } from "./data";
 import { game } from "./game";
 import { applyShipping } from "./shippinglive";
@@ -55,6 +55,7 @@ export const live = {
   history: [] as History[],
   channels: [] as CloudChannel[],
   problems: [] as CloudProblem[],
+  health: null as CloudHealth | null,
 };
 
 /** One sentence on whether the monitoring can be relied on right now. */
@@ -129,7 +130,7 @@ async function refreshCloud(): Promise<FeedItem[]> {
   const worker = pulse(pass);
   Object.assign(live, {
     connected: true, from: "cloud", worker, trusted: worker === "running", ranAt: pass.ran_at, everyMinutes: pass.every_minutes,
-    sources: pass.sources, channels: pass.channels, problems: pass.problems,
+    sources: pass.sources, channels: pass.channels, problems: pass.problems, health: pass.health ?? null,
     history: pass.history.map((h: CloudHistory): History => ({ ...h, points: h.points.map((p) => ({ at: p.at, state: p.state, price: money(p.price_minor, p.currency) })) })),
   });
   applyReadings(pass.offers);

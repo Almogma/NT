@@ -14,14 +14,17 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
+from ntintel.cards import Cards
 from ntintel.connectors import OPEN
 from ntintel.dataset import Dataset, Topic
 from ntintel.evidence import Vault
 from ntintel.freshness import Count, Freshness
+from ntintel.health import Health
 from ntintel.history import POLICIES, SHIPPING, Change, Changes, Importance, PriceChange, label
 from ntintel.items import Item, Text, days_left, money
 from ntintel.market import Market as MarketToday
 from ntintel.opportunities import HOT, Current, Opportunities, Opportunity
+from ntintel.outbox import Outbox
 from ntintel.sites import Sites
 from ntintel.trust import Trust
 
@@ -163,6 +166,9 @@ class Files:
     trust: Trust | None = None
     sites: Sites | None = None
     evidence: Vault | None = None
+    outbox: Outbox | None = None
+    health: Health | None = None
+    cards: Cards | None = None  # made anew by every pass
     market: MarketToday | None = None  # made anew by every pass
     report: Report | None = None  # only when this pass wrote one
     weekly: Weekly | None = None  # the same
@@ -185,6 +191,8 @@ class Files:
             trust=read("trust.json", Trust),
             sites=read("sites.json", Sites),
             evidence=Vault(directory),
+            outbox=read("outbox.json", Outbox),
+            health=read("health.json", Health),
         )
 
     def store(self) -> None:
@@ -198,6 +206,12 @@ class Files:
             run_log.write(self.directory / "trust.json", self.trust)
         if self.sites:
             run_log.write(self.directory / "sites.json", self.sites)
+        if self.outbox:
+            run_log.write(self.directory / "outbox.json", self.outbox)
+        if self.health:
+            run_log.write(self.directory / "health.json", self.health)
+        if self.cards:
+            run_log.write(self.directory / "cards.json", self.cards, indent=None)
         if self.market:
             run_log.write(self.directory / "market.json", self.market)
         if self.evidence:

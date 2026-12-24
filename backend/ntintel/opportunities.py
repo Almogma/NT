@@ -20,6 +20,7 @@ from ntintel.checkout import Purchase, checkout_of
 from ntintel.connectors import OPEN, ZERO_DECIMAL
 from ntintel.dataset import Dataset, Language, Money, Offer, Post, Supplier
 from ntintel.hot import (
+    SUPER_ONLY,
     Check,
     Comparable,
     Doubt,
@@ -32,6 +33,7 @@ from ntintel.hot import (
     Route,
     Said,
     TierChange,
+    boosts,
     classify,
     comparable,
     explain,
@@ -297,10 +299,18 @@ class Ranking:
         }
         for item in found:
             self._score(item, market, credible)
-        found.sort(key=lambda o: (TIERS.index(o.tier), _proof(o), -_firmness(o), o.id))
+        found.sort(
+            key=lambda o: (
+                TIERS.index(o.tier),
+                _proof(o),
+                -len(boosts(o, self.suppliers.get(o.supplier or ""))) if o.tier in HOT else 0,
+                -_firmness(o),
+                o.id,
+            )
+        )
         blocked = Counter(g for o in found if o.tier not in (*HOT, "expired") for g in o.gates)
-        if self.settings.thresholds.estimate_allows != "interesting":
-            del blocked["msrp_estimated"]  # it only keeps an offer from being super hot
+        for gate in SUPER_ONLY:  # They do not keep an offer from being hot.
+            del blocked[gate]
         return Opportunities(
             generated_at=self.now,
             counts={tier: sum(o.tier == tier for o in found) for tier in TIERS},
