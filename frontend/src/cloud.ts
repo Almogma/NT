@@ -92,6 +92,7 @@ export const ITEM_KINDS = [
   "opportunity_lost",
   "daily_report",
   "record_changed",
+  "health",
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 /** What the ranking knows about an offer, for the owner's rules. Missing where it was not asked, and in older copies. */

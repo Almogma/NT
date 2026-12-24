@@ -44,8 +44,8 @@ const GATE_OF: Record<GateId, CheckId | null> = {
   no_reviews: "reviews", few_reviews: "reviews", weak_reviews: "reviews", listing_unconfirmed: "listing", state_unknown: "availability", not_orderable: "availability",
   no_price: "price", no_msrp: "msrp", price_unmeasured: "attractive", not_attractive: "attractive", israel_no: "israel", israel_unconfirmed: "israel", israel_old_proof: "israel",
   supplier_high_risk: "risk", risk_unchecked: "risk", stale: "recent", not_recent: "recent",
-  // These two are about the offer as a whole.
-  preorders_broken: null, not_comparable: "price", low_coverage: null, msrp_estimated: null,
+  // These are about the offer as a whole.
+  preorders_broken: null, not_comparable: "price", low_coverage: null, msrp_estimated: null, small_unit: null, terms_unread: null,
 };
 
 /** Every part of the cost, and in plain words the parts nobody knows. */

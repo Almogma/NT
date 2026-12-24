@@ -55,7 +55,7 @@ export const VERIFY_GATES = [
   "state_unknown",
   "listing_unconfirmed",
 ] as const;
-/** These only keep it from being hot. The last one only from being super hot. */
+/** These only keep it from being hot. The last three only from being super hot. */
 export const CAP_GATES = [
   "identity_unverified",
   "no_reviews",
@@ -75,10 +75,12 @@ export const CAP_GATES = [
   "not_comparable",
   "low_coverage",
   "msrp_estimated",
+  "small_unit",
+  "terms_unread",
 ] as const;
 export type GateId = (typeof VERIFY_GATES)[number] | (typeof CAP_GATES)[number];
 
-/** The best first. "hot_forwarding" is as good as hot, but reachable only through a US warehouse. */
+/** The best first. "hot_forwarding" is as good as hot, but only through ShipMyCards, the owner's warehouse in the US. */
 export const TIERS = ["super_hot", "hot", "hot_forwarding", "interesting", "standard", "needs_verification", "expired"] as const;
 export type Tier = (typeof TIERS)[number];
 export const HOT_TIERS = ["super_hot", "hot", "hot_forwarding"] as const satisfies readonly Tier[];
@@ -529,7 +531,7 @@ export interface CheckCount {
   pending: number;
   /** Only a person can read these. */
   manual: number;
-  /** The site does not allow a program to read them. Missing in older files. */
+  /** Its site bars programs. Missing in an older file. */
   unauthorized?: number;
 }
 export interface FreshRecord {
@@ -665,6 +667,9 @@ export function total(factors: FactorScore[], weights: Record<FactorId, number>)
 
 // ---------- Settings: data/agent.json ----------
 
+export const INTERVALS = ["critical", "high", "preorder", "standard", "official"] as const;
+export type IntervalId = (typeof INTERVALS)[number];
+
 export const SOURCE_KINDS = [
   "supplier_site",
   "distributor",
@@ -700,7 +705,13 @@ export interface AgentSettings {
     min_coverage: number;
     stale_days: number;
   };
-  alerts: { cooldown_hours: number };
+  alerts: {
+    cooldown_hours: number;
+    /** Who sends to Telegram: the monitoring, or the bot's own Worker. */
+    telegram: "github" | "worker";
+  };
+  /** Targets, in minutes between two readings of a page. */
+  intervals: Record<IntervalId, number>;
   /** Hours until a record of each kind should be checked again. */
   freshness: Record<Topic, number>;
   countries: string[];
@@ -742,6 +753,7 @@ export function settingsProblems(settings: AgentSettings): string[] {
   check("thresholds.max_age_hours", whole(limits.max_age_hours, 1, 720));
   check("thresholds.stale_days", whole(limits.stale_days, 1, 60));
   check("alerts.cooldown_hours", whole(settings.alerts.cooldown_hours, 1, 720));
+  for (const id of INTERVALS) check(`intervals.${id}`, whole(settings.intervals[id], 5, 1440));
   for (const topic of TOPICS) {
     const hours = settings.freshness[topic];
     check(`freshness.${topic}`, Number.isInteger(hours) && hours >= 1 && hours <= 8760);

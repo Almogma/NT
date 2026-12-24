@@ -51,7 +51,7 @@ test("the best offer leads, and one through a US warehouse is never shown as dir
   const cards = page.locator(`${zone} .hot-grid .opportunity`);
   await expect(cards).toHaveCount(3);
   await expect(cards.first()).toContainText("Super Hot");
-  await expect(cards.last()).toContainText("Hot, US forwarding");
+  await expect(cards.last()).toContainText("Good through ShipMyCards");
   await expect(cards.last().locator(".signs")).toContainText("Via US");
   await expect(cards.last()).not.toContainText("Ships directly to Israel");
   await cards.first().getByRole("link", { name: "Full details" }).click();
