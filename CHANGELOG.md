@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A price in Mexican pesos, New Taiwan dollars or Scandinavian crowns names its currency, so "$4,500" is not read as US dollars
 - The site can hold more than one card game, with a button in the top bar that switches between them. One Piece is the second: its sets and official prices, pre-orders, release dates and news, each with its source. Naruto's addresses, stored data and backups stay as they were ([how](GAMES.md))
 - One Piece: 132 listings of 19 stores, each page read again on its own, and the allocation and refund rules of 22 stores
 - The platform is called TCG MA. In Hebrew a case is "קייס"

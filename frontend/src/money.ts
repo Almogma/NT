@@ -78,10 +78,10 @@ export function formatMoney(amount: number, currency: string): string {
   );
 }
 
-/** Several dollars share a sign, so name the currency wherever it could be misread. */
+/** Dollars, pesos and crowns share their signs, so name the currency wherever it could be misread. */
 export function formatPrice({ amount, currency }: Money): string {
-  const ambiguous = ["CAD", "AUD", "SGD", "HKD", "USD"].includes(currency);
-  return ambiguous ? isolate(`${formatMoney(amount, currency)} ${currency}`) : formatMoney(amount, currency);
+  const price = formatMoney(amount, currency);
+  return /\$|kr/.test(price) || currency === "CNY" ? isolate(`${price} ${currency}`) : price;
 }
 
 /** Converted amounts are estimates, so they are shown without cents. */
