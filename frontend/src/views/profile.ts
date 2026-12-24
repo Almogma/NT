@@ -1,5 +1,5 @@
 /** One store in ten parts, each with its own address. The head with the three destinations stays above all of them. */
-import { leadCard, leadTable, place, reviewLine } from "../cards";
+import { leadCard, leadTable, place } from "../cards";
 import { monogram } from "../art";
 import { collectionsOf } from "../collections";
 import { recordOf } from "../credibility";
@@ -74,6 +74,7 @@ function contact(s: Supplier): Html {
 
 const PARTS: Record<Tab, (s: Supplier) => Html> = {
   overview: (s) => html`
+    ${relation(s)}
     ${s.risks.length > 0 && section(t("supplier.risks"), html`<ul class="claims risks">${s.risks.map((r) => html`<li>${own(r)} ${sourceLink(r)}</li>`)}</ul>`)}
     <div class="split even"><div>
       ${section(t("loc.business"), locations(s))}
@@ -82,6 +83,7 @@ const PARTS: Record<Tab, (s: Supplier) => Html> = {
     </div><div>
       ${credibilitySummary(s)}
       ${section(t("versus.goods"), html`<dl class="facts big">
+        <div><dt>${t("csv.status")}</dt><dd>${supplierStatus(s.status)}</dd></div>
         <div><dt>${t("supplier.paypal")}</dt><dd>${yesNo(takesPaypal(s))}</dd></div>
         <div><dt>${t("supplier.wholesale")}</dt><dd>${yesNo(s.wholesale)}</dd></div>
         <div><dt>${t("supplier.cases")}</dt><dd>${yesNo(s.sells_cases)}</dd></div>
@@ -146,8 +148,8 @@ export function profile(s: Supplier, params: URLSearchParams): Html {
       ${blocked.has(s.id) && html`<p class="notice">${icon("cross")}<span>${t("block.on")}</span></p>`}
       <div class="profile-head">
         <div class="store-top">${monogram(s.name)}<div><h1 tabindex="-1">${s.name}</h1><p class="muted">${flag(s.country)} ${place(s)}, ${kindName(s.kind)}</p>
-          <p class="tags">${supplierStatus(s.status)}${s.verified_at && html`<span class="muted">${t("date.checked", { when: formatStamp(s.verified_at) })}</span>`}</p></div></div>
-        <div class="profile-grid"><div>${reliability(f)}${reviewLine(s)}${goods(f)}${lowPrice(f)}</div><div>${destinationRows(f)}${routeBox(f, "all")}</div></div>
+          <p class="tags">${s.status !== "needs_verification" && supplierStatus(s.status)}${s.verified_at && html`<span class="muted">${t("date.checked", { when: formatStamp(s.verified_at) })}</span>`}</p></div></div>
+        <div class="profile-grid"><div>${reliability(f)}${goods(f)}${lowPrice(f)}</div><div>${destinationRows(f)}${routeBox(f, "all")}</div></div>
         <div class="actions">
           ${s.website ? outside(s.website, html`${icon("link")}${t("supplier.visit")}`, "button primary") : html`<span class="muted">${t("supplier.website")}: ${t("supplier.website.none")}</span>`}
           ${shop && outside(shop.url, html`${icon("box")}${t("site.products")}`, "button")}

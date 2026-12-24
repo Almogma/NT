@@ -85,7 +85,8 @@ function shell(): void {
   });
   const main = document.querySelector<HTMLElement>("#main")!;
   main.addEventListener("input", (event) => {
-    const { form } = event.target as HTMLInputElement;
+    // A field may stand outside its form, and a chip that is taken off speaks for the form itself.
+    const form = event.target instanceof HTMLFormElement ? event.target : (event.target as HTMLInputElement).form;
     if (form?.matches("[data-filters]")) void applyFilters(form);
   });
   main.addEventListener("submit", (event) => event.preventDefault());

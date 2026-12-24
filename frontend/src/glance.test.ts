@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { suppliers, type Supplier } from "./data";
 import { delivers, deliveryClaims } from "./stores";
-import { filterSuppliers } from "./explorer";
+import { factsOf, filterSuppliers, reaches } from "./explorer";
 import { deliveryNote, proof, scoreProof } from "./views/glance";
 
 const shop = suppliers.find((s) => s.shipping.status === "confirmed")!;
@@ -37,9 +37,9 @@ test("the three answers of a filter share out all the stores", () => {
 });
 
 test("sorting by a destination puts yes first and no last", () => {
-  const order = ["yes", "unknown", "no"];
+  const order = ["1", "unknown", "no"];
   for (const to of ["israel", "usa"] as const) {
-    const places = only(`sort=${to}`).map((s) => order.indexOf(delivers(s, to)));
+    const places = only(`sort=${to}`).map((s) => order.indexOf(reaches(factsOf(s), to)));
     expect(places).toEqual(places.toSorted((a, b) => a - b));
   }
 });

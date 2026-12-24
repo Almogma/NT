@@ -68,11 +68,12 @@ export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null, 
           <div><dt>${t("supplier.wholesale")}</dt><dd>${yesNo(s.wholesale)}</dd></div>
           <div><dt>${t("supplier.cases")}</dt><dd>${yesNo(s.sells_cases)}</dd></div>
         </dl>
+        ${f.landed !== null && f.left.length > 0 && html`<p class="fine">${t("fact.landed.more", { parts: list(f.left.map((m) => t(`cost.${m}`))) })}</p>`}
         ${s.risks.slice(1).map((r) => html`<p class="warn">${icon("question")}<span>${own(r)}</span></p>`)}
       </details>
       ${proofBox(s)}
       <div class="card-foot">
-        <a class="button small primary" href="#/suppliers?id=${s.id}">${t("card.view")}</a>
+        <a class="button small primary" href="#/suppliers?id=${s.id}">${t("fact.details")}<span class="sr">, ${s.name}</span></a>
         ${s.website && outside(s.website, html`${icon("link")}${t("supplier.visit")}`, "button small")}
         ${f.leads.length > 0 && html`<a class="button small icon-only" href="#/suppliers?id=${s.id}&tab=products" aria-label="${t("fact.products")}, ${s.name}" title="${t("fact.products")}">${icon("cards")}</a>`}
         ${extra}

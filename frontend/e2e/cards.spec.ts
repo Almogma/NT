@@ -29,8 +29,7 @@ test("filters in use are chips that come off one at a time or together", async (
   expect(await page.locator("#main .supplier").count()).toBeGreaterThanOrEqual(both);
   await page.getByRole("button", { name: "Clear all" }).click();
   await expect(chips).toHaveCount(0);
-  await openFilters(page);
-  await expect(page.locator("#main [name=country]")).toHaveValue("");
+  await expect(page.locator("#main [name=country]:checked")).toHaveCount(0);
 });
 
 test("the menu folds to icons that keep their names", async ({ page, isMobile }) => {

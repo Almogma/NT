@@ -73,7 +73,7 @@ function facets(params: URLSearchParams, shown: number): Html {
     const counts = tally(params, key, all.map(([v]) => v));
     const on = chosen.get(key) ?? [];
     const entries = all.map(([value, text]) => html`<label class="facet ${!counts.get(value) && "facet-none"}"><input type="checkbox" name="${key}" value="${value}" ${on.includes(value) && "checked"} /><span>${text}</span><small>${formatNumber(counts.get(value)!)}</small></label>`);
-    return html`<fieldset>${title && html`<legend>${title}</legend>`}${entries.slice(0, some)}${entries.length > some && html`<details class="facet-more" data-group="${key}" ${(unfolded.has(key) || all.slice(some).some(([v]) => on.includes(v))) && "open"}><summary>${t("feed.more")}</summary>${entries.slice(some)}</details>`}</fieldset>`;
+    return html`<fieldset>${title && html`<legend>${title}</legend>`}${entries.slice(0, some)}${entries.length > some && html`<details class="facet-more" data-group="${key}" ${(unfolded.has(key) || all.slice(some).some(([v]) => on.includes(v))) && "open"}><summary>${t("facet.countries")}</summary>${entries.slice(some)}</details>`}</fieldset>`;
   };
   const group = (key: "shipping" | "origin" | "supplier" | "products" | "prices" | "pay" | "mine", body: Html) =>
     html`<details class="facet-group" data-group="${key}" ${unfolded.has(key) && "open"}><summary>${t(`facet.${key}`)}</summary><div>${body}</div></details>`;
@@ -206,7 +206,7 @@ export const suppliersView: View = {
       ${destinations(params)}
       <div class="explorer">
         ${facets(params, shown.length)}
-        <div class="found">
+        <div class="explorer-main">
           <div class="find-bar">
             <label class="grow"><span class="sr">${t("filter.search")}</span>${icon("search")}<input form="explorer" type="search" name="q" value="${params.get("q")}" placeholder="${t("facet.search")}" /></label>
             <button type="button" class="filters-fold" data-panel="open" aria-expanded="${String(panel.open)}">${icon("filter")}<span>${t("do.filters")}</span>${answers(params).size > 0 && html`<b class="tab-count">${answers(params).size}</b>`}</button>

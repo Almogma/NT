@@ -9,6 +9,7 @@ import { icon, type Icon } from "../icons";
 import { countryName, flag } from "../labels";
 import { openSheet } from "../sheet";
 import { sourceLink } from "../view";
+import { deliveryNote } from "./glance";
 
 /** The three that every card answers. The Arizona address is asked about inside the last one. */
 export const ON_CARD = ["israel", "usa", "shipmycards"] as const satisfies Place[];
@@ -25,9 +26,11 @@ export const placeSign = (place: Place): Html | null => (place === "shipmycards"
 export const statusText = (a: PlaceAnswer): string => t(a.fromUsa && accepts(a) ? "reach.usa" : a.fromUsa && a.status === "unsupported" ? "reach.usa.no" : `reach.${a.status}`);
 export const statusPill = (a: PlaceAnswer): Html => html`<span class="pill pill-${TONE[a.status]}">${icon(SIGN[a.status])}${statusText(a)}</span>`;
 
+/** An unknown answer says what little is known, such as that the store ships abroad without naming Israel. */
+const hint = (s: Supplier, place: Place, a: PlaceAnswer): string | null => (a.status === "unknown" && (place === "israel" || place === "usa") ? deliveryNote(s, place) : null);
 const row = (s: Supplier, place: Place, a: PlaceAnswer): Html => html`<li><button type="button" class="dest" data-dest="${s.id}:${place}" aria-label="${t("reach.open", { place: t(`place.${place}`), status: statusText(a), name: s.name })}">
   <span class="dest-place">${placeSign(place)}${t(`place.${place}`)}</span>${statusPill(a)}
-  <small>${a.checkedAt ? t("reach.checked", { when: formatDate(a.checkedAt.slice(0, 10)) }) : t("reach.never")}</small></button></li>`;
+  <small>${hint(s, place, a) ?? (a.checkedAt ? t("reach.checked", { when: formatDate(a.checkedAt.slice(0, 10)) }) : t("reach.never"))}</small></button></li>`;
 export const destinationRows = (f: Facts): Html => html`<ul class="dests" aria-label="${t("reach.title")}">${ON_CARD.map((place) => row(f.s, place, f.to[place]))}</ul>`;
 
 const claims = (all: Claim[]): Html => html`<ul class="claims">${all.map((c) => html`<li>${own(c)}${c.quote && html`<blockquote dir="auto">${c.quote}</blockquote>`} ${sourceLink(c)}</li>`)}</ul>`;

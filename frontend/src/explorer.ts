@@ -7,6 +7,7 @@ import { credibilityOf, recordOf, RULES, type Assessment } from "./credibility";
 import { offers, productById, suppliers, type Supplier } from "./data";
 import { accepts, destinationsOf, type Place, type PlaceAnswer } from "./destinations";
 import { passesChecked } from "./freshness";
+import type { Part } from "./landed";
 import { kindName, countryWords } from "./labels";
 import { messages } from "./messages";
 import { deals } from "./mine";
@@ -38,6 +39,8 @@ export interface Facts {
   premium: number | null;
   /** In shekels, for one of `low`. It leaves out what is not known. */
   landed: number | null;
+  /** What the estimate leaves out. */
+  left: Part[];
   origins: string[];
   checked: string | null;
 }
@@ -53,10 +56,11 @@ function gather(s: Supplier): Facts {
   const open = leads.filter((l) => isOpen(l.offer));
   const low = open.find((l) => l.offer.price) ?? leads.find((l) => l.offer.price) ?? null;
   const measured = low && offerPremium(low.offer);
+  const cost = low?.offer.price ? landedUnit(low.offer.price) : null;
   return {
     s, leads, open, low, to: destinationsOf(s), trust: credibilityOf(s.id), reviews: reviewsOf(s.id),
     premium: measured ? (known(measured) ? measured.percent : (estimateOf(measured)?.percent ?? null)) : null,
-    landed: low?.offer.price ? (landedUnit(low.offer.price)?.total ?? null) : null,
+    landed: cost?.total ?? null, left: cost?.missing ?? [],
     origins: [...new Set((s.shipping.origins ?? []).map((o) => o.country))], checked: storeChecked(s),
   };
 }
@@ -108,7 +112,8 @@ const MINE: Record<string, (f: Facts) => boolean> = {
   bought: (f) => deals.some((d) => d.supplier === f.s.id && (d.stage === "delivered" || d.payments.length > 0)),
   blocked: (f) => blocked.has(f.s.id),
 };
-export const isNew = (s: Supplier, now = Date.now()): boolean => s.discovered_at !== null && now - Date.parse(s.discovered_at) < 7 * 86_400_000;
+/** Found within the last day. */
+export const isNew = (s: Supplier, now = Date.now()): boolean => s.discovered_at !== null && now - Date.parse(s.discovered_at) < 86_400_000;
 
 export const PRICE_CHOICES = ["below", "25", "50", "100"] as const;
 /** Each asks one question of one store. Several answers to one question widen the list, another question narrows it. */
