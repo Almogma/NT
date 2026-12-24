@@ -294,7 +294,9 @@ def _by_name(data: Dataset, rules: dict, text: _Text, code: str | None, held, re
     if kind is None and any(text.find(rules["levels"][name]) for name in ("box", "case")):
         kind = "booster_pack"  # what shops mean by a plain "Naruto card game box"
     bases = [*dict.fromkeys(_base(p) for p in data.products if p.kind == kind)]
-    match = [b for b, source in rules["names"] if b in bases and text.find(source)]
+    named_sets = [b for b, source in rules["names"] if text.find(source)]
+    # A set's blisters go by the set's name, with the kind added: op-18-blister.
+    match = [b for n in named_sets for b in (n, f"{n}-{kind}") if b in bases]
     if len(match) > 1:  # the hero's name is also the name of the game
         match = [b for b in match if b != rules["game_name"]]
     if len(match) > 1:

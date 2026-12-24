@@ -341,6 +341,20 @@
       "unit": "blister",
       "comparable": false,
       "country": "FR"
+    },
+    {
+      "title": "One Piece The Dominance of God Sleeved Booster 144-Pack Case",
+      "country": "US",
+      "product": "op-18-blister-en",
+      "unit": "blister_case",
+      "comparable": true
+    },
+    {
+      "title": "One Piece The Dominance of God Sleeved Booster Pack",
+      "country": "US",
+      "product": "op-18-blister-en",
+      "unit": "blister",
+      "comparable": true
     }
   ]
 }

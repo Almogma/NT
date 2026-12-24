@@ -3234,5 +3234,59 @@
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": true
+  },
+  {
+    "id": "shop-steel-city-collectibles-op-17-blister-case-en",
+    "name": "Steel City Collectibles, OP-17 case of sleeved boosters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-144-pack-case",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "steel-city-collectibles",
+      "product": "op-17-blister-en",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://www.steelcitycollectibles.com/terms-conditions",
+    "terms_checked_at": "2026-12-19T09:51:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-steel-city-collectibles-op-17-blister-en",
+    "name": "Steel City Collectibles, OP-17 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-pack",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "steel-city-collectibles",
+      "product": "op-17-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://www.steelcitycollectibles.com/terms-conditions",
+    "terms_checked_at": "2026-12-19T09:51:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-steel-city-collectibles-eb-03-blister-en",
+    "name": "Steel City Collectibles, EB-03 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "steel-city-collectibles",
+      "product": "eb-03-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://www.steelcitycollectibles.com/terms-conditions",
+    "terms_checked_at": "2026-12-19T09:51:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
   }
 ]

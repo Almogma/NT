@@ -235,7 +235,8 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
     const sure = kind !== null && OWN_NAME.includes(kind);
     if (kind === null && (text.find(rules.levels.box) || text.find(rules.levels.case))) kind = "booster_pack"; // what shops mean by a plain "Naruto card game box"
     const bases = [...new Set(catalogue.filter((p) => p.kind === kind).map(base))];
-    let match = (rules.names as [string, string][]).filter(([id, source]) => bases.includes(id) && text.find(source)).map(([id]) => id);
+    // A set's blisters go by the set's name, with the kind added: op-18-blister.
+    let match = (rules.names as [string, string][]).filter(([, source]) => text.find(source)).flatMap(([id]) => [id, `${id}-${kind}`]).filter((id) => bases.includes(id));
     if (match.length > 1) match = match.filter((id) => id !== rules.game_name); // the hero's name is also the name of the game
     if (match.length > 1) {
       warn("several_products", match.map((id) => id.toUpperCase()).join(", "));
