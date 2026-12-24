@@ -75,6 +75,7 @@ export const words = {
   "ship.unknown": ["not confirmed", "לא אומת"],
   "none": ["none", "אין"],
   "example": ["Example only. The shop and the numbers are made up.", "דוגמה בלבד. החנות והמספרים מומצאים."],
+  "test": ["Test message. This is how news arrives, with no press.", "הודעת בדיקה. כך מגיע חידוש, בלי שום לחיצה."],
   "many": ["{n} updates", "{n} עדכונים"],
 
   "warn.unscored": ["This seller has no credibility score. Do not pay in advance.", "למוכר הזה אין ציון אמינות. לא לשלם מראש."],
