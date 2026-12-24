@@ -4,7 +4,7 @@ import { formatDate } from "../dates";
 import { accepts, type Place, type PlaceAnswer, type PlaceStatus } from "../destinations";
 import { factsOf, type Choice, type Facts } from "../explorer";
 import { html, type Html } from "../html";
-import { own, t } from "../i18n";
+import { own, t, tr } from "../i18n";
 import { icon, type Icon } from "../icons";
 import { countryName, flag } from "../labels";
 import { openSheet } from "../sheet";
@@ -72,7 +72,7 @@ export function routeOf(f: Facts, choice: Choice): Route {
 export function originLine(s: Supplier): Html {
   const origins = s.shipping.origins ?? [];
   return origins.length
-    ? html`${origins.map((o) => html`<span class="nowrap">${flag(o.country)} ${[o.city, countryName(o.country)].filter(Boolean).join(", ")}${o.scope && html` <small class="muted">(${o.scope})</small>`}</span> `)}`
+    ? html`${origins.map((o) => html`<span class="nowrap">${flag(o.country)} ${[o.city, countryName(o.country)].filter(Boolean).join(", ")}${o.scope && html` <small class="muted">(${tr(o.scope)})</small>`}</span> `)}`
     : html`<span class="muted">${t("loc.origin.unknown")}</span>`;
 }
 export function routeBox(f: Facts, choice: Choice): Html {

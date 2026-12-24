@@ -13,6 +13,7 @@ test("every sentence in the data has a Hebrew version", () => {
     ...offers.map((o) => o.note),
     ...monitoring.flatMap((m) => [m.limits, m.needs_from_you]),
     ...watch.map((w) => w.terms_note),
+    ...suppliers.flatMap((s) => (s.shipping.origins ?? []).map((o) => o.scope)),
   ])).toEqual([]);
   expect(missing(monitoring.map((m) => m.method)).filter((text) => !isName(text!))).toEqual([]);
 });
