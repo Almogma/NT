@@ -51,5 +51,9 @@
   {"host": "coolam.co.il", "reason": "Leads to queenscards.com, whose terms bar collecting data with software."},
   {"host": "pokecards.co.il", "reason": "Its terms bar scraping and automatic collection of content and prices."},
   {"host": "animanga-israel.com", "reason": "Its terms bar collecting data with software."},
-  {"host": "gamenerdz.com", "reason": "Its terms bar robots and any collection of listings or prices."}
+  {"host": "gamenerdz.com", "reason": "Its terms bar robots and any collection of listings or prices."},
+  {"host": "cartamagica.com", "reason": "Its robots.txt refuses our reader."},
+  {"host": "nakamastcg.com", "reason": "Its robots.txt refuses our reader."},
+  {"host": "themanalounge.com", "reason": "Its robots.txt refuses our reader."},
+  {"host": "firestormcards.co.uk", "reason": "Its robots.txt refuses our reader."}
 ]
