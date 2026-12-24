@@ -9,6 +9,7 @@ export const alerts = {
   "alerts.rule.edit": ["Edit {name}", "עריכת {name}"],
   "alerts.rule.name": ["Name", "שם"],
   "alerts.rule.name.default": ["Good prices at credible stores", "מחירים טובים בחנויות אמינות"],
+  "alerts.rule.name.official": ["Official news from Bandai", "חדשות רשמיות של Bandai"],
   "alerts.rule.kinds": ["Tell me about", "להודיע לי על"],
   "alerts.rule.kinds.all": ["Everything", "הכול"],
   "alerts.rule.none": ["Nothing chosen means no limit.", "אם לא נבחר דבר, אין הגבלה."],
