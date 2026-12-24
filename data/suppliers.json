@@ -23431,5 +23431,199 @@
     "terms": [],
     "discovered_at": "2026-12-23T14:33:00Z",
     "verified_at": "2026-12-23T14:33:00Z"
+  },
+  {
+    "id": "tcgpro-inc-japan",
+    "name": "TCGPRO Japan (トレカプロ)",
+    "country": "JP",
+    "region": null,
+    "kind": "wholesaler",
+    "website": "https://shop.tcgprojapan.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": true,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "abroad@tcgpro.co.jp",
+        "source": {
+          "url": "https://shop.tcgprojapan.com/legal",
+          "checked_at": "2026-12-24T13:26:50Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+81-3-6822-4909",
+        "source": {
+          "url": "https://shop.tcgprojapan.com/legal",
+          "checked_at": "2026-12-24T13:26:50Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://tcgpro.co.jp/company/",
+        "checked_at": "2026-12-24T10:52:00Z",
+        "kind": "retailer_page",
+        "text": "Run by TCGPRO Inc. (トレカプロ株式会社), corporate number 2010401198629, founded in May 2026. Its company page lists TCGPRO JAPAN as its overseas wholesale service.",
+        "text_he": "מופעלת על ידי TCGPRO Inc. (トレカプロ株式会社), מספר תאגיד 2010401198629, שהוקמה במאי 2026. בעמוד החברה מופיע TCGPRO JAPAN כשירות הסיטונאות שלה לחו\"ל.",
+        "quote": null
+      },
+      {
+        "url": "https://tcgpro.co.jp/wholesale/",
+        "checked_at": "2026-12-23T21:47:00Z",
+        "kind": "retailer_page",
+        "text": "The company page for overseas buyers links to this shop.",
+        "text_he": "עמוד החברה לקונים מחו\"ל מקשר לחנות הזאת.",
+        "quote": null
+      },
+      {
+        "url": "https://shop.tcgprojapan.com/",
+        "checked_at": "2026-12-24T13:26:30Z",
+        "kind": "retailer_page",
+        "text": "Lists 66 One Piece items, among them an OP-18 box at JPY 7,060. No Naruto was seen.",
+        "text_he": "מציגה 66 מוצרי One Piece, ביניהם קופסת OP-18 ב-7,060 ין. לא נראה שם נארוטו.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Tokyo",
+    "premises": [
+      {
+        "url": "https://shop.tcgprojapan.com/legal",
+        "checked_at": "2026-12-24T13:26:50Z",
+        "kind": "retailer_page",
+        "text": "Its legal notice gives an office in Mita, Minato, Tokyo.",
+        "text_he": "בעמוד המשפטי מופיע משרד במיטה, מינאטו, טוקיו.",
+        "quote": null,
+        "use": "office",
+        "country": "JP",
+        "city": "Tokyo"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://shop.tcgprojapan.com/"
+      },
+      {
+        "kind": "wholesale",
+        "url": "https://tcgpro.co.jp/wholesale/"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://shop.tcgprojapan.com/legal"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://tcgpro.co.jp/wholesale/",
+          "checked_at": "2026-12-23T21:47:00Z",
+          "kind": "retailer_page",
+          "text": "Says it ships to more than 110 countries. Israel is not named.",
+          "text_he": "כותבת שהיא שולחת ליותר מ-110 מדינות. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://shop.tcgprojapan.com/legal",
+        "checked_at": "2026-12-24T13:26:50Z",
+        "kind": "retailer_page",
+        "text": "Shown in the cart. The buyer pays import taxes and fees.",
+        "text_he": "מוצג בעגלה. הקונה משלם את מיסי הייבוא והעמלות.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://shop.tcgprojapan.com/legal",
+        "checked_at": "2026-12-24T13:26:50Z",
+        "kind": "retailer_page",
+        "text": "Sent within 48 hours of confirmed payment, longer over weekends and holidays.",
+        "text_he": "נשלח תוך 48 שעות מאישור התשלום, ויותר בסופי שבוע ובחגים.",
+        "quote": null
+      },
+      "minimum_order": {
+        "url": "https://shop.tcgprojapan.com/",
+        "checked_at": "2026-12-24T13:26:30Z",
+        "kind": "retailer_page",
+        "text": "5 boxes.",
+        "text_he": "5 קופסאות.",
+        "quote": null
+      },
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://shop.tcgprojapan.com/legal",
+            "checked_at": "2026-12-24T13:26:50Z",
+            "kind": "retailer_page",
+            "text": "The legal notice says US orders include the import duty.",
+            "text_he": "בעמוד המשפטי כתוב שבהזמנות לארה\"ב מכס הייבוא כלול.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://shop.tcgprojapan.com/legal",
+          "checked_at": "2026-12-24T13:26:50Z",
+          "kind": "retailer_page",
+          "text": "Takes PayPal on the site. Prices include the fee.",
+          "text_he": "אפשר לשלם באתר ב-PayPal. המחירים כוללים את העמלה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://shop.tcgprojapan.com/legal",
+          "checked_at": "2026-12-24T13:26:50Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer through Wise.",
+          "text_he": "העברה בנקאית דרך Wise.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://shop.tcgprojapan.com/",
+        "checked_at": "2026-12-24T13:26:30Z",
+        "kind": "retailer_page",
+        "text": "Orders start at 5 boxes and allow up to 50 of one item.",
+        "text_he": "הזמנה מתחילה ב-5 קופסאות, ועד 50 ממוצר אחד.",
+        "quote": null,
+        "topic": "minimum_quantity"
+      },
+      {
+        "url": "https://shop.tcgprojapan.com/legal",
+        "checked_at": "2026-12-24T13:26:50Z",
+        "kind": "retailer_page",
+        "text": "No cancellation after payment, except for faulty, wrong, damaged or lost goods.",
+        "text_he": "אין ביטול אחרי תשלום, חוץ ממוצר פגום, שגוי, שניזוק או שאבד.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-24T13:26:50Z",
+    "verified_at": "2026-12-24T13:26:50Z"
   }
 ]
