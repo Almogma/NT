@@ -1,5 +1,5 @@
 export const market = {
-  "hunter.lead": ["Every Naruto listing found so far. Open orders first, and the cheapest box on top.", "כל מודעות נארוטו שנמצאו עד כה. קודם הזמנות פתוחות, והקופסה הזולה למעלה."],
+  "hunter.lead": ["Every {game} listing found so far. Open orders first, and the cheapest box on top.", "כל מודעות {game} שנמצאו עד כה. קודם הזמנות פתוחות, והקופסה הזולה למעלה."],
   "hunter.tabs": ["Listing status", "מצב המודעות"],
   "hunter.tab.open": ["Open now", "פתוח עכשיו"],
   "hunter.tab.list": ["Waiting lists", "רשימות המתנה"],
@@ -85,7 +85,7 @@ export const market = {
   "map.stores.other": ["{n} stores", "{n} חנויות"],
   "map.table": ["Country by country", "מדינה מול מדינה"],
   "map.col.stores": ["Stores", "חנויות"],
-  "map.col.naruto": ["List Naruto", "מציגות נארוטו"],
+  "map.col.naruto": ["List {game}", "מציגות {game}"],
   "map.col.israel": ["Reach Israel", "מגיעות לישראל"],
   "map.col.open": ["Open orders", "הזמנות פתוחות"],
   "map.unplaced": ["Not on the map, because their country is not confirmed: {names}.", "לא על המפה, כי המדינה שלהן לא אומתה: {names}."],

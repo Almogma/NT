@@ -1,5 +1,6 @@
 /** Everything personal: what you follow, your purchases and your alert rules. Kept in this browser only. */
 import { joined, type Collection } from "./collections";
+import { mainProduct } from "./data";
 import { bookmarks, load, save, toggleBookmark } from "./store";
 
 export type Followed = "product" | "supplier" | "country" | "channel" | "opportunity";
@@ -64,7 +65,7 @@ export const deals = load<Deal[]>("deals", []).map((d): Deal => ({ ...d, payment
 export function newDeal(over: Partial<Deal> = {}): Deal {
   const now = new Date().toISOString();
   return {
-    id: crypto.randomUUID(), supplier: null, supplierName: "", contact: "", product: "nt-01-en", unit: "booster_box",
+    id: crypto.randomUUID(), supplier: null, supplierName: "", contact: "", product: mainProduct, unit: "booster_box",
     quantity: null, allocated: null, unitPrice: null, currency: "EUR", deposit: null, paid: null, refunded: null, payments: [],
     carrier: "", tracking: "", arrivesOn: "", followUpOn: "", stage: "discovered", log: [], createdAt: now, updatedAt: now, ...over,
   };
@@ -100,12 +101,13 @@ export function balance(deal: Deal): Balance {
 
 const PREFIX = "nt.";
 /** Exchange rates are public and reload by themselves, so a backup leaves them out. The push key belongs to one device. */
-const NOT_BACKED_UP = ["nt.rates", "nt.snapshot", "nt.webPushLine"];
+const NOT_BACKED_UP = /^nt\.([a-z-]+\.)?(rates|snapshot|webPushLine)$/;
 
+/** One file for every game, whichever of them it is saved from. */
 export function backup(): string {
   const data: Record<string, unknown> = {};
   for (const key of Object.keys(localStorage)) {
-    if (key.startsWith(PREFIX) && !NOT_BACKED_UP.includes(key)) data[key.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(key)!);
+    if (key.startsWith(PREFIX) && !NOT_BACKED_UP.test(key)) data[key.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(key)!);
   }
   return JSON.stringify({ app: "nt-command-center", version: 1, exported_at: new Date().toISOString(), data }, null, 2);
 }
@@ -114,7 +116,8 @@ export function backup(): string {
 export function restore(text: string): void {
   const file = JSON.parse(text) as { app?: string; data?: Record<string, unknown> };
   if (file.app !== "nt-command-center" || typeof file.data !== "object" || file.data === null) throw new Error("Not a backup file");
-  for (const [key, value] of Object.entries(file.data)) save(key, key === "collections" ? joined(load<Collection[]>(key, []), value as Collection[]) : value);
+  // The names in the file already say which game a record belongs to.
+  for (const [key, value] of Object.entries(file.data)) localStorage.setItem(PREFIX + key, JSON.stringify(key === "collections" ? joined(load<Collection[]>(key, []), value as Collection[]) : value));
 }
 
 /** What a store gave you of what you asked for, in the orders it has answered. Null without any. */

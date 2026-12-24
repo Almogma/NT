@@ -39,7 +39,6 @@ from ntintel.connectors import (
 )
 from ntintel.credibility import RULES, credibility, open_risks
 from ntintel.dataset import (
-    DATA_DIR,
     Dataset,
     Event,
     Offer,
@@ -51,6 +50,7 @@ from ntintel.dataset import (
     read_dataset,
 )
 from ntintel.fetch import Fetcher, FetchError, Unchanged
+from ntintel.games import data_file
 from ntintel.history import Facts
 from ntintel.identity import identify
 from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
@@ -1046,7 +1046,7 @@ def _from_event(event: Event) -> Dated:
 @cache
 def _hebrew() -> dict[str, str]:
     """The site's translations of the dataset's own English."""
-    return json.loads((DATA_DIR / "he.json").read_text(encoding="utf-8"))
+    return json.loads(data_file("he").read_text(encoding="utf-8"))
 
 
 def _same_site(website, url) -> bool:

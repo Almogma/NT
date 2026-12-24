@@ -9,6 +9,8 @@ from urllib.parse import urljoin, urlsplit
 
 from selectolax.parser import HTMLParser
 
+from ntintel.games import GAME
+
 AVAILABILITY = {
     "preorder": "preorder",
     "presale": "preorder",
@@ -159,12 +161,11 @@ def read_lines(html: str) -> list[str]:
 PRODUCT_PATH = re.compile(r"/products/[^/]+$|/(?![a-z]{2}/)[^/]+/\d+-[^/]+$")
 CODE = re.compile(r"(?<![A-Z0-9])([A-Z]{2,3})[- ]?(\d{2})(?![0-9])", re.IGNORECASE)
 BRACKETED_CODE = re.compile(r"[\[【]([A-Z]{1,4})-?(\d{2})[\]】]")
-CODE_PREFIXES = {"NT", "ST", "DP", "EB", "PB", "PRB"}
 OTHER_GAMES = re.compile(r"kayou|mythos|boruto-card-game")
 
 
 def read_product_links(html: str, base_url: str) -> dict[str, str]:
-    """Bandai Naruto products a shop's category page links to: address by product slug."""
+    """Products of the game that a shop's category page links to: address by product slug."""
     links: dict[str, str] = {}
     products = 0
     for node in HTMLParser(html).css("a[href]"):
@@ -175,7 +176,7 @@ def read_product_links(html: str, base_url: str) -> dict[str, str]:
             continue
         products += 1
         slug = parts.path.rsplit("/", 1)[-1].removesuffix(".html").lower()
-        if "naruto" not in slug or OTHER_GAMES.search(slug):
+        if GAME.shop_word not in slug or OTHER_GAMES.search(slug):
             continue
         if re.search(r"card-game|tcg", slug) or read_codes(slug.replace("-", " ")):
             links.setdefault(slug, f"https://{parts.hostname}{parts.path}")
@@ -193,7 +194,7 @@ def read_codes(text: str, official: bool = False) -> list[str]:
     found = (
         f"{prefix.upper()}-{number}"
         for prefix, number in CODE.findall(text)
-        if prefix.upper() in CODE_PREFIXES
+        if prefix.upper() in GAME.codes
     )
     bracketed = (f"{prefix}-{number}" for prefix, number in BRACKETED_CODE.findall(text))
     return list(dict.fromkeys([*found, *(bracketed if official else ())]))

@@ -1,5 +1,5 @@
 export const explorer = {
-  "explore.lead": ["Who sells Naruto, where they really ship from, and whether a parcel can reach you.", "מי מוכר נארוטו, מאיפה באמת שולחים, והאם חבילה יכולה להגיע אליך."],
+  "explore.lead": ["Who sells {game}, where they really ship from, and whether a parcel can reach you.", "מי מוכר {game}, מאיפה באמת שולחים, והאם חבילה יכולה להגיע אליך."],
 
   "to.label": ["Where should it arrive?", "לאן זה צריך להגיע?"],
   "to.all": ["All stores", "כל החנויות"],
@@ -73,7 +73,7 @@ export const explorer = {
   "fact.landed": ["Estimated with tax, before shipping", "הערכה כולל מס, לפני משלוח"],
   "fact.landed.more": ["The estimate leaves out: {parts}.", "ההערכה לא כוללת: {parts}."],
   "fact.account": ["Account needed to buy", "כדי לקנות צריך חשבון"],
-  "fact.products": ["See its Naruto products", "למוצרי הנארוטו שלה"],
+  "fact.products": ["See its {game} products", "למוצרי ה{game} שלה"],
 
   "dash.label": ["The whole database in numbers. Press one to filter.", "כל המאגר במספרים. לחיצה מסננת."],
   "dash.total": ["Stores and suppliers", "חנויות וספקים"],
@@ -106,7 +106,7 @@ export const explorer = {
   "facet.reviews": ["Number of reviews", "מספר הביקורות"],
   "facet.reviews.min": ["{n} or more", "{n} ומעלה"],
   "facet.products": ["Products", "מוצרים"],
-  "facet.sells.naruto": ["Lists Naruto", "מציגה נארוטו"],
+  "facet.sells.naruto": ["Lists {game}", "מציגה {game}"],
   "facet.sells.preorder": ["Open pre-orders", "הזמנות מוקדמות פתוחות"],
   "facet.sells.boxes": ["Booster boxes", "קופסאות בוסטרים"],
   "facet.sells.cases": ["Sealed cases", "קרטונים סגורים"],
@@ -157,7 +157,7 @@ export const explorer = {
   "sort.country": ["Country", "מדינה"],
   "sort.name": ["Name", "שם"],
   "sort.why": ["How Best match is worked out", "איך מחושבת ההתאמה"],
-  "sort.why.text": ["Out of 100 points: {shipping} for shipping to {place}, {trust} for the credibility score, {products} for Naruto products on offer, {price} for a price near Bandai's. A price counts only beside a store that has a score, so a cheap unknown store does not climb.", "מתוך 100 נקודות: {shipping} על משלוח ל{place}, {trust} על ציון האמינות, {products} על מוצרי נארוטו שמוצעים ו־{price} על מחיר קרוב למחיר של בנדאי. מחיר נספר רק בחנות שיש לה ציון, כך שחנות זולה ולא מוכרת לא מטפסת."],
+  "sort.why.text": ["Out of 100 points: {shipping} for shipping to {place}, {trust} for the credibility score, {products} for {game} products on offer, {price} for a price near Bandai's. A price counts only beside a store that has a score, so a cheap unknown store does not climb.", "מתוך 100 נקודות: {shipping} על משלוח ל{place}, {trust} על ציון האמינות, {products} על מוצרי {game} שמוצעים ו־{price} על מחיר קרוב למחיר של בנדאי. מחיר נספר רק בחנות שיש לה ציון, כך שחנות זולה ולא מוכרת לא מטפסת."],
 
   "layout.map": ["Map", "מפה"],
   "map.by": ["Circles show", "העיגולים מראים"],
@@ -185,7 +185,7 @@ export const explorer = {
   "versus.trust": ["Trust", "אמון"],
   "versus.goods": ["Products", "מוצרים"],
   "versus.money": ["Prices and payment", "מחירים ותשלום"],
-  "versus.listed": ["Naruto products listed", "מוצרי נארוטו שמוצגים"],
+  "versus.listed": ["{game} products listed", "מוצרי {game} שמוצגים"],
 
   "tab.overview": ["Overview", "סקירה"],
   "tab.products": ["Products", "מוצרים"],
@@ -198,7 +198,7 @@ export const explorer = {
   "tab.account": ["Account", "חשבון"],
   "tab.notes": ["My notes", "ההערות שלי"],
   "tab.label": ["Parts of this store's page", "חלקי העמוד של החנות"],
-  "tab.products.none": ["This store does not list a Naruto product yet.", "החנות עוד לא מציגה מוצר נארוטו."],
+  "tab.products.none": ["This store does not list a {game} product yet.", "החנות עוד לא מציגה מוצר {game}."],
   "tab.prices.none": ["No price of this store has been read yet.", "עוד לא נקרא מחיר מהחנות הזאת."],
   "tab.social.none": ["No social channel of this store was found yet.", "עוד לא נמצא ערוץ חברתי של החנות."],
   "tab.account.none": ["What this store says about accounts was not read yet.", "עוד לא נקרא מה החנות כותבת על חשבונות."],

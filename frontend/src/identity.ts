@@ -190,7 +190,7 @@ export function identify(listing: ListingText, catalogue: Product[] = products):
     const kinds = rules.kinds as [string, string][];
     let kind = places.map((place) => kinds.find(([, source]) => search(source, place))?.[0]).find(Boolean) ?? null;
 
-    if (!text.find(rules.game) && !held && !codes.some((c) => c.startsWith("NT"))) {
+    if (!text.find(rules.game) && !held && !codes.some((c) => c.startsWith(`${rules.own_code}-`))) {
       warn("not_this_game");
       return null;
     }
@@ -230,7 +230,7 @@ export function identify(listing: ListingText, catalogue: Product[] = products):
     if (kind === null && (text.find(rules.levels.box) || text.find(rules.levels.case))) kind = "booster_pack"; // what shops mean by a plain "Naruto card game box"
     const bases = [...new Set(catalogue.filter((p) => p.kind === kind).map(base))];
     let match = (rules.names as [string, string][]).filter(([id, source]) => bases.includes(id) && text.find(source)).map(([id]) => id);
-    if (match.length > 1) match = match.filter((id) => id !== "st-01"); // the hero's name is also the name of the game
+    if (match.length > 1) match = match.filter((id) => id !== rules.game_name); // the hero's name is also the name of the game
     if (match.length > 1) {
       warn("several_products", match.map((id) => id.toUpperCase()).join(", "));
       return null;

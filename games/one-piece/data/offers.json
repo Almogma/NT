@@ -1,0 +1,1008 @@
+[
+  {
+    "supplier": "universe-tcg",
+    "product": "op-19-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 240.0,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's Standard price. It also sells a Priority option at a higher price.",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-24-packs-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game OP-19 Booster Box (24 Packs)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "op-19-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 2880.0,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's Standard price. It also sells a Priority option at a higher price.",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-case-12-boxes-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game OP-19 Booster Box Case (12 Boxes)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "op-20-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 240.0,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's Standard price. It also sells a Priority option at a higher price.",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-20-booster-box-24-packs-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game OP-20 Booster Box (24 Packs)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "op-20-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 2880.0,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's Standard price. It also sells a Priority option at a higher price.",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-20-booster-box-case-12-boxes-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game OP-20 Booster Box Case (12 Boxes)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "eb-07-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 240.0,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's Standard price. It also sells a Priority option at a higher price.",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-07-booster-box-24-packs-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game Extra Booster EB-07 Booster Box (24 Packs)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "eb-07-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 2880.0,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's Standard price. It also sells a Priority option at a higher price.",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-07-case-12-booster-boxes-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game Extra Booster EB-07 Case (12 Booster Boxes)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "eb-06-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 288.0,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's Standard price. It also sells a Priority option at a higher price.",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-booster-box-24-packs-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game Extra Booster EB-06 Booster Box (24 Packs)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "eb-06-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 3456.0,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's Standard price. It also sells a Priority option at a higher price.",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-case-12-booster-boxes-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game Extra Booster EB-06 Case (12 Booster Boxes)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "peb-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 288.0,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's Standard price. It also sells a Priority option at a higher price.",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-box-12-packs-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game [PEB-01] Premium Extra Booster Box (12 Packs)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "peb-01-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 3456.0,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's Standard price. It also sells a Priority option at a higher price.",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-case-12-boxes-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game [PEB-01] Premium Extra Booster Case (12 Boxes)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "op-18-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 240.0,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-24-packs-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game OP-18 Booster Box (24 Packs)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "op-18-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 2880.0,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-case-12-boxes-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game OP-18 Booster Box Case (12 Boxes)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "op-16-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 240.0,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-24-packs-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game OP-16 Booster Box (24 Packs) – The Time of the Battle"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "op-16-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 2880.0,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-case-12-boxes-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game OP-16 Booster Box Case (12 Boxes) – The Time of the Battle"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "op-17-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 120.0,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-17-kingdom-of-elbaf-booster-box-24-packs-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game OP-17 The World's Strongest Warriors Booster Box (24 Packs)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "eb-05-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 198.0,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-05-booster-box-24-packs-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game Extra Booster EB-05 Booster Box (24 Packs)"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "st-37-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 34.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-the-desert-princess-and-the-pirates-st-37-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game Starter Deck The Desert Princess and the Pirates [ST-37]"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "st-38-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 34.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-baroque-works-st-38-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game Starter Deck Blue/Black Baroque Works [ST-38]"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "st-31-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 25.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-red-monkey-d-luffy-st-31-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game Starter Deck Red Monkey D. Luffy [ST-31]"
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "sd-01-en",
+    "unit": "starter_set",
+    "price": {
+      "amount": 40.0,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-set-sail-deck-sd-01-sd-01-english",
+    "checked_at": "2026-12-24T09:09:18Z",
+    "status": "unverified",
+    "title": "One Piece Card Game Set Sail Deck Set SD-01 [SD-01]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-18-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 179.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op18-the-dominance-of-god-display-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP18 - The Dominance of God - Display [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "eb-05-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 229.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb05-heroines-edition-vol-2-display-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - EB05 - Heroines Edition Vol.2 - Display [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-17-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 269.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op17-the-worlds-strongest-warriors-display-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP17 - The Worlds Strongest Warriors - Display [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-16-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 239.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op15-display-eng-vorbestellung-release-12-06-26",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP16 - The Time of Battle - Display [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-15-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 229.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op15-adventure-on-kamis-island-display-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP15 - Adventure on Kami's Island - Display [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-09-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 549.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP09 - Emperors in the New World - Display [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-08-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 239.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op08-two-legends-display-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP08 - Two Legends - Display [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-07-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 299.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-op-07-booster-display-englisch",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP07 - 500 Years into the Future - Display [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-06-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 379.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op-06-booster-display-englisch",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP06 - Wings of the Captain - Display [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-05-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 899.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op05-awakening-of-the-new-era-display-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP05 - Awakening of the New Era - Display [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-03-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 499.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op03-pillars-of-strength-display-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP03 - Pillars of Strength - Display [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-19-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 119.99,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op19-come-in-world-display-jp",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP19 - Come in, World - Display [JP] (Vorbestellung - Release: 05.03.27)"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-18-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 64.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op18-the-dominance-of-god-display-jp",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP18 - The Dominance of God - Display [JP]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "eb-05-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 139.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb05-heroines-edition-vol-2-display-jp-2",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - EB05 - Heroines Edition Vol.2 - Display [JP]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-17-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 84.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op17-the-worlds-strongest-warriors-display-jp-1",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP17 - The Worlds Strongest Warriors - Display [JP]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-16-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 99.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op16-the-time-of-battle-display-jp",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP16 - The Time of Battle - Display [JP]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "eb-04-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 129.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb04-egghead-crisis-display-jp",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - EB04 - Egghead Crisis - Display [JP]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "eb-03-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 159.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb03-heroines-edition-display-jp-kopie",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - EB03 - Heroines Edition - Display [JP]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "prb-02-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 99.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-prb-02-the-best-booster-display-jp",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - PRB02 - The Best Vol.2 - Display [JP]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "op-12-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 139.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op12-bonds-of-master-and-disciple-display-jp-1",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - OP12 - Bonds of Master and Disciple - Display [JP]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "st-31-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 24.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-red-monkey-d-luffy-st-31-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - STARTER DECK -RED Monkey.D.Luffy- [ST-31] [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "st-32-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 24.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-green-roronoa-zoro-st-32-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - STARTER DECK -GREEN Roronoa Zoro- [ST-32] [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "st-33-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 14.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-blue-kuzan-st-33-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - STARTER DECK -BLUE Kuzan- [ST-33] [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "st-34-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 14.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-purple-charlotte-katakuri-st-34-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - STARTER DECK -PURPLE Charlotte Katakuri- [ST-34] [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "st-35-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 14.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-red-black-sabo-st-35-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - STARTER DECK -RED/BLACK Sabo- [ST-35] [ENG]"
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "st-36-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 14.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-yellow-eustasscaptainkid-st-36-eng",
+    "checked_at": "2026-12-24T09:07:38Z",
+    "status": "unverified",
+    "title": "One Piece Card Game - STARTER DECK -YELLOW Eustass\"Captain\"Kid- [ST-36] [ENG]"
+  },
+  {
+    "supplier": "nosolomerch",
+    "product": "eb-07-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 110,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": 2,
+    "note": null,
+    "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+    "checked_at": "2026-12-24T09:09:22Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "turol",
+    "product": "eb-07-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 140,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page takes orders and does not say when it will ship. The product is not out yet.",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/136199-one-piece-card-game-booster-box-eb-07-display-24-booster-english",
+    "checked_at": "2026-12-24T09:08:23Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "turol",
+    "product": "op-20-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 150,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page takes orders and does not say when it will ship. The product is not out yet.",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/135885-one-piece-card-game-booster-display-op-20-24-packs-english",
+    "checked_at": "2026-12-24T09:08:23Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "turol",
+    "product": "peb-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 150,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page takes orders and does not say when it will ship. The product is not out yet.",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134513-one-piece-card-game-premium-extra-booster-display-peb-01-12-booster-english",
+    "checked_at": "2026-12-24T09:08:23Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "turol",
+    "product": "st-39-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 20,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page takes orders and does not say when it will ship. The product is not out yet.",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134384-one-piece-card-game-st-39-starter-deck-1-decks-english",
+    "checked_at": "2026-12-24T09:08:23Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "turol",
+    "product": "st-40-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 20,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page takes orders and does not say when it will ship. The product is not out yet.",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134385-one-piece-card-game-st-40-starter-deck-1-decks-english",
+    "checked_at": "2026-12-24T09:08:23Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "turol",
+    "product": "st-41-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 20,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page takes orders and does not say when it will ship. The product is not out yet.",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134386-one-piece-card-game-st-41-starter-deck-1-decks-english",
+    "checked_at": "2026-12-24T09:08:23Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "turol",
+    "product": "st-42-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 20,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page takes orders and does not say when it will ship. The product is not out yet.",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134387-one-piece-card-game-st-42-starter-deck-1-decks-english",
+    "checked_at": "2026-12-24T09:08:23Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "turol",
+    "product": "st-43-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 20,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page takes orders and does not say when it will ship. The product is not out yet.",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134388-one-piece-card-game-st-43-starter-deck-1-decks-english",
+    "checked_at": "2026-12-24T09:08:23Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "turol",
+    "product": "st-44-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 20,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page takes orders and does not say when it will ship. The product is not out yet.",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134389-one-piece-card-game-st-44-starter-deck-1-decks-english",
+    "checked_at": "2026-12-24T09:08:23Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "the-one-piece-vault",
+    "product": "op-19-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 2487,
+      "currency": "USD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Taxes and duties are included, according to the page. The shop may cut case orders before release.",
+    "url": "https://www.theonepiecevault.com/products/op-19-sealed-case-12-booster-boxes-english-pre-order",
+    "checked_at": "2026-12-24T00:17:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "banana-games",
+    "product": "eb-06-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 349.95,
+      "currency": "CAD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+    "checked_at": "2026-12-24T00:06:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "banana-games",
+    "product": "eb-06-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 4199.95,
+      "currency": "CAD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+    "checked_at": "2026-12-24T00:06:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "samurai-sword-tokyo",
+    "product": "op-18-ja",
+    "unit": "booster_case",
+    "price": {
+      "amount": 131869,
+      "currency": "JPY"
+    },
+    "state": "in_stock",
+    "quantity": 36,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://samuraiswordtokyo.com/products/op-18-the-dominance-of-god-japanese-one-piece-booster-box-carton",
+    "checked_at": "2026-12-24T09:10:00Z",
+    "status": "unverified"
+  }
+]

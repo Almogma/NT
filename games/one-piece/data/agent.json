@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "monitor": {
+    "paused": true
+  },
+  "research": {
+    "paused": true,
+    "daily_at": "06:23",
+    "every_hours": 6
+  },
+  "report": {
+    "daily_at": "08:00",
+    "send": false
+  },
+  "weights": {
+    "price": 30,
+    "credibility": 25,
+    "shipping": 15,
+    "reviews": 10,
+    "availability": 10,
+    "payment": 5,
+    "quantity": 5
+  },
+  "thresholds": {
+    "super_hot": 90,
+    "hot": 80,
+    "interesting": 65,
+    "min_credibility": 60,
+    "min_reviews": 20,
+    "min_rating": 4,
+    "max_premium": 10,
+    "estimate_allows": "hot",
+    "max_age_hours": 36,
+    "min_coverage": 50,
+    "stale_days": 7
+  },
+  "alerts": {
+    "cooldown_hours": 24
+  },
+  "freshness": {
+    "listing": 24,
+    "shipping": 168,
+    "payments": 168,
+    "reviews": 168,
+    "contact": 720,
+    "product": 24,
+    "msrp": 24,
+    "event": 72,
+    "channel": 336
+  },
+  "countries": [
+    "IL",
+    "JP",
+    "US",
+    "CA",
+    "GB",
+    "DE",
+    "FR",
+    "ES",
+    "IT",
+    "NL",
+    "BE",
+    "PL",
+    "SE",
+    "MY",
+    "SG",
+    "TH",
+    "PH",
+    "ID",
+    "HK",
+    "TW",
+    "KR",
+    "AU",
+    "NZ",
+    "GR",
+    "CY",
+    "RO",
+    "BG",
+    "TR"
+  ],
+  "languages": [
+    "en",
+    "ja",
+    "zh",
+    "ms",
+    "th",
+    "ko",
+    "he",
+    "es",
+    "fr",
+    "de",
+    "it"
+  ],
+  "keywords": [
+    "One Piece Card Game OP-19 pre-order",
+    "One Piece TCG EB-06 booster box",
+    "One Piece TCG PEB-01 booster case",
+    "One Piece Card Game sealed case wholesale",
+    "One Piece TCG distributor allocation 2027",
+    "ワンピースカードゲーム OP-19 予約",
+    "ワンピースカード EB-06 BOX 予約",
+    "ワンピースカード カートン 予約",
+    "航海王 卡牌 OP-19 預購",
+    "海賊王 卡牌 原箱",
+    "원피스 카드게임 OP-19 예약",
+    "וואן פיס קלפים הזמנה מוקדמת",
+    "One Piece Kartenspiel Display vorbestellen",
+    "One Piece jeu de cartes display précommande",
+    "One Piece juego de cartas caja de sobres preventa",
+    "One Piece gioco di carte box preordine"
+  ],
+  "sources": [
+    "supplier_site",
+    "distributor",
+    "marketplace",
+    "facebook",
+    "instagram",
+    "discord",
+    "telegram",
+    "reddit",
+    "x",
+    "official_site"
+  ]
+}

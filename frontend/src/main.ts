@@ -7,6 +7,7 @@ import { isDark, mountActions, otherLang, setTheme, switchLang } from "./actions
 import { previousVisit, record } from "./activity";
 import { dressFilters } from "./filters";
 import { finds } from "./finds";
+import { game, gameHref, games } from "./game";
 import { html } from "./html";
 import { logo } from "./logo";
 import { openProof } from "./views/glance";
@@ -26,7 +27,7 @@ function shell(): void {
   const item = (p: (typeof pages)[number]) =>
     html`<a class="nav" href="#/${p.path}" data-path="${p.path}" title="${t(p.title)}">${icon(p.icon)}<span>${t(p.title)}</span></a>`;
   const slim = load("railSlim", false);
-  const mark = logo ? html`<img class="logo" src="${logo.src}" alt="Naruto Card Game" width="${logo.width}" height="${logo.height}" />` : html`<img src="./icon.svg" alt="" width="36" height="36" />`;
+  const mark = logo ? html`<img class="logo" src="${logo.src}" alt="${game.official_name}" width="${logo.width}" height="${logo.height}" />` : html`<img src="./icon.svg" alt="" width="36" height="36" />`;
   document.querySelector("#app")!.innerHTML = String(html`
     <button type="button" class="skip" data-skip>${t("app.skip")}</button>
     <nav class="rail" aria-label="${t("nav.main")}">
@@ -42,6 +43,12 @@ function shell(): void {
     <div class="page">
       <header class="topbar">
         <a class="brand small" href="#/command">${mark}<span>${t("app.short")}</span></a>
+        <details class="games">
+          <summary><span class="sr">${t("game.switch")}: </span><span>${pick(game.name)}</span>${icon("chevron")}</summary>
+          <ul>${games.map((g) => html`<li>${g.status === "planned"
+            ? html`<span class="game-later">${pick(g.name)} <small>${t("game.soon")}</small></span>`
+            : g === game ? html`<a href="#/command" aria-current="true">${pick(g.name)}${icon("check")}</a>` : html`<a href="${gameHref(g, "command")}" data-game="${g.id}">${pick(g.name)}</a>`}</li>`)}</ul>
+        </details>
         <button type="button" class="search-open" data-search aria-label="${t("bar.search")}">${icon("search")}<span>${t("bar.search")}</span><kbd>/</kbd></button>
         <label class="currency"><span class="sr">${t("bar.currency")}</span><select id="currency">${options(CURRENCIES.map((c): [string, string] => [c, c]), displayCurrency())}</select></label>
         <button type="button" id="language" lang="${otherLang()}">${LANGS[otherLang()]}</button>
@@ -49,7 +56,7 @@ function shell(): void {
         <a class="button icon-only bell" href="#/alerts?tab=history" aria-label="${t("nav.alerts")}" title="${t("nav.alerts")}">${icon("bell")}</a>
       </header>
       <main id="main"></main>
-      <footer>${t("app.footer")}</footer>
+      <footer>${t(logo ? "app.footer" : "app.footer.drawn")}</footer>
     </div>
     <nav class="bar" aria-label="${t("nav.main")}">
       ${ON_BAR.map(pageAt).map((p) => html`<a href="#/${p.path}" data-path="${p.path}">${icon(p.icon)}<span>${t(p.short!)}</span></a>`)}
@@ -69,6 +76,17 @@ function shell(): void {
     shell();
     void render();
     document.querySelector<HTMLElement>("[data-fold]")!.focus();
+  });
+  const switcher = document.querySelector<HTMLDetailsElement>(".games")!;
+  // The same page opens in the other game. Its filters and records belong to this one, so they stay behind.
+  switcher.addEventListener("toggle", () => {
+    for (const a of switcher.querySelectorAll<HTMLAnchorElement>("[data-game]")) a.href = gameHref(games.find((g) => g.id === a.dataset.game)!, pageAt(path()).path);
+  });
+  switcher.addEventListener("click", (event) => (event.target as Element).closest("a") && (switcher.open = false));
+  switcher.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    switcher.open = false;
+    switcher.querySelector("summary")!.focus();
   });
   const more = document.querySelector<HTMLDialogElement>("#more")!;
   document.querySelector("[data-more]")!.addEventListener("click", () => more.showModal());
@@ -181,6 +199,12 @@ async function applyFilters(form: HTMLFormElement): Promise<void> {
   if (caret !== null) again?.setSelectionRange(caret, caret);
 }
 
+document.addEventListener("click", (event) => {
+  const open = document.querySelector<HTMLDetailsElement>(".games[open]");
+  if (open && !open.contains(event.target as Node)) open.open = false;
+});
+
+document.documentElement.dataset.game = game.id;
 record();
 shell();
 mountActions();

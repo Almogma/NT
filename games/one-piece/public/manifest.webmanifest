@@ -1,0 +1,15 @@
+{
+  "name": "NT One Piece",
+  "short_name": "NT One Piece",
+  "description": "Unofficial fan site. One Piece Card Game releases, suppliers and pre-order prices, each with its source.",
+  "start_url": "./",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b2740",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

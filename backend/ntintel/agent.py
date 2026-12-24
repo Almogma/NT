@@ -8,7 +8,8 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from ntintel.dataset import DATA_DIR, Topic
+from ntintel.dataset import Topic
+from ntintel.games import data_file
 
 ZONE = ZoneInfo("Asia/Jerusalem")
 
@@ -129,8 +130,9 @@ class AgentSettings(Model):
         return weights
 
 
-def read_settings(directory: Path = DATA_DIR) -> AgentSettings:
-    return AgentSettings.model_validate_json((directory / "agent.json").read_text("utf-8"))
+def read_settings(directory: Path | None = None) -> AgentSettings:
+    path = directory / "agent.json" if directory else data_file("agent")
+    return AgentSettings.model_validate_json(path.read_text("utf-8"))
 
 
 def next_daily(clock: str, after: datetime, every_hours: int = 24) -> datetime:

@@ -1,3 +1,4 @@
+import { game } from "./game";
 import type { Confidence, Finding } from "./identity";
 import type { Allocation, AllocationReasonId } from "./allocation";
 import type { Language, OfferState, ShippingStatus, Verification } from "./data";
@@ -570,10 +571,15 @@ export interface ReportIndex {
 // ---------- Reading ----------
 
 const REPOSITORY = "Almogma/NT";
-export const AGENT_DATA_URL = `https://raw.githubusercontent.com/${REPOSITORY}/live-data/`;
+const LIVE_DATA = `https://raw.githubusercontent.com/${REPOSITORY}/live-data/`;
+/** What the agents publish about this game. Null while none works on it. */
+export const AGENT_DATA_URL = game.live === null ? null : LIVE_DATA + game.live;
+/** What they publish about the stores themselves, which is the same for every game. */
+export const STORES_DATA_URL = LIVE_DATA;
 
 /** The latest published file, or null when there is none yet. Throws when it cannot be read. */
-export async function fetchFile<T extends { version: 1 }>(name: string, base: string): Promise<T | null> {
+export async function fetchFile<T extends { version: 1 }>(name: string, base: string | null): Promise<T | null> {
+  if (base === null) return null;
   const response = await fetch(base + name, { cache: "no-cache", signal: AbortSignal.timeout(10_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`${name} answered ${response.status}`);

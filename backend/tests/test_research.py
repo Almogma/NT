@@ -49,10 +49,9 @@ def test_the_daily_list_gives_every_keyword_and_backlog_entry_a_turn(data):
 
 @pytest.mark.parametrize("answer", ["ok", "barred"])
 def test_the_command_notes_one_look_at_a_record(data, tmp_path, monkeypatch, answer):
-    for file in research.DATA_DIR.glob("*.json"):
-        shutil.copy(file, tmp_path)
     (tmp_path / "checks.json").write_text("[]")
-    monkeypatch.setattr(research, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(research, "data_file", lambda name: tmp_path / f"{name}.json")
+    monkeypatch.setattr(research, "read_dataset", lambda: data.model_copy(update={"checks": []}))
     shop = data.suppliers[0].id
     monkeypatch.setattr("sys.argv", ["research", "note", "shipping", shop, answer])
     assert research.main() == 0
@@ -130,7 +129,7 @@ class Repository:
         self.remote, self.work, self.temp = place / "remote.git", place / "work", place / "temp"
         self.temp.mkdir()
         (self.work / "backend").mkdir(parents=True)
-        for part in ("data", ".github", "backend/ntintel", "backend/pyproject.toml"):
+        for part in ("data", "games", ".github", "backend/ntintel", "backend/pyproject.toml"):
             source = ROOT / part
             if source.is_dir():
                 ignore = shutil.ignore_patterns("__pycache__")

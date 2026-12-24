@@ -1,0 +1,3360 @@
+[
+  {
+    "id": "op-20-en",
+    "code": "OP-20",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack OP-20",
+    "name_ja": null,
+    "release_date": null,
+    "msrp": null,
+    "status": "corroborated",
+    "official_url": null,
+    "contents": [],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-20-booster-box-24-packs-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://www.turolgames.com/en/one-piece-tcg/135885-one-piece-card-game-booster-display-op-20-24-packs-english",
+            "checked_at": "2026-12-24T09:08:23Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-20-booster-box-case-12-boxes-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": "Bandai has not listed this product yet. What is shown comes from shops.",
+    "sources": [
+      {
+        "url": "https://www.turolgames.com/en/one-piece-tcg/135885-one-piece-card-game-booster-display-op-20-24-packs-english",
+        "checked_at": "2026-12-24T09:08:23Z",
+        "kind": "retailer_page"
+      },
+      {
+        "url": "https://www.universetcg.com/products/one-piece-card-game-op-20-booster-box-24-packs-english",
+        "checked_at": "2026-12-24T09:09:18Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "eb-07-en",
+    "code": "EB-07",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Extra Booster EB-07",
+    "name_ja": null,
+    "release_date": "2027-07-23",
+    "msrp": null,
+    "status": "corroborated",
+    "official_url": null,
+    "contents": [],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-07-booster-box-24-packs-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://www.turolgames.com/en/one-piece-tcg/136199-one-piece-card-game-booster-box-eb-07-display-24-booster-english",
+            "checked_at": "2026-12-24T09:08:23Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+            "checked_at": "2026-12-24T09:09:22Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-07-case-12-booster-boxes-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": "Bandai has not listed this product yet. What is shown comes from shops.",
+    "sources": [
+      {
+        "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+        "checked_at": "2026-12-24T09:09:22Z",
+        "kind": "retailer_page"
+      },
+      {
+        "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-07-booster-box-24-packs-english",
+        "checked_at": "2026-12-24T09:09:18Z",
+        "kind": "retailer_page"
+      }
+    ],
+    "barcodes": [
+      {
+        "value": "810233921085",
+        "type": "upc",
+        "unit": "booster_box",
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+            "checked_at": "2026-12-24T09:09:22Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://www.turolgames.com/en/one-piece-tcg/136199-one-piece-card-game-booster-box-eb-07-display-24-booster-english",
+            "checked_at": "2026-12-24T09:08:23Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "peb-01-en",
+    "code": "PEB-01",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Premium Extra Booster The Drawing of Your Dreams",
+    "name_ja": null,
+    "release_date": "2027-04-23",
+    "msrp": {
+      "amount": 7.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/peb01.html",
+    "contents": [
+      {
+        "text": "16 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/peb01.html",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 12,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-box-12-packs-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://www.turolgames.com/en/one-piece-tcg/134513-one-piece-card-game-premium-extra-booster-display-peb-01-12-booster-english",
+            "checked_at": "2026-12-24T09:08:23Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-case-12-boxes-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/peb01.html",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-19-en",
+    "code": "OP-19",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Come In, World",
+    "name_ja": null,
+    "release_date": "2027-03-05",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/op19.html",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/op19.html",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-24-packs-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-case-12-boxes-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://www.theonepiecevault.com/products/op-19-sealed-case-12-booster-boxes-english-pre-order",
+            "checked_at": "2026-12-24T00:17:00Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/op19.html",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "eb-06-en",
+    "code": "EB-06",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Extra Booster East Blue",
+    "name_ja": null,
+    "release_date": "2027-01-29",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/eb06.html",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/eb06.html",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-booster-box-24-packs-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+            "checked_at": "2026-12-24T00:06:00Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-case-12-booster-boxes-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+            "checked_at": "2026-12-24T00:06:00Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/eb06.html",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-18-en",
+    "code": "OP-18",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack The Dominance of God",
+    "name_ja": null,
+    "release_date": "2026-11-20",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/op18.html",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/op18.html",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-24-packs-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op18-the-dominance-of-god-display-eng",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-case-12-boxes-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/op18.html",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "eb-05-en",
+    "code": "EB-05",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Extra Booster One Piece Heroines Edition vol.2",
+    "name_ja": null,
+    "release_date": "2026-10-30",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/eb05.html",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/eb05.html",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-05-booster-box-24-packs-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-eb05-heroines-edition-vol-2-display-eng",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-05-case-12-booster-boxes-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/eb05.html",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-17-en",
+    "code": "OP-17",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack The World's Strongest Warriors",
+    "name_ja": null,
+    "release_date": "2026-08-28",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op17/",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op17/",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-17-kingdom-of-elbaf-booster-box-24-packs-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-17-kingdom-of-elbaf-booster-box-case-12-boxes-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op17/",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-16-en",
+    "code": "OP-16",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack The Time of Battle",
+    "name_ja": null,
+    "release_date": "2026-06-12",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/op16.html",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/op16.html",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-24-packs-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op15-display-eng-vorbestellung-release-12-06-26",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-case-12-boxes-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/op16.html",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-15-en",
+    "code": "OP-15",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Adventure on Kami's Island (OP15-EB04)",
+    "name_ja": null,
+    "release_date": "2026-04-03",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op15-eb04.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op15-eb04.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-op15-eb04-booster-box-24-packs-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-op15-eb04-booster-box-case-12-boxes-english",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op15-eb04.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "eb-03-en",
+    "code": "EB-03",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Extra Booster One Piece Heroines Edition",
+    "name_ja": null,
+    "release_date": "2026-02-20",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/eb03.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/eb03.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/eb03.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-14-en",
+    "code": "OP-14",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack The Azure Sea's Seven (OP14-EB04)",
+    "name_ja": null,
+    "release_date": "2026-01-16",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op14-eb04.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op14-eb04.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op14-eb04.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-13-en",
+    "code": "OP-13",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Carrying on His Will",
+    "name_ja": null,
+    "release_date": "2025-11-07",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op13/",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op13/",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op13/",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "prb-02-en",
+    "code": "PRB-02",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Premium Booster One Piece Card The Best vol.2",
+    "name_ja": null,
+    "release_date": "2025-10-03",
+    "msrp": {
+      "amount": 5.49,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/prb02.php",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/prb02.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-12-en",
+    "code": "OP-12",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Legacy of the Master",
+    "name_ja": null,
+    "release_date": "2025-08-22",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op12.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op12.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op12.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-11-en",
+    "code": "OP-11",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack A Fist of Divine Speed",
+    "name_ja": null,
+    "release_date": "2025-06-06",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op11.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op11.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op11.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "eb-02-en",
+    "code": "EB-02",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Extra Booster Anime 25th Collection",
+    "name_ja": null,
+    "release_date": "2025-05-09",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/eb02.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/eb02.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/eb02.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-10-en",
+    "code": "OP-10",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Royal Blood",
+    "name_ja": null,
+    "release_date": "2025-03-21",
+    "msrp": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op10.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op10.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op10.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-09-en",
+    "code": "OP-09",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Emperors in the New World",
+    "name_ja": null,
+    "release_date": "2024-12-13",
+    "msrp": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op09/",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op09/",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op09/",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "prb-01-en",
+    "code": "PRB-01",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Premium Booster One Piece Card The Best",
+    "name_ja": null,
+    "release_date": "2024-11-08",
+    "msrp": {
+      "amount": 5.49,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/prb01.php",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/prb01.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-08-en",
+    "code": "OP-08",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Two Legends",
+    "name_ja": null,
+    "release_date": "2024-09-13",
+    "msrp": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op08.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op08.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op08-two-legends-display-eng",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op08.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-07-en",
+    "code": "OP-07",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack 500 Years in the Future",
+    "name_ja": null,
+    "release_date": "2024-06-28",
+    "msrp": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op07.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op07.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://fantasiacards.de/products/one-piece-op-07-booster-display-englisch",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op07.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "eb-01-en",
+    "code": "EB-01",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Extra Booster Memorial Collection",
+    "name_ja": null,
+    "release_date": "2024-05-03",
+    "msrp": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/eb01.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/eb01.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/eb01.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-06-en",
+    "code": "OP-06",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Wings of the Captain",
+    "name_ja": null,
+    "release_date": "2024-03-15",
+    "msrp": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op06.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op06.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op-06-booster-display-englisch",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op06.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-05-en",
+    "code": "OP-05",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Awakening of the New Era",
+    "name_ja": null,
+    "release_date": "2023-12-08",
+    "msrp": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op05/",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op05/",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op05-awakening-of-the-new-era-display-eng",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op05/",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-04-en",
+    "code": "OP-04",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Kingdoms of Intrigue",
+    "name_ja": null,
+    "release_date": "2023-09-22",
+    "msrp": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op04.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op04.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op04.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-03-en",
+    "code": "OP-03",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Pillars of Strength",
+    "name_ja": null,
+    "release_date": "2023-06-30",
+    "msrp": {
+      "amount": 4.19,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op03.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op03.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op03-pillars-of-strength-display-eng",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op03.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-02-en",
+    "code": "OP-02",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Paramount War",
+    "name_ja": null,
+    "release_date": "2023-03-10",
+    "msrp": {
+      "amount": 4.19,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op02.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op02.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op02.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-01-en",
+    "code": "OP-01",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack Romance Dawn",
+    "name_ja": null,
+    "release_date": "2022-12-02",
+    "msrp": {
+      "amount": 4.19,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/boosters/op01.php",
+    "contents": [
+      {
+        "text": "12 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/boosters/op01.php",
+          "checked_at": "2026-12-23T12:17:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/boosters/op01.php",
+        "checked_at": "2026-12-23T12:17:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-44-en",
+    "code": "ST-44",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck ST-44",
+    "name_ja": null,
+    "release_date": null,
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [],
+    "units": [],
+    "note": "Bandai has not listed this product yet. What is shown comes from shops.",
+    "sources": [
+      {
+        "url": "https://www.turolgames.com/en/one-piece-tcg/134389-one-piece-card-game-st-44-starter-deck-1-decks-english",
+        "checked_at": "2026-12-24T09:08:23Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "st-43-en",
+    "code": "ST-43",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck ST-43",
+    "name_ja": null,
+    "release_date": null,
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [],
+    "units": [],
+    "note": "Bandai has not listed this product yet. What is shown comes from shops.",
+    "sources": [
+      {
+        "url": "https://www.turolgames.com/en/one-piece-tcg/134388-one-piece-card-game-st-43-starter-deck-1-decks-english",
+        "checked_at": "2026-12-24T09:08:23Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "st-42-en",
+    "code": "ST-42",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck ST-42",
+    "name_ja": null,
+    "release_date": null,
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [],
+    "units": [],
+    "note": "Bandai has not listed this product yet. What is shown comes from shops.",
+    "sources": [
+      {
+        "url": "https://www.turolgames.com/en/one-piece-tcg/134387-one-piece-card-game-st-42-starter-deck-1-decks-english",
+        "checked_at": "2026-12-24T09:08:23Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "st-41-en",
+    "code": "ST-41",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck ST-41",
+    "name_ja": null,
+    "release_date": null,
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [],
+    "units": [],
+    "note": "Bandai has not listed this product yet. What is shown comes from shops.",
+    "sources": [
+      {
+        "url": "https://www.turolgames.com/en/one-piece-tcg/134386-one-piece-card-game-st-41-starter-deck-1-decks-english",
+        "checked_at": "2026-12-24T09:08:23Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "st-40-en",
+    "code": "ST-40",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck ST-40",
+    "name_ja": null,
+    "release_date": null,
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [],
+    "units": [],
+    "note": "Bandai has not listed this product yet. What is shown comes from shops.",
+    "sources": [
+      {
+        "url": "https://www.turolgames.com/en/one-piece-tcg/134385-one-piece-card-game-st-40-starter-deck-1-decks-english",
+        "checked_at": "2026-12-24T09:08:23Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "st-39-en",
+    "code": "ST-39",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck ST-39",
+    "name_ja": null,
+    "release_date": null,
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [],
+    "units": [],
+    "note": "Bandai has not listed this product yet. What is shown comes from shops.",
+    "sources": [
+      {
+        "url": "https://www.turolgames.com/en/one-piece-tcg/134384-one-piece-card-game-st-39-starter-deck-1-decks-english",
+        "checked_at": "2026-12-24T09:08:23Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "st-38-en",
+    "code": "ST-38",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck Baroque Works",
+    "name_ja": null,
+    "release_date": "2026-12-18",
+    "msrp": {
+      "amount": 16.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/st38.html",
+    "contents": [
+      {
+        "text": "51 cards, 10 DON!! cards, a bonus pack of 3 cards and a playsheet",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/st38.html",
+          "checked_at": "2026-12-24T09:10:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/st38.html",
+        "checked_at": "2026-12-24T09:10:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-37-en",
+    "code": "ST-37",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck The Desert Princess and the Pirates",
+    "name_ja": null,
+    "release_date": "2026-12-18",
+    "msrp": {
+      "amount": 16.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/st37.html",
+    "contents": [
+      {
+        "text": "51 cards, 10 DON!! cards, a bonus pack of 3 cards and a playsheet",
+        "status": "verified",
+        "source": {
+          "url": "https://en.onepiece-cardgame.com/products/st37.html",
+          "checked_at": "2026-12-24T09:10:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/st37.html",
+        "checked_at": "2026-12-24T09:10:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "sd-01-en",
+    "code": "SD-01",
+    "language": "en",
+    "kind": "starter_set",
+    "name": "Set Sail Deck Set",
+    "name_ja": null,
+    "release_date": "2026-09-18",
+    "msrp": {
+      "amount": 24.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/sd01.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/sd01.html",
+        "checked_at": "2026-12-24T09:10:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-36-en",
+    "code": "ST-36",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck Yellow Eustass \"Captain\" Kid",
+    "name_ja": null,
+    "release_date": "2026-07-31",
+    "msrp": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/st36.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/st36.html",
+        "checked_at": "2026-12-24T09:10:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-35-en",
+    "code": "ST-35",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck Red/Black Sabo",
+    "name_ja": null,
+    "release_date": "2026-07-31",
+    "msrp": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/st35.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/st35.html",
+        "checked_at": "2026-12-24T09:10:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-34-en",
+    "code": "ST-34",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck Purple Charlotte Katakuri",
+    "name_ja": null,
+    "release_date": "2026-07-31",
+    "msrp": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/st34.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/st34.html",
+        "checked_at": "2026-12-24T09:10:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-33-en",
+    "code": "ST-33",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck Blue Kuzan",
+    "name_ja": null,
+    "release_date": "2026-07-31",
+    "msrp": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/st33.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/st33.html",
+        "checked_at": "2026-12-24T09:10:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-32-en",
+    "code": "ST-32",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck Green Roronoa Zoro",
+    "name_ja": null,
+    "release_date": "2026-07-31",
+    "msrp": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/st32.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/st32.html",
+        "checked_at": "2026-12-24T09:10:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-31-en",
+    "code": "ST-31",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck Red Monkey.D.Luffy",
+    "name_ja": null,
+    "release_date": "2026-07-31",
+    "msrp": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/st31.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/st31.html",
+        "checked_at": "2026-12-24T09:10:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-30-en",
+    "code": "ST-30",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck EX Luffy & Ace",
+    "name_ja": null,
+    "release_date": "2026-06-12",
+    "msrp": {
+      "amount": 19.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/st30.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/st30.html",
+        "checked_at": "2026-12-24T09:10:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-29-en",
+    "code": "ST-29",
+    "language": "en",
+    "kind": "starter_deck",
+    "name": "Starter Deck Egghead",
+    "name_ja": null,
+    "release_date": "2026-01-16",
+    "msrp": {
+      "amount": 16.99,
+      "currency": "USD"
+    },
+    "status": "verified",
+    "official_url": "https://en.onepiece-cardgame.com/products/decks/st29.php",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://en.onepiece-cardgame.com/products/decks/st29.php",
+        "checked_at": "2026-12-24T09:10:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "peb-01-ja",
+    "code": "PEB-01",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Premium Extra Booster The Drawing of Your Dreams",
+    "name_ja": "夢の一枚",
+    "release_date": "2027-04-24",
+    "msrp": {
+      "amount": 440,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/peb01.html",
+    "contents": [
+      {
+        "text": "8 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/peb01.html",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/peb01.html",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-19-ja",
+    "code": "OP-19",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Come In, World",
+    "name_ja": "応答せよ、世界",
+    "release_date": "2027-02-27",
+    "msrp": {
+      "amount": 240,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/op19.html",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/op19.html",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://dengekionline.com/article/202612/97602",
+            "checked_at": "2026-12-24T09:00:00Z",
+            "kind": "third_party_report"
+          },
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op19-come-in-world-display-jp",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/op19.html",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "eb-06-ja",
+    "code": "EB-06",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Extra Booster East Blue",
+    "name_ja": "EAST BLUE",
+    "release_date": "2027-01-30",
+    "msrp": {
+      "amount": 240,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/eb06.html",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://samuraiswordtokyo.com/blogs/news/eb-06-east-blue-pre-order-guide-japan-one-piece",
+            "checked_at": "2026-12-24T01:40:00Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-18-ja",
+    "code": "OP-18",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack The Dominance of God",
+    "name_ja": "神の支配",
+    "release_date": "2026-11-21",
+    "msrp": {
+      "amount": 240,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/op18.html",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/op18.html",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-24-packs-japanese",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op18-the-dominance-of-god-display-jp",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-case-12-boxes-japanese",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://samuraiswordtokyo.com/products/op-18-the-dominance-of-god-japanese-one-piece-booster-box-carton",
+            "checked_at": "2026-12-24T09:10:00Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/op18.html",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "eb-05-ja",
+    "code": "EB-05",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Extra Booster One Piece Heroines Edition vol.2",
+    "name_ja": "ONE PIECE Heroines Edition vol.2",
+    "release_date": "2026-10-31",
+    "msrp": {
+      "amount": 240,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/eb05.html",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-eb-05-booster-box-24-packs-japanese",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-eb05-heroines-edition-vol-2-display-jp-2",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-eb-05-booster-box-case-12-boxes-japanese",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-17-ja",
+    "code": "OP-17",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack The World's Strongest Warriors",
+    "name_ja": "世界最強の戦士",
+    "release_date": "2026-08-22",
+    "msrp": {
+      "amount": 240,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op17/",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op17/",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-17-booster-box-24-packs-japanese",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op17/",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-16-ja",
+    "code": "OP-16",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack The Time of Battle",
+    "name_ja": "決戦の刻",
+    "release_date": "2026-05-30",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/op16.html",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/op16.html",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-16-booster-box-24-packs-japanese",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op16-the-time-of-battle-display-jp",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-16-booster-box-case-12-boxes-japanese",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/op16.html",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-15-ja",
+    "code": "OP-15",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Adventure on Kami's Island",
+    "name_ja": "神の島の冒険",
+    "release_date": "2026-02-28",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op15.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op15.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-15-booster-box-24-packs-japanese",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-op-15-booster-box-case-12-boxes-japanese",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op15.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "eb-04-ja",
+    "code": "EB-04",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Extra Booster Egghead Crisis",
+    "name_ja": "EGGHEAD CRISIS",
+    "release_date": "2026-01-31",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/eb04.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/eb04.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-eb-04-booster-box-24-packs-japanese",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.universetcg.com/products/one-piece-card-game-eb-04-booster-box-case-12-boxes-japanese",
+            "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/eb04.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-14-ja",
+    "code": "OP-14",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack The Azure Sea's Seven",
+    "name_ja": "蒼海の七傑",
+    "release_date": "2025-11-22",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op14.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op14.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op14.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "eb-03-ja",
+    "code": "EB-03",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Extra Booster One Piece Heroines Edition",
+    "name_ja": "ONE PIECE Heroines Edition",
+    "release_date": "2025-10-25",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/eb03.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/eb03.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-eb03-heroines-edition-display-jp-kopie",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/eb03.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-13-ja",
+    "code": "OP-13",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Carrying on His Will",
+    "name_ja": "受け継がれる意志",
+    "release_date": "2025-08-23",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op13/",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op13/",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op13/",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "prb-02-ja",
+    "code": "PRB-02",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Premium Booster One Piece Card The Best vol.2",
+    "name_ja": "ONE PIECE CARD THE BEST vol.2",
+    "release_date": "2025-07-26",
+    "msrp": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/prb02.php",
+    "contents": [
+      {
+        "text": "10 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/prb02.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 10,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-prb-02-the-best-booster-display-jp",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/prb02.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-12-ja",
+    "code": "OP-12",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Legacy of the Master",
+    "name_ja": "師弟の絆",
+    "release_date": "2025-05-31",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op12.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op12.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op12-bonds-of-master-and-disciple-display-jp-1",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op12.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-11-ja",
+    "code": "OP-11",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack A Fist of Divine Speed",
+    "name_ja": "神速の拳",
+    "release_date": "2025-03-01",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op11.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op11.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op11.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "eb-02-ja",
+    "code": "EB-02",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Extra Booster Anime 25th Collection",
+    "name_ja": "Anime 25th collection",
+    "release_date": "2025-01-25",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/eb02.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/eb02.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/eb02.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-10-ja",
+    "code": "OP-10",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Royal Blood",
+    "name_ja": "王族の血統",
+    "release_date": "2024-11-30",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op10.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op10.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op10.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-09-ja",
+    "code": "OP-09",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Emperors in the New World",
+    "name_ja": "新たなる皇帝",
+    "release_date": "2024-08-31",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op09/",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op09/",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op09/",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "prb-01-ja",
+    "code": "PRB-01",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Premium Booster One Piece Card The Best",
+    "name_ja": "ONE PIECE CARD THE BEST",
+    "release_date": "2024-07-27",
+    "msrp": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/prb01.php",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/prb01.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-08-ja",
+    "code": "OP-08",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Two Legends",
+    "name_ja": "二つの伝説",
+    "release_date": "2024-05-25",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op08.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op08.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op08.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-07-ja",
+    "code": "OP-07",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack 500 Years in the Future",
+    "name_ja": "500年後の未来",
+    "release_date": "2024-02-24",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op07.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op07.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op07.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "eb-01-ja",
+    "code": "EB-01",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Extra Booster Memorial Collection",
+    "name_ja": "メモリアルコレクション",
+    "release_date": "2024-01-27",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/eb01.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/eb01.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/eb01.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-06-ja",
+    "code": "OP-06",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Wings of the Captain",
+    "name_ja": "双璧の覇者",
+    "release_date": "2023-11-25",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op06.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op06.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op06.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-05-ja",
+    "code": "OP-05",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Awakening of the New Era",
+    "name_ja": "新時代の主役",
+    "release_date": "2023-08-26",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op05/",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op05/",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op05/",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-04-ja",
+    "code": "OP-04",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Kingdoms of Intrigue",
+    "name_ja": "謀略の王国",
+    "release_date": "2023-05-27",
+    "msrp": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op04.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op04.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op04.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-03-ja",
+    "code": "OP-03",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Pillars of Strength",
+    "name_ja": "強大な敵",
+    "release_date": "2023-02-11",
+    "msrp": {
+      "amount": 198,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op03.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op03.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op03.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-02-ja",
+    "code": "OP-02",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Paramount War",
+    "name_ja": "頂上決戦",
+    "release_date": "2022-11-04",
+    "msrp": {
+      "amount": 198,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op02.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op02.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://fantasiacards.de/products/one-piece-card-game-op02-paramount-war-display-jp",
+            "checked_at": "2026-12-24T09:07:38Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op02.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "op-01-ja",
+    "code": "OP-01",
+    "language": "ja",
+    "kind": "booster_pack",
+    "name": "Booster Pack Romance Dawn",
+    "name_ja": "ROMANCE DAWN",
+    "release_date": "2022-07-22",
+    "msrp": {
+      "amount": 198,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/boosters/op01.php",
+    "contents": [
+      {
+        "text": "6 cards per pack",
+        "status": "verified",
+        "source": {
+          "url": "https://www.onepiece-cardgame.com/products/boosters/op01.php",
+          "checked_at": "2026-12-23T22:49:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/boosters/op01.php",
+        "checked_at": "2026-12-23T22:49:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-38-ja",
+    "code": "ST-38",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck Baroque Works",
+    "name_ja": "バロックワークス",
+    "release_date": "2026-12-19",
+    "msrp": {
+      "amount": 1430,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/st38.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/st38.html",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-37-ja",
+    "code": "ST-37",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck The Desert Princess and the Pirates",
+    "name_ja": "砂漠の王女と海賊たち",
+    "release_date": "2026-12-19",
+    "msrp": {
+      "amount": 1430,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/st37.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/st37.html",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-36-ja",
+    "code": "ST-36",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck Yellow Eustass \"Captain\" Kid",
+    "name_ja": "黄 ユースタス・キッド",
+    "release_date": "2026-07-11",
+    "msrp": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/st36.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/st36.html",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-35-ja",
+    "code": "ST-35",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck Red/Black Sabo",
+    "name_ja": "赤黒 サボ",
+    "release_date": "2026-07-11",
+    "msrp": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/st35.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/st35.html",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-34-ja",
+    "code": "ST-34",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck Purple Charlotte Katakuri",
+    "name_ja": "紫 シャーロット・カタクリ",
+    "release_date": "2026-07-11",
+    "msrp": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/st34.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/st34.html",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-33-ja",
+    "code": "ST-33",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck Blue Kuzan",
+    "name_ja": "青 クザン",
+    "release_date": "2026-07-11",
+    "msrp": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/st33.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/st33.html",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-32-ja",
+    "code": "ST-32",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck Green Roronoa Zoro",
+    "name_ja": "緑 ロロノア・ゾロ",
+    "release_date": "2026-07-11",
+    "msrp": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/st32.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/st32.html",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-31-ja",
+    "code": "ST-31",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck Red Monkey.D.Luffy",
+    "name_ja": "赤 モンキー・D・ルフィ",
+    "release_date": "2026-07-11",
+    "msrp": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/st31.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/st31.html",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-30-ja",
+    "code": "ST-30",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck EX Luffy & Ace",
+    "name_ja": "ルフィ&エース",
+    "release_date": "2026-04-11",
+    "msrp": {
+      "amount": 1980,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/st30.html",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/st30.html",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-29-ja",
+    "code": "ST-29",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck Egghead",
+    "name_ja": "EGGHEAD",
+    "release_date": "2025-12-20",
+    "msrp": {
+      "amount": 1430,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/decks/st29.php",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/decks/st29.php",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-28-ja",
+    "code": "ST-28",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck Green/Yellow Yamato",
+    "name_ja": "緑黄 ヤマト",
+    "release_date": "2025-06-28",
+    "msrp": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/decks/st28.php",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/decks/st28.php",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  },
+  {
+    "id": "st-27-ja",
+    "code": "ST-27",
+    "language": "ja",
+    "kind": "starter_deck",
+    "name": "Starter Deck Black Marshall.D.Teach",
+    "name_ja": "黒 マーシャル・D・ティーチ",
+    "release_date": "2025-06-28",
+    "msrp": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "status": "verified",
+    "official_url": "https://www.onepiece-cardgame.com/products/decks/st27.php",
+    "contents": [],
+    "units": [],
+    "note": null,
+    "sources": [
+      {
+        "url": "https://www.onepiece-cardgame.com/products/decks/st27.php",
+        "checked_at": "2026-12-23T12:15:00Z",
+        "kind": "official_statement"
+      }
+    ]
+  }
+]

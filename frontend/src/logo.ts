@@ -3,4 +3,7 @@
  * To swap it, replace public/logo.png and this line. Set it to null and the header shows the site's own mark, public/icon.svg, again.
  * The app icon is made of the same picture: public/icon-192.png, icon-512.png and icon-maskable.png.
  */
-export const logo: { src: string; width: number; height: number } | null = { src: "./logo.png", width: 480, height: 177 };
+import { game } from "./game";
+
+const LOGOS: Record<string, { src: string; width: number; height: number }> = { naruto: { src: "./logo.png", width: 480, height: 177 } };
+export const logo: { src: string; width: number; height: number } | null = LOGOS[game.id] ?? null;

@@ -230,7 +230,7 @@ export const agent = {
   "agent.tab.settings": ["Settings", "הגדרות"],
   "agent.none": ["No run has been recorded yet.", "עוד לא נרשמה אף ריצה."],
   "agent.monitor": ["Monitoring agent", "סוכן ניטור"],
-  "agent.research": ["Naruto Daily Intelligence Agent", "סוכן המודיעין היומי של נארוטו"],
+  "agent.research": ["{game} Daily Intelligence Agent", "סוכן המודיעין היומי של {game}"],
   "agent.monitor.what": ["Reads Bandai's pages and the stores that allow it, compares prices and stock, ranks the offers and writes the daily report. It follows fixed rules and uses no AI.", "קורא את עמודי בנדאי ואת החנויות שמתירות זאת, משווה מחירים ומלאי, מדרג את ההצעות וכותב את הדוח היומי. הוא פועל לפי כללים קבועים, בלי AI."],
   "agent.research.what": ["Claude searches the web several times a day, each time in other places, for new stores, offers and announcements, checks known records again, and publishes only what passes the data checks.", "Claude מחפש ברשת כמה פעמים ביממה, בכל פעם במקומות אחרים, חנויות, הצעות והכרזות חדשות, בודק שוב רשומות קיימות, ומפרסם רק מה שעובר את בדיקות הנתונים."],
   "agent.control": ["Run, pause or resume", "הפעלה, השהיה או חידוש"],

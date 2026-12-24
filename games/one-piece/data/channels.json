@@ -1,0 +1,994 @@
+[
+  {
+    "id": "web-op-news-en",
+    "platform": "website",
+    "name": "One Piece Card Game news, English",
+    "url": "https://en.onepiece-cardgame.com/news/",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": "bandai",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-24T02:05:00Z",
+    "evidence": [
+      {
+        "text": "Bandai's own website for the game",
+        "text_he": "אתר המשחק של בנדאי עצמה",
+        "url": "https://en.onepiece-cardgame.com/news/",
+        "checked_at": "2026-12-24T02:05:00Z"
+      }
+    ]
+  },
+  {
+    "id": "web-op-news-ja",
+    "platform": "website",
+    "name": "One Piece Card Game news, Japanese",
+    "url": "https://www.onepiece-cardgame.com/news/",
+    "country": "JP",
+    "languages": [
+      "ja"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": "bandai",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-24T02:05:00Z",
+    "evidence": [
+      {
+        "text": "Bandai's own website for the game",
+        "text_he": "אתר המשחק של בנדאי עצמה",
+        "url": "https://www.onepiece-cardgame.com/news/",
+        "checked_at": "2026-12-23T22:49:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-onepiece-en",
+    "platform": "facebook_page",
+    "name": "One Piece Card Game English Version",
+    "url": "https://www.facebook.com/onepiecetcgen/",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Named as an official page in search results. Bandai's link to it was not checked",
+        "text_he": "מופיע כעמוד רשמי בתוצאות החיפוש. הקישור מצד Bandai לא נבדק",
+        "url": "https://www.facebook.com/onepiecetcgen/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-onepiece-kr",
+    "platform": "x",
+    "name": "【공식】원피스 카드게임",
+    "url": "https://x.com/ONEPIECE_tcg_KR",
+    "country": "KR",
+    "languages": [
+      "ko"
+    ],
+    "owner": "official",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Names itself the official Korean account. Bandai's link to it was not checked",
+        "text_he": "מציג את עצמו כחשבון הקוריאני הרשמי. הקישור מצד Bandai לא נבדק",
+        "url": "https://x.com/ONEPIECE_tcg_KR",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fo-dcinside-op",
+    "platform": "forum",
+    "name": "원피스 카드 게임 마이너 갤러리",
+    "url": "https://gall.dcinside.com/mgallery/board/view/?id=onepiececardgame&no=5217",
+    "country": "KR",
+    "languages": [
+      "ko"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "discussion"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=onepiececardgame&no=5217",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fo-daangn-op",
+    "platform": "forum",
+    "name": "원피스카드 커뮤니티",
+    "url": "https://cafe.daangn.com/wonpiseukadeu-k",
+    "country": "KR",
+    "languages": [
+      "ko"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "discussion",
+      "buy_sell"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://cafe.daangn.com/wonpiseukadeu-k",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "nl-sc-collection",
+    "platform": "newsletter",
+    "name": "SC Collection weekly newsletter",
+    "url": "https://www.sc-collection.sg/",
+    "country": "SG",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "sc-collection",
+    "topics": [
+      "one_piece",
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "preorders"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "email",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "The shop also has a Telegram group. Its link could not be read.",
+      "he": "לחנות יש גם קבוצת טלגרם. לא היה אפשר לקרוא את הקישור."
+    },
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Sign-up form on the shop's own site",
+        "text_he": "טופס הרשמה באתר החנות",
+        "url": "https://www.sc-collection.sg/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-gametrade",
+    "platform": "facebook_page",
+    "name": "Gametrade Distribuzione",
+    "url": "https://www.facebook.com/gametrade.it",
+    "country": "IT",
+    "languages": [
+      "it"
+    ],
+    "owner": "distributor",
+    "supplier": "gametrade",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.gametrade.it/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-gametrade",
+    "platform": "instagram",
+    "name": "Gametrade Distribuzione",
+    "url": "https://www.instagram.com/gametrade_distribuzione/",
+    "country": "IT",
+    "languages": [
+      "it"
+    ],
+    "owner": "distributor",
+    "supplier": "gametrade",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.gametrade.it/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-tcg-factory",
+    "platform": "facebook_page",
+    "name": "TCG Factory",
+    "url": "https://www.facebook.com/tcgfactory",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "tcg-factory",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcgfactory.com/en/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-tcg-factory",
+    "platform": "instagram",
+    "name": "TCG Factory",
+    "url": "https://www.instagram.com/tcgfactory/",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "tcg-factory",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcgfactory.com/en/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-tcg-factory",
+    "platform": "x",
+    "name": "TCG Factory",
+    "url": "https://twitter.com/tcgfactory",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "tcg-factory",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcgfactory.com/en/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-tcg-factory",
+    "platform": "youtube",
+    "name": "TCG Factory",
+    "url": "https://www.youtube.com/channel/UCuan5zd3htnP6HZUQcjxSLQ",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "tcg-factory",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcgfactory.com/en/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-southern-hobby",
+    "platform": "facebook_page",
+    "name": "Southern Hobby Distribution",
+    "url": "https://www.facebook.com/SouthernHobbyDistribution/",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "southern-hobby",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.southernhobby.com/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-southern-hobby",
+    "platform": "instagram",
+    "name": "Southern Hobby Distribution",
+    "url": "https://www.instagram.com/southernhobby/",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "distributor",
+    "supplier": "southern-hobby",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements",
+      "wholesale"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.southernhobby.com/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-onepiece-vault",
+    "platform": "facebook_page",
+    "name": "The One Piece Vault",
+    "url": "https://www.facebook.com/TheOnePieceVault",
+    "country": "RO",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "the-one-piece-vault",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.theonepiecevault.com/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-onepiece-vault",
+    "platform": "instagram",
+    "name": "The One Piece Vault",
+    "url": "https://www.instagram.com/theonepiecevault/",
+    "country": "RO",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "the-one-piece-vault",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://www.theonepiecevault.com/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-lorenzone",
+    "platform": "discord",
+    "name": "LorenZone",
+    "url": "https://discord.gg/yaWYPVE5BC",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": "lorenzone",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "access": "join",
+    "audience": {
+      "count": 1437,
+      "as_of": "2026-12-23"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://lorenzone.fr/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-lorenzone",
+    "platform": "facebook_page",
+    "name": "LorenZone",
+    "url": "https://www.facebook.com/profile.php?id=61551477920855",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": "lorenzone",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://lorenzone.fr/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-lorenzone",
+    "platform": "instagram",
+    "name": "LorenZone",
+    "url": "https://instagram.com/lorenzone.fr",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": "lorenzone",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://lorenzone.fr/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "yt-lorenzone",
+    "platform": "youtube",
+    "name": "LorenZone",
+    "url": "https://www.youtube.com/@LorenZone_fr",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": "lorenzone",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "youtube",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://lorenzone.fr/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "ig-metamorph",
+    "platform": "instagram",
+    "name": "Metamorph Center",
+    "url": "https://instagram.com/metamorph_tcg",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "metamorph-center",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "instagram",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://metamorphcenter.com/en",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "x-metamorph",
+    "platform": "x",
+    "name": "Metamorph Center",
+    "url": "https://x.com/metamorphcenter",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "metamorph-center",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "x",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://metamorphcenter.com/en",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "wa-metamorph",
+    "platform": "whatsapp",
+    "name": "Metamorph Center",
+    "url": "https://chat.whatsapp.com/ER9WdtpqjBS4jvyXG8yc2I",
+    "country": "ES",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "metamorph-center",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://metamorphcenter.com/en",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fg-tcg-ph",
+    "platform": "facebook_group",
+    "name": "TCG Philippines group",
+    "url": "https://www.facebook.com/share/g/1H3cndoVCt/",
+    "country": "PH",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": null,
+    "topics": [
+      "one_piece",
+      "tcg"
+    ],
+    "uses": [
+      "preorders",
+      "buy_sell"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": "facebook-groups",
+    "access": "join",
+    "audience": null,
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the owner's own website",
+        "text_he": "מקושר מהאתר הרשמי של הבעלים",
+        "url": "https://tcg-ph.com/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fg-sg-onepiece",
+    "platform": "facebook_group",
+    "name": "Singapore One Piece Trading Card Game Marketplace",
+    "url": "https://www.facebook.com/groups/1161433044705408/",
+    "country": "SG",
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "buy_sell"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": "facebook-groups",
+    "access": "unknown",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://www.facebook.com/groups/1161433044705408/posts/2052331638948873/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "fb-cardmarket-op",
+    "platform": "facebook_page",
+    "name": "Cardmarket - One Piece",
+    "url": "https://www.facebook.com/CardmarketOP/",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "marketplace",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "facebook-pages",
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://www.facebook.com/CardmarketOP/",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "tg-sg-onepiece",
+    "platform": "telegram",
+    "name": "One Piece TCG Maketplace 🇸🇬",
+    "url": "https://t.me/+e_6LiSEet1YwNGJl",
+    "country": "SG",
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "buy_sell"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "telegram",
+    "access": "join",
+    "audience": {
+      "count": 324,
+      "as_of": "2026-12-23"
+    },
+    "status": "found",
+    "note": null,
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Seen in public search results on the platform. Its owner was not checked",
+        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
+        "url": "https://t.me/+e_6LiSEet1YwNGJl",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  },
+  {
+    "id": "tg-op-pokemon",
+    "platform": "telegram",
+    "name": "One Piece and pokemon TCG",
+    "url": "https://t.me/+y3l_xIvF04hmNmFk",
+    "country": null,
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "one_piece"
+    ],
+    "uses": [
+      "buy_sell"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "telegram",
+    "access": "join",
+    "audience": {
+      "count": 291,
+      "as_of": "2026-12-23"
+    },
+    "status": "backlog",
+    "note": {
+      "en": "No business name or address is given. Do not pay here before the seller is identified.",
+      "he": "אין שם עסק או כתובת. לא לשלם שם לפני שמזהים את המוכר."
+    },
+    "discovered_at": "2026-12-23T19:11:00Z",
+    "evidence": [
+      {
+        "text": "Public invite page shows 291 members and offers worldwide shipping",
+        "text_he": "עמוד ההזמנה הציבורי מציג 291 חברים ומציע משלוח לכל העולם",
+        "url": "https://t.me/+y3l_xIvF04hmNmFk",
+        "checked_at": "2026-12-23T19:11:00Z"
+      }
+    ]
+  }
+]

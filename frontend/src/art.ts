@@ -1,4 +1,5 @@
 import type { Product } from "./data";
+import { game } from "./game";
 import { html, type Html } from "./html";
 
 /**
@@ -24,16 +25,25 @@ const THEMES: Record<string, Theme> = {
   "ST-03": DUNE,
   "DP-01": { ...GUST, kanji: "双", colours: ["#4d0f0c", "#cf3d26", "#ffc08f"] },
 };
+/** The sea, a voyage, treasure and a flag. The colours tell the many sets of this game apart. */
+const VOYAGE: Theme[] = [
+  { kanji: "海", motif: "wave", colours: ["#06263f", "#1f78b4", "#bfe4ff"] },
+  { kanji: "航", motif: "gust", colours: ["#4a0d10", "#c8372f", "#ffd2b0"] },
+  { kanji: "宝", motif: "dune", colours: ["#46300a", "#c08a1e", "#ffe7a6"] },
+  { kanji: "旗", motif: "bolt", colours: ["#241440", "#7549b8", "#e2d1ff"] },
+  { kanji: "嵐", motif: "gust", colours: ["#06302f", "#1f8f86", "#b8f0e2"] },
+];
 const BY_KIND: Record<string, Theme> = {
   premium: WAVE,
   accessory: { kanji: "決", motif: "bolt", colours: ["#3a0b0f", "#b3262b", "#ffb59a"] },
   starter_set: { ...GUST, kanji: "忍" },
 };
 /** Sets that are not listed above still get a stable look of their own. */
-const NEXT: Theme[] = [WAVE, DUNE, BOLT, GUST].map((theme) => ({ ...theme, kanji: "忍" }));
+const NEXT: Theme[] = game.id === "one-piece" ? VOYAGE : [WAVE, DUNE, BOLT, GUST].map((theme) => ({ ...theme, kanji: "忍" }));
 
 export function themeOf(product: Pick<Product, "code" | "kind">): Theme {
-  const known = (product.code && THEMES[product.code]) || BY_KIND[product.kind];
+  // The codes of starter decks repeat from game to game, so these looks are for Naruto's alone.
+  const known = game.id === "naruto" && ((product.code && THEMES[product.code]) || BY_KIND[product.kind]);
   if (known) return known;
   const seed = [...(product.code ?? product.kind)].reduce((sum, c) => sum + c.charCodeAt(0), 0);
   return NEXT[seed % NEXT.length]!;
@@ -62,7 +72,7 @@ function face(theme: Theme, code: string, lang: string): Html {
       <path d="${MOTIFS[theme.motif]}" fill="none" stroke="${light}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".45" />
       <text x="50" y="93" text-anchor="middle" font-size="58" fill="${deep}" class="art-kanji">${theme.kanji}</text>
       <path d="M0 132 100 118V176H0Z" fill="${deep}" opacity=".88" />
-      <text x="9" y="${code ? 156 : 158}" font-size="${code ? 21 : 13}" fill="#fff" class="art-code">${code || "NARUTO"}</text>
+      <text x="9" y="${code ? 156 : 158}" font-size="${code ? 21 : 13}" fill="#fff" class="art-code">${code || game.name.en.toUpperCase()}</text>
       <text x="9" y="169" font-size="8" fill="${light}" class="art-small">${lang === "ja" ? "日本語版" : "ENGLISH"}</text>
     </g>`;
 }
@@ -143,8 +153,9 @@ function shape(product: Product, unit: string): Html {
     case "booster_pack":
       return html`${at("translate(88 44) rotate(-9 50 88) scale(.94)", packShape(theme, code, lang))}${at("translate(136 30) rotate(5 50 88)", packShape(theme, code, lang))}`;
     case "double_pack":
-      return html`${at("translate(74 40) rotate(-8 50 88) scale(.95)", packShape(GUST, "NT-01", lang))}${at("translate(148 36) rotate(8 50 88) scale(.95)", packShape(theme, code, lang))}`;
+      return html`${at("translate(74 40) rotate(-8 50 88) scale(.95)", packShape(...(game.id === "naruto" ? [GUST, "NT-01"] as const : [theme, code] as const), lang))}${at("translate(148 36) rotate(8 50 88) scale(.95)", packShape(theme, code, lang))}`;
     case "starter_set":
+      if (game.id !== "naruto") return at("translate(98 32)", boxShape(theme, code, lang, 26));
       return html`${at("translate(50 38) scale(.98)", boxShape(GUST, "ST-01", lang, 22))}${at("translate(164 38) scale(.98)", boxShape(BOLT, "ST-02", lang, 22))}`;
     case "premium":
       return html`${[-16, 0, 16].map((angle, i) => at(`translate(${74 + i * 36} ${38 + Math.abs(i - 1) * 10}) rotate(${angle} 50 170) scale(.92)`, html`<rect x="-4" y="-4" width="108" height="184" rx="8" fill="#f4eee6" />`, face({ ...theme, kanji: ["火", "気", "水"][i]! }, "", lang)))}`;

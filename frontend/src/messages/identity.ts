@@ -8,7 +8,7 @@ export const identity = {
   "identity.unit": ["The package: {value}.", "האריזה: {value}."],
 
   "identity.other_game": ["This is another card game: {value}.", "זה משחק קלפים אחר: {value}."],
-  "identity.not_this_game": ["Nothing here names Bandai's Naruto Card Game.", "אין כאן אזכור של Naruto Card Game של בנדאי."],
+  "identity.not_this_game": ["Nothing here names Bandai's {official}.", "אין כאן אזכור של {official} של בנדאי."],
   "identity.product_unclear": ["The text does not say which product it is.", "לא ברור מהטקסט איזה מוצר זה."],
   "identity.product_mismatch": ["The shop's title does not match the product recorded here.", "הכותרת בחנות לא תואמת למוצר הרשום כאן."],
   "identity.several_products": ["Several products share one text: {value}.", "כמה מוצרים מופיעים באותו טקסט: {value}."],
@@ -49,7 +49,7 @@ export const identity = {
   "identity.tab": ["Check a listing", "בדיקת מודעה"],
   "identity.lead": ["Paste the title of a listing to see which product, edition and package it really is, and what does not fit.", "מדביקים את הכותרת של מודעה, ורואים איזה מוצר, מהדורה ואריזה זה באמת ומה לא מסתדר."],
   "identity.text": ["Title or description", "כותרת או תיאור"],
-  "identity.text.hint": ["Naruto Card Game NT-01 booster box English", "Naruto Card Game NT-01 booster box English"],
+  "identity.text.hint": ["{official} {code} booster box English", "{official} {code} booster box English"],
   "identity.url": ["Link", "קישור"],
   "identity.barcode.field": ["Barcode (UPC, EAN or JAN)", "ברקוד (UPC, EAN או JAN)"],
   "identity.country": ["Seller's country", "מדינת המוכר"],

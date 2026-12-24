@@ -1,0 +1,166 @@
+[
+  {
+    "id": "bandai-op-news",
+    "name": "Bandai news, One Piece",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://en.onepiece-cardgame.com/news/",
+    "every_minutes": 30,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T12:17:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. Only the product codes, dates, prices and links are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "bandai-op-products",
+    "name": "Bandai products, One Piece",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://en.onepiece-cardgame.com/products/",
+    "every_minutes": 30,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T12:17:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. Only the product codes, dates, prices and links are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "bandai-op-jp-news",
+    "name": "Bandai news, One Piece, Japan",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://www.onepiece-cardgame.com/news/",
+    "every_minutes": 30,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T12:17:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. Only the product codes, dates, prices and links are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "bandai-op-jp-products",
+    "name": "Bandai products, One Piece, Japan",
+    "kind": "official_site",
+    "connector": "official_page",
+    "url": "https://www.onepiece-cardgame.com/products/",
+    "every_minutes": 30,
+    "offer": null,
+    "terms_url": "https://www.bandai.co.jp/en/site/notice/",
+    "terms_checked_at": "2026-12-23T12:17:00Z",
+    "terms_note": "The site bars reproducing its text and images. Bandai's corporate terms allow personal use and say nothing about automated reading. Only the product codes, dates, prices and links are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-op-19",
+    "name": "Universe TCG, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-24-packs-english",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "op-19-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-eb-06",
+    "name": "Universe TCG, EB-06 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-booster-box-24-packs-english",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "eb-06-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-peb-01",
+    "name": "Universe TCG, PEB-01 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-box-12-packs-english",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "peb-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-turol-op-20",
+    "name": "Turol Games, OP-20 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/135885-one-piece-card-game-booster-display-op-20-24-packs-english",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "turol",
+      "product": "op-20-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice and terms say nothing against automated reading. Only the price is followed: the page's data says it can be ordered while the page itself says it is waiting for stock.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-nosolomerch-eb-07",
+    "name": "NoSoloMerch, EB-07 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "nosolomerch",
+      "product": "eb-07-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice, terms and robots.txt say nothing against automated reading.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-19-ja",
+    "name": "Fantasia Cards, Japanese OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op19-come-in-world-display-jp",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-19-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  }
+]

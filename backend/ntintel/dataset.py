@@ -21,7 +21,9 @@ from pydantic import (
     model_validator,
 )
 
-DATA_DIR = Path(__file__).parents[2] / "data"
+from ntintel.games import GAME, ROOT, Game, data_file
+
+DATA_DIR = ROOT / "data"
 
 EvidenceKind = Literal[
     "official_statement", "supplier_document", "retailer_page", "third_party_report"
@@ -333,6 +335,15 @@ class Supplier(Model):
     terms: list[Term] = []
     discovered_at: AwareDatetime | None = None
     verified_at: AwareDatetime | None = None
+
+
+class Listing(Model):
+    """What a store says about one game other than Naruto, whose own facts are in suppliers.json."""
+
+    supplier: Slug
+    distributor: bool  # Bandai names it as a distributor of this game
+    languages: list[Language]
+    claims: list[Claim] = Field(min_length=1)
 
 
 class ForwarderFee(Claim):
@@ -868,17 +879,55 @@ class Dataset(Model):
     accounts: list[AccountAccess] = []
     checkouts: list[Checkout] = []
     import_rules: list[ImportRule] = []
+    listings: list[Listing] = []
 
 
-def read_dataset(directory: Path = DATA_DIR) -> Dataset:
-    return Dataset(
+def read_dataset(directory: Path | None = None) -> Dataset:
+    """The chosen game's data, or that of one folder."""
+    data = Dataset(
         **{
             name: TypeAdapter(list[dict]).validate_python(
-                json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
+                json.loads(
+                    (directory / f"{name}.json" if directory else data_file(name)).read_text(
+                        encoding="utf-8"
+                    )
+                )
             )
             for name in Dataset.model_fields
         }
     )
+    return data if GAME.bandai_game is None else for_game(data, GAME)
+
+
+NARUTO_ONLY = re.compile(r"naruto|ナルト|火影|\bnt-?\d", re.IGNORECASE)
+
+
+def for_game(data: Dataset, game: Game) -> Dataset:
+    """The stores as seen from another game. The same rules as forGame in frontend/src/data.ts."""
+    languages = {p.id: p.language for p in data.products}
+    listings = {x.supplier: x for x in data.listings}
+
+    def about[C: Claim](claims: list[C]) -> list[C]:
+        return [c for c in claims if not NARUTO_ONLY.search(c.text)]
+
+    def seen(s: Supplier) -> Supplier:
+        listing = listings.get(s.id)
+        sold = [languages[o.product] for o in data.offers if o.supplier == s.id]
+        confirmed = s.status != "verified_supplier" or (listing and listing.distributor)
+        return s.model_copy(
+            update={
+                "naruto_listed": bool(listing or sold or game.bandai_game in s.bandai_games),
+                "naruto_languages": [
+                    *dict.fromkeys([*(listing.languages if listing else []), *sold])
+                ],
+                "status": s.status if confirmed else "trusted_candidate",
+                "claims": [*(listing.claims if listing else []), *about(s.claims)],
+                "risks": about(s.risks),
+                "terms": about(s.terms),
+            }
+        )
+
+    return data.model_copy(update={"suppliers": [seen(s) for s in data.suppliers]})
 
 
 def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
@@ -996,6 +1045,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _check_problems(data, now)
     problems += _account_problems(data)
     problems += _checkout_problems(data)
+    problems += _listing_problems(data)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
     ]
@@ -1215,6 +1265,21 @@ def _checkout_problems(data: Dataset) -> list[str]:
     return problems
 
 
+def _listing_problems(data: Dataset) -> list[str]:
+    problems: list[str] = []
+    suppliers = {s.id for s in data.suppliers}
+    ids = [x.supplier for x in data.listings]
+    problems += [f"listing {i}: listed twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    for record in data.listings:
+        if record.supplier not in suppliers:
+            problems.append(f"listing {record.supplier}: unknown supplier")
+        if record.distributor and not _has_primary(record.claims):
+            problems.append(f"listing {record.supplier}: only Bandai can name a distributor")
+        if any(not c.text_he for c in record.claims):
+            problems.append(f"listing {record.supplier}: a claim has no Hebrew text")
+    return problems
+
+
 def _account_claims(record: AccountAccess) -> list[Claim]:
     single = [record.paid_membership, record.automation_evidence]
     return [
@@ -1227,9 +1292,6 @@ def _account_claims(record: AccountAccess) -> list[Claim]:
 
 def _host(url: HttpUrl | None) -> str:
     return (url.host or "").removeprefix("www.") if url else ""
-
-
-OFFICIAL_SITE = "www.naruto-cardgame.com"
 
 
 def _msrp_problems(data: Dataset) -> list[str]:
@@ -1252,7 +1314,8 @@ def _msrp_problems(data: Dataset) -> list[str]:
         if key in seen:
             problems.append(f"{label}: listed twice")
         seen.add(key)
-        if record.source.kind != "official_statement" or record.source.url.host != OFFICIAL_SITE:
+        official = record.source.url.host in GAME.official_sites
+        if record.source.kind != "official_statement" or not official:
             problems.append(f"{label}: needs Bandai's own page as its source")
         if (record.state == "published") != (record.price is not None):
             problems.append(f"{label}: state and price disagree")
@@ -1431,6 +1494,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
     found += [f.source for c in data.checkouts for f in c.facts]
     found += [e.source for e in data.events]
     found += data.import_rules
+    found += [c for x in data.listings for c in x.claims]
     return found
 
 

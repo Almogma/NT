@@ -1,0 +1,127 @@
+[
+  {
+    "id": "op-restriction-2611",
+    "channel": "web-op-news-en",
+    "url": "https://en.onepiece-cardgame.com/news/restriction-2611.html",
+    "also_at": [],
+    "published_on": "2026-11-17",
+    "discovered_at": "2026-12-24T02:05:00Z",
+    "checked_at": "2026-12-24T02:05:00Z",
+    "language": "en",
+    "original": "Banned/Restricted Card Addition Notice",
+    "summary": {
+      "en": "Bandai added cards to the banned and restricted list. This can move the prices of older sets.",
+      "he": "בנדאי הוסיפה קלפים לרשימת הקלפים האסורים והמוגבלים. זה יכול להשפיע על מחירי סטים ישנים."
+    },
+    "products": [],
+    "kind": "announcement",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  },
+  {
+    "id": "op-regionals-s2",
+    "channel": "web-op-news-en",
+    "url": "https://en.onepiece-cardgame.com/events/regional-season2-26-27.html",
+    "also_at": [],
+    "published_on": null,
+    "discovered_at": "2026-12-24T02:05:00Z",
+    "checked_at": "2026-12-24T02:05:00Z",
+    "language": "en",
+    "original": "Championship 26-27 Regionals Season 2",
+    "summary": {
+      "en": "Bandai features the second season of the 2026-27 regional championships on its news page.",
+      "he": "בנדאי מציגה בעמוד החדשות את העונה השנייה של האליפויות האזוריות 2026-27."
+    },
+    "products": [],
+    "kind": "event",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  },
+  {
+    "id": "op-peb-01-listed",
+    "channel": "web-op-news-en",
+    "url": "https://en.onepiece-cardgame.com/products/peb01.html",
+    "also_at": [],
+    "published_on": null,
+    "discovered_at": "2026-12-23T12:17:00Z",
+    "checked_at": "2026-12-23T12:17:00Z",
+    "language": "en",
+    "original": "PREMIUM EXTRA BOOSTER -THE DRAWING OF YOUR DREAMS-",
+    "summary": {
+      "en": "Bandai lists a new premium set, PEB-01, for 23 April 2027 at $7.99 per pack of 16 cards.",
+      "he": "בנדאי מציגה סט פרימיום חדש, PEB-01, ל-23 באפריל 2027 במחיר $7.99 לחבילה של 16 קלפים."
+    },
+    "products": [
+      "peb-01-en"
+    ],
+    "kind": "announcement",
+    "price": {
+      "amount": 7.99,
+      "currency": "USD"
+    },
+    "unit": "booster_pack",
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  },
+  {
+    "id": "op-19-listed",
+    "channel": "web-op-news-en",
+    "url": "https://en.onepiece-cardgame.com/products/op19.html",
+    "also_at": [],
+    "published_on": null,
+    "discovered_at": "2026-12-23T12:17:00Z",
+    "checked_at": "2026-12-23T12:17:00Z",
+    "language": "en",
+    "original": "BOOSTER PACK -COME IN, WORLD-",
+    "summary": {
+      "en": "Bandai lists OP-19 for 5 March 2027 at $4.99 per pack, with pre-release events from 26 February.",
+      "he": "בנדאי מציגה את OP-19 ל-5 במרץ 2027 במחיר $4.99 לחבילה, עם אירועי טרום השקה מ-26 בפברואר."
+    },
+    "products": [
+      "op-19-en"
+    ],
+    "kind": "announcement",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "unit": "booster_pack",
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  },
+  {
+    "id": "op-heroines-cup",
+    "channel": "web-op-news-ja",
+    "url": "https://www.onepiece-cardgame.com/events/heroines-cup-3on3_2026.html",
+    "also_at": [],
+    "published_on": "2026-10-02",
+    "discovered_at": "2026-12-23T22:49:00Z",
+    "checked_at": "2026-12-23T22:49:00Z",
+    "language": "ja",
+    "original": "「Heroines CUP -3on3-」のイベント情報を公開！",
+    "summary": {
+      "en": "Bandai Japan published the details of the Heroines CUP, a team event of three against three.",
+      "he": "בנדאי יפן פרסמה את פרטי ה-Heroines CUP, אירוע קבוצות של שלושה מול שלושה."
+    },
+    "products": [],
+    "kind": "event",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "verified"
+  }
+]

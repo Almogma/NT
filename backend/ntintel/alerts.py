@@ -20,11 +20,12 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from pywebpush import WebPushException, webpush
 
 from ntintel.connectors import ZERO_DECIMAL
+from ntintel.games import GAME
 from ntintel.items import Item, Kind, Text, premium_text
 from ntintel.msrp import within_premium
 
 CHANNELS = ("telegram", "discord", "email", "web_push")
-SITE = "https://almogma.github.io/NT/"
+SITE = f"https://almogma.github.io/NT/{GAME.path}"
 SITE_ORIGIN = "https://almogma.github.io"  # push services take no path here
 MAX_LISTED = 10  # items spelled out in one message
 QUOTE_LIMIT = 500

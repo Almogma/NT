@@ -32,6 +32,7 @@ from ntintel.closed import why_closed
 from ntintel.cloud import Live
 from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_dataset
 from ntintel.freshness import Freshness, Record, note, overdue
+from ntintel.games import GAME, data_file, data_path
 from ntintel.identity import check_offer
 from ntintel.opportunities import HOT, Opportunities
 from ntintel.runs import Failure, Run, identity, write
@@ -40,7 +41,7 @@ ROOT = DATA_DIR.parent
 RECORD = "research/run.json"
 PLACES_FILE = ROOT / "research/places.json"
 MAY_CHANGE = {
-    f"data/{name}.json"
+    data_path(name)
     for name in (
         "suppliers",
         "offers",
@@ -57,6 +58,7 @@ MAY_CHANGE = {
         "accounts",
         "checkouts",
         "he",
+        "listings",
     )
 }
 # Records are updated, never deleted: a closed offer is history. The backlog is only a to-do list.
@@ -325,9 +327,9 @@ def git(*arguments: str) -> str:
 
 def dataset_at(revision: str) -> Dataset:
     with tempfile.TemporaryDirectory() as place:
-        there = git("ls-tree", "--name-only", revision, "data/").split()
+        there = git("ls-tree", "-r", "--name-only", revision, "data/", f"{GAME.data}/").split()
         for name in Dataset.model_fields:
-            file = f"data/{name}.json"  # A kind that is newer than this revision has none yet.
+            file = data_path(name)  # A kind that is newer than this revision has none yet.
             text = git("show", f"{revision}:{file}") if file in there else "[]"
             (Path(place) / f"{name}.json").write_text(text, encoding="utf-8")
         return read_dataset(Path(place))
@@ -402,7 +404,7 @@ def main() -> int:
             records = fresh.records if fresh else []
             print(due(read_dataset(), read_settings(), live, records, datetime.now(UTC), ranked))
         case ["note", topic, ref, ("ok" | "unreachable" | "barred" | "unclear") as answer]:
-            data = read_dataset(DATA_DIR)
+            data = read_dataset()
             topic = TypeAdapter(Topic).validate_python(topic)
             reason = None if answer == "ok" else answer
             checks = note(data.checks, topic, ref, reason, datetime.now(UTC))
@@ -412,7 +414,7 @@ def main() -> int:
                 return 1
             rows = [c.model_dump(mode="json") for c in data.checks]
             text = json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
-            (DATA_DIR / "checks.json").write_text(text, encoding="utf-8")
+            data_file("checks").write_text(text, encoding="utf-8")
         case ["known", *urls]:
             data = read_dataset()
             known = addresses(data.model_dump())

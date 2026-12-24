@@ -1,5 +1,5 @@
 /** The purchase someone is working out, shared by the calculator and by every page that shows a landed estimate. */
-import { events, type Money } from "./data";
+import { mainProduct, productById, type Money } from "./data";
 import { today } from "./dates";
 import { landedCost, type LandedCost, type Scenario } from "./landed";
 import { rates } from "./money";
@@ -16,11 +16,11 @@ export interface Draft extends Scenario {
   shippingOptions: { name: string; price: Money }[];
 }
 
-const launch = events.find((e) => e.id === "launch-en")!.start;
+const launch = productById.get(mainProduct)!.release_date;
 
 export const blank = (): Draft => ({
   lines: [], shipping: null, paymentFeePercent: null, conversionFeePercent: null, dutyPercent: null, vatPercent: 18,
-  payOn: today(), expectedOn: launch, depositPercent: null, rateShiftPercent: 5, shippingOptions: [],
+  payOn: today(), expectedOn: launch ?? today(), depositPercent: null, rateShiftPercent: 5, shippingOptions: [],
 });
 
 export let draft: Draft = { ...blank(), ...load<Partial<Draft>>("draft", {}) };

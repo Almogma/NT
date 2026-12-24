@@ -1,0 +1,1562 @@
+[
+  {
+    "product": "peb-01-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 7.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $7.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/peb01.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-19-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/op19.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "eb-06-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/eb06.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-18-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/op18.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "eb-05-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/eb05.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-17-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op17/",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-16-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/op16.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-15-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op15-eb04.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "eb-03-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/eb03.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-14-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op14-eb04.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-13-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op13/",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "prb-02-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 5.49,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $5.49 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/prb02.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-12-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op12.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-11-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op11.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "eb-02-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/eb02.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-10-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.99 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op10.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-09-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.49 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op09/",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "prb-01-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 5.49,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $5.49 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/prb01.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-08-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.49 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op08.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-07-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.49 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op07.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "eb-01-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.49 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/eb01.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-06-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.49 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op06.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-05-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.49 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op05/",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-04-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.49,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.49 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op04.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-03-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.19,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.19 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op03.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-02-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.19,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.19 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op02.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-01-en",
+    "unit": "booster_pack",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 4.19,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $4.19 per pack",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:17:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/boosters/op01.php",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-38-en",
+    "unit": "starter_deck",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 16.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $16.99",
+    "announced_on": null,
+    "seen_at": "2026-12-24T09:10:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/st38.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-37-en",
+    "unit": "starter_deck",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 16.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $16.99",
+    "announced_on": null,
+    "seen_at": "2026-12-24T09:10:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/st37.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "sd-01-en",
+    "unit": "starter_set",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 24.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $24.99",
+    "announced_on": null,
+    "seen_at": "2026-12-24T09:10:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/sd01.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-36-en",
+    "unit": "starter_deck",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $11.99",
+    "announced_on": null,
+    "seen_at": "2026-12-24T09:10:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/st36.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-35-en",
+    "unit": "starter_deck",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $11.99",
+    "announced_on": null,
+    "seen_at": "2026-12-24T09:10:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/st35.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-34-en",
+    "unit": "starter_deck",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $11.99",
+    "announced_on": null,
+    "seen_at": "2026-12-24T09:10:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/st34.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-33-en",
+    "unit": "starter_deck",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $11.99",
+    "announced_on": null,
+    "seen_at": "2026-12-24T09:10:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/st33.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-32-en",
+    "unit": "starter_deck",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $11.99",
+    "announced_on": null,
+    "seen_at": "2026-12-24T09:10:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/st32.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-31-en",
+    "unit": "starter_deck",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $11.99",
+    "announced_on": null,
+    "seen_at": "2026-12-24T09:10:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/st31.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-30-en",
+    "unit": "starter_deck",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 19.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $19.99",
+    "announced_on": null,
+    "seen_at": "2026-12-24T09:10:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/st30.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-29-en",
+    "unit": "starter_deck",
+    "region": "global",
+    "state": "published",
+    "price": {
+      "amount": 16.99,
+      "currency": "USD"
+    },
+    "tax_included": null,
+    "quote": "USD $16.99",
+    "announced_on": null,
+    "seen_at": "2026-12-24T09:10:00Z",
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/decks/st29.php",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "peb-01-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 440,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "440円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/peb01.html",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-19-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 240,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "240円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/op19.html",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "eb-06-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 240,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "240円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-18-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 240,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "240円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/op18.html",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "eb-05-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 240,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "240円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-17-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 240,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "240円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op17/",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-16-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/op16.html",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-15-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op15.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "eb-04-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/eb04.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-14-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op14.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "eb-03-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/eb03.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-13-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op13/",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "prb-02-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "550円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/prb02.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-12-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op12.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-11-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op11.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "eb-02-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/eb02.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-10-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op10.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-09-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op09/",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "prb-01-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "550円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/prb01.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-08-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op08.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-07-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op07.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "eb-01-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/eb01.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-06-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op06.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-05-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op05/",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-04-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 220,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "220円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op04.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-03-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 198,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "198円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op03.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-02-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 198,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "198円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op02.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "op-01-ja",
+    "unit": "booster_pack",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 198,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "198円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T22:49:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/boosters/op01.php",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-38-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 1430,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "1,430円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/st38.html",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-37-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 1430,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "1,430円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/st37.html",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-36-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "550円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/st36.html",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-35-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "550円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/st35.html",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-34-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "550円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/st34.html",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-33-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "550円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/st33.html",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-32-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "550円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/st32.html",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-31-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "550円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/st31.html",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-30-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 1980,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "1,980円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/st30.html",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-29-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 1430,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "1,430円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/decks/st29.php",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-28-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "550円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/decks/st28.php",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  },
+  {
+    "product": "st-27-ja",
+    "unit": "starter_deck",
+    "region": "japan",
+    "state": "published",
+    "price": {
+      "amount": 550,
+      "currency": "JPY"
+    },
+    "tax_included": true,
+    "quote": "550円(税込)",
+    "announced_on": null,
+    "seen_at": "2026-12-23T12:15:00Z",
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/decks/st27.php",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    },
+    "history": []
+  }
+]

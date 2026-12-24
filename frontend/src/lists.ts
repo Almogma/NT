@@ -1,4 +1,5 @@
 /** Named lists: a page with its filters, saved under a name, that remembers what was in it when last opened. */
+import { mainProduct } from "./data";
 import { t, type Key } from "./i18n";
 import { offerKey } from "./offers";
 import { load, save } from "./store";
@@ -64,7 +65,7 @@ export function markSeen(page: string, params: URLSearchParams): void {
 }
 
 const IDEAS: [Key, SavedList["page"], string][] = [
-  ["lists.idea.cases.en", "hunter", "product=nt-01-en&unit=booster_case&state=all"],
+  ["lists.idea.cases.en", "hunter", `product=${mainProduct}&unit=booster_case&state=all`],
   ["lists.idea.cases.ja", "hunter", "language=ja&unit=booster_case&state=all"],
   ["lists.idea.israel", "suppliers", "israel=1"],
   ["lists.idea.paypal", "suppliers", "pay=paypal"],

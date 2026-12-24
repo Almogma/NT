@@ -5,7 +5,8 @@ import { cover } from "../cover";
 import { eventRow, leadCard, productCard } from "../cards";
 import { storeCard } from "./storecard";
 import { credibilityOf } from "../credibility";
-import { events, lastChecked, offers, productById, products, shownSuppliers, supplierById, suppliers, type CalendarEvent } from "../data";
+import { events, lastChecked, mainProduct, offers, productById, products, shownSuppliers, supplierById, suppliers, type CalendarEvent, type Language } from "../data";
+import { game } from "../game";
 import { addDays, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, pick, t, tr, type Key } from "../i18n";
@@ -28,14 +29,17 @@ import { newsBlock } from "./news";
 import { hotZone } from "./hotzone";
 import { kept, outside, rerender, section as plainSection, type View } from "../view";
 
-const byId = (id: string) => events.find((e) => e.id === id)!;
-const launch = byId("launch-en");
-const launchJa = byId("launch-ja");
-const limitedSet = byId("limited-en");
+const byId = (id: string) => events.find((e) => e.id === id);
+/** The release to count down to: the one named for the game, or the next one in that language. */
+const release = (language: Language): CalendarEvent | undefined =>
+  game.launch ? byId(game.launch[language]) : events.find((e) => e.kind === "release" && e.language === language && e.start >= today());
+const launch = release("en");
+const launchJa = release("ja");
+const limitedSet = game.milestone ? byId(game.milestone) : undefined;
 
 function road(now: string): Html {
   const ahead = events.filter((e) => (e.end ?? e.start) >= now);
-  const last = events.at(-1)!.start;
+  const last = events.at(-1)?.start ?? now;
   const span = Math.max(daysBetween(now, last), 1);
   const at = (date: string) => (Math.max(daysBetween(now, date), 0) / span) * 100;
   const months: Html[] = [];
@@ -53,8 +57,8 @@ function road(now: string): Html {
   return html`<div class="road" aria-label="${t("command.road")}" role="group">
     <div class="milestones" aria-hidden="true">
       ${milestone(now, t("command.today"))}
-      ${now < limitedSet.start && milestone(limitedSet.start, t("command.limited"))}
-      ${now < launch.start && milestone(launch.start, t("command.launch"))}
+      ${limitedSet && now < limitedSet.start && milestone(limitedSet.start, t("command.limited"))}
+      ${launch && now < launch.start && milestone(launch.start, t("command.launch"))}
     </div>
     <ul class="track">${ahead.map(mark)}</ul>
     <ol class="months" aria-hidden="true">${months}</ol>
@@ -76,7 +80,7 @@ const staysHome = (url: string): boolean => suppliers.some((s) => s.website !== 
 
 function nextStep(now: string): Html | null {
   const step = (title: string, why: string, button: string, hash: string) => html`<section class="next-step">
-    <div><p class="eyebrow">${t("command.next")}</p><h2>${title.split(/(NT\w*-\d+)/).map((part, i) => (i % 2 ? html`<span class="nowrap">${part}</span>` : part))}</h2><p>${why}</p></div>
+    <div><p class="eyebrow">${t("command.next")}</p><h2>${title.split(/([A-Z]{2,3}\w*-\d+)/).map((part, i) => (i % 2 ? html`<span class="nowrap">${part}</span>` : part))}</h2><p>${why}</p></div>
     <a class="button primary" href="${hash}">${button}</a>
   </section>`;
   const due = deals.filter((d) => d.followUpOn && d.followUpOn <= now && d.stage !== "delivered").toSorted((a, b) => a.followUpOn.localeCompare(b.followUpOn))[0];
@@ -158,16 +162,16 @@ export const command: View = {
     const fresh = newsSince("1");
     const got = (test: (n: (typeof fresh)[number]) => boolean) => fresh.filter(test).length;
     const closing = events.filter((e) => e.kind === "deadline" && e.start >= now && daysBetween(now, e.start) <= 14).length;
-    const main = productById.get("nt-01-en")!;
+    const main = productById.get(mainProduct)!;
     const stores = radar();
 
     return html`
       <section class="hero ${cover && "has-cover"}">
         ${!cover && heroScene()}
         <div class="hero-text">
-          <div class="hero-head"><p class="eyebrow">${t("command.eyebrow")}</p>
-          <h1 tabindex="-1">${t("command.headline")}</h1></div>
-          <div class="hero-body"><div class="counts">${count(now, launch)}${count(now, launchJa)}</div>
+          <div class="hero-head"><p class="eyebrow">${t(game.launch ? "command.eyebrow" : "command.eyebrow.next")}</p>
+          <h1 tabindex="-1">${t(game.launch ? "command.headline" : "command.headline.next")}</h1></div>
+          <div class="hero-body"><div class="counts">${launch && count(now, launch)}${launchJa && count(now, launchJa)}</div>
           <p class="hero-actions"><a class="button primary" href="#/products?id=${main.id}">${icon("cards")}${t("home.view")}</a><a class="button" href="#/launch">${icon("rocket")}${t("nav.launch")}</a><a class="button" href="#/alerts?product=${main.id}">${icon("bell")}${t("home.alert")}</a></p></div>
         </div>
         ${cover
