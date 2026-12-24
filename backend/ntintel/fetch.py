@@ -13,6 +13,7 @@ USER_AGENT = "ntintel/0.2 (personal release and price watch)"
 MAX_BYTES = 5_000_000
 MAX_REDIRECTS = 3
 HOST_GAP = 5.0  # seconds between two requests to one host
+ANY_GAP = 4.0  # between any two requests: many shops share one platform, which counts them together
 ROBOTS_TTL = 86_400.0
 
 
@@ -46,6 +47,7 @@ class Fetcher:
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
         etags: dict[str, str] | None = None,
+        gap: float = 0,
     ) -> None:
         """With `etags`, a page that did not change is not sent again and raises Unchanged. The
         caller drops the entry of a page it could not make sense of."""
@@ -54,6 +56,7 @@ class Fetcher:
         self.clock = clock
         self.sleep = sleep
         self.etags = etags
+        self.gap = gap  # seconds between two requests, whatever their hosts
         self._last: dict[str, float] = {}
         self._robots: dict[str, tuple[float, Protego]] = {}
 
@@ -106,7 +109,9 @@ class Fetcher:
 
     def _request(self, url: str, etag: str | None = None) -> Response:
         host = urlsplit(url).hostname or ""
-        wait = self._last.get(host, float("-inf")) + HOST_GAP - self.clock()
+        latest = max(self._last.values(), default=float("-inf"))
+        free = max(self._last.get(host, float("-inf")) + HOST_GAP, latest + self.gap)
+        wait = free - self.clock()
         if wait > 0:
             self.sleep(wait)
         try:
