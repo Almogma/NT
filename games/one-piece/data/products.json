@@ -700,10 +700,7 @@
     "name": "Starter Deck Baroque Works",
     "name_ja": "バロックワークス",
     "release_date": "2026-12-19",
-    "msrp": {
-      "amount": 1430,
-      "currency": "JPY"
-    },
+    "msrp": null,
     "status": "verified",
     "official_url": "https://www.onepiece-cardgame.com/products/st38.html",
     "contents": [],

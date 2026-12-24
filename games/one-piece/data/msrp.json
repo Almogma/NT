@@ -1323,18 +1323,15 @@
     "product": "st-38-ja",
     "unit": "starter_deck",
     "region": "japan",
-    "state": "published",
-    "price": {
-      "amount": 1430,
-      "currency": "JPY"
-    },
-    "tax_included": true,
-    "quote": "1,430円(税込)",
+    "state": "not_shown",
+    "price": null,
+    "tax_included": null,
+    "quote": null,
     "announced_on": null,
-    "seen_at": "2026-12-23T12:15:00Z",
+    "seen_at": null,
     "source": {
       "url": "https://www.onepiece-cardgame.com/products/st38.html",
-      "checked_at": "2026-12-23T12:15:00Z",
+      "checked_at": "2026-12-24T13:34:47Z",
       "kind": "official_statement"
     },
     "history": []
