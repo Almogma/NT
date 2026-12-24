@@ -447,7 +447,7 @@
  },
  {
   "supplier": "banana-games",
-  "checked_at": "2026-12-24T13:20:00Z",
+  "checked_at": "2026-12-24T21:57:00Z",
   "reviews": [
    {
     "platform": "google",
@@ -455,9 +455,24 @@
     "rating": 4.7,
     "scale": 5,
     "count": 1069,
-    "themes": [],
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Patient and friendly staff who explain prices, as a city guide sums up the reviews.",
+      "text_he": "צוות סבלני ואדיב שמסביר את המחירים, לפי סיכום הביקורות במדריך עירוני."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Trade-in prices below those of some competitors.",
+      "text_he": "מחירי קנייה מלקוחות נמוכים מאלה של חלק מהמתחרים."
+     }
+    ],
     "as_of": "2026-12-07T06:00:00Z",
-    "checked_at": "2026-12-24T13:20:00Z",
+    "checked_at": "2026-12-24T21:57:00Z",
     "caution": {
      "en": "Google reviews as quoted by a shop directory, without their text or dates. Most are about the shop itself.",
      "he": "ביקורות גוגל כפי שצוטטו במדריך חנויות, בלי הטקסט ובלי תאריכים. רובן על החנות הפיזית."
@@ -483,9 +498,37 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2022-08-22"
+   },
+   {
+    "url": "https://ultraman-cardgame.com/page/ca/news/news-detail/259",
+    "checked_at": "2026-12-24T21:57:00Z",
+    "kind": "official_statement",
+    "text": "The official site of the Ultraman Card Game lists a release tournament at the shop, 530 Yonge Street, in February 2026.",
+    "text_he": "האתר הרשמי של משחק הקלפים Ultraman מציג טורניר השקה בחנות, ב-530 Yonge Street, בפברואר 2026.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://riftdecks.com/organizations/organization-banana-games-hobby-toronto-on-257",
+    "checked_at": "2026-12-24T21:57:00Z",
+    "kind": "third_party_report",
+    "text": "A results site records five Riftbound tournaments at the shop from January to June 2026, with 29 to 70 players.",
+    "text_he": "אתר תוצאות מתעד חמישה טורנירים של Riftbound בחנות מינואר עד יוני 2026, עם 29 עד 70 שחקנים.",
+    "topic": "community",
+    "direction": "supports"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://bananagames.ca/policies/refund-policy",
+    "checked_at": "2026-12-24T21:57:00Z",
+    "kind": "retailer_page",
+    "text": "Cancelling before shipping costs 10%, and sales of card games are final.",
+    "text_he": "ביטול לפני המשלוח עולה 10%, ומכירות של משחקי קלפים הן סופיות.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
   "searched": [
    {
     "place": "trustpilot",

@@ -3825,6 +3825,15 @@
         "text_he": "אפשר לבטל הזמנה לפני המשלוח, בעמלה של 10%.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://bananagames.ca/policies/refund-policy",
+        "checked_at": "2026-12-24T21:57:00Z",
+        "kind": "retailer_page",
+        "text": "If the price drops before release, the buyer gets the difference as a gift card. If it rises, the buyer's price stays.",
+        "text_he": "אם המחיר יורד לפני ההשקה, הקונה מקבל את ההפרש ככרטיס מתנה. אם הוא עולה, המחיר לקונה לא משתנה.",
+        "quote": null,
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-23T02:52:00Z",
