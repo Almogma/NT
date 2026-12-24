@@ -98,8 +98,6 @@ export interface Shipping {
   evidence: Claim[];
   carriers: string[];
   cost: Claim | null;
-  /** What the shop's own page says sending to Israel costs. */
-  israel_rate?: { price: Money; source: Source } | null;
   delivery_time: Claim | null;
   minimum_order: Claim | null;
   restrictions: Claim | null;

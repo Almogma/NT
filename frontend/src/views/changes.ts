@@ -7,7 +7,7 @@ import { outside } from "../view";
 const GROUP: Partial<Record<Change["field"], string>> = { israel: "ship", status: "vendor", state: "state", tier: "opp.tier", stage: "opp.stage", health: "log.health", flag: "log.flag" };
 
 /** A value as the site calls it elsewhere. Prices and scores come written out. */
-function value(field: Change["field"], raw: string | null): string {
+export function value(field: Change["field"], raw: string | null): string {
   if (raw === null || raw === "") return t("unknown");
   if (field === "paypal" || field === "tax") return t(["true", "yes"].includes(raw.toLowerCase()) ? "yes" : "no");
   if (field === "payments") return raw.split(/,\s*/).map((p) => term("pay", p)).join(", ");

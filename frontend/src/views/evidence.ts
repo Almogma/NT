@@ -1,13 +1,15 @@
 /** What each value rests on, and how it changed. Read only when somebody opens it. */
 import { evidenceFile, evidenceOf, evidenceRefs, fetchEvidence, fetchEvidenceIndex, type EvidenceIndex, type EvidenceRecord, type FactEvidence, type Reading, type Step } from "../evidence";
 import type { Change } from "../agent";
+import type { AllocationClass } from "../allocation";
+import { productById } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
-import { formatNumber, lang, pick, t, term, tn } from "../i18n";
+import { formatNumber, lang, pick, t, term, tn, type Key } from "../i18n";
 import { icon } from "../icons";
 import { kindName } from "../labels";
 import { formatMoney } from "../money";
-import { empty, outside, resultCount, waiting } from "../view";
+import { empty, outside, waiting } from "../view";
 import { value } from "./changes";
 
 type About = Parameters<typeof evidenceRefs>[0] & { field?: string };
@@ -19,18 +21,21 @@ export const evidenceBox = (about: About, title = t("evidence.open")): Html =>
 const host = (url: string): string => new URL(url).hostname.replace(/^www\./, "");
 const minor = (a: NonNullable<Reading["amount"]>): string => formatMoney(a.minor / (a.currency === "JPY" || a.currency === "KRW" ? 1 : 100), a.currency);
 
-function said(f: Pick<FactEvidence, "field">, r: Reading): string {
+function said(f: Pick<FactEvidence, "field" | "detail">, r: Reading): string {
   if (r.value === null) return t("evidence.gone");
   if (r.amount) return minor(r.amount);
   if (/^\d{4}-\d{2}-\d{2}$/.test(r.value)) return formatDate(r.value);
+  if (f.field === "allocation_terms") return t(f.detail === "basis" ? `allocation.kind.${r.value as AllocationClass}` : (`allocation.answer.${f.detail}.${r.value}` as Key));
   if (f.field === "checkout" && (r.value === "yes" || r.value === "no")) return t(r.value);
   return value(f.field as Change["field"], (lang() === "he" && r.he) || r.value);
 }
-const DETAIL: Partial<Record<FactEvidence["field"], string>> = { checkout: "co.fact", payments: "pay", reviews: "platform", review_summary: "platform" };
+const DETAIL: Partial<Record<FactEvidence["field"], string>> = { allocation_terms: "allocation.question", checkout: "co.fact", payments: "pay", reviews: "platform", review_summary: "platform" };
 const nameOf = (f: FactEvidence): string => {
   const main = t(`log.field.${f.field}`);
-  if (!f.detail) return main;
-  return `${main}: ${f.field === "packaging" ? kindName(f.detail) : term(DETAIL[f.field] ?? "risk", f.detail)}`;
+  if (f.field === "allocation_terms") return `${f.detail === "basis" ? t("evidence.basis") : term(DETAIL[f.field]!, f.detail!)}${f.product ? `, ${productById.get(f.product)?.code ?? f.product}` : ""}`;
+  // The rule behind a risk sign has no name of its own. The words of the sign say what it is.
+  if (!f.detail || f.field === "risks") return main;
+  return `${main}: ${f.field === "packaging" ? kindName(f.detail) : term(DETAIL[f.field]!, f.detail)}`;
 };
 
 const proof = (r: Reading): Html => html`
@@ -93,7 +98,7 @@ export function vault(params: URLSearchParams): Html {
   const shown = index.records
     .filter((r) => (!kind || r.record === kind) && (!params.has("changed") || r.changed > 0) && words.every((w) => `${r.title.en} ${r.title.he}`.toLowerCase().includes(w)))
     .toSorted((a, b) => b.changed - a.changed || b.updated_at.localeCompare(a.updated_at));
-  return html`${resultCount(shown.length, index.records.length)}
+  return html`<p class="muted"><output>${t("filter.count", { n: formatNumber(shown.length), total: formatNumber(index.records.length) })}</output></p>
     ${shown.length ? html`<ul class="vault">${shown.slice(0, SHOWN).map((r) => html`<li id="${evidenceFile(r)}"><div class="fresh-head"><div><h3>${pick(r.title)}</h3><p class="muted">${t(`evidence.kind.${r.record}`)}, ${tn("evidence.facts", r.facts)}, ${tn("evidence.readings", r.readings)}</p></div>${r.changed > 0 && html`<span class="tag strong">${tn("evidence.changed", r.changed)}</span>`}</div>${evidenceBox({ record: r.record, ref: r.ref })}</li>`)}</ul>${shown.length > SHOWN && html`<p class="fine">${t("evidence.more", { n: formatNumber(shown.length - SHOWN) })}</p>`}` : empty(t("evidence.nomatch"), { text: t("do.clear.filters"), hash: "#/sources?tab=evidence" })}`;
 }
 export async function loadVault(done: () => void): Promise<void> {

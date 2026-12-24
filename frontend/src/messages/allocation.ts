@@ -53,4 +53,14 @@ export const allocation = {
   "allocation.answer.deposit.refundable": ["Yes", "כן"],
   "allocation.answer.deposit.if_cut": ["Only if the store cannot supply", "רק אם החנות לא מספקת"],
   "allocation.answer.deposit.no": ["No", "לא"],
+
+  "allocation.of": ["{n} of 100", "{n} מתוך 100"],
+  "allocation.why": ["What it rests on", "על מה זה מבוסס"],
+  "allocation.says": ["What the store says", "מה החנות אומרת"],
+  "allocation.buyers": ["What buyers wrote about earlier pre-orders", "מה קונים כתבו על הזמנות מוקדמות קודמות"],
+  "allocation.buyers.none": ["No reviews about earlier pre-orders of cards were found.", "לא נמצאו ביקורות על הזמנות מוקדמות קודמות של קלפים."],
+  "allocation.points": ["{n} points", "{n} נקודות"],
+  "allocation.start": ["Starts at {n}", "מתחיל ב-{n}"],
+  "allocation.ask": ["Ask the store about its allocation", "לשאול את החנות על ההקצאה"],
+  "allocation.offer": ["For {item}", "עבור {item}"],
 } as const;

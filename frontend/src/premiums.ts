@@ -3,6 +3,7 @@ import { offers, productById, unitsOf, supplierById, type Offer, type Product } 
 import { formatDate } from "./dates";
 import { html, type Html } from "./html";
 import { formatNumber, t } from "./i18n";
+import { checkOffer } from "./identity";
 import { kindInText } from "./labels";
 import type { FeedItem } from "./live";
 import { formatAbout, formatMoney, formatPrice } from "./money";
@@ -21,8 +22,10 @@ export function measure(offer: OfferLike): Result {
   return known(official) ? official : { ...official, estimated: estimatedPremium(offer) };
 }
 export const estimateOf = (p: Result): EstimatedPremium | null => (known(p) ? null : (p.estimated ?? null));
+/** A price whose title names something else than the record is measured against nothing. */
 export const asOfferLike = (o: Offer): OfferLike & { seller: string } => ({
-  product: o.product, unit: o.unit, price: o.price, country: supplierById.get(o.supplier)!.country, seller: o.supplier,
+  product: checkOffer(o)?.warnings.some((w) => w.id === "product_mismatch") ? "" : o.product, unit: o.unit, price: o.price, price_kind: o.price_kind ?? "full",
+  country: supplierById.get(o.supplier)!.country, seller: o.supplier,
 });
 export const offerPremium = (o: Offer): Result => measure(asOfferLike(o));
 

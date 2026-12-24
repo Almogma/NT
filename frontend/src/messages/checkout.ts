@@ -42,4 +42,11 @@ export const checkout = {
   "co.old": ["Old, no longer counts", "ישן, כבר לא נחשב"],
   "co.read": ["Cart last checked {when}", "העגלה נבדקה לאחרונה {when}"],
   "co.unread": ["The cart was never checked", "העגלה לא נבדקה אף פעם"],
+
+  "co.all": ["Everything that was checked", "כל מה שנבדק"],
+  "co.col.fact": ["Question", "שאלה"],
+  "co.col.answer": ["Answer", "תשובה"],
+  "co.col.method": ["Seen in", "איפה נראה"],
+  "co.filter": ["How far it was checked", "עד כמה זה נבדק"],
+  "co.filter.from": ["{stage} or further", "{stage} ומעלה"],
 } as const;
