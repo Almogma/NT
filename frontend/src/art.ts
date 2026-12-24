@@ -178,8 +178,28 @@ export function productArt(product: Product, unit: string = product.kind): Html 
   </svg>`;
 }
 
+/** A ship on the open sea, in the colours of the same scene. */
+function seaScene(): Html {
+  const swell = (y: number, step: number, rise: number) => `M-${step} ${y}${Array.from({ length: Math.ceil(1200 / step) + 2 }, () => `q${step / 4}-${rise} ${step / 2} 0t${step / 2} 0`).join("")}V420H-${step}Z`;
+  return html`<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="sky-a" /><stop class="sky-b" offset="1" /></linearGradient>
+      <radialGradient id="sun"><stop class="sun-a" /><stop class="sun-b" offset="1" /></radialGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)" />
+    <circle cx="880" cy="190" r="130" fill="url(#sun)" />
+    <g class="clouds">${[[150, 90, 1], [470, 60, 0.7], [1060, 100, 0.9]].map(([x, y, s]) => html`<path transform="translate(${x!} ${y!}) scale(${s!})" d="M-70 20a22 22 0 0 1 10-42 34 34 0 0 1 62-8 26 26 0 0 1 44 18 17 17 0 0 1 4 32Z" />`)}</g>
+    <path class="ridge ridge-1" d="M560 312 600 262 634 276 668 226 706 268 742 252 790 312Z" />
+    <path class="ridge ridge-1" d="${swell(306, 150, 9)}" />
+    <g transform="translate(600 322) scale(.74)"><path class="ridge ridge-3" d="M-92-22H96L70 26H-62ZM-4-22V-168H4V-22ZM-58-22V-112H-52V-22Z" /><path class="sail" d="M-46-150H48C62-118 62-86 48-54H-46C-34-86-34-118-46-150ZM-84-100H-32C-24-82-24-60-32-42H-84C-78-60-78-82-84-100Z" /><path class="flag" d="M4-190H44L34-179 44-168H4Z" /></g>
+    <path class="ridge ridge-2" d="${swell(340, 200, 16)}" />
+    <path class="ridge ridge-3" d="${swell(382, 260, 16)}" />
+  </svg>`;
+}
+
 /** The village at sunrise behind the countdown. Drawn for this site. */
 export function heroScene(): Html {
+  if (game.id !== "naruto") return seaScene();
   const roof = (x: number, y: number, s: number) =>
     html`<path transform="translate(${x} ${y}) scale(${s})" d="M-46 0C-30-4-20-14-14-26H14C20-14 30-4 46 0L40 6H-40ZM-30 6H30V34H-30ZM-36 34C-24 32-16 26-12 20H12C16 26 24 32 36 34L62 42H-62ZM-44 42H44V90H-44Z" />`;
   return html`<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">

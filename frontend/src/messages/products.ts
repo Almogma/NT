@@ -1,5 +1,6 @@
 export const products = {
   "products.lead": ["Every product announced so far, English and Japanese kept apart. Bandai has published dates, but no booster or deck prices.", "כל המוצרים שהוכרזו עד כה, אנגלית ויפנית בנפרד. בנדאי פרסמה תאריכים, אבל לא מחירים לבוסטרים ולחפיסות."],
+  "products.lead.priced": ["Every product announced so far, English and Japanese kept apart, with Bandai's own prices where it has published them.", "כל המוצרים שהוכרזו עד כה, אנגלית ויפנית בנפרד, עם המחירים הרשמיים שבנדאי פרסמה."],
   "products.view": ["Product views", "תצוגות מוצרים"],
   "products.gallery": ["Gallery", "גלריה"],
   "products.upcoming": ["Upcoming", "בקרוב"],

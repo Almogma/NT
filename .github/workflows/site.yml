@@ -27,6 +27,7 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run ruff check .
       - run: uv run python -m ntintel.dataset
+      - run: NT_GAME=one-piece uv run python -m ntintel.dataset
       - run: uv run pytest
 
   frontend:
@@ -83,7 +84,7 @@ jobs:
           page=$(curl -fsS --retry 6 --retry-delay 5 --retry-all-errors "$SITE")
           grep -q "<title>NT</title>" <<< "$page"
           script=$(grep -oE 'assets/[^"]+\.js' <<< "$page" | head -1)
-          for path in "$script" manifest.webmanifest sw.js icon-192.png; do
+          for path in "$script" manifest.webmanifest sw.js icon-192.png one-piece/ one-piece/sw.js; do
             curl -fsS --retry 6 --retry-delay 5 --retry-all-errors -o /dev/null "$SITE$path"
             echo "ok $path"
           done

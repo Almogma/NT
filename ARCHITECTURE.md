@@ -141,6 +141,8 @@ The full schema is `backend/migrations/0001_core.sql`, with later changes in `ba
 
 Every interface text is a pair of English and Hebrew in `src/messages/`, and the type checker refuses one without the other. Text in the dataset is translated in `data/he.json`, or in a record's own `text_he`, and a test finds what is missing. The stylesheet uses logical directions, so one set of rules serves both.
 
+Each card game is a build of its own from the same code, chosen by `VITE_GAME`. [GAMES.md](GAMES.md) says what games share and what they do not. A build of its own, and not a setting inside one page, means that a mistake cannot mix two games' facts, that nobody downloads the data of a game they did not open, and that existing links stay as they are.
+
 Personal data lives in local storage under `nt.`. `src/activity.ts` compares the data with a snapshot from the last visit to say what changed.
 
 The private purchasing page (`desk/`) reuses the site's modules for prices, landed cost and credibility, and is built apart from the site into `dist-desk`. [PRIVATE.md](PRIVATE.md) explains it.

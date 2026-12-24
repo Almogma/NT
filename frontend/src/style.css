@@ -50,6 +50,13 @@
   --lift: inset 0 1px 0 light-dark(#fff, #ffffff12), 0 2px 4px light-dark(#0f1c2a14, #0008), 0 28px 56px -26px light-dark(#1a4a8a70, #5cb3ff38);
 }
 :root[data-game="one-piece"] { background: radial-gradient(1100px 520px at 72% -220px, light-dark(#b9dcff4d, #5cb3ff1f), transparent) no-repeat var(--ground); }
+[data-game="one-piece"] {
+  .sky-a { stop-color: light-dark(#d9efff, #081524); } .sky-b { stop-color: light-dark(#8cc8f0, #12395a); }
+  .sun-a { stop-color: light-dark(#fffbe8, #fff0c2); } .sun-b { stop-color: light-dark(#ffe6a0, #d9a23c); }
+  .ridge-1 { fill: light-dark(#5fa9d8, #1b4e75); } .ridge-2 { fill: light-dark(#2f7fb8, #123a5a); } .ridge-3 { fill: light-dark(#14507f, #0a2338); }
+  .clouds, .sail { fill: light-dark(#fff, #b9d3e6); opacity: 0.9; } .flag { fill: light-dark(#c8372f, #e2584f); }
+  .launch-hero:not(.launch-ja) { background: radial-gradient(circle at 50% 45%, light-dark(#c3e2fa, #17466d), light-dark(#f0f7fc, #0e151b) 70%); }
+}
 :root[data-theme="dark"] { color-scheme: dark; }
 :root[data-theme="light"] { color-scheme: light; }
 :root:lang(he) { --display: "Rubik Variable", "Instrument Sans Variable", sans-serif; --text: "Assistant Variable", "Instrument Sans Variable", system-ui, sans-serif; font-size: 17px; }
@@ -627,7 +634,8 @@ summary { cursor: pointer; font-weight: 600; color: var(--ink-2); padding: 4px 0
 .date-when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--ink-2); font-weight: 600; }
 .date-when .countdown { background: var(--raised); }
 .date-card .countdown .icon { width: 15px; height: 15px; }
-.past { opacity: 0.62; }
+.past { background: var(--raised); box-shadow: none; }
+.past svg { opacity: 0.55; }
 .found { background: var(--accent-soft); border-color: var(--accent); }
 .lanes { display: grid; }
 .lanes > li { display: grid; grid-template-columns: 130px repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }

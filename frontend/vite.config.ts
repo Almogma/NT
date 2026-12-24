@@ -55,5 +55,7 @@ export default defineConfig({
   base: "./",
   plugins: [gameData, description, gameFiles(), offline()],
   server: { fs: { allow: [".."] } },
+  // Vitest keeps compiled modules, and those of one game must not answer for another.
+  ...(process.env.VITEST && { test: { fsModuleCachePath: `node_modules/.vitest-cache/${GAME}` } }),
   build: { target: "es2022", assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
 });

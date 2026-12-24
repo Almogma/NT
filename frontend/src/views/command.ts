@@ -94,13 +94,16 @@ function nextStep(now: string): Html | null {
       t("command.next.deadline.do"),
       `#/calendar?month=${closing.start.slice(0, 7)}&id=${closing.id}`,
     );
-  const best = openLeads(offers).find((l) => l.perBox !== null);
+  // Boxes of different sets are different goods, so the next set comes first, and the price names its set.
+  const { code } = productById.get(mainProduct)!;
+  const boxes = openLeads(offers).filter((l) => l.perBox !== null);
+  const best = boxes.find((l) => l.product.code === code) ?? boxes[0];
   if (!best) return null;
   return step(
     t("command.next.price"),
-    t("command.next.price.why", { shop: best.supplier.name, price: formatAbout(best.converted!, displayCurrency()), unit: kindInText(best.offer.unit) }),
+    t("command.next.price.why", { shop: best.supplier.name, price: formatAbout(best.converted!, displayCurrency()), unit: `${kindInText(best.offer.unit)} ${best.product.code ?? ""}`.trim() }),
     t("command.next.price.do"),
-    "#/hunter",
+    `#/hunter?product=${best.offer.product}`,
   );
 }
 

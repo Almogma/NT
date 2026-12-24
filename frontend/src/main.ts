@@ -141,6 +141,9 @@ async function ring(): Promise<void> {
 
 let shown = "";
 let turn = 0;
+/** Pages that would look broken rather than empty in a game that no monitoring reads yet. */
+const NEEDS_MONITORING = new Set(["command", "changes", "opportunities", "reports", "agents", "alerts"]);
+
 async function render(): Promise<void> {
   const mine = ++turn;
   const page = pageAt(path());
@@ -156,6 +159,7 @@ async function render(): Promise<void> {
     const view = await page.load().finally(() => clearTimeout(slow));
     if (mine !== turn) return; // The reader has moved on while this page was loading.
     root.innerHTML = String(view.render(params()));
+    if (game.live === null && NEEDS_MONITORING.has(page.path)) (root.querySelector(".next-step") ?? root.querySelector(".page-head"))?.insertAdjacentHTML("afterend", String(html`<p class="quiet unwatched">${t("game.unwatched")}</p>`));
     dressFilters(root);
     main.replaceChildren(root);
     // A table wider than the screen has to scroll from the keyboard too.

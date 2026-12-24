@@ -126,11 +126,12 @@ To roll back, revert the commit and push.
 
 ```
 data/       The researched dataset, one JSON file per subject
+games/      The other card games: their data, icons and the list of games
 frontend/   Website: Vite and TypeScript
 account-desk/  The private accounts page: its code only, never its data. The purchasing screens on it are in frontend/desk/
 backend/    PostgreSQL schema, dataset checks, worker and API: Python
 ```
 
-More: [architecture](ARCHITECTURE.md), [store accounts](ACCOUNTS.md), [private purchasing page](PRIVATE.md), [research](RESEARCH.md), [sources](SOURCES.md), [security](SECURITY.md), [roadmap](ROADMAP.md), [open work](TODO.md), [changes](CHANGELOG.md).
+More: [architecture](ARCHITECTURE.md), [more than one card game](GAMES.md), [store accounts](ACCOUNTS.md), [private purchasing page](PRIVATE.md), [research](RESEARCH.md), [sources](SOURCES.md), [security](SECURITY.md), [roadmap](ROADMAP.md), [open work](TODO.md), [changes](CHANGELOG.md).
 
 This is an independent tool, not affiliated with Bandai, Shueisha or Masashi Kishimoto. Two pictures are official and belong to their rights holders, both chosen by the owner: the logo in the header and app icon (`frontend/src/logo.ts`) and the poster at the top of the Command Center, shown with its copyright line (`frontend/src/cover.ts`). Product pictures are our own drawings.

@@ -1,0 +1,83 @@
+/** The other games, each built into its own folder with its real data. Like published.spec.ts, it expects no particular store, price or state. */
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import type { AxeResults } from "axe-core";
+import { expect, PAGES, test } from "./site";
+
+const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+const [first] = JSON.parse(readFileSync(new URL("../../games/one-piece/data/products.json", import.meta.url), "utf8")) as { id: string }[];
+const DEEPER = [`products?id=${first!.id}`, "products?view=compare", "products?view=timeline", "products?view=identify&text=One+Piece+OP-19+booster+box+English", "prices?tab=msrp", "prices?tab=official", "prices?tab=editions", "calendar?view=list", "suppliers?id=universe-tcg", "suppliers?report=gts", "calculator?view=routes", "opportunities?view=rules", "sources?tab=quality", "sources?tab=backlog", "feed?tab=channels", "alerts?tab=channels", "agents?tab=settings", "ask?q=cheapest+OP-19+English+case", "collection?view=value"];
+
+test.use({ bypassCSP: true });
+for (const [language, theme] of [["en", "light"], ["he", "dark"]] as const) {
+  test(`every page of One Piece opens and fits, and the main ones are accessible, ${language} and ${theme}`, async ({ page }) => {
+    test.slow();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(([l, c]) => {
+      localStorage.setItem("nt.language", JSON.stringify(l));
+      localStorage.setItem("nt.theme", JSON.stringify(c));
+    }, [language, theme] as const);
+    const found: string[] = [];
+    for (const name of [...PAGES, ...DEEPER]) {
+      await page.goto(`one-piece/#/${name}`);
+      await expect(page.locator("#main h1")).toHaveCount(1);
+      await page.waitForLoadState("networkidle");
+      if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) found.push(`${name}: wider than the screen`);
+      const words = await page.locator("#main").innerText();
+      if (/\b(undefined|NaN|null|\[object)\b|\{(game|official|code)\}/.test(words)) found.push(`${name}: a missing text`);
+      if (DEEPER.includes(name)) continue;
+      await page.evaluate(axe);
+      const result = await page.evaluate(() => (globalThis as unknown as { axe: { run: (root: Document, options: { runOnly: string[] }) => Promise<AxeResults> } }).axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] }));
+      found.push(...result.violations.map((v) => `${name}: ${v.id}, ${v.nodes[0]!.target.join(" ")}`));
+    }
+    expect(found).toEqual([]);
+  });
+}
+
+test("the switch opens the same page in the other game and back", async ({ page }) => {
+  await page.goto("#/products");
+  await page.locator(".games summary").click();
+  await page.locator('.games [data-game="one-piece"]').click();
+  await expect(page).toHaveURL(/\/one-piece\/#\/products$/);
+  await expect(page.locator("html")).toHaveAttribute("data-game", "one-piece");
+  await expect(page.locator("#main")).toContainText("OP-");
+  await expect(page.locator("#main")).not.toContainText("NT-01");
+  await page.locator(".games summary").click();
+  await page.locator('.games [data-game="naruto"]').click();
+  await expect(page).not.toHaveURL(/one-piece/);
+  await expect(page.locator("#main")).toContainText("NT-01");
+});
+
+test("a game that is only planned is named and cannot be opened", async ({ page }) => {
+  await page.goto("#/command");
+  await page.locator(".games summary").click();
+  await expect(page.locator(".games")).toContainText("Pokémon");
+  await expect(page.locator(".games a", { hasText: "Pokémon" })).toHaveCount(0);
+});
+
+test("the look is shared between the games, and what you follow is not", async ({ page }) => {
+  await page.goto("#/command");
+  await page.evaluate(() => {
+    localStorage.setItem("nt.theme", '"dark"');
+    localStorage.setItem("nt.follows", '[{"kind":"product","id":"nt-01-en"}]');
+  });
+  await page.goto("one-piece/#/watchlist");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("#main")).not.toContainText("NT-01");
+});
+
+test("both games work offline from the one site", async ({ page, context }) => {
+  for (const path of ["#/products", "one-piece/#/products"]) {
+    await page.goto(path);
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+    });
+  }
+  // The page may load itself again when its service worker takes over.
+  await expect(async () => expect(await page.evaluate(async () => (await caches.keys()).map((k) => k.split("-").slice(0, -1).join("-")).toSorted())).toEqual(["nt-naruto", "nt-one-piece"])).toPass();
+  await context.setOffline(true);
+  for (const path of ["one-piece/#/calendar", "#/calendar"]) {
+    await page.goto(path);
+    await expect(page.locator("#main h1")).toHaveCount(1);
+  }
+});

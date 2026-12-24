@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const [REAL, FIXED] = ["http://localhost:4173/", "http://localhost:4174/"];
 /** These open every page with the data that is about to be published. All others use the copy in e2e/data. */
-const ON_REAL_DATA = /(published|access)\.spec\.ts/;
+const ON_REAL_DATA = /(published|access|games)\.spec\.ts/;
 
 export default defineConfig({
   testDir: "e2e",

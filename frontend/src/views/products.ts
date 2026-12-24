@@ -153,7 +153,7 @@ export const productsView: View = {
     const families = [...new Set(products.filter((p) => !kind || p.kind === kind).map(family))];
     const tab = (value: string, text: string) => ({ text, hash: link("products", params, { view: value }), on: mode === value });
     return html`
-      ${header(t("nav.products"), t("products.lead"))}
+      ${header(t("nav.products"), t(products.some((p) => p.kind === "booster_pack" && p.msrp) ? "products.lead.priced" : "products.lead"))}
       ${tabs(t("products.view"), [tab("", t("products.gallery")), tab("upcoming", t("products.upcoming")), tab("timeline", t("products.timeline")), tab("compare", t("products.compare")), tab("identify", t("identity.tab"))])}
       ${mode === "identify" ? identifier(params) : html`
       <form class="filters" data-filters>
