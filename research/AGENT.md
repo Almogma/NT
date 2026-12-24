@@ -130,6 +130,10 @@ The shapes and their rules are in `backend/ntintel/dataset.py`; look at a neighb
   when the store says so. Never register or sign in, and never write anything about the owner's own accounts.
 - A supplier that went bad (closed, new complaints from several independent sources) gets a `risks` entry
   with its source, and `status: high_risk` when the reason is stated there.
+- `allocations.json`: what a store itself says about its allocation of goods that are not out yet: whether it is
+  confirmed, guaranteed or may be cut, and what happens to the money. Only what it states, with its words in
+  `quote`; everything else stays `null`. A stock number on a page is not an allocation. `distributor_confirmed`
+  needs the distributor or Bandai as its source. Keep this file's one-space formatting.
 - What a review page shows now is filed with a command, never by hand, so that its earlier numbers stay:
 
   ```sh

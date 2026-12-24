@@ -4,6 +4,7 @@ import { alerts } from "./alerts";
 import { calculator } from "./calculator";
 import { cards } from "./cards";
 import { ask } from "./ask";
+import { allocation } from "./allocation";
 import { analytics } from "./analytics";
 import { verified } from "./verified";
 import { collection } from "./collection";
@@ -25,7 +26,7 @@ import { trust } from "./trust";
 
 /** Every text of the interface, as [English, Hebrew], so neither can be added without the other. */
 export const messages = {
-  ...common, ...accounts, ...cards, ...command, ...products, ...suppliers, ...market, ...msrp, ...calculator, ...credibility, ...crm, ...alerts, ...feed, ...system, ...personal, ...agent, ...trust, ...lifecycle, ...hot, ...collection, ...analytics, ...verified, ...ask, ...sites,
+  ...common, ...accounts, ...cards, ...command, ...products, ...suppliers, ...market, ...msrp, ...calculator, ...credibility, ...crm, ...alerts, ...feed, ...system, ...personal, ...agent, ...trust, ...lifecycle, ...hot, ...collection, ...analytics, ...verified, ...ask, ...sites, ...allocation,
 } as const;
 
 export type Key = keyof typeof messages;

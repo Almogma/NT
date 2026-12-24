@@ -637,6 +637,48 @@ class Check(Model):
         return self
 
 
+class AllocationAnswer[Value](Model):
+    value: Value
+    source: Claim
+
+
+class AllocationTerms(Model):
+    """What a store says about its allocation. None: it does not say, or nobody has read it."""
+
+    supplier: Slug
+    products: list[Slug] | None  # None: everything it sells ahead of release
+    basis: (
+        AllocationAnswer[
+            Literal[
+                "distributor_confirmed",  # by the distributor or Bandai, not by the store
+                "retailer_confirmed",
+                "expected",
+                "depends_on_distributor",
+                "unconfirmed",  # the store itself says that nothing is confirmed
+            ]
+        ]
+        | None
+    )
+    guaranteed: AllocationAnswer[Literal["yes", "no"]] | None
+    reducible: AllocationAnswer[Literal["yes", "no"]] | None  # may it cut what you asked for?
+    refund_if_cut: AllocationAnswer[Literal["full", "less_fees", "none"]] | None
+    cancellation: AllocationAnswer[Literal["free", "until_cutoff", "fee", "no"]] | None
+    # if_cut: returned only when the store cannot supply.
+    deposit: AllocationAnswer[Literal["refundable", "if_cut", "no"]] | None
+
+    @property
+    def answers(self) -> list[AllocationAnswer]:
+        found = (
+            self.basis,
+            self.guaranteed,
+            self.reducible,
+            self.refund_if_cut,
+            self.cancellation,
+            self.deposit,
+        )
+        return [answer for answer in found if answer]
+
+
 class Dataset(Model):
     products: list[Product]
     msrp: list[MsrpRecord]
@@ -651,6 +693,7 @@ class Dataset(Model):
     channels: list[Channel]
     posts: list[Post]
     credibility: list[Credibility] = []
+    allocations: list[AllocationTerms] = []
     checks: list[Check] = []
     accounts: list[AccountAccess] = []
 
@@ -753,6 +796,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _estimate_problems(data)
     problems += _social_problems(data)
     problems += _credibility_problems(data, now)
+    problems += _allocation_problems(data)
     problems += _check_problems(data, now)
     problems += _account_problems(data)
     problems += [
@@ -849,6 +893,35 @@ def _credibility_problems(data: Dataset, now: datetime) -> list[str]:
                 problems.append(f"{label}: a severe risk needs an independent source")
             if not risk.text_he:
                 problems.append(f"{label}: a risk has no Hebrew text")
+    return problems
+
+
+def _allocation_problems(data: Dataset) -> list[str]:
+    hosts = {s.id: _host(s.website) if s.website else None for s in data.suppliers}
+    products = {p.id for p in data.products}
+    problems: list[str] = []
+    seen: set[tuple[str, str | None]] = set()
+    for row in data.allocations:
+        label = f"allocation {row.supplier}"
+        if row.supplier not in hosts:
+            problems.append(f"{label}: unknown supplier")
+        for product in row.products or [None]:
+            if product is not None and product not in products:
+                problems.append(f"{label}: unknown product {product}")
+            if (row.supplier, product) in seen:
+                problems.append(f"{label}: listed twice")
+            seen.add((row.supplier, product))
+        if not row.answers:
+            problems.append(f"{label}: holds no answer")
+        if any(not answer.source.text_he for answer in row.answers):
+            problems.append(f"{label}: an answer has no Hebrew text")
+        if row.basis and row.basis.value == "distributor_confirmed":
+            source = row.basis.source
+            if source.kind not in INDEPENDENT or _host(source.url) == hosts.get(row.supplier):
+                problems.append(f"{label}: only the distributor or Bandai can confirm that")
+        if row.guaranteed and row.guaranteed.value == "yes" and row.basis:
+            if row.basis.value in ("unconfirmed", "depends_on_distributor"):
+                problems.append(f"{label}: guaranteed, yet nothing is confirmed")
     return problems
 
 
@@ -1072,6 +1145,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
         found += [*f.evidence, *f.fees, *f.restrictions]
     for c in data.credibility:
         found += [*c.findings, *c.risks]
+    found += [answer.source for row in data.allocations for answer in row.answers]
     for a in data.accounts:
         found += _account_claims(a)
     found += [e.source for e in data.events]

@@ -51,6 +51,7 @@ MAY_CHANGE = {
         "forwarders",
         "research_backlog",
         "credibility",
+        "allocations",
         "checks",
         "accounts",
         "he",
@@ -67,6 +68,7 @@ KEPT = (
     "forwarders",
     "msrp",
     "credibility",
+    "allocations",
     "checks",
     "accounts",
 )
@@ -96,6 +98,8 @@ def key(name: str, record) -> str:
         return f"{record.product}/{record.region}/{record.unit}"
     if name in ("credibility", "accounts"):
         return record.supplier
+    if name == "allocations":
+        return "/".join([record.supplier, *(record.products or [])])
     if name == "checks":
         return f"{record.topic}:{record.ref}"
     return record.id
