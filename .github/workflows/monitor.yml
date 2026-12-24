@@ -63,13 +63,21 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           EMAIL_SMTP_HOST: ${{ secrets.EMAIL_SMTP_HOST }}
           WEB_PUSH: ${{ secrets.WEB_PUSH }}
-          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
-          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
         run: uv run --no-sync python -m ntintel.cloud "$RUNNER_TEMP/live"
       - name: Publish this pass
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: .github/scripts/live-data.sh save "$RUNNER_TEMP/live"
+      # Runs after a failed pass too, because old listings must not stay. Without keys it only cleans up.
+      - name: Read eBay
+        if: ${{ !cancelled() && steps.load.outcome == 'success' }}
+        continue-on-error: true
+        working-directory: backend
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run --no-sync python -m ntintel.ebay
       # A failed pass leaves the files of the last good one as they were, so only the log grows.
       - name: Record a failed pass
         if: failure() && steps.load.outcome == 'success'

@@ -31,10 +31,13 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 | `changes.json` | `history.py` | Every changed field of a supplier, listing, product, official price, event or page: before, after, source, method, evidence, importance. The last 5,000 |
 | `evidence/` | `evidence.py` | One small file for each supplier, opportunity, product, official price and event, and an index: every fact with its readings |
 | `freshness.json` | `freshness.py` | For each record: last attempt, last good reading, next check, failures in a row, status. And what was checked, failed, waiting or manual on each day |
-| `ebay.json` | `ebay.py` | Listings from eBay's official API, only when the owner's keys are set. At most six hours old, without anything about the seller, and never used by the ranking, the history or the evidence |
 | `trust.json` | `trust.py` | Each supplier's score over time, with the reasons |
 | `reports/` | `daily.py` | One report a day for a year, one a week for two years, and an index |
 | `runs.json` | `runs.py` | Real runs of both agents, failures too |
+
+### eBay
+
+`ebay.py` asks eBay's official API, only when the owner's keys are set, in a step of its own that alone sees them. Its listings are at most six hours old, hold nothing about the seller, and never reach the ranking, the history, the evidence, the reports or the log. eBay's rules allow no history, and a commit that was pushed over can still be opened by its address, so they are not on the `live-data` branch: they are the text of one release, `ebay-listings`, which is replaced as a whole and deleted when the keys are removed.
 
 ### The opportunity score
 

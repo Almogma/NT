@@ -4,7 +4,6 @@
  * eBay's license: show them apart from every other shop, never beside a comparison with one, say how old they
  * are, and never show them once they are six hours old. Do not rank them, and do not measure them against a price.
  */
-import { AGENT_DATA_URL, fetchFile } from "./agent";
 import type { Language } from "./data";
 import type { Finding } from "./identity";
 
@@ -46,8 +45,22 @@ export type EbayView =
   | { state: "problem"; problem: (typeof EBAY_PROBLEMS)[number] | "old" }
   | { state: "shown"; readAt: string; items: EbayListing[]; problem: (typeof EBAY_PROBLEMS)[number] | null };
 
-/** Null when the connector has no keys yet. */
-export const fetchEbay = (base = AGENT_DATA_URL) => fetchFile<Ebay>("ebay.json", base);
+const RELEASE = "https://api.github.com/repos/Almogma/NT/releases/tags/ebay-listings";
+
+/**
+ * Null when the connector has no keys yet. The listings are the text of a release and not a file of the
+ * live-data branch, because old commits can still be opened and eBay's listings may not be kept.
+ */
+export async function fetchEbay(address = RELEASE): Promise<Ebay | null> {
+  const response = await fetch(address, { headers: { accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(10_000) });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`eBay listings answered ${response.status}`);
+  const { body } = (await response.json()) as { body: string | null };
+  if (!body) return null;
+  const file = JSON.parse(body) as Ebay;
+  if (file.version !== 1) throw new Error("the eBay listings have a newer format than this page");
+  return file;
+}
 
 /** What may be shown now. Ask again when a page stays open, because the listings expire while it does. */
 export function ebayView(file: Ebay | null, now = Date.now()): EbayView {

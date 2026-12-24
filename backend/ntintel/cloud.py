@@ -1115,7 +1115,7 @@ def _rates_once(client: httpx.Client):
 
 
 def main() -> int:
-    from ntintel import ebay, sites
+    from ntintel import sites
     from ntintel.review import review  # it builds on this module
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -1136,7 +1136,6 @@ def main() -> int:
     if settings.monitor.paused:
         files.runs.describe(settings, datetime.now(UTC))
         files.store()
-        ebay.forget(directory, datetime.now(UTC))
         log.info("paused in data/agent.json: no page was read")
         return 0
     hosts = {w.url.host for w in data.watch if w.allowed and w.publish and w.url.host}
@@ -1161,11 +1160,6 @@ def main() -> int:
         except Exception:  # the pages were read already, and that must not be lost
             log.exception("the store websites were not checked")
             problems.append("The store websites were not checked in this pass.")
-        try:
-            ebay.update(directory, data, client, env, run.now)
-        except Exception:  # the same
-            log.exception("eBay was not read")
-            problems.append("eBay was not read in this pass.")
         files.runs.add(record.model_copy(update=me))
         files.runs.describe(settings, datetime.now(UTC))
         test = os.environ.get("TEST_NOTIFICATION") == "true"

@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import { EBAY_MAX_AGE, EBAY_PROBLEMS, ebayView, type Ebay, type EbayListing } from "./ebay";
+import { afterEach, expect, test, vi } from "vitest";
+import { EBAY_MAX_AGE, EBAY_PROBLEMS, ebayView, fetchEbay, type Ebay, type EbayListing } from "./ebay";
 import { messages } from "./messages";
 
 const at = "2026-12-24T10:00:00Z";
@@ -23,4 +23,15 @@ test("an unsafe address is left out", () => {
 
 test("every problem has a text", () => {
   expect([...EBAY_PROBLEMS, "old"].filter((p) => !(`ebay.problem.${p}` in messages))).toEqual([]);
+});
+
+afterEach(() => vi.unstubAllGlobals());
+
+test("the listings are read from the release, and none means not connected", async () => {
+  vi.stubGlobal("fetch", async () => new Response(JSON.stringify({ body: JSON.stringify(file) })));
+  expect(await fetchEbay()).toEqual(file);
+  vi.stubGlobal("fetch", async () => new Response("{}", { status: 404 }));
+  expect(await fetchEbay()).toBeNull();
+  vi.stubGlobal("fetch", async () => new Response(JSON.stringify({ body: "" })));
+  expect(await fetchEbay()).toBeNull();
 });
