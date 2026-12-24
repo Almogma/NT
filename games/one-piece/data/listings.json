@@ -254,5 +254,19 @@
         "text_he": "מופיע אצל בנדאי כמפיץ רשמי של One Piece Card Game"
       }
     ]
+  },
+  {
+    "supplier": "asmodee-fr",
+    "distributor": true,
+    "languages": [],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/forstore/",
+        "checked_at": "2026-12-23T14:33:00Z",
+        "kind": "official_statement",
+        "text": "Named by Bandai as an official One Piece Card Game distributor.",
+        "text_he": "Bandai מציינת אותה כמפיצה רשמית של One Piece Card Game."
+      }
+    ]
   }
 ]

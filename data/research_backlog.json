@@ -136,8 +136,8 @@
     "name": "Collector's Cache",
     "country": "US",
     "website": "https://www.collectorscache.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה.",
+    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet. Bandai names it in its shop list for the Gundam trial event.",
+    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה. Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam.",
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T18:59:30Z"
@@ -257,8 +257,8 @@
     "name": "GenX Gaming Store",
     "country": "GR",
     "website": "https://www.genx.gr/",
-    "reason": "A Greek game shop found by search. The site did not open.",
-    "reason_he": "חנות משחקים יוונית שנמצאה בחיפוש. האתר לא נפתח.",
+    "reason": "A Greek game shop found by search. The site did not open. Bandai names it in its shop list for the Gundam trial event.",
+    "reason_he": "חנות משחקים יוונית שנמצאה בחיפוש. האתר לא נפתח. Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam.",
     "next_step": "Read its shipping page and its Bandai products.",
     "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
     "found_at": "2026-12-24T06:33:00Z"
@@ -323,8 +323,8 @@
     "name": "Hobby Games",
     "country": "BG",
     "website": "https://hobbygamesbg.com/",
-    "reason": "Search results show One Piece booster boxes on pre-order. The page did not open.",
-    "reason_he": "בתוצאות החיפוש מופיעות קופסאות One Piece בהזמנה מוקדמת. הדף לא נפתח.",
+    "reason": "Search results show One Piece booster boxes on pre-order. The page did not open. Bandai names it in its shop list for the Gundam trial event.",
+    "reason_he": "בתוצאות החיפוש מופיעות קופסאות One Piece בהזמנה מוקדמת. הדף לא נפתח. Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam.",
     "next_step": "Read its shipping page and its Bandai products.",
     "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
     "found_at": "2026-12-24T06:33:00Z"
@@ -944,5 +944,159 @@
     "next_step": "Read the terms, then the One Piece prices and stock.",
     "next_step_he": "לקרוא את התקנון, ואז את המחירים והמלאי של One Piece.",
     "found_at": "2026-12-24T11:36:38Z"
+  },
+  {
+    "id": "coretcg",
+    "name": "CoreTCG",
+    "country": "US",
+    "website": "https://coretcg.com/",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. It also organises official One Piece regionals. Its policy offers delivery abroad with PayPal, without a country list.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא גם מארגנת טורנירי One Piece רשמיים. המדיניות שלה מציעה משלוח לחו\"ל עם PayPal, בלי רשימת מדינות.",
+    "next_step": "Find out if Israel is included.",
+    "next_step_he": "לברר אם ישראל כלולה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "top-cut-comics",
+    "name": "Top Cut Comics",
+    "country": "US",
+    "website": "https://topcutcomics.com/",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. Its checkout lists the US, not Israel by name.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. בקופה שלה מופיעה ארה\"ב, וישראל לא מופיעה בשמה.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "knight-and-day-games",
+    "name": "Knight & Day Games",
+    "country": "US",
+    "website": "https://knightanddaygames.com/",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. Its checkout lists the US, not Israel by name.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. בקופה שלה מופיעה ארה\"ב, וישראל לא מופיעה בשמה.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "gamers-guild-az",
+    "name": "Gamers Guild AZ",
+    "country": "US",
+    "website": "https://gamersguildaz.com/",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. Its checkout lists the US, not Israel by name.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. בקופה שלה מופיעה ארה\"ב, וישראל לא מופיעה בשמה.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "silver-goblin",
+    "name": "Silver Goblin",
+    "country": "CA",
+    "website": "https://silvergoblin.cards/",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. Its checkout lists the US, not Israel by name.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. בקופה שלה מופיעה ארה\"ב, וישראל לא מופיעה בשמה.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "weatherlight-pt",
+    "name": "Weatherlight Games",
+    "country": "PT",
+    "website": "https://www.weatherlightgames.pt/",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. It lists an English OP-14 One Piece box at EUR 179.90. Its delivery policy has not been read.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מציגה קופסת One Piece OP-14 באנגלית ב-179.90 אירו. מדיניות המשלוחים שלה עוד לא נקראה.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "gamersworld-ie",
+    "name": "Gamers World",
+    "country": "IE",
+    "website": "https://gamersworld.ie/",
+    "reason": "Bandai lists it as an organiser of official events. Its delivery page covers only Ireland and Northern Ireland.",
+    "reason_he": "Bandai מציינת אותה כמארגנת אירועים רשמיים. עמוד המשלוחים שלה עוסק רק באירלנד ובצפון אירלנד.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "isengard-cy",
+    "name": "Isengard Fantasy Shop",
+    "country": "CY",
+    "website": null,
+    "reason": "Bandai names it in its shop list for the Gundam trial event. It is the only shop in Cyprus on that list.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא החנות היחידה בקפריסין ברשימה.",
+    "next_step": "Find its website.",
+    "next_step_he": "למצוא את האתר שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "tresors-du-tcg",
+    "name": "Les Trésors du TCG",
+    "country": "FR",
+    "website": "https://www.lestresorsdutcg.fr/",
+    "reason": "Has a page for Bandai's Naruto game, without prices or pre-orders yet.",
+    "reason_he": "יש לה עמוד למשחק נארוטו של Bandai, עדיין בלי מחירים ובלי הזמנה מוקדמת.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "micromania-fr",
+    "name": "Micromania",
+    "country": "FR",
+    "website": "https://www.micromania.fr/",
+    "reason": "Bandai France names it as a place to buy the One Piece card game.",
+    "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "cultura-fr",
+    "name": "Cultura",
+    "country": "FR",
+    "website": "https://www.cultura.com/",
+    "reason": "Bandai France names it as a place to buy the One Piece card game.",
+    "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "king-jouet-fr",
+    "name": "King Jouet",
+    "country": "FR",
+    "website": null,
+    "reason": "Bandai France names it as a place to buy the One Piece card game.",
+    "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "joueclub-fr",
+    "name": "JouéClub",
+    "country": "FR",
+    "website": null,
+    "reason": "Bandai France names it as a place to buy the One Piece card game.",
+    "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "smyths-toys-fr",
+    "name": "Smyths Toys France",
+    "country": "FR",
+    "website": null,
+    "reason": "Bandai France names it as a place to buy the One Piece card game.",
+    "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T12:57:25Z"
   }
 ]
