@@ -50,3 +50,12 @@ test("a link from the bot opens with what the bot holds, not with what this brow
   await page.goto("#/alerts?bot=broken");
   await expect(page.locator('[name="minScore"]')).toHaveValue("60");
 });
+
+test("the test and save buttons open the bot with what is chosen here", async ({ page }) => {
+  await page.goto("#/alerts?tab=telegram");
+  await page.locator(kind).selectOption("restock");
+  await expect(page.locator('a[href="https://t.me/tcg_ma_bot?start=test_restock"]')).toBeVisible();
+  await page.locator('[name="minScore"]').fill("80");
+  await page.locator('[name="minScore"]').blur();
+  await expect(page.locator(`a[href="https://t.me/tcg_ma_bot?start=set_${encode({ ...DEFAULTS, minScore: 80 })}"]`)).toBeVisible();
+});

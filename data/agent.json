@@ -25,7 +25,7 @@
     "min_coverage": 50,
     "stale_days": 7
   },
-  "alerts": { "cooldown_hours": 24, "telegram": "github" },
+  "alerts": { "cooldown_hours": 24, "telegram": "worker" },
   "intervals": { "critical": 5, "high": 15, "preorder": 30, "standard": 60, "official": 30 },
   "freshness": {
     "listing": 24,
