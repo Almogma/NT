@@ -55,7 +55,7 @@ export const defaultSettings = (language: "en" | "he"): NotifySettings => ({
   version: 1,
   language,
   quiet: null,
-  rules: [newRule({ id: "default", priority: 2 })],
+  rules: [newRule({ id: "default", kinds: ["opportunity", "good_price"] })],
 });
 
 export const newRule = (values: Partial<Rule> = {}): Rule => ({

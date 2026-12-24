@@ -7,11 +7,11 @@ from urllib.parse import quote
 from ntintel import alerts, daily, evidence, freshness, history, market, shipnews, trust
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
-from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, Pass, Told, _hebrew
+from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, GoodPrice, Pass, Told, _hebrew
 from ntintel.connectors import OPEN
 from ntintel.dataset import Dataset, Watch
 from ntintel.games import GAME
-from ntintel.hot import Reviews, premium_of, read_reviews
+from ntintel.hot import Reviews, good_price, premium_of, read_reviews
 from ntintel.items import Text, listing_title, money
 from ntintel.msrp import merge_readings, of_another_edition
 from ntintel.opportunities import HOT, Opportunities, Opportunity, Ranking, Rating
@@ -355,6 +355,7 @@ class Review:
                     self._add_opportunity(item)
             elif before in HOT:
                 self._add_lost(item)
+            self._tell_good_price(item)
         self._describe_news(ranked)
         self._tell_shipping(ranked)
         # What the monitoring read itself is already news, and so are new records.
@@ -507,6 +508,56 @@ class Review:
                 en="\n".join(self._lines(item, "en")), he="\n".join(self._lines(item, "he"))
             ),
         )
+
+    def _tell_good_price(self, item: Opportunity) -> None:
+        """Again only once it became cheaper, or closed and opened again."""
+        if item.state not in OPEN:
+            self.state.good.pop(item.id, None)
+            return
+        if not good_price(item, self.settings.thresholds, self.now):
+            return
+        told = self.state.good.get(item.id)
+        if told and told.currency == item.currency and item.price_minor >= told.price_minor:
+            return
+        self.state.good[item.id] = GoodPrice(price_minor=item.price_minor, currency=item.currency)
+        if item.tier in HOT:  # A message of its own says it.
+            return
+        name = history.label(item, self.data)
+        self._add_about(
+            item,
+            kind="good_price",
+            priority=1,
+            title=Text(en=f"Good price: {name.en}", he=f"מחיר טוב: {name.he}"),
+            details=Text(
+                en="\n".join(self._good_lines(item, "en")),
+                he="\n".join(self._good_lines(item, "he")),
+            ),
+        )
+
+    def _good_lines(self, item: Opportunity, language: str) -> list[str]:
+        def words(en: str, he: str) -> str:
+            return en if language == "en" else he
+
+        lines = []
+        if (gap := item.market_gap) is not None and gap < 0:
+            lines.append(
+                words(
+                    f"{-gap:.0f}% below the median of other shops",
+                    f"{-gap:.0f}% מתחת למחיר החציוני בחנויות האחרות",
+                )
+            )
+        if (above := premium_of(item)) is not None:
+            side = words("above", "מעל") if above >= 0 else words("below", "מתחת ל")
+            estimated = words(" (an estimate)", " (הערכה)") if not item.prices.msrp else ""
+            lines.append(
+                words(
+                    f"{abs(above):.0f}% {side} the reference price{estimated}",
+                    f"{abs(above):.0f}% {side}{' ' if above >= 0 else ''}מחיר הייחוס{estimated}",
+                )
+            )
+        read = f"{item.verified_at.astimezone(ZONE):%d.%m %H:%M}"
+        lines.append(words(f"Last read: {read} (Israel)", f"נבדק לאחרונה: {read}"))
+        return [*self._lines(item, language), *lines, item.url]
 
     def _add_lost(self, item: Opportunity) -> None:
         """Only for an offer the owner was told about, and why it is hot no longer."""

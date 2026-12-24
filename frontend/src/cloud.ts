@@ -78,6 +78,7 @@ export const ITEM_KINDS = [
   "social_post",
   "source_problem",
   "opportunity",
+  "good_price",
   "opportunity_lost",
   "daily_report",
   "record_changed",

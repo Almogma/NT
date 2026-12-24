@@ -32,6 +32,7 @@ Kind = Literal[
     "social_post",
     "source_problem",
     "opportunity",
+    "good_price",  # a good price at a credible shop, by simpler rules than a hot offer's
     "opportunity_lost",
     "daily_report",
     "record_changed",

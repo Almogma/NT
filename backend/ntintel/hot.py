@@ -38,6 +38,10 @@ Route = Literal["direct", "us_forwarding", "none", "unknown"]
 SHIPPING_PROOF = timedelta(days=30)  # an older look at the shipping page proves nothing today
 PRICE_NEWS = timedelta(days=7)
 MANY = 6  # boxes; from here a quantity is worth a word
+SEALED = ("booster_box", "booster_case")
+CREDIBLE_SHOP = 70  # the least credibility for a message about a good price
+FAR_BELOW = -20  # percent from the median that other sellers ask
+JUST_READ = timedelta(hours=6)
 BROKEN = -20  # several recent buyers whose pre-orders were cancelled or never came
 
 # Any of these sends an offer to "needs verification", whatever its price or score.
@@ -179,6 +183,28 @@ def refused(item: "Opportunity", now: datetime) -> bool:
         and item.purchase.stage == "listed"
         and item.state in OPEN
         and now - item.verified_at <= LISTING
+    )
+
+
+def good_price(item: "Opportunity", limits: "Thresholds", now: datetime) -> bool:
+    """Worth a message to the owner: a box or a case that can be ordered now, at a credible shop
+    that reaches them, near the reference price or far below what the others ask. Unlike a hot offer
+    it needs neither many reviews nor a high score, so it is never called hot."""
+    above, gap = premium_of(item), item.market_gap
+    cheap = above is not None and above <= limits.max_premium
+    cheap = cheap or (gap is not None and gap <= FAR_BELOW)
+    return (
+        cheap
+        and item.origin == "offer"
+        and item.unit in SEALED
+        and item.price_minor is not None
+        and comparable(item)
+        and item.state in OPEN
+        and not refused(item, now)
+        and now - item.verified_at <= JUST_READ
+        and (item.credibility or 0) >= CREDIBLE_SHOP
+        and not {"supplier_high_risk", "preorders_broken"} & {*item.gates}
+        and (item.ships_to_israel == "confirmed" or item.to_warehouse)
     )
 
 

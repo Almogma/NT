@@ -80,7 +80,7 @@ def test_quiet_hours_hold_messages_back(urgent_passes, sent):
     messages: list[Message] = []
     quiet = QUIET.model_copy(update={"urgent_passes": urgent_passes})
     news = [item(id="urgent", priority=1), item(id="calm")]
-    settings = Settings(quiet=quiet)
+    settings = Settings(quiet=quiet, rules=[Rule()])
     outcome = deliver("telegram", messages.append, news, settings, {}, rates, MIDNIGHT)
     assert (outcome.sent, len(messages)) == (sent, sent)
     assert "calm" in outcome.pending and len(outcome.pending) == 2 - sent
