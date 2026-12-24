@@ -271,6 +271,17 @@ export function joinSettings(old: { data: Data; exported_at: string } | null, ne
   }
   return { data, exported_at: newer ? next.exported_at : old.exported_at };
 }
-/** The site's own backup format, so a second browser can load what is kept here. */
-export const siteFile = (settings: Data, deals: unknown[]): string =>
-  JSON.stringify({ app: "nt-command-center", version: 1, exported_at: stamp(), data: { ...settings, deals } }, null, 2);
+/** The site keeps the deals of its first game under `deals`, and those of any other game under `<game>.deals`. */
+export function dealsIn(data: Data): { deals: Data[]; rest: Data } {
+  const [mine, rest] = [Object.entries(data).filter(([k]) => /^(?:[a-z-]+\.)?deals$/.test(k)), Object.entries(data).filter(([k]) => !/^(?:[a-z-]+\.)?deals$/.test(k))];
+  return { deals: mine.flatMap(([, list]) => (Array.isArray(list) ? (list as Data[]) : [])), rest: Object.fromEntries(rest) };
+}
+/** The site's own backup format, so a second browser can load what is kept here. `gameOf` says which game a product is of. */
+export function siteFile(settings: Data, deals: { product: string }[], gameOf: (product: string) => string): string {
+  const byGame: Record<string, unknown[]> = { deals: [] };
+  for (const deal of deals) {
+    const game = gameOf(deal.product);
+    (byGame[game === "naruto" ? "deals" : `${game}.deals`] ??= []).push(deal);
+  }
+  return JSON.stringify({ app: "nt-command-center", version: 1, exported_at: stamp(), data: { ...settings, ...byGame } }, null, 2);
+}

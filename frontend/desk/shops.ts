@@ -1,5 +1,6 @@
 /** The owner's own supplier screen: collections, notes, and what they already have with each store. */
 import { supplierById, suppliers, type Supplier } from "../src/data";
+import { games } from "../src/game";
 import { html, type Html } from "../src/html";
 import { formatNumber, t as site } from "../src/i18n";
 import { shippingStatus } from "../src/stores";
@@ -44,7 +45,10 @@ export function shops(): Html {
   const filter = ui.shops;
   const inside = mine.find((c) => filter.by === `col.${c.id}`);
   const found = find(all, filter, words);
-  const lists = (Array.isArray(fromSite().lists) ? (fromSite().lists as { id: string; name: string; page: string; query: string }[]) : []).filter((l) => /^[a-z]+$/.test(l?.page));
+  const lists = games.flatMap((g) => {
+    const kept = fromSite()[g.path ? `${g.id}.lists` : "lists"];
+    return (Array.isArray(kept) ? (kept as { name: string; page: string; query: string }[]) : []).filter((l) => /^[a-z]+$/.test(l?.page)).map((l) => ({ ...l, path: g.path }));
+  });
   const ideas = IDEAS.filter((i) => !mine.some((c) => c.id === `idea-${i}`));
   return html`${band(w("g.title"), html`${mine.length ? html`<div class="cards k-cols">${mine.map((c) => html`<article class="card"><div class="row between"><h3><bdi>${c.name}</bdi></h3><b>${formatNumber(c.stores.length)}</b></div>
       <p class="muted">${c.stores.length ? html`${c.stores.slice(0, 3).map((id, i) => html`${i > 0 && ", "}<bdi>${supplierById.get(id)?.name ?? id}</bdi>`)}${c.stores.length > 3 && ` ${w("g.more", { n: c.stores.length - 3 })}`}` : w("g.empty")}</p>
@@ -56,7 +60,7 @@ export function shops(): Html {
       <p role="status">${w("g.count", { n: formatNumber(found.length), all: formatNumber(suppliers.length) })}</p>
       ${found.length ? html`<div class="cards">${found.slice(0, filter.shown).map((s) => card(s, all, inside))}</div>` : nothing(w("g.nofound"))}
       ${found.length > filter.shown && html`<div class="row">${button("moreshops", w("more", { n: found.length - filter.shown }))}</div>`}`, { lead: w("g.stores.lead") })}
-    ${lists.length > 0 && band(w("g.lists"), html`<div class="row">${lists.map((l) => out(`#/${l.page}${l.query ? `?${l.query}` : ""}`, l.name))}</div>`, { lead: w("g.lists.lead") })}`;
+    ${lists.length > 0 && band(w("g.lists"), html`<div class="row">${lists.map((l) => out(`${l.path}#/${l.page}${l.query ? `?${l.query}` : ""}`, l.name))}</div>`, { lead: w("g.lists.lead") })}`;
 }
 
 // ---------- Changes ----------

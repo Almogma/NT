@@ -7,7 +7,7 @@ import { doubts, earlier, fingerprint, fromClaude, fromTable, fromText, priceOf,
 import { blankScenario, fill, lineFrom, otherWays, outcome, reroute } from "./scenario";
 import { fromCsv, fromMail, fromXlsx, toXlsx, unzip, zip } from "./sheets";
 import { find, forSite, joinCollection, joinNote, readCollections, relation, storesFor, type Collection, type Shelf } from "./shelf";
-import { checkBackup, Clash, joinSettings, lock, merge, split, unlock, Vault, type Data, type Db } from "./vault";
+import { checkBackup, Clash, dealsIn, joinSettings, lock, merge, siteFile, split, unlock, Vault, type Data, type Db } from "./vault";
 
 const rates: Rates = { ilsPer: { ILS: 1, USD: 4, EUR: 5, JPY: 0.025 }, date: "2026-12-24", source: "test" };
 // Packaging is set here, so that research cannot change what the sums should be.
@@ -315,6 +315,12 @@ describe("the vault", () => {
     expect(JSON.stringify(file)).not.toContain("סוד");
     expect(await unlock(file, "right")).toBe("סוד");
     await expect(unlock(file, "wrong")).rejects.toThrow();
+  });
+  it("takes the deals of every game, and gives each game its own back", () => {
+    const { deals, rest } = dealsIn({ deals: [{ id: "a" }], "one-piece.deals": [{ id: "b" }], "one-piece.lists": [], "x.deals": "no" });
+    expect([deals.map((d) => d.id), Object.keys(rest)]).toEqual([["a", "b"], ["one-piece.lists"]]);
+    const file = JSON.parse(siteFile({ language: "he" }, [{ product: "n" }, { product: "o" }], (id) => (id === "o" ? "one-piece" : "naruto")));
+    expect(file.data).toEqual({ language: "he", deals: [{ product: "n" }], "one-piece.deals": [{ product: "o" }] });
   });
   it("joins the settings of two browsers", () => {
     const old = { exported_at: "2026-12-20", data: { bookmarks: ["a"], language: "he", notes: { x: "1", y: "old" }, lists: [{ id: "1", n: 1 }], only: 1 } };

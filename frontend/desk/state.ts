@@ -77,6 +77,8 @@ export const productName = (id: string): string => {
   const p = products.find((x) => x.id === id);
   return p ? `${p.code ? `${p.code} ` : ""}${p.name}, ${w(`lang.${p.language}`)}` : id;
 };
+/** The build of this page writes on each product which game it is of. */
+export const gameOf = (id: string): string => (products.find((x) => x.id === id) as { game?: string } | undefined)?.game ?? "naruto";
 export const short = (id: string): string => {
   const p = products.find((x) => x.id === id);
   return p ? `${p.code ?? p.name} ${w(`lang.${p.language}`)}` : id;
