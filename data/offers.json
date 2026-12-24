@@ -523,13 +523,16 @@
     "supplier": "lorenzone",
     "product": "nt-01-en",
     "unit": "booster_box",
-    "price": null,
+    "price": {
+      "amount": 118.78,
+      "currency": "EUR"
+    },
     "state": "interest_list",
     "quantity": null,
     "max_per_customer": null,
     "note": "Invitation request required; a request is not an order.",
     "url": "https://lorenzone.fr/products/display-naruto-card-game-enter-naruto-uzumaki-nt-01-anglais",
-    "checked_at": "2026-12-23T19:19:00Z",
+    "checked_at": "2026-12-24T13:44:52Z",
     "status": "unverified"
   },
   {
@@ -771,52 +774,64 @@
     "supplier": "lorenzone",
     "product": "st-01-en",
     "unit": "starter_deck",
-    "price": null,
+    "price": {
+      "amount": 17.84,
+      "currency": "EUR"
+    },
     "state": "interest_list",
     "quantity": null,
     "max_per_customer": null,
     "note": "Invitation request required; a request is not an order.",
     "url": "https://lorenzone.fr/products/beginners-deck-naruto-uzumaki-st-01-naruto-card-game-anglais",
-    "checked_at": "2026-12-23T18:25:00Z",
+    "checked_at": "2026-12-24T13:44:20Z",
     "status": "unverified"
   },
   {
     "supplier": "lorenzone",
     "product": "st-02-en",
     "unit": "starter_deck",
-    "price": null,
+    "price": {
+      "amount": 17.84,
+      "currency": "EUR"
+    },
     "state": "interest_list",
     "quantity": null,
     "max_per_customer": null,
     "note": "Invitation request required; a request is not an order.",
     "url": "https://lorenzone.fr/products/beginners-deck-sasuke-uchiha-st-02-naruto-card-game-anglais",
-    "checked_at": "2026-12-23T18:25:00Z",
+    "checked_at": "2026-12-24T13:40:48Z",
     "status": "unverified"
   },
   {
     "supplier": "lorenzone",
     "product": "st-03-en",
     "unit": "starter_deck",
-    "price": null,
+    "price": {
+      "amount": 17.84,
+      "currency": "EUR"
+    },
     "state": "interest_list",
     "quantity": null,
     "max_per_customer": null,
     "note": "Invitation request required; a request is not an order.",
     "url": "https://lorenzone.fr/products/beginners-deck-gaara-st-03-naruto-card-game-anglais",
-    "checked_at": "2026-12-23T18:25:00Z",
+    "checked_at": "2026-12-24T13:46:20Z",
     "status": "unverified"
   },
   {
     "supplier": "lorenzone",
     "product": "dp-01-en",
     "unit": "double_pack",
-    "price": null,
+    "price": {
+      "amount": 11.89,
+      "currency": "EUR"
+    },
     "state": "interest_list",
     "quantity": null,
     "max_per_customer": null,
     "note": "Invitation request required; a request is not an order.",
     "url": "https://lorenzone.fr/products/double-pack-naruto-card-game-dp-01-anglais",
-    "checked_at": "2026-12-23T18:25:00Z",
+    "checked_at": "2026-12-24T13:41:13Z",
     "status": "unverified"
   },
   {

@@ -2704,43 +2704,6 @@
     ]
   },
   {
-    "id": "dc-skyfox",
-    "platform": "discord",
-    "name": "Skyfox Games",
-    "url": "https://discord.gg/KmaPXucC",
-    "country": "CA",
-    "languages": [
-      "en"
-    ],
-    "owner": "retailer",
-    "supplier": "skyfox",
-    "topics": [
-      "naruto",
-      "tcg"
-    ],
-    "uses": [
-      "announcements"
-    ],
-    "monitoring": "authorization",
-    "monitoring_source": "discord",
-    "access": "join",
-    "audience": null,
-    "status": "backlog",
-    "note": {
-      "en": "The invite on the shop's site no longer works.",
-      "he": "ההזמנה באתר החנות כבר לא פעילה."
-    },
-    "discovered_at": "2026-12-23T19:11:00Z",
-    "evidence": [
-      {
-        "text": "Linked from the owner's own website",
-        "text_he": "מקושר מהאתר הרשמי של הבעלים",
-        "url": "https://skyfoxgames.com/",
-        "checked_at": "2026-12-23T19:11:00Z"
-      }
-    ]
-  },
-  {
     "id": "fb-skyfox",
     "platform": "facebook_page",
     "name": "Skyfox Games",
@@ -4195,43 +4158,6 @@
     ]
   },
   {
-    "id": "dc-thesix",
-    "platform": "discord",
-    "name": "TheSix TCGs Markham",
-    "url": "https://discord.gg/8md5rbv8V",
-    "country": "CA",
-    "languages": [
-      "en"
-    ],
-    "owner": "retailer",
-    "supplier": "thesix-tcgs-markham",
-    "topics": [
-      "naruto",
-      "tcg"
-    ],
-    "uses": [
-      "announcements"
-    ],
-    "monitoring": "authorization",
-    "monitoring_source": "discord",
-    "access": "join",
-    "audience": null,
-    "status": "backlog",
-    "note": {
-      "en": "The invite on the shop's site no longer works.",
-      "he": "ההזמנה באתר החנות כבר לא פעילה."
-    },
-    "discovered_at": "2026-12-23T19:11:00Z",
-    "evidence": [
-      {
-        "text": "Linked from the owner's own website",
-        "text_he": "מקושר מהאתר הרשמי של הבעלים",
-        "url": "https://thesixtcgsmarkham.ca/",
-        "checked_at": "2026-12-23T19:11:00Z"
-      }
-    ]
-  },
-  {
     "id": "fb-thesix",
     "platform": "facebook_page",
     "name": "TheSix TCGs Markham",
@@ -4753,43 +4679,6 @@
         "text": "Seen in public search results on the platform. Its owner was not checked",
         "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
         "url": "https://t.me/+e_6LiSEet1YwNGJl",
-        "checked_at": "2026-12-23T19:11:00Z"
-      }
-    ]
-  },
-  {
-    "id": "tg-cosmic-vault",
-    "platform": "telegram",
-    "name": "Cosmic Vault TCG @ Gambas",
-    "url": "https://t.me/cosmic_vault",
-    "country": "SG",
-    "languages": [
-      "en"
-    ],
-    "owner": "retailer",
-    "supplier": null,
-    "topics": [
-      "tcg"
-    ],
-    "uses": [
-      "preorders",
-      "restocks"
-    ],
-    "monitoring": "authorization",
-    "monitoring_source": "telegram",
-    "access": "public",
-    "audience": null,
-    "status": "backlog",
-    "note": {
-      "en": "The page could not be read. The country is taken from the place name Gambas.",
-      "he": "לא היה אפשר לקרוא את העמוד. המדינה הוסקה משם המקום Gambas."
-    },
-    "discovered_at": "2026-12-23T19:11:00Z",
-    "evidence": [
-      {
-        "text": "Seen in public search results on the platform. Its owner was not checked",
-        "text_he": "נמצא בחיפוש ציבורי בפלטפורמה. זהות הבעלים לא נבדקה",
-        "url": "https://t.me/s/cosmic_vault?before=440",
         "checked_at": "2026-12-23T19:11:00Z"
       }
     ]

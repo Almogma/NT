@@ -386,7 +386,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://fantasiacards.de/products/one-piece-card-game-op17-the-worlds-strongest-warriors-display-eng",
-    "checked_at": "2026-12-24T09:07:38Z",
+    "checked_at": "2026-12-24T13:46:38Z",
     "status": "unverified",
     "title": "One Piece Card Game - OP17 - The Worlds Strongest Warriors - Display [ENG]"
   },
@@ -437,7 +437,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
-    "checked_at": "2026-12-24T09:07:38Z",
+    "checked_at": "2026-12-24T13:45:57Z",
     "status": "unverified",
     "title": "One Piece Card Game - OP09 - Emperors in the New World - Display [ENG]"
   },
@@ -454,7 +454,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://fantasiacards.de/products/one-piece-card-game-op08-two-legends-display-eng",
-    "checked_at": "2026-12-24T09:07:38Z",
+    "checked_at": "2026-12-24T13:46:56Z",
     "status": "unverified",
     "title": "One Piece Card Game - OP08 - Two Legends - Display [ENG]"
   },
@@ -522,7 +522,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://fantasiacards.de/products/one-piece-card-game-op03-pillars-of-strength-display-eng",
-    "checked_at": "2026-12-24T09:07:38Z",
+    "checked_at": "2026-12-24T13:47:14Z",
     "status": "unverified",
     "title": "One Piece Card Game - OP03 - Pillars of Strength - Display [ENG]"
   },
@@ -692,7 +692,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-red-monkey-d-luffy-st-31-eng",
-    "checked_at": "2026-12-24T09:07:38Z",
+    "checked_at": "2026-12-24T13:46:29Z",
     "status": "unverified",
     "title": "One Piece Card Game - STARTER DECK -RED Monkey.D.Luffy- [ST-31] [ENG]"
   },
@@ -760,7 +760,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-red-black-sabo-st-35-eng",
-    "checked_at": "2026-12-24T09:07:38Z",
+    "checked_at": "2026-12-24T13:47:00Z",
     "status": "unverified",
     "title": "One Piece Card Game - STARTER DECK -RED/BLACK Sabo- [ST-35] [ENG]"
   },
@@ -777,7 +777,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-yellow-eustasscaptainkid-st-36-eng",
-    "checked_at": "2026-12-24T09:07:38Z",
+    "checked_at": "2026-12-24T13:45:06Z",
     "status": "unverified",
     "title": "One Piece Card Game - STARTER DECK -YELLOW Eustass\"Captain\"Kid- [ST-36] [ENG]"
   },
@@ -1034,7 +1034,7 @@
     "max_per_customer": 1,
     "note": null,
     "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
-    "checked_at": "2026-12-24T10:22:00Z",
+    "checked_at": "2026-12-24T13:41:27Z",
     "status": "unverified",
     "title": "One Piece: (OP 19) Come In, World Booster Display (24 Pack) (ENG) Max 1 per person"
   },
@@ -1051,7 +1051,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://aquitaz.se/en/products/one-piece-op-16-the-time-of-battle-booster-display-24-pack-eng-limit-one-per-person",
-    "checked_at": "2026-12-24T10:22:00Z",
+    "checked_at": "2026-12-24T13:46:11Z",
     "status": "unverified",
     "title": "One Piece: (OP 16) The Time Of Battle Booster Display (24 Pack) (ENG)"
   },
@@ -1485,7 +1485,7 @@
     "product": "op-19-en",
     "unit": "booster_box",
     "price": {
-      "amount": 206,
+      "amount": 202.0,
       "currency": "USD"
     },
     "state": "preorder",
@@ -1493,7 +1493,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.theonepiecevault.com/products/op-19-booster-box-display-english-pre-order",
-    "checked_at": "2026-12-24T02:33:00Z",
+    "checked_at": "2026-12-24T13:45:37Z",
     "status": "unverified",
     "title": "OP-19 Booster Box Display (ENGLISH) - PRE-ORDER"
   },
@@ -1519,7 +1519,7 @@
     "product": "op-21-en",
     "unit": "booster_box",
     "price": {
-      "amount": 215,
+      "amount": 211.0,
       "currency": "USD"
     },
     "state": "preorder",
@@ -1527,7 +1527,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.theonepiecevault.com/products/op-21-booster-box-display-english-pre-order",
-    "checked_at": "2026-12-24T02:33:00Z",
+    "checked_at": "2026-12-24T13:46:02Z",
     "status": "unverified",
     "title": "OP-21 Booster Box Display (ENGLISH) - PRE-ORDER"
   },
@@ -1553,7 +1553,7 @@
     "product": "eb-06-en",
     "unit": "booster_box",
     "price": {
-      "amount": 266,
+      "amount": 261.0,
       "currency": "USD"
     },
     "state": "preorder",
@@ -1561,7 +1561,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.theonepiecevault.com/products/eb06-booster-box-display-english-pre-order",
-    "checked_at": "2026-12-24T02:33:00Z",
+    "checked_at": "2026-12-24T13:45:28Z",
     "status": "unverified",
     "title": "EB06 Booster Box Display (ENGLISH) - PRE-ORDER"
   },
@@ -1570,7 +1570,7 @@
     "product": "eb-06-en",
     "unit": "booster_case",
     "price": {
-      "amount": 3062,
+      "amount": 3004.0,
       "currency": "USD"
     },
     "state": "preorder",
@@ -1578,7 +1578,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.theonepiecevault.com/products/one-piece-card-game-eb06-sealed-case-12-booster-boxes-english-pre-order",
-    "checked_at": "2026-12-24T02:33:00Z",
+    "checked_at": "2026-12-24T13:44:56Z",
     "status": "unverified",
     "title": "EB06 - Sealed Case 12 Booster Boxes (English) - PRE-ORDER"
   },
@@ -1604,7 +1604,7 @@
     "product": "eb-05-en",
     "unit": "booster_box",
     "price": {
-      "amount": 197,
+      "amount": 193.0,
       "currency": "USD"
     },
     "state": "in_stock",
@@ -1612,7 +1612,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.theonepiecevault.com/products/eb05-booster-box-display-english",
-    "checked_at": "2026-12-24T02:33:00Z",
+    "checked_at": "2026-12-24T13:45:23Z",
     "status": "unverified",
     "title": "EB05 Booster Box Display (ENGLISH)"
   },
@@ -1638,7 +1638,7 @@
     "product": "op-07-en",
     "unit": "booster_box",
     "price": {
-      "amount": 310,
+      "amount": 304.0,
       "currency": "USD"
     },
     "state": "in_stock",
@@ -1646,7 +1646,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.theonepiecevault.com/products/op-07-500-years-into-the-future-booster-box-display-english",
-    "checked_at": "2026-12-24T02:33:00Z",
+    "checked_at": "2026-12-24T13:47:05Z",
     "status": "unverified",
     "title": "OP-07 500 Years into the Future Booster Display (ENGLISH)"
   },
@@ -1714,7 +1714,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://s-games.at/products/preorder-one-piece-card-game-extra-booster-eb-07-eng",
-    "checked_at": "2026-12-24T10:22:00Z",
+    "checked_at": "2026-12-24T13:46:25Z",
     "status": "unverified",
     "title": "Preorder - One Piece Card Game Extra Booster EB-07 (ENG) TCG"
   },
@@ -1748,7 +1748,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op18",
-    "checked_at": "2026-12-24T10:22:00Z",
+    "checked_at": "2026-12-24T13:47:27Z",
     "status": "unverified",
     "title": "Adventangebot 20 - TCG Box One Piece Card Game [OP18]"
   },
@@ -2054,7 +2054,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://tcgeurope.it/products/one-piece-op-19-come-in-world-box-jp",
-    "checked_at": "2026-12-24T10:22:00Z",
+    "checked_at": "2026-12-24T13:46:07Z",
     "status": "unverified",
     "title": "One Piece OP-19 Come In, World Box (JP)"
   },
@@ -2156,7 +2156,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.avacynstcg.com/products/extra-booster-east-blue-box-extra-booster-east-blue-733408",
-    "checked_at": "2026-12-24T10:22:00Z",
+    "checked_at": "2026-12-24T13:45:19Z",
     "status": "unverified",
     "title": "(Preorder) Extra Booster: East Blue Box"
   },
@@ -2300,7 +2300,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://playshop.fr/products/one-piece-blister-heroines-edition-vol-2-eb-05",
-    "checked_at": "2026-12-24T11:13:00Z",
+    "checked_at": "2026-12-24T13:45:10Z",
     "status": "unverified",
     "title": "Blister - Heroines Edition Vol.2 / EB-05"
   },
@@ -2348,7 +2348,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://playshop.fr/products/one-piece-case-blister-l-heure-de-la-bataille-decisive-op-16",
-    "checked_at": "2026-12-24T11:13:00Z",
+    "checked_at": "2026-12-24T13:46:43Z",
     "status": "unverified",
     "title": "Case Blister - L'Heure de la Bataille Décisive / OP-16"
   },
@@ -2416,7 +2416,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://playshop.fr/products/one-piece-case-blister-premium-booster-the-best-vol-2-prb-02",
-    "checked_at": "2026-12-24T11:13:00Z",
+    "checked_at": "2026-12-24T13:46:16Z",
     "status": "unverified",
     "title": "Case Blister - The Best Vol.2 / PRB-02"
   },
@@ -2433,7 +2433,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://playshop.fr/products/one-piece-case-blister-les-sept-de-la-mer-d-azur-op14-eb04",
-    "checked_at": "2026-12-24T11:13:00Z",
+    "checked_at": "2026-12-24T13:42:41Z",
     "status": "unverified",
     "title": "Case Blister - Les Sept de la Mer d'Azur / OP14-EB04"
   },
@@ -2501,7 +2501,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://lorenzone.fr/products/case-blister-aventure-sur-lile-de-dieu-op15-eb04",
-    "checked_at": "2026-12-20T12:33:00Z",
+    "checked_at": "2026-12-24T13:45:32Z",
     "status": "unverified",
     "title": "Case Blister - Aventure Sur L'Ile De Dieu / OP15-EB04"
   },
