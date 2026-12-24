@@ -43,6 +43,6 @@ test("a store seen from another game keeps nothing that is about Naruto alone", 
   expect(named.claims.map((c) => c.text)).toEqual(["Named by Bandai", "Ships abroad"]);
 });
 
-test.each(blisters.cases)("a blister is never taken for something else: $title", ({ title, product, unit, comparable }) => {
-  expect(identify({ title }, blisters.products as unknown as Product[], rules as unknown as Rules)).toMatchObject({ product, unit, comparable });
+test.each(blisters.cases)("a blister is never taken for something else: $title", ({ title, country, product, unit, comparable }) => {
+  expect(identify({ title, country }, blisters.products as unknown as Product[], rules as unknown as Rules)).toMatchObject({ product, unit, comparable });
 });

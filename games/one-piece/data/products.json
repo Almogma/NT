@@ -4499,5 +4499,239 @@
       }
     ],
     "barcodes": []
+  },
+  {
+    "id": "op-18-blister-en",
+    "code": "OP-18",
+    "language": "en",
+    "kind": "blister",
+    "name": "Sleeved Booster Pack The Dominance of God",
+    "name_ja": null,
+    "release_date": "2026-11-20",
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [
+      {
+        "text": "One booster pack of 12 cards, sealed in a hanging card package",
+        "status": "unverified",
+        "source": {
+          "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+          "checked_at": "2026-12-24T19:39:40Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "units": [],
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "sources": [
+      {
+        "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+        "checked_at": "2026-12-24T19:39:40Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "op-17-blister-en",
+    "code": "OP-17",
+    "language": "en",
+    "kind": "blister",
+    "name": "Sleeved Booster Pack The World's Strongest Warriors",
+    "name_ja": null,
+    "release_date": "2026-08-28",
+    "msrp": null,
+    "status": "corroborated",
+    "official_url": null,
+    "contents": [
+      {
+        "text": "One booster pack of 12 cards, sealed in a hanging card package",
+        "status": "unverified",
+        "source": {
+          "url": "https://godpackgames.ca/products/one-piece-op-17-blister-pack",
+          "checked_at": "2026-12-24T19:42:35Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "units": [],
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "sources": [
+      {
+        "url": "https://godpackgames.ca/products/one-piece-op-17-blister-pack",
+        "checked_at": "2026-12-24T19:42:35Z",
+        "kind": "retailer_page"
+      },
+      {
+        "url": "https://chasestation.ca/products/one-piece-op-17-blister-pack",
+        "checked_at": "2026-12-24T19:41:55Z",
+        "kind": "retailer_page"
+      },
+      {
+        "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+        "checked_at": "2026-12-24T19:41:25Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "op-16-blister-en",
+    "code": "OP-16",
+    "language": "en",
+    "kind": "blister",
+    "name": "Sleeved Booster Pack The Time of Battle",
+    "name_ja": null,
+    "release_date": "2026-06-12",
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [],
+    "units": [],
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "sources": [
+      {
+        "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+        "checked_at": "2026-12-24T19:41:25Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "op-15-blister-en",
+    "code": "OP-15",
+    "language": "en",
+    "kind": "blister",
+    "name": "Sleeved Booster Pack Adventure on Kami's Island (OP15-EB04)",
+    "name_ja": null,
+    "release_date": "2026-04-03",
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [
+      {
+        "text": "One booster pack of 12 cards, sealed in a hanging card package",
+        "status": "unverified",
+        "source": {
+          "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+          "checked_at": "2026-12-24T19:43:10Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "units": [],
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "sources": [
+      {
+        "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+        "checked_at": "2026-12-24T19:43:10Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "op-13-blister-en",
+    "code": "OP-13",
+    "language": "en",
+    "kind": "blister",
+    "name": "Sleeved Booster Pack Carrying on His Will",
+    "name_ja": null,
+    "release_date": "2025-11-07",
+    "msrp": null,
+    "status": "corroborated",
+    "official_url": null,
+    "contents": [
+      {
+        "text": "One booster pack of 12 cards, sealed in a hanging card package",
+        "status": "unverified",
+        "source": {
+          "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+          "checked_at": "2026-12-24T19:40:40Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "units": [],
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "sources": [
+      {
+        "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+        "checked_at": "2026-12-24T19:40:40Z",
+        "kind": "retailer_page"
+      },
+      {
+        "url": "https://www.pullnbangrz.com/products/op",
+        "checked_at": "2026-12-24T19:41:25Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "op-09-blister-en",
+    "code": "OP-09",
+    "language": "en",
+    "kind": "blister",
+    "name": "Sleeved Booster Pack Emperors in the New World",
+    "name_ja": null,
+    "release_date": "2024-12-13",
+    "msrp": null,
+    "status": "corroborated",
+    "official_url": null,
+    "contents": [
+      {
+        "text": "One booster pack of 12 cards, sealed in a hanging card package",
+        "status": "unverified",
+        "source": {
+          "url": "https://toywiz.com/one-piece-trading-card-game-emperors-in-the-new-world-sleeved-booster-pack-op-09-english-12-cards/",
+          "checked_at": "2026-12-24T19:40:40Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "units": [],
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "sources": [
+      {
+        "url": "https://toywiz.com/one-piece-trading-card-game-emperors-in-the-new-world-sleeved-booster-pack-op-09-english-12-cards/",
+        "checked_at": "2026-12-24T19:40:40Z",
+        "kind": "retailer_page"
+      },
+      {
+        "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+        "checked_at": "2026-12-24T19:41:55Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "prb-02-blister-en",
+    "code": "PRB-02",
+    "language": "en",
+    "kind": "blister",
+    "name": "Sleeved Premium Booster One Piece Card The Best vol.2",
+    "name_ja": null,
+    "release_date": "2025-10-03",
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [
+      {
+        "text": "One booster pack of 10 cards, sealed in a hanging card package",
+        "status": "unverified",
+        "source": {
+          "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+          "checked_at": "2026-12-24T19:43:10Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "units": [],
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "sources": [
+      {
+        "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+        "checked_at": "2026-12-24T19:43:10Z",
+        "kind": "retailer_page"
+      }
+    ]
   }
 ]

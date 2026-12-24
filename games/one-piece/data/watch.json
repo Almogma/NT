@@ -3054,5 +3054,185 @@
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": false
+  },
+  {
+    "id": "shop-toywiz-prb-02-blister-en",
+    "name": "ToyWiz, PRB-02 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "toywiz",
+      "product": "prb-02-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://toywiz.com/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-toywiz-op-15-blister-en",
+    "name": "ToyWiz, OP-15 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "toywiz",
+      "product": "op-15-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://toywiz.com/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-toywiz-op-13-blister-en",
+    "name": "ToyWiz, OP-13 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "toywiz",
+      "product": "op-13-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://toywiz.com/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-toywiz-op-09-blister-en",
+    "name": "ToyWiz, OP-09 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://toywiz.com/one-piece-trading-card-game-emperors-in-the-new-world-sleeved-booster-pack-op-09-english-12-cards/",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "toywiz",
+      "product": "op-09-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://toywiz.com/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-awesome-card-shop-op-09-blister-en",
+    "name": "The Awesome Card Shop, OP-09 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "awesome-card-shop",
+      "product": "op-09-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://theawesomecardshop.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T19:39:30Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-awesome-card-shop-op-17-blister-en",
+    "name": "The Awesome Card Shop, OP-17 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "awesome-card-shop",
+      "product": "op-17-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://theawesomecardshop.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T19:39:30Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-awesome-card-shop-op-18-blister-en",
+    "name": "The Awesome Card Shop, OP-18 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "awesome-card-shop",
+      "product": "op-18-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://theawesomecardshop.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T19:39:30Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-pullnbangrz-op-13-blister-en",
+    "name": "PullNBangrz, OP-13 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.pullnbangrz.com/products/op",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "pullnbangrz",
+      "product": "op-13-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://www.pullnbangrz.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T19:41:05Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-god-pack-games-op-17-blister-en",
+    "name": "God Pack Games, OP-17 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://godpackgames.ca/products/one-piece-op-17-blister-pack",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "god-pack-games",
+      "product": "op-17-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://godpackgames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T19:39:30Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-chase-station-op-17-blister-en",
+    "name": "Chase Station, OP-17 sleeved booster",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://chasestation.ca/products/one-piece-op-17-blister-pack",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "chase-station",
+      "product": "op-17-blister-en",
+      "unit": "blister"
+    },
+    "terms_url": "https://chasestation.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T19:41:05Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
   }
 ]
