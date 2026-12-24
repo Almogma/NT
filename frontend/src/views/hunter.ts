@@ -176,6 +176,7 @@ export const hunterView: View = {
     const byPriceFirst = params.get("sort") === "price";
     const found = wanted.filter((l) => TABS[tab](l.offer));
     const shown = byPriceFirst ? found : found.toSorted(byTrust);
+    const stale = shown.filter((l) => stockOf(l.offer) === "lapsed").length;
     const picked = chosen(params);
     const compareButton = (l: Lead) => html`<button type="button" class="small icon-only" data-compare="${offerKey(l.offer)}" aria-pressed="${String(picked.includes(l.offer))}" aria-label="${t("do.compare")}, ${l.supplier.name}" title="${t("do.compare")}">${icon("scale")}</button>`;
     const social = allPosts().filter((p) => (p.price || p.kind === "allocation" || p.kind === "restock") && !isClosed(p) && (!product || p.products.includes(product)) && (!unit || p.unit === unit));
@@ -212,7 +213,7 @@ export const hunterView: View = {
         </form>
       </div>
       <h2 class="sr">${t("supplier.listings")}</h2>
-      <div class="result-bar"><output>${tn(tab === "open" ? "order.count.open" : "order.count", shown.length)}</output><div class="chosen" data-chosen></div></div>
+      <div class="result-bar"><output>${tn(tab === "open" ? "order.count.open" : "order.count", shown.length)}${tab === "open" && stale > 0 && html`<small class="block muted">${tn("order.count.stale", stale)}</small>`}</output><div class="chosen" data-chosen></div></div>
       ${picked.length > 0 && compareTable(picked.map((o) => toLead(o)), params)}
       ${shown.length
         ? layoutOf("hunter") === "table" ? leadTable(shown, compareButton) : html`<div class="leads-list">${byPriceFirst ? rows(shown, compareButton) : groups(shown, compareButton)}</div>`
