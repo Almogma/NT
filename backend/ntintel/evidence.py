@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel import history, runs
-from ntintel.dataset import Claim, Dataset, MsrpRecord, Product, Source, Supplier
+from ntintel.dataset import (Checkout, CheckoutMethod, Claim, Dataset, MsrpRecord, Product, Source, Supplier)
 from ntintel.items import UNITS, Text, money
 from ntintel.opportunities import Opportunities, Opportunity
 
@@ -31,6 +31,7 @@ NO_EXCERPT = ("naruto-cardgame.com", "bandai.com", "bandai.co.jp", "bandai-tcg-p
 
 Kind = Literal["supplier", "opportunity", "product", "msrp", "event"]
 Method = Literal["monitoring", "research"]  # a program read the page, or the research did
+Place = CheckoutMethod  # "cart": a person looked at the cart or the shipping step in a browser
 Confidence = Literal["high", "medium", "low"]
 CONFIDENCE: dict[str, Confidence] = {
     "verified": "high",
@@ -60,6 +61,7 @@ class Reading(Model):
     last_at: AwareDatetime  # the last time it was found the same
     times: int = 1
     method: Method
+    seen_in: Place | None = None  # for what was learned on the way to paying
     connector: str | None = None  # the part of the monitoring that reads such pages
     run: str | None = None  # the run that found it, in runs.json. None: before runs were kept
     last_run: str | None = None
@@ -108,6 +110,7 @@ class Seen:
     quote: str | None = None
     amount: Amount | None = None
     connector: str | None = None  # set when a program read it
+    seen_in: Place | None = None
 
 
 @dataclass
@@ -157,6 +160,7 @@ class Gather:
             for w in data.watch
             if w.offer and w.allowed
         }
+        self.checkouts = {(c.supplier, c.product, c.unit): c for c in data.checkouts}
         self.offers = {(o.supplier, o.product, o.unit): o for o in data.offers}
         self.prices = {
             (r.product, r.region, r.unit): r.source.checked_at for r in (researched or data).msrp
@@ -315,7 +319,20 @@ class Gather:
         amount = _money(item.deposit_minor, item.deposit_currency)
         about.add("deposit", seen(money(item.deposit_minor, item.deposit_currency), amount))
         about.add("deadline", seen(item.deadline))
+        if item.origin == "offer" and key in self.checkouts:
+            self._checkout(about, self.checkouts[key])
         return about
+
+    def _checkout(self, about: Subject, record: Checkout) -> None:
+        for fact in record.facts:
+            if fact.answer is None:
+                continue  # Not learned, which the checkout record itself explains.
+            amount = _money(fact.price.minor, fact.price.currency) if fact.price else None
+            number = f"{fact.quantity}" if fact.quantity else None
+            shown = money(amount.minor, amount.currency) if amount else number
+            read = self._claim(fact.source, shown or fact.answer)
+            read.amount, read.seen_in = amount, fact.method
+            about.facts[f"checkout/{fact.fact}"] = [read]
 
     def _product(self, product: Product) -> Subject:
         source = product.sources[0]
@@ -534,6 +551,7 @@ def _observe(readings: list[Reading], seen: Seen, run: str | None, quote: bool) 
             first_at=seen.at,
             last_at=seen.at,
             method=method,  # type: ignore[arg-type]
+            seen_in=seen.seen_in,
             connector=seen.connector,
             run=run,
             last_run=run,

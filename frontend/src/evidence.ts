@@ -5,12 +5,12 @@ export const EVIDENCE_KINDS = ["supplier", "opportunity", "product", "msrp", "ev
 export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
 export const EVIDENCE_METHODS = ["monitoring", "research"] as const;
 export const CONFIDENCES = ["high", "medium", "low"] as const;
-/** Before the "/" in a fact's name. After it: a payment method, a risk rule, a review platform or a unit. */
+/** Before the "/" in a fact's name. After it: a checkout fact, a payment method, a risk rule, a review platform or a unit. */
 export const EVIDENCE_FIELDS = [
   "state", "price", "quantity", "max_per_customer", "deposit", "deadline",
   "wholesale_account", "bulk_discount", "minimum_quantity", "allocation", "preorder", "cancellation", "refund",
   "israel", "carriers", "shipping_cost", "israel_rate", "delivery_time", "minimum_order", "restrictions", "insurance", "tracking",
-  "payments", "risks", "reviews", "review_summary",
+  "checkout", "payments", "risks", "reviews", "review_summary",
   "code", "name", "release_date", "packaging", "start", "end",
 ] as const;
 export type EvidenceField = (typeof EVIDENCE_FIELDS)[number];
@@ -33,6 +33,8 @@ export interface Reading {
   times: number;
   /** "monitoring": a program read the page. "research": the research agent, or a person's research with it. */
   method: (typeof EVIDENCE_METHODS)[number];
+  /** For checkout facts. "cart": a person looked at the cart or the shipping step in a browser. */
+  seen_in?: "page" | "policy" | "cart" | "store_reply" | null;
   /** The part of the monitoring that read it. */
   connector: string | null;
   /** Ids in runs.json. Null when it was read before runs were kept. */
@@ -72,7 +74,7 @@ export interface EvidenceIndex {
 /** One fact of a record, ready to show. */
 export interface FactEvidence {
   field: EvidenceField;
-  /** A payment method, a risk rule, a review platform or a unit. */
+  /** A checkout fact, a payment method, a risk rule, a review platform or a unit. */
   detail: string | null;
   now: Reading;
   /** Newest first, `now` included. */

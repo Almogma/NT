@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
+from ntintel.checkout import LISTING
 from ntintel.connectors import OPEN
 from ntintel.dataset import Credibility, Supplier
 from ntintel.msrp import AT
@@ -149,6 +150,16 @@ def route(item: "Opportunity") -> Route:
     return "none" if item.ships_to_israel == "no" else "unknown"
 
 
+def refused(item: "Opportunity", now: datetime) -> bool:
+    """The page says that orders are open, and a newer look at the cart says they are not."""
+    return (
+        item.purchase is not None
+        and item.purchase.stage == "listed"
+        and item.state in OPEN
+        and now - item.verified_at <= LISTING
+    )
+
+
 def run_checks(
     item: "Opportunity",
     supplier: Supplier | None,
@@ -200,7 +211,8 @@ def run_checks(
     if item.state == "unknown":
         check("availability", None, "state_unknown", item.url, item.verified_at)
     else:
-        check("availability", item.state in OPEN, "not_orderable", item.url, item.verified_at)
+        ready = item.state in OPEN and not refused(item, now)
+        check("availability", ready, "not_orderable", item.url, item.verified_at)
     check("price", True if item.price_minor else None, "no_price", item.url, item.verified_at)
 
     measure = item.prices.msrp or item.prices.estimate
@@ -318,6 +330,10 @@ def explain(
     if item.route == "direct":
         proof = next((c for c in item.checks if c.id == "israel"), None)
         why.append(Said(id="ships_to_israel", url=proof.url if proof else None))
+    bought = item.purchase
+    if bought and bought.stage in ("checkout", "shipping"):
+        # How far a person got in the shop, up to payment. "shipping" includes the cart.
+        why.append(Said(id=f"{bought.stage}_verified", url=item.url))
     if item.state == "in_stock":
         why.append(Said(id="in_stock", url=item.url))
     if item.unit == "booster_case":
@@ -327,6 +343,10 @@ def explain(
     if item.paypal:
         why.append(Said(id="paypal"))
 
+    if refused(item, now):
+        but.append(Said(id="cart_refused", url=item.url))
+    elif bought and bought.stage == "available":
+        but.append(Said(id="checkout_unverified", url=item.url))
     if item.route == "us_forwarding":
         but.append(Said(id="forwarding_only"))
     if prices.landed is None or prices.landed.shipping_ils is None:
