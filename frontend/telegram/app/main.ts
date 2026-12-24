@@ -8,7 +8,7 @@ import { icon, type Icon } from "../../src/icons";
 import { SITE, hash, links, picture, premium, web } from "../render";
 import { CURRENCIES, DEFAULTS } from "../settings";
 import { ships } from "../shipping";
-import { HOT, OPEN, TRUSTED, best, isCase, trusted } from "../trust";
+import { HOT, OPEN, TRUSTED, best, isBlister, isCase, isNaruto, reliable, trusted } from "../trust";
 import type { Card, Cards } from "../types";
 import { Voice } from "../words";
 import { hear, inside, mountLinks, tell } from "./telegram";
@@ -23,10 +23,11 @@ const he = language === "he";
 const say = (en: string, hebrew: string): string => (he ? hebrew : en);
 
 const LISTS = {
-  cases: { name: say("Cases", "קייסים"), icon: "box", of: (c: Card) => isCase(c) && OPEN.has(c.purchase.state) },
-  boxes: { name: say("Boxes", "בוקסים"), icon: "layers", of: (c: Card) => c.product.unit === "booster_box" },
-  hot: { name: say("Hot", "חמות"), icon: "flame", of: (c: Card) => HOT.has(c.tier) },
-  all: { name: say("All", "הכול"), icon: "grid", of: () => true },
+  cases: { name: say("Cases", "קייסים"), icon: "box", of: (c: Card) => isNaruto(c) && isCase(c) && OPEN.has(c.purchase.state) },
+  boxes: { name: say("Boxes", "בוקסים"), icon: "layers", of: (c: Card) => isNaruto(c) && c.product.unit === "booster_box" },
+  hot: { name: say("Hot", "חמות"), icon: "flame", of: (c: Card) => isNaruto(c) && HOT.has(c.tier) },
+  all: { name: say("All", "הכול"), icon: "grid", of: isNaruto },
+  onepiece: { name: say("One Piece", "וואן פיס"), icon: "card", of: isBlister },
 } satisfies Record<string, { name: string; icon: Icon; of: (c: Card) => boolean }>;
 type List = keyof typeof LISTS;
 
@@ -94,19 +95,10 @@ const large = (c: Card): Html => {
   </button></li>`;
 };
 
-const row = (c: Card): Html => {
-  const cost = amounts(c);
-  return html`<li><button type="button" class="row" data-offer="${hash(c.id)}">
-    <img src="${photo(c)}" alt="" width="1280" height="720" />
-    <span><b>${c.supplier?.name ?? name(c)}</b><small>${name(c)} · ${voice.edition(c.product.language)}</small></span>
-    <span class="end"><b>${cost?.main ?? "–"}</b><small>${score(c) === null ? say("no score", "בלי ציון") : say(`score ${score(c)}`, `ציון ${score(c)}`)}</small></span>
-  </button></li>`;
-};
-
 // ---------- The page ----------
 
 function shown(): Card[] {
-  const found = data!.cards.filter((c) => c.active && LISTS[list].of(c) && (!edition || c.product.language === edition));
+  const found = data!.cards.filter((c) => c.active && reliable(c.supplier) && LISTS[list].of(c) && (!edition || c.product.language === edition));
   const cheap = (a: Card, b: Card): number => (a.price.ils ?? 1e9) - (b.price.ils ?? 1e9);
   return found.toSorted((a, b) => (sort === "price" ? cheap(a, b) : best(a, b)));
 }
@@ -114,9 +106,8 @@ function shown(): Card[] {
 function draw(): void {
   if (!data) return;
   const found = shown();
-  const good = found.filter(trusted);
-  const others = found.filter((c) => !trusted(c));
-  const near = list === "hot" && !found.length ? data.cards.filter((c) => c.active && c.tier === "interesting" && trusted(c)).toSorted(best).slice(0, 3) : [];
+  const good = found;
+  const near = list === "hot" && !found.length ? data.cards.filter((c) => c.active && isNaruto(c) && c.tier === "interesting" && reliable(c.supplier)).toSorted(best).slice(0, 3) : [];
   const press = (kind: string, value: string, label: string, on: boolean): Html => html`<button type="button" data-${new Html(kind)}="${value}" aria-pressed="${String(on)}">${label}</button>`;
   app.innerHTML = String(html`
     <header>
@@ -134,13 +125,8 @@ function draw(): void {
         ${good.length ? html`<ul class="cards">${good.map(large)}</ul>` : html`<p class="empty">${list === "hot" ? say("No offer passes every check right now. The bar is not lowered to fill the list.", "כרגע אין הצעה שעוברת את כל הבדיקות. הרף לא יורד כדי למלא את הרשימה.") : say(`No shop with a score of ${TRUSTED} or more offers this right now. The bot writes when one does.`, `כרגע אין הצעה כזאת בחנות עם ציון ${TRUSTED} ומעלה. הבוט יכתוב כשתהיה.`)}</p>`}
       </section>
       ${near.length > 0 && html`<section><h2>${icon("target")}${say("The closest ones", "הכי קרובות לזה")}<span>${near.length}</span></h2><ul class="cards">${near.map(large)}</ul></section>`}
-      ${others.length > 0 && html`<section class="others">
-        <h2>${icon("question")}${say("Not verified enough", "בלי אימות מספיק")}<span>${others.length}</span></h2>
-        <p class="caution">${say("Sellers with a low score or none, and offers that still need checking. Do not pay any of them in advance.", "מוכרים עם ציון נמוך או בלי ציון, והצעות שעוד דורשות בדיקה. לא לשלם להם מראש.")}</p>
-        <ul class="rows">${others.map(row)}</ul>
-      </section>`}
     </main>
-    <footer>${say("An unofficial app. Shops are read in rounds, not in real time.", "אפליקציה לא רשמית. החנויות נקראות בסבבים, לא בזמן אמת.")}</footer>
+    <footer>${say("Only shops with a score of 70 or more. An unofficial app. Shops are read in rounds, not in real time.", "מוצגות רק חנויות עם ציון 70 ומעלה. אפליקציה לא רשמית. החנויות נקראות בסבבים, לא בזמן אמת.")}</footer>
     <dialog aria-label="${say("Offer", "הצעה")}"></dialog>`);
 }
 
@@ -181,9 +167,9 @@ function openOffer(id: string): void {
       ${but.length > 0 && html`<h3>${voice.t("watch")}</h3><ul class="points">${but.map((x) => html`<li>${icon("question")}${x}</li>`)}</ul>`}
       <div class="actions">
         ${buy && out(buy, say("To the shop's page", "לעמוד בחנות"), "store", trusted(c) ? "main" : "")}
-        ${out(links.evidence(c.id), say("Evidence", "הוכחות"), "note")}
-        ${out(links.prices(c.product.id), say("Compare", "השוואה"), "scale")}
-        ${shop?.id && out(links.reviews(shop.id), say("The shop's report", "דוח החנות"), "shield")}
+        ${out(links.evidence(c.id, c.game), say("Evidence", "הוכחות"), "note")}
+        ${out(links.prices(c.product.id, c.game), say("Compare", "השוואה"), "scale")}
+        ${shop?.id && out(links.reviews(shop.id, c.game), say("The shop's report", "דוח החנות"), "shield")}
       </div>
     </div>`);
   dialog.showModal();

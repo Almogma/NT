@@ -76,10 +76,11 @@ export const words = {
   "none": ["none", "אין"],
   "example": ["Example only. The shop and the numbers are made up.", "דוגמה בלבד. החנות והמספרים מומצאים."],
   "test": ["Test message. This is how news arrives, with no press.", "הודעת בדיקה. כך מגיע חידוש, בלי שום לחיצה."],
+  "also": ["More from this shop", "עוד מהחנות הזאת"],
   "many": ["{n} updates", "{n} עדכונים"],
 
-  "warn.unscored": ["This seller has no credibility score. Do not pay in advance.", "למוכר הזה אין ציון אמינות. לא לשלם מראש."],
-  "warn.low": ["This shop's credibility score is low. Do not pay in advance.", "ציון האמינות של החנות הזאת נמוך. לא לשלם מראש."],
+  "warn.unscored": ["Not verified: this seller has no credibility score. Do not pay in advance.", "לא מאומת: למוכר הזה אין ציון אמינות. לא לשלם מראש."],
+  "warn.low": ["Not verified: this shop's credibility score is low. Do not pay in advance.", "לא מאומת: ציון האמינות של החנות הזאת נמוך. לא לשלם מראש."],
   "warn.open": ["This offer still needs to be verified.", "ההצעה הזאת עוד דורשת אימות."],
 
   "button.details": ["📋 All the details", "📋 כל הפרטים"],
@@ -176,6 +177,13 @@ export class Voice {
     const rate = this.rates[amount.currency];
     const about = amount.currency === this.settings.currency ? null : this.about(ils ?? (rate ? (amount.minor / factor) * rate : null));
     return about ? `${this.money(amount)} (≈ ${about})` : this.money(amount);
+  }
+
+  /** The reader's currency first, and beside it the price that the shop asks. */
+  price(amount: Amount, ils: number | null): string {
+    const rate = this.rates[amount.currency];
+    const own = amount.currency === this.settings.currency ? null : this.about(ils ?? (rate ? (amount.minor / (amount.currency === "JPY" || amount.currency === "KRW" ? 1 : 100)) * rate : null));
+    return own ? `<b>${own}</b> · ${this.money(amount)}` : `<b>${this.money(amount)}</b>`;
   }
 
   day(iso: string): string {

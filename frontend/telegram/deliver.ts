@@ -1,8 +1,8 @@
 /** Every two minutes: read the news, send what the owner asked for, and notice when the monitoring stops. */
 import { TelegramError, body, type Call } from "./api";
 import { renderBundle, renderEvent, type Message } from "./render";
-import { briefing, type World } from "./screens";
-import { dayIn, decide, hourIn, type Settings } from "./settings";
+import { briefing, roundup, type World } from "./screens";
+import { covers, dayIn, decide, hourIn, type Settings } from "./settings";
 import type { Row, Store } from "./store";
 import type { Event, Health } from "./types";
 
@@ -44,7 +44,7 @@ export async function deliver(to: Sender, world: World): Promise<void> {
   for (const row of rows) {
     const event = JSON.parse(row.json) as Event;
     // The bot says itself that the monitoring stopped or is back, and it knows first.
-    if (event.key === "health:monitoring" || event.category === "digest") {
+    if (event.key === "health:monitoring" || event.category === "digest" || event.tags?.includes("roundup")) {
       settled.push({ id: row.id, status: "skipped", note: "said by the bot itself" });
       continue;
     }
@@ -122,6 +122,22 @@ export function briefingDue({ digest }: Settings, last: string | undefined, now:
 export async function daily(to: Sender, world: World): Promise<void> {
   await send(to, briefing(world));
   await to.store.put("digest_day", dayIn(world.now));
+}
+
+/** Hours in Israel. */
+export const ROUNDS = [8, 11, 14, 17, 20, 23];
+/** The round whose hour this is, or null. The first one after it was turned on comes at once, by day. */
+export function roundDue(settings: Settings, last: string | undefined, now: number): string | null {
+  const hour = hourIn(now);
+  if (!settings.categories.includes("roundup") || (settings.quiet && covers(settings.quiet, hour)) || hour < ROUNDS[0]!) return null;
+  const slot = `${dayIn(now)} ${ROUNDS.findLast((h) => h <= hour)}`;
+  return last?.startsWith(slot + " ") ? null : slot;
+}
+/** `last` is the round that was sent and when. What is new is counted from there, or for a day at most. */
+export async function round(to: Sender, world: World, slot: string, last: string | undefined): Promise<void> {
+  const before = Number(last?.split(" ")[2] ?? 0);
+  await send(to, roundup(world, Math.max(before, world.now - 24 * HOUR)));
+  await to.store.put("round", `${slot} ${world.now}`);
 }
 
 /** Says once that the monitoring stopped, and once that it is back. */
