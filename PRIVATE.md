@@ -8,6 +8,7 @@ Targets, orders, deposits, payment dates, supplier quotes and scenarios are kept
 |---|---|---|
 | Code of the page | `frontend/desk/` and `account-desk/index.html`, here | Everyone. It holds no records |
 | Orders, targets, planned payments, scenarios, quotes, settings, history of changes, daily backups | The page's database on claude.ai | The owner, on any device where they are signed in, and Claude when working for them |
+| What stores answered by email, word for word | The page's database, collection `replies` | The same |
 | Original PDFs and pictures of quotes | The page's file store | The same |
 | Notes, watchlist and deals typed on the public site | That browser only, until its backup file is brought to the page | Whoever uses that browser |
 
@@ -19,7 +20,7 @@ The public site and the page never talk to each other. The site cannot send anyt
 - **Planning.** Targets against what was requested, confirmed, paid and received; the budget; payments by month until the last release.
 - **Scenarios.** One supplier or several, direct or through a forwarder, only confirmed allocations. They never touch the orders or the sums of real commitments.
 - **Exposure.** Money paid for goods that have not arrived, by supplier and country. Alerts for concentration, late goods, missed dates, a falling credibility score and changed terms, each with the evidence behind it. An alert is a reason to check, never proof of fraud.
-- **Backup.** Every change is kept and can be undone. A copy is made on the first visit of each day. Export to Excel, CSV and a full backup file, which a password can encrypt.
+- **Backup.** Every change is kept and can be undone. A copy is made on the first visit of each day. Export to Excel, CSV and a full backup file, which a password can encrypt. The backup also holds what stores answered by email. Restoring brings back a missing answer but never replaces one, and "delete everything" leaves the answers, because they are proof.
 
 A sum never hides what is unknown: it says how many amounts are missing.
 
@@ -43,4 +44,4 @@ NT_DATA=fixed npm run build:desk && node desk/check.mjs   # made-up records in a
 node desk/rates.mjs /tmp/rates.json && DESK_RATES=/tmp/rates.json npm run build:desk
 ```
 
-Then publish everything in `frontend/dist-desk` to the page, together. It is never part of the GitHub Pages build. The page declares `db`, `assets`, `downloads` and `sample`. Declaring replaces the whole list of rules, so every collection must be named each time, all with read and write for the owner only: `stores`, `accounts`, `addresses`, `readings`, `log`, `carts`, `orders`, `targets`, `instalments`, `scenarios`, `quotes`, `settings`, `history`, `backups`.
+Then publish everything in `frontend/dist-desk` to the page, together. It is never part of the GitHub Pages build. The page declares `db`, `assets`, `downloads` and `sample`. Declaring replaces the whole list of rules, so every collection must be named each time, all with read and write for the owner only: `stores`, `accounts`, `addresses`, `readings`, `log`, `carts`, `replies`, `orders`, `targets`, `instalments`, `scenarios`, `quotes`, `settings`, `history`, `backups`.

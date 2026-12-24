@@ -16,9 +16,13 @@ export interface Db {
   };
 }
 
-/** Everything a backup holds. `history` and `backups` describe these and are left out. */
+/** The records of these screens. `history` and `backups` describe them. */
 export const KEPT = ["orders", "targets", "instalments", "scenarios", "quotes", "settings"] as const;
 export type Kept = (typeof KEPT)[number];
+/** What stores answered by email. The store accounts screen owns it. It is backed up, never overwritten and never deleted from here, because it is proof. */
+const PROOF = "replies";
+/** Everything a backup holds. */
+const SAVED = [...KEPT, PROOF] as const;
 export const KEEP_VERSIONS = 1500;
 export const KEEP_DAYS = 21;
 const PART = 180_000; // A document may hold 256 KiB. Hebrew takes two bytes a letter, so parts are cut by bytes.
@@ -123,7 +127,7 @@ export class Vault {
 
   async everything(): Promise<Backup> {
     const data = {} as Backup["data"];
-    for (const kind of KEPT) {
+    for (const kind of SAVED) {
       const snap = await this.db.collection(kind).get();
       // A copy from an earlier visit may miss records, and a backup must not.
       if (snap.metadata?.fromCache) throw new Error("The records could not be read in full");
@@ -135,7 +139,7 @@ export class Vault {
   async daily(day: string, have: string[]): Promise<boolean> {
     if (have.some((id) => id.startsWith(day))) return false;
     const all = await this.everything();
-    if (!KEPT.some((k) => Object.keys(all.data[k]).length)) return false;
+    if (!SAVED.some((k) => Object.keys(all.data[k] ?? {}).length)) return false;
     const parts = split(JSON.stringify(all));
     for (const [i, text] of parts.entries()) await this.line(() => this.db.doc(`backups/${day}_${String(i).padStart(3, "0")}`).set({ day, part: i, of: parts.length, text }));
     return true;
@@ -166,9 +170,15 @@ export class Vault {
       }
       if (exact) for (const id of Object.keys(now)) if (!backup.data[kind]?.[id]) (await this.remove(kind, id), (changed += 1));
     }
+    const answers = new Set((await this.db.collection(PROOF).get()).docs.map((d) => d.id));
+    for (const [id, data] of Object.entries(backup.data[PROOF] ?? {})) {
+      if (answers.has(id)) continue;
+      await this.line(() => this.db.doc(`${PROOF}/${id}`).set(plain(data)));
+      changed += 1;
+    }
     return changed;
   }
-  /** Deletes every record, its history and its backups. Nothing stays to restore from. */
+  /** Deletes every record of these screens, its history and its backups. Nothing stays to restore from. */
   async wipe(): Promise<void> {
     for (const kind of [...KEPT, "history", "backups"])
       for (const d of (await this.db.collection(kind).get()).docs) await this.line(() => this.db.doc(`${kind}/${d.id}`).delete());
@@ -179,12 +189,13 @@ export interface Backup {
   app: "nt-private-desk";
   version: 1;
   exported_at: string;
-  data: Record<Kept, Record<string, Data>>;
+  /** Backups made before 24 December 2026 have no replies. */
+  data: Record<Kept, Record<string, Data>> & { [PROOF]?: Record<string, Data> };
 }
 export function checkBackup(file: unknown): Backup {
   const f = file as Backup | null;
   const fine = f?.app === "nt-private-desk" && f.version === 1 && typeof f.data === "object" && f.data !== null
-    && KEPT.every((k) => f.data[k] === undefined || (typeof f.data[k] === "object" && Object.entries(f.data[k]).every(([id, d]) => /^[\w.~:@+-]{1,200}$/.test(id) && id !== "." && id !== ".." && typeof d === "object" && d !== null && !Array.isArray(d))));
+    && SAVED.every((k) => f.data[k] === undefined || (typeof f.data[k] === "object" && Object.entries(f.data[k] ?? {}).every(([id, d]) => /^[\w.~:@+-]{1,200}$/.test(id) && id !== "." && id !== ".." && typeof d === "object" && d !== null && !Array.isArray(d))));
   if (!fine) throw new Error("Not a backup of this desk");
   return f;
 }
