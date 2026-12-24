@@ -3288,5 +3288,59 @@
     "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": true
+  },
+  {
+    "id": "shop-miniature-market-op-18-en",
+    "name": "Miniature Market, OP-18 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-The-Dominance-of-God-OP-18-Booster-Box-24-New-Arrival/BAN2873812-BOX",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "miniature-market",
+      "product": "op-18-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.miniaturemarket.com/terms-of-use",
+    "terms_checked_at": "2026-12-24T21:34:10Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-miniature-market-op-19-en",
+    "name": "Miniature Market, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Come-In-World-OP-19-Booster-Box-24-Preorder/BAN2884797-BOX",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "miniature-market",
+      "product": "op-19-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.miniaturemarket.com/terms-of-use",
+    "terms_checked_at": "2026-12-24T21:34:10Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-miniature-market-op-20-en",
+    "name": "Miniature Market, OP-20 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Set-20-OP-20-Booster-Box-24-Preorder/BAN2909762-BOX",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "miniature-market",
+      "product": "op-20-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.miniaturemarket.com/terms-of-use",
+    "terms_checked_at": "2026-12-24T21:34:10Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
   }
 ]

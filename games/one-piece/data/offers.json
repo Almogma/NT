@@ -3478,5 +3478,56 @@
     "checked_at": "2026-12-24T19:59:10Z",
     "status": "unverified",
     "title": "One Piece Heroines Sleeved Booster Pack"
+  },
+  {
+    "supplier": "miniature-market",
+    "product": "op-18-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 159.99,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": 4,
+    "note": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-The-Dominance-of-God-OP-18-Booster-Box-24-New-Arrival/BAN2873812-BOX",
+    "checked_at": "2026-12-24T16:44:00Z",
+    "status": "unverified",
+    "title": "One Piece TCG: The Dominance of God [OP-18] - Booster Box (24) (New Arrival)"
+  },
+  {
+    "supplier": "miniature-market",
+    "product": "op-19-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 119.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 6,
+    "note": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Come-In-World-OP-19-Booster-Box-24-Preorder/BAN2884797-BOX",
+    "checked_at": "2026-12-24T17:57:00Z",
+    "status": "unverified",
+    "title": "One Piece TCG: Come In, World [OP-19] - Booster Box (24) (Preorder)"
+  },
+  {
+    "supplier": "miniature-market",
+    "product": "op-20-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 119.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 6,
+    "note": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Set-20-OP-20-Booster-Box-24-Preorder/BAN2909762-BOX",
+    "checked_at": "2026-12-24T14:38:00Z",
+    "status": "unverified",
+    "title": "One Piece TCG: Set 20 [OP-20] - Booster Box (24) (Preorder)"
   }
 ]
