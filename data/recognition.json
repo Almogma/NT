@@ -1,0 +1,53 @@
+{
+  "about": "Rules for reading what a listing sells. backend/ntintel/identity.py and frontend/src/identity.ts both read them. Patterns run on lower-case, NFKC text, and must mean the same in Python and JavaScript.",
+  "game": "naruto|ナルト|火影|漩渦鳴人|나루토|נארוטו",
+  "other_games": "mythos|kayou|卡游|little ?dino|ninja council|doujin|boruto card game|collectible card game",
+  "codes": "(?<![a-z0-9])(nt|st|dp|eb|prb)[\\s_-]?(\\d{2})(?!\\d)",
+  "code_kinds": {"NT": "booster_pack", "EB": "booster_pack", "PRB": "booster_pack", "ST": "starter_deck", "DP": "double_pack"},
+  "kinds": [
+    ["starter_set", "limited (edition )?(starter|set)|starter set|リミテッドスターターセット|限定.{0,4}(套裝|起始)|ערכת התחלה"],
+    ["premium", "premium card collection|chakra set|プレミアムカードコレクション|チャクラセット"],
+    ["accessory", "play ?mats?|プレイマット|(card )?sleeves?(?![a-z])|スリーブ|משטח משחק"],
+    ["double_pack", "double ?packs?|ダブルパック|חבילה כפולה"],
+    ["starter_deck", "starters?(?![a-z])|begg?inn?ers?(?![a-z])|スタートデッキ|起始(卡組|牌組)|mazos? de inicio|deck de d[ée]marrage|חפיס(ת|ות) התחלה"],
+    ["booster_pack", "boosters?(?![a-z])|ブースター|補充包|擴充|부스터|בוסטר|enter\\W{0,3}naruto|參上|参上"],
+    ["promo", "(?<![a-z])promo(tional)?s?(?![a-z])|プロモ|פרומו"]
+  ],
+  "names": [
+    ["nt-01", "enter\\W{0,3}naruto|參上|参上|漩渦鳴人登場"],
+    ["st-02", "sasuke|サスケ|佐助|סאסקה"],
+    ["st-03", "gaara|我愛羅|我爱罗|גארה"],
+    ["st-01", "naruto uzumaki|uzumaki naruto|うずまきナルト|漩渦鳴人|נארוטו אוזומאקי"],
+    ["playmat-001", "sasuke|サスケ"],
+    ["playmat-arriving", "arriving"]
+  ],
+  "language": {
+    "en": "english|(?<![a-z])eng(?![a-z])|ingl[eé]s(e)?|anglais|englisch|engelsk|英文版|英語版|英版|אנגלית|[\\[(]en[\\])]|(?<![a-z])en$|(?<![a-z])en (?=bandai)",
+    "ja": "japan(ese)?(?![a-z])|japon(ais|[eé]s)|giapponese|japanisch|(?<![a-z])(jap|jpn|jp)(?![a-z])|日版|日文|日本語|日本版|יפנית"
+  },
+  "other_editions": "simplified chinese|chinese (version|edition)|简体|簡體|korean (version|edition)|한글판",
+  "kana": "[\\u3041-\\u309f\\u30a1-\\u30fa]",
+  "levels": {
+    "case": "(?<!card )(?<!deck )(?<!acrylic )(?<!storage )(?<!per )(?<![a-z])cases?(?![a-z])|(?<!per )cart[oó]n(s|e|i|es)?(?![a-z])|kart[oö]ng?s?(?![a-z])|カートン|原箱|一箱|קרטון",
+    "box": "(?<![a-z])box(es)?(?![a-z])|displays?(?![a-z])|bo[iî]tes?(?![a-z])|(?<![a-z])cajas?(?![a-z])|ボックス|原盒|一盒|擴充盒|קופס|מארז",
+    "single": "(?<!double )(?<![a-z])packs?(?![a-z])|(?<![a-z])sobres?(?![a-z])|bust(a|e|ina|ine)(?![a-z])|パック|補充包|一包|חבילת|(?<![a-z])decks?(?![a-z])|(?<![a-z])mazos?(?![a-z])|デッキ|卡組|牌組|חפיסת"
+  },
+  "mixed_levels": "(pack|box|case|carton|display)s?\\s?[/|,]\\s?(pack|box|case|carton|display)|(原|一)盒\\s?[/|,、]\\s?(原|一)箱",
+  "counts": {
+    "booster_pack": "(?<!max )(?<!maximum )(?<!massimo )(?<!m[aá]x\\. )(?<!limit )(?<!up to )(?<![\\d.,/-])([1-9]\\d{0,2})\\s?[x×]?\\s?(?:booster )?(?:packs?|sobres?|bust(?:e|ine)|boosters|パック|包)(?![a-z])",
+    "booster_box": "(?<!max )(?<!maximum )(?<!massimo )(?<!m[aá]x\\. )(?<!limit )(?<!up to )(?<![\\d.,/-])([1-9]\\d{0,2})\\s?[x×]?\\s?(?:booster )?(?:box(?:es)?|displays?|盒)(?![a-z])",
+    "starter_deck": "(?<!max )(?<!maximum )(?<!massimo )(?<!m[aá]x\\. )(?<!limit )(?<!up to )(?<![\\d.,/-])([1-9]\\d?)\\s?[x×]?\\s?(?:starter |beginners? )?(?:decks?|mazos?|デッキ)(?![a-z])",
+    "in_display": "display (?:of )?\\(?([1-9]\\d?)\\)?(?![\\d-])|([1-9]\\d?)[x×] naruto|\\(([1-9]\\d?) ?(?:ct)?\\)$"
+  },
+  "price_kinds": {
+    "deposit": "(?<!no )(?<!without )(?<![a-z])deposit(?! refund)|anzahlung|acompte|acconto|dep[oó]sito|訂金|定金|按金|内金|內金|מקדמה|פיקדון",
+    "interest": "wait(ing)? ?list|interest (list|check)|(register|registration|expression) (of |your )?interest|notify me|invitation (request|only)|lista de espera|lista d.attesa|warteliste|liste d.attente|登記|רשימת המתנה|הרשמה להתעניינות"
+  },
+  "suspicious": [
+    ["not_genuine", "(?<![a-z])prox(y|ies)(?![a-z])|fan ?made|orica(?![a-z])|replica|custom (card|made|art)|unofficial"],
+    ["not_sealed", "(?<!un)(?<!not )opened(?![a-z])|unsealed|not sealed|no (shrink|seal)|without (shrink|seal)|resealed|loose packs?"],
+    ["empty_box", "empty (booster )?(box|display|case)|(box|display) only|no packs"],
+    ["mystery", "mystery|repack(?![a-z])|random (box|pack|card)"],
+    ["digital", "digital (card|code)|(?<![a-z])code cards?(?![a-z])"]
+  ]
+}

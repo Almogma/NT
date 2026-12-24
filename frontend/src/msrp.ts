@@ -284,7 +284,7 @@ export function classify(percent: number | null, { at, edges } = bands()): Band 
 
 // ---------- The premium ----------
 
-/** A listing, a post or a quote. A deposit is not a price: leave price null when only a deposit is known. */
+/** A listing, a post or a quote. */
 export interface OfferLike {
   product: string;
   unit: string | null;
@@ -293,9 +293,14 @@ export interface OfferLike {
   country: string | null;
   /** Whether the seller's price includes sales tax. Leave out when the page does not say. */
   tax_included?: boolean | null;
+  /** What the price buys. A deposit or a figure on an interest list is never measured. Leave out for a full price. */
+  price_kind?: PriceKind;
 }
+export type PriceKind = "full" | "deposit" | "interest" | "unknown";
+const isPrice = (offer: OfferLike): boolean => offer.price_kind !== "deposit" && offer.price_kind !== "interest";
 
 export type Reason =
+  | "not_full_price"
   | "no_price"
   | "unknown_product"
   | "unknown_unit"
@@ -345,6 +350,7 @@ export function premium(offer: OfferLike, options: Options = {}): Premium | NoPr
   const table = options.rates === undefined ? rates() : options.rates;
   const product = productById.get(offer.product);
   if (!offer.price) return no("no_price");
+  if (!isPrice(offer)) return no("not_full_price");
   if (!product) return no("unknown_product");
   if (!offer.unit) return no("unknown_unit");
   const unit = offer.unit;
@@ -477,7 +483,7 @@ export interface EstimatedPremium extends Omit<Distance, "reference" | "differen
 export function estimatedPremium(offer: OfferLike, options: Options = {}): EstimatedPremium | null {
   const product = productById.get(offer.product);
   const found = product && offer.unit ? estimate(product, offer.unit, options.records) : null;
-  if (!found || !offer.price) return null;
+  if (!found || !offer.price || !isPrice(offer)) return null;
   const over = distance({ ...offer, price: offer.price }, found, options, options.rates === undefined ? rates() : options.rates);
   if (!over) return null;
   const { reference: converted, difference, ...rest } = over;

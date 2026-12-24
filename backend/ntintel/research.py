@@ -32,6 +32,7 @@ from ntintel.closed import why_closed
 from ntintel.cloud import Live
 from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_dataset
 from ntintel.freshness import Freshness, Record, note, overdue
+from ntintel.identity import check_offer
 from ntintel.opportunities import HOT, Opportunities
 from ntintel.runs import Failure, Run, identity, write
 
@@ -155,6 +156,14 @@ def due(
     section(
         "Hot offers, to verify in full: price, stock, deadline, shipping to Israel, reviews",
         [f"{o.id} (score {o.score}) {o.url}" for o in items if o.id in hot],
+    )
+    section(
+        "Listings whose title does not fit their record",
+        [
+            f"{key('offers', o)} ({', '.join(w.id for w in found.warnings)}) {o.url}"
+            for o in data.offers
+            if (found := check_offer(data, o)) and not found.comparable
+        ],
     )
     section(f"Listings to read again ({len(open_)} are due)", map(_line, _pages(open_)[:LISTINGS]))
     suppliers: dict[str, list[Record]] = {}

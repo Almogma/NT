@@ -112,6 +112,17 @@ When it answers `DO NOT OPEN`, the site's owner does not want automated reading 
 all): use only what search results show. When the terms or robots.txt of another site say the same, stop reading it
 and write its address and the reason in the run's `errors`, so that it can be added.
 
+Before recording an offer or a post, ask what its title really describes:
+
+```sh
+uv run python -m ntintel.identity "the title as the shop prints it" URL
+```
+
+It names the product, edition and package, and warns about deposits, waiting lists, mixed sizes and wrong barcodes.
+Believe the page over it, but look again wherever it warns. In the offer, record the shop's `title`, and
+`"price_kind": "deposit"` when the only amount shown is a deposit. In `products.json`, a new barcode, alias or package
+size needs its source, and `corroborated` needs two different websites. A size nobody states stays out.
+
 Naruto Mythos, Kayou, Little Dino and older Naruto games are other products. Do not record them as
 Bandai's Naruto Card Game.
 
