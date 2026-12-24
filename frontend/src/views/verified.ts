@@ -1,5 +1,5 @@
 /** Only stores that passed every condition. The rule itself is in backend/ntintel/sites.py, so the page and the agent cannot disagree. */
-import { storeCard } from "../cards";
+import { storeCard } from "./storecard";
 import { RULES } from "../credibility";
 import { shownSuppliers, type Supplier } from "../data";
 import { formatDate } from "../dates";

@@ -1,38 +1,18 @@
-/** A store at a glance: how far it can be trusted, whether it delivers to Israel and to the USA, and what each answer rests on. */
-import { credibilityBand } from "../cards";
-import { credibilityOf, openRisks, recordOf } from "../credibility";
+/** What the answers about a store rest on: its score, and whether it delivers to Israel and to the USA. */
+import { openRisks, recordOf } from "../credibility";
 import { supplierById, type Claim, type Source, type Supplier } from "../data";
 import { html, type Html } from "../html";
 import { formatNumber, own, t, term } from "../i18n";
 import { icon } from "../icons";
-import { flag } from "../labels";
-import { trustRing } from "../signs";
-import { DESTINATIONS, delivers, deliveryClaims, shippingStatus, type Answer, type Destination } from "../stores";
+import { DESTINATIONS, delivers, deliveryClaims, shippingStatus, type Destination } from "../stores";
 import { sourceLink } from "../view";
 
-const SIGN = { yes: "check", no: "cross", unknown: "question" } as const satisfies Record<Answer, string>;
-const COUNTRY = { israel: "IL", usa: "US" } as const satisfies Record<Destination, string>;
 
 /** Why an answer is not a plain yes or no. Being an American store says nothing about delivery, so it is said apart. */
 export function deliveryNote(s: Supplier, to: Destination): string | null {
   if (delivers(s, to) !== "unknown") return null;
   if (to === "israel") return t(`ship.${shippingStatus(s)}`);
   return t(s.country === "US" ? "glance.usa.based" : "ship.not_investigated");
-}
-
-const tile = (s: Supplier, to: Destination): Html => {
-  const [answer, note] = [delivers(s, to), deliveryNote(s, to)];
-  return html`<div class="reach reach-${answer}"><dt>${flag(COUNTRY[to])}${t(`glance.${to}`)}</dt>
-    <dd>${icon(SIGN[answer])}<b>${t(`glance.${answer}`)}</b></dd>${note && html`<dd class="reach-note">${note}</dd>`}</div>`;
-};
-export const reachTiles = (s: Supplier): Html => html`<dl class="reaches">${DESTINATIONS.map((to) => tile(s, to))}</dl>`;
-
-export function verdict(s: Supplier): Html {
-  const a = credibilityOf(s.id);
-  return html`<a class="verdict verdict-${a.band}" href="#/suppliers?report=${s.id}">
-    ${trustRing(a, true)}
-    <span><small>${t("cred.title")}</small>${credibilityBand(a)}
-      <small>${a.score === null ? t("glance.noscore") : t("glance.score", { n: formatNumber(a.score), coverage: a.coverage })}</small></span></a>`;
 }
 
 interface Line {

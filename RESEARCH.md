@@ -54,6 +54,7 @@ In Asia, Bandai [sells the Japanese edition](https://www.naruto-cardgame.com/asi
 - **Forwarders** with an address abroad that name Israel are in `data/forwarders.json`. ShipMyCards accepts sealed boxes and cases but does not say whether it serves Israel. The fees each one publishes are under `tariff`; postage to Israel, and the weight of a Naruto box, are not published.
 - **How a shop is confirmed:** Israel appears in its policy or in its checkout country list. "Worldwide" alone does not count. No shop has been asked directly.
 - **Shipping to the USA** is recorded the same way, under `shipping.usa`: the page or the checkout list names the United States, or limits delivery to other countries. Where nothing was found the field is left out.
+- **ShipMyCards:** by the owner's rule of 24 December 2026, a shop that ships to the USA counts as shipping to ShipMyCards, unless it refuses forwarding companies. Blue Mist Collectibles [does](https://bluemistcollectibles.com/policies/shipping-policy). Refusals are under `shipping.shipmycards`.
 - **Hong Kong shops** take pre-orders for the Japanese edition at about HK$400 to HK$500 a box (23 December 2026). Up Next has Israel in its checkout list and a flat international rate, but is sold out. ACardTCG charges overseas orders without naming countries. Shumiya and Dream Trading Card do not reach Israel, and PochaCards takes only a local payment method.
 
 ## Paying early

@@ -216,6 +216,33 @@ class Delivery(Model):
 
     answer: Literal["yes", "no"]
     evidence: Annotated[list[Claim], Field(min_length=1)]
+    cost: Claim | None = None
+    delivery_time: Claim | None = None
+
+
+class Destination(Model):
+    """What a shop itself says about one narrower destination."""
+
+    status: Literal["verified", "policy", "unsupported", "restricted", "inquiry", "login"]
+    evidence: Annotated[list[Claim], Field(min_length=1)]
+    cost: Claim | None = None
+    delivery_time: Claim | None = None
+
+
+class Origin(Claim):
+    """A place that a page says goods leave from, which need not be where the business is."""
+
+    country: Country
+    city: str | None = None
+    scope: str | None = None  # the goods or orders it is limited to, when the page limits it
+
+
+class Premises(Claim):
+    """Where a business is registered, has an office or runs a shop that buyers can walk into."""
+
+    use: Literal["registered", "office", "store"]
+    country: Country
+    city: str | None = None
 
 
 class Shipping(Model):
@@ -234,11 +261,15 @@ class Shipping(Model):
     cost: Claim | None = None
     israel_rate: IsraelRate | None = None
     usa: Delivery | None = None
+    arizona: Destination | None = None
+    shipmycards: Destination | None = None
+    origins: list[Origin] = []
     delivery_time: Claim | None = None
     minimum_order: Claim | None = None
     restrictions: Claim | None = None
     insurance: Claim | None = None
     tracking: Claim | None = None
+    reverify: bool = False  # set by the monitoring when its last looks failed, never in the files
 
 
 class Payment(Model):
@@ -292,6 +323,7 @@ class Supplier(Model):
     claims: list[Claim] = Field(min_length=1)
     risks: list[Risk]
     city: str | None = None
+    premises: list[Premises] = []
     bandai_games: list[BandaiGame] = []
     naruto_languages: list[Language] = []
     sells_cases: bool | None = None
@@ -420,10 +452,13 @@ class Watch(Model):
     id: Slug
     name: str
     kind: Literal["official_site", "retailer"]
-    connector: Literal["official_page", "product_page", "collection_page"]
+    connector: Literal[
+        "official_page", "product_page", "collection_page", "shipping_countries", "shipping_page"
+    ]
     url: HttpUrl
     every_minutes: int = Field(ge=15)
     offer: WatchedOffer | None
+    supplier: Slug | None = None  # whose shipping the page is about
     status_reliable: bool  # false where the structured data contradicts the page
     terms_url: HttpUrl
     terms_checked_at: AwareDatetime
@@ -948,6 +983,8 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
             offer = watch.offer
             if (offer.supplier, offer.product, offer.unit, watch.url) not in listed:
                 problems.append(f"watch {watch.id}: no such offer at this address")
+        if watch.connector.startswith("shipping_") != (watch.supplier in supplier_ids):
+            problems.append(f"watch {watch.id}: a shipping page belongs to one known supplier")
         if watch.url.scheme != "https":
             problems.append(f"watch {watch.id}: needs https")
 
@@ -994,6 +1031,8 @@ def _supplier_conflicts(supplier: Supplier) -> list[str]:
     label = f"supplier {supplier.id}"
     status = supplier.shipping.status
     problems: list[str] = []
+    if supplier.shipping.reverify:
+        problems.append(f"{label}: reverify is for the monitoring to set")
 
     if status == "not_investigated":
         if supplier.shipping.evidence:
@@ -1006,6 +1045,12 @@ def _supplier_conflicts(supplier: Supplier) -> list[str]:
             problems.append(f"{label}: ships_to_israel disagrees with its shipping status")
         if expected is not None and not any(map(_names_israel, supplier.shipping.evidence)):
             problems.append(f"{label}: the evidence never mentions Israel")
+
+    # These hold the shop's own words. The site itself works out the rest from the USA answer.
+    for name, words in (("arizona", ("arizona",)), ("shipmycards", ("forward", "shipmycards"))):
+        place = getattr(supplier.shipping, name)
+        if place and not any(w in c.text.lower() for c in place.evidence for w in words):
+            problems.append(f"{label}: the evidence for {name} never mentions it")
 
     paypal = any(p.method == "paypal" for p in supplier.payments)
     if paypal and supplier.accepts_paypal is not True:
@@ -1362,7 +1407,15 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
             *s.risks,
             *(c.source for c in s.contacts),
             *shipping.evidence,
-            *(shipping.usa.evidence if shipping.usa else []),
+            *(
+                c
+                for place in (shipping.usa, shipping.arizona, shipping.shipmycards)
+                if place
+                for c in (*place.evidence, place.cost, place.delivery_time)
+                if c
+            ),
+            *shipping.origins,
+            *s.premises,
             *(d for d in details if d),
             *([shipping.israel_rate.source] if shipping.israel_rate else []),
             *(p.evidence for p in s.payments),

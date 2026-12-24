@@ -10,7 +10,6 @@ from ntintel import alerts, opportunities
 from ntintel.agent import Thresholds
 from ntintel.cloud import credibility_ratings
 from ntintel.dataset import AllocationTerms, Checkout, Money, ReviewTheme, read_dataset
-from ntintel.hot import WAREHOUSE
 from ntintel.opportunities import Opportunities, Ranking, Rating
 from ntintel.sites import Sites
 
@@ -132,8 +131,13 @@ def test_cheaper_than_inflated_sellers_is_not_cheap(data):
     assert "above_msrp" in ids(item.limits)
 
 
-def test_a_warehouse_is_never_called_shipping_to_israel(data):
-    abroad = ship(data, "no", country=WAREHOUSE)
+@pytest.mark.parametrize("country", ["ES", "US"])
+def test_a_warehouse_is_never_called_shipping_to_israel(data, country):
+    """A shop anywhere that ships to the USA reaches it, by the owner's rule."""
+    known = next(s for s in data.suppliers if s.id == "nosolomerch").shipping
+    usa = known.usa.model_copy(update={"answer": "yes"}) if country == "ES" else None
+    data = shop(data, shipping=known.model_copy(update={"usa": usa}))
+    abroad = ship(data, "no", country=country)
     item, _ = rank(abroad)
     assert (item.tier, item.route) == ("hot_forwarding", "us_forwarding")
     assert "forwarding_only" in ids(item.limits)

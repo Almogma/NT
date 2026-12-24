@@ -51,6 +51,8 @@ export const system = {
   "quality.problem.stale_price": ["Price not confirmed lately", "המחיר לא אומת לאחרונה"],
   "quality.problem.price_differs": ["The page shows another price than the research", "העמוד מציג מחיר שונה מהמחקר"],
   "quality.problem.page_gone": ["The page is gone", "העמוד לא קיים יותר"],
+  "quality.problem.shipping_differs": ["The checkout and the store's own page disagree about shipping", "הקופה ועמוד החנות סותרים זה את זה לגבי משלוח"],
+  "quality.problem.shipping_page_changed": ["The shipping rules changed and have to be read", "כללי המשלוח השתנו וצריך לקרוא אותם"],
   "quality.problem.event_passed": ["The date has passed", "התאריך עבר"],
   "quality.gaps": ["What is still missing", "מה עוד חסר"],
   "quality.gap.price": ["Listings without a price", "מודעות בלי מחיר"],

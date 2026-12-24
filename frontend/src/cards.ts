@@ -6,19 +6,18 @@ import { events, offers, productById, products, supplierById, type CalendarEvent
 import { daysBetween, formatDate, formatRange, formatStamp, relativeDays, today } from "./dates";
 import { monogram, productArt } from "./art";
 import { html, type Html } from "./html";
-import { formatNumber, list, own, t, term, tn, tr } from "./i18n";
+import { formatNumber, own, t, term, tn, tr } from "./i18n";
 import { icon } from "./icons";
-import { age, countryName, flag, kindInText, kindName, language, seal, state, supplierStatus, yesNo } from "./labels";
+import { age, countryName, flag, kindInText, kindName, language, seal, state, yesNo } from "./labels";
 import { live } from "./live";
 import { followsOffer } from "./mine";
 import { formatAbout, formatMoney, formatPrice } from "./money";
-import { byPrice, displayCurrency, isOpen, offerKey, toLead, type Lead } from "./offers";
+import { displayCurrency, isOpen, offerKey, toLead, type Lead } from "./offers";
 import { bestPremium, known, offerPremium, officialPrice, premiumBadge, premiumDetails } from "./premiums";
 import { sign, stage, stars, toneOf, trustRing } from "./signs";
-import { mainReview, outOfFive, shippingStatus, shippingTone, storeChecked, takesPaypal } from "./stores";
+import { mainReview, outOfFive, shippingStatus, shippingTone, takesPaypal } from "./stores";
 import { followButton, outside } from "./view";
 import { allocationFor, allocationTag } from "./views/allocation";
-import { proofBox, reachTiles, verdict } from "./views/glance";
 import { titleWarning } from "./views/identify";
 import { purchaseLine } from "./views/purchase";
 
@@ -156,46 +155,6 @@ export function reviewLine(s: Supplier): Html {
   if (!r) return html`<p class="review-line muted">${t("card.reviews.none")}</p>`;
   const rating = outOfFive(r);
   return html`<p class="review-line">${stars(rating)}<b>${formatNumber(rating)}</b><span class="muted">${tn("cred.reviews.count", r.count)}, ${term("platform", r.platform)}</span></p>`;
-}
-
-export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null): Html {
-  const a = credibilityOf(s.id);
-  const mine = offers.filter((o) => o.supplier === s.id).map((o) => toLead(o)).toSorted(byPrice);
-  const first = mine.find((l) => l.offer.price);
-  const checked = storeChecked(s);
-  const pays = s.payments.map((p) => term("pay", p.method));
-  return html`<li class="supplier card status-edge-${s.status}">
-    <div class="card-body">
-      ${supplierHead(s, "h2", false)}
-      ${verdict(s)}
-      ${reachTiles(s)}
-      ${proofBox(s)}
-      ${note}
-      ${((!note && s.status !== "needs_verification") || s.naruto_languages.length > 0) && html`<p class="tags">${!note && s.status !== "needs_verification" && supplierStatus(s.status)}${s.naruto_languages.map((l) => language(l))}</p>`}
-      ${reviewLine(s)}
-      ${storeSigns(s)}
-      ${first
-        ? html`<p class="store-offer"><span>${offerTitle(first.product, first.offer.unit)}</span><b>${formatPrice(first.offer.price!)}</b>${premiumBadge(offerPremium(first.offer))}</p>`
-        : html`<p class="store-offer muted">${t(!s.naruto_listed ? "supplier.naruto.no" : s.kind === "distributor" ? "supplier.naruto.distributor" : "supplier.naruto.yes")}</p>`}
-      <details class="card-details"><summary>${t("card.more")}</summary>
-        <dl class="facts">
-          <div><dt>${t("cred.coverage")}</dt><dd>${t("cred.coverage.value", { n: a.coverage })}</dd></div>
-          <div><dt>${t("csv.status")}</dt><dd>${supplierStatus(s.status)}</dd></div>
-          <div><dt>${t("supplier.payment")}</dt><dd>${pays.length ? list(pays) : t("unknown")}</dd></div>
-          <div><dt>${t("supplier.listings")}</dt><dd>${mine.length ? html`<a href="#/suppliers?id=${s.id}">${tn("product.listings", mine.length)}</a>` : t("card.stores.none")}</dd></div>
-        </dl>
-        ${s.risks.map((r) => html`<p class="warn">${icon("question")}<span>${own(r)}</span></p>`)}
-      </details>
-      <div class="card-foot">
-        <a class="button small primary" href="#/suppliers?id=${s.id}">${t("do.open")}</a>
-        <a class="button small icon-only" href="#/suppliers?report=${s.id}" aria-label="${t("cred.report")}, ${s.name}" title="${t("cred.report")}">${icon("shield")}</a>
-        ${s.website && outside(s.website, html`${icon("link")}<span class="sr">${t("supplier.visit")} ${s.name}</span>`, "button small icon-only")}
-        ${extra}
-        ${followButton("supplier", s.id, s.name, true)}
-        ${checked && html`<span class="card-checked">${t("date.checked", { when: formatStamp(checked) })}</span>`}
-      </div>
-    </div>
-  </li>`;
 }
 
 /** The class in words with how much evidence stands behind it. The score itself is in the dial. */

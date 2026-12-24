@@ -1,0 +1,71 @@
+import { expect, test, vi } from "vitest";
+import { joined, type Collection } from "./collections";
+import { suppliers } from "./data";
+import { destinationsOf } from "./destinations";
+import { answers, DESTINATION_CHOICES, factsOf, filterSuppliers, fit, matches, SORTS, tally } from "./explorer";
+
+vi.setSystemTime(new Date("2026-12-24T09:00:00Z"));
+
+const ask = (query: string) => filterSuppliers(new URLSearchParams(query)).map((s) => s.id);
+
+test("a count beside a filter is exactly what choosing it shows", () => {
+  const now = new URLSearchParams("israel=1&edition=en");
+  for (const [key, values] of Object.entries({ kind: ["retailer", "distributor"], country: ["JP", "GB"], sells: ["naruto", "cases"], to: [...DESTINATION_CHOICES] }))
+    for (const [value, n] of tally(now, key, values)) expect(ask(`israel=1&edition=en&${key}=${value}`), `${key}=${value}`).toHaveLength(n);
+});
+
+test("two answers to one question widen the list, and another question narrows it", () => {
+  const [jp, gb, both] = [ask("country=JP"), ask("country=GB"), ask("country=JP&country=GB")];
+  expect(both).toHaveLength(jp.length + gb.length);
+  expect(ask("country=JP,GB").toSorted()).toEqual(both.toSorted());
+  expect(ask("country=JP&country=GB&israel=1").length).toBeLessThan(both.length);
+});
+
+test("links that were saved before the redesign still answer the same question", () => {
+  expect([...answers(new URLSearchParams("only=wholesale&pay=paypal"))]).toEqual([["wholesale", ["1"]], ["pay", ["paypal"]]]);
+  expect(ask("only=naruto").toSorted()).toEqual(suppliers.filter((s) => s.naruto_listed).map((s) => s.id).toSorted());
+  expect(ask("cases=1")).toEqual(ask("sells=cases"));
+});
+
+test("where a store sits never stands in for where its parcels leave from", () => {
+  const silent = suppliers.find((s) => s.country === "JP" && !s.shipping.origins?.length)!;
+  expect(factsOf(silent).origins).toEqual([]);
+  expect(ask("origin=JP")).not.toContain(silent.id);
+  expect(ask("origin=unknown")).toContain(silent.id);
+});
+
+test("a store that ships to the USA counts for ShipMyCards, and an explicit refusal does not", () => {
+  const found = new Set(ask("to=shipmycards"));
+  for (const s of suppliers) {
+    const to = destinationsOf(s);
+    if (to.shipmycards.fromUsa) expect(found.has(s.id), s.id).toBe(to.usa.status === "verified" || to.usa.status === "policy");
+    if (s.shipping.shipmycards?.status === "unsupported") expect(found.has(s.id), s.id).toBe(false);
+  }
+});
+
+test("unknown shipping is never filed under no", () => {
+  const no = new Set(ask("israel=no"));
+  for (const s of suppliers) if (destinationsOf(s).israel.status === "unknown") expect(no.has(s.id), s.id).toBe(false);
+});
+
+test("search finds a store in Hebrew, English and Japanese", () => {
+  const all = ask("q=osaka");
+  expect(all).toContain("jct");
+  for (const word of ["יפן", "japan", "日本"]) expect(ask(`q=${word}`), word).toContain("jct");
+  expect(ask("q=nt-01").length).toBeGreaterThan(0);
+});
+
+test("every order keeps every store, and the default does not climb by a cheap price alone", () => {
+  const all = ask("").toSorted();
+  for (const sort of SORTS) expect(ask(`sort=${sort}`).toSorted(), sort).toEqual(all);
+  const f = matches(new URLSearchParams()).find((x) => x.trust.score === null && x.leads.length > 0)!;
+  expect(fit({ ...f, premium: -90 }, "all")).toBe(fit({ ...f, premium: null }, "all"));
+});
+
+test("joining collections keeps the later change, and a deleted one stays deleted", () => {
+  const at = (updatedAt: string, over: Partial<Collection> = {}): Collection => ({ id: "a", name: "Mine", stores: ["jct"], createdAt: "2026-12-24", updatedAt, ...over });
+  const gone = at("2026-12-25", { name: "", stores: [], deleted: true });
+  expect(joined([at("2026-12-24")], [gone])).toEqual([gone]);
+  expect(joined([gone], [at("2026-12-24"), at("2026-12-24", { id: "b" })])).toEqual([gone, at("2026-12-24", { id: "b" })]);
+});
+

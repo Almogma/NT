@@ -13,6 +13,7 @@ test("every sentence in the data has a Hebrew version", () => {
     ...offers.map((o) => o.note),
     ...monitoring.flatMap((m) => [m.limits, m.needs_from_you]),
     ...watch.map((w) => w.terms_note),
+    ...suppliers.flatMap((s) => (s.shipping.origins ?? []).map((o) => o.scope)),
   ])).toEqual([]);
   expect(missing(monitoring.map((m) => m.method)).filter((text) => !isName(text!))).toEqual([]);
 });
@@ -22,7 +23,9 @@ test("every claim about a store has a Hebrew version", () => {
     ...suppliers.flatMap((s) => {
       const { evidence, cost, delivery_time, minimum_order, restrictions, insurance, tracking } = s.shipping;
       const single = [cost, delivery_time, minimum_order, restrictions, insurance, tracking].filter((c) => c !== null);
-      return [...s.claims, ...s.risks, ...s.terms, ...evidence, ...single, ...s.payments.map((p) => p.evidence)];
+      const { usa, arizona, shipmycards, origins } = s.shipping;
+      const places = [usa, arizona, shipmycards].flatMap((p) => (p ? [...p.evidence, p.cost, p.delivery_time] : [])).filter((c) => c != null);
+      return [...places, ...(origins ?? []), ...(s.premises ?? []), ...s.claims, ...s.risks, ...s.terms, ...evidence, ...single, ...s.payments.map((p) => p.evidence)];
     }),
     ...forwarders.flatMap((f) => [...f.evidence, ...f.fees, ...(f.tariff ?? []), ...f.restrictions]),
     ...importRules,

@@ -20,7 +20,6 @@ from ntintel.checkout import Purchase, checkout_of
 from ntintel.connectors import OPEN, ZERO_DECIMAL
 from ntintel.dataset import Dataset, Money, Offer, Post, Supplier
 from ntintel.hot import (
-    WAREHOUSE,
     Check,
     Comparable,
     Doubt,
@@ -47,6 +46,7 @@ from ntintel.hot import (
 from ntintel.identity import check_offer
 from ntintel.items import money
 from ntintel.msrp import estimated_premium, estimated_price, official_price, premium
+from ntintel.shipping import reaches_warehouse
 
 Tier = Literal[
     "super_hot",
@@ -133,6 +133,7 @@ class Opportunity(Model):
     monitored: bool = False  # its page is read by the scheduled job
     reviews: Reviews | None = None
     route: Route = "unknown"
+    to_warehouse: bool = False  # it reaches the owner's warehouse in the USA
     purchase: Purchase | None = None  # how far buying it was seen to work. None for a post
     # How sure it is that the goods will come. Apart from the seller's credibility.
     allocation: Allocation | None = None
@@ -333,6 +334,7 @@ class Ranking:
             "supplier": supplier.id if supplier else None,
             "credibility": rating.score if rating else None,
             "ships_to_israel": supplier.shipping.status if supplier else "not_investigated",
+            "to_warehouse": supplier is not None and reaches_warehouse(supplier),
             "paypal": supplier.accepts_paypal if supplier else None,
             "reviews": self.reviews.get(supplier.id) if supplier else None,
         }
@@ -589,7 +591,7 @@ class Ranking:
         }.get(item.ships_to_israel)
         if shipping == 0.7 and landed and landed.shipping_ils is not None:
             shipping += 0.3 * between(landed.shipping_ils / landed.goods_ils, 0.05, 0.4)
-        elif item.country == WAREHOUSE and item.supplier and shipping is not None:
+        elif item.to_warehouse and shipping is not None:
             shipping = max(shipping, 0.4)
         ready = {"in_stock": 1.0, "preorder": 0.9, "interest_list": 0.2, "announced": 0.2}
         available = ready.get(item.state)

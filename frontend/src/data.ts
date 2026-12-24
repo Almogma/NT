@@ -106,7 +106,32 @@ export interface Shipping {
   /** What the shop charges to send one order to Israel. */
   israel_rate?: { price: Money; source: Source } | null;
   /** Whether the shop delivers inside the USA. Missing until a page that answers it was read. */
-  usa?: { answer: "yes" | "no"; evidence: Claim[] } | null;
+  usa?: { answer: "yes" | "no"; evidence: Claim[]; cost?: Claim | null; delivery_time?: Claim | null } | null;
+  /** Both are read from the shop's own words, and never worked out from its answer for the USA. */
+  arizona?: DestinationRecord | null;
+  shipmycards?: DestinationRecord | null;
+  /** Where goods leave from. Empty means not known, and the shop's own country says nothing about it. */
+  origins?: Origin[];
+  /** Never in the files. The last automatic looks failed, so the answers above must be checked again. */
+  reverify?: boolean;
+}
+export interface DestinationRecord {
+  status: "verified" | "policy" | "unsupported" | "restricted" | "inquiry" | "login";
+  evidence: Claim[];
+  cost?: Claim | null;
+  delivery_time?: Claim | null;
+}
+export interface Origin extends Claim {
+  country: string;
+  city: string | null;
+  /** The goods or orders it is limited to. */
+  scope: string | null;
+}
+export interface Premises extends Claim {
+  /** "store" is one that buyers can walk into. */
+  use: "registered" | "office" | "store";
+  country: string;
+  city: string | null;
 }
 export type PaymentMethod =
   | "paypal"
@@ -149,6 +174,7 @@ export interface Supplier {
   claims: Claim[];
   risks: Risk[];
   city: string | null;
+  premises?: Premises[];
   bandai_games: BandaiGame[];
   naruto_languages: Language[];
   sells_cases: boolean | null;

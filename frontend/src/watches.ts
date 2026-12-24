@@ -11,7 +11,7 @@ const TOPIC: Record<Topic, Watched> = {
 };
 /** The kinds of messages the monitoring can send for each. It has none for terms or for credibility. */
 export const KINDS: Record<Watched, ItemKind[]> = {
-  price: ["price_down", "price_up"], stock: ["preorder_open", "restock", "sold_out", "new_listing"], shipping: ["israel_shipping"], policy: [], trust: [], official: ["new_product"],
+  price: ["price_down", "price_up"], stock: ["preorder_open", "restock", "sold_out", "new_listing"], shipping: ["ships_israel_new", "shipmycards_confirmed", "shipping_cheaper", "route_new", "origin_changed", "shipping_lost"], policy: [], trust: [], official: ["new_product"],
 };
 
 /** Everything, until you choose. */

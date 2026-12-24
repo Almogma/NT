@@ -1,4 +1,5 @@
 /** Everything personal: what you follow, your purchases and your alert rules. Kept in this browser only. */
+import { joined, type Collection } from "./collections";
 import { bookmarks, load, save, toggleBookmark } from "./store";
 
 export type Followed = "product" | "supplier" | "country" | "channel" | "opportunity";
@@ -113,7 +114,7 @@ export function backup(): string {
 export function restore(text: string): void {
   const file = JSON.parse(text) as { app?: string; data?: Record<string, unknown> };
   if (file.app !== "nt-command-center" || typeof file.data !== "object" || file.data === null) throw new Error("Not a backup file");
-  for (const [key, value] of Object.entries(file.data)) save(key, value);
+  for (const [key, value] of Object.entries(file.data)) save(key, key === "collections" ? joined(load<Collection[]>(key, []), value as Collection[]) : value);
 }
 
 /** What a store gave you of what you asked for, in the orders it has answered. Null without any. */

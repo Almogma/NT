@@ -75,6 +75,12 @@ class Rule(Model):
     priority: int = Field(default=3, ge=1, le=3)  # the least urgent level that still passes
     channels: list[Literal["telegram", "discord", "email", "web_push"]] = []
 
+    @field_validator("kinds")
+    @classmethod
+    def renamed(cls, kinds: list[Kind]) -> list[Kind]:
+        """A rule saved before shipping news had kinds of its own."""
+        return ["ships_israel_new" if k == "israel_shipping" else k for k in kinds]
+
 
 class Quiet(Model):
     from_: time = Field(alias="from")

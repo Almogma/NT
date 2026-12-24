@@ -4,7 +4,7 @@ import { html, type Html } from "../html";
 import { lang, pick, t, term, tn } from "../i18n";
 import { outside } from "../view";
 
-const GROUP: Partial<Record<Change["field"], string>> = { israel: "ship", status: "vendor", state: "state", tier: "opp.tier", stage: "opp.stage", health: "log.health", flag: "log.flag" };
+const GROUP: Partial<Record<Change["field"], string>> = { israel: "ship", usa: "place", arizona: "place", shipmycards: "place", status: "vendor", state: "state", tier: "opp.tier", stage: "opp.stage", health: "log.health", flag: "log.flag" };
 
 /** A value as the site calls it elsewhere. Prices and scores come written out. */
 export function value(field: Change["field"], raw: string | null): string {

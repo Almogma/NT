@@ -19,7 +19,7 @@ function label(field: Field): string {
 export function dressFilters(root: HTMLElement): void {
   const form = root.querySelector<HTMLFormElement>("form[data-filters]:not([data-plain])");
   if (!form) return;
-  const fields = [...form.querySelectorAll<Field>("select[name],input[name]:not([type=hidden])")];
+  const fields = ([...form.elements] as Field[]).filter((f) => f.matches("select[name],input[name]:not([type=hidden])"));
   const used = fields.filter((f) => (f instanceof HTMLInputElement && f.type === "checkbox" ? f.checked : f.value !== "" && f.name !== "sort"));
 
   let place = root.querySelector<HTMLElement>("[data-chosen]");
@@ -31,13 +31,14 @@ export function dressFilters(root: HTMLElement): void {
   if (used.length) {
     place.innerHTML = String(html`${used.map((f) => {
       const text = f instanceof HTMLSelectElement ? `${label(f)}: ${f.selectedOptions[0]!.textContent}` : f.type === "checkbox" ? label(f) : `${label(f)}: ${f.value}`;
-      return html`<button type="button" class="chosen-one" data-unset="${f.name}" aria-label="${t("filter.unset", { name: text })}"><bdi>${text}</bdi>${icon("cross")}</button>`;
+      return html`<button type="button" class="chosen-one" data-unset="${f.name}" data-value="${f.value}" aria-label="${t("filter.unset", { name: text })}"><bdi>${text}</bdi>${icon("cross")}</button>`;
     })}<button type="button" class="chosen-all" data-unset="">${t("filter.reset")}</button>`);
     place.addEventListener("click", (event) => {
-      const name = (event.target as Element).closest<HTMLElement>("[data-unset]")?.dataset.unset;
-      if (name === undefined) return;
+      const chip = (event.target as Element).closest<HTMLElement>("[data-unset]");
+      if (!chip) return;
+      const { unset: name, value } = chip.dataset;
       for (const f of used) {
-        if (name && f.name !== name) continue;
+        if (name && (f.name !== name || f.value !== value)) continue;
         if (f instanceof HTMLInputElement && f.type === "checkbox") f.checked = false;
         else f.value = "";
       }
@@ -45,7 +46,7 @@ export function dressFilters(root: HTMLElement): void {
     });
   } else if (!root.querySelector(".result-bar")) place.remove();
 
-  if (fields.length < 3) return;
+  if (fields.length < 3 || "ownFold" in form.dataset) return;
   const open = load("filtersOpen", false);
   form.classList.add("foldable");
   form.classList.toggle("open", open);

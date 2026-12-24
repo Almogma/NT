@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Shipping is checked again every day at 21 stores whose terms allow it: whether the checkout accepts Israel and the USA, and whether the shipping rules changed. A new answer counts after two readings. A look that fails changes nothing and asks for another. Messages of their own for new, cheaper, moved and lost shipping, also shown on the store's offers
+- Supplier explorer: one press shows the stores that ship to Israel, the USA or ShipMyCards; twelve numbers that filter; filters with several answers each and a count beside every one; search in Hebrew, English and Japanese; fifteen orders with a printed rule for the default; cards, a table and a map of where businesses sit or where parcels leave from
+- Every store says where the business is, where its parcels leave from and which destinations it reaches, as three separate facts. Each destination opens its evidence and the day it was last checked
+- A store that ships to the USA counts as shipping to ShipMyCards, by the owner's rule, and the page says that the answer follows from it. A store that refuses forwarding companies stays a no
+- Up to four stores side by side, with only the differences on request; the owner's own collections of stores; and a store's page in ten parts
 - Stores are arranged by reliability. Each one shows its verdict and score, whether it ships to Israel and to the USA (yes, no or not known), and opens the pages behind every answer. All four can be filtered and sorted by; the earlier order is still there under "Trust status"
 - The owner's logo in the header and as the app icon, with the name NT. The footer says on every page that the site is unofficial. `frontend/src/logo.ts` says how to swap it
 - A connector for eBay's official API, switched off until the owner adds two keys, with the steps for getting them ([how](EBAY.md)). Its listings stand apart, expire after six hours and hold nothing about sellers

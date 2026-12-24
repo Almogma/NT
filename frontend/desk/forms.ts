@@ -1,13 +1,15 @@
 /** Every window that changes a record, and what happens when it is saved. */
-import { productById, products, unitsOf, type Money } from "../src/data";
+import { forwarders, importRules, productById, products, unitsOf, type Money } from "../src/data";
 import { addDays, today } from "../src/dates";
 import { html, type Html } from "../src/html";
+import { t } from "../src/i18n";
 import { balance, STAGES, type Payment } from "../src/mine";
 import { CURRENCIES } from "../src/money";
+import { plansOf, warehousesOf } from "../src/routes";
 import { baselineOf, committed, type Budget } from "./calc";
 import { ALLOCATIONS, LIMITS, newOrder, QUOTE_FIELDS, type Allocation, type Instalment, type Limits, type Order, type Quote, type QuoteLine, type SavedScenario, type ScenarioLine, type Target } from "./model";
 import { priceOf, problems, productOf, supplierOf, tidy, toOrder } from "./quotes";
-import { outcome } from "./scenario";
+import { forwarderOf, outcome } from "./scenario";
 import { app, base, cash, choose, dropdown, fact, input, orders, plan, productName, quotes, rates, scenarios, scores, setting, stageName, supplierList, targets, unitName } from "./state";
 import { outcomeCard } from "./parts";
 import { w, type Word } from "./text";
@@ -290,6 +292,10 @@ const sums = (d: Order, b: ReturnType<typeof balance>): Html => html`${fact(w("o
 
 // ---------- Scenarios ----------
 
+const forwarderList = forwarders.toSorted((a, b) => Number(Boolean(b.tariff?.length)) - Number(Boolean(a.tariff?.length)) || a.name.localeCompare(b.name)).map((f): [string, string] => [f.id, f.name]);
+const carriers = [...new Set(importRules.flatMap((r) => r.carrier ?? []))];
+const choices = (name: "plan" | "warehouse", all: string[], now: string | null | undefined) => all.length > 0 && dropdown(name, t(`routes.${name}`), [["", t("routes.choose")], ...all.map((v): [string, string] => [v, v])], now ?? "");
+const tick = (name: string, label: string, on: boolean | undefined): Html => html`<label class="check"><input type="checkbox" id="k-${name}" name="${name}" ${on && "checked"} />${label}</label>`;
 export function editScenario(start: SavedScenario, budget: Budget): void {
   const from = base("scenarios", start.id);
   const line = (d: SavedScenario, id: string | undefined) => d.lines.find((l) => l.id === id);
@@ -304,7 +310,12 @@ export function editScenario(start: SavedScenario, budget: Budget): void {
         ${dropdown(`route:${l.id}`, w("s.route"), [["", w("r.null")], ["israel", w("r.israel")], ["forwarder", w("r.forwarder")]], l.route ?? "")}${dropdown(`allocation:${l.id}`, w("o.allocation"), allocationList(), l.allocation ?? "")}${input(`depositPercent:${l.id}`, w("s.depositp"), l.depositPercent, "number", { max: 100 })}
       </div><button type="button" data-do="unline" data-value="${l.id}">${w("remove")}</button></fieldset>`)}
       <div><button type="button" data-do="line">${w("s.addline")}</button></div>
-      <div class="pair">${input("forwarding", w("s.forwarding"), d.forwarding?.amount ?? null, "number")}${dropdown("forwardcur", w("pay.currency"), currencies, d.forwarding?.currency ?? "USD")}${input("paymentFeePercent", w("s.payfee"), d.paymentFeePercent, "number")}${input("conversionFeePercent", w("s.convfee"), d.conversionFeePercent, "number")}${input("dutyPercent", w("s.duty"), d.dutyPercent, "number")}${input("vatPercent", w("s.vat"), d.vatPercent, "number")}</div>`,
+      ${d.lines.some((l) => l.route === "forwarder") && html`<h3>${w("r.forwarder")}</h3><div class="pair">
+        ${dropdown("forwarder", t("routes.forwarder"), [["", t("routes.choose")], ...forwarderList], d.forwarder ?? "")}${choices("plan", plansOf(forwarderOf(d)), d.plan)}${choices("warehouse", warehousesOf(forwarderOf(d)), d.warehouse)}
+        ${input("onward", w("s.onward"), d.onward?.amount ?? null, "number")}${dropdown("onwardcur", `${w("pay.currency")}, ${w("s.onward")}`, currencies, d.onward?.currency ?? "USD")}
+        ${input("forwarding", w("s.forwarding"), d.forwarding?.amount ?? null, "number")}${dropdown("forwardcur", `${w("pay.currency")}, ${t("routes.forwarder")}`, currencies, d.forwarding?.currency ?? "USD")}${input("storageDays", t("routes.storage"), d.storageDays ?? null, "number")}</div>
+        ${tick("combine", w("s.combine"), d.combine)}${tick("insured", t("routes.insured"), d.insured)}`}
+      <h3>${t("routes.terms")}</h3><div class="pair">${dropdown("purpose", t("routes.purpose"), (["personal", "resale"] as const).map((p) => [p, t(`routes.purpose.${p}`)]), d.purpose ?? "personal")}${dropdown("carrier", t("routes.carrier"), [["", t("routes.carrier.none")], ...carriers.map((c): [string, string] => [c, c.toUpperCase()])], d.carrier ?? "")}${input("paymentFeePercent", w("s.payfee"), d.paymentFeePercent, "number")}${input("conversionFeePercent", w("s.convfee"), d.conversionFeePercent, "number")}${input("dutyPercent", w("s.duty"), d.dutyPercent, "number")}</div>`,
     change(d, name, value) {
       const [part, id] = name.split(":") as [string, string | undefined];
       const l = line(d, id);
@@ -316,9 +327,19 @@ export function editScenario(start: SavedScenario, budget: Budget): void {
         else if (part === "price" || part === "depositPercent") l[part] = num(value);
         else if (part === "shipping") l.shipping = setMoney(l.shipping ?? { amount: 0, currency: box().querySelector<HTMLSelectElement>(`[name="shipcur:${l.id}"]`)!.value }, value, null);
         else if (part === "shipcur") l.shipping = setMoney(l.shipping, null, value);
-        else if (part === "route" || part === "allocation") Object.assign(l, { [part]: value || null });
+        else if (part === "route") {
+          // The other fields of the form depend on it, and an amount for one way says nothing of the other.
+          l.route = (value || null) as ScenarioLine["route"];
+          l.shipping = null;
+          again = true;
+        } else if (part === "allocation") Object.assign(l, { [part]: value || null });
         else Object.assign(l, { [part]: value });
       } else if (name === "name") d.name = value;
+      else if (name === "forwarder") (Object.assign(d, { forwarder: value || null, plan: null, warehouse: null }), (again = true));
+      else if (name === "plan" || name === "warehouse" || name === "carrier" || name === "purpose") Object.assign(d, { [name]: value || null });
+      else if (name === "combine" || name === "insured") d[name] = value === "true";
+      else if (name === "onward") d.onward = setMoney(d.onward ?? { amount: 0, currency: box().querySelector<HTMLSelectElement>("#k-onwardcur")!.value }, value, null);
+      else if (name === "onwardcur") d.onward = setMoney(d.onward ?? null, null, value);
       else if (name === "forwarding") d.forwarding = setMoney(d.forwarding ?? { amount: 0, currency: box().querySelector<HTMLSelectElement>("#k-forwardcur")!.value }, value, null);
       else if (name === "forwardcur") d.forwarding = setMoney(d.forwarding, null, value);
       else Object.assign(d, { [name]: num(value) });

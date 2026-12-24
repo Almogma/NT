@@ -6,7 +6,7 @@ import { feedIds } from "./views/feed";
 import { matchOffers } from "./views/hunter";
 import { matchOpportunities } from "./views/opportunities";
 import { matchProducts } from "./views/products";
-import { filterSuppliers } from "./views/suppliers";
+import { filterSuppliers } from "./explorer";
 
 export interface SavedList {
   id: string;
@@ -80,8 +80,8 @@ export function alertHash(list: SavedList): string {
   const from = new URLSearchParams(list.query);
   const next = new URLSearchParams({ name: list.name });
   for (const key of ["product", "unit", "language", "country", "premium", "max"]) if (from.get(key)) next.set(key, from.get(key)!);
-  if (from.get("only") === "wholesale") next.set("wholesale", "1");
-  const kinds = list.page === "products" ? "new_product" : list.page === "suppliers" ? (from.has("israel") ? "new_supplier,israel_shipping" : "new_supplier") : list.page === "hunter" || list.page === "opportunities" ? "preorder_open,new_listing,restock,price_down" : "";
+  if (from.get("only") === "wholesale" || from.has("wholesale")) next.set("wholesale", "1");
+  const kinds = list.page === "products" ? "new_product" : list.page === "suppliers" ? (from.has("israel") || ["israel", "both"].includes(from.get("to") ?? "") ? "new_supplier,ships_israel_new" : "new_supplier") : list.page === "hunter" || list.page === "opportunities" ? "preorder_open,new_listing,restock,price_down" : "";
   if (kinds) next.set("kinds", kinds);
   return `#/alerts?${next}`;
 }

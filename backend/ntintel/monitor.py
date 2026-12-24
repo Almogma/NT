@@ -38,7 +38,8 @@ def sync_sources(connection: Connection, data: Dataset) -> None:
     """Load the dataset, then match the source list to the reviewed pages in it."""
     loader = Loader(connection)
     loader.load(data)
-    allowed = [w for w in data.watch if w.allowed]
+    # The shipping pages are followed by the scheduled job only, which keeps its own state.
+    allowed = [w for w in data.watch if w.allowed and w.connector in SAVE]
     connection.execute(
         text(
             "UPDATE source SET enabled = false, next_run_at = NULL"

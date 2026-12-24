@@ -152,12 +152,11 @@ def test_pages_are_read_only_when_due_and_only_where_allowed(site):
 def test_research_becomes_news(site):
     site.check({})
     raw = site.data.model_dump()
-    raw["suppliers"][0]["ships_to_israel"] = True
     raw["suppliers"].append({**raw["suppliers"][1], "id": "new-shop", "name": "New Shop"})
     site.data = type(site.data).model_validate(raw)
     run = site.check({})
     kinds = {i.kind: i.supplier for i in run.found if i.source == "dataset"}
-    assert kinds == {"new_supplier": "new-shop", "israel_shipping": raw["suppliers"][0]["id"]}
+    assert kinds == {"new_supplier": "new-shop"}
     assert not [i for i in site.check({}).found if i.source == "dataset"]
 
 
@@ -174,18 +173,11 @@ def test_a_batch_of_research_is_one_line_for_each_kind_but_cases_stay_apart(site
     site.data = site.data.model_copy(update={"watch": []})
     site.check({})
     site.state.dataset.suppliers = sorted(set(site.state.dataset.suppliers) - late_ids)
-    suppliers = [
-        s.model_copy(update={"ships_to_israel": True}) if s.id in late_ids else s
-        for s in full.suppliers
-    ]
-    site.state.dataset.to_israel = []
-    already = sum(bool(s.ships_to_israel) for s in suppliers)
-    site.data = full.model_copy(update={"suppliers": suppliers, "events": [], "watch": []})
+    site.data = full.model_copy(update={"events": [], "watch": []})
     titles = [i.title.en for i in site.check({}).found]
     assert sorted(t for t in titles if t[0].isdigit()) == sorted(
         [
             "8 shops and distributors were added",
-            f"{already} more shops are confirmed to ship to Israel",
             "7 new listings were found",
         ]
     )

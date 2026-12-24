@@ -1052,6 +1052,36 @@
   "deposit": null
  },
  {
+  "supplier": "turol",
+  "products": null,
+  "basis": {
+   "value": "depends_on_distributor",
+   "source": {
+    "url": "https://www.trustami.com/review/turolgames-com-rating",
+    "checked_at": "2026-12-24T08:22:00Z",
+    "kind": "third_party_report",
+    "text": "Answering a review in November 2026, the store wrote that it sometimes gets fewer units than it ordered, and then refunds the payment.",
+    "text_he": "בתשובה לביקורת בנובמבר 2026 החנות כתבה שלפעמים היא מקבלת פחות יחידות ממה שהזמינה, ואז מחזירה את התשלום.",
+    "quote": null
+   }
+  },
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://www.trustami.com/review/turolgames-com-rating",
+    "checked_at": "2026-12-24T08:22:00Z",
+    "kind": "third_party_report",
+    "text": "Answering a review in November 2026, the store wrote that it sometimes gets fewer units than it ordered, and then refunds the payment.",
+    "text_he": "בתשובה לביקורת בנובמבר 2026 החנות כתבה שלפעמים היא מקבלת פחות יחידות ממה שהזמינה, ואז מחזירה את התשלום.",
+    "quote": null
+   }
+  },
+  "cancellation": null,
+  "deposit": null
+ },
+ {
   "supplier": "universe-tcg",
   "products": null,
   "basis": {

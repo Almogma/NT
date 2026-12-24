@@ -104,9 +104,16 @@ export const REASONS = [
   "shipping_verified",
   /** The store or its distributor says so. A stock number never counts. */
   "allocation_confirmed",
+  /** From here on: what changed in the store's shipping this week. */
+  "ships_israel_new",
+  "shipmycards_confirmed",
+  "shipping_cheaper",
+  "route_new",
 ] as const;
 /** What a buyer must know before paying. */
 export const LIMITS = [
+  "origin_changed",
+  "shipping_lost",
   "above_msrp",
   "above_estimate",
   "msrp_unknown",
@@ -234,6 +241,8 @@ export interface Opportunity {
   /** All review pages as one, out of 5. The link is the page with the most reviews. */
   reviews: { rating: number; count: number; url: string; at: string } | null;
   route: "direct" | "us_forwarding" | "none" | "unknown";
+  /** It reaches the warehouse in the USA, by the owner's rule. Missing in an older file. */
+  to_warehouse?: boolean;
   /** How far buying it was seen to work. Null for a post, missing in a file from before the check existed. */
   purchase?: { stage: "listed" | "available" | "checkout" | "shipping"; marks: ("cost_unknown" | "restricted" | "manual")[]; shipping: "verified" | "stated" | "no" | "unknown"; read_at: string | null } | null;
   /** How sure it is that the goods will come, apart from the seller's credibility. Null without a supplier, missing in an older file. */
@@ -349,6 +358,10 @@ export const CHANGE_FIELDS = [
   "contact",
   "risks",
   "israel",
+  "usa",
+  "arizona",
+  "shipmycards",
+  "origin",
   "carriers",
   "shipping_cost",
   "minimum_order",

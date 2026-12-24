@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 import pytest
 from pydantic import ValidationError
 
-from ntintel.dataset import Dataset, find_problems, read_dataset
+from ntintel.dataset import Dataset, Destination, find_problems, read_dataset
 
 
 @pytest.fixture(scope="module")
@@ -181,3 +181,15 @@ def test_an_import_rule_needs_the_value_its_topic_is_about():
     broken = vat.model_copy(update={"percent": None})
     problems = find_problems(data.model_copy(update={"import_rules": [broken]}))
     assert "import rule vat: has no value" in problems
+
+
+@pytest.mark.parametrize("place", ["arizona", "shipmycards"])
+def test_delivery_in_the_usa_is_no_evidence_for_a_narrower_destination(place):
+    data = read_dataset()
+    supplier = next(s for s in data.suppliers if s.shipping.usa and s.shipping.usa.answer == "yes")
+    record = Destination(status="policy", evidence=supplier.shipping.usa.evidence)
+    shipping = supplier.shipping.model_copy(update={place: record})
+    broken = supplier.model_copy(update={"shipping": shipping})
+    others = [broken if s is supplier else s for s in data.suppliers]
+    problems = find_problems(data.model_copy(update={"suppliers": others}))
+    assert f"supplier {supplier.id}: the evidence for {place} never mentions it" in problems
