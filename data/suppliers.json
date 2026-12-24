@@ -10791,11 +10791,20 @@
         "text": "Has a physical store at 347 West Route 59, Nanuet, New York. The NT-01 box is still out of stock.",
         "text_he": "יש לה חנות פיזית ב-347 West Route 59, Nanuet, ניו יורק. בוקס NT-01 עדיין אזל.",
         "quote": null
+      },
+      {
+        "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+        "checked_at": "2026-12-24T19:43:10Z",
+        "kind": "retailer_page",
+        "text": "A single English sleeved PRB-02 booster was in stock at USD 32.99.",
+        "text_he": "בוסטר מוסלב בודד של PRB-02 באנגלית היה במלאי ב-32.99 דולר.",
+        "quote": null
       }
     ],
     "risks": [],
     "city": null,
     "bandai_games": [
+      "one_piece",
       "other"
     ],
     "naruto_languages": [],
@@ -10811,9 +10820,20 @@
           "text": "Ships some products abroad. The page does not name Israel.",
           "text_he": "שולחת חלק מהמוצרים לחו\"ל. הדף לא מזכיר את ישראל.",
           "quote": null
+        },
+        {
+          "url": "https://toywiz.com/international-orders/",
+          "checked_at": "2026-10-19T15:51:00Z",
+          "kind": "retailer_page",
+          "text": "Its page on orders from abroad says it does not ship outside the US directly, and suggests a US mail forwarding address. It does not name Israel.",
+          "text_he": "בעמוד על הזמנות מחו\"ל כתוב שהיא לא שולחת ישירות אל מחוץ לארה\"ב, ומוצע להשתמש בכתובת של שירות שילוח בארה\"ב. ישראל לא מוזכרת.",
+          "quote": null
         }
       ],
-      "carriers": [],
+      "carriers": [
+        "UPS",
+        "USPS"
+      ],
       "cost": null,
       "delivery_time": null,
       "minimum_order": null,
@@ -10826,7 +10846,28 @@
         "quote": "some products cannot be shipped to international destinations"
       },
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://toywiz.com/shipping-info/",
+            "checked_at": "2026-12-24T19:42:20Z",
+            "kind": "retailer_page",
+            "text": "Ships inside the US by UPS or USPS, in up to 10 business days.",
+            "text_he": "שולחת בתוך ארה\"ב ב-UPS או ב-USPS, עד 10 ימי עסקים.",
+            "quote": null
+          }
+        ],
+        "cost": {
+          "url": "https://toywiz.com/shipping-info/",
+          "checked_at": "2026-12-24T19:42:20Z",
+          "kind": "retailer_page",
+          "text": "Calculated at checkout.",
+          "text_he": "מחושב בקופה.",
+          "quote": null
+        }
+      }
     },
     "payments": [],
     "terms": [
@@ -26353,5 +26394,481 @@
     ],
     "discovered_at": "2026-12-24T16:29:29Z",
     "verified_at": "2026-12-24T16:29:29Z"
+  },
+  {
+    "id": "awesome-card-shop",
+    "name": "The Awesome Card Shop",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://theawesomecardshop.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "(702) 478-4050",
+        "source": {
+          "url": "https://theawesomecardshop.com/policies/shipping-policy",
+          "checked_at": "2026-11-30T15:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://theawesomecardshop.com/pages/about",
+        "checked_at": "2026-12-24T19:42:35Z",
+        "kind": "retailer_page",
+        "text": "Its owner ran a card shop in Nevada from 2007 to 2018 and then opened this one.",
+        "text_he": "לבעלי החנות הייתה חנות קלפים בנבדה מ-2007 עד 2018, ואחריה נפתחה החנות הזאת.",
+        "quote": null
+      },
+      {
+        "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+        "checked_at": "2026-12-24T19:41:25Z",
+        "kind": "retailer_page",
+        "text": "Lists single sleeved One Piece boosters of OP-09, OP-17 and OP-18. OP-17 and OP-18 were sold out.",
+        "text_he": "מציגה בוסטרים מוסלבים בודדים של One Piece מהסטים OP-09, OP-17 ו-OP-18. OP-17 ו-OP-18 אזלו.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Las Vegas",
+    "premises": [
+      {
+        "url": "https://theawesomecardshop.com/pages/about",
+        "checked_at": "2026-12-24T19:42:35Z",
+        "kind": "retailer_page",
+        "text": "Has a shop at 8125 West Sahara Avenue, Las Vegas.",
+        "text_he": "יש לה חנות ב-8125 West Sahara Avenue, לאס וגאס.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Las Vegas"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://theawesomecardshop.com/collections/one-piece"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://theawesomecardshop.com/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://theawesomecardshop.com/meta.json",
+          "checked_at": "2026-12-24T19:41:25Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout country list, which has only the US.",
+          "text_he": "ישראל לא ברשימת המדינות בקופה של החנות, שכוללת רק את ארה\"ב.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://theawesomecardshop.com/meta.json",
+            "checked_at": "2026-12-24T19:41:25Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ],
+        "cost": {
+          "url": "https://theawesomecardshop.com/policies/shipping-policy",
+          "checked_at": "2026-11-30T15:26:00Z",
+          "kind": "retailer_page",
+          "text": "Free from USD 200.",
+          "text_he": "חינם מ-200 דולר.",
+          "quote": null
+        }
+      }
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T19:42:35Z",
+    "verified_at": "2026-12-24T19:42:35Z"
+  },
+  {
+    "id": "pullnbangrz",
+    "name": "PullNBangrz",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.pullnbangrz.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.pullnbangrz.com/products/op",
+        "checked_at": "2026-12-24T19:41:25Z",
+        "kind": "retailer_page",
+        "text": "Lists a single English sleeved OP-13 booster at USD 22.99, sold out. It can also be opened on a live stream instead of being shipped sealed.",
+        "text_he": "מציגה בוסטר מוסלב בודד של OP-13 באנגלית ב-22.99 דולר, אזל. אפשר גם לבקש שיפתחו אותו בשידור חי במקום לשלוח אותו סגור.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Fountain Hills",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.pullnbangrz.com/products/op"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.pullnbangrz.com/meta.json",
+          "checked_at": "2026-12-24T19:41:05Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout country list, which has only the US.",
+          "text_he": "ישראל לא ברשימת המדינות בקופה של החנות, שכוללת רק את ארה\"ב.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.pullnbangrz.com/meta.json",
+            "checked_at": "2026-12-24T19:41:05Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T19:41:25Z",
+    "verified_at": "2026-12-24T19:41:25Z"
+  },
+  {
+    "id": "god-pack-games",
+    "name": "God Pack Games",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://godpackgames.ca/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@godpackgames.ca",
+        "source": {
+          "url": "https://godpackgames.ca/policies/contact-information",
+          "checked_at": "2026-12-24T19:41:55Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://godpackgames.ca/pages/about-us",
+        "checked_at": "2026-12-24T19:42:35Z",
+        "kind": "retailer_page",
+        "text": "An online shop opened in 2026 by two card players. The site gives no company name and no address.",
+        "text_he": "חנות אונליין שפתחו שני שחקני קלפים ב-2026. באתר אין שם חברה ואין כתובת.",
+        "quote": null
+      },
+      {
+        "url": "https://godpackgames.ca/collections/one-piece-sealed-cases",
+        "checked_at": "2026-12-24T19:40:40Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed One Piece cases of 12 booster boxes. It has no case of blisters.",
+        "text_he": "מוכרת קייסים אטומים של One Piece עם 12 בוקסים. אין לה קייס של בליסטרים.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Surrey",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://godpackgames.ca/collections/one-piece"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://godpackgames.ca/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://godpackgames.ca/meta.json",
+          "checked_at": "2026-12-24T19:38:30Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout country list, which has only Australia, Canada and the US.",
+          "text_he": "ישראל לא ברשימת המדינות בקופה של החנות, שכוללת רק את אוסטרליה, קנדה וארה\"ב.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://godpackgames.ca/meta.json",
+            "checked_at": "2026-12-24T19:38:30Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://godpackgames.ca/products/one-piece-op-17-blister-pack",
+        "checked_at": "2026-12-24T19:39:30Z",
+        "kind": "retailer_page",
+        "text": "Cancelling a pre-order costs 10%, or nothing for store credit. In the last 7 days before release it cannot be cancelled.",
+        "text_he": "ביטול הזמנה מוקדמת עולה 10%, או בלי עלות תמורת זיכוי. ב-7 הימים שלפני ההשקה אי אפשר לבטל.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-24T19:42:35Z",
+    "verified_at": "2026-12-24T19:42:35Z"
+  },
+  {
+    "id": "chase-station",
+    "name": "Chase Station",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://chasestation.ca/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "help@chasestation.ca",
+        "source": {
+          "url": "https://chasestation.ca/policies/contact-information",
+          "checked_at": "2026-12-24T19:41:55Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://chasestation.ca/products/one-piece-op-17-blister-pack",
+        "checked_at": "2026-12-24T19:41:55Z",
+        "kind": "retailer_page",
+        "text": "Lists a single English OP-17 blister at CAD 30, sold out. The site gives no company name and no address.",
+        "text_he": "מציגה בליסטר בודד של OP-17 באנגלית ב-30 דולר קנדי, אזל. באתר אין שם חברה ואין כתובת.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Vancouver",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://chasestation.ca/collections/one-piece"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://chasestation.ca/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://chasestation.ca/meta.json",
+          "checked_at": "2026-12-24T19:41:05Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout country list, which has only Australia, Canada and the US.",
+          "text_he": "ישראל לא ברשימת המדינות בקופה של החנות, שכוללת רק את אוסטרליה, קנדה וארה\"ב.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://chasestation.ca/meta.json",
+            "checked_at": "2026-12-24T19:41:05Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ],
+        "cost": {
+          "url": "https://chasestation.ca/policies/shipping-policy",
+          "checked_at": "2026-12-24T19:41:55Z",
+          "kind": "retailer_page",
+          "text": "Duties and taxes on orders to the US are extra.",
+          "text_he": "מכס ומיסים על הזמנות לארה\"ב בתשלום נוסף.",
+          "quote": null
+        }
+      }
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T19:41:55Z",
+    "verified_at": "2026-12-24T19:41:55Z"
+  },
+  {
+    "id": "kebabjabs-card-cave",
+    "name": "KebabJab's Card Cave",
+    "country": "AU",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.kebabjabscardcave.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+        "checked_at": "2026-12-24T19:41:25Z",
+        "kind": "retailer_page",
+        "text": "Lists a single OP-16 blister at AUD 18, sold out. The page does not say the edition and links to no terms of sale.",
+        "text_he": "מציגה בליסטר בודד של OP-16 ב-18 דולר אוסטרלי, אזל. בעמוד לא כתובה המהדורה ואין בו קישור לתנאי מכירה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Fraser Rise",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.kebabjabscardcave.com/meta.json",
+          "checked_at": "2026-12-24T19:41:05Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.kebabjabscardcave.com/meta.json",
+            "checked_at": "2026-12-24T19:41:05Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T19:41:25Z",
+    "verified_at": "2026-12-24T19:41:25Z"
   }
 ]

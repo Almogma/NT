@@ -1175,5 +1175,60 @@
     "next_step": "Check by hand only.",
     "next_step_he": "לבדוק ידנית בלבד.",
     "found_at": "2026-12-24T16:29:29Z"
+  },
+  {
+    "id": "tcg-legit",
+    "name": "TCG Legit",
+    "country": "US",
+    "website": "https://tcglegit.com/",
+    "reason": "Its shipping policy names Israel, and a web search shows a single English sleeved OP-17 One Piece booster there. Its terms bar automated reading, so price and stock were not read.",
+    "reason_he": "מדיניות המשלוחים שלה מציינת את ישראל, ולפי חיפוש ברשת יש בה בוסטר מוסלב בודד של One Piece OP-17. התקנון שלה אוסר קריאה אוטומטית, ולכן המחיר והמלאי לא נקראו.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T19:41:25Z"
+  },
+  {
+    "id": "collectors-emporium-ny",
+    "name": "Collectors Emporium NY",
+    "country": "US",
+    "website": "https://collectorsemporium.com/",
+    "reason": "Israel is in its checkout country list, and a web search shows single English sleeved OP-14 and OP-18 One Piece boosters there. Its terms bar automated reading, so price and stock were not read.",
+    "reason_he": "ישראל מופיעה ברשימת המדינות בקופה שלה, ולפי חיפוש ברשת יש בה בוסטרים מוסלבים בודדים של One Piece OP-14 ו-OP-18. התקנון שלה אוסר קריאה אוטומטית, ולכן המחיר והמלאי לא נקראו.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T19:41:25Z"
+  },
+  {
+    "id": "its-time-cards",
+    "name": "IT'S TIME! Sports Cards, TCG and eSports",
+    "country": "US",
+    "website": "https://itstimecards.com/",
+    "reason": "Israel is in its checkout country list, and a web search shows a single English sleeved EB-03 One Piece booster there. Its terms bar automated reading, so price and stock were not read.",
+    "reason_he": "ישראל מופיעה ברשימת המדינות בקופה שלה, ולפי חיפוש ברשת יש בה בוסטר מוסלב בודד של One Piece EB-03. התקנון שלה אוסר קריאה אוטומטית, ולכן המחיר והמלאי לא נקראו.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T19:41:25Z"
+  },
+  {
+    "id": "dx-games",
+    "name": "Dx Games & More",
+    "country": "US",
+    "website": "https://dxgamesllc.com/",
+    "reason": "Israel is in its checkout country list, and a web search shows a single sleeved PRB-02 One Piece booster there. Its terms bar automated reading, so price and stock were not read.",
+    "reason_he": "ישראל מופיעה ברשימת המדינות בקופה שלה, ולפי חיפוש ברשת יש בה בוסטר מוסלב בודד של One Piece PRB-02. התקנון שלה אוסר קריאה אוטומטית, ולכן המחיר והמלאי לא נקראו.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T19:41:25Z"
+  },
+  {
+    "id": "ptc-collectibles",
+    "name": "PTC Collectibles",
+    "country": "CA",
+    "website": "https://ptccollectibles.com/",
+    "reason": "Israel is in its checkout country list, and a web search shows a single One Piece OP-02 blister there. Its terms bar automated reading, so price and stock were not read.",
+    "reason_he": "ישראל מופיעה ברשימת המדינות בקופה שלה, ולפי חיפוש ברשת יש בה בליסטר בודד של One Piece OP-02. התקנון שלה אוסר קריאה אוטומטית, ולכן המחיר והמלאי לא נקראו.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T19:41:25Z"
   }
 ]
