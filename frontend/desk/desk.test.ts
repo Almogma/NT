@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { products, supplierById, suppliers, type Offer } from "../src/data";
 import type { Rates } from "../src/money";
 import { alerts, baselineOf, confirmedUnits, exposure, money, progress, ratio, timeline, unscheduled } from "./calc";
-import { LIMITS, newOrder, NO_PLAN, type Order } from "./model";
+import { LIMITS, newOrder, NO_PLAN, type Order, type SavedScenario } from "./model";
 import { doubts, earlier, fingerprint, fromClaude, fromTable, fromText, priceOf, problems, productOf, toCurrency, toDate, tidy, toLanguage, toNumber, toOrder, unitOf } from "./quotes";
-import { blankScenario, fill, lineFrom, outcome } from "./scenario";
+import { blankScenario, fill, lineFrom, otherWays, outcome, reroute } from "./scenario";
 import { fromCsv, fromMail, fromXlsx, toXlsx, unzip, zip } from "./sheets";
 import { checkBackup, Clash, joinSettings, lock, merge, split, unlock, Vault, type Data, type Db } from "./vault";
 
@@ -111,9 +111,10 @@ describe("scenarios", () => {
   const offer = (supplier: string, amount: number, over: Partial<Offer> = {}): Offer => ({ supplier, product: "nt-01-en", unit: "booster_box", price: { amount, currency: "USD" }, state: "preorder", quantity: null, max_per_customer: null, note: null, url: "https://shop.example", checked_at: "2026-12-24T00:00:00Z", status: "unverified", ...over });
   const target = { id: "t", product: "nt-01-en", unit: "booster_case", quantity: 2 };
   it("adds a whole route up, and says what it leaves out", () => {
-    const s = { ...blankScenario("a", [{ ...lineFrom(offer(shop.id, 100), 24), shipping: { amount: 50, currency: "USD" }, allocation: "physical", depositPercent: 50 }]), vatPercent: 18, paymentFeePercent: 0, conversionFeePercent: 0, dutyPercent: 0 };
+    const s = { ...blankScenario("a", [{ ...lineFrom(offer(shop.id, 100), 24), shipping: { amount: 50, currency: "USD" }, allocation: "physical", depositPercent: 50 }]), paymentFeePercent: 0, conversionFeePercent: 0, dutyPercent: 0 };
     const o = outcome(s, rates, { budget: 90_000, left: 20_000 });
-    expect([o.goods, o.shipping, o.missing, o.boxes, o.depositNow, o.firmShare]).toEqual([9600, 200, [], 24, 4800, 100]);
+    const part = (x: typeof o, key: string) => x.parts.find((p) => p.key === key)!;
+    expect([o.goods, part(o, "international_shipping").ils, o.missing, o.boxes, o.depositNow, o.firmShare]).toEqual([9600, 200, ["clearance"], 24, 4800, 100]);
     expect(o.total).toBeCloseTo(9800 * 1.18);
     expect(o.perBox).toBeCloseTo((9800 * 1.18) / 24);
     expect(o.perCase).toBeCloseTo((9800 * 1.18) / 2);
@@ -121,9 +122,28 @@ describe("scenarios", () => {
     // The orders themselves are weighed against the whole budget. What is left excludes them already.
     expect(outcome({ ...s, own: true }, rates, { budget: 90_000, left: 20_000 }).left! - o.left!).toBeCloseTo(70_000);
     expect(outcome({ ...s, lines: [{ ...s.lines[0]!, quantity: 0 }] }, rates, { budget: null, left: null }).missing).toContain("quantity");
-    const open = outcome({ ...s, vatPercent: null, lines: [...s.lines, { ...s.lines[0]!, id: "2", price: null, shipping: null, route: "forwarder" }] }, rates, { budget: null, left: null });
-    expect(open.missing.toSorted()).toEqual(["forwarding", "price", "shipping", "vat"]);
+    const open = outcome({ ...s, dutyPercent: null, lines: [...s.lines, { ...s.lines[0]!, id: "2", price: null, shipping: null }] }, rates, { budget: null, left: null });
+    expect(open.missing).toEqual(["price", "duty", "vat", "clearance"]);
     expect([open.perBox, open.depositNow]).toEqual([null, null]);
+  });
+  it("brings the same purchase through a forwarder, with its published fees and the gaps", () => {
+    const nobody = { budget: null, left: null };
+    const s = { ...blankScenario("a", [shop, other].map((x) => ({ ...lineFrom(offer(x.id, 100), 2), shipping: { amount: 25, currency: "USD" } }))), paymentFeePercent: 0, conversionFeePercent: 0, dutyPercent: 0 };
+    const through = reroute(s, "planet-express");
+    expect([through.combine, through.lines.map((l) => [l.route, l.shipping])]).toEqual([true, [["forwarder", null], ["forwarder", null]]]);
+    const part = (x: SavedScenario, key: string) => outcome(x, rates, nobody).parts.find((p) => p.key === key)!;
+    expect(part(through, "domestic_shipping").status).toBe("missing");
+    expect(part(through, "international_shipping")).toMatchObject({ ils: null, status: "missing" });
+    expect(part(through, "consolidation").sources.length + part(through, "forwarding").sources.length).toBeGreaterThan(0);
+    // The owner's own figure for all the fees replaces the published ones, and is not added to them.
+    const quoted = { ...through, onward: { amount: 60, currency: "USD" }, forwarding: { amount: 15, currency: "USD" } };
+    expect([part(quoted, "international_shipping").ils, part(quoted, "forwarding").ils, part(quoted, "warehouse").ils, part(quoted, "consolidation").ils]).toEqual([240, 60, 0, 0]);
+    // Two journeys, one bill.
+    const mixed = { ...s, forwarder: null, lines: [s.lines[0]!, { ...s.lines[1]!, route: "forwarder" as const }] };
+    expect([part(mixed, "goods").ils, part(mixed, "domestic_shipping").ils, part(mixed, "international_shipping")]).toMatchObject([1600, 100, { ils: 100, status: "missing" }]);
+    expect(otherWays(s).map((x) => x.forwarder)).not.toContain(null);
+    expect(otherWays(through).map((x) => x.forwarder)).toContain(null);
+    expect(otherWays(through).map((x) => x.forwarder)).not.toContain("planet-express");
   });
   it("fills a target within each shop's limits and admits what is short", () => {
     const all = [offer(shop.id, 100, { max_per_customer: 6 }), offer(other.id, 120)];

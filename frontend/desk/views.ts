@@ -1,14 +1,14 @@
 import { supplierById } from "../src/data";
 import { relativeDays, formatMonth, today } from "../src/dates";
 import { href, html, type Html } from "../src/html";
-import { formatNumber } from "../src/i18n";
+import { formatNumber, t } from "../src/i18n";
 import { balance } from "../src/mine";
-import { active, alerts, committed, delivered, dues, exposure, firmness, money, progress, timeline, unscheduled, type Alert, type Exposure } from "./calc";
-import { CHANNELS, QUOTE_FIELDS, type Order, type Quote, type QuoteLine } from "./model";
-import { outcomeCard, percent } from "./parts";
+import { active, alerts, committed, delivered, dues, exposure, firmness, money, progress, timeline, unscheduled, type Alert, type Budget, type Exposure } from "./calc";
+import { CHANNELS, QUOTE_FIELDS, type Order, type Quote, type QuoteLine, type SavedScenario } from "./model";
+import { atLeast, missingText, outcomeCard, percent } from "./parts";
 import { findingText } from "../src/identity";
 import { doubts, earlier, priceOf, problems, productOf, supplierOf } from "./quotes";
-import { above, outcome } from "./scenario";
+import { above, otherWays, outcome, reroute } from "./scenario";
 import { app, bar, cash, cashOf, choose, country, day, fact, FACTS_ON, fromSite, he, ils, instalments, lastRelease, limits, orders, pill, plan, productName, quotes, rates, rows, say, scenarios, scores, short, stageName, sum, targets, unitName } from "./state";
 import { text } from "./forms";
 import { w, type Word } from "./text";
@@ -165,12 +165,17 @@ function planning(): Html {
 
 // ---------- Scenarios ----------
 
+function ways(s: SavedScenario, b: Budget): Html | null {
+  const list = s.lines.length ? otherWays(s).map((way) => ({ way, o: outcome(reroute(s, way.forwarder), rates(), b) })) : [];
+  return list.length ? html`<details><summary>${w("s.ways")}</summary><p class="muted small">${w("s.ways.text")}</p><ul class="k-list">${list.map(({ way, o }) => html`<li class="k-way"><div class="row between"><strong>${way.name ? html`<bdi>${way.name}</bdi>` : w("r.israel")}</strong><b>${o.total === null ? w("unknown") : atLeast(o.total, o.missing)}</b></div>
+    ${o.warnings.length > 0 && html`<div class="row">${o.warnings.map((x) => pill(t(`route.warning.${x}`), "bad"))}</div>`}${o.missing.length > 0 && html`<small class="muted">${missingText(o.missing)}</small>`}<div>${button("reroute", w("s.ways.try"), `${s.id}:${way.forwarder ?? ""}`)}</div></li>`)}</ul></details>` : null;
+}
 function compare(): Html {
   const b = budget();
   const all = scenarios().map((s) => ({ s, o: outcome(s, rates(), b) }));
   const most = Math.max(1, ...all.map((x) => x.o.total ?? 0));
   return html`${band(w("s.title"), html`<div class="row">${(["one", "split", "orders", "firm"] as const).map((k) => button("preset", w(`s.${k}`), k))}${button("preset", w("s.new"), "new")}</div>
-    ${all.length ? html`<div class="k-compare">${all.map(({ s, o }) => html`<article class="card"><h3 dir="auto">${s.name}</h3>${outcomeCard(s, o, most)}<div class="foot">${button("scenario", w("edit"), s.id)}${button("copy", w("s.copy"), s.id)}${button("reroute", w("s.copy.route"), s.id)}</div></article>`)}</div>` : nothing(w("s.none"))}`, { lead: w("s.lead") })}
+    ${all.length ? html`<div class="k-compare">${all.map(({ s, o }) => html`<article class="card"><h3 dir="auto">${s.name}</h3>${outcomeCard(s, o, most)}<div class="foot">${button("scenario", w("edit"), s.id)}${button("copy", w("s.copy"), s.id)}</div>${ways(s, b)}</article>`)}</div>` : nothing(w("s.none"))}`, { lead: w("s.lead") })}
     <section class="band"><div class="in">${footnote()}</div></section>`;
 }
 

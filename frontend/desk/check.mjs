@@ -166,8 +166,15 @@ for (const kind of ["one", "split", "orders"]) {
   await submit();
 }
 await page.waitForFunction(() => document.querySelectorAll(".k-compare article").length === 3);
+await page.locator("#desk .k-compare article").first().locator("details", { hasText: "דרכים אחרות" }).locator("summary").first().click();
+assert.match(await text(), /לפחות/);
 await act("reroute");
+await page.locator("#k-onward").fill("80");
+await page.locator('#k-form [name="combine"]').check();
+if (pictures) await page.locator("#k-box").screenshot({ path: `${pictures}/editor.png` });
 await submit();
+const moved = (await of("scenarios")).find((s) => s.forwarder);
+assert.deepEqual([moved.onward.amount, moved.combine, moved.lines.every((l) => l.route === "forwarder")], [80, true, true]);
 assert.match(await text(), /לא נכלל/);
 assert.equal(JSON.stringify(await of("orders")), before);
 await sound();
@@ -257,6 +264,7 @@ for (const [name, width] of [["desktop", 1200], ["pane", 720], ["phone", 360]]) 
   await page.setViewportSize({ width, height: 900 });
   for (const tab of ["home", "quotes", "plan", "compare", "risk", "data"]) {
     await go(tab);
+    if (tab === "compare") await page.locator("#desk .k-compare article").last().locator("details").evaluateAll((all) => all.forEach((d) => (d.open = true)));
     await sound();
     for (const colorScheme of ["light", "dark"]) {
       await page.emulateMedia({ colorScheme });
