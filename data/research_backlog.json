@@ -1241,5 +1241,82 @@
     "next_step": "Useful only with a registered business and an address in Europe.",
     "next_step_he": "מתאים רק עם עסק רשום וכתובת באירופה.",
     "found_at": "2026-12-24T21:35:00Z"
+  },
+  {
+    "id": "face-to-face-games",
+    "name": "Face to Face Games",
+    "country": "CA",
+    "website": "https://facetofacegames.com/",
+    "reason": "A large Canadian chain that sells One Piece boxes. Its help page says sealed products ship only within Canada.",
+    "reason_he": "רשת קנדית גדולה שמוכרת בוקסים של One Piece. לפי עמוד העזרה שלה, מוצרים אטומים נשלחים רק בתוך קנדה.",
+    "next_step": "Useful only with an address in Canada.",
+    "next_step_he": "מתאים רק עם כתובת בקנדה.",
+    "found_at": "2026-12-24T21:56:00Z"
+  },
+  {
+    "id": "bigbadtoystore",
+    "name": "BigBadToyStore",
+    "country": "US",
+    "website": "https://www.bigbadtoystore.com/",
+    "reason": "A large US shop that sells One Piece boxes and takes PayPal. Its country page says shipping to Israel is suspended for now. Its terms bar automated reading and resale.",
+    "reason_he": "חנות אמריקאית גדולה שמוכרת בוקסים של One Piece ומקבלת PayPal. לפי עמוד המדינות שלה, המשלוח לישראל מושהה כרגע. התקנון אוסר קריאה אוטומטית ומכירה חוזרת.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T21:56:00Z"
+  },
+  {
+    "id": "goblin-gaming",
+    "name": "Goblin Gaming",
+    "country": "GB",
+    "website": "https://www.goblingaming.co.uk/",
+    "reason": "Sells One Piece. Trustpilot shows it at 4.9 from about 25,000 reviews beside Total Cards. Its robots.txt keeps programs out of its shipping and help pages.",
+    "reason_he": "מוכרת One Piece. ב-Trustpilot היא מופיעה ליד Total Cards עם 4.9 לפי כ-25,000 ביקורות. קובץ robots.txt חוסם תוכנות מעמודי המשלוחים והעזרה.",
+    "next_step": "Check by hand whether it ships to Israel.",
+    "next_step_he": "לבדוק ידנית אם היא שולחת לישראל.",
+    "found_at": "2026-12-24T21:56:00Z"
+  },
+  {
+    "id": "japan-trading-card-store",
+    "name": "Japan Trading Card Store",
+    "country": "JP",
+    "website": "https://japantradingcardstore.com/",
+    "reason": "Run by Asobiba LLC of Sapporo. Trustpilot shows 4.7 from 101 reviews. It sells Japanese One Piece. Its terms bar automated reading.",
+    "reason_he": "של Asobiba LLC מסאפורו. ב-Trustpilot יש לה 4.7 לפי 101 ביקורות. מוכרת One Piece ביפנית. התקנון אוסר קריאה אוטומטית.",
+    "next_step": "Check by hand whether it ships to Israel.",
+    "next_step_he": "לבדוק ידנית אם היא שולחת לישראל.",
+    "found_at": "2026-12-24T21:56:00Z"
+  },
+  {
+    "id": "itsuki-japan",
+    "name": "Itsuki Japan",
+    "country": "JP",
+    "website": "https://itsukijapan.com/",
+    "reason": "Sells Japanese One Piece boxes and takes PayPal. Israel is in its country menu, which does not prove shipping there. Its terms bar automated reading.",
+    "reason_he": "מוכרת בוקסים של One Piece ביפנית ומקבלת PayPal. ישראל מופיעה בתפריט המדינות, וזה לא מוכיח משלוח לכאן. התקנון אוסר קריאה אוטומטית.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T21:56:00Z"
+  },
+  {
+    "id": "hobby-addicts",
+    "name": "Hobby Addicts",
+    "country": "US",
+    "website": "https://www.hobby-addicts.com/",
+    "reason": "A shop in Livermore, California, with One Piece boxes. Trustpilot shows 4.8 from 327 reviews.",
+    "reason_he": "חנות בליוורמור, קליפורניה, עם בוקסים של One Piece. ב-Trustpilot יש לה 4.8 לפי 327 ביקורות.",
+    "next_step": "Read its terms, shipping countries and sleeved boosters.",
+    "next_step_he": "לקרוא תנאים, מדינות משלוח ולבדוק בוסטרים מוסלבים.",
+    "found_at": "2026-12-24T21:56:00Z"
+  },
+  {
+    "id": "fuji-card-shop",
+    "name": "Fuji Card Shop",
+    "country": "JP",
+    "website": "https://fujicardshop.com/",
+    "reason": "Trustpilot shows 4.9 from 291 reviews. Its own pages were not read.",
+    "reason_he": "ב-Trustpilot יש לה 4.9 לפי 291 ביקורות. עמודי החנות לא נקראו.",
+    "next_step": "Read its terms, what it sells and where it ships.",
+    "next_step_he": "לקרוא תנאים, מה היא מוכרת ולאן היא שולחת.",
+    "found_at": "2026-12-24T21:56:00Z"
   }
 ]
