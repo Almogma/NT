@@ -293,7 +293,7 @@ export interface MonitoringSource {
 export interface Watch {
   id: string;
   name: string;
-  kind: "official_site" | "retailer";
+  kind: "official_site" | "retailer" | "news_site";
   url: string;
   every_minutes: number;
   terms_url: string;

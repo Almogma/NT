@@ -13,6 +13,6 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "desk"],
+  "include": ["src", "desk", "telegram"],
   "exclude": ["desk/vite.config.ts"]
 }

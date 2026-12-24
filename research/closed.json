@@ -59,5 +59,8 @@
   {"host": "gamestimeaversa.com", "reason": "Its terms bar robots or scraping."},
   {"host": "isengard.com.cy", "reason": "Its terms bar robots or scraping."},
   {"host": "spellboundgames.co.uk", "reason": "Its terms bar robots or scraping."},
-  {"host": "nerdragegaming.com", "reason": "Its robots.txt refuses our reader."}
+  {"host": "nerdragegaming.com", "reason": "Its robots.txt refuses our reader."},
+  {"host": "t.me", "reason": "Telegram's content terms bar scraping, indexing and collecting what is on it."},
+  {"host": "facebook.com", "reason": "Its robots.txt bars automated reading without written permission."},
+  {"host": "instagram.com", "reason": "Its robots.txt bars automated reading without written permission."}
 ]

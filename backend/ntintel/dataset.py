@@ -498,9 +498,14 @@ class Watch(Model):
 
     id: Slug
     name: str
-    kind: Literal["official_site", "retailer"]
+    kind: Literal["official_site", "retailer", "news_site"]
     connector: Literal[
-        "official_page", "product_page", "collection_page", "shipping_countries", "shipping_page"
+        "official_page",
+        "product_page",
+        "collection_page",
+        "news_feed",
+        "shipping_countries",
+        "shipping_page",
     ]
     url: HttpUrl
     every_minutes: int = Field(ge=15)
@@ -1112,6 +1117,8 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
                 problems.append(f"watch {watch.id}: no such offer at this address")
         if watch.connector.startswith("shipping_") != (watch.supplier in supplier_ids):
             problems.append(f"watch {watch.id}: a shipping page belongs to one known supplier")
+        if (watch.connector == "news_feed") != (watch.kind == "news_site"):
+            problems.append(f"watch {watch.id}: a news site is read through its feed")
         if watch.url.scheme != "https":
             problems.append(f"watch {watch.id}: needs https")
 

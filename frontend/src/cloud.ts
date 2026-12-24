@@ -31,7 +31,7 @@ export interface LaidShipping {
 export interface CloudSource {
   watch: string;
   name: string;
-  kind: "official_site" | "retailer";
+  kind: "official_site" | "retailer" | "news_site";
   url: string;
   every_minutes: number;
   health: "ok" | "failing" | "waiting";

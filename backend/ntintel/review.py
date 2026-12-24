@@ -785,7 +785,8 @@ class Review:
         self._pages("price", listings, "price")
         self._pages("availability", listings, "state")
         self._pages(
-            "discovery", [w for w in self.pass_.watched if w.connector == "collection_page"]
+            "discovery",
+            [w for w in self.pass_.watched if w.connector in ("collection_page", "news_feed")],
         )
         self._shipping_pages([w for w in self.pass_.watched if w.supplier])
         moved = {c.ref for c in self.changes if c.field == "credibility"}
