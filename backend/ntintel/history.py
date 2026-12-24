@@ -351,12 +351,15 @@ def compare(
             method=method,
             evidence=new.evidence,
         )
-        if kind == "opportunity" and name == "price":
-            change.price = _price_change(earlier.get(ref), current.get(ref))
+        was, item = earlier.get(ref), current.get(ref)
+        # A shop may show a person and the program two prices, by the visitor's country.
+        alike = not was or not item or was.monitored == item.monitored
+        if kind == "opportunity" and name == "price" and alike:
+            change.price = _price_change(was, item)
         moved = current[ref].tier_changed if name == "tier" and ref in current else None
         if moved and moved.at == at:
             change.because = moved.because
-        change.importance = importance(change, current.get(ref))
+        change.importance = importance(change, item) if alike or name != "price" else "low"
         found.append(change)
 
     for kind, entities in now.items():

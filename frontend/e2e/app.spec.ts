@@ -1,6 +1,7 @@
 import { agents, cloud, expect, openFilters, remember, test } from "./site";
 
 test("counts down to the launch and lists the cheapest open box first", async ({ page }) => {
+  await remember(page, { homeAdded: ["best"] });
   await page.goto("");
   await expect(page.locator(".count strong").first()).toHaveText("183");
   await expect(page.locator(".leads li").first()).toContainText("NoSoloMerch");
@@ -165,6 +166,7 @@ test("drafts an inquiry in Japanese and never sends it", async ({ page }) => {
 });
 
 test("reports what changed since the last visit", async ({ page }) => {
+  await remember(page, { homeAdded: ["changes"] });
   await page.goto("");
   await expect(page.locator(".hero")).toBeVisible();
   await page.evaluate(() => {
@@ -271,10 +273,10 @@ test("opens offline after the first visit", async ({ page, context }) => {
   await page.goto("");
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
-  await expect(page.locator(".leads li").first()).toBeVisible();
+  await expect(page.locator(".home-stores li").first()).toBeVisible();
   await context.setOffline(true);
   await page.reload();
-  await expect(page.locator(".leads li").first()).toBeVisible();
+  await expect(page.locator(".home-stores li").first()).toBeVisible();
   await page.goto("#/map"); // A page that was never opened while online.
   await expect(page.locator(".map")).toBeVisible();
   await context.setOffline(false);
@@ -385,14 +387,17 @@ test("filters the map by layer and the hunter by price and by what is followed",
 
 test("blocks of the Command Center can be switched off", async ({ page }) => {
   await page.goto("");
-  await expect(page.locator(".road-block")).toBeVisible();
+  await expect(page.locator(".market-block")).toBeVisible();
+  await expect(page.locator(".road-block")).toHaveCount(0);
   await page.locator("[data-customise]").click();
-  await page.locator("#sheet [name=road]").uncheck();
+  await page.locator("#sheet [name=market]").uncheck();
+  await page.locator("#sheet [name=road]").check();
   await page.locator("#sheet [data-close]").click();
-  await expect(page.locator(".road-block")).toHaveCount(0);
+  await expect(page.locator(".market-block")).toHaveCount(0);
+  await expect(page.locator(".road-block")).toBeVisible();
   await page.reload();
-  await expect(page.locator(".hero")).toBeVisible();
-  await expect(page.locator(".road-block")).toHaveCount(0);
+  await expect(page.locator(".road-block")).toBeVisible();
+  await expect(page.locator(".market-block")).toHaveCount(0);
 });
 
 test("receives a post shared from another app without sending it to a server", async ({ page }) => {

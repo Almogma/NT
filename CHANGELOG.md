@@ -2,8 +2,12 @@
 
 ## Unreleased
 
+- The home page of each game now answers five questions: how the market of boxes and cases stands today and which way it moved, what reliable stores ask against the reference price, which sets come next, which reliable stores sell them, and what is new. Everything that stood there before can be added again under "Customise this page", and has its own page
+- Prices in zloty, crowns, francs and Mexican pesos are converted too, so those stores are compared like the others
 - A price in Mexican pesos, New Taiwan dollars or Scandinavian crowns names its currency, so "$4,500" is not read as US dollars
+- What the market looks like today, for each game: listings that can be ordered, prices against the reference, real rises and falls, orders that opened or closed, and the cheapest boxes and cases. A price read by a program after one read by a person no longer counts as a change, because shops may show each a different price
 - The site can hold more than one card game, with a button in the top bar that switches between them. One Piece is the second: its sets and official prices, pre-orders, release dates and news, each with its source. Naruto's addresses, stored data and backups stay as they were ([how](GAMES.md))
+- One Piece: 132 listings of 19 stores, each page read again on its own, and the allocation and refund rules of 22 stores
 - The platform is called TCG MA. In Hebrew a case is "קייס"
 - Every store card and store page says before any price whether the set can be ordered: open now, was open and has to be checked again, not open yet, sold out or not known, with the time each listing was read. A set can be chosen, stores stand in groups by their stock, and one press keeps only the credible ones. A sold out price is no longer compared or shown as a price to pay
 - A pass reads at most 20 shop pages, a few seconds apart, and leaves the rest for the next one when three shops answer "too many requests"

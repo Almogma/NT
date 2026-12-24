@@ -568,6 +568,8 @@ class Ranking:
         prices.lowest_minor = item.price_minor
         if earlier is None or not item.price_minor or earlier.currency != item.currency:
             return
+        if earlier.monitored != item.monitored:
+            return  # The program may be shown another price than a person was.
         prices.previous = earlier.prices.previous
         if earlier.price_minor and earlier.price_minor != item.price_minor:
             percent = round((item.price_minor / earlier.price_minor - 1) * 100, 1)

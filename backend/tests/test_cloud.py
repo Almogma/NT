@@ -131,6 +131,12 @@ def test_shops_are_read_a_few_at_a_time_and_left_alone_when_busy(site):
     second.run()
     assert sum(url in shops for url in Busy.asked) == 3
     assert not {w.id for w in read} & {w.id for w in second.read if w.kind == "retailer"}
+    assert second.told_to_slow_down()
+
+    # Then the next game reads none.
+    Busy.asked.clear()
+    Pass(site.data, None, State(), Busy(), START, shop_pages=0).run()
+    assert Busy.asked and not any(url in shops for url in Busy.asked)
 
 
 def test_official_news_is_announced_but_its_text_is_never_published(site):
@@ -375,6 +381,7 @@ def test_an_official_price_without_a_unit_is_told_but_not_used(site):
     [item] = official(site.check({LIST: product_list("5 USD")}))
     assert "unit not stated" in item.title.en and "היחידה לא צוינה" in item.title.he
     assert (item.unit, item.premium) == (None, None)
+    site.check({"shop-nosolomerch": shop_page("140", "PreOrder")})
     run = site.check({"shop-nosolomerch": shop_page("110", "PreOrder")})
     assert [i.premium for i in run.found if i.kind == "price_down"] == [None]
 

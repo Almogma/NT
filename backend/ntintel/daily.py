@@ -20,6 +20,7 @@ from ntintel.evidence import Vault
 from ntintel.freshness import Count, Freshness
 from ntintel.history import POLICIES, SHIPPING, Change, Changes, Importance, PriceChange, label
 from ntintel.items import Item, Text, days_left, money
+from ntintel.market import Market as MarketToday
 from ntintel.opportunities import HOT, Current, Opportunities, Opportunity
 from ntintel.sites import Sites
 from ntintel.trust import Trust
@@ -162,6 +163,7 @@ class Files:
     trust: Trust | None = None
     sites: Sites | None = None
     evidence: Vault | None = None
+    market: MarketToday | None = None  # made anew by every pass
     report: Report | None = None  # only when this pass wrote one
     weekly: Weekly | None = None  # the same
 
@@ -196,6 +198,8 @@ class Files:
             run_log.write(self.directory / "trust.json", self.trust)
         if self.sites:
             run_log.write(self.directory / "sites.json", self.sites)
+        if self.market:
+            run_log.write(self.directory / "market.json", self.market)
         if self.evidence:
             self.evidence.store(datetime.now(UTC))
         run_log.write(self.directory / "changes.json", self.changes)

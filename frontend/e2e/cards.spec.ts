@@ -46,10 +46,10 @@ test("the menu folds to icons that keep their names", async ({ page, isMobile })
 
 test("what changed can be read by period", async ({ page }) => {
   await agents(page);
-  await remember(page, { language: "en" });
+  await remember(page, { language: "en", homeAdded: ["changes"] });
   await page.goto("#/command");
   await page.getByRole("link", { name: "Last 30 days" }).click();
-  await expect(page.locator('.segments [aria-current="true"]')).toHaveText("Last 30 days");
+  await expect(page.locator('.since .segments [aria-current="true"]')).toHaveText("Last 30 days");
   await expect(page.locator(".since .change").first()).toBeVisible();
   await expect(page.locator(".since .change a").first()).toHaveAttribute("href", /.+/);
 });

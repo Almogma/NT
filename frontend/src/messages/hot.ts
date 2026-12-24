@@ -3,6 +3,8 @@ export const hot = {
   "hot.title": ["Hot Opportunities", "הזדמנויות חמות"],
   "hot.lead": ["Only offers that passed every check: seller, reviews, price, stock and shipping to Israel.", "רק הצעות שעברו את כל הבדיקות: מוכר, ביקורות, מחיר, זמינות ומשלוח לישראל."],
   "hot.all": ["View all opportunities", "לכל ההזדמנויות"],
+  "hot.more": ["More groups", "עוד קבוצות"],
+  "hot.more.why": ["Why none is hot, and what is close", "למה אין כרגע חמות, ומה קרוב"],
   "hot.none": ["No verified hot opportunities currently match your preferences.", "כרגע אין הזדמנויות חמות מאומתות שמתאימות להעדפות שלך."],
   "hot.none.why": ["The bar is not lowered to fill this space. An offer appears here the moment it passes every check.", "הרף לא יורד כדי למלא את המקום. הצעה תופיע כאן ברגע שתעבור את כל הבדיקות."],
   "hot.none.rules.one": ["{n} hot offer is hidden by your rules", "הצעה חמה אחת מוסתרת לפי הכללים שלך"],

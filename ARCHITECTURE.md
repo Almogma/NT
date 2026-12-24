@@ -28,6 +28,7 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 |---|---|---|
 | `live.json` | `cloud.py` | Current readings, news, source health, alert channels |
 | `opportunities.json` | `opportunities.py` | Every offer and post with its score, and why |
+| `market.json` | `market.py` | Listings, prices and rises or falls by product and package, for each game. A trend compares the same listings, read the same way and in their own currency; where the history is too short it says from which day there can be one |
 | `changes.json` | `history.py` | Every changed field of a supplier, listing, product, official price, event or page: before, after, source, method, evidence, importance. The last 5,000 |
 | `evidence/` | `evidence.py` | One small file for each supplier, opportunity, product, official price and event, and an index: every fact with its readings |
 | `freshness.json` | `freshness.py` | For each record: last attempt, last good reading, next check, failures in a row, status. And what was checked, failed, waiting or manual on each day |

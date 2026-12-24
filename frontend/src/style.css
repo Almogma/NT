@@ -151,7 +151,7 @@ textarea:placeholder-shown { direction: inherit; unicode-bidi: normal; }
 .skip:focus { translate: 0; }
 .rail { position: sticky; top: 0; height: 100dvh; overflow-y: auto; scrollbar-width: thin; padding: 16px 14px; border-inline-end: 1px solid var(--line); background: color-mix(in oklab, var(--surface) 82%, var(--ground)); }
 .rail-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 14px; }
-.brand { display: flex; align-items: center; gap: 12px; padding: 0 6px; font: 760 1.08rem var(--display); color: var(--ink); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 6px; font: 760 1.08rem var(--display); color: var(--ink); text-decoration: none; white-space: nowrap; }
 .brand.small { display: none; padding: 0; }
 .brand .logo { width: auto; height: 42px; border-radius: 10px; border: 1px solid var(--line); }
 .brand.small .logo { height: 36px; }
@@ -1420,3 +1420,48 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .stock-bar .to-nav { position: static; margin-block: 0; min-width: 0; max-width: 100%; }
 .stock-bar + .fine { margin: 0 0 12px; }
 .brand.small { flex: none; }
+
+/* The home page. */
+.market-block .segments { margin-bottom: 14px; }
+.stat-wait strong { color: var(--ink-3); }
+.stat .move { font-size: 1.3rem; padding: 4px 12px; }
+.stat .move .icon { width: 18px; height: 18px; }
+.move-flat { background: var(--raised); color: var(--ink-2); }
+.market-moves { display: grid; gap: 0; margin: 8px 0 18px; }
+.market-moves li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.market-moves s { color: var(--ink-3); }
+.stock-split { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 0.92rem; }
+.hot-empty { margin: 4px 0 22px; color: var(--ink-2); max-width: 74ch; }
+.hot-empty b { color: var(--ink); }
+.hot-more { margin-top: 20px; border-top: 1px solid #ffffff1a; padding-top: 14px; }
+.hot-more .hot-none { border: 0; }
+.deals-head { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
+.deals-head p { color: var(--ink-2); }
+.deals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 12px; }
+.deals + details { margin-top: 12px; }
+.deal { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 14px 16px; border-radius: 18px; background: #ffffff0a; border: 1px solid #ffffff14; }
+.hot-zone .deal h4 { margin: 0; color: var(--ink); font-size: 1.05rem; }
+.deal-what { display: grid; gap: 6px; }
+.deal-price { display: grid; gap: 3px; justify-items: end; text-align: end; }
+.deal-price strong { font: 750 1.3rem/1.2 var(--text); font-variant-numeric: tabular-nums; }
+.deal-price small { color: var(--ink-3); max-width: 26ch; }
+.next-sets { display: grid; gap: 16px; }
+.next-art { display: block; padding: 12px 40px 0; background: var(--raised); }
+.next-dates { display: grid; gap: 6px; }
+.next-dates li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.home-stores { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 12px; }
+.home-store { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; align-items: center; align-content: start; padding: 14px 16px; }
+.home-store > p { grid-column: 1 / -1; }
+.home-store-id { display: flex; gap: 12px; align-items: center; color: inherit; text-decoration: none; min-width: 0; }
+.home-store-id > span:last-child { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.home-news { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.home-news li { display: grid; align-content: start; gap: 8px; padding: 16px 18px; }
+.home-news h3 { font: 600 1.02rem/1.45 var(--text); }
+@media (max-width: 560px) {
+  .deal { grid-template-columns: minmax(0, 1fr) auto; }
+  .deal-art { display: none; }
+  .deal-price small { max-width: 17ch; }
+  .market-moves li { grid-template-columns: auto minmax(0, 1fr); }
+  .market-moves .row-price { grid-column: 2; }
+}
+@media (max-width: 860px) { .price-table.market-table td:last-child { grid-column: auto; } }

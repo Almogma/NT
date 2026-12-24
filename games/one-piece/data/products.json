@@ -1,5 +1,69 @@
 [
   {
+    "id": "op-21-en",
+    "code": "OP-21",
+    "language": "en",
+    "kind": "booster_pack",
+    "name": "Booster Pack OP-21",
+    "name_ja": null,
+    "release_date": null,
+    "msrp": null,
+    "status": "corroborated",
+    "official_url": null,
+    "contents": [],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://oupi.eu/en/booster-box-one-piece/8500-op-21-sealed-booster-box-english-one-piece-card-game.html",
+            "checked_at": "2026-12-24T10:27:00Z",
+            "kind": "retailer_page"
+          }
+        ]
+      },
+      {
+        "kind": "booster_case",
+        "contains": "booster_box",
+        "quantity": 12,
+        "status": "corroborated",
+        "sources": [
+          {
+            "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+            "checked_at": "2026-12-24T10:22:00Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://www.theonepiecevault.com/products/op-21-sealed-case-12-booster-boxes-english-pre-order",
+            "checked_at": "2026-12-24T02:33:00Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": "Bandai has not listed this product yet. What is shown comes from shops.",
+    "sources": [
+      {
+        "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+        "checked_at": "2026-12-24T10:22:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "url": "https://www.theonepiecevault.com/products/op-21-sealed-case-12-booster-boxes-english-pre-order",
+        "checked_at": "2026-12-24T02:33:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-english-pre-order",
+        "checked_at": "2026-12-24T10:22:00Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
     "id": "eb-06-en",
     "code": "EB-06",
     "language": "en",
@@ -1887,7 +1951,21 @@
         }
       }
     ],
-    "units": [],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://aquitaz.se/en/products/one-piece-the-azure-seas-seven-op-14-booster-display-24-pack-eng",
+            "checked_at": "2026-12-24T10:22:00Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
     "note": null,
     "sources": [
       {

@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import type { AxeResults } from "axe-core";
-import { expect, PAGES, test } from "./site";
+import { expect, PAGES, remember, test } from "./site";
 
 const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const [first] = JSON.parse(readFileSync(new URL("../../games/one-piece/data/products.json", import.meta.url), "utf8")) as { id: string }[];
@@ -80,4 +80,13 @@ test("both games work offline from the one site", async ({ page, context }) => {
     await page.goto(path);
     await expect(page.locator("#main h1")).toHaveCount(1);
   }
+});
+
+test("One Piece has the same dashboard with its own sets", async ({ page }) => {
+  await remember(page, { language: "he" });
+  await page.goto("one-piece/#/command");
+  await expect(page.locator(".next-set").first()).toBeVisible();
+  await expect(page.locator(".next-sets")).not.toContainText("NT-01");
+  await expect(page.locator(".market-table").first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });

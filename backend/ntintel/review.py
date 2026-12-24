@@ -4,7 +4,7 @@ import time
 from datetime import UTC, date, datetime, timedelta
 from urllib.parse import quote
 
-from ntintel import alerts, daily, evidence, freshness, history, shipnews, trust
+from ntintel import alerts, daily, evidence, freshness, history, market, shipnews, trust
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
 from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, Pass, Told, _hebrew
@@ -151,6 +151,10 @@ class Review:
         ranked = self._rank(earlier)
         followed = self._compare(earlier, ranked)
         self._keep_evidence(ranked)
+        self._take_back_prices(ranked)
+        self.files.market = market.build(
+            ranked, self.files.evidence.records, self.data, self.state.rates, self.now
+        )
         self._follow_trust()
         self.files.opportunities = ranked
         ranking = time.monotonic() - started
@@ -229,6 +233,33 @@ class Review:
         self.files.evidence.update(
             found, self.files.runs, self.run_id, self.now, evidence.barred_hosts(self.data)
         )
+
+    def _take_back_prices(self, ranked: Opportunities) -> None:
+        """Until 24 December 2026 a person's reading followed by the program's counted as a price
+        change. The two readings stay in the history, but not as a rise or a fall."""
+        assert self.files.evidence
+        items = history.opportunities(ranked)
+        for change in self.files.changes.items:
+            record = self.files.evidence.records.get(("opportunity", change.ref))
+            if not change.price or not record or change.record != "opportunity":
+                continue
+            prices = record.facts.get("price", [])
+            read = next((i for i, r in enumerate(prices) if r.first_at == change.at), None)
+            if read is None or len({r.method for r in prices[read : read + 2]}) < 2:
+                continue
+            change.price, change.importance = None, "low"
+            self.live.feed = [
+                i
+                for i in self.live.feed
+                if not (
+                    i.kind in ("price_down", "price_up")
+                    and i.found_at == change.at
+                    and f"offer:{i.supplier}/{i.product}/{i.unit}" == change.ref
+                )
+            ]
+            item = items.get(change.ref)
+            if item and item.prices.previous and item.prices.previous.at == change.at:
+                item.prices.previous, item.prices.lowest_minor = None, item.price_minor
 
     def _log(self, changes: list[history.Change]) -> None:
         log = self.files.changes
