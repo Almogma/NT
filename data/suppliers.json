@@ -15684,6 +15684,14 @@
         "text": "Address: 86 Grigoriou Lambraki, Tavros.",
         "text_he": "כתובת: 86 Grigoriou Lambraki, Tavros.",
         "quote": null
+      },
+      {
+        "url": "https://buzzer.gr/epikoinonia/",
+        "checked_at": "2026-12-24T07:17:00Z",
+        "kind": "retailer_page",
+        "text": "Lists two shops in Tavros, open Monday to Saturday.",
+        "text_he": "מציגה שתי חנויות ב-Tavros, פתוחות משני עד שבת.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -15789,6 +15797,24 @@
         "text_he": "אפשר להחזיר מוצר סגור תוך 14 יום מהמסירה.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://buzzer.gr/oroi-chrisis/",
+        "checked_at": "2026-12-24T07:17:00Z",
+        "kind": "supplier_document",
+        "text": "If a paid item runs out, the store refunds it or offers another item in stock.",
+        "text_he": "אם פריט ששולם אזל, החנות מחזירה את הכסף או מציעה פריט אחר מהמלאי.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://buzzer.gr/epikoinonia/",
+        "checked_at": "2026-12-24T07:17:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders need an account.",
+        "text_he": "הזמנה מוקדמת דורשת חשבון.",
+        "quote": "Οι προπαραγγελίες ολοκληρώνονται μόνο με λογαριασμό",
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-23T23:25:00Z",

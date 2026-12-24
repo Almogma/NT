@@ -210,6 +210,26 @@
   "deposit": null
  },
  {
+  "supplier": "buzzer-gr",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://buzzer.gr/oroi-chrisis/",
+    "checked_at": "2026-12-24T07:17:00Z",
+    "kind": "supplier_document",
+    "text": "If a paid item runs out, the store refunds it or offers another item in stock.",
+    "text_he": "אם פריט ששולם אזל, החנות מחזירה את הכסף או מציעה פריט אחר מהמלאי.",
+    "quote": null
+   }
+  },
+  "cancellation": null,
+  "deposit": null
+ },
+ {
   "supplier": "decks-y-mazos",
   "products": null,
   "basis": {
