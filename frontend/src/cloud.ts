@@ -1,4 +1,5 @@
 import { game } from "./game";
+import { inOwnersWords } from "./words";
 import type { OfficialReading } from "./msrp";
 import type { Claim, Language, OfferState, Shipping, ShippingStatus, Verification } from "./data";
 
@@ -155,7 +156,7 @@ export async function fetchLive(url = LIVE_URL): Promise<Live | null> {
   const response = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(10_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Live data answered ${response.status}`);
-  const live = (await response.json()) as Live;
+  const live = JSON.parse(inOwnersWords(await response.text())) as Live;
   if (live.version !== 1) throw new Error("Live data has a newer format than this page");
   live.msrp ??= []; // Absent from files published before official prices were followed.
   live.shipping ??= []; // And from those before shipping was read every day.

@@ -1,4 +1,5 @@
 import { game } from "./game";
+import { inOwnersWords } from "./words";
 import type { Confidence, Finding } from "./identity";
 import type { Allocation, AllocationReasonId } from "./allocation";
 import type { Language, OfferState, ShippingStatus, Verification } from "./data";
@@ -577,16 +578,13 @@ export const AGENT_DATA_URL = game.live === null ? null : LIVE_DATA + game.live;
 /** What they publish about the stores themselves, which is the same for every game. */
 export const STORES_DATA_URL = LIVE_DATA;
 
-const OWNERS_WORDS = [["קרטונים", "קייסים"], ["קרטון", "קייס"], ["קופסאות", "בוקסים"], ["קופסת", "בוקס"], ["קופסה", "בוקס"]] as const;
-
 /** The latest published file, or null when there is none yet. Throws when it cannot be read. */
 export async function fetchFile<T extends { version: 1 }>(name: string, base: string | null): Promise<T | null> {
   if (base === null) return null;
   const response = await fetch(base + name, { cache: "no-cache", signal: AbortSignal.timeout(10_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`${name} answered ${response.status}`);
-  // The history was written before the owner chose the Hebrew words for a case and a box.
-  const file = JSON.parse(OWNERS_WORDS.reduce((text, [was, word]) => text.replaceAll(was, word), await response.text())) as T;
+  const file = JSON.parse(inOwnersWords(await response.text())) as T;
   if (file.version !== 1) throw new Error(`${name} has a newer format than this page`);
   return file;
 }
