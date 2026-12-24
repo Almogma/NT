@@ -2478,5 +2478,581 @@
     "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-18-blister",
+    "name": "PlayShop, OP-18 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-blister-la-domination-de-dieu-op-18",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-18-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-18-blister-case",
+    "name": "PlayShop, OP-18 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-la-domination-de-dieu-op-18",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-18-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-17-blister",
+    "name": "PlayShop, OP-17 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/blister-les-guerriers-les-plus-puissants-op-17",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-17-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-17-blister-case",
+    "name": "PlayShop, OP-17 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/case-blister-les-guerriers-les-plus-puissants-op-17",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-17-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-eb-05-blister",
+    "name": "PlayShop, EB-05 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-blister-heroines-edition-vol-2-eb-05",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "eb-05-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-eb-05-blister-case",
+    "name": "PlayShop, EB-05 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-heroines-edition-vol-2-eb-05",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "eb-05-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-16-blister",
+    "name": "PlayShop, OP-16 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-blister-l-heure-de-la-bataille-decisive-op-16",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-16-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-16-blister-case",
+    "name": "PlayShop, OP-16 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-l-heure-de-la-bataille-decisive-op-16",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-16-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-15-blister",
+    "name": "PlayShop, OP-15 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-15-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-15-blister-case",
+    "name": "PlayShop, OP-15 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-15-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-prb-02-blister",
+    "name": "PlayShop, PRB-02 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-blister-premium-booster-the-best-vol-2-prb-02",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "prb-02-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-prb-02-blister-case",
+    "name": "PlayShop, PRB-02 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-premium-booster-the-best-vol-2-prb-02",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "prb-02-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-14-blister-case",
+    "name": "PlayShop, OP-14 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-sept-de-la-mer-d-azur-op14-eb04",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-14-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-13-blister-case",
+    "name": "PlayShop, OP-13 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-successeurs-op-13",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-13-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-12-blister-case",
+    "name": "PlayShop, OP-12 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-l-heritage-du-maitre-op-12",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-12-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-op-15-blister",
+    "name": "LorenZone, OP-15 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "op-15-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-op-15-blister-case",
+    "name": "LorenZone, OP-15 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/case-blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "op-15-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-eb-05-blister",
+    "name": "LorenZone, EB-05 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/blister-one-piece-heroines-edition-vol-2-eb-05",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "eb-05-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-op-16-blister-case",
+    "name": "LorenZone, OP-16 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/case-blister-lheure-de-la-bataille-decisive-op16",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "op-16-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-figurines-goodies-op-18-blister-case",
+    "name": "Figurines-Goodies, OP-18 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.figurines-goodies.com/12413-case-de-24-blisters-one-piece-op-18-la-domination-de-dieu-carte-vf.html",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "figurines-goodies",
+      "product": "op-18-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://www.figurines-goodies.com/content/3-conditions-utilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-figurines-goodies-op-14-blister-case",
+    "name": "Figurines-Goodies, OP-14 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.figurines-goodies.com/11203-carton-de-24-boosters-sous-blisters-one-piece-op-14-les-sept-de-la-mer-d-azur-carte-vf.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "figurines-goodies",
+      "product": "op-14-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://www.figurines-goodies.com/content/3-conditions-utilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-figurines-goodies-op-13-blister-case",
+    "name": "Figurines-Goodies, OP-13 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.figurines-goodies.com/10971-carton-de-24-boosters-sous-blisters-one-piece-op-13-successeurs-carte-vf.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "figurines-goodies",
+      "product": "op-13-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://www.figurines-goodies.com/content/3-conditions-utilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-figurines-goodies-op-12-blister-case",
+    "name": "Figurines-Goodies, OP-12 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.figurines-goodies.com/10508-carton-de-24-boosters-sous-blisters-one-piece-op-12-l-heritage-du-maitre-carte-vf.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "figurines-goodies",
+      "product": "op-12-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://www.figurines-goodies.com/content/3-conditions-utilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-figurines-goodies-prb-02-blister",
+    "name": "Figurines-Goodies, PRB-02 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.figurines-goodies.com/10749-boosters-blisters-one-piece-the-best-2-prb-02-carte-vf.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "figurines-goodies",
+      "product": "prb-02-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://www.figurines-goodies.com/content/3-conditions-utilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasy-sphere-op-18-blister",
+    "name": "Fantasy Sphere, OP-18 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://en.fantasysphere.net/product/booster-blister-op18-one-piece-cg-op-18-fr-10045253",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasy-sphere",
+      "product": "op-18-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasy-sphere-op-17-blister",
+    "name": "Fantasy Sphere, OP-17 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://en.fantasysphere.net/product/booster-blister-op17-one-piece-cg-op-17-fr-10042442",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasy-sphere",
+      "product": "op-17-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasy-sphere-op-17-blister-case",
+    "name": "Fantasy Sphere, OP-17 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://en.fantasysphere.net/product/carton-de-24-boosters-blister-op17-one-piece-cg-op-17-fr-10042443",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasy-sphere",
+      "product": "op-17-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasy-sphere-op-16-blister",
+    "name": "Fantasy Sphere, OP-16 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://en.fantasysphere.net/product/booster-blister-op16-one-piece-cg-op-16-fr-10040808",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasy-sphere",
+      "product": "op-16-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasy-sphere-op-16-blister-case",
+    "name": "Fantasy Sphere, OP-16 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.fantasysphere.net/product/carton-de-24-boosters-blister-op16-one-piece-cg-op-16-fr-10040809",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasy-sphere",
+      "product": "op-16-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-ilan-tcg-belgium-op-17-blister-case",
+    "name": "Ilan TCG Belgium, OP-17 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "ilan-tcg-belgium",
+      "product": "op-17-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://ilantcgbelgium.com/conditions-generales",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-smartoys-op-18-blister",
+    "name": "Smartoys, OP-18 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.smartoys.be/catalog/trading-cards-one-piece-card-game-one-piece-card-game-pack-booster-sous-blister-domination-dieu-booster-aleatoire-p-4582770067439.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "smartoys",
+      "product": "op-18-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://www.smartoys.be/catalog/conditions-generales-n-2082.html",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-smartoys-op-16-blister",
+    "name": "Smartoys, OP-16 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.smartoys.be/catalog/trading-cards-one-piece-card-game-one-piece-card-game-pack-booster-sous-blister-lheure-bataille-booster-aleatoire-p-4582770058703.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "smartoys",
+      "product": "op-16-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://www.smartoys.be/catalog/conditions-generales-n-2082.html",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": false
   }
 ]

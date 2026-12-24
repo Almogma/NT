@@ -245,7 +245,7 @@ export function unitOf(product: string, unit: string): string | null {
   const known = p.units.map((u) => u.kind);
   if (unit === "case") return p.kind === "booster_pack" ? "booster_case" : (known.find((k) => k.endsWith("_case")) ?? null);
   if (unit === "box") return p.kind === "booster_pack" ? "booster_box" : (known.find((k) => k.endsWith("display")) ?? null);
-  return unit === "deck" ? (p.kind === "starter_deck" ? p.kind : null) : unit === "pack" ? (/pack/.test(p.kind) ? p.kind : null) : null;
+  return unit === "deck" ? (p.kind === "starter_deck" ? p.kind : null) : unit === "pack" ? (/pack|blister/.test(p.kind) ? p.kind : null) : null;
 }
 export type Problem = "supplier" | "product" | "unit" | "price" | "currency";
 /** What still has to be filled in before a line can become an order. */

@@ -7,7 +7,7 @@ import { HOT_TIERS } from "../agent";
 import { changes } from "../activity";
 import { changeRow } from "../cards";
 import { CHANNELS, ITEM_KINDS, SECRETS_URL, WORKFLOW_URL, type ChannelName, type ItemKind } from "../cloud";
-import { offers, products, suppliers, type Language } from "../data";
+import { EDITIONS, offers, products, suppliers, type Language } from "../data";
 import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, list, pick, t, term, tn } from "../i18n";
@@ -130,7 +130,7 @@ function editRule(rule: Rule, index: number | null): void {
     ${group(t("alerts.rule.tiers"), "tiers", HOT_TIERS.map((x): [string, string] => [x, t(`opp.tier.${x}`)]), rule.tiers ?? [])}
     ${group(t("watch.products"), "products", products.map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`]), rule.products)}
     ${group(t("alerts.rule.units"), "units", [...new Set(offers.map((o) => o.unit))].map((u): [string, string] => [u, kindName(u)]), rule.units)}
-    ${group(t("filter.language"), "languages", [["en", t("lang.en")], ["ja", t("lang.ja")]], rule.languages)}
+    ${group(t("filter.language"), "languages", EDITIONS.map((l): [string, string] => [l, languageName(l)]), rule.languages)}
     ${group(t("watch.countries"), "countries", countries.map((c): [string, string] => [c, countryName(c)]), rule.countries)}
     ${group(t("watch.suppliers"), "suppliers", suppliers.map((s): [string, string] => [s.id, s.name]), rule.suppliers)}
     ${group(t("alerts.rule.channels"), "channels", CHANNELS.map((c): [string, string] => [c, t(`alerts.channel.${c}`)]), rule.channels)}
@@ -216,7 +216,7 @@ export const alertsView: View = {
       editRule(newRule({
         name: params.get("name") ?? products.find((p) => p.id === product)?.name ?? suppliers.find((s) => s.id === supplier)?.name ?? "",
         products: product ? [product] : [], suppliers: supplier ? [supplier] : [],
-        countries: one("country"), units: one("unit"), languages: one("language").filter((l): l is Language => l === "en" || l === "ja"),
+        countries: one("country"), units: one("unit"), languages: one("language").filter((l): l is Language => EDITIONS.some((e) => e === l)),
         kinds: (params.get("kinds") ?? "").split(",").filter((k): k is ItemKind => (ITEM_KINDS as readonly string[]).includes(k)),
         max_premium: params.has("premium") ? Number(params.get("premium")) : null, max_price: max > 0 ? { amount: max, currency: displayCurrency() } : null,
         wholesale: params.has("wholesale"),

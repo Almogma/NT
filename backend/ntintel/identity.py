@@ -35,10 +35,12 @@ CHAINS = {
     "booster_pack": ("booster_pack", "booster_box", "booster_case"),
     "starter_deck": ("starter_deck", "starter_display", "starter_case"),
     "double_pack": ("double_pack", "display", "double_case"),
+    # A blister has no display of its own: whatever holds many of them is the case.
+    "blister": ("blister", "blister_case", "blister_case"),
 }
 LEVELS = ("single", "box", "case")
 # Kinds whose name says more than a code beside it: a double pack is often listed with NT-01.
-OWN_NAME = ("double_pack", "starter_set", "premium", "accessory")
+OWN_NAME = ("double_pack", "blister", "starter_set", "premium", "accessory")
 # With one of these, the price may belong to something else and is not compared.
 UNSAFE = {
     "unit_mixed",
@@ -244,7 +246,7 @@ def _by_name(data: Dataset, rules: dict, text: _Text, code: str | None, held, re
     named = text.find(rules["game"]) is not None
     spelled = _pattern(rules["codes"]).finditer(_plain(code)) if code else text.all(rules["codes"])
     codes = [*dict.fromkeys(f"{m[1]}-{m[2]}".upper() for m in spelled)]
-    catalogue = {p.code: p for p in data.products if p.code}
+    catalogue = {p.code: p for p in data.products if p.code and p.kind != "blister"}
     # A code in the title settles it, whatever the address says about another product.
     places = text.places[:1] if _pattern(rules["codes"]).search(text.places[0]) else text.places
     kind = next(
@@ -266,7 +268,9 @@ def _by_name(data: Dataset, rules: dict, text: _Text, code: str | None, held, re
         warnings.append(Finding("several_products", ", ".join(ours)))
         return None
     if ours:
-        product = catalogue[ours[0]]
+        # One set has its packs in boxes and its blisters under the same code.
+        same = (p for p in data.products if p.code == ours[0] and p.kind == kind)
+        product = next(same, catalogue[ours[0]])
         if kind in (None, product.kind):
             reasons.append(Finding("code", ours[0]))
             return _base(product), True
@@ -334,7 +338,10 @@ def _edition(
         warnings.append(Finding("language_both"))
         return editions.get("en") or next(iter(editions.values()))
     if len(editions) == 1:
-        return next(iter(editions.values()))
+        (only,) = editions.values()
+        if only.language not in ("en", "ja"):
+            warnings.append(Finding("language_unstated"))
+        return only
     if _pattern(rules["kana"]).search(text.places[0]):
         reasons.append(Finding("language", "ja"))
         return editions["ja"]
@@ -395,7 +402,7 @@ def _stated_package(
         return None
 
     single, box, case = chain
-    counts, booster = rules["counts"], kind == "booster_pack"
+    counts, booster = rules["counts"], kind in ("booster_pack", "blister")
     inside = text.number(counts["booster_pack" if booster else "starter_deck"])
     if not booster:
         inside = inside if inside and inside > 1 else text.number(counts["in_display"])
@@ -412,7 +419,7 @@ def _stated_package(
         None,
     )
     if level == "case":
-        _compare_size(size.get(case), boxes, warnings)
+        _compare_size(size.get(case), inside if case == box else boxes, warnings)
         return case
     if level == "box":
         if not booster and not inside and not text.find(r"display"):
@@ -428,7 +435,7 @@ def _stated_package(
         warnings.append(Finding("several_units", str(inside)))
         return single
     # "Naruto ST-01" alone, or with a barcode, says nothing about one deck or a whole display.
-    named = not booster and text.find(dict(rules["kinds"])[kind])
+    named = kind != "booster_pack" and text.find(dict(rules["kinds"])[kind])
     return single if level or named else None
 
 

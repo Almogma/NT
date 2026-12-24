@@ -59,7 +59,7 @@
     "main_product": null,
     "launch": null,
     "milestone": null,
-    "official_sites": ["en.onepiece-cardgame.com", "www.onepiece-cardgame.com", "asia-en.onepiece-cardgame.com"],
+    "official_sites": ["en.onepiece-cardgame.com", "www.onepiece-cardgame.com", "asia-en.onepiece-cardgame.com", "fr.onepiece-cardgame.com"],
     "codes": ["OP", "ST", "SD", "DP", "EB", "PEB", "PRB"],
     "shop_word": "one-piece",
     "look": {
@@ -75,7 +75,7 @@
       "by_kind": {},
       "inside": {}
     },
-    "logo": null,
+    "logo": {"src": "./logo.png", "width": 256, "height": 256},
     "cover": null,
     "ebay_queries": ["one piece card game booster box", "one piece card game OP-19", "one piece card game case sealed"]
   },

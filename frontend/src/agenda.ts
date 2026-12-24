@@ -1,5 +1,5 @@
 /** Every dated thing in one list: announced dates, closing offers and the user's own reminders. */
-import { events, type Verification } from "./data";
+import { events, type Verification, type Language } from "./data";
 import { pick, t, tr } from "./i18n";
 import { deals } from "./mine";
 import { allPosts } from "./finds";
@@ -13,7 +13,7 @@ export interface Dated {
   end: string | null;
   kind: DateKind;
   /** The product's language. Null for a reminder. */
-  language: "en" | "ja" | null;
+  language: Language | null;
   status: Verification | null;
   /** Who set the date, which matters more than how many repeat it. */
   origin: "official" | "retailer" | "personal";

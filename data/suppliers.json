@@ -19316,5 +19316,381 @@
     ],
     "discovered_at": "2026-12-24T06:33:00Z",
     "verified_at": "2026-12-24T06:33:00Z"
+  },
+  {
+    "id": "playshop",
+    "name": "PlayShop",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://playshop.fr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://playshop.fr/collections/one-piece-blister",
+        "checked_at": "2026-12-24T11:13:00Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed blisters of the French One Piece Card Game.",
+        "text_he": "מוכרת בליסטרים סגורים של One Piece Card Game במהדורה הצרפתית.",
+        "quote": null
+      },
+      {
+        "url": "https://playshop.fr/policies/terms-of-sale",
+        "checked_at": "2026-12-24T11:13:00Z",
+        "kind": "retailer_page",
+        "text": "The terms name PlayShop, Paris register 107 429 656, at 47 rue Vivienne, 75002 Paris, with a share capital of 500 euros.",
+        "text_he": "התנאים מציינים את PlayShop, מרשם פריז 107 429 656, בכתובת 47 rue Vivienne, 75002 Paris, עם הון של 500 אירו.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Paris",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://playshop.fr/collections/one-piece-blister"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://playshop.fr/policies/shipping-policy",
+          "checked_at": "2026-10-25T00:52:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page names France, Andorra, Monaco, the EU, Switzerland and French overseas territories. Israel is not named.",
+          "text_he": "עמוד המשלוחים מונה את צרפת, אנדורה, מונקו, האיחוד האירופי, שווייץ והטריטוריות הצרפתיות. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T11:13:00Z",
+    "verified_at": "2026-12-24T11:13:00Z"
+  },
+  {
+    "id": "figurines-goodies",
+    "name": "Figurines-Goodies",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.figurines-goodies.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.figurines-goodies.com/12413-case-de-24-blisters-one-piece-op-18-la-domination-de-dieu-carte-vf.html",
+        "checked_at": "2026-12-24T11:13:00Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed blisters of the French One Piece Card Game.",
+        "text_he": "מוכרת בליסטרים סגורים של One Piece Card Game במהדורה הצרפתית.",
+        "quote": null
+      },
+      {
+        "url": "https://www.figurines-goodies.com/content/3-conditions-utilisation",
+        "checked_at": "2026-12-24T11:13:00Z",
+        "kind": "retailer_page",
+        "text": "The terms name Figurines-Goodies, Lyon register 517 839 346, at 62 rue du Lac, 69003 Lyon.",
+        "text_he": "התנאים מציינים את Figurines-Goodies, מרשם ליון 517 839 346, בכתובת 62 rue du Lac, 69003 Lyon.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Lyon",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.figurines-goodies.com/12413-case-de-24-blisters-one-piece-op-18-la-domination-de-dieu-carte-vf.html"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T11:13:00Z",
+    "verified_at": "2026-12-24T11:13:00Z"
+  },
+  {
+    "id": "fantasy-sphere",
+    "name": "Fantasy Sphere",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.fantasysphere.net/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://en.fantasysphere.net/product/booster-blister-op18-one-piece-cg-op-18-fr-10045253",
+        "checked_at": "2026-12-24T11:13:00Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed blisters of the French One Piece Card Game.",
+        "text_he": "מוכרת בליסטרים סגורים של One Piece Card Game במהדורה הצרפתית.",
+        "quote": null
+      },
+      {
+        "url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+        "checked_at": "2026-12-24T11:13:00Z",
+        "kind": "retailer_page",
+        "text": "The terms name RTFC - Fantasy Sphere, Toulouse register B 901 518 647, at 55 avenue de Gleyze Vieille, 31520 Ramonville Saint Agne. Online sales are paused, apart from pre-orders.",
+        "text_he": "התנאים מציינים את RTFC - Fantasy Sphere, מרשם טולוז B 901 518 647, בכתובת 55 avenue de Gleyze Vieille, 31520 Ramonville Saint Agne. המכירה באתר מושהית, חוץ מהזמנות מוקדמות.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Ramonville-Saint-Agne",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://en.fantasysphere.net/jeux-de-cartes-a-collectionner/one-piece-tcg/one-piece-cg-tcg-boite-de-boosters-francais/"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+          "checked_at": "2026-12-24T11:13:00Z",
+          "kind": "retailer_page",
+          "text": "The terms sell only to buyers who live in France, Europe or French overseas territories. Israel is not named.",
+          "text_he": "לפי התנאים המכירה רק לקונים שגרים בצרפת, באירופה או בטריטוריות הצרפתיות. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T11:13:00Z",
+    "verified_at": "2026-12-24T11:13:00Z"
+  },
+  {
+    "id": "ilan-tcg-belgium",
+    "name": "Ilan TCG Belgium",
+    "country": "BE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://ilantcgbelgium.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/",
+        "checked_at": "2026-12-24T11:13:00Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed blisters of the French One Piece Card Game.",
+        "text_he": "מוכרת בליסטרים סגורים של One Piece Card Game במהדורה הצרפתית.",
+        "quote": null
+      },
+      {
+        "url": "https://ilantcgbelgium.com/conditions-generales",
+        "checked_at": "2026-12-24T11:13:00Z",
+        "kind": "retailer_page",
+        "text": "The terms name a one-person business trading as Ilan TCG Belgium, number 0792.206.423, at Rue de Fragnée 67/77, 4000 Liège.",
+        "text_he": "התנאים מציינים עסק של אדם אחד בשם המסחרי Ilan TCG Belgium, מספר 0792.206.423, בכתובת Rue de Fragnée 67/77, 4000 Liège.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Liège",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T11:13:00Z",
+    "verified_at": "2026-12-24T11:13:00Z"
+  },
+  {
+    "id": "smartoys",
+    "name": "Smartoys",
+    "country": "BE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.smartoys.be/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.smartoys.be/catalog/trading-cards-one-piece-card-game-one-piece-card-game-pack-booster-sous-blister-domination-dieu-booster-aleatoire-p-4582770067439.html",
+        "checked_at": "2026-12-24T11:13:00Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed blisters of the French One Piece Card Game.",
+        "text_he": "מוכרת בליסטרים סגורים של One Piece Card Game במהדורה הצרפתית.",
+        "quote": null
+      },
+      {
+        "url": "https://www.smartoys.be/catalog/conditions-generales-n-2082.html",
+        "checked_at": "2026-12-24T11:13:00Z",
+        "kind": "retailer_page",
+        "text": "The terms name Smartoys SA and 16 shops in Belgium, among them Brussels, Liège and Namur.",
+        "text_he": "התנאים מציינים את Smartoys SA ו-16 סניפים בבלגיה, בהם בריסל, לייז' ונאמור.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": null,
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.smartoys.be/catalog/category.php?cPath=1624"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T11:13:00Z",
+    "verified_at": "2026-12-24T11:13:00Z"
+  },
+  {
+    "id": "fnac",
+    "name": "Fnac",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.fnac.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.fnac.com/Cartes-a-collectionner-One-Piece-OP18-Booster-Blister/a23540948/w-4",
+        "checked_at": "2026-12-21T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed blisters of the French One Piece Card Game.",
+        "text_he": "מוכרת בליסטרים סגורים של One Piece Card Game במהדורה הצרפתית.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": null,
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.fnac.com/n564773/Jeux-de-recre-cartes-a-collectionner/Cartes-a-collectionner-One-Piece"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T11:13:00Z",
+    "verified_at": "2026-12-24T11:13:00Z"
   }
 ]

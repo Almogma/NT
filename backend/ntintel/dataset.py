@@ -30,7 +30,7 @@ EvidenceKind = Literal[
     "official_statement", "supplier_document", "retailer_page", "third_party_report"
 ]
 Verification = Literal["unverified", "corroborated", "verified"]
-Language = Literal["en", "ja"]
+Language = Literal["en", "ja", "fr"]
 Currency = Annotated[str, Field(pattern=r"^[A-Z]{3}$")]
 Country = Annotated[str, Field(pattern=r"^[A-Z]{2}$")]
 
@@ -437,7 +437,7 @@ class Event(Model):
     start: date
     end: date | None
     kind: Literal["release", "sale", "deadline", "event"]
-    language: Language
+    language: Literal["en", "ja"]
     status: Verification
     note: str | None
     source: Source

@@ -12,7 +12,7 @@ import { game } from "./game";
 import { blocked } from "./store";
 
 export type Verification = "unverified" | "corroborated" | "verified";
-export type Language = "en" | "ja";
+export type Language = "en" | "ja" | "fr";
 
 export interface Source {
   url: string;
@@ -265,7 +265,7 @@ export interface CalendarEvent {
   start: string;
   end: string | null;
   kind: "release" | "sale" | "deadline" | "event";
-  language: Language;
+  language: "en" | "ja";
   status: Verification;
   note: string | null;
   source: Source;
@@ -345,6 +345,8 @@ export function nextSet(all: Product[], now = new Date().toISOString().slice(0, 
   return (sets.find((p) => p.language === "en" && p.release_date! >= now) ?? sets.findLast((p) => p.language === "en") ?? all[0]!).id;
 }
 export const mainProduct: string = game.main_product ?? nextSet(products);
+/** The editions that forms and filters offer: English and Japanese, and any other that the game's products have. */
+export const EDITIONS: Language[] = (["en", "ja", "fr"] as const).filter((l) => l === "en" || l === "ja" || products.some((p) => p.language === l));
 /** Every store except those the user blocked. A blocked one still has its own page. */
 export const shownSuppliers = suppliers.filter((s) => !blocked.has(s.id));
 export const supplierById = new Map(suppliers.map((s) => [s.id, s]));

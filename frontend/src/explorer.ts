@@ -4,7 +4,7 @@ import { landedUnit } from "./assumptions";
 import { priceMove } from "./cards";
 import { collections } from "./collections";
 import { credibilityOf, recordOf, RULES, type Assessment } from "./credibility";
-import { offers, productById, suppliers, type Supplier } from "./data";
+import { EDITIONS, offers, productById, suppliers, type Supplier } from "./data";
 import { accepts, destinationsOf, type Place, type PlaceAnswer } from "./destinations";
 import { passesChecked } from "./freshness";
 import type { Part } from "./landed";
@@ -189,7 +189,7 @@ export function answers(params: URLSearchParams): Map<string, string[]> {
 const LANGUAGES = ["en", "he", "ja"].map((l) => new Intl.DisplayNames([l], { type: "region" }));
 const both = (key: string): string => ((messages as unknown as Record<string, readonly string[]>)[key] ?? []).join(" ");
 const PLACE_WORDS: Record<string, string> = { israel: "israel ישראל イスラエル", usa: "usa united states america ארהב ארצות הברית アメリカ", shipmycards: "shipmycards" };
-const EDITION_WORDS: Record<string, string> = { en: "english אנגלית 英語", ja: "japanese יפנית 日本語" };
+const EDITION_WORDS: Record<string, string> = { en: "english אנגלית 英語", ja: "japanese יפנית 日本語", fr: "french צרפתית フランス語" };
 const plain = (text: string): string => text.normalize("NFKC").toLowerCase().replace(/["״'׳]/g, "");
 const texts = new Map<string, string>();
 /** Everything a store can be found by, in Hebrew, English and Japanese at once. */
@@ -201,7 +201,7 @@ function haystack(f: Facts): string {
       s.name, s.city, s.region, countryWords(s.country), ...(s.country ? LANGUAGES.map((l) => l.of(s.country!)) : []), s.website && new URL(s.website).hostname,
       s.kind, kindName(s.kind), both(`kind.${s.kind}`), ...f.origins.flatMap((c) => LANGUAGES.map((l) => l.of(c))),
       ...factsOf(s).leads.flatMap((l) => [l.product.code, l.product.name, l.product.name_ja]),
-      ...["en", "ja"].filter((l) => edition(factsOf(s), l)).map((l) => EDITION_WORDS[l]),
+      ...EDITIONS.filter((l) => edition(factsOf(s), l)).map((l) => EDITION_WORDS[l]),
       ...s.claims.flatMap((c) => [c.text, c.text_he]),
     ].filter(Boolean).join(" "));
     texts.set(s.id, text);

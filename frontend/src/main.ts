@@ -56,7 +56,7 @@ function shell(): void {
         <a class="button icon-only bell" href="#/alerts?tab=history" aria-label="${t("nav.alerts")}" title="${t("nav.alerts")}">${icon("bell")}</a>
       </header>
       <main id="main"></main>
-      <footer>${t(logo ? "app.footer" : "app.footer.drawn")}</footer>
+      <footer>${t(logo ? (game.cover ? "app.footer" : "app.footer.logo") : "app.footer.drawn")}</footer>
     </div>
     <nav class="bar" aria-label="${t("nav.main")}">
       ${ON_BAR.map(pageAt).map((p) => html`<a href="#/${p.path}" data-path="${p.path}">${icon(p.icon)}<span>${t(p.short!)}</span></a>`)}

@@ -2,7 +2,8 @@
 import { accountOf } from "../accounts";
 import { credibilityBand, moveBadge, offerTitle, place } from "../cards";
 import { monogram } from "../art";
-import type { Supplier } from "../data";
+import type { Language, Supplier } from "../data";
+import { EDITIONS } from "../data";
 import { formatStamp } from "../dates";
 import { STOCKS, stockOf, type Stock } from "../stock";
 import { factsOf, type Choice, type Facts } from "../explorer";
@@ -20,8 +21,8 @@ import { followButton, outside } from "../view";
 import { destinationRows, routeBox } from "./delivery";
 import { proofBox } from "./glance";
 
-export const editionsOf = (f: Facts): ("en" | "ja")[] =>
-  (["en", "ja"] as const).filter((l) => (f.s.naruto_languages as string[]).includes(l) || f.leads.some((x) => x.product.language === l));
+export const editionsOf = (f: Facts): Language[] =>
+  EDITIONS.filter((l) => (f.s.naruto_languages as string[]).includes(l) || f.leads.some((x) => x.product.language === l));
 
 export const reviewFigure = (f: Facts): Html => f.reviews
   ? html`<span class="review-line">${stars(f.reviews.rating)}<b>${t("fact.reviews", { rating: formatNumber(f.reviews.rating) })}</b> <span class="muted">${tn("cred.reviews.count", f.reviews.count)}</span></span>`

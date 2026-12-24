@@ -796,6 +796,7 @@ class Pass:
         edition = {
             "en": Text(en="English edition", he="מהדורה אנגלית"),
             "ja": Text(en="Japanese edition", he="מהדורה יפנית"),
+            "fr": Text(en="French edition", he="מהדורה צרפתית"),
         }[product.language]
         self._add(
             f"product:{product.id}",

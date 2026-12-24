@@ -663,7 +663,7 @@ export function market<T extends SellerOffer>(offers: T[], product: Product, uni
 }
 
 /** Average premium of the English and the Japanese editions, across every product with an official price. */
-export function premiumByLanguage(offers: OfferLike[], options: Options = {}): Record<Language, { listings: number; average_percent: number | null }> {
+export function premiumByLanguage(offers: OfferLike[], options: Options = {}): Record<"en" | "ja", { listings: number; average_percent: number | null }> {
   const of = (language: Language) => {
     const found = offers
       .filter((o) => productById.get(o.product)?.language === language)
