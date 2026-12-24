@@ -13,5 +13,6 @@
   {"host": "arcanecafe.com", "reason": "Its terms bar robots and any automated system."},
   {"host": "skyfoxgames.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "teostore.it", "reason": "Its terms bar crawling and scraping."},
-  {"host": "401games.ca", "reason": "Its terms bar crawling and scraping."}
+  {"host": "401games.ca", "reason": "Its terms bar crawling and scraping."},
+  {"host": "player1.co.il", "reason": "Its terms bar collecting information with automated tools."}
 ]
