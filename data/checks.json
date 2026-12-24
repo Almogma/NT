@@ -1,5 +1,37 @@
 [
   {
+    "ref": "asmodee-nl",
+    "topic": "contact",
+    "attempted_at": "2026-12-24T10:25:57.480758Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
+    "ref": "asmodee-uk",
+    "topic": "contact",
+    "attempted_at": "2026-12-24T10:25:55.248864Z",
+    "verified_at": "2026-12-24T10:25:55.248864Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "cartinha",
+    "topic": "contact",
+    "attempted_at": "2026-12-24T10:25:59.826293Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "barred"
+  },
+  {
+    "ref": "gts",
+    "topic": "contact",
+    "attempted_at": "2026-12-24T10:25:52.678252Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "lorenzone",
     "topic": "contact",
     "attempted_at": "2026-12-24T04:30:34.941266Z",
@@ -72,6 +104,14 @@
     "reason": "barred"
   },
   {
+    "ref": "offer:gameology/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T10:24:22.511080Z",
+    "verified_at": "2026-12-24T10:24:22.511080Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:jct/pcc-00-ja/premium",
     "topic": "listing",
     "attempted_at": "2026-12-24T04:30:34.941206Z",
@@ -104,9 +144,57 @@
     "reason": null
   },
   {
+    "ref": "asmodee-nl",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T10:25:56.733488Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
+    "ref": "asmodee-uk",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T10:25:53.426043Z",
+    "verified_at": "2026-12-24T10:25:53.426043Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "cartinha",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T10:25:59.098295Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "barred"
+  },
+  {
     "ref": "gameology",
     "topic": "payments",
     "attempted_at": "2026-12-24T04:30:34.941213Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "gts",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T10:25:51.129964Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "le-coin-des-barons",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T10:25:47.917175Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "magic-island-cy",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T10:25:48.930391Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
@@ -118,6 +206,22 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "mister-helium",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T10:25:49.677524Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "tcg-pro-japan",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T10:25:50.395647Z",
+    "verified_at": "2026-12-24T10:25:50.395647Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "dp-01-en",
@@ -152,9 +256,33 @@
     "reason": "unclear"
   },
   {
+    "ref": "hobbytown-my",
+    "topic": "reviews",
+    "attempted_at": "2026-12-24T10:26:00.552971Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "israelpokecards",
+    "topic": "reviews",
+    "attempted_at": "2026-12-24T10:26:01.267422Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "kritik",
     "topic": "reviews",
     "attempted_at": "2026-12-24T04:30:34.941315Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "mister-helium",
+    "topic": "reviews",
+    "attempted_at": "2026-12-24T10:26:02.002983Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
@@ -176,12 +304,44 @@
     "reason": "unclear"
   },
   {
+    "ref": "asmodee-nl",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T10:25:56.007204Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
+    "ref": "asmodee-uk",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T10:28:37.601739Z",
+    "verified_at": "2026-12-24T10:28:37.601739Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "cartinha",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T10:25:58.358731Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "barred"
+  },
+  {
     "ref": "gameology",
     "topic": "shipping",
     "attempted_at": "2026-12-24T04:30:34.941239Z",
     "verified_at": "2026-12-24T04:30:34.941239Z",
     "failures": 0,
     "reason": null
+  },
+  {
+    "ref": "gts",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T10:25:51.922471Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "onytcg",
