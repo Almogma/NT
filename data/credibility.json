@@ -1847,15 +1847,9 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/www.hlj.com",
-    "rating": 3.1,
     "scale": 5,
-    "count": 176,
-    "recent_count": 49,
-    "one_star_percent": 48,
     "invited": true,
     "replies_percent": 38,
-    "as_of": "2026-12-23T20:32:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "packaging",
@@ -1888,6 +1882,20 @@
       "latest": "2026-10",
       "text": "A cancellation was accepted during a sale.",
       "text_he": "ביטול התקבל במהלך מבצע."
+     }
+    ],
+    "as_of": "2026-12-24T21:12:29Z",
+    "checked_at": "2026-12-24T21:12:29Z",
+    "rating": 3.2,
+    "count": 178,
+    "history": [
+     {
+      "as_of": "2026-12-23T20:32:00Z",
+      "checked_at": "2026-12-23T20:32:00Z",
+      "rating": 3.1,
+      "count": 176,
+      "recent_count": 49,
+      "one_star_percent": 48
      }
     ]
    }
@@ -5940,16 +5948,24 @@
    {
     "platform": "other",
     "url": "https://carousell.sg/u/brints.co/reviews",
-    "rating": 4.96,
     "scale": 5,
-    "count": 385,
     "themes": [],
-    "checked_at": "2026-12-24T13:20:00Z",
-    "as_of": "2026-12-24T13:20:00Z",
     "caution": {
      "en": "Reviews of its account on the Carousell marketplace, open for more than 5 years. They are not about orders on its own site.",
      "he": "ביקורות על החשבון שלה בזירת המסחר Carousell, שפתוח יותר מ-5 שנים. הן לא על הזמנות באתר שלה."
-    }
+    },
+    "as_of": "2026-12-24T21:12:29Z",
+    "checked_at": "2026-12-24T21:12:29Z",
+    "rating": 4.96,
+    "count": 386,
+    "history": [
+     {
+      "as_of": "2026-12-24T13:20:00Z",
+      "checked_at": "2026-12-24T13:20:00Z",
+      "rating": 4.96,
+      "count": 385
+     }
+    ]
    }
   ],
   "findings": [
@@ -6511,15 +6527,9 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/hikarudistribution.com",
-    "rating": 4.8,
     "scale": 5,
-    "count": 1558,
-    "recent_count": 713,
-    "one_star_percent": 1,
     "invited": true,
     "replies_percent": 100,
-    "as_of": "2026-12-23T23:32:00Z",
-    "checked_at": "2026-12-23T23:32:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -6558,7 +6568,21 @@
     "caution": {
      "en": "The store invites its customers to review, which tends to raise the rating.",
      "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
-    }
+    },
+    "as_of": "2026-12-24T21:12:29Z",
+    "checked_at": "2026-12-24T21:12:29Z",
+    "rating": 4.8,
+    "count": 1557,
+    "history": [
+     {
+      "as_of": "2026-12-23T23:32:00Z",
+      "checked_at": "2026-12-23T23:32:00Z",
+      "rating": 4.8,
+      "count": 1558,
+      "recent_count": 713,
+      "one_star_percent": 1
+     }
+    ]
    }
   ],
   "findings": [
@@ -6788,15 +6812,9 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/destocktcg.fr",
-    "rating": 4.6,
     "scale": 5,
-    "count": 257,
-    "recent_count": 157,
-    "one_star_percent": 9,
     "invited": false,
     "replies_percent": 100,
-    "as_of": "2026-12-23T23:32:00Z",
-    "checked_at": "2026-12-23T23:32:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -6806,6 +6824,20 @@
       "text_he": "עסק אחד טוען ששתי הזמנות מ-2023 לא הגיעו ולא הוחזרו כספית. החנות עונה שהיא עוד לא הייתה קיימת אז. אף צד לא אומת.",
       "latest": "2026-03",
       "cards": true
+     }
+    ],
+    "as_of": "2026-12-24T21:12:29Z",
+    "checked_at": "2026-12-24T21:12:29Z",
+    "rating": 4.6,
+    "count": 258,
+    "history": [
+     {
+      "as_of": "2026-12-23T23:32:00Z",
+      "checked_at": "2026-12-23T23:32:00Z",
+      "rating": 4.6,
+      "count": 257,
+      "recent_count": 157,
+      "one_star_percent": 9
      }
     ]
    }
