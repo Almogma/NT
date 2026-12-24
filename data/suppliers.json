@@ -5070,6 +5070,22 @@
         "text": "No delivery or payment terms appear on the One Piece page or the all-products page.",
         "text_he": "בעמוד One Piece ובעמוד כל המוצרים לא מופיעים תנאי משלוח או תשלום.",
         "quote": null
+      },
+      {
+        "url": "https://www.rotemz.co.il/category/%D7%A0%D7%90%D7%A8%D7%95%D7%98%D7%95",
+        "checked_at": "2026-12-24T11:48:14Z",
+        "kind": "retailer_page",
+        "text": "The six Naruto items it lists are Naruto Mythos, which is not Bandai's game.",
+        "text_he": "ששת מוצרי הנארוטו שהיא מציגה הם של Naruto Mythos, שהוא לא המשחק של Bandai.",
+        "quote": null
+      },
+      {
+        "url": "https://www.rotemz.co.il/category/%D7%90%D7%95%D7%95%D7%9F-%D7%A4%D7%99%D7%A1",
+        "checked_at": "2026-12-24T11:48:14Z",
+        "kind": "retailer_page",
+        "text": "The One Piece category lists only starter decks, ST-31 to ST-36, at ILS 70 to 100. No boxes.",
+        "text_he": "בקטגוריית One Piece מופיעות רק חפיסות פתיחה, ST-31 עד ST-36, ב-70 עד 100 ש\"ח. אין קופסאות.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -5094,7 +5110,7 @@
     "payments": [],
     "terms": [],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-23T19:04:20Z"
+    "verified_at": "2026-12-24T11:48:14Z"
   },
   {
     "id": "card-master",
@@ -5127,6 +5143,14 @@
         "kind": "retailer_page",
         "text": "Sells One Piece, Digimon and Dragon Ball. Describes itself as selling directly from the importer.",
         "text_he": "מוכרים One Piece, Digimon ו-Dragon Ball. מתארים את עצמם כמוכרים ישירות מהיבואן.",
+        "quote": null
+      },
+      {
+        "url": "https://www.cardmaster.co.il/c/one_piece",
+        "checked_at": "2026-12-24T11:47:47Z",
+        "kind": "retailer_page",
+        "text": "The One Piece boxes on this page, OP-06 and OP-10, are sold out. An OP-04 pack and the ST-08 deck are in stock.",
+        "text_he": "קופסאות One Piece בעמוד הזה, OP-06 ו-OP-10, אזלו. חבילת OP-04 וחפיסת ST-08 במלאי.",
         "quote": null
       }
     ],
@@ -5187,7 +5211,7 @@
     ],
     "terms": [],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-23T18:59:20Z"
+    "verified_at": "2026-12-24T11:47:47Z"
   },
   {
     "id": "bdv",
@@ -5229,6 +5253,14 @@
         "text": "The One Piece page names no delivery destination and no payment method. Sealed One Piece items are listed.",
         "text_he": "בעמוד One Piece לא מצוינים יעדי משלוח או אמצעי תשלום. מוצעים מוצרי One Piece אטומים.",
         "quote": null
+      },
+      {
+        "url": "https://www.bdvtrading.com/onepiece-sealed/",
+        "checked_at": "2026-12-24T11:48:37Z",
+        "kind": "retailer_page",
+        "text": "On the first of two pages of sealed One Piece items, every box is out of stock. Two card collections and an EB-02 pack are in stock.",
+        "text_he": "בעמוד הראשון מתוך שניים של One Piece אטום, כל הקופסאות אזלו. במלאי שני מארזי קלפים וחבילת EB-02.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -5266,7 +5298,7 @@
     "payments": [],
     "terms": [],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-23T18:59:20Z"
+    "verified_at": "2026-12-24T11:48:37Z"
   },
   {
     "id": "samurai-sword-tokyo",

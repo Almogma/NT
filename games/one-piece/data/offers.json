@@ -3122,12 +3122,12 @@
       "amount": 849.9,
       "currency": "ILS"
     },
-    "state": "unknown",
+    "state": "in_stock",
     "quantity": null,
     "max_per_customer": null,
-    "note": "The shop's list shows a price and an order button, but also a line about being out of stock.",
+    "note": null,
     "url": "https://www.jedcards.com/product/the-time-of-battle-booster-box-op16/",
-    "checked_at": "2026-12-24T11:35:08Z",
+    "checked_at": "2026-12-24T11:48:37Z",
     "status": "unverified",
     "title": "The Time of Battle Booster Box (OP16)"
   },
@@ -3181,5 +3181,19 @@
     "checked_at": "2026-12-24T11:35:32Z",
     "status": "unverified",
     "title": "One Piece TCG: OP13 JP"
+  },
+  {
+    "supplier": "jed-cards",
+    "product": "op-18-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.jedcards.com/product/the-dominance-of-god-booster-box-op18/",
+    "checked_at": "2026-12-24T11:48:37Z",
+    "status": "unverified",
+    "title": "The Dominance of God Booster Box (OP18)"
   }
 ]
