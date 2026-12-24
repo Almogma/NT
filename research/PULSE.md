@@ -54,6 +54,10 @@ move, a listing that is not worth it, a shop that was added and a doubt you wrot
 Write in Hebrew, under 80 words: what happened, what to do, the price, and one weakness. Link the shop's page. Give the
 time the page was last read, in Israel time. Say what you could not check. Never state a guess as a fact.
 
+When `channels` in `/tmp/live/live.json` shows that Telegram is `configured`, the monitoring already sent the owner every
+good price there (kind `good_price` in the feed). Don't repeat such an offer unless you know something the message
+didn't say, such as a reason not to buy.
+
 ## 4. A mail, only for something special
 
 Send a mail at once, besides the message, when **all** of these hold:

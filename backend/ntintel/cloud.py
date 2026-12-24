@@ -204,6 +204,11 @@ class Told(Model):
     lost: bool = False  # and it was told that it is hot no longer
 
 
+class GoodPrice(Model):
+    price_minor: int
+    currency: str | None
+
+
 class State(Model):
     version: Literal[1] = 1
     sources: dict[str, SourceState] = {}
@@ -213,6 +218,7 @@ class State(Model):
     facts: Facts | None = None  # as the last pass knew them; None before they were followed
     pace: dict[str, float] = {}  # by watch: how much longer or shorter than usual it waits
     told: dict[str, Told] = {}  # by opportunity: the last message about it
+    good: dict[str, GoodPrice] = {}  # by opportunity still open: the price that was told
     etags: dict[str, str] = {}  # by address, so that an unchanged page is not sent again
     rates: dict[str, float] = {}  # the last ones received, for when the service is down
     research_missed: date | None = None  # the last day its absence was reported
@@ -1167,9 +1173,9 @@ def notify(
     try:
         settings = alerts.read_settings(env)
     except alerts.AlertError as error:
-        # Alerts matter more than their settings, so fall back to the defaults.
+        # Alerts matter more than their settings, so send everything that is not minor.
         problems.append(str(error))
-        settings = alerts.Settings()
+        settings = alerts.Settings(rules=[alerts.Rule(priority=2)])
 
     rates = run.rates
     by_id = {item.id: item for item in run.live.feed}

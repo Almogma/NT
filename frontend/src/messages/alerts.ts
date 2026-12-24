@@ -8,7 +8,7 @@ export const alerts = {
   "alerts.rule.new": ["New rule", "כלל חדש"],
   "alerts.rule.edit": ["Edit {name}", "עריכת {name}"],
   "alerts.rule.name": ["Name", "שם"],
-  "alerts.rule.name.default": ["Important news", "חדשות חשובות"],
+  "alerts.rule.name.default": ["Good prices at credible stores", "מחירים טובים בחנויות אמינות"],
   "alerts.rule.kinds": ["Tell me about", "להודיע לי על"],
   "alerts.rule.kinds.all": ["Everything", "הכול"],
   "alerts.rule.none": ["Nothing chosen means no limit.", "אם לא נבחר דבר, אין הגבלה."],
