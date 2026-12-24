@@ -13,7 +13,11 @@ export default defineConfig({
   base: "./",
   publicDir: false,
   define: { __RATES__: JSON.stringify(rates), __FACTS__: JSON.stringify(new Date().toISOString().slice(0, 10)) },
-  plugins: [...(FIXED ? [fixedData] : []), { name: "page", generateBundle() { this.emitFile({ type: "asset", fileName: "index.html", source: readFileSync(here("../../account-desk/index.html"), "utf8") }); } }],
+  plugins: [...(FIXED ? [fixedData] : []), { name: "page", generateBundle(_, bundle) {
+    // The site's labels can load a flag for each country. The page shows none, so the files stay out.
+    for (const file of Object.keys(bundle)) if (/^desk-[a-z]{2}\.js$/.test(file)) delete bundle[file];
+    this.emitFile({ type: "asset", fileName: "index.html", source: readFileSync(here("../../account-desk/index.html"), "utf8") });
+  } }],
   build: {
     target: "es2022", outDir: here("../dist-desk"), emptyOutDir: true, assetsInlineLimit: 0, modulePreload: false, chunkSizeWarningLimit: 3000, cssCodeSplit: false,
     rollupOptions: { input: here("main.ts"), output: { entryFileNames: "desk.js", chunkFileNames: "desk-[name].js", assetFileNames: (a) => (a.names[0]?.endsWith(".css") ? "desk.css" : "desk-[name].js") } },
