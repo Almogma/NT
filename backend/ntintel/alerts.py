@@ -109,15 +109,22 @@ class Quiet(Model):
         return clock >= self.from_ or clock < self.to
 
 
+OFFICIAL: list[Kind] = ["official_update", "new_product", "msrp_published", "msrp_changed"]
+
+
 class Settings(Model):
     """The NOTIFY_RULES secret. Without it only what the owner asked for on 24 December 2026 is
-    sent: a good price at a credible shop, every sealed case that opens or gets cheaper at one, and
-    word when the monitoring fails."""
+    sent: a good price at a credible shop, every sealed box or case that opens or gets cheaper at
+    one, what Bandai says about products, dates, prices and orders, and word when the monitoring
+    fails."""
 
     version: Literal[1] = 1
     language: Literal["en", "he"] = "he"
     quiet: Quiet | None = None
-    rules: list[Rule] = [Rule(kinds=["opportunity", "good_price", "case_offer", "health"])]
+    rules: list[Rule] = [
+        Rule(kinds=["opportunity", "good_price", "case_offer", "box_offer", "health"]),
+        Rule(kinds=OFFICIAL, priority=1),
+    ]
 
 
 def read_settings(env: Mapping[str, str]) -> Settings:
