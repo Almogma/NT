@@ -1647,5 +1647,77 @@
     "terms_note": "Terms say nothing against automated reading. Only the answers about shipping are kept, never the text.",
     "allowed": true,
     "status_reliable": true
+  },
+  {
+    "id": "shop-a-jogar",
+    "name": "A Jogar",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "a-jogar",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://ajogar.es/en/pages/condicoes-gerais-de-venda",
+    "terms_checked_at": "2026-12-24T19:52:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-alphaspel",
+    "name": "Alphaspel",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://alphaspel.se/3153-digimon-card-game/366172-naruto-card-game-naruto-uzumaki-nt-01-booster-display-24",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "alphaspel",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://alphaspel.se/kopvillkor/",
+    "terms_checked_at": "2026-12-24T19:52:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-actionfiguremania",
+    "name": "Actionfiguremania",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://actionfiguremania.it/naruto-card-game/box-naruto-uzumaki-nt-01-eng.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "actionfiguremania-it",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://actionfiguremania.it/content/termini-e-condizioni-di-uso.html",
+    "terms_checked_at": "2026-12-24T19:52:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-onytcg",
+    "name": "OnyTCG",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-box-eng-24-buste",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "onytcg",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.onytcg.it/en/termini-e-condizioni",
+    "terms_checked_at": "2026-12-24T19:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
   }
 ]

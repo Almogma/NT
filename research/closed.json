@@ -66,6 +66,21 @@
   {"host": "opshop.it", "reason": "Its terms bar scraping that burdens the service or breaks the law, and publishing its content. Treated as closed to be safe."},
   {"host": "heavyarm-asia.com", "reason": "Its terms bar data mining and extraction."},
   {"host": "cartellgames.com.au", "reason": "Its terms bar robots and AI tools."},
+  {"host": "thekavecollectibles.com", "reason": "Its terms bar automated reading."},
   {"host": "collectorsemporium.com", "reason": "Its terms bar automated reading. The owner also left this shop out: research/excluded.json."},
-  {"host": "tcglegit.com", "reason": "Its terms bar automated reading."}
+  {"host": "popcollectibles.ca", "reason": "Its terms bar automated reading."},
+  {"host": "x-playground.com", "reason": "Its terms bar automated reading."},
+  {"host": "pushas.com", "reason": "Its terms bar automated reading."},
+  {"host": "tcglegit.com", "reason": "Its terms bar automated reading."},
+  {"host": "metagames.toys", "reason": "Its terms bar automated reading."},
+  {"host": "midwestpoke.com", "reason": "Its terms bar automated reading."},
+  {"host": "grailborne.com.au", "reason": "Its terms bar automated reading."},
+  {"host": "88cardhouse.com", "reason": "Its terms bar automated reading."},
+  {"host": "collectorstore.com", "reason": "Its terms bar automated reading."},
+  {"host": "ptccollectibles.com", "reason": "Its terms bar automated reading."},
+  {"host": "itstimecards.com", "reason": "Its terms bar automated reading."},
+  {"host": "cardshq.com", "reason": "Its terms bar automated reading."},
+  {"host": "frankscardshopnj.com", "reason": "Its terms bar automated reading."},
+  {"host": "dxgamesllc.com", "reason": "Its terms bar automated reading."},
+  {"host": "tcgultra.com", "reason": "Its terms bar automated reading without permission."}
 ]

@@ -184,19 +184,24 @@ async function register(call: Call, token: string, address: string, meta: Map<st
 }
 
 const RESTART = 30 * 60_000;
-const EARLY = 10 * 60_000;
-/** Starts a pass of the monitoring when it stopped, or when something urgent is due before the next one. */
-async function restart(env: Env, store: Store, meta: Map<string, string>, stopped: boolean, health: Health | null, now: number): Promise<void> {
-  const last = Number(meta.get("started_at") ?? 0);
-  const due = health?.due_at ? now >= Date.parse(health.due_at) : false;
-  if (!env.GITHUB_TOKEN || !(stopped ? now - last > RESTART : due && now - last > EARLY)) return;
-  await store.put("started_at", String(now));
-  const answer = await fetch("https://api.github.com/repos/Almogma/NT/actions/workflows/monitor.yml/dispatches", {
+const QUICK = 10 * 60_000;
+/** With a key for GitHub: every ten minutes a short look at the awaited pages, or, when the monitoring stopped, a whole pass that starts its chain again. The Worker reads no shop itself. */
+async function start(env: Env, to: Sender, settings: Settings, meta: Map<string, string>, stopped: boolean, now: number): Promise<void> {
+  const [workflow, mark, every, body] = stopped ? (["monitor.yml", "started_at", RESTART, { inputs: { planned: "true" } }] as const) : (["quick.yml", "quick_at", QUICK, {}] as const);
+  const key = env.GITHUB_TOKEN?.trim();
+  if (!key || now - Number(meta.get(mark) ?? 0) < every) return;
+  await to.store.put(mark, String(now));
+  const answer = await fetch(`https://api.github.com/repos/Almogma/NT/actions/workflows/${workflow}/dispatches`, {
     method: "POST",
-    headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "tcg-ma-bot", "content-type": "application/json" },
-    body: JSON.stringify({ ref: "claude/project-thread-d43y0l", inputs: { planned: "true" } }),
+    headers: { authorization: `Bearer ${key}`, accept: "application/vnd.github+json", "user-agent": "tcg-ma-bot", "content-type": "application/json" },
+    body: JSON.stringify({ ref: "claude/project-thread-d43y0l", ...body }),
   });
-  if (!answer.ok) console.error(`GitHub did not start the monitoring: ${answer.status}`);
+  if (answer.ok) return void (meta.has("key_refused") && (await to.store.drop("key_refused")));
+  console.error(`GitHub did not start ${workflow}: ${answer.status}`);
+  // The key ends after some months, and only the owner can make a new one. Said once for each refusal in a row.
+  if (![401, 403].includes(answer.status) || meta.has("key_refused")) return;
+  await to.call("sendMessage", { chat_id: to.chat, text: say(settings, "key.refused") });
+  await to.store.put("key_refused", String(now));
 }
 
 export async function tick(env: Env, address: string, now: number, call: Call): Promise<void> {
@@ -224,7 +229,7 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   const problems: unknown[] = [];
   // One that fails must not hold back the others.
   for (const step of [
-    async () => restart(env, store, memory.meta, await watch(to, memory.settings, world.health, memory.meta, now), world.health, now),
+    async () => start(env, to, memory.settings, memory.meta, await watch(to, memory.settings, world.health, memory.meta, now), now),
     () => deliver(to, world),
     async () => { if (digest) await daily(to, world); },
     // Without the data it waits for the next run.

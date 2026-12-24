@@ -257,6 +257,39 @@ test("a stop of the monitoring is told once, and so is its return", async () => 
   expect(said[1]).toContain("חזר לפעול");
 });
 
+test("with a key GitHub is asked for a short look every ten minutes, for a whole pass after a stop, and a refused key is told once", async () => {
+  const asked: { flow: string; body: unknown }[] = [];
+  let status = 204;
+  const usual = fetch;
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+    if (!url.startsWith("https://api.github.com/")) return usual(url);
+    asked.push({ flow: /(\w+)\.yml/.exec(url)![1]!, body: JSON.parse(String(init!.body)) });
+    return new Response(null, { status });
+  });
+  const minute = 60_000;
+  const said = () => calls.filter((c) => c.method === "sendMessage" && c.body.text.includes("GITHUB_TOKEN"));
+  const run = (at: number, key: string | undefined = "k") => tick({ ...env, GITHUB_TOKEN: key }, env.ADDRESS, NOW + at * minute, call);
+  files.health = { worker: { status: "ok", last_ok_at: new Date(NOW).toISOString(), next_at: null }, stopped_after_minutes: 90 };
+  await run(0, "");
+  expect(asked).toEqual([]);
+  for (const at of [0, 2, 8, 10]) await run(at);
+  expect(asked).toEqual(Array(2).fill({ flow: "quick", body: { ref: "claude/project-thread-d43y0l" } }));
+  status = 404;
+  await run(20);
+  expect(said()).toHaveLength(0);
+  status = 401;
+  for (const at of [30, 40]) await run(at);
+  expect(said()).toHaveLength(1);
+  status = 204;
+  await run(50);
+  status = 403;
+  await run(60);
+  expect(said()).toHaveLength(2);
+  asked.length = 0;
+  for (const at of [100, 102, 132]) await run(at);
+  expect(asked).toEqual(Array(2).fill({ flow: "monitor", body: { ref: "claude/project-thread-d43y0l", inputs: { planned: "true" } } }));
+});
+
 test("the briefing comes once a day at the chosen hour", async () => {
   await store.put("settings", JSON.stringify(settings({ digest: 18 })));
   await tick(env, env.ADDRESS, NOW, call);

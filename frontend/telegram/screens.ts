@@ -63,6 +63,7 @@ const texts = {
   "status.ok": ["The monitoring is working", "הניטור פועל"],
   "status.late": ["The monitoring is late", "הניטור מאחר"],
   "status.stopped": ["The monitoring has stopped", "הניטור נעצר"],
+  "key.refused": ["🔑 GitHub refuses the key that starts the checks every ten minutes. It may have ended. The regular checks go on. To bring the quick ones back, make a new key in GitHub and save it in Cloudflare as the secret GITHUB_TOKEN.", "🔑 GitHub דוחה את המפתח שמפעיל את הבדיקות כל 10 דקות. ייתכן שפג תוקפו. הבדיקות הרגילות ממשיכות. כדי להחזיר את המהירות, צרו מפתח חדש ב-GitHub ושמרו אותו ב-Cloudflare כסוד בשם GITHUB_TOKEN."],
   "status.unknown": ["The state of the monitoring is not known", "מצב הניטור לא ידוע"],
   "status.last": ["Last check: {when}", "בדיקה אחרונה: {when}"],
   "status.next": ["Next check: {when}", "הבדיקה הבאה: {when}"],
