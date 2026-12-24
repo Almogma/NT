@@ -2125,6 +2125,22 @@
         "text": "The same product page shows 19 left at €360 and also says the item is out of stock. The €192 early tier is sold out.",
         "text_he": "באותו עמוד מוצר כתוב שנשארו 19 יחידות ב-360 אירו וגם שהפריט אזל. מדרגת ההשקה ב-192 אירו אזלה.",
         "quote": "This item is currently out of stock"
+      },
+      {
+        "url": "https://www.universetcg.com/pages/tcg-store",
+        "checked_at": "2026-12-24T09:40:00Z",
+        "kind": "retailer_page",
+        "text": "Lists four shops of its own: Mollet del Vallès, Molins de Rei, Barberà del Vallès and Segovia.",
+        "text_he": "מציגה ארבע חנויות פיזיות שלה: Mollet del Vallès, Molins de Rei, Barberà del Vallès ו-Segovia.",
+        "quote": null
+      },
+      {
+        "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+        "checked_at": "2026-12-24T09:40:00Z",
+        "kind": "retailer_page",
+        "text": "Shows 4.74 of 5 from 70 reviews on its own page. The store collects them itself, so they are not counted in the score.",
+        "text_he": "מציגה 4.74 מתוך 5 לפי 70 ביקורות בעמוד שלה. החנות אוספת אותן בעצמה, ולכן הן לא נספרות בציון.",
+        "quote": null
       }
     ],
     "risks": [
