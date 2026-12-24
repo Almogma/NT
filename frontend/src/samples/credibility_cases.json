@@ -2457,9 +2457,9 @@
     "searched": []
    },
    "expected": {
-    "score": 89,
+    "score": 74,
     "coverage": 52,
-    "band": "credible",
+    "band": "promising",
     "penalty": 0,
     "checked": true
    }
