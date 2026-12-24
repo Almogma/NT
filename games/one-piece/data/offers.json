@@ -3246,5 +3246,189 @@
     "checked_at": "2026-12-24T13:59:10Z",
     "status": "unverified",
     "title": "ONE PIECE CARD GAME - OP15 Booster Box (24 boosters) - EN"
+  },
+  {
+    "supplier": "toywiz",
+    "product": "prb-02-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 32.99,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+    "checked_at": "2026-12-24T19:43:10Z",
+    "status": "unverified",
+    "title": "One Piece Trading Card Game The Best Vol. 2 SLEEVED Booster Pack PRB-02 [ENGLISH, 10 Cards]"
+  },
+  {
+    "supplier": "toywiz",
+    "product": "op-15-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 16.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+    "checked_at": "2026-12-24T19:43:10Z",
+    "status": "unverified",
+    "title": "One Piece Trading Card Game Adventure on KAMI's Island SLEEVED Booster Pack OP-15 [ENGLISH, 12 Cards]"
+  },
+  {
+    "supplier": "toywiz",
+    "product": "op-13-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 39.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+    "checked_at": "2026-12-24T19:40:40Z",
+    "status": "unverified",
+    "title": "One Piece Trading Card Game Carrying on His Will SLEEVED Booster Pack OP-13 [ENGLISH, 12 Cards]"
+  },
+  {
+    "supplier": "toywiz",
+    "product": "op-09-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-emperors-in-the-new-world-sleeved-booster-pack-op-09-english-12-cards/",
+    "checked_at": "2026-12-24T19:40:40Z",
+    "status": "unverified",
+    "title": "One Piece Trading Card Game Emperors in the New World Sleeved BOOSTER Pack OP-09 [ENGLISH, 12 Cards]"
+  },
+  {
+    "supplier": "awesome-card-shop",
+    "product": "op-09-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 39.75,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The title says one sleeved pack, while the text on the page calls it a booster box. Ask the shop before you buy.",
+    "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+    "checked_at": "2026-12-24T19:41:55Z",
+    "status": "unverified",
+    "title": "One Piece Emperors in the New World (OP-09) Sleeved Booster Pack"
+  },
+  {
+    "supplier": "awesome-card-shop",
+    "product": "op-17-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 14.75,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "checked_at": "2026-12-24T19:41:25Z",
+    "status": "unverified",
+    "title": "One Piece The World's Strongest Warriors (OP-17) Sleeved Booster Pack"
+  },
+  {
+    "supplier": "awesome-card-shop",
+    "product": "op-18-blister-en",
+    "unit": "blister",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+    "checked_at": "2026-12-24T19:39:40Z",
+    "status": "unverified",
+    "title": "One Piece The Dominance of God (OP-18) Sleeved Booster Pack"
+  },
+  {
+    "supplier": "pullnbangrz",
+    "product": "op-13-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 22.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.pullnbangrz.com/products/op",
+    "checked_at": "2026-12-24T19:41:25Z",
+    "status": "unverified",
+    "title": "One Piece TCG OP-13 Carrying On His Will Sleeved Booster Pack"
+  },
+  {
+    "supplier": "god-pack-games",
+    "product": "op-17-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 30,
+      "currency": "CAD"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The product page shows it as a pre-order that can be bought, while the shop's One Piece page shows it as sold out.",
+    "url": "https://godpackgames.ca/products/one-piece-op-17-blister-pack",
+    "checked_at": "2026-12-24T19:42:35Z",
+    "status": "unverified",
+    "title": "Preorders - One Piece OP-17 Blister Pack - Pre-Order"
+  },
+  {
+    "supplier": "chase-station",
+    "product": "op-17-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 30,
+      "currency": "CAD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://chasestation.ca/products/one-piece-op-17-blister-pack",
+    "checked_at": "2026-12-24T19:41:55Z",
+    "status": "unverified",
+    "title": "Preorders - One Piece OP-17 Blister Pack"
+  },
+  {
+    "supplier": "kebabjabs-card-cave",
+    "product": "op-16-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 18,
+      "currency": "AUD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+    "checked_at": "2026-12-24T19:41:25Z",
+    "status": "unverified",
+    "title": "One Piece OP-16 Blister Pack"
   }
 ]

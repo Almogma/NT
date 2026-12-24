@@ -100,6 +100,28 @@
       ]
     },
     {
+      "id": "op-18-blister-en",
+      "code": "OP-18",
+      "language": "en",
+      "kind": "blister",
+      "name": "op-18-blister-en",
+      "name_ja": null,
+      "release_date": null,
+      "msrp": null,
+      "status": "unverified",
+      "official_url": null,
+      "contents": [],
+      "units": [],
+      "note": null,
+      "sources": [
+        {
+          "url": "https://shop.example/x",
+          "checked_at": "2026-12-24T11:00:00Z",
+          "kind": "retailer_page"
+        }
+      ]
+    },
+    {
       "id": "op-18-blister-fr",
       "code": "OP-18",
       "language": "fr",
@@ -272,13 +294,13 @@
     },
     {
       "title": "One Piece OP-18 Sleeved Booster Pack English",
-      "product": null,
-      "unit": null,
-      "comparable": false
+      "product": "op-18-blister-en",
+      "unit": "blister",
+      "comparable": true
     },
     {
       "title": "One Piece OP-18 Sleeved Booster Pack",
-      "product": "op-18-blister-fr",
+      "product": "op-18-blister-en",
       "unit": "blister",
       "comparable": false
     },
@@ -287,6 +309,38 @@
       "product": null,
       "unit": null,
       "comparable": false
+    },
+    {
+      "title": "One Piece OP-18 Sleeved Booster Case English",
+      "product": "op-18-blister-en",
+      "unit": "blister_case",
+      "comparable": true
+    },
+    {
+      "title": "One Piece OP-17 Sleeved Booster Pack English",
+      "product": null,
+      "unit": null,
+      "comparable": false
+    },
+    {
+      "title": "One Piece OP-18 Booster sous blister",
+      "product": "op-18-blister-fr",
+      "unit": "blister",
+      "comparable": true
+    },
+    {
+      "title": "One Piece OP-18 Sleeved Booster Pack",
+      "product": "op-18-blister-en",
+      "unit": "blister",
+      "comparable": true,
+      "country": "US"
+    },
+    {
+      "title": "Blister One Piece OP-18",
+      "product": "op-18-blister-fr",
+      "unit": "blister",
+      "comparable": false,
+      "country": "FR"
     }
   ]
 }
