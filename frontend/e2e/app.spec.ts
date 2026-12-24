@@ -192,10 +192,10 @@ test("writes a notification rule and copies it for the scheduled job", async ({ 
   await page.locator("#sheet [name=max]").fill("600");
   await page.locator("#sheet [name=premium]").fill("0");
   await page.locator("#sheet [data-save]").click();
-  await expect(page.locator(".rules > li")).toHaveCount(2);
+  await expect(page.locator(".rules > li")).toHaveCount(3); // after the two that come with the site
   await page.getByRole("button", { name: "Copy the rules" }).click();
   const copied = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
-  expect(copied.rules[1]).toMatchObject({ name: "Cheap boxes", max_price: { amount: 600, currency: "ILS" }, max_premium: 0, min_premium_drop: null });
+  expect(copied.rules[2]).toMatchObject({ name: "Cheap boxes", max_price: { amount: 600, currency: "ILS" }, max_premium: 0, min_premium_drop: null });
 });
 
 test("backs up and restores personal data", async ({ page }) => {
