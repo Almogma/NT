@@ -445,6 +445,31 @@ def test_posts_known_before_posts_were_followed_are_no_news(site):
     assert not [i for i in site.check({}).found if i.kind == "social_post"]
 
 
+@pytest.mark.parametrize(
+    ("line", "words", "priority"),
+    [
+        ("The release of [NT-01] is postponed to March", "news about release date (NT-01)", 1),
+        ("Pre-orders: price and purchase limits", "news about price, orders and supply", 1),
+        ("[NT-01] の予約受付を開始", "news about orders and supply (NT-01)", 1),
+        ("Report from a tournament in Osaka", "page updated", 2),
+    ],
+)
+def test_official_news_says_what_it_is_about(site, line, words, priority):
+    site.check({NEWS: "<main><p>Set [NT-01]</p></main>"})
+    page = f"<main><p>Set [NT-01]</p><p>{line}</p></main>"
+    [news] = [i for i in site.check({NEWS: page}).found if i.source == NEWS]
+    assert (news.title.en.split(": ")[1], news.priority) == (words, priority)
+
+
+def test_one_announcement_on_two_pages_of_an_edition_is_urgent_once(site):
+    card = '<a href="/en/products/x.php"><dl><dt>MSRP</dt><dd>COMING SOON</dd></dl></a>'
+    pages = (NEWS, "bandai-products")
+    site.check({p: f"<main><p>[NT-01]</p>{card}</main>" for p in pages})
+    text = f"<main><p>[NT-01]</p><p>Pre-orders of [NT-01] open</p>{card}</main>"
+    found = [i for i in site.check(dict.fromkeys(pages, text)).found if i.source in pages]
+    assert sorted(i.priority for i in found) == [1, 2]
+
+
 def test_one_edition_announces_a_code_once_but_the_other_is_news_too(site):
     pages = [NEWS, "bandai-products", "bandai-asia-news", "bandai-jp-news"]
 

@@ -60,6 +60,7 @@ export const feed = {
   "item.opportunity": ["Hot opportunity", "הזדמנות חמה"],
   "item.good_price": ["Good price at a credible store", "מחיר טוב בחנות אמינה"],
   "item.case_offer": ["Sealed case at a credible store", "קייס סגור בחנות אמינה"],
+  "item.box_offer": ["Sealed box at a credible store", "בוקס בחנות אמינה"],
   "item.opportunity_lost": ["No longer hot", "כבר לא חמה"],
   "item.daily_report": ["Daily report", "דוח יומי"],
   "item.record_changed": ["Changed detail", "פרט שהשתנה"],
