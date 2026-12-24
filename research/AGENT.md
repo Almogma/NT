@@ -47,7 +47,9 @@ Never reduce it to one hour because of `daily_at` alone.
 Work through the list `due` printed, in this order. Stop when the budget is spent; the next run's
 list goes on.
 
-1. **Problems the monitoring found.** Read the page again and correct the record.
+1. **Problems the monitoring found.** Read the page again and correct the record. `shipping_page_changed` and
+   `shipping_differs` name a supplier: read its shipping rules in full, correct every shipping fact below, and note
+   `shipping SUPPLIER ok`, which closes the problem.
 2. **Hot offers** first and in full, on the shop's own pages. What you cannot confirm today, note as failed:
    the offer then loses its class by itself.
 3. **Listings to read again.** Price, stock, quantity, deposit, shipping, deadline. Correct the record and
@@ -83,7 +85,10 @@ list goes on.
    same run, so that it can earn a score.
 5. **Suppliers** in the list, for the topics it names: shipping, payment methods and refund rules, reviews,
    contact and company details. A Shopify shop's `/meta.json` lists `ships_to_countries`; only a list that
-   names IL confirms Israel.
+   names IL confirms Israel. When you read shipping, look for all of it: `shipping.status` (Israel), `usa`, `arizona`,
+   `shipmycards` (only what the shop says about forwarding companies or ShipMyCards itself; shipping to the USA proves
+   neither), `origins` (where goods leave from, only when a page says so), `israel_rate`, carriers, times and restrictions.
+   When a shop changed something, correct the fact: the history keeps the earlier one, and the owner is told.
 6. **Reviews and background** in the list. Trustpilot, Google and Facebook restrict automated reading: when a
    page refuses, note it as `barred` and go on.
 7. **Official pages** and **channels** in the list: new products, dates, prices, events, announcements.

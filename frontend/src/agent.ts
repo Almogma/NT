@@ -104,9 +104,16 @@ export const REASONS = [
   "shipping_verified",
   /** The store or its distributor says so. A stock number never counts. */
   "allocation_confirmed",
+  /** From here on: what changed in the store's shipping this week. */
+  "ships_israel_new",
+  "shipmycards_confirmed",
+  "shipping_cheaper",
+  "route_new",
 ] as const;
 /** What a buyer must know before paying. */
 export const LIMITS = [
+  "origin_changed",
+  "shipping_lost",
   "above_msrp",
   "above_estimate",
   "msrp_unknown",
@@ -349,6 +356,10 @@ export const CHANGE_FIELDS = [
   "contact",
   "risks",
   "israel",
+  "usa",
+  "arizona",
+  "shipmycards",
+  "origin",
   "carriers",
   "shipping_cost",
   "minimum_order",

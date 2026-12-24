@@ -292,7 +292,8 @@ def _israel(check, item: "Opportunity", supplier: Supplier | None, now: datetime
     proof = supplier.shipping.evidence[-1] if supplier and supplier.shipping.evidence else None
     about = (proof.url, proof.checked_at) if proof else (None, None)
     if item.ships_to_israel == "confirmed":
-        proven = proof is not None and now - proof.checked_at <= SHIPPING_PROOF
+        recent = proof is not None and now - proof.checked_at <= SHIPPING_PROOF
+        proven = recent and supplier is not None and not supplier.shipping.reverify
         check("israel", proven or None, "israel_old_proof", *about)
     elif item.ships_to_israel in ("no", "forwarder"):
         check("israel", False, "israel_no", *about)

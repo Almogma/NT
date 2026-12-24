@@ -81,7 +81,7 @@ export function alertHash(list: SavedList): string {
   const next = new URLSearchParams({ name: list.name });
   for (const key of ["product", "unit", "language", "country", "premium", "max"]) if (from.get(key)) next.set(key, from.get(key)!);
   if (from.get("only") === "wholesale") next.set("wholesale", "1");
-  const kinds = list.page === "products" ? "new_product" : list.page === "suppliers" ? (from.has("israel") ? "new_supplier,israel_shipping" : "new_supplier") : list.page === "hunter" || list.page === "opportunities" ? "preorder_open,new_listing,restock,price_down" : "";
+  const kinds = list.page === "products" ? "new_product" : list.page === "suppliers" ? (from.has("israel") ? "new_supplier,ships_israel_new" : "new_supplier") : list.page === "hunter" || list.page === "opportunities" ? "preorder_open,new_listing,restock,price_down" : "";
   if (kinds) next.set("kinds", kinds);
   return `#/alerts?${next}`;
 }

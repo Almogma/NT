@@ -269,6 +269,7 @@ class Shipping(Model):
     restrictions: Claim | None = None
     insurance: Claim | None = None
     tracking: Claim | None = None
+    reverify: bool = False  # set by the monitoring when its last looks failed, never in the files
 
 
 class Payment(Model):
@@ -451,10 +452,13 @@ class Watch(Model):
     id: Slug
     name: str
     kind: Literal["official_site", "retailer"]
-    connector: Literal["official_page", "product_page", "collection_page"]
+    connector: Literal[
+        "official_page", "product_page", "collection_page", "shipping_countries", "shipping_page"
+    ]
     url: HttpUrl
     every_minutes: int = Field(ge=15)
     offer: WatchedOffer | None
+    supplier: Slug | None = None  # whose shipping the page is about
     status_reliable: bool  # false where the structured data contradicts the page
     terms_url: HttpUrl
     terms_checked_at: AwareDatetime
@@ -979,6 +983,8 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
             offer = watch.offer
             if (offer.supplier, offer.product, offer.unit, watch.url) not in listed:
                 problems.append(f"watch {watch.id}: no such offer at this address")
+        if watch.connector.startswith("shipping_") != (watch.supplier in supplier_ids):
+            problems.append(f"watch {watch.id}: a shipping page belongs to one known supplier")
         if watch.url.scheme != "https":
             problems.append(f"watch {watch.id}: needs https")
 
@@ -1025,6 +1031,8 @@ def _supplier_conflicts(supplier: Supplier) -> list[str]:
     label = f"supplier {supplier.id}"
     status = supplier.shipping.status
     problems: list[str] = []
+    if supplier.shipping.reverify:
+        problems.append(f"{label}: reverify is for the monitoring to set")
 
     if status == "not_investigated":
         if supplier.shipping.evidence:

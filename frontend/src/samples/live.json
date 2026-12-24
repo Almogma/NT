@@ -447,5 +447,25 @@
    "first_seen_at": "2026-12-23T19:15:00Z",
    "checked_at": "2026-12-23T19:22:42.315104Z"
   }
+ ],
+ "shipping": [
+  {
+   "supplier": "olli-baba",
+   "israel": {
+    "status": "confirmed",
+    "evidence": [
+     {
+      "url": "https://www.olli-baba.de/meta.json",
+      "checked_at": "2026-12-23T18:00:00Z",
+      "kind": "retailer_page",
+      "text": "Israel is in the shop's checkout country list.",
+      "text_he": "ישראל נמצאת ברשימת המדינות בקופה של החנות.",
+      "quote": null
+     }
+    ]
+   },
+   "usa": null,
+   "reverify": false
+  }
  ]
 }

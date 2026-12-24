@@ -1,5 +1,6 @@
 import { fetchLive, pulse, type CloudChannel, type CloudHistory, type CloudOffer, type CloudProblem, type Ranked } from "./cloud";
 import { offers, type Money, type OfferState } from "./data";
+import { applyShipping } from "./shippinglive";
 import { ago } from "./dates";
 import { t, tn } from "./i18n";
 import { applyOfficialReadings } from "./msrp";
@@ -132,6 +133,7 @@ async function refreshCloud(): Promise<FeedItem[]> {
   });
   applyReadings(pass.offers);
   applyOfficialReadings(pass.msrp);
+  applyShipping(pass.shipping);
   return news;
 }
 

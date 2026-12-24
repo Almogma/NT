@@ -13,7 +13,7 @@ from typing import Literal, get_args
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.connectors import OPEN
-from ntintel.dataset import Claim, Dataset, MsrpRecord, Supplier, Term
+from ntintel.dataset import Claim, Dataset, MsrpRecord, Shipping, Supplier, Term
 from ntintel.items import UNITS, Text, money
 from ntintel.opportunities import HOT, RENAMED, Opportunities, Opportunity, Rating
 
@@ -26,7 +26,18 @@ Evidence = Literal["verified", "corroborated", "unverified"]
 Importance = Literal["critical", "high", "medium", "low"]
 TERMS: tuple[str, ...] = get_args(Term.model_fields["topic"].annotation)
 POLICIES = (*TERMS, "payments", "paypal")
-SHIPPING = ("israel", "carriers", "shipping_cost", "israel_rate", "minimum_order", "restrictions")
+SHIPPING = (
+    "israel",
+    "usa",
+    "arizona",
+    "shipmycards",
+    "origin",
+    "carriers",
+    "shipping_cost",
+    "israel_rate",
+    "minimum_order",
+    "restrictions",
+)
 CALCULATED = ("credibility", "tier", "flag")
 CREDIBLE, CAUTION = 75, 60  # where the bands of credibility.py begin and end
 
@@ -42,6 +53,7 @@ class Fact(Model):
     he: str | None = None
     url: str | None = None
     evidence: Evidence | None = None
+    program: bool = False  # read by the monitoring, on a record that research keeps
 
 
 class Entity(Model):
@@ -128,7 +140,42 @@ def _claimed(claim: Claim | None, hebrew: Mapping[str, str]) -> Fact:
     )
 
 
-def _supplier(supplier: Supplier, rating: Rating | None, hebrew: Mapping[str, str]) -> Entity:
+def _places(supplier: Supplier, hebrew: Mapping[str, str]) -> dict[str, Fact]:
+    """The other destinations, in the words of frontend/src/destinations.ts."""
+    shipping = supplier.shipping
+    found = {}
+    usa = shipping.usa
+    status = None
+    if usa:
+        yes = "verified" if any(map(_checkout, usa.evidence)) else "policy"
+        status = yes if usa.answer == "yes" else "unsupported"
+    places = {
+        "usa": (status, usa),
+        "arizona": (shipping.arizona and shipping.arizona.status, shipping.arizona),
+        "shipmycards": (shipping.shipmycards and shipping.shipmycards.status, shipping.shipmycards),
+    }
+    for name, (value, place) in places.items():
+        proof = _claimed(place.evidence[-1] if place else None, hebrew)
+        found[name] = _fact(value, proof.url, proof.evidence)
+    proof = _claimed(shipping.origins[-1] if shipping.origins else None, hebrew)
+    found["origin"] = _fact(origins(shipping), proof.url, proof.evidence)
+    return found
+
+
+def origins(shipping: Shipping) -> str:
+    """Where goods leave from, such as "JP (Osaka), US"."""
+    places = {f"{o.country} ({o.city})" if o.city else o.country for o in shipping.origins}
+    return ", ".join(sorted(places))
+
+
+def _checkout(claim: Claim) -> bool:
+    """A Shopify shop publishes the countries that its checkout accepts."""
+    return str(claim.url).endswith("/meta.json")
+
+
+def _supplier(
+    supplier: Supplier, rating: Rating | None, hebrew: Mapping[str, str], read: set[str]
+) -> Entity:
     shipping = supplier.shipping
     proof = _claimed(shipping.evidence[-1] if shipping.evidence else None, hebrew)
     paid = _claimed(supplier.payments[-1].evidence if supplier.payments else None, hebrew)
@@ -140,6 +187,7 @@ def _supplier(supplier: Supplier, rating: Rating | None, hebrew: Mapping[str, st
         "contact": _fact(", ".join(sorted(f"{c.channel}: {c.value}" for c in supplier.contacts))),
         "risks": _fact(", ".join(sorted({r.rule for r in supplier.risks}))),
         "israel": _fact(shipping.status, proof.url, proof.evidence),
+        **_places(supplier, hebrew),
         "carriers": _fact(", ".join(sorted(shipping.carriers)), proof.url, proof.evidence),
         "shipping_cost": _claimed(shipping.cost, hebrew),
         "minimum_order": _claimed(shipping.minimum_order, hebrew),
@@ -155,6 +203,8 @@ def _supplier(supplier: Supplier, rating: Rating | None, hebrew: Mapping[str, st
     for topic in TERMS:
         said = [t for t in supplier.terms if t.topic == topic]
         facts[topic] = _claimed(said[-1] if said else None, hebrew)
+    for fact in facts.values():
+        fact.program = fact.url in read
     return Entity(
         title=Text(en=supplier.name, he=supplier.name),
         url=str(supplier.website or supplier.claims[0].url),
@@ -216,6 +266,7 @@ def gather(
     hebrew: Mapping[str, str],
 ) -> Facts:
     """`sources` holds the health of each monitored page. `data` has the newest official prices."""
+    read = {str(w.url) for w in data.watch if w.allowed and w.connector == "shipping_countries"}
     products = {}
     for product in data.products:
         url = product.official_url or product.sources[0].url
@@ -233,7 +284,7 @@ def gather(
             },
         )
     return {
-        "supplier": {s.id: _supplier(s, ratings.get(s.id), hebrew) for s in data.suppliers},
+        "supplier": {s.id: _supplier(s, ratings.get(s.id), hebrew, read) for s in data.suppliers},
         "opportunity": {o.id: _opportunity(o, data) for o in ranked.items},
         "product": products,
         "msrp": {f"{r.product}/{r.region}/{r.unit}": official(r, data) for r in data.msrp},
@@ -279,7 +330,7 @@ def compare(
     found: list[Change] = []
 
     def add(kind, ref: str, entity: Entity, name: str, old: Fact, new: Fact) -> None:
-        method: Method = "monitoring" if entity.monitored else "research"
+        method: Method = "monitoring" if entity.monitored or new.program else "research"
         if name in CALCULATED:
             method = "calculation"
         # The page behind the value, or the record's own page when the value has none.
@@ -387,6 +438,10 @@ def importance(change: Change, item: Opportunity | None) -> Importance:
             if "confirmed" in (change.before, change.after):
                 return "high"
             return "medium"
+        case "supplier", ("usa" | "arizona"):
+            return "low" if learned else "high"
+        case "supplier", "shipmycards":
+            return "high" if change.after in ("verified", "policy") or not learned else "medium"
         case "supplier", ("refund" | "cancellation" | "deposit" | "payments" | "paypal"):
             return "low" if learned else "high"
         case "supplier", "risks":

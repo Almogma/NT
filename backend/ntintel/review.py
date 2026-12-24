@@ -4,12 +4,13 @@ import time
 from datetime import UTC, date, datetime, timedelta
 from urllib.parse import quote
 
-from ntintel import alerts, daily, evidence, freshness, history, trust
+from ntintel import alerts, daily, evidence, freshness, history, shipnews, trust
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
 from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, Pass, Told, _hebrew
 from ntintel.connectors import OPEN
 from ntintel.dataset import Dataset, Watch
+from ntintel.hot import Reviews, premium_of, read_reviews
 from ntintel.items import Text, listing_title, money
 from ntintel.msrp import merge_readings
 from ntintel.opportunities import HOT, Opportunities, Opportunity, Ranking, Rating
@@ -66,6 +67,11 @@ FIELDS = {
     "flag": Text(en="reviews that deserve a look", he="ביקורות שכדאי לבדוק"),
     "status": Text(en="supplier status", he="מעמד הספק"),
     "israel": Text(en="shipping to Israel", he="משלוח לישראל"),
+    "usa": Text(en="shipping to the USA", he="משלוח לארה״ב"),
+    "arizona": Text(en="shipping to Arizona", he="משלוח לאריזונה"),
+    "shipmycards": Text(en="shipping to ShipMyCards", he="משלוח ל-ShipMyCards"),
+    "origin": Text(en="where it ships from", he="מאיפה שולחים"),
+    "israel_rate": Text(en="shipping price to Israel", he="מחיר המשלוח לישראל"),
     "payments": Text(en="payment methods", he="אמצעי התשלום"),
     "paypal": Text(en="PayPal", he="PayPal"),
     "refund": Text(en="refund policy", he="מדיניות ההחזרים"),
@@ -75,6 +81,24 @@ FIELDS = {
     "release_date": Text(en="release date", he="תאריך היציאה"),
     "start": Text(en="start date", he="תאריך ההתחלה"),
     "end": Text(en="end date", he="תאריך הסיום"),
+}
+SHIPPING_BATCH = {
+    "ships_israel_new": T(
+        en="{n} more shops are confirmed to ship to Israel",
+        he="אושר משלוח לישראל בעוד {n} חנויות",
+    ),
+    "shipmycards_confirmed": T(
+        en="{n} more shops confirm shipping to ShipMyCards",
+        he="אושר משלוח ל-ShipMyCards בעוד {n} חנויות",
+    ),
+    "shipping_cheaper": T(
+        en="{n} shops lowered their shipping price", he="{n} חנויות הוזילו את המשלוח"
+    ),
+    "route_new": T(en="{n} shops opened a new route", he="{n} חנויות פתחו מסלול משלוח חדש"),
+    "origin_changed": T(
+        en="{n} shops ship from another place", he="{n} חנויות שינו את המקום שממנו שולחים"
+    ),
+    "shipping_lost": T(en="{n} shops stopped a shipping route", he="{n} חנויות הפסיקו מסלול משלוח"),
 }
 SHORT = 40  # a longer value is a sentence, and the message then says only that it changed
 SOON = timedelta(days=3)
@@ -180,6 +204,10 @@ class Review:
         )
         self._log(self.changes)
         log = self.files.changes
+        moved = shipnews.recent(log.items, self.now)
+        for item in ranked.items:
+            for warning, said in moved.get(item.supplier or "", []):
+                (item.limits if warning else item.reasons).insert(0, said)
         changed = history.last_changes(log.items)
         for item in ranked.items:
             item.changed_at = changed.get(("opportunity", item.id))
@@ -257,6 +285,7 @@ class Review:
             elif before in HOT:
                 self._add_lost(item)
         self._describe_news(ranked)
+        self._tell_shipping(ranked)
         # What the monitoring read itself is already news, and so are new records.
         news = [
             c
@@ -264,7 +293,7 @@ class Review:
             if c.importance in ("critical", "high")
             and c.method != "monitoring"
             and c.field not in ("added", "removed", "tier")
-            and not (c.field == "israel" and c.after == "confirmed")
+            and shipnews.kind_of(c) is None
         ]
         if len(news) > BULK * 2:
             urgent = [c for c in news if c.importance == "critical"]
@@ -274,6 +303,59 @@ class Review:
                 self._add_summary(left)
         for change in news:
             self._add_change(change, items.get(change.ref))
+
+    def _tell_shipping(self, ranked: Opportunities) -> None:
+        """Shops that buyers rated well come first, and among them those with open offers."""
+        found = [(kind, c) for c in self.changes if (kind := shipnews.kind_of(c))]
+        records = {c.supplier: c for c in self.data.credibility}
+        limits = self.settings.thresholds
+        ready = []
+        for kind, change in found:
+            rating, seen = self.ratings.get(change.ref), read_reviews(records.get(change.ref))
+            score = rating.score if rating else None
+            offers = [o for o in ranked.items if o.supplier == change.ref and o.state in OPEN]
+            trusted = (score or 0) >= history.CREDIBLE and seen is not None
+            trusted = trusted and seen.count >= limits.min_reviews
+            trusted = trusted and seen.rating >= limits.min_rating
+            best = min(filter(None, (premium_of(o) for o in offers)), default=None)
+            order = (not trusted, not offers, best is None, best or 0, -(score or 0))
+            ready.append((order, kind, change, trusted, score, seen, offers))
+        ready.sort(key=lambda row: row[0], reverse=True)  # the last one added stands first
+        for kind in shipnews.KINDS:
+            rows = [r for r in ready if r[1] == kind]
+            plain = [r for r in rows if not r[3]]
+            if len(plain) > BULK:  # a batch of research about shops that are not well known
+                rows = [r for r in rows if r[3]]
+                n, words = len(plain), SHIPPING_BATCH[kind]
+                self.pass_._add(
+                    f"batch:{kind}",
+                    kind=kind,
+                    title=Text(en=words.en.format(n=n), he=words.he.format(n=n)),
+                    url=f"{alerts.SITE}#/changes",
+                    source="dataset",
+                    status="unverified",
+                    priority=2,
+                )
+            for _, _, change, trusted, score, seen, offers in rows:
+                supplier = self.pass_.suppliers[change.ref]
+                self.pass_._add(
+                    f"shipping:{change.id}",
+                    kind=kind,
+                    title=shipnews.title(change, kind),
+                    details=_about_shop(score, seen, len(offers)),
+                    url=change.url,
+                    source="dataset",
+                    status=change.evidence or "unverified",
+                    priority=1 if trusted else 2,
+                    supplier=supplier.id,
+                    country=supplier.country,
+                    wholesale=bool(supplier.wholesale),
+                    credibility=score,
+                    reviews=seen.count if seen else None,
+                    rating=seen.rating if seen else None,
+                    ships_to_israel=supplier.shipping.status,
+                    paypal=supplier.accepts_paypal,
+                )
 
     def _add_summary(self, count: int) -> None:
         self.pass_._add(
@@ -498,6 +580,8 @@ class Review:
         pace = {}
         openings = _openings(self.data, today)
         for watch in self.pass_.watched:
+            if watch.supplier:
+                continue  # Once a day is enough for a page about shipping.
             if openings and (watch.kind == "official_site" or self._language(watch) in openings):
                 pace[watch.id] = FASTER
             if not watch.offer:
@@ -581,6 +665,7 @@ class Review:
         self._pages(
             "discovery", [w for w in self.pass_.watched if w.connector == "collection_page"]
         )
+        self._shipping_pages([w for w in self.pass_.watched if w.supplier])
         moved = {c.ref for c in self.changes if c.field == "credibility"}
         self._worker("trust", len(self.data.suppliers), updated=len(moved))
         old = history.opportunities(earlier)
@@ -631,6 +716,18 @@ class Review:
             seconds=round(sum(self.pass_.seconds[w.id] for w in tried), 2),
         )
 
+    def _shipping_pages(self, watches: list[Watch]) -> None:
+        tried = [w for w in watches if w in self.pass_.read]
+        sources = [self.state.sources[w.id] for w in tried]
+        self._worker(
+            "shipping",
+            len(tried),
+            failed=sum(s.last_error is not None for s in sources),
+            updated=sum(s.changed_at == self.now for s in sources),
+            skipped=len(watches) - len(tried),
+            seconds=round(sum(self.pass_.seconds[w.id] for w in tried), 2),
+        )
+
     def _record(self, earlier: Opportunities | None, ranked: Opportunities) -> run_log.Run:
         failed = [w for w in self.pass_.read if self.state.sources[w.id].last_error]
         fresh = [c for c in self.changes if c.field == "added"]
@@ -674,6 +771,20 @@ def _openings(data: Dataset, today: date) -> set[str]:
     return {language for day, language in days if day and abs(day - today) <= OPENING}
 
 
+def _about_shop(score: int | None, seen: Reviews | None, offers: int) -> Text | None:
+    en, he = [], []
+    if score is not None:
+        en.append(f"Seller credibility: {score} of 100")
+        he.append(f"אמינות המוכר: {score} מתוך 100")
+    if seen:
+        en.append(f"Buyers' rating: {seen.rating:g} of 5, {seen.count:,} reviews")
+        he.append(f"דירוג הקונים: {seen.rating:g} מתוך 5, {seen.count:,} ביקורות")
+    if offers:
+        en.append(f"Open Naruto offers: {offers}")
+        he.append(f"הצעות פתוחות לנארוטו: {offers}")
+    return Text(en="\n".join(en), he="\n".join(he)) if en else None
+
+
 def _ranked(item: Opportunity) -> dict:
     return {
         "tier": item.tier,
@@ -702,7 +813,7 @@ def change_title(change: history.Change) -> Text:
     plain = change.field.replace("_", " ")
     name = FIELDS.get(change.field, Text(en=plain, he=plain))
     before, after = change.before, change.after
-    codes = change.field in ("flag", "status", "israel", "payments", "paypal")
+    codes = change.field in ("flag", "status", "israel", "payments", "paypal", *shipnews.PLACES)
     if codes or not after or max(len(before or ""), len(after)) > SHORT:
         return Text(
             en=f"{change.title.en}: {name.en} changed", he=f"{change.title.he}: עודכן: {name.he}"
