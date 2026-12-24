@@ -49,3 +49,6 @@
 .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .k-way{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
 dl.f.k-parts>div{display:grid;grid-template-columns:1fr auto;gap:2px 14px}dl.f .k-why{grid-column:1/-1;text-align:start!important;font-size:14px;color:var(--ink2)}
+.k-pills{gap:6px}.k-shop{align-content:start}.k-note{background:var(--up);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-view{display:flex}.k-view button:first-child{border-start-end-radius:0;border-end-end-radius:0}.k-view button:last-child{border-start-start-radius:0;border-end-start-radius:0;border-inline-start:0;min-width:44px}
+.k-in{list-style:none;margin:0;padding:0;display:grid;gap:4px}.k-in li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-block:4px}.k-in button{min-width:44px}

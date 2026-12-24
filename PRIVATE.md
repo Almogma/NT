@@ -7,10 +7,10 @@ Targets, orders, deposits, payment dates, supplier quotes and scenarios are kept
 | What | Where | Who can see it |
 |---|---|---|
 | Code of the page | `frontend/desk/` and `account-desk/index.html`, here | Everyone. It holds no records |
-| Orders, targets, planned payments, scenarios, quotes, settings, history of changes, daily backups | The page's database on claude.ai | The owner, on any device where they are signed in, and Claude when working for them |
+| Orders, targets, planned payments, scenarios, quotes, store collections, notes on stores, saved views, settings, history of changes, daily backups | The page's database on claude.ai | The owner, on any device where they are signed in, and Claude when working for them |
 | What stores answered by email, word for word | The page's database, collection `replies` | The same |
 | Original PDFs and pictures of quotes | The page's file store | The same |
-| Notes, watchlist and deals typed on the public site | That browser only, until its backup file is brought to the page | Whoever uses that browser |
+| Notes, store collections, watchlist and deals typed on the public site | That browser only, until its backup file is brought to the page | Whoever uses that browser |
 
 The public site and the page never talk to each other. The site cannot send anything: the owner saves its backup file and chooses it on the page. The page has no way out either, because claude.ai blocks requests from it to other hosts.
 
@@ -19,6 +19,7 @@ The public site and the page never talk to each other. The site cannot send anyt
 - **Quotes.** Pasted text, saved mail, PDF, pictures, Excel, CSV and WhatsApp exports. Claude reads them under the owner's account, or fixed rules do without it. Beside each value stands the wording it came from. The product is recognised by the same rules as on the site, and what does not fit, such as another card game, is shown. A wording that is not in the original is marked, and what came from a picture is always marked. Nothing becomes an order before the owner approves it.
 - **Planning.** Targets against what was requested, confirmed, paid and received; the budget; payments by month until the last release.
 - **Scenarios.** The allocation of each open listing is what the store itself says. One supplier or several, direct or through a forwarder, only confirmed allocations. They never touch the orders or the sums of real commitments. Costs come from the same module as the site's route comparison (`src/routes.ts`): each forwarder's published fees, import rules by value, and a named gap for what is not known, so a total with a gap reads "at least". The other ways to bring the same purchase are listed under each scenario.
+- **Suppliers.** Collections of stores, a private note on each, and what the owner already has there: the account and its state, orders, and what the store answered by email. Search, filters and saved views. An idea such as "Trusted stores shipping to Israel" makes a collection from what is known that day.
 - **Exposure.** Money paid for goods that have not arrived, by supplier and country. Alerts for concentration, late goods, missed dates, a falling credibility score and changed terms, each with the evidence behind it. An alert is a reason to check, never proof of fraud.
 - **Backup.** Every change is kept and can be undone. A copy is made on the first visit of each day. Export to Excel, CSV and a full backup file, which a password can encrypt. The backup also holds what stores answered by email. Restoring brings back a missing answer but never replaces one, and "delete everything" leaves the answers, because they are proof.
 
@@ -27,6 +28,10 @@ A sum never hides what is unknown: it says how many amounts are missing.
 ## Two devices
 
 Each record has a revision number. When two devices change different fields, both changes are kept. When they change the same field, the page shows both and asks.
+
+## Between the site and the page
+
+The site's backup file carries `collections` (`{id, name, stores, createdAt, updatedAt, deleted}`) and `notes` (`{store id: text}`) both ways. For a collection the later `updatedAt` wins, and a deleted one is kept with `deleted: true` so that an older file cannot bring it back. Without `updatedAt` a file can add stores but never remove any. A note changed on both sides holds both wordings. On the page each collection, note and view is a record of its own in `settings`, under `col.`, `note.` and `view.`.
 
 ## Limits
 

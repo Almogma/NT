@@ -9,20 +9,21 @@ import { atLeast, missingText, outcomeCard, percent } from "./parts";
 import { findingText } from "../src/identity";
 import { doubts, earlier, priceOf, problems, productOf, supplierOf } from "./quotes";
 import { above, otherWays, outcome, reroute } from "./scenario";
-import { app, bar, cash, cashOf, choose, country, day, fact, FACTS_ON, fromSite, he, ils, instalments, lastRelease, limits, orders, pill, plan, productName, quotes, rates, rows, say, scenarios, scores, short, stageName, sum, targets, unitName } from "./state";
+import { app, bar, cash, cashOf, choose, country, day, fact, FACTS_ON, forTheSite, fromSite, he, ils, instalments, lastRelease, limits, orders, pill, plan, productName, quotes, rates, rows, say, scenarios, scores, shelf, short, stageName, sum, targets, unitName } from "./state";
 import { text } from "./forms";
+import { shops } from "./shops";
 import { w, type Word } from "./text";
 import { t as site } from "../src/i18n";
 import type { Data } from "./vault";
 
-export const PAGES = ["home", "quotes", "plan", "compare", "risk", "data"] as const;
+export const PAGES = ["home", "quotes", "plan", "compare", "suppliers", "risk", "data"] as const;
 export type Page = (typeof PAGES)[number];
-export const ui = { by: "supplier" as "supplier" | "country", done: false, history: 8, reading: false, file: null as File | null };
+export const ui = { by: "supplier" as "supplier" | "country", done: false, history: 8, reading: false, file: null as File | null, shops: { by: "", to: "", q: "", shown: 24 } };
 
-const band = (title: string, body: Html, more: { lead?: string; button?: Html } = {}): Html =>
+export const band = (title: string, body: Html, more: { lead?: string; button?: Html } = {}): Html =>
   html`<section class="band"><div class="in"><div class="row between"><h2>${title}</h2>${more.button}</div>${more.lead && html`<p class="muted">${more.lead}</p>`}${body}</div></section>`;
-const button = (action: string, label: string, value = "", go = false): Html => html`<button type="button" class="${go && "go"}" data-do="${action}" data-value="${value}">${label}</button>`;
-const nothing = (words: string): Html => html`<p class="muted">${words}</p>`;
+export const button = (action: string, label: string, value = "", go = false): Html => html`<button type="button" class="${go && "go"}" data-do="${action}" data-value="${value}">${label}</button>`;
+export const nothing = (words: string): Html => html`<p class="muted">${words}</p>`;
 export const current = (): Alert[] => alerts(orders(), limits(), scores, rates(), today());
 export const waiting = (): Quote[] => quotes().filter((q) => q.state === "waiting");
 const budget = () => money(orders(), instalments(), plan(), rates());
@@ -211,7 +212,7 @@ function difference(before: Data | null, after: Data | null): [string, unknown, 
   const keys = new Set([...Object.keys(before ?? {}), ...Object.keys(after ?? {})]);
   return [...keys].filter((k) => !HIDE.has(k) && JSON.stringify(before?.[k]) !== JSON.stringify(after?.[k])).map((k) => [k, before?.[k], after?.[k]]);
 }
-const FIELD: Partial<Record<string, Word>> = { supplierName: "o.supplier", stage: "o.stage", quantity: "t.quantity", allocated: "o.allocated", received: "o.received", unitPrice: "o.price", currency: "pay.currency", deposit: "o.deposit", paid: "pay.paid", refunded: "o.refunded", payments: "o.payments", shipping: "o.shipping", allocation: "o.allocation", refundable: "o.refundable", confirmBy: "o.confirmby", arrivesOn: "o.arrives", followUpOn: "o.follow", product: "t.product", unit: "t.unit", budget: "m.budget", maxPremium: "plan.premium", suppliers: "plan.suppliers", name: "s.name", amount: "pay.amount", due: "pay.on", cancelled: "o.cancelled" };
+const FIELD: Partial<Record<string, Word>> = { supplierName: "o.supplier", stage: "o.stage", quantity: "t.quantity", allocated: "o.allocated", received: "o.received", unitPrice: "o.price", currency: "pay.currency", deposit: "o.deposit", paid: "pay.paid", refunded: "o.refunded", payments: "o.payments", shipping: "o.shipping", allocation: "o.allocation", refundable: "o.refundable", confirmBy: "o.confirmby", arrivesOn: "o.arrives", followUpOn: "o.follow", product: "t.product", unit: "t.unit", budget: "m.budget", maxPremium: "plan.premium", suppliers: "plan.suppliers", name: "s.name", amount: "pay.amount", due: "pay.on", cancelled: "o.cancelled", stores: "g.stores", text: "n.title" };
 interface Entry { id: string; at: string; path: string; before: Data | null; deleted: boolean }
 export const history = (): Entry[] => rows.history.map((r) => ({ id: r.id, ...(r.data as unknown as Omit<Entry, "id">) })).toSorted((a, b) => b.id.localeCompare(a.id));
 /** What a record looked like after this change: what the next change replaced, or what is there now. */
@@ -222,13 +223,14 @@ function after(list: Entry[], i: number): Data | null {
   const [kind, id] = e.path.split("/") as [keyof typeof rows, string];
   return rows[kind]?.find((r) => r.id === id)?.data ?? null;
 }
+const settingName = (id: string): string => (id.startsWith("note.") ? `${w("n.title")}: ${supplierById.get(id.slice(5))?.name ?? id.slice(5)}` : id.replace(/^(site|col|view)\./, ""));
 function changes(): Html {
   const list = history();
   if (!list.length) return nothing(w("d.history.none"));
   return html`<ul class="k-list">${list.slice(0, ui.history).map((e, i) => {
     const now = after(list, i);
     const [kind, id] = e.path.split("/") as [string, string];
-    const who = String((e.before ?? now)?.supplierName || (e.before ?? now)?.name || (kind === "targets" ? short(String((e.before ?? now)?.product)) : kind === "settings" ? id.replace("site.", "") : ""));
+    const who = String((e.before ?? now)?.supplierName || (e.before ?? now)?.name || (kind === "targets" ? short(String((e.before ?? now)?.product)) : kind === "settings" ? settingName(id) : ""));
     const rowsOf = difference(e.before, now);
     return html`<li class="card"><div class="row between"><span>${pill(w(e.deleted ? "d.deleted" : e.before ? "d.changed" : "d.created"), e.deleted ? "bad" : e.before ? "" : "good")} ${w(`kind.${kind}` as Word)} <bdi>${who}</bdi></span><small class="muted">${new Date(e.at).toLocaleString(he() ? "he-IL" : "en-GB", { dateStyle: "medium", timeStyle: "short" })}</small></div>
       ${e.before && kind !== "quotes" && html`<details><summary>${w("d.compare")}</summary><div class="scroll"><table><thead><tr><th>${w("d.field")}</th><th>${w("a.before").length > 0 && (he() ? "לפני" : "Before")}</th><th>${he() ? "אחרי" : "After"}</th></tr></thead><tbody>${rowsOf.slice(0, 40).map(([k, a, b]) => html`<tr><td>${FIELD[k] ? w(FIELD[k]) : k}</td><td dir="auto">${text(a).slice(0, 300)}</td><td dir="auto">${text(b).slice(0, 300)}${typeof a === "number" && typeof b === "number" && a > 0 && html` <small class="muted">(${percent((100 * (b - a)) / a)})</small>`}</td></tr>`)}</tbody></table></div></details>`}
@@ -239,11 +241,11 @@ function data(): Html {
   const kept = fromSite();
   const size = (x: unknown) => (Array.isArray(x) ? x.length : x && typeof x === "object" ? Object.keys(x).length : 0);
   const days = [...new Set(rows.backups.map((r) => String(r.data.day)))].toSorted().toReversed();
-  return html`${band(w("d.site"), html`<div class="row"><label class="btn go k-file"><span>${w("d.site.choose")}</span><input type="file" id="k-site" accept=".json,application/json" /></label>${app.save && button("sitefile", w("d.site.back"))}</div>${Object.keys(kept).length > 0 && html`<p class="muted">${w("d.site.kept")}: ${w("d.site.items", { b: size(kept.bookmarks), n: size(kept.notes), h: size(kept.collection) })}</p>`}`, { lead: w("d.site.text") })}
+  return html`${band(w("d.site"), html`<div class="row"><label class="btn go k-file"><span>${w("d.site.choose")}</span><input type="file" id="k-site" accept=".json,application/json" /></label>${app.save && button("sitefile", w("d.site.back"))}</div>${(Object.keys(kept).length > 0 || shelf().collections.length > 0) && html`<p class="muted">${w("d.site.kept")}: ${w("d.site.items", { b: size(kept.bookmarks), n: size(forTheSite().notes), h: size(kept.collection), c: shelf().collections.filter((c) => !c.deleted).length })}</p>`}`, { lead: w("d.site.text") })}
     ${band(w("d.export"), app.save ? html`<div class="row">${button("excel", w("d.excel"), "", true)}${button("csv", w("d.csv"))}${button("json", w("d.json"))}</div><label class="k-narrow">${w("d.password")}<input type="password" id="k-lock" autocomplete="new-password" /><small>${w("d.password.text")}</small></label>` : nothing(w("d.nodownload")), { lead: w("d.lead") })}
     ${band(w("d.restore"), html`<div class="row"><label class="btn k-file"><span>${w("d.restore.file")}</span><input type="file" id="k-restore" accept=".json,application/json" /></label></div><h3>${w("d.auto")}</h3><p class="muted">${w("d.auto.text")}</p>${days.length ? html`<div class="row">${days.slice(0, 24).map((d) => button("restore", w("d.restore.do", { on: day(d) }), d))}</div>` : nothing(w("d.auto.none"))}`)}
     ${band(w("d.history"), changes())}
     ${band(w("d.wipe"), html`<p>${w("d.wipe.text")}</p><div class="row"><label class="k-narrow">${w("d.wipe.word")}<input type="text" id="k-wipe" autocomplete="off" /></label>${button("wipe", w("d.wipe"))}</div>`)}`;
 }
 
-export const VIEWS: Record<Page, () => Html> = { home, quotes: inbox, plan: planning, compare, risk, data };
+export const VIEWS: Record<Page, () => Html> = { home, quotes: inbox, plan: planning, compare, suppliers: shops, risk, data };

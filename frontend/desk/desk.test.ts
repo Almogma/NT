@@ -6,6 +6,7 @@ import { LIMITS, newOrder, NO_PLAN, type Order, type SavedScenario } from "./mod
 import { doubts, earlier, fingerprint, fromClaude, fromTable, fromText, priceOf, problems, productOf, toCurrency, toDate, tidy, toLanguage, toNumber, toOrder, unitOf } from "./quotes";
 import { blankScenario, fill, lineFrom, otherWays, outcome, reroute } from "./scenario";
 import { fromCsv, fromMail, fromXlsx, toXlsx, unzip, zip } from "./sheets";
+import { find, forSite, joinCollection, joinNote, readCollections, relation, storesFor, type Collection, type Shelf } from "./shelf";
 import { checkBackup, Clash, joinSettings, lock, merge, split, unlock, Vault, type Data, type Db } from "./vault";
 
 const rates: Rates = { ilsPer: { ILS: 1, USD: 4, EUR: 5, JPY: 0.025 }, date: "2026-12-24", source: "test" };
@@ -321,6 +322,65 @@ describe("the vault", () => {
     const both = { bookmarks: ["a", "b"], language: "en", notes: { x: "1", y: "new" }, lists: [{ id: "1", n: 2 }, { id: "2" }], only: 1 };
     expect(joinSettings(old, next).data).toEqual(both);
     expect(joinSettings(next, old).data).toEqual({ ...both, bookmarks: ["a", "b"] });
+  });
+});
+
+describe("the owner's supplier lists", () => {
+  const scores = () => ({ score: 80, risks: [] });
+  const set = (over: Partial<Collection> = {}): Collection => ({ id: "c1", name: "Japan", stores: ["a", "b"], createdAt: "2026-12-01", changedAt: "2026-12-10", deleted: false, ...over });
+  it("keeps the later change of a collection, and a deleted one stays deleted", () => {
+    const [file] = readCollections([{ id: "c1", name: "Japan", stores: ["a", "a", "<b>"], createdAt: "2026-12-01", updatedAt: "2026-12-11" }]);
+    expect(joinCollection(set(), file!).stores).toEqual(["a"]);
+    expect(joinCollection(set({ changedAt: "2026-12-12" }), file!).stores).toEqual(["a", "b"]);
+    expect(joinCollection(set({ deleted: true, stores: [], changedAt: "2026-12-12" }), file!).deleted).toBe(true);
+    const [gone] = readCollections([{ id: "c1", name: "", stores: [], updatedAt: "2026-12-13", deleted: true }]);
+    expect(joinCollection(set(), gone!).deleted).toBe(true);
+  });
+  it("only adds stores when the file does not say when it changed", () => {
+    const [file] = readCollections([{ id: "c1", name: "Old name", stores: ["c"], createdAt: "2026-12-01" }]);
+    expect(joinCollection(set(), file!)).toMatchObject({ name: "Japan", stores: ["a", "b", "c"] });
+    expect(joinCollection(set({ deleted: true, stores: [] }), file!).deleted).toBe(true);
+  });
+  it("reads only what looks like a collection, and writes it back in the site's shape", () => {
+    expect(readCollections([null, 1, { id: "../x", name: "n" }, { id: "ok" }, { id: "ok2", name: " " }])).toEqual([]);
+    expect(readCollections("no")).toEqual([]);
+    const all = [set(), set({ id: "c2", deleted: true })];
+    expect(forSite(all)).toEqual([{ id: "c1", name: "Japan", stores: ["a", "b"], createdAt: "2026-12-01", updatedAt: "2026-12-10" }, { id: "c2", name: "", stores: [], createdAt: "2026-12-01", updatedAt: "2026-12-10", deleted: true }]);
+    expect(readCollections(forSite(all))[0]).toEqual(all[0]);
+  });
+  it("loses no note, and brings the same wording only once", () => {
+    const first = joinNote(null, "call", "2026-12-10");
+    expect(joinNote(first, "call", "2026-12-11")).toBe(first);
+    expect(joinNote(first, "call on Monday", "2026-12-11").text).toBe("call on Monday");
+    const edited = { ...first, text: "sent a mail" };
+    expect(joinNote(edited, "call", "2026-12-12")).toBe(edited);
+    expect(joinNote(edited, "ask about cases", "2026-12-12").text).toBe("sent a mail\n\nask about cases");
+    const erased = { ...first, text: "" };
+    expect(joinNote(erased, "call", "2026-12-12").text).toBe("");
+    expect(joinNote(joinNote(first, "newer", "2026-12-11"), "older", "2026-12-01").text).toContain("newer");
+  });
+  it("says what the owner has with a store", () => {
+    const rows = (status: string) => [{ id: shop.id, data: { status } }];
+    const r = relation(shop.id, [order({ stage: "deposit_paid" }), order({ stage: "negotiating" }), order({ stage: "discovered" }), order({ stage: "fully_paid", cancelled: true })], rows("expired"), [{ id: shop.id, data: { ships_to_israel: true } }]);
+    expect(r).toMatchObject({ bought: 1, talking: 1, hasAccount: true, account: "expired", answered: true });
+    expect(relation(shop.id, [], rows("available"), [])).toMatchObject({ hasAccount: false, answered: null });
+    expect(relation(shop.id, [], rows("anything"), []).account).toBeNull();
+  });
+  it("filters by the owner's own marks, and fills an idea without risky or hidden stores", () => {
+    const shelf: Shelf = { collections: [set({ stores: [shop.id] })], notes: new Map([[other.id, { text: "very kind", seen: [], from: "" }]]), saved: [other.id], relation: (id) => relation(id, [], [], id === shop.id ? [{ id, data: { ships_to_israel: false } }] : []) };
+    const ids = (f: Partial<{ by: string; to: string; q: string }>) => find(shelf, { by: "", to: "", q: "", ...f }, (s) => s.name).map((s) => s.id);
+    expect(ids({ by: "col.c1" })).toEqual([shop.id]);
+    expect(ids({ by: "saved" })).toEqual([other.id]);
+    expect(ids({ q: "KIND very" })).toEqual([other.id]);
+    expect(ids({ by: "col.c1", to: "israel" })).toEqual([]);
+    expect(ids({ by: "col.gone" })).toEqual([]);
+    expect(ids({}).length).toBe(suppliers.length);
+    const all = storesFor("malaysia", shelf, scores, rates, [])!;
+    expect(all.length).toBeGreaterThan(0);
+    expect(all.every((id) => supplierById.get(id)!.country === "MY" && supplierById.get(id)!.status !== "high_risk")).toBe(true);
+    expect(storesFor("malaysia", shelf, scores, rates, [all[0]!])).toHaveLength(all.length - 1);
+    expect(storesFor("contact", shelf, scores, rates, [])).toBeNull();
+    for (const id of storesFor("usa", shelf, scores, rates, [])!) expect(supplierById.get(id)!.shipping.usa?.answer).toBe("yes");
   });
 });
 

@@ -213,6 +213,54 @@ await submit(phone);
 await page.waitForTimeout(300);
 assert.equal(await page.locator("#k-text").inputValue(), "half a mess");
 
+// Suppliers: a collection, a note, an account and an answer, on both devices.
+await page.evaluate(() => { const all = JSON.parse(localStorage.db); all["accounts/gameology"] = { status: "expired" }; all["replies/gameology"] = { ships_to_israel: false, at: "2026-12-23", text: "Sorry <i>no</i>" }; localStorage.db = JSON.stringify(all); dispatchEvent(new Event("storage")); });
+await go("suppliers");
+await sound();
+await shot("suppliers");
+await act("idea", "malaysia");
+await page.waitForFunction(() => "settings/col.idea-malaysia" in JSON.parse(localStorage.db));
+const malaysia = (await db())["settings/col.idea-malaysia"];
+assert.ok(malaysia.stores.length > 0);
+await act("openset", "idea-malaysia");
+assert.equal(await page.locator("#desk .k-shop").count(), malaysia.stores.length);
+await act("leave", `idea-malaysia:${malaysia.stores[0]}`);
+await page.waitForFunction((n) => document.querySelectorAll("#desk .k-shop").length === n, malaysia.stores.length - 1);
+await act("allshops");
+await page.locator("#k-by").selectOption("account");
+await page.waitForFunction(() => document.querySelectorAll("#desk .k-shop").length === 1);
+assert.match(await page.locator(".k-shop").innerText(), /ההתחברות פגה[^]*|לא שולחת לישראל/);
+await act("shop", "gameology");
+await page.locator("#k-note").fill("Kind <b>people</b>");
+await page.locator("#k-fresh").fill("Mine");
+await page.locator("#k-box details").evaluate((d) => (d.open = true));
+if (pictures) await page.locator("#k-box").screenshot({ path: `${pictures}/shop.png` });
+await submit();
+await act("saveview");
+await page.locator("#k-name").fill("My accounts");
+await submit();
+await go("suppliers", phone);
+await phone.locator("#k-find").pressSequentially("kind people".slice(0, 4));
+await phone.waitForFunction(() => document.querySelectorAll("#desk .k-shop").length === 1);
+assert.match(await text(phone), /Kind <b>people<\/b>[^]*Mine/);
+await act("allshops", undefined, phone);
+await phone.locator("#desk .k-view button").first().click();
+await phone.waitForFunction(() => document.querySelectorAll("#desk .k-shop").length === 1 && document.querySelector("#k-by").value === "account");
+const own = Object.keys(await db()).find((k) => k.startsWith("settings/col.") && !k.includes("idea")).slice(13);
+await act("set", own);
+await page.locator("#k-add").selectOption("numazuya").catch(async () => page.locator("#k-add").selectOption({ index: 1 }));
+await submit();
+assert.equal((await db())[`settings/col.${own}`].stores.length, 2);
+await act("shop", "gameology");
+await page.locator('#k-form a[href="#desk-accounts"]').click();
+await page.waitForFunction(() => !document.querySelector("#k-box").open && !document.querySelector("#accounts").hidden);
+await go("suppliers");
+await act("set", "idea-malaysia");
+await page.locator('#k-form [data-do="remove"]').click();
+await page.locator('#k-form [data-do="remove"]').click();
+await page.waitForFunction(() => JSON.parse(localStorage.db)["settings/col.idea-malaysia"].deleted === true);
+await sound();
+
 // Files out, history, delete, restore, the site's own backup.
 await go("data");
 await page.locator("#k-lock").fill("a password");
@@ -226,7 +274,10 @@ const files = await page.evaluate(() => window.files);
 assert.doesNotMatch(files["nt-private.json"], /Sample Cards/);
 assert.deepEqual(files["nt-private.xlsx"].slice(0, 2), [80, 75]);
 assert.match(files["nt-orders.csv"], /Sample Cards/);
-assert.equal(JSON.parse(files["nt-backup.json"]).app, "nt-command-center");
+const sent = JSON.parse(files["nt-backup.json"]);
+assert.equal(sent.app, "nt-command-center");
+assert.equal(sent.data.notes.gameology, "Kind <b>people</b>");
+assert.deepEqual(sent.data.collections.map((c) => [c.name, c.stores.length, c.deleted ?? false]).sort(), [["", 0, true], ["Mine", 2, false]]);
 await go("plan");
 await act("order", id);
 await page.locator('#k-form [data-do="remove"]').click();
@@ -243,10 +294,12 @@ const chooser = page.waitForEvent("filechooser");
 await page.locator("#k-site").click();
 const opened = await chooser;
 await page.evaluate(() => dispatchEvent(new Event("hashchange")));
-const site = { app: "nt-command-center", version: 1, exported_at: "2099-01-01T00:00:00Z", data: { bookmarks: ["a"], notes: { gts: "note" }, deals: [{ ...bought, id: "site-1", supplierName: "From the site", updatedAt: "2026-12-20T00:00:00Z" }] } };
+const site = { app: "nt-command-center", version: 1, exported_at: "2099-01-01T00:00:00Z", data: { bookmarks: ["a"], notes: { gts: "note", gameology: "Kind <b>people</b>" }, collections: [{ id: "idea-malaysia", name: "Back", stores: ["gts"], createdAt: "2026-12-01", updatedAt: "2026-12-02" }, { id: "from-site", name: "From the site", stores: ["gts"], createdAt: "2026-12-01" }], deals: [{ ...bought, id: "site-1", supplierName: "From the site", updatedAt: "2026-12-20T00:00:00Z" }] } };
 await opened.setFiles({ name: "s.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(site)) });
 await page.waitForFunction(() => "settings/siteMeta" in JSON.parse(localStorage.db));
-assert.equal((await db())["orders/site-1"].supplierName, "From the site");
+now = await db();
+assert.equal(now["orders/site-1"].supplierName, "From the site");
+assert.deepEqual([now["settings/col.from-site"].stores, now["settings/col.idea-malaysia"].deleted, now["settings/note.gts"].text, now["settings/note.gameology"].text], [["gts"], true, "note", "Kind <b>people</b>"]);
 await sound();
 await shot("data");
 await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.db)).some((k) => k.startsWith("backups/")), null, { timeout: 8000 });
@@ -262,7 +315,7 @@ assert.equal((await db())["settings/prefs"].language, "en");
 const barriers = [];
 for (const [name, width] of [["desktop", 1200], ["pane", 720], ["phone", 360]]) {
   await page.setViewportSize({ width, height: 900 });
-  for (const tab of ["home", "quotes", "plan", "compare", "risk", "data"]) {
+  for (const tab of ["home", "quotes", "plan", "compare", "suppliers", "risk", "data"]) {
     await go(tab);
     if (tab === "compare") await page.locator("#desk .k-compare article").last().locator("details").evaluateAll((all) => all.forEach((d) => (d.open = true)));
     await sound();
@@ -282,7 +335,7 @@ for (const [name, width] of [["desktop", 1200], ["pane", 720], ["phone", 360]]) 
 assert.deepEqual((await text()).split("\n").filter((l) => /[\u0590-\u05ff]/.test(l) && !/Scenario/.test(l)), [], "Hebrew left in the English page"); // a scenario keeps the name it was given
 
 // Delete everything: the store accounts stay.
-await page.evaluate(() => { const all = JSON.parse(localStorage.db); all["accounts/shop"] = { status: "active" }; localStorage.db = JSON.stringify(all); });
+await page.evaluate(() => { const all = JSON.parse(localStorage.db); for (const k of ["accounts/gameology", "replies/gameology"]) delete all[k]; all["accounts/shop"] = { status: "active" }; localStorage.db = JSON.stringify(all); });
 await go("data");
 await page.locator("#k-wipe").fill("delete");
 await act("wipe");
