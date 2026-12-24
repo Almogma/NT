@@ -41,7 +41,12 @@ def sync_sources(connection: Connection, data: Dataset) -> None:
     loader = Loader(connection)
     loader.load(data)
     # Shipping pages and news feeds are followed by the scheduled job only, with its own state.
-    allowed = [w for w in data.watch if w.allowed and w.connector in SAVE]
+    pages: dict = {}
+    for watch in data.watch:
+        if watch.allowed and watch.connector in SAVE:
+            # A page is one source here. Its first watch is the box; the job also reads the case.
+            pages.setdefault((watch.kind, str(watch.url)), watch)
+    allowed = list(pages.values())
     connection.execute(
         text(
             "UPDATE source SET enabled = false, next_run_at = NULL"
