@@ -29,7 +29,7 @@ export interface Settings {
   digest: number | null;
 }
 
-/** On 24 December 2026 the owner asked for good prices at reliable shops, then also for every case at a reliable shop. */
+/** On 24 December 2026 the owner asked for good prices at reliable shops, then to be told without asking of boxes and cases at reliable shops, and of official news. */
 export const DEFAULTS: Settings = {
   language: "he", currency: "ILS", detail: "normal", images: true, categories: [...MODES.deals], frequency: "instant",
   quiet: null, urgent: false, minScore: null, maxPremium: null, destinations: "any", digest: null,

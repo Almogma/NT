@@ -30,7 +30,7 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 - News about an offer that was sent before answers the earlier message. A change the owner did not ask to hear of rewrites that message in silence.
 - More than four at one time become one message. Critical news always comes alone.
 - News from before the bot was connected, and news older than three days, is not sent.
-- Until the owner chooses otherwise, good deals are sent, and every case at a reliable shop that opens, returns or gets cheaper (`DEFAULTS` in `settings.ts`). The monitoring marks such a case with the tags `sealed_case` and `trusted`. A case at another seller is only in the list.
+- Until the owner chooses otherwise, three kinds of news are sent (`DEFAULTS` in `settings.ts`): good deals, official announcements, and every box or case at a reliable shop that opens, returns or gets cheaper. The monitoring marks the last kind, and the official news that matters, with the tag `push`. The rest is only in the lists.
 
 ## Security
 

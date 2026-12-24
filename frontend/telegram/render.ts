@@ -240,9 +240,9 @@ export function renderCard(card: Card, settings: Settings, context: Context = {}
 /** One piece of news. `ended` marks an old message whose offer closed since. */
 export function renderEvent(event: Event, settings: Settings, context: Context = {}, ended = false): Message {
   const v = new Voice(settings, context.rates);
-  const { icon, name } = v.category(event.category === "sealed_case" && about(event).includes("trusted_case") ? "trusted_case" : event.category);
+  const { icon, name } = v.category(event.category === "sealed_case" && about(event).includes("trusted_offer") ? "trusted_offer" : event.category);
   const { card, supplier } = event;
-  const head = [context.example && `🧪 <i>${v.t("example")}</i>`, ended ? `⛔ ${bold(v.t("ended"))}` : null, `${icon} ${bold(name)}`].filter((r): r is string => Boolean(r));
+  const head = [event.tags?.includes("test") && `🧪 <i>${v.t("test")}</i>`, context.example && `🧪 <i>${v.t("example")}</i>`, ended ? `⛔ ${bold(v.t("ended"))}` : null, `${icon} ${bold(name)}`].filter((r): r is string => Boolean(r));
   const changes = event.changes?.length ? [bold(v.t("changed")), ...changeLines(v, event.changes, card?.price.currency ?? null)] : [];
   if (card) {
     return {

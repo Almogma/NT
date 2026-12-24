@@ -89,7 +89,7 @@ const texts = {
   "set.title": ["Settings", "הגדרות"],
   "set.lead": ["Press a line to change it.", "לחיצה על שורה משנה אותה."],
   "set.mode": ["What to send", "מה לשלוח"],
-  "mode.deals": ["🔥 Good deals only", "🔥 רק מציאות"],
+  "mode.deals": ["🔥 Worth buying", "🔥 כדאי לקנות"],
   "mode.all": ["📡 Everything", "📡 הכול"],
   "mode.official": ["🏛 Official news", "🏛 הודעות רשמיות"],
   "mode.own": ["my own choice", "בחירה אישית"],

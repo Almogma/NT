@@ -144,10 +144,10 @@ test("settings survive the trip through a link", () => {
   for (const bad of ["", "short", "________________", `${encode(all)}!`]) expect(decode(bad)).toBeNull();
 });
 
-test("only good deals are sent until the owner chooses more", () => {
+test("only what is worth buying is sent until the owner chooses more", () => {
   expect(modeOf(DEFAULTS)).toBe("deals");
   expect(decide(news("x", "good_price"), DEFAULTS, none, NOW).send).toBe("now");
-  expect(decide(news("x", "price_drop"), DEFAULTS, none, NOW).send).toBe("no");
+  expect(decide(news("x", "price_rise"), DEFAULTS, none, NOW).send).toBe("no");
   expect(decide(news("x", "price_drop"), settings({ categories: ["sealed_case"] }), none, NOW).send).toBe("no");
   expect(decide(news("x", "price_drop", { tags: ["sealed_case"] }), settings({ categories: ["sealed_case"] }), none, NOW).send).toBe("now");
 });
@@ -414,13 +414,18 @@ test("reliable shops lead a list, and the others are counted apart with a warnin
   expect(open(w, "cases", 99)!.text).toContain("3 מתוך 3");
 });
 
-test("any case at a reliable shop is told by itself, and one at an unknown seller is not", () => {
-  const at = (tags: string[], category = "sealed_case") => decide(news("x", category, { tags }), DEFAULTS, none, NOW).send;
-  expect(at(["trusted"])).toBe("now");
-  expect(at(["sealed_case", "trusted"], "price_drop")).toBe("now");
-  expect(at([])).toBe("no");
-  expect(at(["trusted"], "price_drop")).toBe("no");
-  expect(renderEvent(news("x", "sealed_case", { tags: ["trusted"] }), settings()).text).toContain("קייס בחנות אמינה");
+test("what the monitoring marks for a push comes by itself, and the rest of its kind does not", () => {
+  const at = (category: string, tags: string[], s = DEFAULTS, card: Card | null = offer("offer:x")) => decide(news("x", category, { tags, card }), s, none, NOW).send;
+  for (const c of ["new_preorder", "restock", "price_drop", "sealed_case"]) {
+    expect(at(c, ["push"]), c).toBe("now");
+    expect(at(c, ["trusted"]), c).toBe("no");
+    expect(at(c, ["push"], settings({ categories: ["super_hot"] })), c).toBe("no");
+  }
+  expect(at("new_preorder", ["push"], DEFAULTS, null)).toBe("now");
+  expect(at("new_product", ["push"], DEFAULTS, null)).toBe("now");
+  expect(at("new_product", [])).toBe("no");
+  expect(renderEvent(news("x", "sealed_case", { tags: ["push"] }), settings()).text).toContain("בחנות אמינה");
+  expect(renderEvent(news("x", "sealed_case", { tags: ["test"] }), settings()).text).toContain("הודעת בדיקה");
 });
 
 test("a run with nothing to send leaves the large file closed", async () => {

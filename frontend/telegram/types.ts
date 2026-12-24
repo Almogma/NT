@@ -91,7 +91,7 @@ export interface Event {
   priority: number;
   /** May come in quiet hours, when the owner allows it. */
   critical?: boolean;
-  /** What else it is about: sealed_case, wholesale, shipmycards, estimate. */
+  /** What else it is about: push, trusted, sealed_case, wholesale, shipmycards, estimate, test. */
   tags?: string[];
   ref?: string | null;
   previous?: string | null;
