@@ -115,6 +115,14 @@ def test_a_changed_rule_is_handed_to_research_and_its_text_is_kept_nowhere(site)
     assert supplier(run, RULED).shipping.status == "confirmed"
 
 
+def test_rules_that_name_no_place_are_a_starting_point_and_not_a_failure():
+    assert shipping.read_page("<main><p>Vos commandes : expédition en 1 jour.</p></main>") == []
+    [mark] = shipping.read_page("<main><p>Versandkostenpauschale von 5,99 Euro</p></main>")
+    assert mark.startswith("cost:")
+    with pytest.raises(Unreadable):
+        shipping.read_page("<main><p>Page not found</p></main>")
+
+
 def change(field, before, after):
     return history.Change(
         id="x",
