@@ -136,10 +136,10 @@
     "name": "Collector's Cache",
     "country": "US",
     "website": "https://www.collectorscache.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet. Bandai names it in its shop list for the Gundam trial event.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג בוקס NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה. Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "reason": "A comparison site says it lists Naruto products, sold out. Its robots.txt keeps programs out of its shipping and help pages.",
+    "reason_he": "לפי אתר השוואה היא מציגה מוצרי נארוטו, שאזלו. קובץ robots.txt חוסם תוכנות מעמודי המשלוחים והעזרה.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
     "found_at": "2026-12-23T18:59:30Z"
   },
   {
@@ -1197,5 +1197,49 @@
     "next_step": "Check by hand only.",
     "next_step_he": "לבדוק ידנית בלבד.",
     "found_at": "2026-12-24T19:41:25Z"
+  },
+  {
+    "id": "ninpo-store-es",
+    "name": "Ninpo Store",
+    "country": "ES",
+    "website": "https://ninpostore.com/",
+    "reason": "Israel is in its checkout country list, but its shipping page prices only Europe. A comparison site shows its NT-01 box at EUR 139.95, sold out. Its terms bar automated reading.",
+    "reason_he": "ישראל מופיעה ברשימת המדינות בקופה שלה, אבל בעמוד המשלוחים יש מחיר רק לאירופה. לפי אתר השוואה בוקס NT-01 עלה בה 139.95 אירו ואזל. התקנון אוסר קריאה אוטומטית.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T21:35:00Z"
+  },
+  {
+    "id": "blowout-cards",
+    "name": "Blowout Cards",
+    "country": "US",
+    "website": "https://www.blowoutcards.com/",
+    "reason": "A large US card shop, open since 1999. A web search shows a sleeved One Piece OP-16 booster there. Its product pages are closed to programs, and its list of countries does not name Israel.",
+    "reason_he": "חנות קלפים אמריקאית גדולה, פועלת מאז 1999. לפי חיפוש ברשת יש בה בוסטר מוסלב של One Piece OP-16. עמודי המוצר חסומים לתוכנות, וברשימת המדינות שלה אין את ישראל.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T21:35:00Z"
+  },
+  {
+    "id": "coolstuffinc",
+    "name": "CoolStuffInc",
+    "country": "US",
+    "website": "https://www.coolstuffinc.com/",
+    "reason": "A US shop that sells One Piece boxes and has written about the 2027 Naruto game. Its pages came back empty to programs.",
+    "reason_he": "חנות אמריקאית שמוכרת בוקסים של One Piece וכתבה על משחק נארוטו של 2027. העמודים שלה חזרו ריקים לתוכנות.",
+    "next_step": "Check by hand whether it lists Naruto and ships to Israel.",
+    "next_step_he": "לבדוק ידנית אם היא מציגה נארוטו ושולחת לישראל.",
+    "found_at": "2026-12-24T21:35:00Z"
+  },
+  {
+    "id": "herotcg-eu",
+    "name": "HeroTCG",
+    "country": "CH",
+    "website": "https://herotcg.eu/",
+    "reason": "A wholesaler for registered businesses, run by ECT GmbH of Zug, with a warehouse in the Netherlands and a EUR 499 minimum. It names Naruto without saying which game, and delivers only to the EU, Switzerland and Norway. Its terms bar automated reading.",
+    "reason_he": "סיטונאי לעסקים רשומים בלבד, של ECT GmbH מצוג, עם מחסן בהולנד ומינימום הזמנה של 499 אירו. הוא מזכיר את נארוטו בלי לציין איזה משחק, ושולח רק לאיחוד האירופי, לשווייץ ולנורווגיה. התקנון אוסר קריאה אוטומטית.",
+    "next_step": "Useful only with a registered business and an address in Europe.",
+    "next_step_he": "מתאים רק עם עסק רשום וכתובת באירופה.",
+    "found_at": "2026-12-24T21:35:00Z"
   }
 ]
