@@ -3,7 +3,7 @@ import type { Category } from "./categories";
 import type { Card, Event, ListedShop } from "./types";
 
 const shop: ListedShop = {
-  id: "example", name: "Example Shop", country: "JP", city: "Osaka", ships_from: "JP", wholesale: false, credibility: 92, rating: 4.8, reviews: 1240, reviews_url: null,
+  id: "example", name: "Example Shop", country: "JP", city: "Osaka", ships_from: ["JP"], wholesale: false, credibility: 92, rating: 4.8, reviews: 1240, reviews_url: null,
   israel: "confirmed", usa: "confirmed", shipmycards: "confirmed", url: null,
 };
 

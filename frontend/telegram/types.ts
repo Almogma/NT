@@ -13,11 +13,13 @@ export interface Said {
   value?: number | string | null;
 }
 export interface Shop {
-  id: string;
+  /** Null for a seller without a page on the site. */
+  id: string | null;
   name: string;
   country: string | null;
   city?: string | null;
-  ships_from?: string | null;
+  /** Countries. */
+  ships_from?: string[] | null;
   wholesale?: boolean | null;
   credibility: number | null;
   rating: number | null;
@@ -71,7 +73,7 @@ export interface Card {
     score: number | null;
     why: Said[];
     but: Said[];
-    conflicts?: boolean;
+    conflicts?: number;
   };
 }
 export interface Change {
@@ -100,6 +102,7 @@ export interface Event {
   url?: string | null;
 }
 export interface ListedShop extends Shop {
+  id: string;
   israel: string | null;
   usa: string | null;
   shipmycards: string | null;
@@ -112,7 +115,6 @@ export interface ListedProduct {
   language: string;
   release_date: string | null;
   official_url: string | null;
-  msrp: Amount | null;
 }
 export interface Cards {
   version: number;
@@ -138,11 +140,7 @@ export interface Health {
   due_at?: string | null;
   queue?: { waiting: number | null; retrying?: number | null; dead?: number | null } | null;
   latency_minutes?: { median: number | null; p90: number | null } | null;
-  usage?: { name: string; used: number; limit: number; period: string }[] | null;
+  usage?: { name: string; used: number; limit: number | null; period: string }[] | null;
   incidents?: { at: string; ended_at: string | null; what: Words }[] | null;
-  stores?: number | null;
-  products?: number | null;
-  sources_ok?: number | null;
-  sources_failed?: number | null;
-  pending_verification?: number | null;
+  counts?: { stores: number; products: number; sources_ok: number; sources_failing: number; pending_verification: number } | null;
 }

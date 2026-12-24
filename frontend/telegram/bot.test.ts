@@ -368,7 +368,7 @@ test("a message that is too long is cut between paragraphs", () => {
 });
 
 test("a forwarded post is judged, and nothing of it is kept", async () => {
-  files.cards = { ...data, products: [{ id: "nt-01-en", name: "Booster Pack", code: "NT-01", language: "en", release_date: null, official_url: null, msrp: null }] };
+  files.cards = { ...data, products: [{ id: "nt-01-en", name: "Booster Pack", code: "NT-01", language: "en", release_date: null, official_url: null }] };
   await write("Naruto NT-01 English booster box, USD 40, PayPal friends and family only, DM me");
   const { text } = calls.at(-1)!.body;
   wellFormed(text);
@@ -377,4 +377,13 @@ test("a forwarded post is judged, and nothing of it is kept", async () => {
   await write("hello there");
   expect(calls.at(-1)!.body.text).toContain("לא מצאתי");
   expect((await env.DB.prepare("SELECT value FROM meta").all<{ value: string }>()).results).toEqual([{ value: String(OWNER) }]);
+});
+
+test("changes as the monitoring writes them", () => {
+  const event = news("x", "price_drop", { changes: [{ field: "price", before: "USD 1,390.00", after: "10900" }, { field: "shipmycards", before: null, after: "supported" }, { field: "usa", before: "policy", after: "unsupported" }, { field: "refund", before: "a <b>", after: "x".repeat(300) }] });
+  const { text } = renderEvent(event, settings({ language: "en" }));
+  wellFormed(text);
+  expect(text).toContain("Price: $1,390 USD → <b>$109 USD</b>");
+  expect(text).toContain("Shipping to ShipMyCards: not confirmed → <b>confirmed</b>");
+  expect(text).toContain("Shipping to the USA: confirmed → <b>no</b>");
 });

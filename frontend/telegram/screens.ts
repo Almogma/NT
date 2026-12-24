@@ -3,6 +3,7 @@ import { CATEGORIES, CATEGORY_IDS, MODES, isCategory, type Category, type Mode }
 import { SITE, assemble, bold, chunk, hash, joined, line, links, premium, renderCard, shippingLine, shopLines, shopName, web, type Button, type Message } from "./render";
 import { MISSING, VERDICTS, WARNINGS, measured, readPost } from "./post";
 import { CURRENCIES, DESTINATIONS, DETAILS, FREQUENCIES, dayIn, encode, modeOf, type Marks, type Settings } from "./settings";
+import { ships } from "./shipping";
 import type { Card, Cards, Event, Health, ListedShop } from "./types";
 import { Voice, escape } from "./words";
 
@@ -181,7 +182,7 @@ function offers(w: World, list: string): Card[] | null {
   const open = cards.filter((c) => c.active);
   switch (list) {
     case "hot": return open.filter((c) => HOT.has(c.tier)).toSorted(best);
-    case "latest": return open.filter((c) => c.verification.found_at).toSorted((a, b) => b.verification.found_at!.localeCompare(a.verification.found_at!)).slice(0, 30);
+    case "latest": return open.filter((c) => c.verification.found_at).toSorted((a, b) => Date.parse(b.verification.found_at!) - Date.parse(a.verification.found_at!)).slice(0, 30);
     case "english": return open.filter((c) => c.product.language === "en").toSorted(best);
     case "japanese": return open.filter((c) => c.product.language === "ja").toSorted(best);
     case "cases": return open.filter((c) => /_case$/.test(c.product.unit ?? "") && OPEN.has(c.purchase.state)).toSorted(best);
@@ -274,11 +275,10 @@ export function prices(w: World, product: string | null): Message {
 
 // ---------- Shops ----------
 
-const yes = (x: string | null): boolean => x === "confirmed" || x === "yes";
 const SHOPS = 8;
 export function shops(w: World, list: "israel" | "usa" | "shipmycards" | "suppliers", asked: number): Message {
   const v = voice(w);
-  const all = w.data.suppliers.filter((s) => list === "suppliers" || yes(s[list])).toSorted((a, b) => (b.credibility ?? -1) - (a.credibility ?? -1) || a.name.localeCompare(b.name));
+  const all = w.data.suppliers.filter((s) => list === "suppliers" || ships(s[list]) === true).toSorted((a, b) => (b.credibility ?? -1) - (a.credibility ?? -1) || a.name.localeCompare(b.name));
   const page = Math.min(asked, Math.max(0, Math.ceil(all.length / SHOPS) - 1));
   const shown = all.slice(page * SHOPS, (page + 1) * SHOPS);
   const rows = shown.map((s, i) => `${page * SHOPS + i + 1}. ${bold(shopName(v, s.name))} ${joined([v.country(s.country), s.credibility === null ? v.t("credibility.none") : v.t("credibility", { n: s.credibility })])}`);
@@ -318,17 +318,17 @@ export function status(w: World): Message {
   const v = voice(w);
   const h = w.health;
   const state = h?.worker.status ?? null;
-  const known = <T>(x: T | null | undefined): x is T => x !== null && x !== undefined;
+  const n = h?.counts;
   return plain(
     assemble(v, [
       [`${state === "ok" ? "🟢" : state === "late" ? "🟡" : state === "stopped" ? "🔴" : "⚪"} ${bold(say(w.settings, state ? `status.${state}` : "status.unknown"))}`],
       [
         h?.worker.last_ok_at ? say(w.settings, "status.last", { when: v.moment(h.worker.last_ok_at) }) : null,
         h?.worker.next_at ? say(w.settings, "status.next", { when: v.moment(h.worker.next_at) }) : null,
-        known(h?.stores) && known(h.products) ? say(w.settings, "status.watched", { stores: h.stores, products: h.products }) : null,
-        known(h?.sources_ok) && known(h.sources_failed) ? say(w.settings, "status.sources", { ok: h.sources_ok, failed: h.sources_failed }) : null,
-        known(h?.pending_verification) ? say(w.settings, "status.verify", { n: h.pending_verification }) : null,
-        known(h?.latency_minutes?.median) ? say(w.settings, "status.latency", { n: Math.round(h.latency_minutes.median) }) : null,
+        n ? say(w.settings, "status.watched", { stores: n.stores, products: n.products }) : null,
+        n ? say(w.settings, "status.sources", { ok: n.sources_ok, failed: n.sources_failing }) : null,
+        n ? say(w.settings, "status.verify", { n: n.pending_verification }) : null,
+        h?.latency_minutes?.median ? say(w.settings, "status.latency", { n: Math.round(h.latency_minutes.median) }) : null,
       ],
       [say(w.settings, "status.delivery", { ...w.delivery })],
       h?.incidents?.length ? [bold(say(w.settings, "status.incidents")), ...h.incidents.slice(0, 3).map((i) => `• ${v.moment(i.at)}: ${escape(v.pick(i.what))}`)] : [],
@@ -353,7 +353,7 @@ export function briefing(w: World, example = false): Message {
     ...w.data.releases.filter((r) => r.date >= today && r.date <= until).map((r) => ({ date: r.date, text: escape(v.pick(r.title)) })),
     ...w.data.cards.filter((c) => c.active && c.purchase.deadline && c.purchase.deadline >= today && c.purchase.deadline <= until).map((c) => ({ date: c.purchase.deadline!, text: say(w.settings, "digest.closes", { name: joined([escape(c.product.code ?? c.product.name), v.unit(c.product.unit)]), shop: shopName(v, c.supplier?.name ?? "") }) })),
   ].toSorted((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
-  const failed = w.health?.sources_failed;
+  const failed = w.health?.counts?.sources_failing;
   return plain(
     assemble(v, [
       [example && `🧪 <i>${v.t("example")}</i>`, `📰 ${bold(say(w.settings, "digest.title"))} · ${v.day(new Date(w.now).toISOString())}`].filter((r): r is string => Boolean(r)),
