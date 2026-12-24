@@ -503,8 +503,17 @@
     "url": "https://ultraman-cardgame.com/page/ca/news/news-detail/259",
     "checked_at": "2026-12-24T21:57:00Z",
     "kind": "official_statement",
-    "text": "The official site of the Ultraman Card Game lists a release tournament at the shop, 530 Yonge Street, in February 2026.",
-    "text_he": "האתר הרשמי של משחק הקלפים Ultraman מציג טורניר השקה בחנות, ב-530 Yonge Street, בפברואר 2026.",
+    "text": "The official site of the Ultraman Card Game, published by Tsuburaya Productions, lists a release tournament at the shop, 530 Yonge Street, in February 2026.",
+    "text_he": "האתר הרשמי של משחק הקלפים Ultraman, של Tsuburaya Productions, מציג טורניר השקה בחנות, ב-530 Yonge Street, בפברואר 2026.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-canada.pdf",
+    "checked_at": "2026-12-24T21:57:00Z",
+    "kind": "official_statement",
+    "text": "Bandai's Gundam Card Game site names Banana Games and Hobby in its list of Canadian shops for a store trial event. The list gives no street address.",
+    "text_he": "האתר של משחק הקלפים Gundam של Bandai מציין את Banana Games and Hobby ברשימת החנויות בקנדה לאירוע התנסות. הרשימה לא כוללת כתובת.",
     "topic": "bandai_history",
     "direction": "supports"
    },
