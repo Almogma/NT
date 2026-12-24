@@ -122,6 +122,21 @@ class Reviews(Model):
     at: AwareDatetime
 
 
+class Doubt(Model):
+    """What the shop's title says against our record of the listing. Ids as in identity.py."""
+
+    id: str
+    value: str | None = None
+
+
+class Listed(Model):
+    """What the title says is sold, and whether its price is the price of that."""
+
+    confidence: Literal["certain", "likely", "possible", "none"]
+    comparable: bool
+    warnings: list[Doubt]
+
+
 class TierChange(Model):
     at: AwareDatetime
     before: str
@@ -166,6 +181,11 @@ def refused(item: "Opportunity", now: datetime) -> bool:
         and item.state in OPEN
         and now - item.verified_at <= LISTING
     )
+
+
+def comparable(item: "Opportunity") -> bool:
+    """A deposit, or the price of what may be another package, is measured against nothing."""
+    return item.price_kind == "full" and (item.identity is None or item.identity.comparable)
 
 
 def run_checks(
@@ -221,10 +241,16 @@ def run_checks(
     else:
         ready = item.state in OPEN and not refused(item, now)
         check("availability", ready, "not_orderable", item.url, item.verified_at)
-    check("price", True if item.price_minor else None, "no_price", item.url, item.verified_at)
+    alike = comparable(item)
+    if item.price_minor and not alike:
+        check("price", False, "not_comparable", item.url, item.verified_at)
+    else:
+        check("price", True if item.price_minor else None, "no_price", item.url, item.verified_at)
 
     measure = item.prices.msrp or item.prices.estimate
-    if measure is item.prices.msrp or limits.estimate_allows == "interesting":
+    if not alike:
+        checks.append(Check(id="msrp", passed=None))
+    elif measure is item.prices.msrp or limits.estimate_allows == "interesting":
         passed = True if item.prices.msrp else None
         check("msrp", passed, "no_msrp", measure.url if measure else None)
     else:
@@ -356,7 +382,13 @@ def explain(
             why.append(Said(id=f"near_{name}", value=above, url=url))
         else:
             but.append(Said(id=f"above_{name}", value=above, url=url))
-    if item.price_minor and not prices.msrp:
+    if item.price_kind == "deposit":
+        but.append(Said(id="price_is_deposit", url=item.url))
+    if item.identity and not item.identity.comparable:
+        but.append(Said(id="listing_mismatch", url=item.url))
+    elif item.identity and item.identity.warnings:
+        but.append(Said(id="listing_unclear", url=item.url))
+    if item.price_minor and comparable(item) and not prices.msrp:
         but.append(Said(id="msrp_estimated" if prices.estimate else "msrp_unknown"))
     if prices.previous and now - prices.previous.at <= PRICE_NEWS:
         moved = Said(id="price_drop", value=abs(prices.previous.percent), url=item.url)

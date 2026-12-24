@@ -20,10 +20,10 @@
  ],
  "runs": [
   {
-   "id": "local:20261224T065218",
+   "id": "local:20261224T065409",
    "agent": "monitor",
-   "started_at": "2026-12-24T06:52:18.504568Z",
-   "finished_at": "2026-12-24T06:52:18.588030Z",
+   "started_at": "2026-12-24T06:54:09.238708Z",
+   "finished_at": "2026-12-24T06:54:09.354729Z",
    "status": "ok",
    "trigger": "manual",
    "sources_checked": 0,
@@ -31,7 +31,7 @@
    "searches": 0,
    "new_suppliers": 48,
    "new_opportunities": 39,
-   "records_updated": 38,
+   "records_updated": 43,
    "duplicates_prevented": 0,
    "workers": [
     {
@@ -94,19 +94,19 @@
      "checked": 93,
      "verified": 93,
      "new": 39,
-     "updated": 40,
-     "unchanged": 14,
+     "updated": 41,
+     "unchanged": 13,
      "failed": 0,
      "skipped": 0,
-     "seconds": 0.06
+     "seconds": 0.09
     },
     {
      "id": "quality",
      "checked": 862,
      "verified": 862,
      "new": 0,
-     "updated": 167,
-     "unchanged": 695,
+     "updated": 172,
+     "unchanged": 690,
      "failed": 0,
      "skipped": 0,
      "seconds": null
@@ -143,7 +143,7 @@
    "id": "local:20261224T064747",
    "agent": "monitor",
    "started_at": "2026-12-24T06:47:47.008679Z",
-   "finished_at": "2026-12-24T06:52:18.450552Z",
+   "finished_at": "2026-12-24T06:54:09.160398Z",
    "status": "ok",
    "trigger": "manual",
    "sources_checked": 0,

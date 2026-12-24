@@ -7,11 +7,11 @@ export const EVIDENCE_METHODS = ["monitoring", "research"] as const;
 export const CONFIDENCES = ["high", "medium", "low"] as const;
 /** Before the "/" in a fact's name. After it: an allocation question, a checkout fact, a payment method, a risk rule, a review platform or a unit. */
 export const EVIDENCE_FIELDS = [
-  "state", "price", "quantity", "max_per_customer", "deposit", "deadline",
+  "title", "state", "price", "price_kind", "quantity", "max_per_customer", "deposit", "deadline",
   "wholesale_account", "bulk_discount", "minimum_quantity", "allocation", "allocation_terms", "preorder", "cancellation", "refund",
   "israel", "carriers", "shipping_cost", "israel_rate", "delivery_time", "minimum_order", "restrictions", "insurance", "tracking",
   "checkout", "payments", "risks", "reviews", "review_summary",
-  "code", "name", "release_date", "packaging", "start", "end",
+  "code", "name", "release_date", "packaging", "barcode", "sold_in", "start", "end",
 ] as const;
 export type EvidenceField = (typeof EVIDENCE_FIELDS)[number];
 

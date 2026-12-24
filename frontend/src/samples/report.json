@@ -2,7 +2,7 @@
  "version": 1,
  "date": "2026-12-24",
  "since": "2026-12-23T06:47:47.008679Z",
- "generated_at": "2026-12-24T06:52:18.504568Z",
+ "generated_at": "2026-12-24T06:54:09.238708Z",
  "runs": {
   "monitor": 26,
   "research": 2,
@@ -1543,6 +1543,18 @@
    },
    {
     "title": {
+     "en": "NT-01 booster box at PochaCards, HKD 400.00",
+     "he": "NT-01 קופסת בוסטרים ב-PochaCards, HKD 400.00"
+    },
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "change": null,
+    "importance": "high",
+    "supplier": "pochacards",
+    "product": "nt-01-ja",
+    "opportunity": "offer:pochacards/nt-01-ja/booster_box"
+   },
+   {
+    "title": {
      "en": "ST-01 starter deck at PochaCards, HKD 85.00",
      "he": "ST-01 חפיסת התחלה ב-PochaCards, HKD 85.00"
     },
@@ -1603,15 +1615,15 @@
    },
    {
     "title": {
-     "en": "NT-01 booster box at PochaCards, HKD 400.00",
-     "he": "NT-01 קופסת בוסטרים ב-PochaCards, HKD 400.00"
+     "en": "NT-01 booster box at TCG Factory",
+     "he": "NT-01 קופסת בוסטרים ב-TCG Factory"
     },
-    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
     "change": null,
     "importance": "high",
-    "supplier": "pochacards",
-    "product": "nt-01-ja",
-    "opportunity": "offer:pochacards/nt-01-ja/booster_box"
+    "supplier": "tcg-factory",
+    "product": "nt-01-en",
+    "opportunity": "offer:tcg-factory/nt-01-en/booster_box"
    },
    {
     "title": {
@@ -1624,18 +1636,6 @@
     "supplier": "shumiya",
     "product": "nt-01-ja",
     "opportunity": "offer:shumiya/nt-01-ja/booster_box"
-   },
-   {
-    "title": {
-     "en": "NT-01 booster box at TCG Factory",
-     "he": "NT-01 קופסת בוסטרים ב-TCG Factory"
-    },
-    "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
-    "change": null,
-    "importance": "high",
-    "supplier": "tcg-factory",
-    "product": "nt-01-en",
-    "opportunity": "offer:tcg-factory/nt-01-en/booster_box"
    },
    {
     "title": {
@@ -5941,6 +5941,101 @@
     "importance": "low",
     "supplier": null,
     "product": "nt-01-ja",
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ST-01 Starter Deck Naruto Uzumaki",
+     "he": "ST-01 Starter Deck Naruto Uzumaki"
+    },
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st01.php",
+    "change": {
+     "field": "packaging",
+     "before": "starter_display=6 starter_deck",
+     "after": "starter_case=8 starter_display, starter_display=6 starter_deck",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": "st-01-en",
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ST-01 Starter Deck Naruto Uzumaki",
+     "he": "ST-01 Starter Deck Naruto Uzumaki"
+    },
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/st01.php",
+    "change": {
+     "field": "packaging",
+     "before": null,
+     "after": "starter_case=8 starter_display, starter_display=6 starter_deck",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": "st-01-ja",
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ST-02 Starter Deck Sasuke Uchiha",
+     "he": "ST-02 Starter Deck Sasuke Uchiha"
+    },
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st02.php",
+    "change": {
+     "field": "packaging",
+     "before": "starter_display=6 starter_deck",
+     "after": "starter_case=8 starter_display, starter_display=6 starter_deck",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": "st-02-en",
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ST-03 Starter Deck Gaara",
+     "he": "ST-03 Starter Deck Gaara"
+    },
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st03.php",
+    "change": {
+     "field": "packaging",
+     "before": "starter_display=6 starter_deck",
+     "after": "starter_case=8 starter_display, starter_display=6 starter_deck",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": "st-03-en",
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "DP-01 Double Pack Set Vol.1",
+     "he": "DP-01 Double Pack Set Vol.1"
+    },
+    "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+    "change": {
+     "field": "packaging",
+     "before": "display=8 double_pack",
+     "after": "display=8 double_pack, double_case=6 display",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": "dp-01-en",
     "opportunity": null
    },
    {

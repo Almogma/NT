@@ -13,9 +13,11 @@ UNIT_LABELS = {
     "booster_box": "box",
     "booster_case": "case",
     "starter_display": "display",
+    "starter_case": "case",
     "display": "display",
+    "double_case": "case",
 }
-KIND_IN_DB = {"display": "other"}
+KIND_IN_DB = {"display": "other", "starter_case": "other", "double_case": "other"}
 
 
 class Loader:

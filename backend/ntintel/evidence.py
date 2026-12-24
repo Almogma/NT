@@ -338,6 +338,10 @@ class Gather:
         amount = _money(item.deposit_minor, item.deposit_currency)
         about.add("deposit", seen(money(item.deposit_minor, item.deposit_currency), amount))
         about.add("deadline", seen(item.deadline))
+        if (listing := self.offers.get(key)) and item.origin == "offer":
+            about.add("title", seen(listing.title, at=listing.checked_at))
+            if listing.price_kind != "full":
+                about.add("price_kind", seen(listing.price_kind, at=listing.checked_at))
         if item.origin == "offer" and key in self.checkouts:
             self._checkout(about, self.checkouts[key])
         return about
@@ -379,6 +383,14 @@ class Gather:
                     he=f"{unit.quantity} × {inside.he}",
                 )
             ]
+        for code in product.barcodes:
+            proof = max(code.sources, key=lambda s: s.checked_at)
+            read = Seen(code.value, proof.url, proof.checked_at, CONFIDENCE[code.status])
+            about.facts[f"barcode/{code.unit}"] = [read]
+        for market in product.sold_in:
+            named = ", ".join(sorted(market.countries)) or market.region
+            read = Seen(named, market.source.url, market.source.checked_at)
+            about.facts[f"sold_in/{market.region}"] = [read]
         return about
 
     def _msrp(self, record: MsrpRecord) -> Subject:

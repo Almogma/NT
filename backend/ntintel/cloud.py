@@ -514,8 +514,10 @@ class Pass:
         data = self.data.model_copy(update={"msrp": records})
         rates = self.rates()
 
-        def percent(product, unit, minor, currency, country) -> float | None:
-            return premium(data, product, unit, minor, currency, country, rates)
+        kinds = {(o.supplier, o.product, o.unit): o.price_kind for o in self.data.offers}
+
+        def percent(product, unit, minor, currency, country, kind="full") -> float | None:
+            return premium(data, product, unit, minor, currency, country, rates, price_kind=kind)
 
         for item in self.found:
             if item.product not in priced:
@@ -523,7 +525,8 @@ class Pass:
             if item.kind.startswith("msrp_"):
                 self._add_cheapest(item, percent)
             elif item.price_minor:
-                where = (item.currency, item.country)
+                kind = kinds.get((item.supplier, item.product, item.unit), "full")
+                where = (item.currency, item.country, kind)
                 item.premium = percent(item.product, item.unit, item.price_minor, *where)
                 item.previous_premium = percent(
                     item.product, item.unit, item.previous_price_minor, *where
@@ -541,7 +544,9 @@ class Pass:
             minor = current.price_minor if current else offer.price and offer.price.minor
             currency = current.currency if current else offer.price and offer.price.currency
             shop = self.suppliers[offer.supplier]
-            above = percent(offer.product, offer.unit, minor, currency, shop.country)
+            above = percent(
+                offer.product, offer.unit, minor, currency, shop.country, offer.price_kind
+            )
             if state in OPEN and above is not None and (best is None or above < best[0]):
                 best = (above, shop.name)
         if best:
