@@ -611,6 +611,24 @@
     "status_reliable": true
   },
   {
+    "id": "shop-banana-games-nt-01-case",
+    "name": "Banana Games & Hobby (NT-01 case)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "banana-games",
+      "product": "nt-01-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://bananagames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
     "id": "shop-brickznmore",
     "name": "Brickznmore",
     "kind": "retailer",
@@ -729,6 +747,24 @@
       "supplier": "brints",
       "product": "nt-01-en",
       "unit": "booster_box"
+    },
+    "terms_url": "https://brintsco.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-brints-nt-01-case",
+    "name": "Brints Collectibles (NT-01 case)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "brints",
+      "product": "nt-01-en",
+      "unit": "booster_case"
     },
     "terms_url": "https://brintsco.com/policies/terms-of-service",
     "terms_checked_at": "2026-12-24T07:54:00Z",

@@ -86,6 +86,19 @@ READ_WHOLE = timedelta(hours=24)
 PROBLEM_AFTER = 5  # failures in a row
 DEADLINE_DAYS = (14, 3, 1, 0)
 ISRAEL = ZoneInfo("Asia/Jerusalem")
+# What makes a new line on Bandai's pages worth a message of its own, in the order it is named.
+SUBJECTS = (
+    (Text(en="price", he="מחיר"), r"\bprices?\b|\bmsrp\b|価格|價格|售價|定価"),
+    (
+        Text(en="release date", he="מועד יציאה"),
+        r"\breleas(e|es|ed|ing)\b|\bon sale\b|\bpostpone|\bdelay|発売|發售|延期",
+    ),
+    (
+        Text(en="orders and supply", he="הזמנות והקצאה"),
+        r"\bpre-?orders?\b|\ballocat|\breprint|\brestock|\blottery\b|\bpurchase limit"
+        r"|予約|抽選|再販|受注|預購|抽選|再版",
+    ),
+)
 BULK = 5  # more new records of one kind than this become one line
 
 log = logging.getLogger("ntintel.cloud")
@@ -209,6 +222,12 @@ class GoodPrice(Model):
     currency: str | None
 
 
+class Shown(Model):
+    price_minor: int | None
+    currency: str | None
+    at: AwareDatetime
+
+
 class State(Model):
     version: Literal[1] = 1
     sources: dict[str, SourceState] = {}
@@ -218,6 +237,7 @@ class State(Model):
     facts: Facts | None = None  # as the last pass knew them; None before they were followed
     pace: dict[str, float] = {}  # by watch: how much longer or shorter than usual it waits
     told: dict[str, Told] = {}  # by opportunity: the last message about it
+    shown: dict[str, Shown] = {}  # by offer: the last message that it opened or got cheaper
     good: dict[str, GoodPrice] = {}  # by opportunity still open: the price that was told
     etags: dict[str, str] = {}  # by address, so that an unchanged page is not sent again
     rates: dict[str, float] = {}  # the last ones received, for when the service is down
@@ -283,6 +303,7 @@ class Pass:
         self.watched = [w for w in data.watch if w.allowed and w.publish]
         self.shipping_differs: list[str] = []
         self.read: list[Watch] = []  # tried in this pass
+        self.pages: dict[str, str | Exception] = {}  # by address, for this pass only
         self.seconds: dict[str, float] = {}  # how long each of them took
 
     def _take_back_editions(self) -> None:
@@ -365,7 +386,7 @@ class Pass:
         if old or watch.supplier:
             self.state.etags.pop(str(watch.url), None)
         try:
-            page = self.fetcher.get(str(watch.url))
+            page = self._page(str(watch.url))
             read = {
                 "product_page": self._read_offer,
                 "official_page": self._read_bandai,
@@ -407,6 +428,18 @@ class Pass:
             # of the page. It is asked half as often, not ever less.
             wait = 2 * every
         source.next_run_at = self.now + max(wait, timedelta(seconds=min(retry_after, 7 * 86_400)))
+
+    def _page(self, url: str) -> str:
+        """Asked for once in a pass, also where a box and its case are on one page."""
+        if url not in self.pages:
+            try:
+                self.pages[url] = self.fetcher.get(url)
+            except (Unchanged, FetchError) as answer:
+                self.pages[url] = answer
+        page = self.pages[url]
+        if isinstance(page, Exception):
+            raise page
+        return page
 
     def minutes(self, watch: Watch) -> int:
         """How often a page should be read, by how much depends on it now. See `Intervals`."""
@@ -461,7 +494,7 @@ class Pass:
         assert ref is not None
         product = self.products[ref.product]
         released = bool(product.release_date and product.release_date <= self.now.date())
-        now = read_listing(page, released=released)
+        now = read_listing(page, released=released, shared=self._shared(watch))
         history = self._history(watch)
         last = history.points[-1]
         before = Listing(last.state, last.price_minor, last.currency)
@@ -511,6 +544,19 @@ class Pass:
             previous_price_minor=before.price_minor if kind.startswith("price_") else None,
             currency=now.currency,
         )
+
+    def _shared(self, watch: Watch) -> Literal["single", "case"] | None:
+        """Which of the two this watch is about, where a box and its case share a page."""
+        units = {
+            o.unit.endswith("_case")
+            for o in self.data.offers
+            if watch.offer
+            and (o.supplier, o.product, o.url)
+            == (watch.offer.supplier, watch.offer.product, watch.url)
+        }
+        if len(units) < 2 or not watch.offer:
+            return None
+        return "case" if watch.offer.unit.endswith("_case") else "single"
 
     def _history(self, watch: Watch) -> History:
         """The listing's readings so far. They begin with the one in the dataset."""
@@ -827,6 +873,8 @@ class Pass:
             for code in self.state.sources.get(other.id, SourceState()).codes
         }
         new_codes = [c for c in codes if c not in known_codes and c not in elsewhere]
+        text = "\n".join(added)
+        subjects = [name for name, words in SUBJECTS if re.search(words, text, re.IGNORECASE)]
         if new_codes:
             names = ", ".join(new_codes)
             title = Text(
@@ -835,9 +883,22 @@ class Pass:
             )
         else:
             suffix = f" ({', '.join(about)})" if about else ""
+            what = Text(en="page updated", he="הדף עודכן")
+            if subjects:
+                what = Text(
+                    en=f"news about {', '.join(s.en for s in subjects)}",
+                    he=f"חדשות על {', '.join(s.he for s in subjects)}",
+                )
             title = Text(
-                en=f"{watch.name}: page updated{suffix}", he=f"{watch.name}: הדף עודכן{suffix}"
+                en=f"{watch.name}: {what.en}{suffix}", he=f"{watch.name}: {what.he}{suffix}"
             )
+        told = any(  # The pages of one edition often change together.
+            i.kind in ("new_product", "official_update")
+            and i.source != "dataset"
+            and i.priority == 1
+            and i.language == language
+            for i in self.found
+        )
         item = self._add(
             f"official:{watch.id}",
             kind="new_product" if new_codes else "official_update",
@@ -845,7 +906,7 @@ class Pass:
             url=new_links[0] if new_links else str(watch.url),
             source=watch.id,
             status="verified",
-            priority=1 if new_codes else 2,
+            priority=1 if new_codes or (subjects and not told) else 2,
             language=language,
             codes=new_codes or about,
         )

@@ -33,6 +33,9 @@ Kind = Literal[
     "source_problem",
     "opportunity",
     "good_price",  # a good price at a credible shop, by simpler rules than a hot offer's
+    # At a credible shop: opened, back in stock, cheaper, or the shop became credible.
+    "case_offer",
+    "box_offer",  # only where it can reach Israel or a warehouse in the USA, as far as is known
     "opportunity_lost",
     "daily_report",
     "record_changed",

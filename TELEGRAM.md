@@ -17,6 +17,8 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 | `settings.ts` | The owner's choices, their code in a link, and which news to send when. |
 | `deliver.ts` | The queue: send, answer an earlier message, rewrite it, try again, the briefing, the watch on the monitoring. |
 | `store.ts`, `schema.sql` | What the bot remembers, in the D1 database `tcg-ma-bot`. |
+| `trust.ts` | Which offers count as reliable (score 70 or more, and no open question), and the order of every list. |
+| `app/`, `../tg/` | The designed page that opens inside Telegram: `https://almogma.github.io/NT/tg/`. It reads `cards.json` and holds nothing private. |
 | `post.ts` | Reads a sale post with fixed rules. |
 | `worker.ts`, `index.ts` | The Worker itself. |
 | `draw-pictures.mjs` | Makes `public/bot/*.jpg` from the site's own art, because Telegram shows no SVG. Run it after a product is added. |
@@ -28,7 +30,7 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 - News about an offer that was sent before answers the earlier message. A change the owner did not ask to hear of rewrites that message in silence.
 - More than four at one time become one message. Critical news always comes alone.
 - News from before the bot was connected, and news older than three days, is not sent.
-- Until the owner chooses otherwise, only good deals are sent (`DEFAULTS` in `settings.ts`).
+- Until the owner chooses otherwise, three kinds of news are sent (`DEFAULTS` in `settings.ts`): good deals, official announcements, and every box or case at a reliable shop that opens, returns or gets cheaper. The monitoring marks the last kind, and the official news that matters, with the tag `push`. The rest is only in the lists.
 
 ## Security
 

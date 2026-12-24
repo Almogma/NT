@@ -54,6 +54,9 @@ export class Store {
       .all<Row>();
     return results;
   }
+  async due(now: number): Promise<boolean> {
+    return (await this.db.prepare(`SELECT 1 AS yes FROM events WHERE status IN ${WAITING} AND next_at <= ? LIMIT 1`).bind(now).first()) !== null;
+  }
   async settle(rows: { id: string; status: Status; next_at?: number; message_id?: number | null; alone?: boolean; failed?: boolean; note?: string | null }[], now: number): Promise<void> {
     if (!rows.length) return;
     await this.db.batch(

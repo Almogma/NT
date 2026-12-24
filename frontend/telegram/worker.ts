@@ -4,11 +4,11 @@
  */
 import { body, caller, type Call } from "./api";
 import { CATEGORY_IDS, isCategory } from "./categories";
-import { daily, deliver, edit, newsSince, watch, type Sender } from "./deliver";
+import { briefingDue, daily, deliver, edit, newsSince, watch, type Sender } from "./deliver";
 import { exampleDay, exampleEvent } from "./examples";
-import { hash, renderEvent, type Button, type Message } from "./render";
+import { hash, links, renderEvent, type Button, type Message } from "./render";
 import { COMMANDS, briefing, card, categoriesPage, menu, open, postAnswer, press, prices, proposal, say, settingsPage, shop, type World } from "./screens";
-import { decode, type Settings } from "./settings";
+import { DEFAULTS, decode, type Settings } from "./settings";
 import { Store, type MarkKind } from "./store";
 import type { Cards, Health, Outbox } from "./types";
 import { Voice, type Word } from "./words";
@@ -173,11 +173,13 @@ const describe = (language: "en" | "he"): { command: string; description: string
 /** Tells Telegram where the bot lives and what it can do. Once for each address, token and list of commands. */
 async function register(call: Call, token: string, address: string, meta: Map<string, string>, store: Store): Promise<void> {
   const commands = describe("he");
-  const done = await sha256([address, await sha256(token), JSON.stringify(commands)].join());
+  const done = await sha256([address, await sha256(token), JSON.stringify(commands), links.app(DEFAULTS, "cases")].join());
   if (meta.get("registered") === done) return;
   await call("setMyCommands", { commands });
   await call("setMyCommands", { commands: describe("en"), language_code: "en" });
   await call("setWebhook", { url: address, secret_token: await webhookSecret(token), allowed_updates: ["message", "callback_query"], max_connections: 5 });
+  // The button beside the text field opens the designed list.
+  await call("setChatMenuButton", { menu_button: { type: "web_app", text: "TCG MA", web_app: { url: links.app(DEFAULTS, "cases") } } });
   await store.put("registered", done);
 }
 
@@ -215,13 +217,15 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   const chat = Number(memory.meta.get("owner"));
   if (!chat) return;
   const to: Sender = { call, chat, store };
-  const world = await worldOf(env, store, memory, now, { news: memory.settings.digest !== null, health: true });
+  // Most runs have nothing to say, and then the large file stays closed.
+  const digest = briefingDue(memory.settings, memory.meta.get("digest_day"), now);
+  const world = digest || (await store.due(now)) ? await worldOf(env, store, memory, now, { news: digest, health: true }) : { ...blank(memory, now), health: await published<Health>(env, "health") };
   const problems: unknown[] = [];
   // One that fails must not hold back the others.
   for (const step of [
     async () => restart(env, store, memory.meta, await watch(to, memory.settings, world.health, memory.meta, now), world.health, now),
     () => deliver(to, world),
-    () => daily(to, world, memory.meta.get("digest_day")),
+    async () => { if (digest) await daily(to, world); },
   ]) await step().catch((error: unknown) => problems.push(error));
   await store.put("ticked_at", String(now));
   for (const p of problems) console.error(p instanceof Error ? p.message : "error");
