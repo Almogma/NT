@@ -414,19 +414,17 @@ test("reliable shops lead a list, and the others are counted apart with a warnin
   expect(open(w, "cases", 99)!.text).toContain("3 מתוך 3");
 });
 
-test("a box or a case at a reliable shop is told by itself, and one at an unknown seller is not", () => {
-  const at = (category: string, tier: string, tags: string[] = [], more: Partial<Card> = {}) => decide(news("x", category, { tags, card: offer("offer:x", { tier, ...more }) }), DEFAULTS, none, NOW).send;
+test("what the monitoring marks for a push comes by itself, and the rest of its kind does not", () => {
+  const at = (category: string, tags: string[], s = DEFAULTS, card: Card | null = offer("offer:x")) => decide(news("x", category, { tags, card }), s, none, NOW).send;
   for (const c of ["new_preorder", "restock", "price_drop", "sealed_case"]) {
-    expect(at(c, "standard"), c).toBe("now");
-    expect(at(c, "needs_verification"), c).toBe("no");
-    expect(at(c, "needs_verification", ["trusted"]), c).toBe("now");
+    expect(at(c, ["push"]), c).toBe("now");
+    expect(at(c, ["trusted"]), c).toBe("no");
+    expect(at(c, ["push"], settings({ categories: ["super_hot"] })), c).toBe("no");
   }
-  for (const c of ["price_rise", "sold_out", "new_product", "update"]) expect(at(c, "standard"), c).toBe("no");
-  const { product, purchase } = exampleCard();
-  expect(at("restock", "standard", [], { product: { ...product, unit: "starter_deck" } })).toBe("no");
-  expect(at("price_drop", "standard", [], { purchase: { ...purchase, state: "sold_out" } })).toBe("no");
-  expect(decide(news("x", "official", { card: null }), DEFAULTS, none, NOW).send).toBe("now");
-  expect(renderEvent(news("x", "sealed_case"), settings()).text).toContain("בחנות אמינה");
+  expect(at("new_preorder", ["push"], DEFAULTS, null)).toBe("now");
+  expect(at("new_product", ["push"], DEFAULTS, null)).toBe("now");
+  expect(at("new_product", [])).toBe("no");
+  expect(renderEvent(news("x", "sealed_case", { tags: ["push"] }), settings()).text).toContain("בחנות אמינה");
   expect(renderEvent(news("x", "sealed_case", { tags: ["test"] }), settings()).text).toContain("הודעת בדיקה");
 });
 

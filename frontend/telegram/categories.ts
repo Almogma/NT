@@ -1,5 +1,4 @@
 /** What the bot can write about. The order is part of the settings code that the site makes: add at the end only. */
-import { OPEN, isCase, trusted } from "./trust";
 import type { Event } from "./types";
 
 export const CATEGORIES = {
@@ -32,14 +31,13 @@ export type Category = keyof typeof CATEGORIES;
 export const CATEGORY_IDS = Object.keys(CATEGORIES) as Category[];
 export const isCategory = (id: string): id is Category => Object.hasOwn(CATEGORIES, id);
 
-/** News that an offer can be ordered, can be ordered again, or costs less. */
-const FOR_BUYERS = new Set(["new_preorder", "restock", "price_drop", "sealed_case"]);
-/** Everything that a piece of news is about: its own category, and what its tags and its offer add. */
-export function about(event: Event): string[] {
-  const { card } = event;
-  const all = [event.category, ...(event.tags ?? [])];
-  const sealed = card && OPEN.has(card.purchase.state) && (card.product.unit === "booster_box" || isCase(card));
-  return sealed && all.some((c) => FOR_BUYERS.has(c)) && (trusted(card) || all.includes("trusted")) ? [...all, "trusted_offer"] : all;
+/**
+ * Everything that a piece of news is about: its own category, and what its tags add. The monitoring puts the tag "push" on what
+ * the owner should hear of without asking: a box or a case at a reliable shop that can be bought, and official news that matters.
+ */
+export function about({ category, tags = [] }: Pick<Event, "category" | "tags">): string[] {
+  const more = tags.includes("push") ? [category === "official" || category === "new_product" ? "official" : "trusted_offer"] : [];
+  return [category, ...tags, ...more];
 }
 
 /** Sorted by what a message says of the offer: the filters for price, score and shipping apply to these. */
