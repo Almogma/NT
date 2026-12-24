@@ -60,6 +60,7 @@ from ntintel.msrp import (
     OfficialReading,
     merge_readings,
     note_reading,
+    of_another_edition,
     premium,
     read_official_prices,
 )
@@ -264,6 +265,7 @@ class Pass:
         self.live = live.model_copy(deep=True) if live else Live(ran_at=now)
         self.live.ran_at = now
         self.live.every_minutes = EVERY_MINUTES
+        self._take_back_editions()
         self.found: list[Item] = []
         self.quotes: dict[str, str] = {}  # private: goes into messages, never into a file
         self.products = {p.id: p for p in data.products}
@@ -272,6 +274,30 @@ class Pass:
         self.shipping_differs: list[str] = []
         self.read: list[Watch] = []  # tried in this pass
         self.seconds: dict[str, float] = {}  # how long each of them took
+
+    def _take_back_editions(self) -> None:
+        """On 24 December 2026 the price on an English page was once read as the price of the
+        Japanese edition, whose page has the same path on another site. The Japanese prices
+        were then told as news without their unit, though research already had them."""
+        known = {(r.product, r.price.minor, r.price.currency) for r in self.data.msrp if r.price}
+
+        def wrong(reading: OfficialReading) -> bool:
+            if reading.unit is None:
+                return (reading.product, reading.amount_minor, reading.currency) in known
+            urls = [reading.url, *(h.url for h in reading.history)]
+            return any(of_another_edition(self.data.msrp, reading.product, u) for u in urls)
+
+        self.live.msrp = [r for r in self.live.msrp if not wrong(r)]
+        self.live.feed = [
+            i
+            for i in self.live.feed
+            if not (i.kind == "msrp_changed" and i.previous_price_minor is None)
+            and not (
+                i.kind == "msrp_published"
+                and i.unit is None
+                and (i.product, i.price_minor, i.currency) in known
+            )
+        ]
 
     def run(self) -> None:
         for watch in self._due():

@@ -267,13 +267,11 @@ def read_official_prices(html: str, url: str, data: Dataset) -> list[OfficialPri
     ]
     if not cards:
         raise Unreadable("the product list is missing")
-    records = {
-        urlsplit(str(r.source.url)).path: r for r in data.msrp if "/products/" in str(r.source.url)
-    }
+    records = {_page(r.source.url): r for r in data.msrp if "/products/" in str(r.source.url)}
     kinds = {p.id: p for p in data.products}
     prices = []
     for card, address in cards:
-        record = records.get(urlsplit(address).path)
+        record = records.get(_page(address))
         if record is None:
             continue  # A product research has not added yet. The page change is reported anyway.
         product = kinds[record.product]
@@ -282,11 +280,17 @@ def read_official_prices(html: str, url: str, data: Dataset) -> list[OfficialPri
             if price is None:
                 continue
             minor, currency, tax = price
+            unit = _unit(text, product)
+            known = record.price and (record.price.minor, record.price.currency)
+            if known and known[1] != currency:
+                raise Unreadable(f"the official price of {product.id} is in another currency")
+            if unit is None and known == (minor, currency):
+                unit = record.unit  # The product's own page says what this price buys.
             prices.append(
                 OfficialPrice(
                     product=product.id,
                     region=record.region,
-                    unit=_unit(text, product),
+                    unit=unit,
                     amount_minor=minor,
                     currency=currency,
                     tax_included=tax,
@@ -294,6 +298,18 @@ def read_official_prices(html: str, url: str, data: Dataset) -> list[OfficialPri
                 )
             )
     return prices
+
+
+def _page(url: object) -> tuple[str | None, str]:
+    """The host counts: two editions can have the same path on two of Bandai's sites."""
+    parts = urlsplit(str(url))
+    return parts.hostname, parts.path
+
+
+def of_another_edition(records: list[MsrpRecord], product: str, url: str) -> bool:
+    """Whether Bandai's page is known to be of another product than the one it was read for."""
+    owners = {r.product for r in records if _page(r.source.url) == _page(url)}
+    return bool(owners) and product not in owners
 
 
 def _printed_price(text: str) -> str | None:
