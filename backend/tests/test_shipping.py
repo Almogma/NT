@@ -213,3 +213,13 @@ def test_what_a_shop_says_about_forwarders_wins_over_shipping_to_the_usa(site):
     assert abroad.country != "US" and shipping.reaches_warehouse(abroad)
     found = change("usa", "unsupported", "verified")
     assert "and so to ShipMyCards" in shipnews.title(found, "shipmycards_confirmed", {}).en
+
+
+def test_two_shops_with_news_in_one_week_are_both_told_of():
+    here = change("israel", None, "confirmed")
+    there = change("usa", None, "confirmed").model_copy(update={"ref": "another"})
+    found = shipnews.recent([here, there], here.at + timedelta(days=1), {})
+    assert {shop: [line.id for _, line in lines] for shop, lines in found.items()} == {
+        SHOP: ["ships_israel_new"],
+        "another": ["shipmycards_confirmed"],
+    }
