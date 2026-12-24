@@ -109,7 +109,9 @@ def test_a_stores_own_rules_hold_for_every_game():
 CASES = json.loads((ROOT / "frontend/src/samples/blister_cases.json").read_text("utf-8"))
 
 
-@pytest.mark.parametrize("case", CASES["cases"], ids=lambda c: c["title"])
+@pytest.mark.parametrize(
+    "case", CASES["cases"], ids=lambda c: " ".join([c["title"], c.get("country", "")]).strip()
+)
 def test_a_blister_is_never_taken_for_something_else(monkeypatch, case):
     from ntintel import identity
 
@@ -117,7 +119,7 @@ def test_a_blister_is_never_taken_for_something_else(monkeypatch, case):
     monkeypatch.setattr(identity, "_rules", lambda: rules)
     raw = {"products": CASES["products"]}
     data = Dataset.model_validate({name: raw.get(name, []) for name in Dataset.model_fields})
-    found = identity.identify(data, case["title"])
+    found = identity.identify(data, case["title"], country=case.get("country"))
     assert {name: getattr(found, name) for name in ("product", "unit", "comparable")} == {
         name: case[name] for name in ("product", "unit", "comparable")
     }

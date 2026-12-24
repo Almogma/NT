@@ -342,7 +342,12 @@ def _edition(
         if only.language not in ("en", "ja"):
             warnings.append(Finding("language_unstated"))
         return only
-    if _pattern(rules["kana"]).search(text.places[0]):
+    # Shops in France and its neighbours sell the French edition and often leave that out.
+    at_home = next((n for n, c in rules.get("home_of", {}).items() if country in c), None)
+    if at_home in editions:
+        warnings.append(Finding("language_unstated"))
+        return editions[at_home]
+    if "ja" in editions and _pattern(rules["kana"]).search(text.places[0]):
         reasons.append(Finding("language", "ja"))
         return editions["ja"]
     if country:
@@ -354,7 +359,8 @@ def _edition(
             reasons.append(Finding("market", country))
             return editions["en"]
     warnings.append(Finding("language_unstated"))
-    return editions["ja" if _pattern(r"[\u4e00-\u9fff]").search(text.places[0]) else "en"]
+    kanji = "ja" in editions and _pattern(r"[\u4e00-\u9fff]").search(text.places[0])
+    return editions["ja" if kanji else "en"]
 
 
 def _package(
