@@ -1265,7 +1265,7 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .store-top { display: flex; gap: 12px; align-items: flex-start; }
 .store-top > div { flex: 1; min-width: 0; }
 .store-top h2 { font: 700 1.12rem/1.3 var(--text); letter-spacing: 0; overflow-wrap: anywhere; }
-.store-top h2 a { color: var(--ink); text-decoration: none; } .store-top h2 a:hover { text-decoration: underline; }
+.store-top h2 a { color: var(--ink); text-decoration: none; display: inline-block; min-height: 24px; } .store-top h2 a:hover { text-decoration: underline; }
 .store-top p { font-size: 0.92rem; line-height: 1.4; }
 .rely { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 12px; color: var(--ink); text-decoration: none; }
 .rely:hover .cred { text-decoration: underline; }
@@ -1305,7 +1305,7 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .card-end .card-foot { gap: 6px; } .card-end .card-foot .small:not(.icon-only) { padding-inline: 10px; }
 .card-end { margin-top: auto; display: grid; gap: 10px; }
 .suppliers:has(.way[open], .card-details[open]) { align-items: start; }
-.explorer .suppliers > .card { contain-intrinsic-size: auto 640px; }
+.explorer .suppliers > .card { contain-intrinsic-size: auto 1000px; }
 
 /* Table, map, comparison */
 .explorer-table .price-table { min-width: 1240px; }
