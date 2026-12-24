@@ -10,6 +10,7 @@ import pytest
 
 from ntintel import research
 from ntintel.agent import read_settings
+from ntintel.closed import why_closed
 from ntintel.dataset import read_dataset
 from ntintel.research import MOST_ADDED, addresses, compare, count, due, files_refused, settle
 from ntintel.runs import Run
@@ -44,7 +45,8 @@ def test_the_daily_list_gives_every_keyword_and_backlog_entry_a_turn(data):
     assert due(data, settings, None, [], NOW + timedelta(hours=1)) == days[0] != days[1]
     everything = "\n".join(days)
     assert all(word in everything for word in settings.keywords)
-    assert all(f"- {entry.id} (" in everything for entry in data.research_backlog)
+    entries = [e for e in data.research_backlog if not why_closed(str(e.website or ""))]
+    assert all(f"- {entry.id} (" in everything for entry in entries)
 
 
 @pytest.mark.parametrize("answer", ["ok", "barred"])

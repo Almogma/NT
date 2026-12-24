@@ -6331,5 +6331,233 @@
     "checked_at": "2026-12-24T07:51:30Z"
    }
   ]
+ },
+ {
+  "supplier": "zatu-games",
+  "checked_at": "2026-12-24T10:28:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.board-game.co.uk",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 9961,
+    "recent_count": 987,
+    "one_star_percent": 8,
+    "invited": false,
+    "replies_percent": 50,
+    "as_of": "2026-12-24T10:28:00Z",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "themes": [
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Competitive prices and a wide range.",
+      "text_he": "מחירים תחרותיים ומגוון רחב."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Items arrive well packed.",
+      "text_he": "הפריטים מגיעים ארוזים היטב."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Late orders and parcels lost by the courier.",
+      "text_he": "הזמנות שמאחרות וחבילות שאבדו אצל חברת השליחויות.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some refunds took a long time.",
+      "text_he": "חלק מההחזרים התעכבו זמן רב."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some pre-orders arrived late.",
+      "text_he": "חלק מההזמנות המוקדמות הגיעו באיחור."
+     }
+    ],
+    "caution": {
+     "en": "The profile is under another address of the store, board-game.co.uk, and gives the same contact email. The profile of zatu.com itself has only two reviews.",
+     "he": "הפרופיל רשום על כתובת אחרת של החנות, board-game.co.uk, עם אותה כתובת מייל. בפרופיל של zatu.com עצמו יש רק שתי ביקורות."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.reviews.co.uk/company-reviews/store/zatu-games/j23",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 46881,
+    "as_of": "2026-03-30T00:00:00Z",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery.",
+      "text_he": "משלוח מהיר.",
+      "latest": "2026-03"
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some items arrived damaged, also abroad.",
+      "text_he": "חלק מהפריטים הגיעו פגומים, גם בחו״ל."
+     },
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Customs held up an order abroad.",
+      "text_he": "הזמנה לחו״ל התעכבה במכס."
+     }
+    ],
+    "caution": {
+     "en": "A stored copy without a date. Its newest review is from 30 March 2026.",
+     "he": "עותק שמור בלי תאריך. הביקורת האחרונה בו היא מ-30 במרץ 2026."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/10006286",
+    "checked_at": "2026-10-27T13:35:00Z",
+    "kind": "official_statement",
+    "text": "UK Companies House lists ZATU LIMITED, 10006286, as active since 15 February 2016, at the address in the store's terms.",
+    "text_he": "מרשם החברות הבריטי מציג את ZATU LIMITED, ‏10006286, כחברה פעילה מאז 15 בפברואר 2016, בכתובת שבתנאי החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://zatu.com/policies/terms-of-service",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "kind": "supplier_document",
+    "text": "The terms name the company, its number and its address.",
+    "text_he": "בתנאים מופיעים שם החברה, מספרה וכתובתה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/zatu.com",
+    "checked_at": "2026-12-21T21:07:00Z",
+    "kind": "third_party_report",
+    "text": "The address zatu.com was registered on 2001-11-28. The store may have taken it over later.",
+    "text_he": "הכתובת zatu.com נרשמה בתאריך 2001-11-28. ייתכן שהחנות קיבלה אותה מאוחר יותר.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2001-11-28"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "wafuu-japan",
+  "checked_at": "2026-12-24T10:28:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/www.wafuu.com",
+    "rating": 2.4,
+    "scale": 5,
+    "count": 123,
+    "recent_count": 66,
+    "one_star_percent": 53,
+    "replies_percent": 68,
+    "as_of": "2026-12-24T10:28:00Z",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several buyers praise fast delivery.",
+      "text_he": "כמה קונים משבחים משלוח מהיר.",
+      "latest": "2026-01"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "About twelve recent reviews report parcels that did not arrive or were held.",
+      "text_he": "כתריסר ביקורות מהחודשים האחרונים מדווחות על חבילות שלא הגיעו או נעצרו.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "About five say a refund was refused or took months.",
+      "text_he": "כחמישה כותבים שההחזר סורב או התעכב חודשים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Import charges came as a surprise.",
+      "text_he": "חיובי הייבוא הגיעו בהפתעה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Slow or generic answers.",
+      "text_he": "תשובות איטיות או כלליות.",
+      "latest": "2026-12"
+     }
+    ],
+    "caution": {
+     "en": "No review that we read is about trading cards.",
+     "he": "אף ביקורת שקראנו לא עוסקת בקלפים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://wafuu.com/policies/legal-notice",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice names Qrestia Inc., with an address and phone number in Tokyo. We did not check a register.",
+    "text_he": "בהודעה המשפטית מופיעה Qrestia Inc., עם כתובת וטלפון בטוקיו. לא בדקנו במרשם.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/wafuu.com",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "kind": "third_party_report",
+    "text": "The address wafuu.com was registered on 2012-11-06.",
+    "text_he": "הכתובת wafuu.com נרשמה בתאריך 2012-11-06.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2012-11-06"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://uk.trustpilot.com/review/www.wafuu.com",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "kind": "third_party_report",
+    "text": "About twelve reviews from June to December 2026 report parcels that did not arrive or were held, and about five report refund problems. They are unconfirmed.",
+    "text_he": "כתריסר ביקורות מיוני עד דצמבר 2026 מדווחות על חבילות שלא הגיעו או נעצרו, וכחמש על בעיות בהחזר. הן לא אומתו.",
+    "quote": null,
+    "rule": "undelivered_orders",
+    "severity": 4
+   }
+  ],
+  "searched": []
  }
 ]
