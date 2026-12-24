@@ -26405,7 +26405,7 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": false,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -26415,6 +26415,15 @@
         "source": {
           "url": "https://theawesomecardshop.com/policies/shipping-policy",
           "checked_at": "2026-11-30T15:26:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "email",
+        "value": "support@theawesomecardshop.com",
+        "source": {
+          "url": "https://theawesomecardshop.com/policies/refund-policy",
+          "checked_at": "2026-12-24T19:50:00Z",
           "kind": "retailer_page"
         }
       }
@@ -26508,8 +26517,41 @@
         }
       }
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+          "checked_at": "2026-12-24T19:50:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+          "checked_at": "2026-12-24T19:50:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://theawesomecardshop.com/policies/refund-policy",
+        "checked_at": "2026-12-24T19:50:00Z",
+        "kind": "retailer_page",
+        "text": "All sales are final, except when the shop made a mistake or the parcel was damaged or lost.",
+        "text_he": "כל המכירות סופיות, חוץ מטעות של החנות או חבילה שניזוקה או אבדה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-24T19:42:35Z",
     "verified_at": "2026-12-24T19:42:35Z"
   },
@@ -26523,10 +26565,20 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": false,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@pullnbangrz.com",
+        "source": {
+          "url": "https://www.pullnbangrz.com/policies/contact-information",
+          "checked_at": "2026-12-24T19:50:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.pullnbangrz.com/products/op",
@@ -26584,8 +26636,41 @@
         ]
       }
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.pullnbangrz.com/products/op",
+          "checked_at": "2026-12-24T19:50:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.pullnbangrz.com/products/op",
+          "checked_at": "2026-12-24T19:50:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.pullnbangrz.com/policies/refund-policy",
+        "checked_at": "2026-12-24T19:50:00Z",
+        "kind": "retailer_page",
+        "text": "Returns within 7 days of delivery, for a 10% fee, and the buyer pays the postage. Opened products are not taken back.",
+        "text_he": "החזרה בתוך 7 ימים מהמסירה, בעמלה של 10%, והקונה משלם על המשלוח. מוצר שנפתח לא מוחזר.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-24T19:41:25Z",
     "verified_at": "2026-12-24T19:41:25Z"
   },
@@ -26692,6 +26777,15 @@
         "text_he": "ביטול הזמנה מוקדמת עולה 10%, או בלי עלות תמורת זיכוי. ב-7 הימים שלפני ההשקה אי אפשר לבטל.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://godpackgames.ca/policies/refund-policy",
+        "checked_at": "2026-12-24T19:50:00Z",
+        "kind": "retailer_page",
+        "text": "No returns, exchanges or refunds on card game products.",
+        "text_he": "אין החזרה, החלפה או החזר כספי על מוצרי משחקי קלפים.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-24T19:42:35Z",
@@ -26791,7 +26885,26 @@
       }
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://chasestation.ca/policies/refund-policy",
+        "checked_at": "2026-12-24T19:50:00Z",
+        "kind": "retailer_page",
+        "text": "No returns, exchanges or refunds on card game products.",
+        "text_he": "אין החזרה, החלפה או החזר כספי על מוצרי משחקי קלפים.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://chasestation.ca/policies/refund-policy",
+        "checked_at": "2026-12-24T19:50:00Z",
+        "kind": "retailer_page",
+        "text": "Cancelling a pre-order costs 5%, or nothing for store credit. In the last 7 days before release it cannot be cancelled.",
+        "text_he": "ביטול הזמנה מוקדמת עולה 5%, או בלי עלות תמורת זיכוי. ב-7 הימים שלפני ההשקה אי אפשר לבטל.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-24T19:41:55Z",
     "verified_at": "2026-12-24T19:41:55Z"
   },
@@ -26805,7 +26918,7 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": true,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [],
@@ -26866,7 +26979,30 @@
         ]
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+          "checked_at": "2026-12-24T19:50:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+          "checked_at": "2026-12-24T19:50:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [],
     "discovered_at": "2026-12-24T19:41:25Z",
     "verified_at": "2026-12-24T19:41:25Z"
