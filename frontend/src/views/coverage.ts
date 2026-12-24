@@ -11,9 +11,12 @@ import { freshBadge, whyNot } from "./fresh";
 const share = (part: number, all: number): number => (all ? Math.floor((100 * part) / all) : 0);
 
 /** Checks of one day by topic. A failed check is never counted as a good one. */
-export const dayChecks = (topics: Partial<Record<Topic, CheckCount>>): Html => html`<div class="table-wrap" tabindex="0" role="group" aria-label="${t("report.coverage")}"><table>
-  <thead><tr><th scope="col">${t("cover.topic")}</th>${(["total", "checked", "verified", "failed", "pending", "manual"] as const).map((k) => html`<th scope="col" class="num">${t(`cover.${k}`)}</th>`)}</tr></thead>
-  <tbody>${TOPICS.flatMap((k) => (topics[k] ? [html`<tr><th scope="row">${t(`topic.${k}`)}</th>${(["total", "checked", "verified", "failed", "pending", "manual"] as const).map((x) => html`<td class="num">${formatNumber(topics[k]![x])}</td>`)}</tr>`] : []))}</tbody></table></div>`;
+export const dayChecks = (topics: Partial<Record<Topic, CheckCount>>): Html => {
+  const columns = (["total", "checked", "verified", "failed", "pending", "unauthorized", "manual"] as const).filter((k) => k !== "unauthorized" || Object.values(topics).some((x) => x.unauthorized !== undefined));
+  return html`<div class="table-wrap" tabindex="0" role="group" aria-label="${t("report.coverage")}"><table>
+  <thead><tr><th scope="col">${t("cover.topic")}</th>${columns.map((k) => html`<th scope="col" class="num">${t(`cover.${k}`)}</th>`)}</tr></thead>
+  <tbody>${TOPICS.flatMap((k) => (topics[k] ? [html`<tr><th scope="row">${t(`topic.${k}`)}</th>${columns.map((x) => html`<td class="num">${formatNumber(topics[k]![x] ?? 0)}</td>`)}</tr>`] : []))}</tbody></table></div>`;
+};
 
 const SHOWN = 80;
 export function coverage(params: URLSearchParams): Html {

@@ -38,7 +38,17 @@ Route = Literal["direct", "us_forwarding", "none", "unknown"]
 SHIPPING_PROOF = timedelta(days=30)  # an older look at the shipping page proves nothing today
 PRICE_NEWS = timedelta(days=7)
 MANY = 6  # boxes; from here a quantity is worth a word
+SEALED = ("booster_box", "booster_case")
+CREDIBLE_SHOP = 70  # the least credibility for a message about a good price
+FAR_BELOW = -20  # percent from the median that other sellers ask
+JUST_READ = timedelta(hours=6)
 BROKEN = -20  # several recent buyers whose pre-orders were cancelled or never came
+
+BIG_DROP = -10  # percent
+# These bar only the highest class: until Bandai publishes a price, for a single deck or pack, and
+# where nobody read what the shop does when an order is cancelled or has to be returned.
+SUPER_ONLY = {"msrp_estimated", "small_unit", "terms_unread"}
+UNITS = (*SEALED, "starter_display", "starter_case", "display", "double_case", "blister_case")
 
 # Any of these sends an offer to "needs verification", whatever its price or score.
 VERIFY_GATES = {
@@ -182,6 +192,28 @@ def refused(item: "Opportunity", now: datetime) -> bool:
     )
 
 
+def good_price(item: "Opportunity", limits: "Thresholds", now: datetime) -> bool:
+    """Worth a message to the owner: a box or a case that can be ordered now, at a credible shop
+    that reaches them, near the reference price or far below what the others ask. Unlike a hot offer
+    it needs neither many reviews nor a high score, so it is never called hot."""
+    above, gap = premium_of(item), item.market_gap
+    cheap = above is not None and above <= limits.max_premium
+    cheap = cheap or (gap is not None and gap <= FAR_BELOW)
+    return (
+        cheap
+        and item.origin == "offer"
+        and item.unit in SEALED
+        and item.price_minor is not None
+        and comparable(item)
+        and item.state in OPEN
+        and not refused(item, now)
+        and now - item.verified_at <= JUST_READ
+        and (item.credibility or 0) >= CREDIBLE_SHOP
+        and not {"supplier_high_risk", "preorders_broken"} & {*item.gates}
+        and (item.ships_to_israel == "confirmed" or item.to_warehouse)
+    )
+
+
 def comparable(item: "Opportunity") -> bool:
     """A deposit, or the price of what may be another package, is measured against nothing."""
     return item.price_kind == "full" and (item.identity is None or item.identity.comparable)
@@ -282,6 +314,10 @@ def run_checks(
     past = broken_promises(item)
     if past and past.effect <= BROKEN:
         gates.append("preorders_broken")
+    if item.unit not in UNITS:
+        gates.append("small_unit")
+    if supplier is not None and not {t.topic for t in supplier.terms} & {"refund", "cancellation"}:
+        gates.append("terms_unread")
     if item.coverage < limits.min_coverage:
         gates.append("low_coverage")
     return checks, gates
@@ -309,13 +345,28 @@ def classify(item: "Opportunity", limits: "Thresholds") -> str:
         return "standard"
     if not gates and item.score >= limits.super_hot:
         return "super_hot"
-    gates.discard("msrp_estimated")  # It bars only the highest class.
+    gates -= SUPER_ONLY
     if not gates and item.score >= limits.hot:
         return "hot"
     abroad = {"israel_no", "israel_unconfirmed", "israel_old_proof"}
     if gates and gates <= abroad and item.route == "us_forwarding" and item.score >= limits.hot:
         return "hot_forwarding"
     return "interesting" if item.score >= limits.interesting else "standard"
+
+
+def boosts(item: "Opportunity", supplier: Supplier | None) -> list[str]:
+    """What puts an offer before others of its class."""
+    drop = item.prices.previous.percent if item.prices.previous else 0
+    found = {
+        "sealed_case": (item.unit or "").endswith("_case"),
+        "several_cases": (item.unit or "").endswith("_case") and (item.quantity or 0) > 1,
+        "wholesale": supplier is not None
+        and (bool(supplier.wholesale) or supplier.kind in ("distributor", "wholesaler")),
+        "paypal": bool(item.paypal),
+        "bandai_shop": supplier is not None and len(supplier.bandai_games) > 0,
+        "price_drop": drop <= BIG_DROP,
+    }
+    return [name for name, true in found.items() if true]
 
 
 def is_promising(item: "Opportunity", limits: "Thresholds") -> bool:

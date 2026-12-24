@@ -80,7 +80,7 @@ def test_quiet_hours_hold_messages_back(urgent_passes, sent):
     messages: list[Message] = []
     quiet = QUIET.model_copy(update={"urgent_passes": urgent_passes})
     news = [item(id="urgent", priority=1), item(id="calm")]
-    settings = Settings(quiet=quiet)
+    settings = Settings(quiet=quiet, rules=[Rule()])
     outcome = deliver("telegram", messages.append, news, settings, {}, rates, MIDNIGHT)
     assert (outcome.sent, len(messages)) == (sent, sent)
     assert "calm" in outcome.pending and len(outcome.pending) == 2 - sent
@@ -145,6 +145,16 @@ def test_telegram_tells_a_newcomer_only_their_own_id():
     assert [body.get("chat_id") for _, body in calls] == [None, 42]
     assert "42" in calls[1][1]["text"]
     assert not alerts.answer_telegram_newcomers(TELEGRAM, client)
+
+
+def test_telegram_names_the_bot_that_nobody_wrote_to():
+    def answer(request: httpx.Request) -> httpx.Response:
+        asked = request.url.path.endswith("/getMe")
+        return httpx.Response(200, json={"result": {"username": "some_bot"} if asked else []})
+
+    client = httpx.Client(transport=httpx.MockTransport(answer))
+    with pytest.raises(AlertError, match="@some_bot"):
+        alerts.answer_telegram_newcomers({"TELEGRAM_BOT_TOKEN": "t"}, client)
 
 
 def test_discord_cannot_be_made_to_ping_everyone():

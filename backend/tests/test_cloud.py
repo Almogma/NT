@@ -300,8 +300,9 @@ class Service:
 
 def test_a_failed_message_is_kept_for_the_next_pass(site):
     service, problems = Service(), []
+    everything = {**DISCORD, "NOTIFY_RULES": '{"rules": [{"priority": 2}]}'}
 
-    def send(run, env=DISCORD):
+    def send(run, env=everything):
         notify(run, env, service.client, test=False, problems=problems)
         return next(c for c in run.live.channels if c.channel == "discord")
 

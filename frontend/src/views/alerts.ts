@@ -2,6 +2,7 @@ import { followed } from "../mine";
 import { newsSince } from "../news";
 import { wanted } from "../watches";
 import { newsCard } from "./news";
+import { mountTelegram, telegramTab } from "./telegram";
 import { copy } from "../actions";
 import { HOT_TIERS } from "../agent";
 import { changes } from "../activity";
@@ -195,16 +196,17 @@ async function drawDevice(box: HTMLElement): Promise<void> {
 
 export const alertsView: View = {
   render(params) {
-    const tab = params.get("tab") ?? "";
+    const tab = params.has("bot") ? "telegram" : params.get("tab") ?? "";
     const view = (value: string, text: string) => ({ text, hash: link("alerts", new URLSearchParams(), { tab: value }), on: tab === value });
     return html`
       ${header(t("nav.alerts"), t("alerts.lead"))}
-      ${tabs(t("alerts.tabs"), [view("", t("alerts.tab.rules")), view("channels", t("alerts.tab.channels")), view("history", t("alerts.tab.history"))])}
-      ${tab === "channels" ? channelsTab() : tab === "history" ? history() : tab === "" ? rules() : empty(t("alerts.history.none"))}
+      ${tabs(t("alerts.tabs"), [view("", t("alerts.tab.rules")), view("telegram", t("tg.tab")), view("channels", t("alerts.tab.channels")), view("history", t("alerts.tab.history"))])}
+      ${tab === "telegram" ? telegramTab(params) : tab === "channels" ? channelsTab() : tab === "history" ? history() : tab === "" ? rules() : empty(t("alerts.history.none"))}
     `;
   },
   mount(root) {
     const params = current();
+    if (params.has("bot") || params.get("tab") === "telegram") return mountTelegram(root);
     const device = root.querySelector<HTMLElement>("[data-device]");
     if (device) void drawDevice(device);
     if (["product", "supplier", "name"].some((k) => params.has(k))) {

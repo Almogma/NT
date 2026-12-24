@@ -1,4 +1,5 @@
 import { game } from "./game";
+import { inOwnersWords } from "./words";
 import type { OfficialReading } from "./msrp";
 import type { Claim, Language, OfferState, Shipping, ShippingStatus, Verification } from "./data";
 
@@ -18,6 +19,7 @@ export interface Live {
   msrp: OfficialReading[];
   /** Shipping read after data/suppliers.json was written. */
   shipping: LaidShipping[];
+  health?: CloudHealth | null;
 }
 /** One supplier's newest reading. Null: what the site already has stands. See backend/ntintel/shipping.py. */
 export interface LaidShipping {
@@ -27,10 +29,18 @@ export interface LaidShipping {
   /** The last looks failed, so what was known has to be checked again. It is not a no. */
   reverify: boolean;
 }
+/** What only the monitoring itself can measure. Null, or missing, for what it does not measure. */
+export interface CloudHealth {
+  queue?: { waiting: number; retrying: number; dead: number; oldest_at: string | null } | null;
+  delivery?: { channel: ChannelName; sent_24h: number; failed_24h: number; last_error: string | null }[] | null;
+  usage?: { name: string; used: number; limit: number | null; period: string }[] | null;
+  /** Newest first. */
+  incidents?: { at: string; ended_at: string | null; what: { en: string; he: string } }[] | null;
+}
 export interface CloudSource {
   watch: string;
   name: string;
-  kind: "official_site" | "retailer";
+  kind: "official_site" | "retailer" | "news_site";
   url: string;
   every_minutes: number;
   health: "ok" | "failing" | "waiting";
@@ -77,9 +87,11 @@ export const ITEM_KINDS = [
   "social_post",
   "source_problem",
   "opportunity",
+  "good_price",
   "opportunity_lost",
   "daily_report",
   "record_changed",
+  "health",
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 /** What the ranking knows about an offer, for the owner's rules. Missing where it was not asked, and in older copies. */
@@ -155,7 +167,7 @@ export async function fetchLive(url = LIVE_URL): Promise<Live | null> {
   const response = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(10_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Live data answered ${response.status}`);
-  const live = (await response.json()) as Live;
+  const live = JSON.parse(inOwnersWords(await response.text())) as Live;
   if (live.version !== 1) throw new Error("Live data has a newer format than this page");
   live.msrp ??= []; // Absent from files published before official prices were followed.
   live.shipping ??= []; // And from those before shipping was read every day.

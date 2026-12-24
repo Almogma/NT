@@ -9,7 +9,7 @@ export const agent = {
   "opp.tab.expired": ["Expired", "הסתיימו"],
   "opp.tier.super_hot": ["Super Hot", "סופר חמה"],
   "opp.tier.hot": ["Hot", "חמה"],
-  "opp.tier.hot_forwarding": ["Hot, US forwarding", "חמה, דרך ארה״ב"],
+  "opp.tier.hot_forwarding": ["Good through ShipMyCards", "משתלמת דרך ShipMyCards"],
   "opp.tier.interesting": ["Interesting", "מעניינת"],
   "opp.tier.standard": ["Standard", "רגילה"],
   // Two names from before 24 December 2026, still in the change log.
@@ -19,6 +19,7 @@ export const agent = {
   "opp.tier.expired": ["Expired", "הסתיימה"],
   "opp.check.lead": ["These are leads, not confirmed offers. Each one says what is missing before it can be recommended.", "אלה ממצאים ראשוניים, לא הצעות מאומתות. ליד כל אחד כתוב מה חסר לפני שאפשר להמליץ עליו."],
   "opp.none": ["No opportunity matches.", "אין הזדמנות מתאימה."],
+  "opp.gone.about": ["What is known about it now", "מה ידוע עליה עכשיו"],
   "opp.gone": ["That offer has left the ranking. Its last change is in the agents' change log.", "ההצעה הזאת כבר לא בדירוג. השינוי האחרון שלה מופיע ביומן השינויים של הסוכנים."],
   "opp.none.verified": ["No open offer is verified well enough yet. The leads are waiting under another tab.", "עדיין אין הצעה פתוחה שמאומתת מספיק. הממצאים הראשוניים מחכים בלשונית אחרת."],
   "opp.none.yet": ["The agent has not published a ranking yet.", "הסוכן עוד לא פרסם דירוג."],
@@ -124,6 +125,16 @@ export const agent = {
   "opp.gate.not_comparable": ["the price may be a deposit or belong to another package", "ייתכן שהמחיר הוא מקדמה או של אריזה אחרת"],
   "opp.gate.low_coverage": ["too little is known", "ידוע עליה מעט מדי"],
   "opp.gate.msrp_estimated": ["Bandai has published no price, so it can't be Super Hot", "בנדאי לא פרסמה מחיר, ולכן אי אפשר לסמן אותה כסופר חמה"],
+  "opp.gate.small_unit": ["Super Hot is only for boxes, displays and cases", "סופר חמה היא רק לבוקסים, למארזים ולקייסים"],
+  "opp.gate.terms_unread": ["the store's cancellation and refund terms were not read, so it can't be Super Hot", "תנאי הביטול וההחזר של החנות לא נקראו, ולכן היא לא יכולה להיות סופר חמה"],
+
+  "agent.intervals": ["How often pages are read", "כל כמה זמן נקראים הדפים"],
+  "agent.intervals.help": ["Targets in minutes. The monitoring runs about every half an hour, so a shorter target means every run. A store that asks for fewer requests gets fewer.", "יעדים בדקות. המעקב רץ בערך כל חצי שעה, ולכן יעד קצר יותר פירושו כל ריצה. חנות שמבקשת פחות פניות מקבלת פחות."],
+  "agent.interval.critical": ["Open hot offers", "הצעות חמות פתוחות"],
+  "agent.interval.high": ["Good offers and near deadlines", "הצעות טובות ומועדים קרובים"],
+  "agent.interval.preorder": ["Open pre-orders", "הזמנות מוקדמות פתוחות"],
+  "agent.interval.standard": ["Other listings", "שאר המוצרים"],
+  "agent.interval.official": ["Bandai's pages", "הדפים של Bandai"],
 
   "report.lead": ["What the agents found each day, with a link behind every line. Earlier days stay in the archive.", "מה שהסוכנים מצאו בכל יום, עם קישור מאחורי כל שורה. הימים הקודמים נשמרים בארכיון."],
   "report.archive": ["Archive", "ארכיון"],

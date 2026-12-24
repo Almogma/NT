@@ -1109,5 +1109,16 @@
     "next_step": "Read its terms, shipping page and Bandai products.",
     "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
     "found_at": "2026-12-24T14:01:20Z"
+  },
+  {
+    "id": "industria-61",
+    "name": "Indústria 61",
+    "country": "ES",
+    "website": "https://industria61.com/",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. It has a page for the Naruto box NT-01, closed with a password.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. יש לה עמוד לבוקס הנארוטו NT-01, והוא סגור בסיסמה.",
+    "next_step": "Check by hand when the page opens.",
+    "next_step_he": "לבדוק ידנית כשהעמוד ייפתח.",
+    "found_at": "2026-12-24T15:19:25Z"
   }
 ]

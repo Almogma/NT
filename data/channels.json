@@ -937,8 +937,8 @@
     "uses": [
       "announcements"
     ],
-    "monitoring": "manual",
-    "monitoring_source": null,
+    "monitoring": "automatic",
+    "monitoring_source": "news-feeds",
     "access": "public",
     "audience": null,
     "status": "confirmed",
@@ -953,6 +953,55 @@
         "text_he": "האתר מפרסם את הפיד הזה. הפריט האחרון: 20 בדצמבר 2026",
         "url": "https://kunai.gg/en/rss.xml",
         "checked_at": "2026-12-23T19:11:00Z"
+      },
+      {
+        "text": "robots.txt allows every page, and the legal notice says nothing against automated reading",
+        "text_he": "קובץ robots.txt מתיר את כל העמודים, וההודעה המשפטית לא אוסרת קריאה אוטומטית",
+        "url": "https://kunai.gg/en/legal-notice/",
+        "checked_at": "2026-12-24T15:10:00Z"
+      }
+    ]
+  },
+  {
+    "id": "rss-narutoreca",
+    "platform": "rss",
+    "name": "NARUTORECA news",
+    "url": "https://narutoreca.com/en/rss.xml",
+    "country": "JP",
+    "languages": [
+      "en"
+    ],
+    "owner": "community",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "announcements",
+      "preorders"
+    ],
+    "monitoring": "automatic",
+    "monitoring_source": "news-feeds",
+    "access": "public",
+    "audience": null,
+    "status": "confirmed",
+    "note": {
+      "en": "Fan news site about releases, events and lotteries in Japan and Asia. Independent of Bandai.",
+      "he": "אתר חדשות של מעריצים על יציאות, אירועים והגרלות ביפן ובאסיה, בלי קשר ל-Bandai."
+    },
+    "discovered_at": "2026-12-24T15:10:00Z",
+    "evidence": [
+      {
+        "text": "The site links to this feed. Latest item: 24 December 2026",
+        "text_he": "האתר מקשר לפיד הזה. הפריט האחרון: 24 בדצמבר 2026",
+        "url": "https://narutoreca.com/en/news/",
+        "checked_at": "2026-12-24T15:10:00Z"
+      },
+      {
+        "text": "The terms allow links and fair quotation, and say nothing against automated reading",
+        "text_he": "התנאים מתירים קישורים וציטוט הוגן, ולא אוסרים קריאה אוטומטית",
+        "url": "https://narutoreca.com/en/terms/",
+        "checked_at": "2026-12-24T15:10:00Z"
       }
     ]
   },
@@ -1807,7 +1856,10 @@
     "access": "public",
     "audience": null,
     "status": "confirmed",
-    "note": null,
+    "note": {
+      "en": "Its terms bar systematic collection of its content, so its feed is not monitored.",
+      "he": "התנאים שלו אוסרים איסוף שיטתי של התוכן, ולכן הפיד לא מנוטר."
+    },
     "discovered_at": "2026-12-23T19:11:00Z",
     "evidence": [
       {
@@ -1815,6 +1867,12 @@
         "text_he": "מקושר מהאתר הרשמי של הבעלים",
         "url": "https://www.shonentcg.com/",
         "checked_at": "2026-12-23T19:11:00Z"
+      },
+      {
+        "text": "The terms bar scraping for aggregation",
+        "text_he": "התנאים אוסרים סריקה לצורך איסוף תוכן",
+        "url": "https://www.shonentcg.com/terms",
+        "checked_at": "2026-12-24T15:10:00Z"
       }
     ]
   },

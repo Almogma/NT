@@ -58,9 +58,11 @@ export const feed = {
   "item.social_post": ["Social media post", "פוסט ברשת חברתית"],
   "item.source_problem": ["Source problem", "תקלה במקור"],
   "item.opportunity": ["Hot opportunity", "הזדמנות חמה"],
+  "item.good_price": ["Good price at a credible store", "מחיר טוב בחנות אמינה"],
   "item.opportunity_lost": ["No longer hot", "כבר לא חמה"],
   "item.daily_report": ["Daily report", "דוח יומי"],
   "item.record_changed": ["Changed detail", "פרט שהשתנה"],
+  "item.health": ["System health", "מצב המערכת"],
   "item.other": ["Update", "עדכון"],
 
   "live.off": ["No live monitoring is connected to this copy of the site.", "לא מחובר ניטור חי לעותק הזה של האתר."],

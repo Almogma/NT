@@ -1,0 +1,191 @@
+/** The bot's words, and how it writes prices, dates and names. Texts about offers are the site's own. */
+import { agent } from "../src/messages/agent";
+import { allocation } from "../src/messages/allocation";
+import { common } from "../src/messages/common";
+import { identity } from "../src/messages/identity";
+import { CATEGORIES, isCategory } from "./categories";
+import type { Settings } from "./settings";
+import type { Amount } from "./types";
+
+export const words = {
+  "above.official": ["{n}% above the official price", "{n}% מעל המחיר הרשמי"],
+  "below.official": ["{n}% below the official price", "{n}% מתחת למחיר הרשמי"],
+  "at.official": ["At the official price", "במחיר הרשמי"],
+  "above.estimate": ["{n}% above our estimate", "{n}% מעל האומדן שלנו"],
+  "below.estimate": ["{n}% below our estimate", "{n}% מתחת לאומדן שלנו"],
+  "at.estimate": ["At our estimate", "במחיר האומדן שלנו"],
+  "reference.official": ["Bandai's price: {price}", "מחיר רשמי של Bandai: {price}"],
+  "reference.calculated": ["Calculated from Bandai's price: {price}", "מחושב מהמחיר הרשמי של Bandai: {price}"],
+  "reference.estimate": ["Our estimate: {price}. Bandai has published no price yet", "אומדן שלנו: {price}. Bandai עוד לא פרסמה מחיר"],
+  "price.none": ["No price shown yet", "עוד לא מוצג מחיר"],
+  "price.deposit": ["deposit only", "מקדמה בלבד"],
+  "landed": ["Known cost up to Israel: {price}", "עלות ידועה עד ישראל: {price}"],
+  "landed.without": ["without {parts}", "לא כולל {parts}"],
+  "part.shipping": ["shipping", "משלוח"],
+  "part.payment_fee": ["payment fee", "עמלת תשלום"],
+  "part.taxes": ["taxes", "מסים"],
+  "part.duty": ["customs duty", "מכס"],
+  "part.vat": ["VAT", "מע״מ"],
+  "credibility": ["Credibility {n}/100", "אמינות {n}/100"],
+  "credibility.none": ["No credibility score yet", "אין עדיין ציון אמינות"],
+  "reviews": ["⭐ {rating} ({n} reviews)", "⭐ {rating} ({n} ביקורות)"],
+  "ships.from": ["Ships from: {place}", "נשלח מ: {place}"],
+  "to.israel": ["Israel", "ישראל"],
+  "to.usa": ["USA", "ארה״ב"],
+  "to.shipmycards": ["ShipMyCards", "ShipMyCards"],
+  "shipping.cost": ["Shipping {price}", "משלוח {price}"],
+  "quantity": ["{n} on offer", "{n} יחידות בהצעה"],
+  "limit": ["up to {n} per customer", "עד {n} ללקוח"],
+  "deposit": ["Deposit {price}", "מקדמה {price}"],
+  "deadline": ["Orders close {date}", "ההזמנות נסגרות {date}"],
+  "allocation": ["Allocation confidence: {level}", "ודאות ההקצאה: {level}"],
+  "paypal.yes": ["PayPal accepted", "אפשר לשלם ב-PayPal"],
+  "why": ["Why it matters", "למה זה חשוב"],
+  "watch": ["Worth knowing", "כדאי לדעת"],
+  "checked": ["Checked {when}", "נבדק {when}"],
+  "score": ["Offer score {n}/100", "ציון ההצעה {n}/100"],
+  "sources": ["Sources", "מקורות"],
+  "changed": ["What changed", "מה השתנה"],
+  "updated": ["Updated {when}", "עודכן {when}"],
+  "ended": ["This offer can no longer be ordered", "אי אפשר להזמין יותר את ההצעה הזאת"],
+  "field.price": ["Price", "מחיר"],
+  "field.state": ["Availability", "זמינות"],
+  "field.israel": ["Shipping to Israel", "משלוח לישראל"],
+  "field.usa": ["Shipping to the USA", "משלוח לארה״ב"],
+  "field.shipmycards": ["Shipping to ShipMyCards", "משלוח ל-ShipMyCards"],
+  "field.credibility": ["Credibility", "אמינות החנות"],
+  "field.arizona": ["Shipping to a US warehouse", "משלוח למחסן בארה״ב"],
+  "field.israel_rate": ["Shipping price to Israel", "מחיר המשלוח לישראל"],
+  "field.origin": ["Ships from", "נשלח מ"],
+  "field.max_per_customer": ["Limit per customer", "מגבלה ללקוח"],
+  "field.payments": ["Payment methods", "אמצעי תשלום"],
+  "field.paypal": ["PayPal", "PayPal"],
+  "field.refund": ["Refund policy", "מדיניות החזרים"],
+  "field.cancellation": ["Cancellation terms", "תנאי ביטול"],
+  "field.shipping_cost": ["Shipping cost", "עלות משלוח"],
+  "field.status": ["Status", "מצב"],
+  "field.risks": ["Open risks", "סיכונים פתוחים"],
+  "field.quantity": ["Quantity", "כמות"],
+  "field.deposit": ["Deposit", "מקדמה"],
+  "field.deadline": ["Deadline", "מועד אחרון"],
+  "field.tier": ["Class", "סיווג"],
+  "field.premium": ["Against the reference price", "מול מחיר הייחוס"],
+  "ship.confirmed": ["confirmed", "מאושר"],
+  "ship.no": ["no", "אין"],
+  "ship.unknown": ["not confirmed", "לא אומת"],
+  "none": ["none", "אין"],
+  "example": ["Example only. The shop and the numbers are made up.", "דוגמה בלבד. החנות והמספרים מומצאים."],
+  "many": ["{n} updates", "{n} עדכונים"],
+
+  "button.buy": ["🛒 To the shop's page", "🛒 לעמוד בחנות"],
+  "button.source": ["🔗 To the source", "🔗 למקור"],
+  "button.evidence": ["📋 Details and evidence", "📋 פרטים והוכחות"],
+  "button.compare": ["📊 Compare prices", "📊 השוואת מחירים"],
+  "button.shop": ["🏪 The shop", "🏪 החנות"],
+  "button.reviews": ["⭐ Reviews", "⭐ ביקורות"],
+  "button.shipping": ["🚚 Shipping", "🚚 משלוח"],
+  "button.product": ["🃏 The product", "🃏 המוצר"],
+  "button.site": ["🌐 The app", "🌐 לאפליקציה"],
+  "button.follow": ["🔔 Follow product", "🔔 מעקב אחרי המוצר"],
+  "button.followed": ["✅ Following", "✅ במעקב"],
+  "button.save": ["🤍 Save", "🤍 שמירה"],
+  "button.saved": ["❤️ Saved", "❤️ נשמר"],
+  "button.mute": ["🔇 Mute shop", "🔇 השתקת חנות"],
+  "button.muted": ["🔊 Unmute shop", "🔊 ביטול השתקה"],
+  "button.menu": ["☰ Menu", "☰ תפריט"],
+  "button.back": ["‹ Back", "‹ חזרה"],
+  "button.next": ["More ›", "עוד ›"],
+  "button.previous": ["‹ Previous", "‹ הקודם"],
+  "button.health": ["🩺 Monitoring status", "🩺 מצב הניטור"],
+} as const satisfies Record<string, readonly [string, string]>;
+
+const table: Record<string, readonly [string, string]> = { ...common, ...identity, ...allocation, ...agent, ...words };
+export type Word = keyof typeof words;
+type Values = Record<string, string | number>;
+
+/** Written by a person or a shop somewhere, so it may hold anything. */
+export const escape = (text: string): string => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+/** Everything that depends on the reader: language, currency and direction. */
+export class Voice {
+  readonly he: boolean;
+  private readonly locale: string;
+  constructor(
+    private readonly settings: Pick<Settings, "language" | "currency">,
+    /** Shekels for one unit of each currency. */
+    private readonly rates: Record<string, number> = {},
+  ) {
+    this.he = settings.language === "he";
+    this.locale = this.he ? "he-IL" : "en-GB";
+  }
+
+  t(key: Word, values: Values = {}): string {
+    return this.site(key, values)!;
+  }
+  /** One of the site's texts, or undefined when it has none of this name. */
+  site(key: string, values: Values = {}): string | undefined {
+    return table[key]?.[this.he ? 1 : 0].replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? ""));
+  }
+  category(id: string): { icon: string; name: string } {
+    if (!isCategory(id)) return { icon: "📰", name: id.replaceAll("_", " ") };
+    const [icon, en, he] = CATEGORIES[id];
+    return { icon, name: this.he ? he : en };
+  }
+  pick = (text: { en: string; he: string }): string => (this.he ? text.he || text.en : text.en);
+
+  /** A name or a number keeps its own direction inside a Hebrew line. */
+  keep = (text: string): string => (this.he ? `\u2068${text}\u2069` : text);
+  /** Telegram takes a line's direction from its first letter, which may belong to an English name. */
+  lines(rows: (string | null | undefined | false)[]): string {
+    return rows.filter((r) => typeof r === "string").map((r) => (this.he && r ? `\u200F${r}` : r)).join("\n");
+  }
+
+  number = (n: number, digits = 0): string => new Intl.NumberFormat(this.locale, { maximumFractionDigits: digits }).format(n);
+
+  money({ minor, currency }: Amount): string {
+    const whole = currency === "JPY" || currency === "KRW";
+    return this.sum(minor / (whole ? 1 : 100), currency, whole || minor % 100 === 0 ? 0 : 2);
+  }
+  private sum(amount: number, currency: string, digits: number): string {
+    let text: string;
+    try {
+      text = new Intl.NumberFormat("en", { style: "currency", currency, currencyDisplay: "narrowSymbol", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount);
+    } catch {
+      return this.keep(`${amount} ${currency}`);
+    }
+    // Dollars and crowns share their signs, so the currency is named.
+    return this.keep(/\$|kr/.test(text) ? `${text} ${currency}` : text);
+  }
+  /** Shekels in the reader's own currency, rounded because it is an estimate. Null without a rate. */
+  about(ils: number | null | undefined): string | null {
+    if (ils === null || ils === undefined) return null;
+    const to = this.settings.currency;
+    const rate = to === "ILS" ? 1 : this.rates[to];
+    return rate ? this.sum(Math.round(ils / rate), to, 0) : null;
+  }
+  /** An amount as asked, and beside it what it is in the reader's currency. */
+  both(amount: Amount, ils?: number | null): string {
+    const factor = amount.currency === "JPY" || amount.currency === "KRW" ? 1 : 100;
+    const rate = this.rates[amount.currency];
+    const about = amount.currency === this.settings.currency ? null : this.about(ils ?? (rate ? (amount.minor / factor) * rate : null));
+    return about ? `${this.money(amount)} (≈ ${about})` : this.money(amount);
+  }
+
+  day(iso: string): string {
+    const when = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
+    return Number.isNaN(+when) ? escape(iso) : new Intl.DateTimeFormat(this.locale, { timeZone: "Asia/Jerusalem", day: "numeric", month: "long", year: "numeric" }).format(when);
+  }
+  moment(iso: string): string {
+    const when = new Date(iso);
+    return Number.isNaN(+when) ? escape(iso) : new Intl.DateTimeFormat(this.locale, { timeZone: "Asia/Jerusalem", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }).format(when);
+  }
+  country(code: string | null | undefined): string | null {
+    if (!code || !/^[A-Z]{2}$/.test(code)) return null;
+    const flag = String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0)));
+    return `${flag} ${new Intl.DisplayNames([this.locale], { type: "region" }).of(code) ?? code}`;
+  }
+  unit = (id: string | null): string | null => (id ? (this.site(`kind.${id}`) ?? id.replaceAll("_", " ")) : null);
+  edition = (id: string): string => this.site(`lang.${id}`) ?? id;
+  state = (id: string): string => this.site(`state.${id}`) ?? id.replaceAll("_", " ");
+  list = (items: string[]): string => new Intl.ListFormat(this.locale, { type: "conjunction" }).format(items);
+}

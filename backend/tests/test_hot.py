@@ -8,8 +8,9 @@ from test_daily import NOW, OFFER, RATES, Days, edit_offer, make_settings
 
 from ntintel import alerts, opportunities
 from ntintel.agent import Thresholds
+from ntintel.alerts import Settings, fits
 from ntintel.cloud import credibility_ratings
-from ntintel.dataset import AllocationTerms, Checkout, Money, ReviewTheme, read_dataset
+from ntintel.dataset import AllocationTerms, Checkout, Money, ReviewTheme, Term, read_dataset
 from ntintel.opportunities import Opportunities, Ranking, Rating
 from ntintel.sites import Sites
 
@@ -42,6 +43,12 @@ def official(data, amount: float | None, **update):
     return data.model_copy(update={"msrp": [*others, box], **update})
 
 
+def with_terms(data):
+    supplier = next(s for s in data.suppliers if s.id == "nosolomerch")
+    refund = Term(**supplier.claims[0].model_dump(), topic="refund")
+    return shop(data, terms=[refund])
+
+
 def reviewed(data, rating: float = 4.8, count: int = 300):
     record = next(c for c in data.credibility if c.supplier == "nosolomerch")
     page = record.reviews[0].model_copy(
@@ -60,7 +67,7 @@ def data():
         quantity=24,
         checked_at=NOW - timedelta(hours=2),
     )
-    return ship(reviewed(official(data, MSRP)), "confirmed", accepts_paypal=True)
+    return with_terms(ship(reviewed(official(data, MSRP)), "confirmed", accepts_paypal=True))
 
 
 def rank(data, now=NOW, limits: dict | None = None, **about):
@@ -116,6 +123,27 @@ def test_one_missing_check_is_enough_and_is_named(data, gate):
     assert item.tier == ("needs_verification" if tier == "check" else tier)
     # The offer is excellent otherwise, so only the check can have stopped it.
     assert item.tier not in opportunities.HOT
+
+
+@pytest.mark.parametrize("gate", ["terms_unread", "small_unit"])
+def test_some_checks_bar_only_the_highest_class(data, gate):
+    if gate == "terms_unread":
+        item, ranked = rank(shop(data, terms=[]))
+    else:
+        ref = OFFER
+        single = edit(
+            data,
+            "offers",
+            lambda o: OFFER == f"offer:{o.supplier}/{o.product}/{o.unit}",
+            unit="premium",
+        )
+        settings = make_settings()
+        ranked = Ranking(single, settings, NOW, rates=RATES, ratings=SURE).rank()
+        item = next(o for o in ranked.items if o.id == ref.replace("booster_box", "premium"))
+        assert gate in item.gates and item.tier != "super_hot"
+        return
+    assert (item.tier, item.gates) == ("hot", [gate])
+    assert gate not in {b.gate for b in ranked.blockers}
 
 
 def test_a_low_price_does_not_make_up_for_an_unknown_seller(data):
@@ -460,3 +488,52 @@ def test_other_sellers_are_not_compared_with_a_deposit(data):
     changed, _ = rank(edit(data, "offers", lambda o: o in paid, **cheap))
     assert before.market_gap is not None
     assert changed.market_gap is None
+
+
+def test_a_good_price_at_a_credible_shop_is_told_once_until_it_gets_better(days, data):
+    def good(state) -> list[str]:
+        fresh(days, state)
+        run = days.check(hours=1, ratings=SURE)
+        return [i.details.he for i in run.found if i.kind == "good_price"]
+
+    # Too few reviews to be hot, whatever the price.
+    few = reviewed(data, count=4)
+    assert good(edit_offer(few, state="sold_out")) == []
+    [text] = good(few)
+    assert "30% מתחת למחיר הייחוס" in text and "nosolomerch.com" in text
+    assert good(few) == []
+    assert len(good(edit_offer(few, price=Money(amount=65, currency="EUR")))) == 1
+    assert good(few) == []  # dearer again
+    assert good(edit_offer(few, state="sold_out")) == []
+    assert len(good(few)) == 1  # it came back
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda d: edit_offer(d, price=Money(amount=145, currency="EUR")),  # like the others
+        lambda d: ship(d, "no"),
+        lambda d: edit_offer(d, state="announced"),
+        lambda d: edit_offer(d, unit="starter_deck"),
+        lambda d: edit_offer(d, checked_at=NOW - timedelta(hours=7)),
+    ],
+)
+def test_what_is_not_a_good_price(days, data, change):
+    few = reviewed(data, count=4)
+    fresh(days, edit_offer(few, state="sold_out"))
+    days.check(hours=0, ratings=SURE)
+    fresh(days, few)
+    days.data = change(days.data)
+    run = days.check(ratings=SURE)
+    assert "good_price" not in {i.kind for i in run.found}
+
+
+def test_without_rules_only_good_offers_are_sent(days, data):
+    few = reviewed(data, count=4)
+    fresh(days, edit_offer(few, state="sold_out"))
+    days.check(hours=1, ratings=SURE)
+    fresh(days, few)
+    run = days.check(hours=1, ratings=SURE)
+    [rule] = Settings().rules
+    sent = {i.kind for i in run.found if fits(i, rule, "telegram", dict)}
+    assert sent <= {"opportunity", "good_price"} and "good_price" in sent

@@ -3,7 +3,7 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "lib": ["ES2024", "DOM", "DOM.Iterable", "ESNext.Iterator"],
     "types": ["vite/client"],
     "strict": true,
     "noUnusedLocals": true,
@@ -13,6 +13,6 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "desk"],
-  "exclude": ["desk/vite.config.ts"]
+  "include": ["src", "desk", "telegram"],
+  "exclude": ["desk/vite.config.ts", "telegram/vite.config.ts"]
 }

@@ -32,9 +32,11 @@ Kind = Literal[
     "social_post",
     "source_problem",
     "opportunity",
+    "good_price",  # a good price at a credible shop, by simpler rules than a hot offer's
     "opportunity_lost",
     "daily_report",
     "record_changed",
+    "health",  # a part of the system stopped, or works again
 ]
 LANGUAGES = ("en", "he")
 
@@ -57,6 +59,7 @@ class Item(BaseModel):
     status: Literal["unverified", "corroborated", "verified"]
     priority: int  # 1 is the most urgent, 3 the least
     found_at: AwareDatetime
+    ref: str | None = None  # the offer's id in opportunities.json
     product: str | None = None
     supplier: str | None = None
     unit: str | None = None

@@ -112,6 +112,34 @@
     "status_reliable": true
   },
   {
+    "id": "feed-kunai",
+    "name": "Kunai.gg",
+    "kind": "news_site",
+    "connector": "news_feed",
+    "url": "https://kunai.gg/en/rss.xml",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://kunai.gg/en/legal-notice/",
+    "terms_checked_at": "2026-12-24T15:10:00Z",
+    "terms_note": "robots.txt allows every page, and the site offers this feed. Its legal notice keeps the rights to its text and says nothing against automated reading. The public site shows only the subject in our own words and the link, never the headline.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "feed-narutoreca",
+    "name": "NARUTORECA",
+    "kind": "news_site",
+    "connector": "news_feed",
+    "url": "https://narutoreca.com/en/rss.xml",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://narutoreca.com/en/terms/",
+    "terms_checked_at": "2026-12-24T15:10:00Z",
+    "terms_note": "robots.txt allows every page, and the site offers this feed. Its terms allow links and fair quotation, bar republishing and heavy load, and say nothing against automated reading. The public site shows only the subject in our own words and the link, never the headline.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
     "id": "shop-nosolomerch",
     "name": "NoSoloMerch",
     "kind": "retailer",

@@ -677,7 +677,7 @@
  },
  {
   "supplier": "blue-mist-collectibles",
-  "checked_at": "2026-12-24T14:03:00Z",
+  "checked_at": "2026-12-24T15:16:00Z",
   "reviews": [
    {
     "platform": "other",
@@ -691,6 +691,21 @@
     "caution": {
      "en": "A rating shown by a directory of card shops, which does not say where the 14 reviews come from.",
      "he": "דירוג שמופיע במדריך חנויות קלפים, שלא מציין מאיפה 14 הביקורות."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://judge.me/reviews/stores/bluemistcollectibles.com",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 836,
+    "invited": true,
+    "themes": [],
+    "checked_at": "2026-12-24T15:16:00Z",
+    "as_of": "2026-12-24T15:16:00Z",
+    "caution": {
+     "en": "A rating from Judge.me, which the shop uses to ask buyers for reviews. Only the rating and the number were readable.",
+     "he": "דירוג מ-Judge.me, שהחנות משתמשת בו כדי לבקש ביקורות מקונים. אפשר היה לקרוא רק את הדירוג ואת המספר."
     }
    }
   ],
@@ -2012,8 +2027,24 @@
  },
  {
   "supplier": "japan-tcg-direct",
-  "checked_at": "2026-12-23T20:32:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T15:16:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://judge.me/reviews/stores/japantcgdirect.com",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 246,
+    "invited": true,
+    "themes": [],
+    "checked_at": "2026-12-24T15:16:00Z",
+    "as_of": "2026-12-24T15:16:00Z",
+    "caution": {
+     "en": "A rating from Judge.me, which the shop uses to ask buyers for reviews. Only the rating and the number were readable.",
+     "he": "דירוג מ-Judge.me, שהחנות משתמשת בו כדי לבקש ביקורות מקונים. אפשר היה לקרוא רק את הדירוג ואת המספר."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/com/v1/domain/japantcgdirect.com",
@@ -2130,7 +2161,7 @@
  },
  {
   "supplier": "jumanji",
-  "checked_at": "2026-12-24T13:20:00Z",
+  "checked_at": "2026-12-24T15:16:00Z",
   "reviews": [],
   "findings": [
    {
@@ -2158,6 +2189,25 @@
     "text": "The shop says Jumanji Games is a trade name of Moschini Farmaceutici S.R.L., Ancona.",
     "text_he": "החנות מציינת ש-Jumanji Games הוא שם מסחרי של Moschini Farmaceutici S.R.L., אנקונה.",
     "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.centropagina.it/senigallia/jumanji-oltre-400-modi-scatola-divertirsi-video/",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "A local news site wrote about the shop in Falconara Marittima on 2 December 2021 and said it had opened about a year before.",
+    "text_he": "אתר חדשות מקומי כתב על החנות ב-Falconara Marittima ב-2 בדצמבר 2021, וציין שנפתחה כשנה קודם.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-12-02"
+   },
+   {
+    "url": "https://www.reteimprese.it/carte-gioco/falconara-marittima/azienda/2702454",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "An Italian business directory lists the shop in Falconara Marittima with the VAT number on its site. The site itself now gives a shop in Ancona.",
+    "text_he": "מדריך עסקים איטלקי מציג את החנות ב-Falconara Marittima עם מספר המע\"מ שבאתר שלה. באתר עצמו מופיעה היום חנות באנקונה.",
+    "topic": "premises",
     "direction": "supports"
    }
   ],
@@ -8723,5 +8773,682 @@
     "checked_at": "2026-12-24T14:03:00Z"
    }
   ]
+ },
+ {
+  "supplier": "prime-game-it",
+  "checked_at": "2026-12-24T15:16:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.cylex-italia.it/ancona/prime-game-15808819.html",
+    "rating": 3.0,
+    "scale": 5,
+    "count": 1,
+    "themes": [],
+    "checked_at": "2026-12-24T15:16:00Z",
+    "as_of": "2026-12-24T15:16:00Z",
+    "caution": {
+     "en": "One rating without text, from the portal Yably as shown by Cylex. It says very little.",
+     "he": "דירוג אחד בלי טקסט, מהאתר Yably כפי שמופיע ב-Cylex. הוא אומר מעט מאוד."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/03039960426",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number on the shop's site as active, under the trade name Prime Game in Ancona. The street is another one than the shop's.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבאתר החנות פעיל, תחת השם Prime Game באנקונה. הרחוב שונה מזה של החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.onepiece-cardgame.it/Tornei/202/Store_Tournament_Marzo_2025",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "The Italian One Piece tournament calendar listed a tournament at the shop, Via Maratta 20/A, Ancona, on 1 March 2025.",
+    "text_he": "לוח הטורנירים האיטלקי של One Piece הציג טורניר בחנות, Via Maratta 20/A, אנקונה, ב-1 במרץ 2025.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://apps.apple.com/us/app/id1617979469",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "The shop's app has been in Apple's App Store since April 2022.",
+    "text_he": "האפליקציה של החנות נמצאת בחנות האפליקציות של Apple מאז אפריל 2022.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-04-07"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T15:16:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "funside-it",
+  "checked_at": "2026-12-24T15:16:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/funside.it",
+    "rating": 3.0,
+    "scale": 5,
+    "count": 7,
+    "recent_count": 6,
+    "one_star_percent": 57,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery and good packaging.",
+      "text_he": "משלוח מהיר ואריזה טובה.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A problem order was refunded and sent again.",
+      "text_he": "על הזמנה עם בעיה הוחזר הכסף, והיא נשלחה שוב.",
+      "latest": "2025-10"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer reports a long wait and poor packaging.",
+      "text_he": "קונה אחד מדווח על המתנה ארוכה ואריזה גרועה.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two say a shop offered very little for their cards.",
+      "text_he": "שניים כותבים שחנות הציעה מעט מאוד על הקלפים שלהם.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-24T15:16:00Z",
+    "as_of": "2026-12-24T15:16:00Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/02749320988",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for MANICOMIX RETAIL SRL in Brescia, the company the store names.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם MANICOMIX RETAIL SRL בברשיה, החברה שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://italiarecensioni.com/sicily/funside-katane-1311848",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "An Italian review site lists the Funside shop in Gravina di Catania, with 15 reviews from 2022 to 2024 that mostly praise the staff.",
+    "text_he": "אתר ביקורות איטלקי מציג את חנות Funside ב-Gravina di Catania, עם 15 ביקורות מ-2022 עד 2024 שרובן משבחות את הצוות.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://italiarecensioni.com/sicily/funside-katane-1311848",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "Customers have reviewed the shop in Gravina di Catania since October 2022.",
+    "text_he": "לקוחות כותבים ביקורות על החנות ב-Gravina di Catania מאז אוקטובר 2022.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-10-31"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "flipside-gaming",
+  "checked_at": "2026-12-24T15:16:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://cardshophub.com/states/ny/clifton-park/flipside-gaming-clifton-park/",
+    "rating": 4.3,
+    "scale": 5,
+    "count": 333,
+    "themes": [],
+    "checked_at": "2026-12-24T15:16:00Z",
+    "as_of": "2026-12-24T15:16:00Z",
+    "caution": {
+     "en": "A rating of the Clifton Park shop as shown by a directory of card shops, which does not name its source. It is not about online orders.",
+     "he": "דירוג החנות בקליפטון פארק כפי שמופיע במדריך חנויות קלפים, שלא מציין מה המקור. הוא לא מתייחס להזמנות באינטרנט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://cardshophub.com/states/ny/clifton-park/flipside-gaming-clifton-park/",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists the shop at 1208 NY-146, Clifton Park, with the same website.",
+    "text_he": "מדריך חנויות קלפים מציג את החנות ב-1208 NY-146, Clifton Park, עם אותו אתר.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/flipsidegaming.com",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "The address flipsidegaming.com was registered on 2011-12-12.",
+    "text_he": "הכתובת flipsidegaming.com נרשמה בתאריך 2011-12-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2011-12-12"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T15:16:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "gamescape-gr",
+  "checked_at": "2026-12-24T15:16:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.keepupcards.com/shop/gamescape-tcg-store-agios-dimitrios",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 70,
+    "themes": [],
+    "checked_at": "2026-12-24T15:16:00Z",
+    "as_of": "2026-12-24T15:16:00Z",
+    "caution": {
+     "en": "A rating as shown by a directory of card shops, which does not name its source. It covers the shop, not shipping.",
+     "he": "דירוג כפי שמופיע במדריך חנויות קלפים, שלא מציין מה המקור. הוא מתייחס לחנות ולא למשלוחים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/133791624",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number in the shop's terms as active, under the trade name GAMESCAPE in Agios Dimitrios.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבתקנון החנות פעיל, תחת השם GAMESCAPE באגיוס דימיטריוס.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.top100ofgreece.eu/company/3701968/gamescape-tcg-card-shop",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "A Greek business ranking lists the shop at I. Metaxa 10, Agios Dimitrios.",
+    "text_he": "דירוג עסקים יווני מציג את החנות ב-I. Metaxa 10, אגיוס דימיטריוס.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T15:16:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "isengard-cy",
+  "checked_at": "2026-12-24T15:16:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/isengard.com.cy",
+    "rating": 3.7,
+    "scale": 5,
+    "count": 1,
+    "recent_count": 0,
+    "one_star_percent": 0,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A pre-order went smoothly, with a call before delivery.",
+      "text_he": "הזמנה מוקדמת עברה חלק, עם טלפון לפני המסירה.",
+      "latest": "2023-06"
+     }
+    ],
+    "checked_at": "2026-12-24T15:16:00Z",
+    "as_of": "2026-12-24T15:16:00Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/CY/vat/10202402R",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's VAT number as active, for ISENGARD FANTASY SHOPS LTD at 3 Diagorou, Nicosia, the shop's address.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ של החנות פעיל, על שם ISENGARD FANTASY SHOPS LTD ב-3 Diagorou, ניקוסיה, כתובת החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://cypruscomiccon.org/business/isengard-fantasy-shop/",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "Cyprus Comic Con lists the shop in Nicosia and says it was founded in 2008.",
+    "text_he": "Cyprus Comic Con מציג את החנות בניקוסיה וכותב שהיא נוסדה ב-2008.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2008-12-31"
+   },
+   {
+    "url": "https://www.trustprofile.com/webshop/Isengard-Fantasy-Shop_4140222",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "A shop directory lists it at 3 Diagoras Avenue, Nicosia, in a profile that the shop claimed in 2024.",
+    "text_he": "מדריך חנויות מציג אותה ב-3 Diagoras Avenue, ניקוסיה, בפרופיל שהחנות אימצה ב-2024.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "games-time-aversa",
+  "checked_at": "2026-12-24T15:16:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://judge.me/reviews/stores/gamestimeaversa.com",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 73,
+    "invited": true,
+    "themes": [],
+    "checked_at": "2026-12-24T15:16:00Z",
+    "as_of": "2026-12-24T15:16:00Z",
+    "caution": {
+     "en": "A rating from Judge.me, which the shop uses to ask buyers for reviews. Only the rating and the number were readable.",
+     "he": "דירוג מ-Judge.me, שהחנות משתמשת בו כדי לבקש ביקורות מקונים. אפשר היה לקרוא רק את הדירוג ואת המספר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.reteimprese.it/carte-gioco/aversa/azienda/1792726",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "An Italian business directory lists the shop at Via Michelangelo 45, Aversa.",
+    "text_he": "מדריך עסקים איטלקי מציג את החנות ב-Via Michelangelo 45, אברסה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/gamestimeaversa.com",
+    "checked_at": "2026-12-24T15:16:00Z",
+    "kind": "third_party_report",
+    "text": "The address gamestimeaversa.com was registered on 2022-12-05.",
+    "text_he": "הכתובת gamestimeaversa.com נרשמה בתאריך 2022-12-05.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-12-05"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T15:16:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "op-shop-it",
+  "checked_at": "2026-12-24T15:26:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/opshop.it",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 12,
+    "recent_count": 3,
+    "one_star_percent": 0,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A pre-order from November 2025 arrived on time.",
+      "text_he": "הזמנה מוקדמת מנובמבר 2025 הגיעה בזמן.",
+      "latest": "2026-01"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping and good packaging.",
+      "text_he": "משלוח מהיר ואריזה טובה.",
+      "latest": "2026-01"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Kind and responsive staff.",
+      "text_he": "צוות אדיב שעונה.",
+      "latest": "2025-08"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Prices described as good.",
+      "text_he": "המחירים מתוארים כטובים.",
+      "latest": "2025-08"
+     }
+    ],
+    "checked_at": "2026-12-24T15:26:00Z",
+    "as_of": "2026-12-24T15:26:00Z",
+    "caution": {
+     "en": "Only 12 reviews, and three from the last year.",
+     "he": "רק 12 ביקורות, מתוכן שלוש מהשנה האחרונה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/03922150986",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number on the shop's site as active, for OUTPLAYED GAMING S.R.L. in Milan, the company the store names.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבאתר החנות פעיל, על שם OUTPLAYED GAMING S.R.L. במילאנו, החברה שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "ktcards-de",
+  "checked_at": "2026-12-24T15:26:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ktcards.de/Impressum",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice gives an address at Am Markt 9, Kaltenkirchen, and VAT number DE363683470. It names no company register.",
+    "text_he": "הפרטים המשפטיים מציינים כתובת ב-Am Markt 9, Kaltenkirchen, ומספר מע\"מ DE363683470. לא מוזכר מרשם חברות.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ktcards.de/KTCards-Dein-Sammelkartenladen-in-Kaltenkirchen-Pokemon-One-Piece-mehr",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "supplier_document",
+    "text": "The shop says it moved to larger rooms in November 2024, so it has traded at least since then.",
+    "text_he": "החנות כותבת שעברה למקום גדול יותר בנובמבר 2024, ולכן היא פעילה לפחות מאז.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-11-18"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T15:26:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "actionfiguremania-it",
+  "checked_at": "2026-12-24T15:26:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.trustami.com/review/teate-cash-carry-di-rating",
+    "rating": 4.87,
+    "scale": 5,
+    "count": 1699,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery and good packaging.",
+      "text_he": "משלוח מהיר ואריזה טובה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some report damage on the way and high shipping costs.",
+      "text_he": "יש שמדווחים על נזק בדרך ועל משלוח יקר.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-24T15:26:00Z",
+    "as_of": "2026-12-24T15:26:00Z",
+    "caution": {
+     "en": "Ratings of the shop's Amazon sales in five countries, collected by Trustami. They are not about orders on its own site.",
+     "he": "דירוגים על המכירות של החנות באמזון בחמש מדינות, שנאספו על ידי Trustami. הם לא על הזמנות באתר שלה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/02351530692",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number on the shop's site as active, under the trade name ACTIONFIGUREMANIA in Chieti.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבאתר החנות פעיל, תחת השם ACTIONFIGUREMANIA בקייטי.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.reteimprese.it/giocattoli-giochi-dettaglio/chieti/azienda/2531221",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "third_party_report",
+    "text": "An Italian business directory lists the shop in Chieti with the same website.",
+    "text_he": "מדריך עסקים איטלקי מציג את החנות בקייטי עם אותו אתר.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T15:26:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "manga-comics-market",
+  "checked_at": "2026-12-24T15:26:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/mangacomicsmarket.it",
+    "rating": 3.8,
+    "scale": 5,
+    "count": 33,
+    "recent_count": 3,
+    "one_star_percent": 30,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping and good packaging.",
+      "text_he": "משלוח מהיר ואריזה טובה.",
+      "latest": "2024-12"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Paid orders were cancelled because items were not available.",
+      "text_he": "הזמנות ששולמו בוטלו כי המוצרים לא היו זמינים.",
+      "latest": "2025-06"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Refunds came late, and some buyers used PayPal to get their money back.",
+      "text_he": "ההחזרים התעכבו, וחלק מהקונים נעזרו ב-PayPal כדי לקבל את הכסף.",
+      "latest": "2025-06"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer reports comics that never arrived and no answer from the seller.",
+      "text_he": "קונה אחד מדווח על קומיקס שלא הגיע ועל מוכר שלא ענה.",
+      "latest": "2026-01"
+     }
+    ],
+    "checked_at": "2026-12-24T15:26:00Z",
+    "as_of": "2026-12-24T15:26:00Z",
+    "caution": {
+     "en": "It is a marketplace, so the experience depends on the seller.",
+     "he": "זה אתר שמוכרים בו מוכרים שונים, ולכן החוויה תלויה במוכר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/03156410593",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number on the shop's site as active, for MANGA COMICS MARKET SRL S in Formia, the company the store names.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבאתר החנות פעיל, על שם MANGA COMICS MARKET SRL S ב-Formia, החברה שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "il-covo-del-nerd",
+  "checked_at": "2026-12-24T15:26:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/ilcovodelnerd.com",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 2851,
+    "recent_count": 632,
+    "one_star_percent": 4,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping and secure packaging.",
+      "text_he": "משלוח מהיר ואריזה בטוחה.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Quick, helpful support.",
+      "text_he": "שירות מהיר ועוזר.",
+      "latest": "2025-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Orders delayed before Christmas. The shop answered that the carrier and the season were the cause.",
+      "text_he": "הזמנות התעכבו לפני חג המולד. החנות ענתה שהסיבה היא חברת השליחות והעונה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A pre-order was late and the shop said little about it.",
+      "text_he": "הזמנה מוקדמת התעכבה, והחנות כמעט לא עדכנה.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-24T15:26:00Z",
+    "as_of": "2026-12-24T15:26:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/03931320711",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number on the shop's site as active, under the trade name IL COVO DEL NERD in Foggia.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבאתר החנות פעיל, תחת השם IL COVO DEL NERD בפוג'ה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.statoquotidiano.it/03/11/2022/covo-del-nerd-di-foggia-al-lucca-comics-nostro-brand-forte-di-10-anni/958362/",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "third_party_report",
+    "text": "A local newspaper wrote in November 2022 that the brand was 10 years old.",
+    "text_he": "עיתון מקומי כתב בנובמבר 2022 שהמותג קיים 10 שנים.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2012-12-31"
+   },
+   {
+    "url": "https://italiarecensioni.com/apulia/the-den-of-the-nerd-751",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "third_party_report",
+    "text": "An Italian review site lists the shop at Viale Michelangelo 133, Foggia, the address in its terms.",
+    "text_he": "אתר ביקורות איטלקי מציג את החנות ב-Viale Michelangelo 133, פוג'ה, הכתובת שבתקנון.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]

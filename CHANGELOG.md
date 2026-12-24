@@ -2,18 +2,25 @@
 
 ## Unreleased
 
+- The monitoring keeps a queue of events with the full card of each offer, so a Telegram bot can send every one once, also after it was down. A message that fails is tried again
+- The monitoring records its own health: when it ran, when it is due, how old its readings are, what failed and when it worked again. Its stops and returns are told in Telegram
+- How often pages are read depends on how much hangs on them, and can be set under Agents
+- Super Hot is only for boxes, displays and cases of stores whose cancellation or refund terms were read. What is good only through ShipMyCards is a class of its own
+- The daily coverage also counts what programs may not read
 - In Hebrew a box is "בוקס", in the plural "בוקסים"
 - A form that opens from its address no longer closes at once when live data redraws the page in the same moment
 - Simpler orders and stores pages, in every game. Orders open on what can be ordered now, from the highest reliability score down, one line for each offer with the rest behind it. Stores say at the top how many stand in Israel, ship to Israel or can be reached through ShipMyCards, and one press shows them. All other filters, numbers and layouts are still there, behind one button
 - The home page of each game now answers five questions: how the market of boxes and cases stands today and which way it moved, what reliable stores ask against the reference price, which sets come next, which reliable stores sell them, and what is new. Everything that stood there before can be added again under "Customise this page", and has its own page
 - Prices in zloty, crowns, francs and Mexican pesos are converted too, so those stores are compared like the others
 - A price in Mexican pesos, New Taiwan dollars or Scandinavian crowns names its currency, so "$4,500" is not read as US dollars
+- Messages about good prices at credible stores: a box or a case that can be ordered now, near the reference price or far below the other stores. Without rules of the owner's own, only these and hot offers are sent
 - What the market looks like today, for each game: listings that can be ordered, prices against the reference, real rises and falls, orders that opened or closed, and the cheapest boxes and cases. A price read by a program after one read by a person no longer counts as a change, because shops may show each a different price
 - The site can hold more than one card game, with a button in the top bar that switches between them. One Piece is the second: its sets and official prices, pre-orders, release dates and news, each with its source. Naruto's addresses, stored data and backups stay as they were ([how](GAMES.md))
 - One Piece: 132 listings of 19 stores, each page read again on its own, and the allocation and refund rules of 22 stores
 - One Piece: blisters are a kind of product of their own, never compared with a box or a single pack. 15 French blisters, with 33 listings of 7 stores in France and Belgium
 - Every released One Piece set shows its official picture, chosen by the owner, and a short text about what it focuses on, when it came out and how many cards and Leaders it has
 - One press shows only stores in Israel, among the stores and among the pre-orders. One Piece has 24 booster boxes of five Israeli stores, priced in shekels
+- Links to the site that end after a week, through a free Cloudflare Worker ([how](SHARING.md))
 - One Piece: the owner's logo in the header and as the app icon
 - Letters to suppliers name the game they are about
 - The platform is called TCG MA. In Hebrew a case is "קייס"
