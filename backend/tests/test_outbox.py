@@ -13,9 +13,10 @@ from test_daily import NOW, OFFER, Days, edit_offer, make_settings
 from ntintel import alerts, health
 from ntintel.alerts import AlertError
 from ntintel.cards import Cards
-from ntintel.dataset import read_dataset
+from ntintel.dataset import Money, read_dataset
 from ntintel.history import Change
 from ntintel.items import Item, Text
+from ntintel.opportunities import Rating
 from ntintel.outbox import Event, Outbox, build
 from ntintel.review import Review
 
@@ -110,6 +111,92 @@ def test_a_sealed_case_is_told_as_one():
     [case] = make([item(unit="booster_case", supplier="turol", wholesale=True)])
     assert (case.category, case.tags) == ("sealed_case", ["sealed_case", "wholesale"])
     assert (case.supplier, case.card, case.critical) == ({"id": "turol"}, None, False)
+
+
+GOOD = {
+    "brints": Rating(89, "excellent", identity=1.0, researched=True),
+    "skyfox": Rating(84, "good", identity=1.0, researched=True),
+}
+SOLD_AT = {"brints": ("booster_case", "SGD"), "skyfox": ("booster_box", "CAD")}
+
+
+def sell(data, shop, amount, state="preorder", **fields):
+    unit, currency = SOLD_AT[shop]
+    fields |= {"state": state, "price": Money(amount=amount, currency=currency)}
+    offers = [
+        o.model_copy(update=fields) if (o.supplier, o.unit) == (shop, unit) else o
+        for o in data.offers
+    ]
+    # No page is read here, so that only the change counts.
+    return data.model_copy(update={"offers": offers, "watch": []})
+
+
+def shop_news(days, hours=1, ratings=GOOD) -> list[str]:
+    run = days.check(hours=hours, ratings=ratings)
+    return [i.title.en.split(":")[0] for i in run.found if i.kind in ("case_offer", "box_offer")]
+
+
+@pytest.mark.parametrize(
+    ("shop", "opened", "cheaper"),
+    [("brints", "sealed_case", "sealed_case"), ("skyfox", "restock", "price_drop")],
+)
+def test_a_box_or_case_at_a_credible_shop_is_told(days, data, shop, opened, cheaper):
+    days.data = sell(data, shop, 4000, "sold_out")
+    assert shop_news(days) == []
+    days.data = sell(data, shop, 4000)
+    assert shop_news(days) == ["Back in stock"]
+    assert shop_news(days) == []
+    days.data = sell(data, shop, 3990)  # no more than a rounding
+    assert shop_news(days) == []
+    days.data = sell(data, shop, 3900)
+    assert shop_news(days) == ["Got cheaper"]
+    pushed = [e for e in days.files.outbox.events if "push" in e.tags]
+    assert [e.category for e in pushed] == [opened, cheaper]
+    assert all(e.card and "trusted" in e.tags for e in pushed)
+    # Stock that comes and goes is told again only after some hours, unless it is cheaper.
+    days.data = sell(data, shop, 3900, "sold_out")
+    assert shop_news(days) == []
+    days.data = sell(data, shop, 3900)
+    assert shop_news(days) == []
+    days.data = sell(data, shop, 3900, "sold_out")
+    assert shop_news(days, hours=4) == []
+    days.data = sell(data, shop, 3900)
+    assert shop_news(days) == ["Back in stock"]
+
+
+@pytest.mark.parametrize("shop", ["brints", "skyfox"])
+def test_an_unrated_shop_is_told_of_only_once_it_is_credible(days, data, shop):
+    days.data = sell(data, shop, 4000, "sold_out")
+    days.check(hours=1)
+    days.data = sell(data, shop, 4000)
+    assert shop_news(days, ratings={}) == []
+    assert all("push" not in e.tags for e in days.files.outbox.events)
+    assert "At a shop now found credible" in shop_news(days)
+
+
+def test_many_boxes_at_once_become_five_messages_and_a_line(days, data):
+    days.data = data.model_copy(update={"watch": []})
+    days.check(hours=1)
+    shops = {o.supplier for o in days.files.opportunities.items if o.unit == "booster_box"}
+    everyone = {s: Rating(90, "excellent", identity=1.0, researched=True) for s in shops if s}
+    run = days.check(hours=1, ratings=everyone)
+    boxes = [i for i in run.found if i.kind == "box_offer"]
+    assert len(boxes) == 6
+    assert boxes[-1].title.en.endswith("more boxes at credible shops")
+    assert shop_news(days, ratings=everyone) == []
+
+
+def test_only_official_news_that_matters_is_pushed():
+    about = {"supplier": None, "product": None, "unit": None, "status": "verified"}
+    for kind, priority, category in (
+        ("official_update", 1, "official"),
+        ("new_product", 1, "official"),
+        ("msrp_published", 1, "official"),
+        ("official_update", 2, "update"),
+        ("new_product", 2, "new_product"),
+    ):
+        [told] = make([item(kind=kind, priority=priority, **about)])
+        assert (told.category, "push" in told.tags) == (category, priority == 1)
 
 
 def test_a_pass_writes_the_events_the_cards_and_its_health(days, data):

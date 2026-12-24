@@ -11,8 +11,10 @@ from typing import Any, Literal, get_args
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
+from ntintel.alerts import OFFICIAL
 from ntintel.connectors import OPEN
 from ntintel.history import Change, digest
+from ntintel.hot import CREDIBLE_SHOP
 from ntintel.items import Item, Text
 from ntintel.opportunities import Opportunity
 
@@ -53,6 +55,8 @@ DEALS: dict[str, Category] = {
 }
 KINDS: dict[str, Category] = {
     "good_price": "good_price",
+    "case_offer": "sealed_case",
+    "box_offer": "new_preorder",  # or a price drop, or back in stock
     "preorder_open": "new_preorder",
     "restock": "restock",
     "sold_out": "sold_out",
@@ -162,14 +166,34 @@ def offer_of(item: Item, offers: dict[tuple, Opportunity]) -> str | None:
 def category_of(item: Item) -> Category:
     if item.kind == "opportunity":
         return DEALS.get(item.tier or "", "hot_deal")
+    if item.kind in OFFICIAL:
+        # A page of Bandai's that changed in some way is no news from Bandai yet.
+        minor: Category = "new_product" if item.kind == "new_product" else "update"
+        return "official" if item.priority == 1 else minor
+    if item.kind == "box_offer" and item.previous_price_minor is not None:
+        return "price_drop"
     return KINDS[item.kind]
 
 
+def trusted(offer: Opportunity) -> bool:
+    """The shop is credible enough for a message about its offers."""
+    return (offer.credibility or 0) >= CREDIBLE_SHOP and "supplier_high_risk" not in offer.gates
+
+
+def pushed(item: Item) -> bool:
+    """Whether the owner asked to hear of this without opening the bot."""
+    if item.kind in OFFICIAL:
+        return item.priority == 1
+    return item.kind in ("case_offer", "box_offer")
+
+
 def _tags(event: Event, offer: Opportunity | None, item: Item | None) -> list[str]:
-    tags = []
+    tags = ["push"] if item and pushed(item) else []
     unit = offer.unit if offer else item.unit if item else None
     if unit and unit.endswith("_case"):
         tags.append("sealed_case")
+    if offer and trusted(offer):
+        tags.append("trusted")
     if (item and item.wholesale) or ((event.card or {}).get("supplier") or {}).get("wholesale"):
         tags.append("wholesale")
     if offer and offer.route == "us_forwarding":
@@ -179,9 +203,9 @@ def _tags(event: Event, offer: Opportunity | None, item: Item | None) -> list[st
     return tags
 
 
-def _narrow(event: Event) -> None:
+def _narrow(event: Event, offer: Opportunity | None) -> None:
     """A sealed case that opens is told as a case, not as one more pre-order."""
-    if event.category in OPENINGS:
+    if event.category in OPENINGS and (offer is None or offer.state in OPEN):
         for tag in ("sealed_case", "wholesale"):
             if tag in event.tags:
                 event.category = tag  # type: ignore[assignment]
@@ -224,7 +248,8 @@ def build(
         offer = items.get(key)
         about.sort(key=lambda i: (ORDER.index(category_of(i)), i.priority))
         first, ref = about[0], offer.id if offer else about[0].supplier
-        told = [Moved(field=c.field, before=c.before, after=c.after) for c in moved.pop(key, [])]
+        steps = moved.pop(key, [])
+        told = [Moved(field=c.field, before=c.before, after=c.after) for c in steps]
         if not told and first.previous_price_minor is not None:
             before, after = first.previous_price_minor, first.price_minor
             told = [Moved(field="price", before=str(before), after=str(after))]
@@ -232,7 +257,9 @@ def build(
             id=first.id,
             key=key if offer else key.rsplit(":", 1)[0],
             at=now,
-            category=category_of(first),
+            category="restock"
+            if first.kind == "box_offer" and _of_change(steps) == "restock"
+            else category_of(first),
             priority=min(i.priority for i in about),
             ref=ref,
             title=first.title,
@@ -287,7 +314,7 @@ def build(
         change = risky.get(event.ref or "")
         if event.category == "update" and change and change.importance in ("high", "critical"):
             event.category = "risk"
-        _narrow(event)
+        _narrow(event, items.get(event.ref or ""))
         event.critical = event.category == "super_hot" or (
             event.category in ("health", "risk") and event.priority == 1
         )

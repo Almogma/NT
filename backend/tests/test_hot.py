@@ -534,6 +534,6 @@ def test_without_rules_only_good_offers_are_sent(days, data):
     days.check(hours=1, ratings=SURE)
     fresh(days, few)
     run = days.check(hours=1, ratings=SURE)
-    [rule] = Settings().rules
-    sent = {i.kind for i in run.found if fits(i, rule, "telegram", dict)}
-    assert sent <= {"opportunity", "good_price"} and "good_price" in sent
+    rules = Settings().rules
+    sent = {i.kind for i in run.found if any(fits(i, r, "telegram", dict) for r in rules)}
+    assert sent <= {"opportunity", "good_price", "case_offer", "box_offer"} and "good_price" in sent

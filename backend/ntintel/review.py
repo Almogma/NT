@@ -19,11 +19,11 @@ from ntintel import (
 from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
-from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, GoodPrice, Pass, Told, _hebrew
+from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, GoodPrice, Pass, Shown, Told, _hebrew
 from ntintel.connectors import OPEN
 from ntintel.dataset import Dataset, Watch
 from ntintel.games import GAME
-from ntintel.hot import Reviews, good_price, premium_of, read_reviews
+from ntintel.hot import CREDIBLE_SHOP, UNITS, Reviews, good_price, premium_of, read_reviews, refused
 from ntintel.items import Text, listing_title, money
 from ntintel.msrp import merge_readings, of_another_edition
 from ntintel.opportunities import HOT, Opportunities, Opportunity, Ranking, Rating
@@ -361,6 +361,7 @@ class Review:
 
     def _tell(self, earlier: Opportunities | None, ranked: Opportunities) -> None:
         was, items = history.opportunities(earlier), history.opportunities(ranked)
+        shops = []
         for item in ranked.items:
             old = was.get(item.id)
             before = old.tier if old else None
@@ -370,7 +371,10 @@ class Review:
                     self._add_opportunity(item)
             elif before in HOT:
                 self._add_lost(item)
-            self._tell_good_price(item)
+            told = self._tell_good_price(item)
+            if earlier and not told and (what := self._shop_news(old, item)):
+                shops.append((old, item, what))
+        self._tell_shops(shops)
         self._describe_news(ranked)
         self._tell_shipping(ranked)
         # What the monitoring read itself is already news, and so are new records.
@@ -524,19 +528,19 @@ class Review:
             ),
         )
 
-    def _tell_good_price(self, item: Opportunity) -> None:
-        """Again only once it became cheaper, or closed and opened again."""
+    def _tell_good_price(self, item: Opportunity) -> bool:
+        """Again only once it became cheaper, or closed and opened again. True when it was told."""
         if item.state not in OPEN:
             self.state.good.pop(item.id, None)
-            return
+            return False
         if not good_price(item, self.settings.thresholds, self.now):
-            return
+            return False
         told = self.state.good.get(item.id)
         if told and told.currency == item.currency and item.price_minor >= told.price_minor:
-            return
+            return False
         self.state.good[item.id] = GoodPrice(price_minor=item.price_minor, currency=item.currency)
         if item.tier in HOT:  # A message of its own says it.
-            return
+            return True
         name = history.label(item, self.data)
         self._add_about(
             item,
@@ -548,6 +552,69 @@ class Review:
                 he="\n".join(self._good_lines(item, "he")),
             ),
         )
+        return True
+
+    def _shop_news(self, old: Opportunity | None, item: Opportunity) -> Text | None:
+        """What is new about a sealed box or case at a credible shop, bargain or not, as the owner
+        asked on 24 December. A box that is known not to reach them is left out."""
+        if item.unit not in UNITS or item.state not in OPEN or item.tier in HOT:
+            return None
+        if not outbox.trusted(item) or refused(item, self.now):
+            return None
+        if not item.unit.endswith("_case") and item.route == "none":
+            return None
+        if old is None or old.state not in OPEN:
+            last = self.state.shown.get(item.id)
+            if last and self.now - last.at < outbox.FLAPS and not _cheaper(last, item):
+                return None  # Stock that comes and goes.
+            if old and old.state == "sold_out":
+                return Text(en="Back in stock", he="חזר למלאי")
+            return Text(en="Open for orders", he="נפתח להזמנה")
+        if _cheaper(old, item):
+            return Text(en="Got cheaper", he="המחיר ירד")
+        if (old.credibility or 0) < CREDIBLE_SHOP:
+            return Text(en="At a shop now found credible", he="בחנות שנמצאה אמינה")
+        return None
+
+    def _tell_shops(self, found: list[tuple[Opportunity | None, Opportunity, Text]]) -> None:
+        """Every case, and the boxes nearest to the reference price. A batch becomes one line."""
+        boxes = [row for row in found if not row[1].unit.endswith("_case")]
+        above = {item.id: premium_of(item) for _, item, _ in boxes}
+        boxes.sort(key=lambda row: (above[row[1].id] is None, above[row[1].id] or 0))
+        left = boxes[BULK:]
+        for _, item, _ in found:
+            self.state.shown[item.id] = Shown(
+                price_minor=item.price_minor, currency=item.currency, at=self.now
+            )
+        for old, item, what in found:
+            if any(item is row[1] for row in left):
+                continue
+            name, case = history.label(item, self.data), item.unit.endswith("_case")
+            cheaper = old and old.state in OPEN and _cheaper(old, item)
+            self._add_about(
+                item,
+                kind="case_offer" if case else "box_offer",
+                priority=1,
+                previous_price_minor=old.price_minor if cheaper else None,
+                title=Text(en=f"{what.en}: {name.en}", he=f"{what.he}: {name.he}"),
+                details=Text(
+                    en="\n".join(self._good_lines(item, "en")),
+                    he="\n".join(self._good_lines(item, "he")),
+                ),
+            )
+        if left:
+            self.pass_._add(
+                "batch:box_offer",
+                kind="box_offer",
+                title=Text(
+                    en=f"{len(left)} more boxes at credible shops",
+                    he=f"עוד {len(left)} בוקסים בחנויות אמינות",
+                ),
+                url=f"{alerts.SITE}#/changes",
+                source="dataset",
+                status="unverified",
+                priority=1,
+            )
 
     def _good_lines(self, item: Opportunity, language: str) -> list[str]:
         def words(en: str, he: str) -> str:
@@ -645,6 +712,10 @@ class Review:
             words("Ships to Israel: confirmed", "משלוח לישראל: מאושר")
             if item.route == "direct"
             else words("Only through a US warehouse", "רק דרך מחסן בארה״ב")
+            if item.route == "us_forwarding"
+            else words("Does not ship to Israel or the USA", "לא שולחת לישראל או לארה״ב")
+            if item.route == "none"
+            else words("Shipping to Israel: not confirmed", "משלוח לישראל: לא מאושר")
         )
         if any(w.id == "shipping_cost_unknown" for w in item.limits):
             lines.append(words("Shipping cost: not known", "עלות המשלוח: לא ידועה"))
@@ -813,7 +884,11 @@ class Review:
             left = (item.deadline or date.max) - today
             if item.tier in HOT:
                 pace[watch.id] = HOTTEST
-            elif item.tier == "interesting" or timedelta() <= left <= SOON:
+            elif (
+                item.tier == "interesting"
+                or ((item.unit or "").endswith("_case") and outbox.trusted(item))
+                or timedelta() <= left <= SOON
+            ):
                 pace[watch.id] = FASTER
             elif key in points and self.now - points[key] > QUIET:
                 pace.setdefault(watch.id, SLOWER)
@@ -1062,3 +1137,10 @@ def change_title(change: history.Change) -> Text:
         en=f"{change.title.en}: {name.en} changed from {before} to {after}",
         he=f"{change.title.he}: {name.he}: היה {before}, עכשיו {after}",
     )
+
+
+def _cheaper(before: Opportunity | Shown, now: Opportunity) -> bool:
+    """By a percent at least. Less is a shop rounding its price."""
+    if before.currency != now.currency or not before.price_minor or not now.price_minor:
+        return False
+    return now.price_minor <= before.price_minor * 0.99

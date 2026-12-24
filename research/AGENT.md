@@ -70,6 +70,8 @@ list goes on.
    of that place at all, not even once: use what the result shows, record an offer in `posts.json` with its link and
    `unverified`, and say in the note that the listing was not opened. The reasons are in `research/places.json`.
    A marketplace seller becomes a supplier only when its own website could be read.
+   A place marked `every_run` in that file is searched each time. End the note of `run.json` with what came of it, also
+   when nothing did: "Game Nerdz: searched, no sealed box listed."
 
    For **similar-shops**, start from a shop whose rating here is already high, another one each time, and look for:
    - the shops its Trustpilot page suggests beside it, and then those that the best of them lead to. If the page

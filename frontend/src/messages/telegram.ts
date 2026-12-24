@@ -10,7 +10,7 @@ export const telegram = {
   "tg.test": ["Send me a test message", "שליחת הודעת בדיקה אליי"],
   "tg.test.how": ["Telegram opens on the bot. Press Start there, and it sends this example. It answers only the owner's chat.", "ייפתח הצ׳אט עם הבוט בטלגרם. לחיצה שם על Start תשלח את הדוגמה הזאת. הבוט עונה רק לצ׳אט של בעל האתר."],
   "tg.settings": ["What to send", "מה לשלוח"],
-  "tg.mode.deals": ["Good deals only", "רק עסקאות טובות"],
+  "tg.mode.deals": ["Worth buying", "כדאי לקנות"],
   "tg.mode.all": ["Everything relevant", "כל מה שרלוונטי"],
   "tg.mode.official": ["Official news only", "רק הודעות רשמיות"],
   "tg.categories": ["Choose kinds one by one", "בחירת סוגים אחד אחד"],

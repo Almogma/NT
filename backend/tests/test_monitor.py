@@ -137,7 +137,10 @@ def test_only_reviewed_pages_are_watched(site, client):
     watched = {s["watch"] for s in client.get("/api/status").json()["sources"]}
     # The scheduled job reads these.
     elsewhere = ("news_feed", "shipping_countries", "shipping_page")
-    assert watched == {w.id for w in data.watch if w.allowed and w.connector not in elsewhere}
+    here = [w for w in data.watch if w.allowed and w.connector not in elsewhere]
+    # A box and its case on one page are one source.
+    first = {str(w.url): w.id for w in reversed(here)}
+    assert watched == set(first.values())
 
 
 def test_a_page_removed_from_the_list_is_switched_off(site, client, engine):
