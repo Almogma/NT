@@ -143,6 +143,7 @@ export const explorer = {
   "stock.label": ["Stock", "מלאי"],
   "stock.set": ["Set", "סט"],
   "stock.set.all": ["Every set", "כל הסטים"],
+  "stock.local": ["Stores in Israel", "חנויות בישראל"],
   "stock.credible": ["Only credible stores", "רק חנויות אמינות"],
   "stock.help": ["A listing counts as open for 24 hours after it was read. After that it has to be checked again.", "מוצר נחשב פתוח להזמנה עד 24 שעות אחרי שנבדק. אחר כך צריך לבדוק שוב."],
   "stock.open": ["Can be ordered now", "אפשר להזמין עכשיו"],

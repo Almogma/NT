@@ -1420,7 +1420,7 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .stock-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .stock-bar label { display: flex; align-items: center; gap: 8px; font-weight: 600; max-width: 100%; }
 .stock-bar select { min-width: 0; max-width: 300px; min-height: 44px; direction: ltr; text-overflow: ellipsis; }
-.stock-bar [aria-current].button { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.stock-bar [aria-current].button, .filters [aria-current].button { background: var(--good-soft); border-color: var(--good); color: var(--good); }
 .stock-bar .to-nav { position: static; margin-block: 0; min-width: 0; max-width: 100%; }
 .stock-bar + .fine { margin: 0 0 12px; }
 .brand.small { flex: none; }
