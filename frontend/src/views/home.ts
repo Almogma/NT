@@ -85,7 +85,7 @@ export function marketToday(params: URLSearchParams): Html {
     </div>
     ${moves.length > 0 && html`<h3>${t("market.moves")}</h3><ul class="market-moves">${moves.slice(0, 5)}</ul>`}
     ${all.length ? quoteTable(all) : empty(t("market.empty"), undefined, "chart")}
-    <p class="fine">${t("market.note")} ${file && t("market.since", { date: formatDate(file.since.slice(0, 10)) })}</p>`, { text: t("nav.analytics"), hash: "#/analytics?view=moves" }, "market-block");
+    <p class="fine">${t("market.note")} ${file?.since && t("market.since", { date: formatDate(file.since.slice(0, 10)) })}</p>`, { text: t("nav.analytics"), hash: "#/analytics?view=moves" }, "market-block");
 }
 
 /* Boxes and cases against the reference price. */

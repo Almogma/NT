@@ -79,7 +79,12 @@ def test_a_trend_compares_the_same_listings_with_themselves(ranked, data):
     assert (month.status, month.percent) == ("collecting", None)
     assert month.ready_on == (NOW - 9 * DAY + 30 * DAY).date()
     assert {m.percent for m in found.moves} == {-10.0, -5.0, 4.0}
-    assert found.since == NOW - 9 * DAY
+    # What a reader took from an old post does not say when the monitoring began.
+    assert found.since is None
+    seen = record(
+        SHOPS[0], [price(9_000, NOW - DAY, NOW, "monitoring"), *records[0].facts["price"]]
+    )
+    assert build(ranked, data, seen).since == NOW - DAY
 
 
 def test_what_was_not_read_again_did_not_stay_the_same(ranked, data):

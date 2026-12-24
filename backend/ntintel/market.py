@@ -134,7 +134,7 @@ class Market(Model):
     version: Literal[1] = 1
     generated_at: AwareDatetime
     currency: str = CURRENCY
-    since: AwareDatetime | None  # the first price that was read
+    since: AwareDatetime | None  # the first price that the monitoring read
     all: Summary
     units: dict[str, Summary]
     groups: list[Group]
@@ -188,10 +188,11 @@ def build(
     groups: dict[tuple[str, str], list[Listing]] = {}
     for listing in listings:
         groups.setdefault((listing.item.product, listing.item.unit or ""), []).append(listing)
-    first = [r.first_at for x in listings for r in x.prices if r.amount]
+    # A reader may note a price from an old post, which is not when we began to look.
+    prices = [r for x in listings for r in x.prices if r.amount and r.method == "monitoring"]
     return Market(
         generated_at=now,
-        since=min(first, default=None),
+        since=min((r.first_at for r in prices), default=None),
         all=_summary(listings, now),
         units={u: _summary([x for x in listings if x.item.unit == u], now) for u in BULK},
         groups=[
