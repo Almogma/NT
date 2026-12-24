@@ -11,6 +11,7 @@
 - Command Center shows the next step and what changed since the last visit
 - New pages: Pre-order Hunter, world map, deals and allocations, watchlist, notifications, settings
 - Letters to suppliers for a first inquiry, a larger allocation, the price, a payment plan, a refund, a follow-up and long-term cooperation, in English, Japanese, German, French, Spanish and Italian, friendly or formal, with the user's own templates. Nothing is sent by the site
+- Browser tests run on a fixed copy of the data, so a new price or a sold-out product can no longer hold back an update. Every page is still opened with the real data before it is published
 - Every page is tested for accessibility, in both languages. Buttons, headings, wide tables and the small calendar marks on a phone were corrected. Long store lists draw faster and the page no longer jumps while it loads
 - A store can be blocked: its offers, news and opportunities are left out of every page in this browser
 - The map narrows by country, product, status, type of store and credibility

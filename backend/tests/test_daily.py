@@ -4,6 +4,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
+from pinned import pinned
 from pydantic import ValidationError
 
 from ntintel import daily, runs
@@ -43,7 +44,7 @@ def make_settings() -> AgentSettings:
 
 @pytest.fixture(scope="module")
 def data():
-    return read_dataset()
+    return pinned(read_dataset())
 
 
 def rank(data, now=NOW, **about) -> dict:

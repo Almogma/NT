@@ -4,6 +4,7 @@ from pathlib import Path
 
 import httpx
 import pytest
+from pinned import pinned
 
 from ntintel.alerts import Settings
 from ntintel.cloud import Live, Pass, State, load, notify, store
@@ -25,7 +26,7 @@ class Site:
     """Passes in a row over the pages given. Any other page is unreachable."""
 
     def __init__(self) -> None:
-        full = read_dataset()
+        full = pinned(read_dataset())
         self.data = full.model_copy(update={"events": [], "posts": []})
         self.urls = {w.id: str(w.url) for w in full.watch}
         self.live: Live | None = None

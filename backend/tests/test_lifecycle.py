@@ -4,6 +4,7 @@ from datetime import timedelta
 
 import httpx
 import pytest
+from pinned import pinned
 from test_daily import NOW, OFFER, RATED, RATES, Days, edit_offer, make_settings, rank
 
 from ntintel import daily, freshness, history
@@ -16,7 +17,7 @@ from ntintel.review import Review, change_title
 
 @pytest.fixture(scope="module")
 def data():
-    return read_dataset()
+    return pinned(read_dataset())
 
 
 @pytest.fixture

@@ -364,10 +364,11 @@ def main() -> int:
             records = fresh.records if fresh else []
             print(due(read_dataset(), read_settings(), live, records, datetime.now(UTC), ranked))
         case ["note", topic, ref, ("ok" | "unreachable" | "barred" | "unclear") as answer]:
-            data = read_dataset()
+            data = read_dataset(DATA_DIR)
             topic = TypeAdapter(Topic).validate_python(topic)
             reason = None if answer == "ok" else answer
-            data.checks = note(data.checks, topic, ref, reason, datetime.now(UTC))
+            checks = note(data.checks, topic, ref, reason, datetime.now(UTC))
+            data = data.model_copy(update={"checks": checks})
             if problems := find_problems(data):
                 print("\n".join(problems), file=sys.stderr)
                 return 1

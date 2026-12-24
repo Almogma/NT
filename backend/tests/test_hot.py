@@ -3,6 +3,7 @@
 from datetime import timedelta
 
 import pytest
+from pinned import pinned
 from test_daily import NOW, OFFER, RATES, Days, edit_offer, make_settings
 
 from ntintel import alerts, opportunities
@@ -52,7 +53,7 @@ def reviewed(data, rating: float = 4.8, count: int = 300):
 def data():
     """The real dataset, with one shop made perfect: 30% below an official price of EUR 100."""
     data = edit_offer(
-        read_dataset(),
+        pinned(read_dataset()),
         price=Money(amount=70, currency="EUR"),
         state="in_stock",
         quantity=24,
