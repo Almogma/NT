@@ -2573,7 +2573,7 @@
  },
  {
   "supplier": "metamorph-center",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T18:21:00Z",
   "reviews": [],
   "findings": [
    {
@@ -2585,6 +2585,34 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2025-03-12"
+   },
+   {
+    "url": "https://metamorphcenter.com/policies/legal-notice",
+    "checked_at": "2026-12-24T18:21:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice names METAMORPH CENTER SL, tax number B25937830, in Parets del Vallès, Barcelona.",
+    "text_he": "הפרטים המשפטיים מציינים את METAMORPH CENTER SL, מספר מס B25937830, ב-Parets del Vallès, ברצלונה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/metamorphcenter.com",
+    "checked_at": "2026-12-24T18:21:00Z",
+    "kind": "third_party_report",
+    "text": "The address metamorphcenter.com was registered on 2025-03-12.",
+    "text_he": "הכתובת metamorphcenter.com נרשמה בתאריך 2025-03-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-03-12"
+   },
+   {
+    "url": "https://tcgallblue.com/en/stores/spain/metamorph-center",
+    "checked_at": "2026-12-24T18:21:00Z",
+    "kind": "third_party_report",
+    "text": "A One Piece community site lists it among the stores in Spain.",
+    "text_he": "אתר קהילה של One Piece מציג אותה בין החנויות בספרד.",
+    "topic": "community",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -4989,27 +5017,21 @@
  },
  {
   "supplier": "da-card-world",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T18:23:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/dacardworld.com",
-    "rating": 2.2,
     "scale": 5,
-    "count": 91,
-    "recent_count": 32,
-    "one_star_percent": 60,
     "invited": false,
-    "as_of": "2026-10-27T17:02:00Z",
-    "checked_at": "2026-12-23T22:30:00Z",
     "themes": [
      {
       "topic": "cancellation",
       "direction": "negative",
       "reports": "several",
-      "latest": "2026-10",
-      "text": "After paying by card, buyers were asked for a bank transfer or another method. Some orders were cancelled or returned.",
-      "text_he": "אחרי תשלום בכרטיס, קונים התבקשו לשלם בהעברה בנקאית או בדרך אחרת. חלק מההזמנות בוטלו או הוחזרו."
+      "latest": "2026-11",
+      "text": "After ordering by card or PayPal, buyers were asked for a bank transfer instead, three of them in November 2026 alone. Some orders were cancelled or returned.",
+      "text_he": "אחרי הזמנה בכרטיס או ב-PayPal, קונים התבקשו לשלם בהעברה בנקאית, שלושה מהם בנובמבר 2026 לבדו. חלק מההזמנות בוטלו או הוחזרו."
      },
      {
       "topic": "preorder",
@@ -5058,11 +5080,97 @@
       "latest": "2026-10",
       "text": "Helpful staff and quick answers.",
       "text_he": "צוות עוזר ומענה מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer got boxes without their original packaging and says the shop blamed the carrier.",
+      "text_he": "קונה קיבל בוקסים בלי האריזה המקורית, ולדבריו החנות האשימה את חברת השילוח.",
+      "latest": "2026-12"
      }
     ],
     "caution": {
      "en": "The reviews we saw are mostly about sports and collectible cards, not card games.",
      "he": "הביקורות שראינו עוסקות בעיקר בקלפי ספורט ואספנות, ולא במשחקי קלפים."
+    },
+    "as_of": "2026-12-24T18:23:39Z",
+    "checked_at": "2026-12-24T18:23:39Z",
+    "rating": 2.1,
+    "count": 95,
+    "history": [
+     {
+      "as_of": "2026-10-27T17:02:00Z",
+      "checked_at": "2026-12-23T22:30:00Z",
+      "rating": 2.2,
+      "count": 91,
+      "recent_count": 32,
+      "one_star_percent": 60
+     }
+    ]
+   },
+   {
+    "platform": "google",
+    "url": "https://reviews.birdeye.com/dave-adams-card-world-149132705136880",
+    "rating": 4.3,
+    "scale": 5,
+    "count": 1608,
+    "invited": null,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good prices and selection in the physical store.",
+      "text_he": "מחירים ומבחר טובים בחנות הפיזית.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A first online order was not delivered and could not be redirected.",
+      "text_he": "הזמנה ראשונה באתר לא נמסרה, ואי אפשר היה להפנות אותה לנקודת איסוף.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-24T18:23:00Z",
+    "as_of": "2026-12-24T18:23:00Z",
+    "caution": {
+     "en": "Google reviews as quoted by Birdeye. They are mostly about the physical store, not online orders.",
+     "he": "ביקורות Google כפי ש-Birdeye מצטט אותן. רובן על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.bbb.org/us/ny/buffalo/profile/collectibles/dave-and-adams-card-world-llc-0041-17000924/customer-reviews",
+    "rating": 1,
+    "scale": 5,
+    "count": 5,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers were asked for a bank transfer after their card was charged. The shop answers that this is a check on first orders.",
+      "text_he": "קונים התבקשו להעביר כסף בהעברה בנקאית אחרי חיוב הכרטיס. החנות עונה שזו בדיקה של הזמנות ראשונות.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Disputes over refunds for damaged or lost parcels.",
+      "text_he": "מחלוקות על החזר כספי בגין חבילות שניזוקו או אבדו.",
+      "latest": "2025-12"
+     }
+    ],
+    "checked_at": "2026-12-24T18:23:00Z",
+    "as_of": "2026-12-24T18:23:00Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
     }
    }
   ],
@@ -5095,15 +5203,34 @@
     "text_he": "אותה כתבה מתארת את החנויות הפיזיות שלה באזור באפלו.",
     "topic": "premises",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/us/ny/buffalo/profile/collectibles/dave-and-adams-card-world-llc-0041-17000924",
+    "checked_at": "2026-12-24T18:23:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau, a US consumer body, gives the company its top grade, A+, and dates the business to May 1991. The company is not an accredited member.",
+    "text_he": "ארגון הצרכנים האמריקאי BBB נותן לחברה את הציון הגבוה ביותר, A+, ומתארך את העסק למאי 1991. החברה אינה חברה מוסמכת בו.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1991-05-01"
+   },
+   {
+    "url": "https://www.bbb.org/us/ny/buffalo/profile/collectibles/dave-and-adams-card-world-llc-0041-17000924/complaints",
+    "checked_at": "2026-12-24T18:23:00Z",
+    "kind": "third_party_report",
+    "text": "Thirteen complaints to the Better Business Bureau in three years, five of them in the last twelve months. The shop answered all ten we could read; several were about undelivered items or refunds, and some ended in a refund.",
+    "text_he": "שלוש עשרה תלונות ל-BBB בשלוש שנים, חמש מהן בשנה האחרונה. החנות ענתה לכל עשר התלונות שיכולנו לקרוא. כמה מהן על פריטים שלא הגיעו או על החזרים, וחלקן הסתיימו בהחזר.",
+    "topic": "fulfilment",
+    "direction": "neutral"
    }
   ],
   "risks": [
    {
     "url": "https://www.trustpilot.com/review/dacardworld.com",
-    "checked_at": "2026-12-23T22:30:00Z",
+    "checked_at": "2026-12-24T18:23:00Z",
     "kind": "third_party_report",
-    "text": "Several buyers in 2026 say they were asked to pay by bank transfer after ordering by card.",
-    "text_he": "כמה קונים ב-2026 מספרים שהתבקשו לשלם בהעברה בנקאית אחרי שהזמינו בכרטיס.",
+    "text": "Buyers in 2026, up to November, say they were asked to pay by bank transfer after ordering by card. The shop says it is a check on first orders.",
+    "text_he": "קונים ב-2026, עד נובמבר, מספרים שהתבקשו לשלם בהעברה בנקאית אחרי שהזמינו בכרטיס. החנות אומרת שזו בדיקה של הזמנות ראשונות.",
     "rule": "payment_switch",
     "severity": 3
    }
@@ -6005,7 +6132,7 @@
  },
  {
   "supplier": "dragon-eye-gaming",
-  "checked_at": "2026-12-24T12:55:00Z",
+  "checked_at": "2026-12-24T18:21:00Z",
   "reviews": [],
   "findings": [
    {
@@ -6026,6 +6153,16 @@
     "text_he": "יש עמוד Trustpilot ל-dragoneyegaming.com, כתובת אחרת עם אותו שם: 3.1 מתוך 5 לפי 48 ביקורות, האחרונות מ-2021. לא ידוע לנו אם זה אותו עסק.",
     "topic": "community",
     "direction": "neutral"
+   },
+   {
+    "url": "https://www.bbb.org/us/nj/jersey-city/profile/online-retailer/dragon-eye-gaming-0221-90175308",
+    "checked_at": "2026-12-24T18:21:00Z",
+    "kind": "third_party_report",
+    "text": "The US Better Business Bureau says the business started in November 2015. It shows no complaints in three years and gives no rating, for lack of information.",
+    "text_he": "ארגון BBB האמריקאי כותב שהעסק התחיל בנובמבר 2015. אין בו תלונות משלוש השנים האחרונות, ואין דירוג כי חסר מידע.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2015-11-22"
    }
   ],
   "risks": [],
@@ -7086,7 +7223,7 @@
  },
  {
   "supplier": "cards-hive-gr",
-  "checked_at": "2026-12-24T06:40:00Z",
+  "checked_at": "2026-12-24T18:21:00Z",
   "reviews": [],
   "findings": [
    {
@@ -7097,6 +7234,16 @@
     "text_he": "כנס יווני מציג אותה כמציגה עם כתובת ב-Alexandrou Svolou 44, סלוניקי.",
     "topic": "premises",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.cardshive.gr/about-us",
+    "checked_at": "2026-12-24T18:21:00Z",
+    "kind": "supplier_document",
+    "text": "The shop says it started in 2024 and opened its first store in May 2025.",
+    "text_he": "החנות כותבת שהתחילה ב-2024 ופתחה חנות ראשונה במאי 2025.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-05-31"
    }
   ],
   "risks": [],
@@ -7337,7 +7484,7 @@
  },
  {
   "supplier": "kritik",
-  "checked_at": "2026-12-24T12:55:00Z",
+  "checked_at": "2026-12-24T18:21:00Z",
   "reviews": [],
   "findings": [
    {
@@ -7349,6 +7496,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2021-11-23"
+   },
+   {
+    "url": "https://esopiniones.com/catalonia/kritik-606977",
+    "checked_at": "2026-12-24T18:21:00Z",
+    "kind": "third_party_report",
+    "text": "A Spanish review site lists the shop at Carrer de Cardona 5, Vic, with 14 reviews and no overall rating.",
+    "text_he": "אתר ביקורות ספרדי מציג את החנות ב-Carrer de Cardona 5, Vic, עם 14 ביקורות ובלי דירוג כולל.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -8010,11 +8166,7 @@
    {
     "platform": "other",
     "url": "https://www.reviews.co.uk/company-reviews/store/zatu-games/j23",
-    "rating": 4.8,
     "scale": 5,
-    "count": 46881,
-    "as_of": "2026-03-30T00:00:00Z",
-    "checked_at": "2026-12-24T10:28:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -8040,9 +8192,21 @@
      }
     ],
     "caution": {
-     "en": "A stored copy without a date. Its newest review is from 30 March 2026.",
-     "he": "עותק שמור בלי תאריך. הביקורת האחרונה בו היא מ-30 במרץ 2026."
-    }
+     "en": "The page does not show how many reviews are bad.",
+     "he": "בעמוד לא רואים כמה מהביקורות שליליות."
+    },
+    "as_of": "2026-12-24T17:00:00Z",
+    "checked_at": "2026-12-24T17:00:29Z",
+    "rating": 4.8,
+    "count": 50486,
+    "history": [
+     {
+      "as_of": "2026-03-30T00:00:00Z",
+      "checked_at": "2026-12-24T10:28:00Z",
+      "rating": 4.8,
+      "count": 46881
+     }
+    ]
    }
   ],
   "findings": [
@@ -9444,6 +9608,111 @@
     "kind": "third_party_report",
     "text": "An Italian review site lists the shop at Viale Michelangelo 133, Foggia, the address in its terms.",
     "text_he": "אתר ביקורות איטלקי מציג את החנות ב-Viale Michelangelo 133, פוג'ה, הכתובת שבתקנון.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "barto-store",
+  "checked_at": "2026-12-24T18:21:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://es.trustpilot.com/review/bartostore.es",
+    "rating": 2.5,
+    "scale": 5,
+    "count": 46,
+    "recent_count": 46,
+    "one_star_percent": 54,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "About eleven of the 20 newest reviews say that paid pre-orders did not arrive, or that a refund is missing.",
+      "text_he": "כאחת עשרה מתוך 20 הביקורות האחרונות מספרות על הזמנות מוקדמות ששולמו ולא הגיעו, או על החזר כספי שלא התקבל.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some got their money back only after a dispute through PayPal or their bank.",
+      "text_he": "חלק קיבלו את הכסף רק אחרי מחלוקת דרך PayPal או הבנק.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Emails and messages went unanswered.",
+      "text_he": "מיילים והודעות נשארו בלי מענה.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Others received their orders and praise the price.",
+      "text_he": "אחרים קיבלו את ההזמנות ומשבחים את המחיר.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-24T18:21:00Z",
+    "as_of": "2026-12-24T18:21:00Z",
+    "caution": {
+     "en": "The shop answers that its distributors delivered late or sent less, and that cancelled orders are refunded.",
+     "he": "החנות עונה שהמפיצים שלה סיפקו באיחור או פחות, ושהזמנות שבוטלו מזוכות."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [
+   {
+    "url": "https://es.trustpilot.com/review/bartostore.es",
+    "checked_at": "2026-12-24T18:21:00Z",
+    "kind": "third_party_report",
+    "text": "About eleven Trustpilot reviewers in 2026, the latest on 17 December, say that paid pre-orders did not arrive or that a refund is missing. These are their claims, and the shop blames its distributors.",
+    "text_he": "כאחד עשר כותבי ביקורות ב-Trustpilot ב-2026, האחרון ב-17 בדצמבר, מספרים על הזמנות מוקדמות ששולמו ולא הגיעו, או על החזר כספי שלא התקבל. אלו טענות שלהם, והחנות מטילה את האחריות על המפיצים.",
+    "rule": "undelivered_orders",
+    "severity": 4
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "hobbytown-my",
+  "checked_at": "2026-12-24T18:21:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://oazis.app/en/venue/hobby-town-johor-bahru",
+    "checked_at": "2026-12-24T18:21:00Z",
+    "kind": "third_party_report",
+    "text": "An events site lists weekly card tournaments at the shop in Johor Bahru.",
+    "text_he": "אתר אירועים מציג טורנירי קלפים שבועיים בחנות בג'והור בהרו.",
+    "topic": "community",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "thesix-tcgs-markham",
+  "checked_at": "2026-12-24T18:21:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.cp24.com/local/york/2026/12/01/two-stores-selling-trading-cards-allegedly-broken-into-in-markham-police/",
+    "checked_at": "2026-12-24T18:21:00Z",
+    "kind": "third_party_report",
+    "text": "A Toronto news channel names the shop in a report about a break-in near Copper Creek Drive, Markham, on 1 December 2026.",
+    "text_he": "ערוץ חדשות מטורונטו מזכיר את החנות בכתבה מ-1 בדצמבר 2026 על פריצה ליד Copper Creek Drive, Markham.",
     "topic": "premises",
     "direction": "supports"
    }
