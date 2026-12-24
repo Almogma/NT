@@ -10,6 +10,7 @@ import { html, type Html } from "../html";
 import { formatNumber, list, own, pick, t, term, tn } from "../i18n";
 import { icon } from "../icons";
 import { flag, kindName, supplierStatus } from "../labels";
+import { delivers } from "../stores";
 import { scoreHistory, trend, trustFlags } from "./trust";
 import { kept, outside, section, sourceLink, toast } from "../view";
 
@@ -121,6 +122,7 @@ export function report(s: Supplier): Html {
         <div><dt>${t("cred.score")}</dt><dd class="score">${a.score === null ? html`<span class="muted">${t("unknown")}</span>` : html`<strong>${a.score}</strong> <span class="muted">/ 100</span>`}</dd></div>
         <div><dt>${t("cred.coverage")}</dt><dd class="score"><strong>${t("cred.coverage.value", { n: a.coverage })}</strong></dd></div>
         <div><dt>${t("supplier.israel")}</dt><dd>${t(`ship.${ship}`)}</dd></div>
+        <div><dt>${t("glance.usa")}</dt><dd>${t(`glance.${delivers(s, "usa")}`)}</dd></div>
         <div><dt>${t("supplier.payment")}</dt><dd>${methods.length ? list(methods) : t("unknown")}</dd></div>
         ${record && html`<div><dt>${t("cred.checked")}</dt><dd>${formatStamp(record.checked_at)}</dd></div>`}
       </dl>

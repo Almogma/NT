@@ -103,6 +103,7 @@ document.addEventListener("click", async (event) => {
 document.addEventListener("toggle", async (event) => {
   const box = event.target as HTMLDetailsElement;
   if (box.open && "evidence" in box.dataset) await (await import("./views/evidence")).openEvidence(box);
+  if (box.open && "proof" in box.dataset) (await import("./views/glance")).openProof(box);
 }, true);
 
 /** Counts what is new since the last visit about anything followed, and anything critical. */

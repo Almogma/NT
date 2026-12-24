@@ -105,6 +105,8 @@ export interface Shipping {
   tracking: Claim | null;
   /** What the shop charges to send one order to Israel. */
   israel_rate?: { price: Money; source: Source } | null;
+  /** Whether the shop delivers inside the USA. Missing until a page that answers it was read. */
+  usa?: { answer: "yes" | "no"; evidence: Claim[] } | null;
 }
 export type PaymentMethod =
   | "paypal"
