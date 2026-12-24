@@ -1,0 +1,1134 @@
+[
+ {
+  "supplier": "acardtcg",
+  "products": null,
+  "basis": {
+   "value": "unconfirmed",
+   "source": {
+    "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "Takes NT-01 pre-orders: HK$500 a box, HK$5,640 a case of 12. Supply is not guaranteed.",
+    "text_he": "מקבלת הזמנות מוקדמות ל-NT-01: ‏HK$500 לקופסה, HK$5,640 לקרטון של 12. האספקה לא מובטחת.",
+    "quote": "不保單"
+   }
+  },
+  "guaranteed": {
+   "value": "no",
+   "source": {
+    "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "Takes NT-01 pre-orders: HK$500 a box, HK$5,640 a case of 12. Supply is not guaranteed.",
+    "text_he": "מקבלת הזמנות מוקדמות ל-NT-01: ‏HK$500 לקופסה, HK$5,640 לקרטון של 12. האספקה לא מובטחת.",
+    "quote": "不保單"
+   }
+  },
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "less_fees",
+   "source": {
+    "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "If an order cannot be filled, it is refunded less payment fees. Orders are filled in the order they were placed.",
+    "text_he": "הזמנה שלא ניתן לספק מוחזרת בניכוי עמלות התשלום. ההזמנות מסופקות לפי הסדר שבו התקבלו.",
+    "quote": null
+   }
+  },
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "aquitaz",
+  "products": null,
+  "basis": {
+   "value": "depends_on_distributor",
+   "source": {
+    "url": "https://aquitaz.se/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-eng",
+    "checked_at": "2026-12-23T19:00:00Z",
+    "kind": "retailer_page",
+    "text": "The shop may reduce or cancel orders if the maker or distributor cannot supply enough.",
+    "text_he": "החנות רשאית להקטין כמויות או לבטל הזמנות אם היצרן או המפיץ לא יספקו מספיק.",
+    "quote": null
+   }
+  },
+  "guaranteed": null,
+  "reducible": {
+   "value": "yes",
+   "source": {
+    "url": "https://aquitaz.se/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-eng",
+    "checked_at": "2026-12-23T19:00:00Z",
+    "kind": "retailer_page",
+    "text": "The shop may reduce or cancel orders if the maker or distributor cannot supply enough.",
+    "text_he": "החנות רשאית להקטין כמויות או לבטל הזמנות אם היצרן או המפיץ לא יספקו מספיק.",
+    "quote": null
+   }
+  },
+  "refund_if_cut": null,
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "athens-collectibles",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "until_cutoff",
+   "source": {
+    "url": "https://www.athenscollectibles.gr/en/oroi-xrisis",
+    "checked_at": "2026-12-23T23:25:00Z",
+    "kind": "retailer_page",
+    "text": "A pre-order can be cancelled only within 24 hours. After that, the shop may keep the payment.",
+    "text_he": "אפשר לבטל הזמנה מוקדמת רק תוך 24 שעות. אחרי זה החנות רשאית להשאיר אצלה את התשלום.",
+    "quote": null
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "baruzcard",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://baruzcard.it/policies/refund-policy",
+    "checked_at": "2026-12-23T21:12:00Z",
+    "kind": "retailer_page",
+    "text": "The 10% whitelist deposit is refundable. A pre-order that cannot be supplied is refunded in full.",
+    "text_he": "מקדמת הרשימה, 10%, ניתנת להחזר. הזמנה מוקדמת שלא ניתן לספק מוחזרת במלואה.",
+    "quote": null
+   }
+  },
+  "cancellation": null,
+  "deposit": {
+   "value": "refundable",
+   "source": {
+    "url": "https://baruzcard.it/policies/refund-policy",
+    "checked_at": "2026-12-23T21:12:00Z",
+    "kind": "retailer_page",
+    "text": "The 10% whitelist deposit is refundable. A pre-order that cannot be supplied is refunded in full.",
+    "text_he": "מקדמת הרשימה, 10%, ניתנת להחזר. הזמנה מוקדמת שלא ניתן לספק מוחזרת במלואה.",
+    "quote": null
+   }
+  }
+ },
+ {
+  "supplier": "brickznmore",
+  "products": null,
+  "basis": {
+   "value": "unconfirmed",
+   "source": {
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "The shop says it has no binding allocation yet, and takes pre-orders only subject to its supplier's delivery.",
+    "text_he": "החנות כותבת שעדיין אין לה הקצאה מחייבת, ושההזמנות מותנות באספקה מהספק שלה.",
+    "quote": "noch keine verbindliche Zuteilungsmenge"
+   }
+  },
+  "guaranteed": {
+   "value": "no",
+   "source": {
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "The shop says it has no binding allocation yet, and takes pre-orders only subject to its supplier's delivery.",
+    "text_he": "החנות כותבת שעדיין אין לה הקצאה מחייבת, ושההזמנות מותנות באספקה מהספק שלה.",
+    "quote": "noch keine verbindliche Zuteilungsmenge"
+   }
+  },
+  "reducible": {
+   "value": "yes",
+   "source": {
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "If the allocation is too small, pre-orders may be cancelled in full or in part.",
+    "text_he": "אם ההקצאה קטנה מדי, הזמנות עלולות להתבטל כולן או חלקן.",
+    "quote": null
+   }
+  },
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "Payments for what cannot be supplied are returned without delay.",
+    "text_he": "תשלום על מה שלא יסופק מוחזר בלי עיכוב.",
+    "quote": "erstatten bereits geleistete Zahlungen unverzüglich zurück"
+   }
+  },
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "brints",
+  "products": null,
+  "basis": {
+   "value": "unconfirmed",
+   "source": {
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "checked_at": "2026-12-23T20:59:00Z",
+    "kind": "retailer_page",
+    "text": "Allocation is not guaranteed. What cannot be supplied is refunded in full.",
+    "text_he": "ההקצאה לא מובטחת. מה שלא יסופק יוחזר במלואו.",
+    "quote": null
+   }
+  },
+  "guaranteed": {
+   "value": "no",
+   "source": {
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "The shop says that the allocation is not guaranteed.",
+    "text_he": "החנות כותבת שההקצאה לא מובטחת.",
+    "quote": "Allocation is not guaranteed."
+   }
+  },
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "What cannot be supplied is refunded in full.",
+    "text_he": "מה שלא יסופק מוחזר במלואו.",
+    "quote": "If we cannot fulfill an item, we will refund the full amount paid for that item."
+   }
+  },
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "decks-y-mazos",
+  "products": null,
+  "basis": {
+   "value": "depends_on_distributor",
+   "source": {
+    "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "The shop says that Bandai or the official distributor may cut the allocated quantities.",
+    "text_he": "החנות כותבת שבנדאי או המפיץ הרשמי עלולים לקצץ את הכמות שהוקצתה.",
+    "quote": "reducción de unidades por parte de Bandai / distribución oficial"
+   }
+  },
+  "guaranteed": null,
+  "reducible": {
+   "value": "yes",
+   "source": {
+    "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "The shop says that Bandai or the official distributor may cut the allocated quantities.",
+    "text_he": "החנות כותבת שבנדאי או המפיץ הרשמי עלולים לקצץ את הכמות שהוקצתה.",
+    "quote": "reducción de unidades por parte de Bandai / distribución oficial"
+   }
+  },
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "Money is returned only if Bandai or the official distributor cuts the allocation.",
+    "text_he": "הכסף מוחזר רק אם בנדאי או המפיץ הרשמי מקצצים את ההקצאה.",
+    "quote": null
+   }
+  },
+  "cancellation": {
+   "value": "no",
+   "source": {
+    "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+    "checked_at": "2026-12-23T20:59:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders and deposits cannot be cancelled, except when the allocation is cut.",
+    "text_he": "אי אפשר לבטל הזמנות מוקדמות ומקדמות, אלא אם ההקצאה קוצצה.",
+    "quote": null
+   }
+  },
+  "deposit": {
+   "value": "if_cut",
+   "source": {
+    "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "Money is returned only if Bandai or the official distributor cuts the allocation.",
+    "text_he": "הכסף מוחזר רק אם בנדאי או המפיץ הרשמי מקצצים את ההקצאה.",
+    "quote": null
+   }
+  }
+ },
+ {
+  "supplier": "dream-trading-card",
+  "products": null,
+  "basis": {
+   "value": "depends_on_distributor",
+   "source": {
+    "url": "https://dreamtradingcard.com/products/naruto-card-game-starter-deck-set-st01-st02-st03-preorder",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "Supply is not guaranteed. If the shop gets fewer units, orders are filled from what arrives.",
+    "text_he": "האספקה לא מובטחת. אם החנות תקבל פחות יחידות, ההזמנות יסופקו לפי מה שיגיע.",
+    "quote": "Allocation not guaranteed"
+   }
+  },
+  "guaranteed": {
+   "value": "no",
+   "source": {
+    "url": "https://dreamtradingcard.com/products/naruto-card-game-starter-deck-set-st01-st02-st03-preorder",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "Supply is not guaranteed. If the shop gets fewer units, orders are filled from what arrives.",
+    "text_he": "האספקה לא מובטחת. אם החנות תקבל פחות יחידות, ההזמנות יסופקו לפי מה שיגיע.",
+    "quote": "Allocation not guaranteed"
+   }
+  },
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "no",
+   "source": {
+    "url": "https://dreamtradingcard.com/pages/returns",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders are not refunded, except for wrong, missing or damaged items.",
+    "text_he": "אין החזר על הזמנה מוקדמת, חוץ מפריט שגוי, חסר או פגום.",
+    "quote": null
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "fantasiacards",
+  "products": null,
+  "basis": {
+   "value": "retailer_confirmed",
+   "source": {
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "checked_at": "2026-12-23T08:56:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders start only after an allocation is received. 12 displays make a sealed case.",
+    "text_he": "הזמנות מוקדמות נפתחות רק אחרי קבלת הקצאה. 12 קופסאות תצוגה הן קייס אטום.",
+    "quote": null
+   }
+  },
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "game-academia",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://game-academia.com/policies/refund-policy",
+    "checked_at": "2026-12-23T21:12:00Z",
+    "kind": "retailer_page",
+    "text": "If stock falls short, a pre-order can be cancelled for a refund. A delay by the distributor is not refunded.",
+    "text_he": "אם המלאי לא מספיק, אפשר לבטל הזמנה מוקדמת ולקבל החזר. על עיכוב של המפיץ אין החזר.",
+    "quote": "there will be no refunds if a product is delayed by our distributors"
+   }
+  },
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "jct",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "no",
+   "source": {
+    "url": "https://jctstore.jp/en/box/naruto-card-game-booster-nt-01-box",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "kind": "retailer_page",
+    "text": "A paid order cannot be cancelled, and it is not refunded on request.",
+    "text_he": "אי אפשר לבטל הזמנה ששולמה, ואין החזר לפי בקשה.",
+    "quote": "A paid order cannot be cancelled and is not refundable on request."
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "jumpichiban",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "fee",
+   "source": {
+    "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+    "checked_at": "2026-12-23T19:17:30Z",
+    "kind": "retailer_page",
+    "text": "Cancelling carries a 20% penalty, or a full refund as store credit.",
+    "text_he": "ביטול כרוך בקנס של 20%, או החזר מלא כזיכוי בחנות.",
+    "quote": "a penalty of 20% on the price of the order will be applied"
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "magic-island-cy",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://magicisland.store/terms-and-conditions/",
+    "checked_at": "2026-12-24T06:33:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders ship once the product is released. If an item cannot be supplied, the payment is refunded in full.",
+    "text_he": "הזמנה מוקדמת נשלחת אחרי שהמוצר יוצא. אם אי אפשר לספק פריט, התשלום מוחזר במלואו.",
+    "quote": null
+   }
+  },
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "magic-omens",
+  "products": null,
+  "basis": {
+   "value": "retailer_confirmed",
+   "source": {
+    "url": "https://magicomens.com/pages/faq",
+    "checked_at": "2026-12-24T06:33:00Z",
+    "kind": "retailer_page",
+    "text": "Takes pre-orders only for stock that is already confirmed.",
+    "text_he": "מקבלת הזמנות מוקדמות רק על מלאי שכבר אושר.",
+    "quote": "All of our preorders are only for confirmed stock"
+   }
+  },
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "many-realms",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "until_cutoff",
+   "source": {
+    "url": "https://manyrealms.com/policies/refund-policy",
+    "checked_at": "2026-12-23T17:56:00Z",
+    "kind": "retailer_page",
+    "text": "A pre-order cancelled more than 30 days before release is refunded in full. Some limited items are final sale.",
+    "text_he": "הזמנה מוקדמת שמבוטלת יותר מ-30 יום לפני ההשקה מוחזרת במלואה. חלק מהפריטים המוגבלים הם מכירה סופית.",
+    "quote": null
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "nin-nin-game",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "fee",
+   "source": {
+    "url": "https://www.nin-nin-game.com/en/content/19-Nin-Nin-Game-FAQ",
+    "checked_at": "2026-12-23T19:17:30Z",
+    "kind": "retailer_page",
+    "text": "Paid pre-orders cost 10% to cancel before the 14th of the release month and 15% later.",
+    "text_he": "ביטול הזמנה מוקדמת ששולמה עולה 10% לפני ה-14 בחודש ההשקה ו-15% אחר כך.",
+    "quote": null
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "olli-baba",
+  "products": null,
+  "basis": null,
+  "guaranteed": {
+   "value": "no",
+   "source": {
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "checked_at": "2026-12-24T06:33:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders are paid at once. They may be reduced or cancelled, and paying gives no right to delivery.",
+    "text_he": "הזמנה מוקדמת משולמת מיד. היא עשויה להצטמצם או להתבטל, והתשלום לא מבטיח אספקה.",
+    "quote": null
+   }
+  },
+  "reducible": {
+   "value": "yes",
+   "source": {
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "checked_at": "2026-12-24T06:33:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders are paid at once. They may be reduced or cancelled, and paying gives no right to delivery.",
+    "text_he": "הזמנה מוקדמת משולמת מיד. היא עשויה להצטמצם או להתבטל, והתשלום לא מבטיח אספקה.",
+    "quote": null
+   }
+  },
+  "refund_if_cut": null,
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "oupi",
+  "products": null,
+  "basis": {
+   "value": "unconfirmed",
+   "source": {
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "kind": "retailer_page",
+    "text": "Lists a sealed case of 12 boxes. Says allocations are not confirmed by the distributor.",
+    "text_he": "מוצע קייס אטום של 12 קופסאות. בחנות מציינים שהמפיץ עדיין לא אישר הקצאות.",
+    "quote": null
+   }
+  },
+  "guaranteed": {
+   "value": "no",
+   "source": {
+    "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "The terms say that the quantity received may not be enough for every order.",
+    "text_he": "בתנאים כתוב שהכמות שתתקבל עלולה לא להספיק לכל ההזמנות.",
+    "quote": "may not allow Oupi.eu to fulfill all orders placed by customers"
+   }
+  },
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "The customer is told of a missing product and refunded for it.",
+    "text_he": "הלקוח מקבל הודעה על מוצר חסר והחזר עליו.",
+    "quote": "refund the customer for the products concerned"
+   }
+  },
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "p-rex-hobby",
+  "products": null,
+  "basis": {
+   "value": "unconfirmed",
+   "source": {
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "Subscribing does not guarantee an allocation. Card releases open to subscribers only until the shop's allocation is confirmed.",
+    "text_he": "הרשמה לא מבטיחה הקצאה. מוצרי קלפים פתוחים לנרשמים בלבד עד שההקצאה של החנות מאושרת.",
+    "quote": "Subscribing does not guarantee an allocation."
+   }
+  },
+  "guaranteed": {
+   "value": "no",
+   "source": {
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "Subscribing does not guarantee an allocation. Card releases open to subscribers only until the shop's allocation is confirmed.",
+    "text_he": "הרשמה לא מבטיחה הקצאה. מוצרי קלפים פתוחים לנרשמים בלבד עד שההקצאה של החנות מאושרת.",
+    "quote": "Subscribing does not guarantee an allocation."
+   }
+  },
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "A card pre-order that cannot be filled is cancelled, and its deposit is refunded in full.",
+    "text_he": "הזמנת קלפים שאי אפשר למלא מתבטלת, והמקדמה מוחזרת במלואה.",
+    "quote": "Any order we cannot fill is cancelled and the deposit is refunded in full."
+   }
+  },
+  "cancellation": {
+   "value": "no",
+   "source": {
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "checked_at": "2026-12-23T21:12:00Z",
+    "kind": "retailer_page",
+    "text": "Card pre-orders are final sale. If supply falls short, everything is refunded.",
+    "text_he": "הזמנה מוקדמת של קלפים היא סופית. אם האספקה לא מספיקה, הכול מוחזר.",
+    "quote": null
+   }
+  },
+  "deposit": {
+   "value": "if_cut",
+   "source": {
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "The deposit is returned if the shop cannot supply, but not if the buyer cancels.",
+    "text_he": "המקדמה מוחזרת אם החנות לא מספקת, אבל לא אם הקונה מבטל.",
+    "quote": "A deposit is not refunded if you cancel."
+   }
+  }
+ },
+ {
+  "supplier": "player1-il",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "fee",
+   "source": {
+    "url": "https://player1.co.il/terms/",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "kind": "retailer_page",
+    "text": "Cancelling costs 5% or ILS 100, whichever is lower.",
+    "text_he": "ביטול עולה 5% או 100 ש\"ח, הנמוך מביניהם.",
+    "quote": null
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "pochacards",
+  "products": null,
+  "basis": {
+   "value": "depends_on_distributor",
+   "source": {
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders are not guaranteed. The real supply depends on what the distributor allocates.",
+    "text_he": "ההזמנות המוקדמות לא מובטחות. האספקה בפועל תלויה במה שהמפיץ מקצה.",
+    "quote": "預訂不保單。實際供貨量視乎代理配貨而定。"
+   }
+  },
+  "guaranteed": {
+   "value": "no",
+   "source": {
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders are not guaranteed. The real supply depends on what the distributor allocates.",
+    "text_he": "ההזמנות המוקדמות לא מובטחות. האספקה בפועל תלויה במה שהמפיץ מקצה.",
+    "quote": "預訂不保單。實際供貨量視乎代理配貨而定。"
+   }
+  },
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "If an item is cancelled for lack of stock, the deposit is returned in full.",
+    "text_he": "אם פריט מתבטל בגלל חוסר במלאי, המקדמה מוחזרת במלואה.",
+    "quote": "因缺貨而取消的商品，已付訂金將全數退回。"
+   }
+  },
+  "cancellation": null,
+  "deposit": {
+   "value": "if_cut",
+   "source": {
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "If an item is cancelled for lack of stock, the deposit is returned in full.",
+    "text_he": "אם פריט מתבטל בגלל חוסר במלאי, המקדמה מוחזרת במלואה.",
+    "quote": "因缺貨而取消的商品，已付訂金將全數退回。"
+   }
+  }
+ },
+ {
+  "supplier": "pokezone-il",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "fee",
+   "source": {
+    "url": "https://www.pokezone.co.il/contract",
+    "checked_at": "2026-12-23T19:00:00Z",
+    "kind": "retailer_page",
+    "text": "Cancelling a pre-order costs ILS 50.",
+    "text_he": "ביטול הזמנה מוקדמת כרוך בתשלום של 50 ש\"ח.",
+    "quote": null
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "samurai-sword-tokyo",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "fee",
+   "source": {
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "checked_at": "2026-12-23T19:02:00Z",
+    "kind": "retailer_page",
+    "text": "Paid orders can be cancelled only before shipping, with a 10% fee (30% for pre-orders).",
+    "text_he": "אפשר לבטל הזמנה ששולמה רק לפני המשלוח, בעמלה של 10% (30% בהזמנה מוקדמת).",
+    "quote": null
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "sc-collection",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "checked_at": "2026-12-23T21:12:00Z",
+    "kind": "retailer_page",
+    "text": "If a pre-order cannot be supplied, the deposit is refunded in full. There are no change-of-mind returns.",
+    "text_he": "אם אי אפשר לספק הזמנה מוקדמת, המקדמה מוחזרת במלואה. אין החזרה בגלל חרטה.",
+    "quote": "If SC Collection can't fulfil your preorder, we'll refund your deposit in full."
+   }
+  },
+  "cancellation": {
+   "value": "no",
+   "source": {
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "checked_at": "2026-12-23T21:12:00Z",
+    "kind": "retailer_page",
+    "text": "If a pre-order cannot be supplied, the deposit is refunded in full. There are no change-of-mind returns.",
+    "text_he": "אם אי אפשר לספק הזמנה מוקדמת, המקדמה מוחזרת במלואה. אין החזרה בגלל חרטה.",
+    "quote": "If SC Collection can't fulfil your preorder, we'll refund your deposit in full."
+   }
+  },
+  "deposit": {
+   "value": "if_cut",
+   "source": {
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "checked_at": "2026-12-23T21:12:00Z",
+    "kind": "retailer_page",
+    "text": "If a pre-order cannot be supplied, the deposit is refunded in full. There are no change-of-mind returns.",
+    "text_he": "אם אי אפשר לספק הזמנה מוקדמת, המקדמה מוחזרת במלואה. אין החזרה בגלל חרטה.",
+    "quote": "If SC Collection can't fulfil your preorder, we'll refund your deposit in full."
+   }
+  }
+ },
+ {
+  "supplier": "shumiya",
+  "products": null,
+  "basis": {
+   "value": "depends_on_distributor",
+   "source": {
+    "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "The shop says that the maker or its supplier may not deliver everything.",
+    "text_he": "החנות כותבת שייתכן שהיצרן או הספק שלה לא יספקו הכול.",
+    "quote": "如果因生產商或供應商未能全數供貨"
+   }
+  },
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "If the maker or supplier does not deliver, everything paid is returned.",
+    "text_he": "אם היצרן או הספק לא מספקים, כל התשלום מוחזר.",
+    "quote": "所有貨款將獲全數退回"
+   }
+  },
+  "cancellation": {
+   "value": "no",
+   "source": {
+    "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "No refund is given unless the maker or supplier fails to deliver.",
+    "text_he": "אין החזר, אלא אם היצרן או הספק לא סיפקו.",
+    "quote": "除非商品因生產商或供應商問題未能供貨，否則恕不能安排退款"
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "skyfox",
+  "products": null,
+  "basis": {
+   "value": "unconfirmed",
+   "source": {
+    "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "checked_at": "2026-12-23T05:40:00Z",
+    "kind": "retailer_page",
+    "text": "Final allocations are not confirmed. Buyers who miss out get a full refund.",
+    "text_he": "ההקצאות הסופיות עוד לא אושרו. מי שלא יקבל מוצר יקבל החזר מלא.",
+    "quote": null
+   }
+  },
+  "guaranteed": null,
+  "reducible": {
+   "value": "yes",
+   "source": {
+    "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "checked_at": "2026-12-23T05:40:00Z",
+    "kind": "retailer_page",
+    "text": "The shop may limit or cancel pre-order quantities according to final availability.",
+    "text_he": "החנות רשאית להגביל או לבטל כמויות בהזמנה מוקדמת לפי הזמינות הסופית.",
+    "quote": "reserves the right to limit or cancel preorder quantities as necessary based on final product availability"
+   }
+  },
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "checked_at": "2026-12-23T05:40:00Z",
+    "kind": "retailer_page",
+    "text": "Final allocations are not confirmed. Buyers who miss out get a full refund.",
+    "text_he": "ההקצאות הסופיות עוד לא אושרו. מי שלא יקבל מוצר יקבל החזר מלא.",
+    "quote": null
+   }
+  },
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "stalozaidimai",
+  "products": null,
+  "basis": {
+   "value": "depends_on_distributor",
+   "source": {
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+    "checked_at": "2026-12-23T12:23:00Z",
+    "kind": "retailer_page",
+    "text": "Orders may be filled in part or cancelled, depending on the allocation.",
+    "text_he": "הזמנות עשויות להתמלא חלקית או להתבטל, לפי ההקצאה.",
+    "quote": null
+   }
+  },
+  "guaranteed": null,
+  "reducible": {
+   "value": "yes",
+   "source": {
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+    "checked_at": "2026-12-23T12:23:00Z",
+    "kind": "retailer_page",
+    "text": "Orders may be filled in part or cancelled, depending on the allocation.",
+    "text_he": "הזמנות עשויות להתמלא חלקית או להתבטל, לפי ההקצאה.",
+    "quote": null
+   }
+  },
+  "refund_if_cut": null,
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "tcg-factory",
+  "products": [
+   "nt-01-en"
+  ],
+  "basis": {
+   "value": "depends_on_distributor",
+   "source": {
+    "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+    "checked_at": "2026-12-23T12:24:00Z",
+    "kind": "supplier_document",
+    "text": "Takes NT-01 pre-orders from shops until 4 January 2027, subject to allocation.",
+    "text_he": "מקבל הזמנות מוקדמות של NT-01 מחנויות עד 4 בינואר 2027, בכפוף להקצאה.",
+    "quote": null
+   }
+  },
+  "guaranteed": {
+   "value": "no",
+   "source": {
+    "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+    "checked_at": "2026-12-23T12:24:00Z",
+    "kind": "supplier_document",
+    "text": "Shops that name it as their distributor and plan launch events with it come first. No guaranteed minimum has been confirmed.",
+    "text_he": "עדיפות לחנויות שבוחרות בו כמפיץ ומתכננות איתו אירועי השקה. כמות מינימלית מובטחת עוד לא אושרה.",
+    "quote": null
+   }
+  },
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "tcghaven",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": {
+   "value": "yes",
+   "source": {
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "The shop may change the ordered quantity or cancel the order.",
+    "text_he": "החנות רשאית לשנות את הכמות שהוזמנה או לבטל את ההזמנה.",
+    "quote": "reserve the right to adjust ordered quantities or cancel orders"
+   }
+  },
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "no",
+   "source": {
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "checked_at": "2026-12-23T01:20:00Z",
+    "kind": "retailer_page",
+    "text": "Delivery expected 4 to 12 weeks after release. Cancelling is generally not possible until 12 weeks after release.",
+    "text_he": "אספקה צפויה 4 עד 12 שבועות אחרי ההשקה. ככלל אי אפשר לבטל עד 12 שבועות אחרי ההשקה.",
+    "quote": null
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "tcghobby",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "no",
+   "source": {
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "checked_at": "2026-12-23T21:12:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders and backorders are final sale and cannot be cancelled or refunded.",
+    "text_he": "הזמנות מוקדמות והזמנות מלאי עתידי הן סופיות, בלי ביטול ובלי החזר.",
+    "quote": "These items are final sale and cannot be canceled, changed, or refunded once an order has been placed."
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "teostore",
+  "products": null,
+  "basis": {
+   "value": "depends_on_distributor",
+   "source": {
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "kind": "retailer_page",
+    "text": "The distributor may deliver fewer boxes than ordered.",
+    "text_he": "המפיץ עשוי לספק פחות קופסאות ממה שהוזמן.",
+    "quote": null
+   }
+  },
+  "guaranteed": null,
+  "reducible": {
+   "value": "yes",
+   "source": {
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "checked_at": "2026-12-23T17:43:00Z",
+    "kind": "retailer_page",
+    "text": "The distributor may deliver fewer boxes than ordered.",
+    "text_he": "המפיץ עשוי לספק פחות קופסאות ממה שהוזמן.",
+    "quote": null
+   }
+  },
+  "refund_if_cut": null,
+  "cancellation": null,
+  "deposit": null
+ },
+ {
+  "supplier": "the-one-piece-vault",
+  "products": null,
+  "basis": {
+   "value": "depends_on_distributor",
+   "source": {
+    "url": "https://www.theonepiecevault.com/policies/refund-policy",
+    "checked_at": "2026-12-23T17:42:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders depend on allocation. If it is cut, the buyer gets a full refund.",
+    "text_he": "ההזמנות המוקדמות תלויות בהקצאה. אם היא מקוצצת, הקונה מקבל החזר מלא.",
+    "quote": "If we cannot fulfill your pre-order due to reduced allocations, you will receive a full refund."
+   }
+  },
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://www.theonepiecevault.com/policies/refund-policy",
+    "checked_at": "2026-12-23T17:42:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders depend on allocation. If it is cut, the buyer gets a full refund.",
+    "text_he": "ההזמנות המוקדמות תלויות בהקצאה. אם היא מקוצצת, הקונה מקבל החזר מלא.",
+    "quote": "If we cannot fulfill your pre-order due to reduced allocations, you will receive a full refund."
+   }
+  },
+  "cancellation": {
+   "value": "until_cutoff",
+   "source": {
+    "url": "https://www.theonepiecevault.com/policies/refund-policy",
+    "checked_at": "2026-12-23T17:42:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders can be cancelled up to 48 hours before shipment, with a full refund.",
+    "text_he": "אפשר לבטל הזמנה מוקדמת עד 48 שעות לפני המשלוח, עם החזר מלא.",
+    "quote": "Pre-orders may be cancelled or modified up to 48 hours before shipment"
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "trinity-hobby",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": null,
+  "cancellation": {
+   "value": "until_cutoff",
+   "source": {
+    "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+    "checked_at": "2026-12-23T02:57:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders cannot be cancelled in the two weeks before release.",
+    "text_he": "אי אפשר לבטל הזמנה מוקדמת בשבועיים שלפני ההשקה.",
+    "quote": "Pre-Orders may not be cancelled 2 weeks before release."
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "universe-tcg",
+  "products": null,
+  "basis": {
+   "value": "unconfirmed",
+   "source": {
+    "url": "https://www.universetcg.com/policies/refund-policy",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "Until the shop gets express confirmation of its final allocation, any pre-order may change.",
+    "text_he": "עד שהחנות מקבלת אישור מפורש להקצאה הסופית, כל הזמנה מוקדמת עשויה להשתנות.",
+    "quote": "Until Universe TCG receives express confirmation of the final allocation, any preorder remains subject to change."
+   }
+  },
+  "guaranteed": {
+   "value": "no",
+   "source": {
+    "url": "https://www.universetcg.com/policies/refund-policy",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "The policy says that a pre-order is not a guarantee of allocation.",
+    "text_he": "במדיניות כתוב שהזמנה מוקדמת אינה הבטחה להקצאה.",
+    "quote": "not a guarantee of allocation"
+   }
+  },
+  "reducible": {
+   "value": "yes",
+   "source": {
+    "url": "https://www.universetcg.com/policies/refund-policy",
+    "checked_at": "2026-12-24T06:44:00Z",
+    "kind": "retailer_page",
+    "text": "An order may be cut, even to zero, if the allocation is too small.",
+    "text_he": "הזמנה עלולה להצטמצם, גם לאפס, אם ההקצאה קטנה מדי.",
+    "quote": "reduced to zero units if allocation is insufficient"
+   }
+  },
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "checked_at": "2026-12-22T19:41:00Z",
+    "kind": "retailer_page",
+    "text": "If Universe TCG cancels, the amount is refunded in full to the original payment method.",
+    "text_he": "אם Universe TCG מבטלת, הסכום מוחזר במלואו לאמצעי התשלום המקורי.",
+    "quote": "the affected amount is refunded in full to the original payment method"
+   }
+  },
+  "cancellation": {
+   "value": "no",
+   "source": {
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "checked_at": "2026-12-22T19:41:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders are non-cancellable final sales.",
+    "text_he": "הזמנות מוקדמות הן מכירה סופית בלי אפשרות ביטול.",
+    "quote": "Pre-orders are Non-Cancellable Final Sales."
+   }
+  },
+  "deposit": null
+ },
+ {
+  "supplier": "up-next-hk",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "If supply falls short, the deposit is returned.",
+    "text_he": "אם האספקה לא מספיקה, המקדמה מוחזרת.",
+    "quote": null
+   }
+  },
+  "cancellation": {
+   "value": "no",
+   "source": {
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "A pre-order takes a deposit and cannot be cancelled, changed or refunded once confirmed.",
+    "text_he": "הזמנה מוקדמת דורשת מקדמה, ואחרי אישור אי אפשר לבטל, לשנות או לקבל החזר.",
+    "quote": null
+   }
+  },
+  "deposit": {
+   "value": "if_cut",
+   "source": {
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "checked_at": "2026-12-23T22:26:00Z",
+    "kind": "retailer_page",
+    "text": "If supply falls short, the deposit is returned.",
+    "text_he": "אם האספקה לא מספיקה, המקדמה מוחזרת.",
+    "quote": null
+   }
+  }
+ }
+]
