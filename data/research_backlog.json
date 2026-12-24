@@ -834,5 +834,115 @@
     "next_step": "Read its terms, shipping countries and payment methods.",
     "next_step_he": "לקרוא את התנאים, מדינות המשלוח ואמצעי התשלום.",
     "found_at": "2026-12-24T10:28:00Z"
+  },
+  {
+    "id": "top-deck-tlv",
+    "name": "Top Deck TLV",
+    "country": "IL",
+    "website": null,
+    "reason": "A shop in Dizengoff Center, Tel Aviv. A store directory says it sells One Piece. No website of its own was found.",
+    "reason_he": "חנות בדיזנגוף סנטר בתל אביב. לפי מדריך חנויות היא מוכרת One Piece. לא נמצא אתר משלה.",
+    "next_step": "Find its own page and prices.",
+    "next_step_he": "למצוא עמוד משלה ומחירים.",
+    "found_at": "2026-12-24T11:36:38Z"
+  },
+  {
+    "id": "cardhouse-tlv",
+    "name": "CardHouse TLV",
+    "country": "IL",
+    "website": null,
+    "reason": "A shop at Herzl 63, Tel Aviv. A store directory says it sells One Piece and holds tournaments. No website of its own was found.",
+    "reason_he": "חנות בהרצל 63 בתל אביב. לפי מדריך חנויות היא מוכרת One Piece ומקיימת טורנירים. לא נמצא אתר משלה.",
+    "next_step": "Find its own page and prices.",
+    "next_step_he": "למצוא עמוד משלה ומחירים.",
+    "found_at": "2026-12-24T11:36:38Z"
+  },
+  {
+    "id": "chase-il",
+    "name": "Chase (צ'ייס)",
+    "country": "IL",
+    "website": null,
+    "reason": "Shops in Dizengoff Center and in Netanya. A store directory says they sell One Piece. No website of its own was found.",
+    "reason_he": "חנויות בדיזנגוף סנטר ובנתניה. לפי מדריך חנויות הן מוכרות One Piece. לא נמצא אתר משלה.",
+    "next_step": "Find its own page and prices.",
+    "next_step_he": "למצוא עמוד משלה ומחירים.",
+    "found_at": "2026-12-24T11:36:38Z"
+  },
+  {
+    "id": "pokebliss-il",
+    "name": "Pokebliss",
+    "country": "IL",
+    "website": "https://pokebliss.co.il/",
+    "reason": "A shop in Eilat. A store directory says it sells One Piece. Its site has not been read.",
+    "reason_he": "חנות באילת. לפי מדריך חנויות היא מוכרת One Piece. האתר שלה עוד לא נקרא.",
+    "next_step": "Read the terms, then the One Piece prices and stock.",
+    "next_step_he": "לקרוא את התקנון, ואז את המחירים והמלאי של One Piece.",
+    "found_at": "2026-12-24T11:36:38Z"
+  },
+  {
+    "id": "diamond-collectors-club",
+    "name": "Diamond Collectors Club",
+    "country": "IL",
+    "website": "https://diamondcclub.co.il/",
+    "reason": "A shop in Modiin with a One Piece category. No product appeared on the page when it was read.",
+    "reason_he": "חנות במודיעין עם קטגוריה של One Piece. כשהעמוד נקרא לא הופיע בו אף מוצר.",
+    "next_step": "Read the terms, then the One Piece prices and stock.",
+    "next_step_he": "לקרוא את התקנון, ואז את המחירים והמלאי של One Piece.",
+    "found_at": "2026-12-24T11:36:38Z"
+  },
+  {
+    "id": "eclipsic-tcg-il",
+    "name": "Eclipsic TCG",
+    "country": "IL",
+    "website": "https://eclipsic-tcg.co.il/",
+    "reason": "Offers One Piece single cards according to web search. Its site has not been read.",
+    "reason_he": "מציעה קלפי One Piece בודדים לפי חיפוש ברשת. האתר שלה עוד לא נקרא.",
+    "next_step": "Read the terms, then the One Piece prices and stock.",
+    "next_step_he": "לקרוא את התקנון, ואז את המחירים והמלאי של One Piece.",
+    "found_at": "2026-12-24T11:36:38Z"
+  },
+  {
+    "id": "ma-collectables-il",
+    "name": "MA Collectables",
+    "country": "IL",
+    "website": "https://macollectables.com/",
+    "reason": "Has a One Piece page, without prices or stock.",
+    "reason_he": "יש לה עמוד One Piece, בלי מחירים ובלי מלאי.",
+    "next_step": "Read the terms, then the One Piece prices and stock.",
+    "next_step_he": "לקרוא את התקנון, ואז את המחירים והמלאי של One Piece.",
+    "found_at": "2026-12-24T11:36:38Z"
+  },
+  {
+    "id": "pokepop-il",
+    "name": "PokePop",
+    "country": "IL",
+    "website": "https://pokepopshop.net/",
+    "reason": "A shop in Ramat Gan that lists a Japanese OP-02 box in web search. Its terms bar using any information from the site without permission.",
+    "reason_he": "חנות ברמת גן שמציגה קופסת OP-02 ביפנית לפי חיפוש ברשת. התקנון שלה אוסר להשתמש במידע מהאתר בלי אישור.",
+    "next_step": "Check it by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T11:36:38Z"
+  },
+  {
+    "id": "animanga-israel",
+    "name": "Animanga",
+    "country": "IL",
+    "website": "https://www.animanga-israel.com/",
+    "reason": "A shop at Tagore 38, Tel Aviv, with One Piece and Dragon Ball. Its terms bar collecting data with software.",
+    "reason_he": "חנות בטאגור 38 בתל אביב עם One Piece ו-Dragon Ball. התקנון שלה אוסר לאסוף נתונים בעזרת תוכנה.",
+    "next_step": "Check it by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T11:36:38Z"
+  },
+  {
+    "id": "ksp-il",
+    "name": "KSP",
+    "country": "IL",
+    "website": "https://ksp.co.il/",
+    "reason": "Lists English One Piece boxes, such as OP-11 and PRB-02, in web search. Its product page did not open.",
+    "reason_he": "מציגה קופסאות One Piece באנגלית, כמו OP-11 ו-PRB-02, לפי חיפוש ברשת. עמוד המוצר לא נפתח.",
+    "next_step": "Read the terms, then the One Piece prices and stock.",
+    "next_step_he": "לקרוא את התקנון, ואז את המחירים והמלאי של One Piece.",
+    "found_at": "2026-12-24T11:36:38Z"
   }
 ]
