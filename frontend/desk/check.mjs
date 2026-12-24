@@ -231,8 +231,13 @@ await page.waitForFunction(() => /סיסמה שגויה/.test(document.querySele
 await page.locator("#k-lock").fill("a password");
 await page.locator("#k-restore").setInputFiles({ name: "b.json", mimeType: "application/json", buffer: Buffer.from(files["nt-private.json"]) });
 await page.waitForFunction((k) => k in JSON.parse(localStorage.db), `orders/${id}`);
+// A redraw while the file window is open must not lose the choice.
+const chooser = page.waitForEvent("filechooser");
+await page.locator("#k-site").click();
+const opened = await chooser;
+await page.evaluate(() => dispatchEvent(new Event("hashchange")));
 const site = { app: "nt-command-center", version: 1, exported_at: "2099-01-01T00:00:00Z", data: { bookmarks: ["a"], notes: { gts: "note" }, deals: [{ ...bought, id: "site-1", supplierName: "From the site", updatedAt: "2026-12-20T00:00:00Z" }] } };
-await page.locator("#k-site").setInputFiles({ name: "s.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(site)) });
+await opened.setFiles({ name: "s.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(site)) });
 await page.waitForFunction(() => "settings/siteMeta" in JSON.parse(localStorage.db));
 assert.equal((await db())["orders/site-1"].supplierName, "From the site");
 await sound();
