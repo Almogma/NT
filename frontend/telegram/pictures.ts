@@ -5,6 +5,8 @@ export const PICTURES: readonly string[] = [
   "dp-01-en-double_case",
   "eb-02-blister-fr",
   "eb-02-blister-fr-blister_case",
+  "eb-03-blister-en",
+  "eb-03-blister-en-blister_case",
   "eb-03-blister-fr",
   "eb-03-blister-fr-blister_case",
   "eb-05-blister-fr",

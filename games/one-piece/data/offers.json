@@ -3430,5 +3430,53 @@
     "checked_at": "2026-12-24T19:41:25Z",
     "status": "unverified",
     "title": "One Piece OP-16 Blister Pack"
+  },
+  {
+    "supplier": "steel-city-collectibles",
+    "product": "op-17-blister-en",
+    "unit": "blister_case",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-144-pack-case",
+    "checked_at": "2026-10-23T17:26:00Z",
+    "status": "unverified",
+    "title": "One Piece The World's Strongest Warriors Sleeved Booster 144-Pack Case"
+  },
+  {
+    "supplier": "steel-city-collectibles",
+    "product": "op-17-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 17.95,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-pack",
+    "checked_at": "2026-12-24T19:59:10Z",
+    "status": "unverified",
+    "title": "One Piece The World's Strongest Warriors Sleeved Booster Pack"
+  },
+  {
+    "supplier": "steel-city-collectibles",
+    "product": "eb-03-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 24.95,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "checked_at": "2026-12-24T19:59:10Z",
+    "status": "unverified",
+    "title": "One Piece Heroines Sleeved Booster Pack"
   }
 ]
