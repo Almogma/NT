@@ -23,6 +23,27 @@ export function dataFile(name: string): URL {
   return new URL(`${SHARED.has(name) ? "data" : record!.data}/${name}.json`, ROOT);
 }
 const HEBREW = fileURLToPath(dataFile("he"));
+const ALLOCATIONS = fileURLToPath(dataFile("allocations"));
+
+type Answer = { value: string; source: { url: string; text: string; quote?: string | null } } | null;
+type Terms = { supplier: string; products: string[] | null } & Record<string, unknown>;
+const ANSWERS = ["basis", "guaranteed", "reducible", "refund_if_cut", "cancellation", "deposit"];
+/** These are about one allocation of one game, and never pass to another game. */
+const ONE_ALLOCATION: Record<string, string[]> = { basis: ["distributor_confirmed", "retailer_confirmed", "expected"], guaranteed: ["yes"] };
+/** The rules of the store itself, collected for Naruto, hold for every game. What was read for this game comes first. The same rule as store_terms in backend/ntintel/dataset.py. */
+function storeTerms(own: Terms[], shared: Terms[]): Terms[] {
+  const rows = new Map(own.filter((row) => row.products === null).map((row) => [row.supplier, row]));
+  for (const row of shared.filter((r) => r.products === null)) {
+    const mine = rows.get(row.supplier);
+    const rules = ANSWERS.map((name) => {
+      const answer = row[name] as Answer;
+      const general = answer && !/naruto|ナルト|火影|\bnt-?\d/i.test(`${answer.source.url} ${answer.source.text} ${answer.source.quote ?? ""}`) && !ONE_ALLOCATION[name]?.includes(answer.value);
+      return [name, mine?.[name] ?? (general ? answer : null)] as const;
+    });
+    if (rules.some(([, answer]) => answer)) rows.set(row.supplier, { ...(mine ?? row), ...Object.fromEntries(rules) } as Terms);
+  }
+  return [...rows.values(), ...own.filter((row) => row.products !== null)];
+}
 
 /** What the private page shows of every game together. An order can be for any of them. */
 const TOGETHER = new Set(["products", "offers", "events", "msrp", "estimates", "allocations", "he"]);
@@ -49,8 +70,9 @@ export const gameData: Plugin = {
   },
   // The Hebrew of the shared files is in Naruto's he.json, so another game reads that too, under its own.
   load: (id) => {
-    if (GAME === "naruto" || id !== HEBREW) return null;
-    const read = (url: URL | string): object => JSON.parse(readFileSync(url, "utf8"));
+    if (GAME === "naruto" || (id !== HEBREW && id !== ALLOCATIONS)) return null;
+    const read = (url: URL | string): object => JSON.parse(readFileSync(url, "utf8")) as object;
+    if (id === ALLOCATIONS) return JSON.stringify(storeTerms(read(ALLOCATIONS) as Terms[], read(new URL("data/allocations.json", ROOT)) as Terms[]));
     return JSON.stringify({ ...read(new URL("data/he.json", ROOT)), ...read(HEBREW) });
   },
 };
