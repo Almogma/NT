@@ -13,6 +13,10 @@ on:
         description: Send a test message to every channel that is set up
         type: boolean
         default: false
+      open_now:
+        description: Send what is open now at reliable shops to Discord
+        type: boolean
+        default: false
       report_now:
         description: Write today's report now, or again
         type: boolean
@@ -51,6 +55,7 @@ jobs:
         working-directory: backend
         env:
           TEST_NOTIFICATION: ${{ inputs.test_notification }}
+          OPEN_NOW: ${{ inputs.open_now }}
           PLANNED: ${{ inputs.planned }}
           SHOPS_BUSY: ${{ runner.temp }}/shops-busy
           REPORT_NOW: ${{ inputs.report_now }}
