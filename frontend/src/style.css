@@ -891,10 +891,13 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 @media (max-width: 860px) { .hot-none, .opp-page { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 680px) {
   .wide-table { min-width: 0; }
-  .topbar { padding: 10px 12px; gap: 6px; }
-  .games summary { padding: 0 10px; gap: 4px; }
-  .search-open { padding: 0; width: 42px; flex: none; justify-content: center; margin-inline-start: auto; margin-inline-end: 0; }
-  .search-open span, .topbar .currency { display: none; }
+  /* The name and the game stand in a row of their own, which scrolls away. The search row stays. */
+  .topbar { flex-wrap: wrap; top: -52px; padding: 10px 12px; gap: 8px 6px; }
+  .games { margin-inline-start: auto; }
+  .games ul { inset-inline: auto 0; }
+  .search-open { flex: 1; padding-inline: 12px; min-width: calc(100% - 192px); max-width: none; margin-inline: 0; }
+  .search-open span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.92rem; }
+  .topbar .currency { display: none; }
   main { padding: 18px 14px 36px; }
   section.block, aside.block { padding: 16px; }
   .hero { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
@@ -1416,6 +1419,4 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .stock-bar [aria-current].button { background: var(--good-soft); border-color: var(--good); color: var(--good); }
 .stock-bar .to-nav { position: static; margin-block: 0; min-width: 0; max-width: 100%; }
 .stock-bar + .fine { margin: 0 0 12px; }
-/* The name beside the logo stays whole on a narrow phone. */
 .brand.small { flex: none; }
-@media (max-width: 420px) { .brand.small { gap: 8px; font-size: 1rem; } .brand.small .logo { height: 28px; border-radius: 7px; } .topbar #language { padding-inline: 10px; } }

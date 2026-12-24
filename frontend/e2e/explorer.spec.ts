@@ -211,6 +211,8 @@ test("on a narrow phone nothing in the top bar covers the name", async ({ page }
     await page.reload();
     await expect(page.locator(".brand.small")).toBeVisible();
     const [name, search] = [await page.locator(".brand.small span").boundingBox(), await page.locator(".search-open").boundingBox()];
-    expect(name!.x + name!.width <= search!.x || search!.x + search!.width <= name!.x).toBe(true);
+    expect(name!.x + name!.width <= search!.x || search!.x + search!.width <= name!.x || name!.y + name!.height <= search!.y).toBe(true);
+    // A bar that is too wide makes a phone draw the whole page wider than its screen.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   }
 });
