@@ -4885,7 +4885,19 @@
         ]
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://hobbytown.com.my/",
+          "checked_at": "2026-12-24T18:21:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [],
     "discovered_at": "2026-12-23T17:43:00Z",
     "verified_at": "2026-12-23T20:01:29Z"
@@ -9790,10 +9802,29 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": false,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@metamorphcenter.com",
+        "source": {
+          "url": "https://metamorphcenter.com/policies/legal-notice",
+          "checked_at": "2026-12-24T18:21:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+34 669 460 615",
+        "source": {
+          "url": "https://metamorphcenter.com/policies/legal-notice",
+          "checked_at": "2026-12-24T18:21:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://metamorphcenter.com/en/collections/one-piece-card-game",
@@ -9871,8 +9902,50 @@
         ]
       }
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://metamorphcenter.com/en/pages/sobre-nosotros",
+          "checked_at": "2026-12-24T18:21:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://metamorphcenter.com/en/pages/sobre-nosotros",
+          "checked_at": "2026-12-24T18:21:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://metamorphcenter.com/policies/refund-policy",
+        "checked_at": "2026-12-24T18:21:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled before it ships, but the shop does not promise it once the order is packed.",
+        "text_he": "אפשר לבטל הזמנה לפני המשלוח, אבל החנות לא מתחייבת לכך אחרי שההזמנה נארזה.",
+        "quote": "Puedes cancelar tu pedido antes del envío.",
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://metamorphcenter.com/policies/refund-policy",
+        "checked_at": "2026-12-24T18:21:00Z",
+        "kind": "retailer_page",
+        "text": "Sealed, unused items can be returned within 14 days for a refund to the original payment method.",
+        "text_he": "אפשר להחזיר מוצרים אטומים תוך 14 יום, וההחזר הוא לאמצעי התשלום המקורי.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T18:59:56Z",
     "verified_at": "2026-12-23T19:12:00Z"
   },
@@ -23438,7 +23511,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "privacy@tak-games.com.au",
+        "source": {
+          "url": "https://store.tak-games.com.au/pages/privacy-policy",
+          "checked_at": "2026-12-24T18:21:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://en.onepiece-cardgame.com/events/treasure-cup-dec-2026.html",
