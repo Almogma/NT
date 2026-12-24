@@ -7,7 +7,7 @@ import pytest
 from pinned import pinned
 
 from ntintel.alerts import Settings
-from ntintel.cloud import Live, Pass, State, load, notify, store
+from ntintel.cloud import ISRAEL, Live, Pass, State, _from_event, load, notify, store
 from ntintel.dataset import read_dataset
 from ntintel.fetch import FetchError
 
@@ -201,6 +201,18 @@ def test_deadline_reminders_come_once_for_each_stage(site):
         titles += [i.title.en.rsplit(": ")[-1] for i in site.check({}, 24).found if i.due]
     assert titles == [f"deadline {w}" for w in ("in 12 days", "in 3 days", "tomorrow", "today")]
     assert [p.kind for p in site.live.problems if p.record == event.id] == ["event_passed"]
+
+
+def test_a_reminder_gives_the_hour_and_the_day_in_israel(site):
+    event = next(e for e in read_dataset().events if e.id == "jp-general-1")
+    midnight = datetime.fromisoformat("2027-01-08T00:30:00+09:00")
+    for opens_at, day, hour in ((event.opens_at, 8, "12:00"), (midnight, 7, "17:30")):
+        dated = _from_event(event.model_copy(update={"opens_at": opens_at}))
+        assert dated.moments[0] == ("opens", date(2027, 1, day))
+        assert f"{dated.hours['opens'].astimezone(ISRAEL):%H:%M}" == hour
+    site.data = site.data.model_copy(update={"events": [event]})
+    titles = [i.title.en for _ in range(16) for i in site.check({}, 24).found if i.due]
+    assert "Premium Bandai general pre-sale: opens tomorrow, 12:00 Israel time" in titles
 
 
 def test_state_survives_a_round_trip_and_damage_is_not_ignored(site, tmp_path):

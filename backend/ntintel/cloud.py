@@ -14,7 +14,7 @@ import re
 import sys
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from functools import cache
 from pathlib import Path
@@ -78,6 +78,7 @@ HOT_EVERY = 30  # minutes, for the one page of a hot offer
 READ_WHOLE = timedelta(hours=24)
 PROBLEM_AFTER = 5  # failures in a row
 DEADLINE_DAYS = (14, 3, 1, 0)
+ISRAEL = ZoneInfo("Asia/Jerusalem")
 BULK = 5  # more new records of one kind than this become one line
 
 log = logging.getLogger("ntintel.cloud")
@@ -783,7 +784,7 @@ class Pass:
         )
 
     def _remind(self) -> None:
-        today = self.now.astimezone(ZoneInfo("Asia/Jerusalem")).date()
+        today = self.now.astimezone(ISRAEL).date()
         keep: list[str] = []
         for dated in [*map(_from_event, self.data.events), *map(self._from_post, self.data.posts)]:
             for moment, day in dated.moments:
@@ -826,12 +827,14 @@ class Pass:
             "deadline": Text(en="deadline", he="מועד אחרון"),
             "release": Text(en="release", he="יציאה"),
         }[moment]
+        hour = dated.hours.get(moment)
+        at = f"{hour.astimezone(ISRAEL):%H:%M}" if hour else None
         self._add(
             f"event:{dated.id}:{moment}:{left}",
             kind="deadline",
             title=Text(
-                en=f"{dated.title.en}: {verb.en} {when.en}",
-                he=f"{dated.title.he}: {verb.he} {when.he}",
+                en=f"{dated.title.en}: {verb.en} {when.en}" + (f", {at} Israel time" if at else ""),
+                he=f"{dated.title.he}: {verb.he} {when.he}" + (f", {at} שעון ישראל" if at else ""),
             ),
             url=dated.url,
             source="dataset",
@@ -952,23 +955,31 @@ class Dated:
     status: str
     language: str | None
     moments: list[tuple[str, date]]
+    hours: dict[str, datetime] = field(default_factory=dict)
     product: str | None = None
     unit: str | None = None
 
 
 def _from_event(event: Event) -> Dated:
+    """Where the hour is known, the day is the one in Israel, even if it is another in Japan."""
     moments = []
     if event.kind == "sale":
         moments = [("opens", event.start), *([("closes", event.end)] if event.end else [])]
     elif event.kind in ("deadline", "release"):
         moments = [(event.kind, event.start)]
+    known = {"opens": event.opens_at, "closes": event.closes_at, "deadline": event.closes_at}
+    hours = {moment: at for moment, at in known.items() if at}
     return Dated(
         id=event.id,
         title=Text(en=event.title, he=_hebrew().get(event.title, event.title)),
         url=str(event.source.url),
         status=event.status,
         language=event.language,
-        moments=moments,
+        moments=[
+            (moment, hours[moment].astimezone(ISRAEL).date() if moment in hours else day)
+            for moment, day in moments
+        ],
+        hours=hours,
     )
 
 

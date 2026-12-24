@@ -34,6 +34,12 @@ export const formatWeekday = (iso: string): string => format(utc(iso), { weekday
 export const formatStamp = (iso: string): string =>
   format(new Date(iso), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
+export const ISRAEL = "Asia/Jerusalem";
+/** The same moment on a clock somewhere else. */
+export const formatIn = (iso: string | number, timeZone: string): string =>
+  format(new Date(iso), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone });
+export const clockIn = (timeZone: string, now = Date.now()): string => format(new Date(now), { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone });
+
 export function formatRange(start: string, end: string | null): string {
   return end ? t("date.range", { from: formatShortDate(start), to: formatDate(end) }) : formatDate(start);
 }

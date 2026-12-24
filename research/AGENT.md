@@ -125,6 +125,8 @@ The shapes and their rules are in `backend/ntintel/dataset.py`; look at a neighb
   `channels.json`, a shop you could not check in `research_backlog.json`.
 - Every claim needs `url`, `checked_at` (now, in UTC) and `kind`. Every English sentence needs Hebrew:
   in the record's `_he` field, or in `he.json` for offer notes and event titles.
+- When a source gives the hour a sale opens or closes, write it in the event's `opens_at` and `closes_at` with the
+  offset of the shop's own time zone, and that zone in `time_zone` (`Asia/Tokyo`). Leave them out when no hour is given.
 - `shipping.israel_rate` only if the shop's own page states a price for sending to Israel.
 - `accounts.json`: what a store says about customer accounts, only from its own pages. `to_buy` is `required` only
   when the store says so. Never register or sign in, and never write anything about the owner's own accounts.

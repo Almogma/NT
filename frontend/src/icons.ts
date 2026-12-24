@@ -51,6 +51,7 @@ const PATHS = {
   rows: "M4 6h16M4 12h16M4 18h16",
   sidebar: "M4 5h16v14H4ZM9.5 5v14",
   filter: "M4 5h16l-6 8v6l-4-2v-4Z",
+  rocket: "M12 15l-3-3c1-5 4-8 11-9-1 7-4 10-8 12ZM9 12H5l2-4h4M12 15v4l4-2v-4M6 16c-1.5 1-2 3-2 4 1 0 3-.5 4-2",
   shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z",
   down: "M12 5v14M6 13l6 6 6-6",
   up: "M12 19V5M6 11l6-6 6 6",

@@ -147,3 +147,20 @@ def test_channel_cannot_be_listed_twice(data):
     raw = data.model_dump()
     raw["channels"].append({**raw["channels"][0], "id": "copy"})
     assert any("listed twice" in p for p in find_problems(Dataset.model_validate(raw)))
+
+
+@pytest.mark.parametrize(
+    ("changes", "problem"),
+    [
+        ({"time_zone": None}, "hours need a known time zone"),
+        ({"time_zone": "Asia/Konoha"}, "hours need a known time zone"),
+        ({"opens_at": "2027-01-09T00:30:00+09:00"}, "opens on another day than it starts"),
+        ({"closes_at": "2027-01-18T00:30:00+09:00"}, "closes on another day than it ends"),
+        ({"opens_at": None, "closes_at": None}, "a time zone without hours"),
+    ],
+)
+def test_hours_fall_on_the_days_of_their_event(data, changes, problem):
+    index = next(i for i, e in enumerate(data.events) if e.id == "jp-general-1")
+    assert find_problems(altered(data, "events", index, **changes)) == [
+        f"event jp-general-1: {problem}"
+    ]

@@ -8,6 +8,7 @@ import json
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
+from zoneinfo import ZoneInfo, available_timezones
 
 from pydantic import (
     AwareDatetime,
@@ -317,6 +318,10 @@ class Event(Model):
     status: Verification
     note: str | None
     source: Source
+    # The hours, only where the source gives them, and the time zone it gives them in.
+    opens_at: AwareDatetime | None = None
+    closes_at: AwareDatetime | None = None
+    time_zone: str | None = None
 
 
 class MonitoringSource(Model):
@@ -735,6 +740,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     for event in data.events:
         if event.end and event.end < event.start:
             problems.append(f"event {event.id}: ends before it starts")
+        problems += [f"event {event.id}: {problem}" for problem in _hours(event)]
         if event.status == "verified" and event.source.kind != "official_statement":
             problems.append(f"event {event.id}: verified without an official source")
 
@@ -758,6 +764,21 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
     ]
+    return problems
+
+
+def _hours(event: Event) -> list[str]:
+    """Hours fall on the days of their event, in the time zone they were published in."""
+    if event.opens_at is None and event.closes_at is None:
+        return [] if event.time_zone is None else ["a time zone without hours"]
+    if event.time_zone not in available_timezones():
+        return ["hours need a known time zone"]
+    zone = ZoneInfo(event.time_zone)
+    problems = []
+    if event.opens_at and event.opens_at.astimezone(zone).date() != event.start:
+        problems.append("opens on another day than it starts")
+    if event.closes_at and event.closes_at.astimezone(zone).date() != (event.end or event.start):
+        problems.append("closes on another day than it ends")
     return problems
 
 

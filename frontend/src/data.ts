@@ -190,6 +190,10 @@ export interface CalendarEvent {
   status: Verification;
   note: string | null;
   source: Source;
+  /** The hours, only where the source gives them, and the time zone it gives them in. */
+  opens_at?: string | null;
+  closes_at?: string | null;
+  time_zone?: string | null;
 }
 export interface MonitoringSource {
   id: string;
