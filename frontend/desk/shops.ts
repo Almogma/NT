@@ -19,10 +19,10 @@ const words = (s: Supplier): string => `${s.name} ${s.country ?? ""} ${country(s
 const groups = (s: Shelf): [string, string][] => [["", w("g.all")], ...GROUPS.map((g): [string, string] => [g, w(`g.${g}`)]), ...alive(s).map((c): [string, string] => [`col.${c.id}`, c.name])];
 const reach = (): [string, string][] => [["", w("to.any")], ...REACH.map((r): [string, string] => [r, w(`to.${r}`)])];
 
-const TONE = { yes: "good", no: "bad", unknown: "" } as const;
+const TONE = { yes: "good", no: "bad", unknown: "", reverify: "warn" } as const;
 function pills(s: Supplier, r: Relation, saved: boolean): Html {
-  const [israel, usa] = [reaches(s, "israel", r), reaches(s, "usa", r)];
-  return html`<div class="row k-pills">${pill(r.answered !== null ? w(r.answered ? "g.told.yes" : "g.told.no") : site(`ship.${shippingStatus(s)}`), TONE[israel])}${pill(w(`g.usa.${usa}`), TONE[usa])}
+  const [israel, usa] = [reaches(s, "israel", r), reaches(s, "shipmycards", r)];
+  return html`<div class="row k-pills">${pill(r.answered !== null ? w(r.answered ? "g.told.yes" : "g.told.no") : israel === "reverify" ? w("g.israel.reverify") : site(`ship.${shippingStatus(s)}`), TONE[israel])}${pill(w(`g.usa.${usa}`), TONE[usa])}
     ${r.account && pill(`${w("g.state")}: ${w(`as.${r.account}`)}`, r.account === "active" ? "good" : r.hasAccount ? "warn" : "")}${!r.hasAccount && r.required && pill(w("g.required"), "warn")}
     ${r.bought > 0 && pill(w("g.bought"), "good")}${r.talking > 0 && pill(w("g.talking"))}${saved && pill(w("g.saved"))}</div>`;
 }

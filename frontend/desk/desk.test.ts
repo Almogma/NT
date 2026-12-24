@@ -380,7 +380,7 @@ describe("the owner's supplier lists", () => {
     expect(all.every((id) => supplierById.get(id)!.country === "MY" && supplierById.get(id)!.status !== "high_risk")).toBe(true);
     expect(storesFor("malaysia", shelf, scores, rates, [all[0]!])).toHaveLength(all.length - 1);
     expect(storesFor("contact", shelf, scores, rates, [])).toBeNull();
-    for (const id of storesFor("usa", shelf, scores, rates, [])!) expect(supplierById.get(id)!.shipping.usa?.answer).toBe("yes");
+    for (const id of storesFor("usa", shelf, scores, rates, [])!) expect(supplierById.get(id)!.shipping.usa?.answer === "yes" || supplierById.get(id)!.shipping.shipmycards?.status === "policy" || supplierById.get(id)!.shipping.shipmycards?.status === "verified").toBe(true);
   });
 });
 
