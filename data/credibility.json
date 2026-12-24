@@ -677,8 +677,23 @@
  },
  {
   "supplier": "blue-mist-collectibles",
-  "checked_at": "2026-12-23T20:50:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T14:03:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://cardshophub.com/states/ut/payson/blue-mist-collectibles/",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 14,
+    "themes": [],
+    "checked_at": "2026-12-24T14:03:00Z",
+    "as_of": "2026-12-24T14:03:00Z",
+    "caution": {
+     "en": "A rating shown by a directory of card shops, which does not say where the 14 reviews come from.",
+     "he": "דירוג שמופיע במדריך חנויות קלפים, שלא מציין מאיפה 14 הביקורות."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/com/v1/domain/bluemistcollectibles.com",
@@ -689,6 +704,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2024-08-18"
+   },
+   {
+    "url": "https://cardshophub.com/states/ut/payson/blue-mist-collectibles/",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists the shop at 32 E Utah Ave, Payson, Utah, with the same website.",
+    "text_he": "מדריך חנויות קלפים מציג את החנות ב-32 E Utah Ave, Payson, יוטה, עם אותו אתר.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -702,8 +726,39 @@
  },
  {
   "supplier": "brave-soul",
-  "checked_at": "2026-12-23T20:50:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T14:03:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://wanderlog.com/place/details/10951309/brave-soul-%E9%97%98%E5%8D%A1%E9%AD%82",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 32,
+    "one_star_percent": 16,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Tidy, free playing space and helpful staff.",
+      "text_he": "מקום משחק מסודר וחינמי וצוות עוזר."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some call the staff rude and the buyback prices low.",
+      "text_he": "יש שכותבים שהצוות גס ושמחירי הקנייה מלקוחות נמוכים."
+     }
+    ],
+    "checked_at": "2026-12-24T14:03:00Z",
+    "as_of": "2026-12-24T14:03:00Z",
+    "caution": {
+     "en": "A Google rating as shown by the travel site Wanderlog, without dates. It covers the shop, not shipping.",
+     "he": "דירוג Google כפי שמופיע באתר הטיולים Wanderlog, בלי תאריכים. הוא מתייחס לחנות ולא למשלוחים."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/com/v1/domain/bravesoulcard.com",
@@ -714,6 +769,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2022-11-01"
+   },
+   {
+    "url": "https://oazis.app/en/venue/bravesoul",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "An events site lists weekly card tournaments at 12/F, 1 Tai Yau Street, San Po Kong, the shop's own address.",
+    "text_he": "אתר אירועים מציג טורנירי קלפים שבועיים בקומה 12, ‏1 Tai Yau Street, ‏San Po Kong, הכתובת של החנות.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -1096,9 +1160,38 @@
  },
  {
   "supplier": "chococards",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T14:03:00Z",
   "reviews": [],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/BE/vat/1039660846",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for SRL Chococards at Rue des Barbieux 201, Charleroi, the address on the store's site.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם SRL Chococards ב-Rue des Barbieux 201, Charleroi, הכתובת שבאתר החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://companybelgium.be/fr/1039.660.846/chococards",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Belgian company register gives 30 June 2026 as the company's start, so it has little history.",
+    "text_he": "העתק של מרשם החברות הבלגי מציין שהחברה התחילה ב-30 ביוני 2026, ולכן יש לה מעט ותק.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2026-06-30"
+   },
+   {
+    "url": "https://cardaround.fr/boutiques/chococards-nivelles",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists the shop at 15 rue du Géant, Nivelles, with the same website.",
+    "text_he": "מדריך חנויות קלפים מציג את החנות ב-15 rue du Géant, Nivelles, עם אותו אתר.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
   "risks": [],
   "searched": [
    {
@@ -3241,9 +3334,43 @@
  },
  {
   "supplier": "s-games",
-  "checked_at": "2026-12-23T20:32:00Z",
-  "reviews": [],
-  "findings": [],
+  "checked_at": "2026-12-24T14:03:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.cylex.at/wiener-neustadt/s-games-7859655.html",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 216,
+    "themes": [],
+    "checked_at": "2026-12-24T14:03:00Z",
+    "as_of": "2026-12-24T14:03:00Z",
+    "caution": {
+     "en": "A rating from the review portal Yably as shown by the directory Cylex, without the reviews themselves. It covers the shop in Wiener Neustadt, not online orders alone.",
+     "he": "דירוג מאתר הביקורות Yably כפי שמופיע במדריך Cylex, בלי הביקורות עצמן. הוא מתייחס לחנות ב-Wiener Neustadt ולא רק להזמנות באינטרנט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/AT/vat/U66363801",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number in the store's legal notice as active, for the owner and the town that the notice names.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבפרטים המשפטיים של החנות פעיל, על שם הבעלים והיישוב שמצוינים שם.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.herold.at/gelbe-seiten/wiener-neustadt/cj14j/s-games/",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "The Austrian business directory Herold lists the shop at Grazer Straße 85, Wiener Neustadt, with the same website.",
+    "text_he": "מדריך העסקים האוסטרי Herold מציג את החנות ב-Grazer Straße 85, Wiener Neustadt, עם אותו אתר.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
   "risks": [],
   "searched": [
    {
@@ -3378,8 +3505,52 @@
  },
  {
   "supplier": "sc-collection",
-  "checked_at": "2026-12-24T12:55:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T14:03:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://orchardmalls.com/shop/sc-collection-orchard-towers/reviews",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 15,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Online orders sent abroad arrived quickly and in good condition.",
+      "text_he": "הזמנות באינטרנט שנשלחו לחו\"ל הגיעו מהר ובמצב טוב."
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A damaged card was refunded after it was sent back.",
+      "text_he": "על קלף פגום הוחזר הכסף אחרי שנשלח בחזרה."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly and knowledgeable staff.",
+      "text_he": "צוות ידידותי ובעל ידע."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "The shop was closed when one visitor arrived.",
+      "text_he": "החנות הייתה סגורה כשמבקר אחד הגיע."
+     }
+    ],
+    "checked_at": "2026-12-24T14:03:00Z",
+    "as_of": "2026-12-24T14:03:00Z",
+    "caution": {
+     "en": "Reviews on a guide to Orchard Road malls. All carry the same date, 31 December 2025, so they were probably copied from elsewhere.",
+     "he": "ביקורות במדריך לקניונים ב-Orchard Road. לכולן אותו תאריך, 31 בדצמבר 2025, ולכן כנראה הועתקו ממקום אחר."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://asia-en.onepiece-cardgame.com/pdf/boosterpacks-purchase-campaign-storelist_sg_230929.pdf",
@@ -3399,6 +3570,24 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2023-04-22"
+   },
+   {
+    "url": "https://bawvault.com/card-shops/singapore/central/sc-collection-orchard/",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists the shop at 400 Orchard Road #04-13, Orchard Towers, Singapore.",
+    "text_he": "מדריך חנויות קלפים מציג את החנות ב-400 Orchard Road #04-13, ‏Orchard Towers, סינגפור.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://oazis.app/en/venue/sc-collection",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "An events site lists weekly tournaments at the shop up to February 2027.",
+    "text_he": "אתר אירועים מציג טורנירים שבועיים בחנות עד פברואר 2027.",
+    "topic": "community",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -5309,7 +5498,7 @@
  },
  {
   "supplier": "decks-y-mazos",
-  "checked_at": "2026-12-24T10:25:00Z",
+  "checked_at": "2026-12-24T14:03:00Z",
   "reviews": [],
   "findings": [
    {
@@ -5330,6 +5519,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2025-08-12"
+   },
+   {
+    "url": "https://oazis.app/en/venue/decks-y-mazos",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "An events site lists weekly Magic evenings at the shop in Guadalupe, Mexico, and links to the same website.",
+    "text_he": "אתר אירועים מציג ערבי Magic שבועיים בחנות ב-Guadalupe, מקסיקו, ומקשר לאותו אתר.",
+    "topic": "community",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -5645,7 +5843,7 @@
  },
  {
   "supplier": "battle-city-tw",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T14:03:00Z",
   "reviews": [],
   "findings": [
    {
@@ -5656,6 +5854,24 @@
     "text_he": "החברה: 盛嘉企業社, מספר מס 88212556.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://indexiahq.com/tcg-boardgame-taipei-top5/",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "A 2025 guide to card shops in Taipei names it in the Y zone of the underground mall, where its site places both shops.",
+    "text_he": "מדריך מ-2025 לחנויות קלפים בטאיפיי מציין אותה באזור Y של הקניון התת-קרקעי, שם נמצאות שתי החנויות לפי האתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.pttweb.cc/bbs/C_BOO/M.1658063991.A.CA4",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "A 2022 forum thread asking about the shop drew mixed answers: one advises against it, another calls its prices high. These are opinions.",
+    "text_he": "בשרשור פורום מ-2022 על החנות התשובות מעורבות: אחד ממליץ לא לקנות שם, ואחר כותב שהמחירים גבוהים. אלו דעות.",
+    "topic": "community",
+    "direction": "against"
    }
   ],
   "risks": [],
@@ -6423,8 +6639,31 @@
  },
  {
   "supplier": "a-jogar",
-  "checked_at": "2026-12-24T12:55:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T14:03:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://spinach.guide/venues/a-jogar-e-que-a-gente-se-entende-cafe-de-jogos-de-tabuleiro-41937/",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 465,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly and attentive service.",
+      "text_he": "שירות ידידותי וקשוב."
+     }
+    ],
+    "checked_at": "2026-12-24T14:03:00Z",
+    "as_of": "2026-12-24T14:03:00Z",
+    "caution": {
+     "en": "A Google rating as shown by a restaurant guide. Most of it is about the board game café in Vila do Conde, not online orders.",
+     "he": "דירוג Google כפי שמופיע במדריך מסעדות. רובו על בית הקפה למשחקי לוח ב-Vila do Conde, לא על הזמנות באינטרנט."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/PT/vat/514629762",
@@ -6443,6 +6682,16 @@
     "text_he": "אתר תלונות פורטוגלי מציג שתי תלונות מ-2026 על הזמנות שהתעכבו. שתיהן סגורות, וקונה אחד מציין שהכסף הוחזר. הן לא אומתו.",
     "topic": "fulfilment",
     "direction": "against"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/ajogar.com",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "The address ajogar.com was registered on 2017-09-20.",
+    "text_he": "הכתובת ajogar.com נרשמה בתאריך 2017-09-20.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2017-09-20"
    }
   ],
   "risks": [],
@@ -6718,7 +6967,7 @@
  },
  {
   "supplier": "magic-island-cy",
-  "checked_at": "2026-12-24T12:55:00Z",
+  "checked_at": "2026-12-24T14:03:00Z",
   "reviews": [
    {
     "platform": "other",
@@ -6771,6 +7020,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2023-11-20"
+   },
+   {
+    "url": "https://magicisland.store/terms-and-conditions/",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "supplier_document",
+    "text": "The terms name DCSP GEEKCULTURE LTD at Ermou 27, Larnaca, the shop's address, without a company number.",
+    "text_he": "התקנון מציין את DCSP GEEKCULTURE LTD ב-Ermou 27, לרנקה, כתובת החנות, בלי מספר חברה.",
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -8431,5 +8689,39 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "tcgpro-inc-japan",
+  "checked_at": "2026-12-24T14:03:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=2010401198629",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "official_statement",
+    "text": "The Japanese government's company database lists トレカプロ株式会社, number 2010401198629, in Mita 4-1-7, Minato, Tokyo, the company, number and address the store names.",
+    "text_he": "מאגר החברות של ממשלת יפן מציג את トレカプロ株式会社, מספר 2010401198629, ב-Mita 4-1-7, Minato, טוקיו: אותה חברה, אותו מספר ואותה כתובת שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://compalyze.co.jp/company/2010401198629",
+    "checked_at": "2026-12-24T14:03:00Z",
+    "kind": "third_party_report",
+    "text": "A company directory gives May 2026 as the month the company was founded, so it has little history.",
+    "text_he": "מדריך חברות מציין שהחברה נוסדה במאי 2026, ולכן יש לה מעט ותק.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2026-05-01"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T14:03:00Z"
+   }
+  ]
  }
 ]
