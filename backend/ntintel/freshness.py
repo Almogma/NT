@@ -11,6 +11,7 @@ from typing import Literal, get_args
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.agent import ZONE, AgentSettings
+from ntintel.closed import why_closed
 from ntintel.dataset import Check, Dataset, Supplier, Topic
 from ntintel.history import Facts
 from ntintel.items import Text
@@ -145,7 +146,7 @@ class Survey:
                 attempted, failures, reason = page.attempted_at, page.failures, page.error
         if page:
             by = "monitor"
-        if reason == "barred":
+        if reason == "barred" or (by == "research" and why_closed(url)):
             by = "manual"
         lasts = timedelta(hours=self.settings.freshness[topic])
         if archived:

@@ -68,7 +68,9 @@ list goes on.
      refuses, note it as `barred` and go on with the next idea;
    - the exhibitors of comic, game and card conventions, which publish their lists;
    - other shops that buyers name in public reviews and posts, when they say they were satisfied;
-   - the shops that Bandai or a distributor lists for its other card games.
+   - the shops that Bandai or a distributor lists for its other card games. Bandai's own event pages, such as
+     https://en.onepiece-cardgame.com/events/regional-season2-26-27.html, name the shops that run official
+     tournaments. That proves Bandai works with them, not that they sell online: check that on their own site.
 
    Being near a good shop proves nothing. Judge each one by its own evidence, and read first whether it ships to
    Israel (`/meta.json`), because many send only within their country. Skip the accounts a shop follows: that needs a
@@ -105,6 +107,10 @@ Before opening a result, ask whether it is already recorded:
 ```sh
 uv run python -m ntintel.research known URL URL
 ```
+
+When it answers `DO NOT OPEN`, the site's owner does not want automated reading (`research/closed.json` lists them
+all): use only what search results show. When the terms or robots.txt of another site say the same, stop reading it
+and write its address and the reason in the run's `errors`, so that it can be added.
 
 Naruto Mythos, Kayou, Little Dino and older Naruto games are other products. Do not record them as
 Bandai's Naruto Card Game.

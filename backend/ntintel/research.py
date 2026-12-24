@@ -28,6 +28,7 @@ from pydantic import HttpUrl, TypeAdapter
 
 from ntintel import trust
 from ntintel.agent import AgentSettings, read_settings, turn_number
+from ntintel.closed import why_closed
 from ntintel.cloud import Live
 from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_dataset
 from ntintel.freshness import Freshness, Record, note, overdue
@@ -183,7 +184,8 @@ def due(
     section("Official pages to read again", map(_line, _pages(official)[:OFFICIAL]))
     channels = [r for r in waiting if r.topic == "channel"]
     section("Channels to look at", map(_line, turn(channels, CHANNELS)))
-    backlog = sorted(data.research_backlog, key=lambda b: b.found_at)
+    entries = [b for b in data.research_backlog if not why_closed(str(b.website or ""))]
+    backlog = sorted(entries, key=lambda b: b.found_at)
     section(
         "From the research backlog",
         [f"{b.id} ({b.country}) {b.website}: {b.next_step}" for b in turn(backlog, BACKLOG)],
@@ -379,7 +381,9 @@ def main() -> int:
             data = read_dataset()
             known = addresses(data.model_dump())
             for url in urls:
-                print("known" if _plain(url) in known else "new", url)
+                reason = why_closed(url)
+                print("known" if _plain(url) in known else "new", url, end="")
+                print(f"  DO NOT OPEN: {reason}" if reason else "")
         case ["check", base]:
             result = check(base)
             for refusal in result.refusals:

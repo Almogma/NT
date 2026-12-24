@@ -61,6 +61,17 @@ def test_the_command_notes_one_look_at_a_record(data, tmp_path, monkeypatch, ans
     assert (check["failures"], check["reason"]) == ((0, None) if answer == "ok" else (1, "barred"))
 
 
+def test_closed_websites_are_named_and_left_out(data, monkeypatch, capsys):
+    pages = ["https://www.ebay.co.uk/itm/1", "https://store.401games.ca/x", "https://notebay.com/"]
+    monkeypatch.setattr("sys.argv", ["research", "known", *pages])
+    assert research.main() == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert ["DO NOT OPEN" in line for line in lines] == [True, True, False]
+    entry = data.research_backlog[0].model_copy(update={"website": pages[0], "id": "closed-shop"})
+    closed = data.model_copy(update={"research_backlog": [entry]})
+    assert "closed-shop" not in due(closed, read_settings(), None, [], NOW)
+
+
 def test_addresses_are_recognised_however_they_are_written(data):
     known = addresses(data.model_dump())
     assert "nosolomerch.com" in known
