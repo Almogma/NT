@@ -86,6 +86,7 @@ class Intervals(Model):
     requests gets fewer."""
 
     critical: Minutes = 5  # an open hot offer
+    quick: Minutes = 10  # what the owner waits for, while the short passes come. See quick.yml
     high: Minutes = 15  # a good offer, a near deadline, or the days around a release
     preorder: Minutes = 30  # orders are open
     standard: Minutes = 60

@@ -12,16 +12,12 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/live-data/cards.json", (route) => route.fulfill({ json: file, headers: { "access-control-allow-origin": "*" } }));
 });
 
-test("the page inside Telegram puts reliable shops first and warns of the others", async ({ page }) => {
+test("the page inside Telegram shows shops with a score of 70 or more, and no other", async ({ page }) => {
   await page.goto("tg/?list=cases#tgWebAppPlatform=ios");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator(".card")).toHaveCount(1);
   await expect(page.locator(".card")).toContainText("Good Shop");
-  await expect(page.locator(".others .row")).toContainText("Market <b>");
-  await page.locator(".others .row").click();
-  await expect(page.locator("dialog")).toContainText("אין ציון אמינות");
-  await expect(page.locator("dialog .main")).toHaveCount(0);
-  await page.locator("[data-close]").click();
+  await expect(page.locator("#app")).not.toContainText("Market");
   await page.locator('[data-list="hot"]').click();
   await expect(page.locator(".empty")).toBeVisible();
   await expect(page.locator(".card")).toContainText("Good Shop");

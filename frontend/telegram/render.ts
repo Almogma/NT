@@ -3,7 +3,7 @@ import { PICTURES } from "./pictures";
 import type { Marks, Settings } from "./settings";
 import { about } from "./categories";
 import { ships } from "./shipping";
-import { TRUSTED, trusted } from "./trust";
+import { ONE_PIECE, TRUSTED, trusted } from "./trust";
 import type { Card, Change, Event, ListedShop, Said } from "./types";
 import { Voice, escape, type Word } from "./words";
 
@@ -20,6 +20,7 @@ export interface Message {
   /** Telegram's HTML. */
   text: string;
   photo: string | null;
+  silent?: boolean;
   buttons: Button[][];
 }
 export interface Context {
@@ -31,14 +32,16 @@ export interface Context {
   under?: Button[][];
 }
 
-const page = (path: string, query: Record<string, string>): string => `${SITE}#/${path}?${new URLSearchParams(query)}`;
+/** Every game has the site's pages in a folder of its own. */
+type Game = string | null | undefined;
+const page = (path: string, query: Record<string, string>, game?: Game): string => `${SITE}${game === ONE_PIECE ? "one-piece/" : ""}#/${path}?${new URLSearchParams(query)}`;
 export const links = {
-  evidence: (id: string) => page("opportunities", { id, open: "evidence" }),
-  product: (id: string) => page("products", { id }),
-  shop: (id: string) => page("suppliers", { id }),
-  shipping: (id: string) => page("suppliers", { id, tab: "shipping" }),
-  reviews: (id: string) => page("suppliers", { report: id }),
-  prices: (product: string) => page("prices", { product }),
+  evidence: (id: string, game?: Game) => page("opportunities", { id, open: "evidence" }, game),
+  product: (id: string, game?: Game) => page("products", { id }, game),
+  shop: (id: string, game?: Game) => page("suppliers", { id }, game),
+  shipping: (id: string, game?: Game) => page("suppliers", { id, tab: "shipping" }, game),
+  reviews: (id: string, game?: Game) => page("suppliers", { report: id }, game),
+  prices: (product: string, game?: Game) => page("prices", { product }, game),
   report: (date: string) => page("reports", { date }),
   health: `${SITE}#/agents`,
   /** The designed list inside Telegram. See app/. */
@@ -89,7 +92,7 @@ function priceLines(v: Voice, card: Card, full: boolean, told = false): (string 
   const against = premium(v, card);
   const before = !told && price.previous_minor && price.previous_minor !== price.minor ? { minor: price.previous_minor, currency: price.currency } : null;
   return [
-    `💰 ${bold(v.both(now, price.ils))}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}`,
+    `💰 ${v.price(now, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}`,
     before && `${price.minor < before.minor ? "📉" : "📈"} ${arrow(v, v.money(before), v.money(now))}${price.change === null ? "" : ` (${v.keep(`${price.change > 0 ? "+" : "−"}${v.number(Math.abs(price.change), 1)}%`)})`}`,
     against && `🎯 ${against}`,
     full && price.reference ? `🏷 ${v.t(`reference.${price.reference.kind}`, { price: v.both(price.reference) })}` : null,
@@ -106,7 +109,7 @@ export function shopLines(v: Voice, shop: Card["supplier"] | ListedShop): (strin
   return [
     `🏪 ${bold(shopName(v, shop.name))}${place ? ` · ${place}` : ""}`,
     joined([
-      shop.credibility === null ? v.t("credibility.none") : v.t("credibility", { n: shop.credibility }),
+      shop.credibility === null ? v.t("credibility.none") : `🛡 ${meter(shop.credibility)} ${v.keep(`${shop.credibility}/100`)}`,
       shop.rating !== null && shop.reviews ? v.t("reviews", { rating: v.number(shop.rating, 1), n: v.number(shop.reviews) }) : null,
     ]),
     shop.ships_from?.length ? `📍 ${v.t("ships.from", { place: v.list(shop.ships_from.map((c) => v.country(c) ?? v.keep(escape(c)))) })}` : null,
@@ -216,13 +219,13 @@ export function markButtons(v: Voice, card: Card, marks?: Marks): Button[][] {
 /** The buttons of an offer. An example has none that lead to a shop or an offer, because there is none. */
 export function cardButtons(v: Voice, card: Card, context: Context, category = ""): Button[][] {
   const style = COLOUR[category] ?? "primary";
-  if (context.example) return [[{ text: v.t("button.compare"), url: links.prices(card.product.id) }, { text: v.t("button.product"), url: links.product(card.product.id) }]];
+  if (context.example) return [[{ text: v.t("button.compare"), url: links.prices(card.product.id, card.game) }, { text: v.t("button.product"), url: links.product(card.product.id, card.game) }]];
   const buy = web(card.url);
   const shop = card.supplier;
   return [
     buy ? [{ text: v.t("button.buy"), url: buy, style }] : [],
-    [{ text: v.t("button.evidence"), url: links.evidence(card.id) }, { text: v.t("button.compare"), url: links.prices(card.product.id) }],
-    shop?.id ? [{ text: v.t("button.shop"), url: links.shop(shop.id) }, { text: v.t("button.reviews"), url: links.reviews(shop.id) }, { text: v.t("button.shipping"), url: links.shipping(shop.id) }] : [],
+    [{ text: v.t("button.evidence"), url: links.evidence(card.id, card.game) }, { text: v.t("button.compare"), url: links.prices(card.product.id, card.game) }],
+    shop?.id ? [{ text: v.t("button.shop"), url: links.shop(shop.id, card.game) }, { text: v.t("button.reviews"), url: links.reviews(shop.id, card.game) }, { text: v.t("button.shipping"), url: links.shipping(shop.id, card.game) }] : [],
     ...markButtons(v, card, context.marks),
   ];
 }
@@ -234,19 +237,21 @@ export function renderCard(card: Card, settings: Settings, context: Context = {}
   const v = new Voice(settings, context.rates);
   const icon = { super_hot: "🔥", hot: "⚡", hot_forwarding: "📮", needs_verification: "🔎" }[card.tier] ?? "🃏";
   const head = `${icon} ${bold(v.site(`opp.tier.${card.tier}`) ?? card.tier)}`;
-  return { text: assemble(v, [[head], ...cardBody(v, card, settings)]), photo: settings.images ? picture(card.product.id, card.product.unit) : null, buttons: finish(cardButtons(v, card, context), context) };
+  return { text: assemble(v, [[head, card.game === ONE_PIECE ? "🏴‍☠️ One Piece" : null], warning(v, card), ...cardBody(v, card, settings)]), photo: settings.images ? picture(card.product.id, card.product.unit) : null, buttons: finish(cardButtons(v, card, context), context) };
 }
 
 /** One piece of news. `ended` marks an old message whose offer closed since. */
 export function renderEvent(event: Event, settings: Settings, context: Context = {}, ended = false): Message {
   const v = new Voice(settings, context.rates);
-  const { icon, name } = v.category(event.category === "sealed_case" && about(event).includes("trusted_offer") ? "trusted_offer" : event.category);
+  const { icon, name } = v.category(event.category === "sealed_case" && event.card ? "trusted_offer" : about(event).includes("news") ? "news" : event.category);
   const { card, supplier } = event;
-  const head = [event.tags?.includes("test") && `🧪 <i>${v.t("test")}</i>`, context.example && `🧪 <i>${v.t("example")}</i>`, ended ? `⛔ ${bold(v.t("ended"))}` : null, `${icon} ${bold(name)}`].filter((r): r is string => Boolean(r));
+  const head = [event.tags?.includes("test") && `🧪 <i>${v.t("test")}</i>`, context.example && `🧪 <i>${v.t("example")}</i>`, ended ? `⛔ ${bold(v.t("ended"))}` : null, `${icon} ${bold(name)}`, card?.game === ONE_PIECE && event.category !== "one_piece" ? "🏴‍☠️ One Piece" : null].filter((r): r is string => Boolean(r));
+  const also = (event.also ?? []).slice(0, 5).map(({ title, url }) => { const to = web(url); const text = escape(v.pick(title)); return `• ${to ? `<a href="${escape(to)}">${text}</a>` : text}`; });
+  if (also.length) also.unshift(bold(v.t("also")));
   const changes = event.changes?.length ? [bold(v.t("changed")), ...changeLines(v, event.changes, card?.price.currency ?? null)] : [];
   if (card) {
     return {
-      text: assemble(v, [head, changes, ...cardBody(v, card, settings, event.changes?.some((c) => c.field === "price"))]),
+      text: assemble(v, [head, ended || context.example ? [] : warning(v, card), changes, ...cardBody(v, card, settings, event.changes?.some((c) => c.field === "price")), also]),
       photo: settings.images ? picture(card.product.id, card.product.unit) : null,
       buttons: finish(cardButtons(v, card, context, event.category), context),
     };
@@ -262,26 +267,29 @@ export function renderEvent(event: Event, settings: Settings, context: Context =
       buttons.push([{ text: v.t(context.marks?.muted.has(supplier.id) ? "button.muted" : "button.mute"), callback_data: `mu:${supplier.id}` }]);
     }
   }
-  return { text: assemble(v, [head, [bold(escape(v.pick(event.title)))], changes, shop, [`🕐 ${v.moment(event.at)}`]]), photo: null, buttons: finish(buttons, context) };
+  return { text: assemble(v, [head, [bold(escape(v.pick(event.title)))], changes, shop, also, [`🕐 ${v.moment(event.at)}`]]), photo: null, buttons: finish(buttons, context) };
 }
 
 /** Ten steps, filled from the side the line is read from. */
 export const meter = (n: number): string => "▰".repeat(Math.round(n / 10)) + "▱".repeat(10 - Math.round(n / 10));
+
+function warning(v: Voice, card: Card): string[] {
+  const score = card.supplier?.credibility ?? null;
+  return trusted(card) ? [] : [`⚠️ ${bold(v.t(score === null ? "warn.unscored" : score < TRUSTED ? "warn.low" : "warn.open"))}`];
+}
 
 /** One offer of a list, short enough to be read at a glance and leafed through. */
 export function renderPage(card: Card, settings: Settings, context: Context, head: string): Message {
   const v = new Voice(settings, context.rates);
   const { price, product, supplier: shop, purchase } = card;
   const amount = price.minor !== null && price.currency ? { minor: price.minor, currency: price.currency } : null;
-  const own = amount && amount.currency !== settings.currency ? v.about(price.ils) : null;
   const score = shop?.credibility ?? null;
-  const warning = trusted(card) ? null : score === null ? "warn.unscored" : score < TRUSTED ? "warn.low" : "warn.open";
   return {
     text: assemble(v, [
       [head],
-      warning ? [`⚠️ ${bold(v.t(warning))}`] : [],
+      warning(v, card),
       [`${bold(joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.edition(product.language)]) || v.keep(escape(product.name)))}`],
-      [amount ? `💰 ${bold(own ?? v.money(amount))}${own ? ` · ${v.money(amount)}` : ""}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : `💰 ${v.t("price.none")}`, amount && premium(v, card) && `🎯 ${premium(v, card)}`],
+      [amount ? `💰 ${v.price(amount, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : `💰 ${v.t("price.none")}`, amount && premium(v, card) && `🎯 ${premium(v, card)}`],
       shop ? [`🏪 ${bold(shopName(v, shop.name))}${shop.country ? ` · ${v.country(shop.country) ?? ""}` : ""}`, score === null ? null : `🛡 ${meter(score)} ${v.keep(`${score}/100`)}`] : [],
       [shippingLine(v, card.shipping), `📦 ${v.state(purchase.state)}`, purchase.deadline ? `⏰ ${v.t("deadline", { date: v.day(purchase.deadline) })}` : null],
       [`🕐 ${v.t("checked", { when: v.moment(card.verification.verified_at) })}`],

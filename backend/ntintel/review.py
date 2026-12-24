@@ -740,8 +740,11 @@ class Review:
         """Say once when a part of the system fails, and once when it works again."""
         before = self.files.health
         record = system.begin(before, self.now)
+        if self.pass_.quick and before:  # it can't hide that the whole passes stopped
+            record.worker = before.worker
         self.live.health = self.files.health = record
-        if gap := system.note_gap(record, before, self.now):
+        gap = None if self.pass_.quick else system.note_gap(record, before, self.now)
+        if gap:
             hours = f"{(self.now - gap.at).total_seconds() / 3600:.1f}"
             words = system.WORDS["monitoring"][1]
             title = Text(en=f"{words.en}, after {hours} hours", he=f"{words.he}, אחרי {hours} שעות")
@@ -851,18 +854,24 @@ class Review:
         items = history.opportunities(ranked)
         points = {(h.supplier, h.product, h.unit): h.points[-1].at for h in self.live.history}
         today = self.now.astimezone(ZONE).date()
-        pace = {}
+        pace: dict[str, float] = {}
+        quick: dict[str, tuple] = {}
         openings = _openings(self.data, today)
         for watch in self.pass_.watched:
             if watch.supplier:
                 continue  # Once a day is enough for a page about shipping.
             if openings and (watch.kind == "official_site" or self._language(watch) in openings):
                 pace[watch.id] = FASTER
+                if watch.kind == "official_site":
+                    quick[watch.id] = (False, False, 0)
             if not watch.offer:
                 continue
             key = (watch.offer.supplier, watch.offer.product, watch.offer.unit)
             item = items[f"offer:{'/'.join(key)}"]
             left = (item.deadline or date.max) - today
+            if item.unit in outbox.WANTED and outbox.trusted(item):
+                awaited = item.state == "sold_out" and (item.credibility or 0) >= AWAITED
+                quick[watch.id] = (not awaited, item.route == "none", -(item.credibility or 0))
             if item.tier in HOT:
                 pace[watch.id] = HOTTEST
             elif (
@@ -881,6 +890,7 @@ class Review:
             elif key in points and self.now - points[key] > QUIET:
                 pace.setdefault(watch.id, SLOWER)
         self.state.pace = pace
+        self.state.quick = sorted(quick, key=lambda name: quick[name])
         if self.live.health:
             urgent = [
                 source.next_run_at
