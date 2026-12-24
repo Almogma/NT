@@ -57,5 +57,9 @@ export default defineConfig({
   server: { fs: { allow: [".."] } },
   // Vitest keeps compiled modules, and those of one game must not answer for another.
   ...(process.env.VITEST && { test: { fsModuleCachePath: `node_modules/.vitest-cache/${GAME}` } }),
-  build: { target: "es2022", assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
+  build: {
+    target: "es2022", assetsInlineLimit: 0, chunkSizeWarningLimit: 900,
+    // tg/ is the page that opens inside Telegram. The bot is about Naruto only, so no other game has it.
+    ...(GAME === "naruto" && { rolldownOptions: { input: ["index.html", "tg/index.html"] } }),
+  },
 });

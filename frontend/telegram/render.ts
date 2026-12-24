@@ -1,7 +1,9 @@
 /** Turns news into a Telegram message. The bot and the site's preview both call it, so what is previewed is what is sent. */
 import { PICTURES } from "./pictures";
 import type { Marks, Settings } from "./settings";
+import { about } from "./categories";
 import { ships } from "./shipping";
+import { TRUSTED, trusted } from "./trust";
 import type { Card, Change, Event, ListedShop, Said } from "./types";
 import { Voice, escape, type Word } from "./words";
 
@@ -10,6 +12,8 @@ export interface Button {
   text: string;
   url?: string;
   callback_data?: string;
+  /** Opens a page of the site inside Telegram. */
+  web_app?: { url: string };
   style?: "primary" | "success" | "danger";
 }
 export interface Message {
@@ -37,6 +41,8 @@ export const links = {
   prices: (product: string) => page("prices", { product }),
   report: (date: string) => page("reports", { date }),
   health: `${SITE}#/agents`,
+  /** The designed list inside Telegram. See app/. */
+  app: (s: Pick<Settings, "language" | "currency">, list: string, offer?: string) => `${SITE}tg/?${new URLSearchParams({ list, lang: s.language, cur: s.currency, ...(offer && { offer }) })}`,
 };
 /** Only a web address may stand behind a button, whatever a file says. */
 export const web = (url: string | null | undefined): string | null => (url && /^https:\/\/[^\s"<>]+$/.test(url) ? url : null);
@@ -234,7 +240,7 @@ export function renderCard(card: Card, settings: Settings, context: Context = {}
 /** One piece of news. `ended` marks an old message whose offer closed since. */
 export function renderEvent(event: Event, settings: Settings, context: Context = {}, ended = false): Message {
   const v = new Voice(settings, context.rates);
-  const { icon, name } = v.category(event.category);
+  const { icon, name } = v.category(event.category === "sealed_case" && about(event).includes("trusted_case") ? "trusted_case" : event.category);
   const { card, supplier } = event;
   const head = [context.example && `🧪 <i>${v.t("example")}</i>`, ended ? `⛔ ${bold(v.t("ended"))}` : null, `${icon} ${bold(name)}`].filter((r): r is string => Boolean(r));
   const changes = event.changes?.length ? [bold(v.t("changed")), ...changeLines(v, event.changes, card?.price.currency ?? null)] : [];
@@ -257,6 +263,32 @@ export function renderEvent(event: Event, settings: Settings, context: Context =
     }
   }
   return { text: assemble(v, [head, [bold(escape(v.pick(event.title)))], changes, shop, [`🕐 ${v.moment(event.at)}`]]), photo: null, buttons: finish(buttons, context) };
+}
+
+/** Ten steps, filled from the side the line is read from. */
+export const meter = (n: number): string => "▰".repeat(Math.round(n / 10)) + "▱".repeat(10 - Math.round(n / 10));
+
+/** One offer of a list, short enough to be read at a glance and leafed through. */
+export function renderPage(card: Card, settings: Settings, context: Context, head: string): Message {
+  const v = new Voice(settings, context.rates);
+  const { price, product, supplier: shop, purchase } = card;
+  const amount = price.minor !== null && price.currency ? { minor: price.minor, currency: price.currency } : null;
+  const own = amount && amount.currency !== settings.currency ? v.about(price.ils) : null;
+  const score = shop?.credibility ?? null;
+  const warning = trusted(card) ? null : score === null ? "warn.unscored" : score < TRUSTED ? "warn.low" : "warn.open";
+  return {
+    text: assemble(v, [
+      [head],
+      warning ? [`⚠️ ${bold(v.t(warning))}`] : [],
+      [`${bold(joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.edition(product.language)]) || v.keep(escape(product.name)))}`],
+      [amount ? `💰 ${bold(own ?? v.money(amount))}${own ? ` · ${v.money(amount)}` : ""}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : `💰 ${v.t("price.none")}`, amount && premium(v, card) && `🎯 ${premium(v, card)}`],
+      shop ? [`🏪 ${bold(shopName(v, shop.name))}${shop.country ? ` · ${v.country(shop.country) ?? ""}` : ""}`, score === null ? null : `🛡 ${meter(score)} ${v.keep(`${score}/100`)}`] : [],
+      [shippingLine(v, card.shipping), `📦 ${v.state(purchase.state)}`, purchase.deadline ? `⏰ ${v.t("deadline", { date: v.day(purchase.deadline) })}` : null],
+      [`🕐 ${v.t("checked", { when: v.moment(card.verification.verified_at) })}`],
+    ]),
+    photo: settings.images ? picture(product.id, product.unit) : null,
+    buttons: finish([], context),
+  };
 }
 
 /** Several pieces of news that waited, in one message with a button for each offer. */
