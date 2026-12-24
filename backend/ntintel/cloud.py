@@ -50,7 +50,7 @@ from ntintel.dataset import (
     find_problems,
     read_dataset,
 )
-from ntintel.fetch import Fetcher, FetchError, Unchanged
+from ntintel.fetch import ANY_GAP, Fetcher, FetchError, Unchanged
 from ntintel.history import Facts
 from ntintel.identity import identify
 from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
@@ -76,6 +76,8 @@ KNOWN_LINES = 3000
 PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
 FASTEST = {"official_site": 30, "retailer": 60}  # minutes between two readings of one page
+SHOP_PAGES = 20  # of all shops together, in one pass
+SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
 CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
 HOT_EVERY = 30  # minutes, for the one page of a hot offer
 READ_WHOLE = timedelta(hours=24)
@@ -247,8 +249,10 @@ class Pass:
         fetcher: Fetcher,
         now: datetime,
         rates: Callable[[], alerts.Rates] = dict,
+        shop_pages: int | None = None,
     ) -> None:
         self.data = data
+        self.shop_pages = shop_pages  # how many a pass may read; the others wait for the next
         self.state = state
         self.fetcher = fetcher
         self.rates = rates
@@ -266,10 +270,10 @@ class Pass:
         self.seconds: dict[str, float] = {}  # how long each of them took
 
     def run(self) -> None:
-        for watch in _alternate(self.watched):
-            source = self.state.sources.setdefault(watch.id, SourceState())
-            if source.next_run_at is None or source.next_run_at <= self.now + EARLY:
-                self._check(watch, source)
+        for watch in self._due():
+            shop = watch.kind == "retailer"
+            if not (shop and self._told_to_slow_down()):
+                self._check(watch, self.state.sources[watch.id])
         self._lay_shipping()
         ids = {w.id for w in self.watched}
         self.state.sources = {k: v for k, v in self.state.sources.items() if k in ids}
@@ -277,6 +281,26 @@ class Pass:
         self._remind()
         self._publish()
         self._measure()
+
+    def _due(self) -> list[Watch]:
+        """What this pass reads. Of the shops' pages, those that waited longest."""
+        due = []
+        for watch in self.watched:
+            source = self.state.sources.setdefault(watch.id, SourceState())
+            if source.next_run_at is None or source.next_run_at <= self.now + EARLY:
+                due.append(watch)
+        shops = [w for w in due if w.kind == "retailer"]
+        first = datetime.min.replace(tzinfo=UTC)
+        shops.sort(key=lambda w: self.state.sources[w.id].next_run_at or first)
+        left_out = {w.id for w in shops[self.shop_pages :]} if self.shop_pages else set()
+        return _alternate([w for w in due if w.id not in left_out])
+
+    def _told_to_slow_down(self) -> bool:
+        """Several shops answered "too many requests": the rest are left for the next pass."""
+        busy = sum(
+            self.state.sources[w.id].last_status == 429 for w in self.read if w.kind == "retailer"
+        )
+        return busy >= SLOW_DOWN_AFTER
 
     def _check(self, watch: Watch, source: SourceState) -> None:
         retry_after = 0
@@ -323,6 +347,10 @@ class Pass:
         wait = min(every * 2 ** min(source.failures, 10), max(MAX_BACKOFF, every))
         if watch.supplier and (source.failures or source.candidate is not None):
             wait = min(shipping.LOOK_AGAIN * 2 ** min(max(source.failures - 1, 0), 10), every)
+        elif source.last_status == 429 and source.failures:
+            # It counts every visitor from GitHub's addresses together, so this says nothing
+            # of the page. It is asked half as often, not ever less.
+            wait = 2 * every
         source.next_run_at = self.now + max(wait, timedelta(seconds=min(retry_after, 7 * 86_400)))
 
     def minutes(self, watch: Watch) -> int:
@@ -1202,9 +1230,10 @@ def main() -> int:
             data,
             live,
             state,
-            Fetcher(client, hosts, etags=state.etags),
+            Fetcher(client, hosts, etags=state.etags, gap=ANY_GAP),
             datetime.now(UTC),
             _rates_once(client),
+            shop_pages=SHOP_PAGES,
         )
         run.run()
         ratings = credibility_ratings(data, run.now, files.sites)

@@ -107,6 +107,32 @@ def test_a_first_reading_does_not_reopen_what_a_reader_saw_closed(site):
     )
 
 
+def test_shops_are_read_a_few_at_a_time_and_left_alone_when_busy(site):
+    class Busy:
+        asked: list[str] = []
+
+        def get(self, url: str) -> str:
+            self.asked.append(url)
+            raise FetchError("the site answered 429", 429)
+
+    shops = {str(w.url) for w in site.data.watch if w.kind == "retailer"}
+    first = Pass(site.data, None, State(), Busy(), START, shop_pages=2)
+    first.run()
+    assert sum(url in shops for url in Busy.asked) == 2
+    read = [w for w in first.read if w.kind == "retailer"]
+    for watch in read:
+        source = first.state.sources[watch.id]
+        usual = 2 * timedelta(minutes=first.minutes(watch))
+        assert source.next_run_at - START == (timedelta(hours=2) if watch.supplier else usual)
+
+    # The next pass takes others, and stops asking after three such answers.
+    Busy.asked.clear()
+    second = Pass(site.data, first.live, first.state, Busy(), START + timedelta(minutes=30))
+    second.run()
+    assert sum(url in shops for url in Busy.asked) == 3
+    assert not {w.id for w in read} & {w.id for w in second.read if w.kind == "retailer"}
+
+
 def test_official_news_is_announced_but_its_text_is_never_published(site):
     page = "<main><p>First article [NT-01]</p>{}</main>"
     assert news(site.check({NEWS: page.format("")})) == []

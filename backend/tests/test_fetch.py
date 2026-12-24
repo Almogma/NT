@@ -13,6 +13,16 @@ def fetcher(pages: dict[str, httpx.Response], waits: list[float] | None = None) 
     return Fetcher(client, {"shop.test"}, clock=lambda: 0.0, sleep=sleep)
 
 
+def test_leaves_a_gap_between_sites_too_when_asked():
+    waits: list[float] = []
+    client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(200)))
+    hosts = {"a.test", "b.test"}
+    fetcher = Fetcher(client, hosts, clock=lambda: 0.0, sleep=waits.append, gap=4)
+    fetcher.get("https://a.test/")
+    fetcher.get("https://b.test/")
+    assert waits == [5, 4, 5]  # robots.txt first, then the page
+
+
 def test_reads_a_page_and_leaves_a_gap_between_requests():
     waits: list[float] = []
     assert (
