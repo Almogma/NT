@@ -85,7 +85,7 @@ What could not be checked is "not checked". It never counts as passed, and keeps
 
 Quad9 and Cloudflare are first asked about one good name and one test name that they block, because some networks answer in their place. OpenPhish is left out: its terms bar showing its data to others. No page of a store is opened for these checks, so they do not see a store that was taken over without being reported.
 
-`registration` with the direction `neutral` records a register entry that may belong to someone else. It does not count.
+`registration` with the direction `neutral` records a register entry that may belong to someone else. It does not count. A German or Spanish VAT number is always neutral: the EU register says that it is active, but not whose it is, so a copied number would pass.
 
 ## Not covered yet
 
