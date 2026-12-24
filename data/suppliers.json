@@ -28530,18 +28530,18 @@
       }
     ],
     "risks": [],
-    "city": "Sterling",
+    "city": "Largo",
     "premises": [
       {
-        "url": "https://www.bbb.org/us/va/sterling/profile/auto-distributor/potomac-distribution-llc-0241-7003962",
-        "checked_at": "2026-12-24T21:46:00Z",
-        "kind": "third_party_report",
-        "text": "The Better Business Bureau gives its address as 43760 Trade Center Pl, Suite 145, Sterling, Virginia.",
-        "text_he": "ה-Better Business Bureau מציין את הכתובת 43760 Trade Center Pl, Suite 145, סטרלינג, וירג'יניה.",
+        "url": "https://www.potomacdist.com/terms.asp",
+        "checked_at": "2026-12-24T22:16:00Z",
+        "kind": "retailer_page",
+        "text": "Gives its mailing address as 8340 Ulmerton Road, Suite 212, Largo, Florida. The Better Business Bureau still shows its Virginia address.",
+        "text_he": "הכתובת לדואר לפי האתר: 8340 Ulmerton Road, Suite 212, לארגו, פלורידה. ב-Better Business Bureau עדיין מופיעה הכתובת בווירג'יניה.",
         "quote": null,
         "use": "office",
         "country": "US",
-        "city": "Sterling"
+        "city": "Largo"
       }
     ],
     "bandai_games": [
