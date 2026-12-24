@@ -73,6 +73,7 @@ test("a store's allocation takes the owner's own answered orders into account", 
 
 test("offers are filtered by how far buying them was checked", async ({ page }) => {
   await page.goto("./#/hunter");
+  await expect(page.locator(".lead").first()).toBeVisible();
   const all = await page.locator(".lead").count();
   await page.goto("./#/hunter?stage=checkout");
   await expect.poll(() => page.locator(".lead").count()).toBeLessThan(all);
