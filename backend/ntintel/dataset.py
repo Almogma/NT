@@ -30,7 +30,7 @@ EvidenceKind = Literal[
     "official_statement", "supplier_document", "retailer_page", "third_party_report"
 ]
 Verification = Literal["unverified", "corroborated", "verified"]
-Language = Literal["en", "ja"]
+Language = Literal["en", "ja", "fr"]
 Currency = Annotated[str, Field(pattern=r"^[A-Z]{3}$")]
 Country = Annotated[str, Field(pattern=r"^[A-Z]{2}$")]
 
@@ -437,7 +437,7 @@ class Event(Model):
     start: date
     end: date | None
     kind: Literal["release", "sale", "deadline", "event"]
-    language: Language
+    language: Literal["en", "ja"]
     status: Verification
     note: str | None
     source: Source
@@ -906,10 +906,51 @@ def read_dataset(directory: Path | None = None) -> Dataset:
             for name in Dataset.model_fields
         }
     )
-    return data if GAME.id == "naruto" else for_game(data, GAME)
+    if GAME.id == "naruto":
+        return data
+    if directory is None:
+        rows = json.loads((ROOT / "data/allocations.json").read_text("utf-8"))
+        shared = TypeAdapter(list[AllocationTerms]).validate_python(rows)
+        data = data.model_copy(update={"allocations": store_terms(shared, data)})
+    return for_game(data, GAME)
 
 
 NARUTO_ONLY = re.compile(r"naruto|ナルト|火影|\bnt-?\d", re.IGNORECASE)
+
+
+ALLOCATION_ANSWERS = (
+    "basis",
+    "guaranteed",
+    "reducible",
+    "refund_if_cut",
+    "cancellation",
+    "deposit",
+)
+# These are about one allocation of one game, and never pass to another game.
+ONE_ALLOCATION = {"basis": {"distributor_confirmed", "retailer_confirmed", "expected"}}
+ONE_ALLOCATION["guaranteed"] = {"yes"}
+
+
+def store_terms(shared: list[AllocationTerms], data: Dataset) -> list[AllocationTerms]:
+    """The rules of the store itself, collected for Naruto, hold for every game. What was read for
+    this game comes first. The same rule as storeTerms in frontend/game-data.ts."""
+    rows = {row.supplier: row for row in data.allocations if row.products is None}
+    for row in shared:
+        if row.products is not None:
+            continue
+        own, rules = rows.get(row.supplier), {}
+        for name in ALLOCATION_ANSWERS:
+            answer = getattr(row, name)
+            says = (
+                answer and f"{answer.source.url} {answer.source.text} {answer.source.quote or ''}"
+            )
+            general = says and not NARUTO_ONLY.search(says)
+            if general and answer.value in ONE_ALLOCATION.get(name, ()):
+                general = False
+            rules[name] = (own and getattr(own, name)) or (answer if general else None)
+        if any(rules.values()):
+            rows[row.supplier] = (own or row).model_copy(update=rules)
+    return [*rows.values(), *(row for row in data.allocations if row.products is not None)]
 
 
 def for_game(data: Dataset, game: Game) -> Dataset:

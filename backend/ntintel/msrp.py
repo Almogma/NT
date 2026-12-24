@@ -12,7 +12,7 @@ from typing import Literal
 from urllib.parse import urljoin, urlsplit
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
-from selectolax.parser import HTMLParser
+from selectolax.parser import HTMLParser, Node
 
 from ntintel.connectors import ZERO_DECIMAL, Unreadable
 from ntintel.dataset import Dataset, Money, MsrpRecord, PastPrice, Product, Region, Source
@@ -256,10 +256,14 @@ def parse_price(text: str) -> tuple[int, str, bool | None] | None:
 def read_official_prices(html: str, url: str, data: Dataset) -> list[OfficialPrice]:
     """Every price on one of Bandai's product lists. Empty while they all say "coming soon"."""
     tree = HTMLParser(html)
+    links = [
+        (card, urljoin(url, card.attributes.get("href") or "")) for card in tree.css("a[href]")
+    ]
     cards = [
-        (card, card.attributes.get("href") or "")
-        for card in tree.css("a[href*='/products/']")
-        if card.css_first("dt") or card.css_first(".cardTitle")
+        (card, address)
+        for card, address in links
+        if "/products/" in urlsplit(address).path
+        and (card.css_first("dt, .cardTitle") or _printed_price(card.text(separator=" ")))
     ]
     if not cards:
         raise Unreadable("the product list is missing")
@@ -268,19 +272,12 @@ def read_official_prices(html: str, url: str, data: Dataset) -> list[OfficialPri
     }
     kinds = {p.id: p for p in data.products}
     prices = []
-    for card, href in cards:
-        address = urljoin(url, href)
+    for card, address in cards:
         record = records.get(urlsplit(address).path)
         if record is None:
             continue  # A product research has not added yet. The page change is reported anyway.
         product = kinds[record.product]
-        for label in card.css("dt"):
-            if not any(word in label.text() for word in PRICE_LABELS):
-                continue
-            value = label.next
-            while value is not None and value.tag != "dd":
-                value = value.next
-            text = " ".join(value.text(separator=" ").split()) if value else ""
+        for text in _price_lines(card):
             price = parse_price(text)
             if price is None:
                 continue
@@ -297,6 +294,27 @@ def read_official_prices(html: str, url: str, data: Dataset) -> list[OfficialPri
                 )
             )
     return prices
+
+
+def _printed_price(text: str) -> str | None:
+    """What stands after the words for an official price."""
+    ends = [text.find(word) + len(word) for word in PRICE_LABELS if word in text]
+    return " ".join(text[min(ends) :].split()) if ends else None
+
+
+def _price_lines(card: Node) -> list[str]:
+    """Naruto's site lists each price as a term. One Piece's prints it as the card's last line."""
+    lines, terms = [], card.css("dt")
+    for label in terms:
+        if not any(word in label.text() for word in PRICE_LABELS):
+            continue
+        value = label.next
+        while value is not None and value.tag != "dd":
+            value = value.next
+        lines.append(" ".join(value.text(separator=" ").split()) if value else "")
+    if not terms and (line := _printed_price(card.text(separator=" "))):
+        lines.append(line)
+    return lines
 
 
 def _unit(text: str, product: Product) -> str | None:

@@ -6,7 +6,7 @@ import { cover } from "../cover";
 import { eventRow, leadCard, productCard } from "../cards";
 import { storeCard } from "./storecard";
 import { credibilityOf } from "../credibility";
-import { events, lastChecked, mainProduct, offers, productById, products, shownSuppliers, supplierById, suppliers, type CalendarEvent, type Language } from "../data";
+import { events, lastChecked, mainProduct, offers, productById, products, shownSuppliers, supplierById, suppliers, type CalendarEvent } from "../data";
 import { game } from "../game";
 import { addDays, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
@@ -28,11 +28,12 @@ import { load, save } from "../store";
 import { listRow } from "./listrow";
 import { newsBlock } from "./news";
 import { hotZone } from "./hotzone";
+import { dealBoard, gameNews, marketToday, setsBlock, storesBlock } from "./home";
 import { kept, outside, rerender, section as plainSection, type View } from "../view";
 
 const byId = (id: string) => events.find((e) => e.id === id);
 /** The release to count down to: the one named for the game, or the next one in that language. */
-const release = (language: Language): CalendarEvent | undefined =>
+const release = (language: CalendarEvent["language"]): CalendarEvent | undefined =>
   game.launch ? byId(game.launch[language]) : events.find((e) => e.kind === "release" && e.language === language && e.start >= today());
 const launch = release("en");
 const launchJa = release("ja");
@@ -75,17 +76,18 @@ function count(now: string, event: CalendarEvent): Html {
   </p>`;
 }
 
-/** The one thing worth doing first: a reminder you set, then a closing window, then the best open price. */
+/** The one thing worth doing first. A reminder you set always shows, the rest only when asked for: a reminder you set, then a closing window, then the best open price. */
 const host = (url: string): string => new URL(url).host.replace(/^www\./, "");
 const staysHome = (url: string): boolean => suppliers.some((s) => s.website !== null && host(s.website) === host(url) && shippingStatus(s) === "no");
 
-function nextStep(now: string): Html | null {
+function nextStep(now: string, all: boolean): Html | null {
   const step = (title: string, why: string, button: string, hash: string) => html`<section class="next-step">
     <div><p class="eyebrow">${t("command.next")}</p><h2>${title.split(/([A-Z]{2,3}\w*-\d+)/).map((part, i) => (i % 2 ? html`<span class="nowrap">${part}</span>` : part))}</h2><p>${why}</p></div>
     <a class="button primary" href="${hash}">${button}</a>
   </section>`;
   const due = deals.filter((d) => d.followUpOn && d.followUpOn <= now && d.stage !== "delivered").toSorted((a, b) => a.followUpOn.localeCompare(b.followUpOn))[0];
   if (due) return step(t("command.next.followup", { name: due.supplierName }), t("command.next.followup.why", { date: formatDate(due.followUpOn) }), t("command.next.deal"), `#/crm?id=${due.id}`);
+  if (!all) return null;
   // A shop that does not ship to Israel is no next step, though its deadline stays on the calendar.
   const closing = events.find((e) => e.kind === "deadline" && !staysHome(e.source.url) && e.start >= now && daysBetween(now, e.start) <= 14);
   if (closing)
@@ -123,19 +125,24 @@ const tile = (name: Icon, label: string, value: number, hash: string): Html =>
 const stat = (label: string, value: Html | string, sub: string, hash: string): Html =>
   html`<a class="stat" href="${hash}"><span>${label}</span><strong>${value}</strong><small>${sub}</small></a>`;
 
-/** The blocks a reader can switch off, in the order they appear. */
-const BLOCKS = { top: "hot.title", changes: "command.changes", report: "command.report", best: "command.best", radar: "home.radar", dates: "command.dates", mine: "home.mine", lists: "lists.title", watch: "command.watch", monitoring: "command.monitoring", road: "command.road", products: "command.products", official: "command.official", social: "command.social" } as const satisfies Record<string, Key>;
-type Block = keyof typeof BLOCKS;
+/** What the page is for, in the order it appears. Each part can be switched off. */
+const MAIN = { market: "market.title", top: "hot.title", sets: "sets.title", stores: "home.reliable", news: "home.news" } as const satisfies Record<string, Key>;
+/** Every one of these also has a page of its own, so they stand here only for a reader who asks for them. */
+const EXTRA = { next: "command.next", today: "home.today", changes: "command.changes", report: "command.report", best: "command.best", radar: "home.radar", dates: "command.dates", mine: "home.mine", lists: "lists.title", watch: "command.watch", numbers: "home.numbers", monitoring: "command.monitoring", road: "command.road", products: "command.products", official: "command.official", social: "command.social" } as const satisfies Record<string, Key>;
+type Block = keyof typeof MAIN | keyof typeof EXTRA;
 const hidden = (): string[] => load("homeHidden", []);
+const added = (): string[] => load("homeAdded", []);
+const shows = (block: Block): boolean => (block in MAIN ? !hidden().includes(block) : added().includes(block));
 
-const section = (block: Block, ...rest: Parameters<typeof plainSection>): Html | null => (hidden().includes(block) ? null : plainSection(...rest));
+const section = (block: Block, ...rest: Parameters<typeof plainSection>): Html | null => (shows(block) ? plainSection(...rest) : null);
 
 function customise(): void {
-  const off = hidden();
+  const box = ([block, title]: [string, Key]) => html`<label class="check"><input type="checkbox" name="${block}" ${shows(block as Block) && "checked"} />${t(title)}</label>`;
   const sheet = openSheet(t("home.edit"), html`<form><p class="muted">${t("home.edit.lead")}</p>
-    ${Object.entries(BLOCKS).map(([block, title]) => html`<label class="check"><input type="checkbox" name="${block}" ${!off.includes(block) && "checked"} />${t(title)}</label>`)}</form>`);
+    ${Object.entries(MAIN).map(box)}<h3>${t("home.edit.more")}</h3>${Object.entries(EXTRA).map(box)}</form>`);
   sheet.addEventListener("change", () => {
-    kept(save("homeHidden", [...sheet.querySelectorAll<HTMLInputElement>("input")].filter((i) => !i.checked).map((i) => i.name)));
+    const boxes = [...sheet.querySelectorAll<HTMLInputElement>("input")];
+    kept(save("homeHidden", boxes.filter((i) => i.name in MAIN && !i.checked).map((i) => i.name)) && save("homeAdded", boxes.filter((i) => i.name in EXTRA && i.checked).map((i) => i.name)));
     rerender();
   });
 }
@@ -184,17 +191,21 @@ export const command: View = {
           : html`<div class="hero-art" aria-hidden="true">${productArt(main, "booster_box")}${productArt(main)}</div>`}
       </section>
       ${cover && html`<p class="cover-credit">${t("home.cover.credit")} <bdi lang="ja" dir="ltr">${cover.credit}</bdi></p>`}
-      ${nextStep(now)}
-      ${!hidden().includes("top") && hotZone()}
+      ${nextStep(now, shows("next"))}
+      ${shows("market") && marketToday(params)}
+      ${shows("top") && hotZone(dealBoard(params))}
+      ${shows("sets") && setsBlock(now)}
+      ${shows("stores") && storesBlock()}
+      ${shows("news") && gameNews()}
 
-      <h2 class="group-title">${t("home.today")}</h2>
+      ${shows("today") && html`<h2 class="group-title">${t("home.today")}</h2>
       <div class="tiles">
         ${tile("sparkle", t("home.new"), got((n) => n.topic === "new" && (n.published ? n.published.record === "opportunity" : n.seen.kind === "offer_new")), "#/opportunities")}
         ${tile("down", t("home.drops"), got((n) => n.topic === "cheaper"), "#/changes?since=1&topic=cheaper")}
         ${tile("store", t("home.stores"), got((n) => (n.published ? n.published.record === "supplier" && (n.published.field === "added" || n.published.field === "status") : n.seen.kind === "supplier_new")), "#/suppliers?sort=trust")}
         ${tile("box", t("home.restocks"), got((n) => n.topic === "stock"), "#/changes?since=1&topic=stock")}
         ${tile("clock", t("home.deadlines"), closing, "#/calendar?view=list")}
-      </div>
+      </div>`}
 
       ${section("best", t("command.best"), html`<ul class="leads row-scroll">${leads.slice(0, 8).map((l) => leadCard(l))}</ul>
         <p class="fine">${t("command.best.fine")} ${!rates() && `${t("price.norates")}.`}</p>`, { text: t("command.best.all"), hash: "#/hunter" }, "open-block")}
@@ -218,7 +229,7 @@ export const command: View = {
 
       ${stores.length > 0 && section("radar", t("home.radar"), html`<p class="muted">${t("home.radar.lead")}</p><ul class="suppliers row-scroll">${stores}</ul>`, { text: t("nav.suppliers"), hash: "#/suppliers" }, "open-block")}
 
-      <h2 class="group-title">${t("home.market")}</h2>
+      ${shows("numbers") && html`<h2 class="group-title">${t("home.numbers")}</h2>
       <div class="stats">
         ${stat(t("command.stat.open"), formatNumber(leads.length), t("command.stat.open.sub", { n: new Set(leads.map((l) => l.supplier.id)).size }), "#/hunter")}
         ${stat(t("command.stat.best"), best ? formatAbout(best.perBox!, currency) : "–", best ? best.supplier.name : rates() ? t("command.stat.best.none") : t("price.norates"), "#/prices?only=open")}
@@ -226,7 +237,7 @@ export const command: View = {
         ${stat(t("command.stat.israel"), formatNumber(toIsrael), t("command.stat.israel.sub", { n: forwarded }), "#/suppliers?to=israel")}
         ${stat(t("msrp.official.title"), formatNumber(priced), t("command.stat.msrp.sub", { total: products.length }), "#/prices?tab=official")}
         ${openDeals.length > 0 && stat(t("command.stat.deals"), formatNumber(openDeals.length), t("command.stat.deals.sub", { n: allocated }), "#/crm")}
-      </div>
+      </div>`}
 
       ${section("road", t("command.road"), road(now), null, "road-block")}
 

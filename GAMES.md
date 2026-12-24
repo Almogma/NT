@@ -34,17 +34,25 @@ cd backend && NT_GAME=one-piece uv run python -m ntintel.dataset
 ## Add a game, such as Pokémon
 
 1. Copy the file names of `games/one-piece/data/` into `games/pokemon/data/`. Files without facts yet hold `[]`; `he.json` holds `{}`. `recognition.json` and `agent.json` need rules of their own.
-2. Add icons and a manifest in `games/pokemon/public/`. Use drawings of our own: publishers bar copying their pictures.
+2. Add icons and a manifest in `games/pokemon/public/`. Use drawings of our own: publishers bar copying their pictures. The logos of Naruto and One Piece are there because the owner chose them.
 3. In `games/games.json`, fill in the official sites, the product codes and the word that shops use in addresses, and change `status` to `ready`.
 4. Colours are in `frontend/src/style.css` under `[data-game="…"]`, and the drawings in `frontend/src/art.ts`.
 5. Run the dataset check and the tests. Add the game to the dataset step in `.github/workflows/site.yml`.
 
 Two things need code first. A publisher other than Bandai has its own regions and words: the texts say "Bandai" in many places. And `bandai_game`, which finds a game's stores in `suppliers.json`, knows only Bandai's games.
 
+## Blisters and other editions
+
+A blister is one booster pack in a hanging card package. It is a product of its own (`op-18-blister-fr`, kind `blister`, sold also as `blister_case`), because it shares the set's code with the booster box and must never be compared with one. The blisters found in Europe are of the French edition, so `fr` is a language of products. Filters offer an edition only where the game has it (`EDITIONS` in `frontend/src/data.ts`). A French booster box is still not followed, and a listing of one is refused and not read as English. The words that name a blister are in the game's `recognition.json`, and `frontend/src/samples/blister_cases.json` tests both readers.
+
 ## Monitoring
 
 `.github/workflows/monitor.yml` reads Naruto's pages and then One Piece's, in the same pass. One Piece's results go to the folder `one-piece/` of the `live-data` branch, which `live` in `games/games.json` names. A failure there does not hold back Naruto. Only Naruto's pass checks the stores' own websites, because stores are shared.
 
 To monitor another game: list its pages in `watch.json`, only from sites whose terms were reviewed, add a step like One Piece's to the workflow, and set `live`. Until then the site says that the game is not monitored. `monitor.paused` in the game's `agent.json` stops the readings.
+
+Shops are read slowly, because several games ask from one address: at most 20 shop pages of Naruto and 10 of another game in one pass (`SHOP_PAGES` in `backend/ntintel/cloud.py`).
+
+What a store says about its own rules, such as refunds when an allocation is cut, was collected for Naruto and holds for every game. What it says about one allocation does not pass on. A game's own `allocations.json` comes first.
 
 Web research of One Piece is off, because every run uses the owner's Claude plan. It needs the owner's yes, `NT_GAME=one-piece` and a run of its own.

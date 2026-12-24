@@ -23,7 +23,7 @@ export function flag(code: string | null): Html | null {
 }
 
 export const languageName = (code: Language | string): string =>
-  code === "en" || code === "ja" ? t(`lang.${code}`) : (new Intl.DisplayNames([locale()], { type: "language" }).of(code) ?? code);
+  code === "en" || code === "ja" || code === "fr" ? t(`lang.${code}`) : (new Intl.DisplayNames([locale()], { type: "language" }).of(code) ?? code);
 export const language = (code: Language | string): Html => html`<span class="lang lang-${code}">${languageName(code)}</span>`;
 
 export const kindName = (kind: string): string => term("kind", kind);
@@ -37,6 +37,7 @@ export function countOf(quantity: number, kind: string): string {
     booster_box: "count.booster_box",
     starter_deck: "count.starter_deck",
     double_pack: "count.double_pack",
+    blister: "count.blister",
   };
   return known[kind] ? tn(known[kind], quantity) : `${quantity} × ${kindName(kind)}`;
 }

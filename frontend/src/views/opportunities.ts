@@ -3,7 +3,7 @@ import { TIERS, type Opportunity, type Tier } from "../agent";
 import { landedUnit } from "../assumptions";
 import { trustLink } from "../cards";
 import { credibilityOf } from "../credibility";
-import { productById, supplierById } from "../data";
+import { EDITIONS, productById, supplierById } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import { fitsPrefs, priceOf } from "../hotprefs";
 import { html, type Html } from "../html";
@@ -120,7 +120,7 @@ export const opportunitiesView: View = {
         ${tab === "verified" && select(t("hot.class"), "tier", [any, ...VIEWS.verified.map((x): [string, string] => [x, t(`opp.tier.${x}`)])], params)}
         ${select(t("filter.show"), "show", [any, ...SHELVES.map((x): [string, string] => [x, t(`hot.shelf.${x}`)])], params)}
         ${select(t("filter.product"), "product", [any, ...codes.map((x): [string, string] => { const p = productById.get(x)!; return [x, `${p.code ?? p.name}, ${languageName(p.language)}`]; })], params)}
-        ${select(t("filter.language"), "language", [any, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
+        ${select(t("filter.language"), "language", [any, ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
         ${select(t("filter.country"), "country", [any, ...places.map((c): [string, string] => [c, countryName(c)])], params)}
         ${select(t("cred.title"), "trust", bandOptions(), params)}
         ${select(t("hot.reference"), "premium", [any, ...(["0", "25", "50", "100"] as const).map((n): [string, string] => [n, t(`msrp.filter.${n}`)])], params)}

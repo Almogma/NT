@@ -1,5 +1,5 @@
 /** What you ask of a hot opportunity, and the prices you are waiting for. */
-import { mainProduct, productById, products, suppliers, unitsOf, type Language } from "../data";
+import { EDITIONS, mainProduct, productById, products, suppliers, unitsOf, type Language } from "../data";
 import { html, type Html } from "../html";
 import { formatNumber, t, tn } from "../i18n";
 import { icon } from "../icons";
@@ -37,7 +37,7 @@ function fields(prefs: HotPrefs): Html {
     <h3>${t("hot.prefs.goods")}</h3>
     <div class="fields">${number("quantity")}${number("age")}</div>
     <div class="checks checks-one">${flip("sealed")}</div>
-    ${many("languages", [["en", t("lang.en")], ["ja", t("lang.ja")]])}
+    ${many("languages", EDITIONS.map((l): [string, string] => [l, languageName(l)]))}
     ${many("units", [...new Set(products.flatMap(unitsOf))].map((u): [string, string] => [u, kindName(u)]))}
   </form>`;
 }

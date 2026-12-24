@@ -1,6 +1,6 @@
 {
   "about": "Rules for reading what a listing sells. backend/ntintel/identity.py and frontend/src/identity.ts both read them. Patterns run on lower-case, NFKC text, and must mean the same in Python and JavaScript.",
-  "game": "one ?piece|onepiece|ワンピース|海賊王|航海王|원피스|וואן ?פיס",
+  "game": "one ?piece|onepiece|ワンピース|海賊王|航海王|원피스|וואן ?פיס|heroines edition|(?<![a-z0-9])p[re]b-?\\d\\d(?!\\d)",
   "own_code": "OP",
   "game_name": "st-31",
   "other_games": "carddass(?! ?one)|panini|kayou|卡游|unofficial|doujin|jumbo card|miracle battle",
@@ -29,7 +29,11 @@
     ],
     [
       "double_pack",
-      "double ?packs?|ダブルパック|חבילה כפולה"
+      "double ?packs?|ダブルパック|חבילה כפולה|bi ?packs?(?![a-z])"
+    ],
+    [
+      "blister",
+      "blisters?(?![a-z])|sleeved boosters?(?![a-z])|ブリスター|בליסטר"
     ],
     [
       "starter_deck",
@@ -192,20 +196,21 @@
   ],
   "language": {
     "en": "english|(?<![a-z])eng(?![a-z])|ingl[eé]s(e)?|anglais|englisch|engelsk|英文版|英語版|英版|אנגלית|[\\[(]en[\\])]|(?<![a-z])en$|(?<![a-z])en (?=bandai)",
-    "ja": "japan(ese)?(?![a-z])|japon(ais|[eé]s)|giapponese|japanisch|(?<![a-z])(jap|jpn|jp)(?![a-z])|日版|日文|日本語|日本版|יפנית"
+    "ja": "japan(ese)?(?![a-z])|japon(ais|[eé]s)|giapponese|japanisch|(?<![a-z])(jap|jpn|jp)(?![a-z])|日版|日文|日本語|日本版|יפנית",
+    "fr": "fran[cç]aise?(?![a-z])|french|französisch|צרפתית|[\\[(](fr|vf)[\\])]|(?<![a-z])(fr|vf)$|domination de dieu|guerriers les plus puissants|bataille d[ée]cisive|aventure sur l.[iî]le|sept de la mer|successeurs|h[ée]ritage du ma[iî]tre|poings vifs|sang royal|nouveaux empereurs"
   },
   "other_editions": "simplified chinese|chinese (version|edition)|简体|簡體|korean (version|edition)|한글판",
   "kana": "[\\u3041-\\u309f\\u30a1-\\u30fa]",
   "levels": {
-    "case": "(?<!card )(?<!deck )(?<!acrylic )(?<!storage )(?<!per )(?<![a-z])cases?(?![a-z])|(?<!per )cart[oó]n(s|e|i|es)?(?![a-z])|kart[oö]ng?s?(?![a-z])|カートン|原箱|一箱|קרטון|קייס",
+    "case": "(?<![a-z])case(?=box|blister)|(?<!card )(?<!deck )(?<!acrylic )(?<!storage )(?<!per )(?<![a-z])cases?(?![a-z])|(?<!per )cart[oó]n(s|e|i|es)?(?![a-z])|kart[oö]ng?s?(?![a-z])|カートン|原箱|一箱|קרטון|קייס",
     "box": "(?<![a-z])box(es)?(?![a-z])|displays?(?![a-z])|bo[iî]tes?(?![a-z])|(?<![a-z])cajas?(?![a-z])|ボックス|原盒|一盒|擴充盒|קופס|מארז",
     "single": "(?<!double )(?<![a-z])packs?(?![a-z])|(?<![a-z])sobres?(?![a-z])|bust(a|e|ina|ine)(?![a-z])|パック|補充包|一包|חבילת|(?<![a-z])decks?(?![a-z])|(?<![a-z])mazos?(?![a-z])|デッキ|卡組|牌組|חפיסת"
   },
   "mixed_levels": "(pack|box|case|carton|display)s?\\s?[/|,]\\s?(pack|box|case|carton|display)|(原|一)盒\\s?[/|,、]\\s?(原|一)箱",
   "counts": {
-    "booster_pack": "(?<!max )(?<!maximum )(?<!massimo )(?<!m[aá]x\\. )(?<!limit )(?<!up to )(?<![\\d.,/-])([1-9]\\d{0,2})\\s?[x×]?\\s?(?:booster )?(?:packs?|sobres?|bust(?:e|ine)|boosters|パック|包)(?![a-z])",
-    "booster_box": "(?<!max )(?<!maximum )(?<!massimo )(?<!m[aá]x\\. )(?<!limit )(?<!up to )(?<![\\d.,/-])([1-9]\\d{0,2})\\s?[x×]?\\s?(?:booster )?(?:box(?:es)?|displays?|盒)(?![a-z])",
-    "starter_deck": "(?<!max )(?<!maximum )(?<!massimo )(?<!m[aá]x\\. )(?<!limit )(?<!up to )(?<![\\d.,/-])([1-9]\\d?)\\s?[x×]?\\s?(?:starter |beginners? )?(?:decks?|mazos?|デッキ)(?![a-z])",
+    "booster_pack": "(?<!max )(?<!maximum )(?<!massimo )(?<!m[aá]x\\. )(?<!limit )(?<!up to )(?<![\\da-wyz.,/-])([1-9]\\d{0,2})\\s?[x×]?\\s?(?:booster )?(?:packs?|sobres?|bust(?:e|ine)|boosters|blisters?|パック|包)(?![a-z])",
+    "booster_box": "(?<!max )(?<!maximum )(?<!massimo )(?<!m[aá]x\\. )(?<!limit )(?<!up to )(?<![\\da-wyz.,/-])([1-9]\\d{0,2})\\s?[x×]?\\s?(?:booster )?(?:box(?:es)?|displays?|盒)(?![a-z])",
+    "starter_deck": "(?<!max )(?<!maximum )(?<!massimo )(?<!m[aá]x\\. )(?<!limit )(?<!up to )(?<![\\da-wyz.,/-])([1-9]\\d?)\\s?[x×]?\\s?(?:starter |beginners? )?(?:decks?|mazos?|デッキ)(?![a-z])",
     "in_display": "display (?:of )?\\(?([1-9]\\d?)\\)?(?![\\d-])|([1-9]\\d?)[x×] one piece|\\(([1-9]\\d?) ?(?:ct)?\\)$"
   },
   "price_kinds": {

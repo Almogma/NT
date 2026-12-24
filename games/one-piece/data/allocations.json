@@ -1,1 +1,142 @@
-[]
+[
+  {
+    "supplier": "aquitaz",
+    "products": null,
+    "basis": {
+      "value": "depends_on_distributor",
+      "source": {
+        "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+        "checked_at": "2026-12-24T10:27:00Z",
+        "kind": "retailer_page",
+        "text": "The shop may adjust quantities or cancel orders if the maker or its distributors cannot deliver enough.",
+        "text_he": "החנות רשאית לשנות כמויות או לבטל הזמנות אם היצרן או המפיצים שלה לא יספקו מספיק.",
+        "quote": "reserve the right to adjust ordered quantities or cancel orders"
+      }
+    },
+    "guaranteed": null,
+    "reducible": {
+      "value": "yes",
+      "source": {
+        "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+        "checked_at": "2026-12-24T10:27:00Z",
+        "kind": "retailer_page",
+        "text": "The shop may adjust quantities or cancel orders if the maker or its distributors cannot deliver enough.",
+        "text_he": "החנות רשאית לשנות כמויות או לבטל הזמנות אם היצרן או המפיצים שלה לא יספקו מספיק.",
+        "quote": "reserve the right to adjust ordered quantities or cancel orders"
+      }
+    },
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+  },
+  {
+    "supplier": "brickznmore",
+    "products": null,
+    "basis": {
+      "value": "unconfirmed",
+      "source": {
+        "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op20-24-packs-en-vorbestellung",
+        "checked_at": "2026-12-24T10:27:00Z",
+        "kind": "retailer_page",
+        "text": "The shop has no binding allocation yet, and takes pre-orders only subject to its supplier's delivery.",
+        "text_he": "לחנות עדיין אין הקצאה מחייבת, וההזמנות המוקדמות מותנות באספקה מהספק שלה.",
+        "quote": "noch keine verbindliche Zuteilungsmenge"
+      }
+    },
+    "guaranteed": {
+      "value": "no",
+      "source": {
+        "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op20-24-packs-en-vorbestellung",
+        "checked_at": "2026-12-24T10:27:00Z",
+        "kind": "retailer_page",
+        "text": "The shop has no binding allocation yet, and takes pre-orders only subject to its supplier's delivery.",
+        "text_he": "לחנות עדיין אין הקצאה מחייבת, וההזמנות המוקדמות מותנות באספקה מהספק שלה.",
+        "quote": "noch keine verbindliche Zuteilungsmenge"
+      }
+    },
+    "reducible": {
+      "value": "yes",
+      "source": {
+        "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op20-24-packs-en-vorbestellung",
+        "checked_at": "2026-12-24T10:27:00Z",
+        "kind": "retailer_page",
+        "text": "If its allocation is too small, the shop may cancel pre-orders in whole or in part, and refunds what was paid.",
+        "text_he": "אם ההקצאה לא תספיק, החנות רשאית לבטל הזמנות מוקדמות, כולן או חלקן, ומחזירה את מה ששולם.",
+        "quote": "einzelne Vorbestellungen ganz oder teilweise zu stornieren"
+      }
+    },
+    "refund_if_cut": {
+      "value": "full",
+      "source": {
+        "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op20-24-packs-en-vorbestellung",
+        "checked_at": "2026-12-24T10:27:00Z",
+        "kind": "retailer_page",
+        "text": "If its allocation is too small, the shop may cancel pre-orders in whole or in part, and refunds what was paid.",
+        "text_he": "אם ההקצאה לא תספיק, החנות רשאית לבטל הזמנות מוקדמות, כולן או חלקן, ומחזירה את מה ששולם.",
+        "quote": "einzelne Vorbestellungen ganz oder teilweise zu stornieren"
+      }
+    },
+    "cancellation": null,
+    "deposit": null
+  },
+  {
+    "supplier": "oupi",
+    "products": null,
+    "basis": {
+      "value": "unconfirmed",
+      "source": {
+        "url": "https://oupi.eu/en/booster-box-one-piece/8500-op-21-sealed-booster-box-english-one-piece-card-game.html",
+        "checked_at": "2026-12-24T10:27:00Z",
+        "kind": "retailer_page",
+        "text": "The distributor has not set allocations yet, so the shop may change how many each customer receives.",
+        "text_he": "המפיץ עוד לא קבע הקצאות, ולכן החנות רשאית לשנות את הכמות שכל לקוח יקבל.",
+        "quote": "allocation quantities have not yet been set by the One Piece distributor"
+      }
+    },
+    "guaranteed": null,
+    "reducible": {
+      "value": "yes",
+      "source": {
+        "url": "https://oupi.eu/en/booster-box-one-piece/8500-op-21-sealed-booster-box-english-one-piece-card-game.html",
+        "checked_at": "2026-12-24T10:27:00Z",
+        "kind": "retailer_page",
+        "text": "The distributor has not set allocations yet, so the shop may change how many each customer receives.",
+        "text_he": "המפיץ עוד לא קבע הקצאות, ולכן החנות רשאית לשנות את הכמות שכל לקוח יקבל.",
+        "quote": "allocation quantities have not yet been set by the One Piece distributor"
+      }
+    },
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+  },
+  {
+    "supplier": "the-one-piece-vault",
+    "products": null,
+    "basis": {
+      "value": "depends_on_distributor",
+      "source": {
+        "url": "https://www.theonepiecevault.com/products/op-20-booster-box-display-english-pre-order",
+        "checked_at": "2026-12-24T10:27:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are filled in the order they were placed, from the final allocation. If it is cut and the order cannot be filled, the buyer gets a full refund.",
+        "text_he": "ההזמנות המוקדמות מסופקות לפי סדר ההזמנה, מתוך ההקצאה הסופית. אם היא מקוצצת ואי אפשר לספק, הקונה מקבל החזר מלא.",
+        "quote": "If our allocation is reduced and we are unable to fulfil your order, you will be notified and issued a full refund."
+      }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": {
+      "value": "full",
+      "source": {
+        "url": "https://www.theonepiecevault.com/products/op-20-booster-box-display-english-pre-order",
+        "checked_at": "2026-12-24T10:27:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are filled in the order they were placed, from the final allocation. If it is cut and the order cannot be filled, the buyer gets a full refund.",
+        "text_he": "ההזמנות המוקדמות מסופקות לפי סדר ההזמנה, מתוך ההקצאה הסופית. אם היא מקוצצת ואי אפשר לספק, הקונה מקבל החזר מלא.",
+        "quote": "If our allocation is reduced and we are unable to fulfil your order, you will be notified and issued a full refund."
+      }
+    },
+    "cancellation": null,
+    "deposit": null
+  }
+]

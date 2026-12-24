@@ -14,10 +14,10 @@ import { blankScenario, fill, forwarderOf, reroute } from "./scenario";
 import { editSet, editShop, filterField, shopActions } from "./shops";
 import { joinCollection, joinNote, readCollections } from "./shelf";
 import { toXlsx, type Cell } from "./sheets";
-import { app, base, forTheSite, fromSite, he, instalments, loaded, notes, orders, plan, productName, quotes, rates, rows, scenarios, scores, shelf, short, stageName, targets, unitName } from "./state";
+import { app, base, forTheSite, fromSite, gameOf, he, instalments, loaded, notes, orders, plan, productName, quotes, rates, rows, scenarios, scores, shelf, short, stageName, targets, unitName } from "./state";
 import { w } from "./text";
 import { history, PAGES, ui, VIEWS, waiting, current, type Page } from "./views";
-import { checkBackup, isLocked, joinSettings, KEEP_VERSIONS, KEPT, lock, readSiteFile, siteFile, unlock, Vault, type Backup, type Data, type Db } from "./vault";
+import { checkBackup, dealsIn, isLocked, joinSettings, KEEP_VERSIONS, KEPT, lock, readSiteFile, siteFile, unlock, Vault, type Backup, type Data, type Db } from "./vault";
 
 type Tab = Page | "accounts";
 interface Claude {
@@ -126,9 +126,9 @@ async function takeSite(file: File): Promise<void> {
   } catch {
     return notice(w("d.bad"));
   }
-  const { deals, collections, notes: written, ...rest } = site.data;
+  const { deals, rest: { collections, notes: written, ...rest } } = dealsIn(site.data);
   let n = 0;
-  for (const deal of Array.isArray(deals) ? (deals as Deal[]) : []) {
+  for (const deal of deals as unknown as Deal[]) {
     if (typeof deal?.id !== "string" || !/^[\w.-]{1,150}$/.test(deal.id)) continue;
     const now = base("orders", deal.id);
     // The later edit wins. What it replaces stays in the history.
@@ -141,7 +141,7 @@ async function takeSite(file: File): Promise<void> {
   const joined = joinSettings(old ? { data: fromSite(), exported_at: old.exported_at ?? "" } : null, { data: rest, exported_at: site.exported_at });
   let [k, c, m] = [0, 0, 0];
   for (const [key, value] of Object.entries(joined.data)) {
-    if (!/^[\w-]{1,60}$/.test(key) || JSON.stringify(value).length > 100_000) continue;
+    if (!/^[\w-]{1,40}(?:\.[\w-]{1,60})?$/.test(key) || JSON.stringify(value).length > 100_000) continue;
     const id = `site.${key}`;
     const now = base("settings", id);
     if (JSON.stringify(now?.value) === JSON.stringify(value)) continue;
@@ -250,7 +250,7 @@ const actions: Record<string, (value: string, button: HTMLElement) => unknown> =
     await send(`tcg-ma-private-${today()}.json`, password ? await lock(text, password) : text);
   }),
   ...shopActions(() => draw()),
-  sitefile: () => send(`tcg-ma-backup-${today()}.json`, siteFile(forTheSite(), orders())),
+  sitefile: () => send(`tcg-ma-backup-${today()}.json`, siteFile(forTheSite(), orders(), gameOf)),
   wipe: () => ($<HTMLInputElement>("k-wipe").value.trim() !== w("d.wipe.key") ? notice(w("d.wipe.word")) : guard(async () => (await app.vault!.wipe(), notice(w("d.wiped"))))),
 };
 for (const area of [root, $("desk-nav")])

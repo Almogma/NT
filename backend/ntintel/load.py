@@ -16,8 +16,15 @@ UNIT_LABELS = {
     "starter_case": "case",
     "display": "display",
     "double_case": "case",
+    "blister_case": "case",
 }
-KIND_IN_DB = {"display": "other", "starter_case": "other", "double_case": "other"}
+KIND_IN_DB = {
+    "display": "other",
+    "starter_case": "other",
+    "double_case": "other",
+    "blister": "other",
+    "blister_case": "other",
+}
 
 
 class Loader:
@@ -61,7 +68,7 @@ class Loader:
             {
                 "code": product.code,
                 "language": product.language,
-                "kind": product.kind,
+                "kind": KIND_IN_DB.get(product.kind, product.kind),
                 "name": product.name,
             },
             {

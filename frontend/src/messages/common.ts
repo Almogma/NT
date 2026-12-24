@@ -6,6 +6,10 @@ export const common = {
     "This is an unofficial fan site. It is not run by Bandai or connected to it. The logo and the poster belong to their rights holders. Product pictures are our own illustrations. What you save stays in this browser.",
     "זה אתר מעריצים לא רשמי. בנדאי לא מפעילה אותו ואין לו קשר אליה. הלוגו והפוסטר שייכים לבעלי הזכויות. תמונות המוצרים הן איורים שלנו. מה ששמרת נשאר בדפדפן הזה.",
   ],
+  "app.footer.logo": [
+    "This is an unofficial fan site. It is not run by Bandai or connected to it. The logo belongs to its rights holders. Product pictures are our own illustrations. What you save stays in this browser.",
+    "זה אתר מעריצים לא רשמי. בנדאי לא מפעילה אותו ואין לו קשר אליה. הלוגו שייך לבעלי הזכויות. תמונות המוצרים הן איורים שלנו. מה ששמרת נשאר בדפדפן הזה.",
+  ],
   "app.footer.drawn": [
     "This is an unofficial fan site. It is not run by Bandai or connected to it. All pictures are our own illustrations. What you save stays in this browser.",
     "זה אתר מעריצים לא רשמי. בנדאי לא מפעילה אותו ואין לו קשר אליה. כל התמונות הן איורים שלנו. מה ששמרת נשאר בדפדפן הזה.",
@@ -119,6 +123,7 @@ export const common = {
 
   "lang.en": ["English", "אנגלית"],
   "lang.ja": ["Japanese", "יפנית"],
+  "lang.fr": ["French", "צרפתית"],
   "edition.en": ["English edition", "מהדורה אנגלית"],
   "edition.ja": ["Japanese edition", "מהדורה יפנית"],
 
@@ -134,6 +139,8 @@ export const common = {
   "kind.starter_display": ["Starter deck display", "דיספליי חפיסות התחלה"],
   "kind.starter_set": ["Starter set", "ערכת התחלה"],
   "kind.double_pack": ["Double pack", "חבילה כפולה"],
+  "kind.blister": ["Blister", "בליסטר"],
+  "kind.blister_case": ["Case of blisters", "קייס בליסטרים"],
   "kind.display": ["Display", "דיספליי"],
   "kind.premium": ["Premium collection", "אוסף פרימיום"],
   "kind.accessory": ["Accessory", "אביזר"],
@@ -156,6 +163,10 @@ export const common = {
   "count.double_pack.one": ["{n} double pack", "חבילה כפולה אחת"],
   "count.double_pack.two": ["{n} double packs", "שתי חבילות כפולות"],
   "count.double_pack.other": ["{n} double packs", "{n} חבילות כפולות"],
+
+  "count.blister.one": ["{n} blister", "בליסטר אחד"],
+  "count.blister.two": ["{n} blisters", "שני בליסטרים"],
+  "count.blister.other": ["{n} blisters", "{n} בליסטרים"],
 
   "state.announced": ["Not open yet", "עוד לא נפתח"],
   "state.interest_list": ["Waiting list", "רשימת המתנה"],

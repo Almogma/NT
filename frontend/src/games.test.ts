@@ -1,6 +1,9 @@
 import { expect, test } from "vitest";
 import { forGame, mainProduct, nextSet, offers, productById, products, suppliers, type Claim, type Listing, type Product, type Supplier } from "./data";
 import { game, gameHref, games } from "./game";
+import { identify, type Rules } from "./identity";
+import rules from "../../games/one-piece/data/recognition.json";
+import blisters from "./samples/blister_cases.json";
 import { storeKey } from "./store";
 
 /** Runs for Naruto and again for One Piece. See the test script in package.json. */
@@ -38,4 +41,8 @@ test("a store seen from another game keeps nothing that is about Naruto alone", 
   const named = forGame(store, "one_piece", { supplier: store.id, distributor: true, languages: ["en"], claims: [claim("Named by Bandai")] } as Listing, []);
   expect(named).toMatchObject({ naruto_listed: true, naruto_languages: ["en"], status: "verified_supplier" });
   expect(named.claims.map((c) => c.text)).toEqual(["Named by Bandai", "Ships abroad"]);
+});
+
+test.each(blisters.cases)("a blister is never taken for something else: $title", ({ title, product, unit, comparable }) => {
+  expect(identify({ title }, blisters.products as unknown as Product[], rules as unknown as Rules)).toMatchObject({ product, unit, comparable });
 });

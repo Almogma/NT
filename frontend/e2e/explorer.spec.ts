@@ -50,6 +50,7 @@ test("every number on the dashboard shows exactly that many stores", async ({ pa
 });
 
 test("the home screen and the stores page count the stores that ship to Israel alike", async ({ page }) => {
+  await remember(page, { homeAdded: ["numbers"] });
   await page.goto("./#/command");
   const stat = page.locator('#main a[href="#/suppliers?to=israel"]').first();
   const n = (await stat.locator("strong").textContent())!;

@@ -6331,5 +6331,734 @@
     "checked_at": "2026-12-24T07:51:30Z"
    }
   ]
+ },
+ {
+  "supplier": "playshop",
+  "checked_at": "2026-12-24T11:29:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://fr.trustpilot.com/review/playshop.fr",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 6,
+    "recent_count": 6,
+    "one_star_percent": 0,
+    "invited": false,
+    "as_of": "2026-10-25T14:56:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping and good packing.",
+      "text_he": "משלוח מהיר ואריזה טובה.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Quick answers and a friendly team.",
+      "text_he": "מענה מהיר וצוות אדיב.",
+      "latest": "2026-10"
+     }
+    ],
+    "checked_at": "2026-12-24T11:29:00Z",
+    "caution": {
+     "en": "Only six reviews, all from the site's first months.",
+     "he": "רק שש ביקורות, כולן מהחודשים הראשונים של האתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/78107429656",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this number as active, for PlayShop at 47 rue Vivienne, Paris, an address of a business mail service.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, על שם PlayShop ב-47 rue Vivienne, פריז, כתובת של שירות דואר לעסקים.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://playshop.fr/policies/legal-notice",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice names PlayShop, a company with a share capital of 500 euros, Paris register 107 429 656.",
+    "text_he": "העמוד המשפטי מציין את PlayShop, חברה עם הון של 500 אירו, מרשם פריז 107 429 656.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.nic.fr/domain/playshop.fr",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "third_party_report",
+    "text": "The address playshop.fr was registered on 2026-05-04.",
+    "text_he": "הכתובת playshop.fr נרשמה בתאריך 2026-05-04.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-05-04"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.nic.fr/domain/playshop.fr",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "third_party_report",
+    "text": "The address was registered in May 2026, and only six reviews were found.",
+    "text_he": "הכתובת נרשמה במאי 2026, ונמצאו רק שש ביקורות.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "figurines-goodies",
+  "checked_at": "2026-12-24T11:29:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://fr.trustpilot.com/review/figurines-goodies.com",
+    "rating": 3.4,
+    "scale": 5,
+    "count": 17,
+    "recent_count": 5,
+    "one_star_percent": 12,
+    "invited": false,
+    "as_of": "2026-10-25T08:12:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery and good packing.",
+      "text_he": "משלוח מהיר ואריזה טובה.",
+      "latest": "2026-02"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Card prices above the market.",
+      "text_he": "מחירי קלפים גבוהים מהשוק.",
+      "latest": "2026-01"
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says all the boosters in an order arrived already opened, and that a refund was refused.",
+      "text_he": "קונה אחד כותב שכל החבילות בהזמנה הגיעו פתוחות, ושסירבו להחזיר כסף.",
+      "latest": "2025-04",
+      "cards": true
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer had trouble returning damaged sets.",
+      "text_he": "קונה אחד התקשה להחזיר ערכות פגומות.",
+      "latest": "2026-03"
+     }
+    ],
+    "checked_at": "2026-12-24T11:29:00Z",
+    "caution": {
+     "en": "A small number of reviews, some about figures and not cards.",
+     "he": "מספר קטן של ביקורות, וחלקן על דמויות ולא על קלפים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/00517839346",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this number as active, for EURL Figurines Goodies in Brignais, near Lyon.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, על שם EURL Figurines Goodies ב-Brignais, ליד ליון.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rubypayeur.com/societe/figurines-goodies-517839346",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "third_party_report",
+    "text": "A French company information service lists it as active, registered since November 2009, with no insolvency proceedings.",
+    "text_he": "שירות מידע צרפתי על חברות מציג אותה כפעילה, רשומה מאז נובמבר 2009, בלי הליכי חדלות פירעון.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/figurines-goodies.com",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "third_party_report",
+    "text": "The address figurines-goodies.com was registered on 2017-12-27.",
+    "text_he": "הכתובת figurines-goodies.com נרשמה בתאריך 2017-12-27.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2017-12-27"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "fantasy-sphere",
+  "checked_at": "2026-12-24T11:29:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/13901518647",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this number as active, for SARL RTFC in Ramonville-Saint-Agne, the company its terms name.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, על שם SARL RTFC ב-Ramonville-Saint-Agne, החברה שמופיעה בתנאים שלה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rubypayeur.com/societe/rtfc-901518647",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "third_party_report",
+    "text": "A French company information service lists RTFC as active, registered since July 2021, with no insolvency proceedings.",
+    "text_he": "שירות מידע צרפתי על חברות מציג את RTFC כפעילה, רשומה מאז יולי 2021, בלי הליכי חדלות פירעון.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://jeutoulouse.fr/lieu/fantasy-sphere/",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "third_party_report",
+    "text": "A guide to games in Toulouse lists its shop at 14 place Marnac, Ramonville-Saint-Agne.",
+    "text_he": "מדריך משחקים של טולוז מציג את החנות שלה ב-14 place Marnac, Ramonville-Saint-Agne.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/net/v1/domain/fantasysphere.net",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "third_party_report",
+    "text": "The address fantasysphere.net was registered on 2016-01-13.",
+    "text_he": "הכתובת fantasysphere.net נרשמה בתאריך 2016-01-13.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2016-01-13"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T11:29:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "ilan-tcg-belgium",
+  "checked_at": "2026-12-24T11:29:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://fr-be.trustpilot.com/review/ilantcgbelgium.com",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 115,
+    "recent_count": 73,
+    "one_star_percent": 0,
+    "invited": true,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast and well protected delivery.",
+      "text_he": "משלוח מהיר ומוגן היטב.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good communication, and repeat buyers are satisfied.",
+      "text_he": "תקשורת טובה, וקונים חוזרים מרוצים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A display opened on the way was made good with other products of the same value.",
+      "text_he": "קופסה שנפתחה בדרך פוצתה במוצרים אחרים באותו ערך.",
+      "latest": "2026-10",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-24T11:29:00Z",
+    "as_of": "2026-12-24T11:29:00Z",
+    "caution": {
+     "en": "The store invites its customers to write, and every review gives five stars.",
+     "he": "החנות מזמינה לקוחות לכתוב, וכל הביקורות נותנות חמישה כוכבים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/BE/vat/0792206423",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this number as active, for a sole trader in Liège.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, על שם עוסק יחיד בליאז'.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/ilantcgbelgium.com",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "third_party_report",
+    "text": "The address ilantcgbelgium.com was registered on 2024-11-20.",
+    "text_he": "הכתובת ilantcgbelgium.com נרשמה בתאריך 2024-11-20.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-11-20"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "smartoys",
+  "checked_at": "2026-12-24T11:31:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://fr.trustpilot.com/review/www.smartoys.be",
+    "rating": 1.9,
+    "scale": 5,
+    "count": 21,
+    "recent_count": 1,
+    "one_star_percent": 76,
+    "invited": false,
+    "as_of": "2026-10-05T05:55:00Z",
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Paid pre-orders came late or not at all, and messages went unanswered.",
+      "text_he": "הזמנות מוקדמות ששולמו איחרו או לא הגיעו, והודעות נשארו בלי מענה.",
+      "latest": "2026-03"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Paid orders were cancelled as out of stock or wrongly priced.",
+      "text_he": "הזמנות ששולמו בוטלו כי אזל המלאי או בגלל טעות במחיר.",
+      "latest": "2025-04"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Refunds were partial, refused or slow.",
+      "text_he": "החזרים היו חלקיים, איטיים או סורבו.",
+      "latest": "2025-01"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Good staff and selection in two of the shops.",
+      "text_he": "צוות ומבחר טובים בשתי חנויות.",
+      "latest": "2023-10"
+     }
+    ],
+    "checked_at": "2026-12-24T11:29:00Z",
+    "caution": {
+     "en": "Few reviews over several years, mostly about video games. Unhappy buyers write more often.",
+     "he": "מעט ביקורות על פני כמה שנים, בעיקר על משחקי וידאו. קונים לא מרוצים כותבים יותר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/BE/vat/0473095229",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this number as active, for SA Smartoys, Chaussée d'Ixelles 120, Ixelles.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, על שם SA Smartoys, Chaussée d'Ixelles 120, Ixelles.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.jeuxvideo.com/forums/1-1000020-330745-1-0-1-0-question-sur-le-site-smartoys-be.htm",
+    "checked_at": "2026-12-24T11:31:00Z",
+    "kind": "third_party_report",
+    "text": "Gamers discussed the store's site in a forum on 2012-12-12, with mixed opinions.",
+    "text_he": "גיימרים דנו באתר של החנות בפורום בתאריך 2012-12-12, עם דעות חלוקות.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2012-12-12"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://fr.trustpilot.com/review/www.smartoys.be",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "third_party_report",
+    "text": "Reviews from 2024 to 2026 describe paid pre-orders that came late, did not come or were cancelled.",
+    "text_he": "ביקורות מ-2024 עד 2026 מתארות הזמנות מוקדמות ששולמו ואיחרו, לא הגיעו או בוטלו.",
+    "rule": "preorders_cancelled",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "fnac",
+  "checked_at": "2026-12-24T11:29:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://fr.trustpilot.com/review/www.fnac.com",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 30362,
+    "recent_count": 6932,
+    "one_star_percent": 29,
+    "invited": true,
+    "as_of": "2026-10-25T17:13:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Parcels arrived quickly.",
+      "text_he": "חבילות הגיעו מהר.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A duplicate order was refunded easily.",
+      "text_he": "הזמנה כפולה הוחזרה בקלות.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A pre-ordered film arrived after a restock.",
+      "text_he": "סרט בהזמנה מוקדמת הגיע אחרי חידוש המלאי.",
+      "latest": "2026-10"
+     }
+    ],
+    "checked_at": "2026-12-24T11:29:00Z",
+    "caution": {
+     "en": "The store invites its customers to write, and 29% of the reviews still give one star. They cover the whole chain. Goods on its site can also come from other sellers.",
+     "he": "החנות מזמינה לקוחות לכתוב, ועדיין 29% מהביקורות נותנות כוכב אחד. הן על כל הרשת. באתר נמכרים גם מוצרים של מוכרים אחרים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/63775661390",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this number as active, for SA Fnac Darty Participations et Services, Ivry-sur-Seine.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, על שם SA Fnac Darty Participations et Services, Ivry-sur-Seine.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/fnac.com",
+    "checked_at": "2026-12-24T11:29:00Z",
+    "kind": "third_party_report",
+    "text": "The address fnac.com was registered on 1997-10-29.",
+    "text_he": "הכתובת fnac.com נרשמה בתאריך 1997-10-29.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1997-10-29"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "deckoutden",
+  "checked_at": "2026-12-24T11:31:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://asia.pokemon-card.com/my/event-search/2189/",
+    "checked_at": "2026-12-24T11:31:00Z",
+    "kind": "official_statement",
+    "text": "Pokémon's official site for Malaysia lists it as the venue of a league tournament on 2024-10-25, at its Kajang address.",
+    "text_he": "האתר הרשמי של פוקימון למלזיה מציג אותה כמקום של טורניר ליגה בתאריך 2024-10-25, בכתובת שלה ב-Kajang.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-10-25"
+   },
+   {
+    "url": "https://asia.pokemon-card.com/my/archives/6969/",
+    "checked_at": "2026-12-24T11:31:00Z",
+    "kind": "official_statement",
+    "text": "Pokémon's official site lists it among the card shops of a 2025 campaign, at 15-1, Jalan Reko Sentral 9, Kajang.",
+    "text_he": "האתר הרשמי של פוקימון מציג אותה ברשימת חנויות הקלפים של מבצע מ-2025, ב-15-1, Jalan Reko Sentral 9, Kajang.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://tcg.ravensburgerplay.com/stores/f66eb76e-9087-439c-b675-caf50d460015",
+    "checked_at": "2026-12-24T11:31:00Z",
+    "kind": "third_party_report",
+    "text": "The play network of the Lorcana card game lists it at the same address, with the same email.",
+    "text_he": "רשת המשחק של Lorcana מציגה אותה באותה כתובת ועם אותו מייל.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://digimon.digilab.cards/tournament/2989",
+    "checked_at": "2026-12-24T11:31:00Z",
+    "kind": "third_party_report",
+    "text": "A Digimon results site records a tournament of 16 players at the shop on 2026-04-17.",
+    "text_he": "אתר תוצאות של Digimon מתעד טורניר של 16 שחקנים בחנות בתאריך 2026-04-17.",
+    "topic": "community",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "zatu-games",
+  "checked_at": "2026-12-24T10:28:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.board-game.co.uk",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 9961,
+    "recent_count": 987,
+    "one_star_percent": 8,
+    "invited": false,
+    "replies_percent": 50,
+    "as_of": "2026-12-24T10:28:00Z",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "themes": [
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Competitive prices and a wide range.",
+      "text_he": "מחירים תחרותיים ומגוון רחב."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Items arrive well packed.",
+      "text_he": "הפריטים מגיעים ארוזים היטב."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Late orders and parcels lost by the courier.",
+      "text_he": "הזמנות שמאחרות וחבילות שאבדו אצל חברת השליחויות.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some refunds took a long time.",
+      "text_he": "חלק מההחזרים התעכבו זמן רב."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some pre-orders arrived late.",
+      "text_he": "חלק מההזמנות המוקדמות הגיעו באיחור."
+     }
+    ],
+    "caution": {
+     "en": "The profile is under another address of the store, board-game.co.uk, and gives the same contact email. The profile of zatu.com itself has only two reviews.",
+     "he": "הפרופיל רשום על כתובת אחרת של החנות, board-game.co.uk, עם אותה כתובת מייל. בפרופיל של zatu.com עצמו יש רק שתי ביקורות."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.reviews.co.uk/company-reviews/store/zatu-games/j23",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 46881,
+    "as_of": "2026-03-30T00:00:00Z",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery.",
+      "text_he": "משלוח מהיר.",
+      "latest": "2026-03"
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some items arrived damaged, also abroad.",
+      "text_he": "חלק מהפריטים הגיעו פגומים, גם בחו״ל."
+     },
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Customs held up an order abroad.",
+      "text_he": "הזמנה לחו״ל התעכבה במכס."
+     }
+    ],
+    "caution": {
+     "en": "A stored copy without a date. Its newest review is from 30 March 2026.",
+     "he": "עותק שמור בלי תאריך. הביקורת האחרונה בו היא מ-30 במרץ 2026."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/10006286",
+    "checked_at": "2026-10-27T13:35:00Z",
+    "kind": "official_statement",
+    "text": "UK Companies House lists ZATU LIMITED, 10006286, as active since 15 February 2016, at the address in the store's terms.",
+    "text_he": "מרשם החברות הבריטי מציג את ZATU LIMITED, ‏10006286, כחברה פעילה מאז 15 בפברואר 2016, בכתובת שבתנאי החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://zatu.com/policies/terms-of-service",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "kind": "supplier_document",
+    "text": "The terms name the company, its number and its address.",
+    "text_he": "בתנאים מופיעים שם החברה, מספרה וכתובתה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/zatu.com",
+    "checked_at": "2026-12-21T21:07:00Z",
+    "kind": "third_party_report",
+    "text": "The address zatu.com was registered on 2001-11-28. The store may have taken it over later.",
+    "text_he": "הכתובת zatu.com נרשמה בתאריך 2001-11-28. ייתכן שהחנות קיבלה אותה מאוחר יותר.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2001-11-28"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "wafuu-japan",
+  "checked_at": "2026-12-24T10:28:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/www.wafuu.com",
+    "rating": 2.4,
+    "scale": 5,
+    "count": 123,
+    "recent_count": 66,
+    "one_star_percent": 53,
+    "replies_percent": 68,
+    "as_of": "2026-12-24T10:28:00Z",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several buyers praise fast delivery.",
+      "text_he": "כמה קונים משבחים משלוח מהיר.",
+      "latest": "2026-01"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "About twelve recent reviews report parcels that did not arrive or were held.",
+      "text_he": "כתריסר ביקורות מהחודשים האחרונים מדווחות על חבילות שלא הגיעו או נעצרו.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "About five say a refund was refused or took months.",
+      "text_he": "כחמישה כותבים שההחזר סורב או התעכב חודשים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Import charges came as a surprise.",
+      "text_he": "חיובי הייבוא הגיעו בהפתעה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Slow or generic answers.",
+      "text_he": "תשובות איטיות או כלליות.",
+      "latest": "2026-12"
+     }
+    ],
+    "caution": {
+     "en": "No review that we read is about trading cards.",
+     "he": "אף ביקורת שקראנו לא עוסקת בקלפים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://wafuu.com/policies/legal-notice",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice names Qrestia Inc., with an address and phone number in Tokyo. We did not check a register.",
+    "text_he": "בהודעה המשפטית מופיעה Qrestia Inc., עם כתובת וטלפון בטוקיו. לא בדקנו במרשם.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/wafuu.com",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "kind": "third_party_report",
+    "text": "The address wafuu.com was registered on 2012-11-06.",
+    "text_he": "הכתובת wafuu.com נרשמה בתאריך 2012-11-06.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2012-11-06"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://uk.trustpilot.com/review/www.wafuu.com",
+    "checked_at": "2026-12-24T10:28:00Z",
+    "kind": "third_party_report",
+    "text": "About twelve reviews from June to December 2026 report parcels that did not arrive or were held, and about five report refund problems. They are unconfirmed.",
+    "text_he": "כתריסר ביקורות מיוני עד דצמבר 2026 מדווחות על חבילות שלא הגיעו או נעצרו, וכחמש על בעיות בהחזר. הן לא אומתו.",
+    "quote": null,
+    "rule": "undelivered_orders",
+    "severity": 4
+   }
+  ],
+  "searched": []
  }
 ]

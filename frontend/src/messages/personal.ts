@@ -43,6 +43,7 @@ export const personal = {
 
   "home.edit": ["Customise this page", "התאמת הדף"],
   "home.edit.lead": ["Choose what the Command Center shows. Kept in this browser.", "בחירת מה שמוצג במרכז הפיקוד. נשמר בדפדפן הזה."],
+  "home.edit.more": ["Can be added", "אפשר להוסיף"],
   "home.mine": ["Payments and reminders", "תשלומים ותזכורות"],
   "home.late": ["overdue", "באיחור"],
 

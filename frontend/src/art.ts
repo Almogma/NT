@@ -1,4 +1,4 @@
-import type { Product } from "./data";
+import type { Language, Product } from "./data";
 import { game, type Theme } from "./game";
 import { html, type Html } from "./html";
 
@@ -24,6 +24,7 @@ const MOTIFS: Record<Theme["motif"], string> = {
   wave: "M50 84m-14 0a14 14 0 1 0 28 0a14 14 0 1 0-28 0M50 84m-28 0a28 28 0 1 0 56 0a28 28 0 1 0-56 0M50 84m-44 0a44 44 0 1 0 88 0a44 44 0 1 0-88 0M50 84m-62 0a62 62 0 1 0 124 0a62 62 0 1 0-124 0",
 };
 
+const EDITION: Record<Language, string> = { en: "ENGLISH", ja: "日本語版", fr: "FRANÇAIS" };
 let serial = 0;
 
 /** The printed face, 100 by 176, that every package shape is made of. */
@@ -41,7 +42,7 @@ function face(theme: Theme, code: string, lang: string): Html {
       <text x="50" y="93" text-anchor="middle" font-size="58" fill="${deep}" class="art-kanji">${theme.kanji}</text>
       <path d="M0 132 100 118V176H0Z" fill="${deep}" opacity=".88" />
       <text x="9" y="${code ? 156 : 158}" font-size="${code ? 21 : 13}" fill="#fff" class="art-code">${code || game.name.en.toUpperCase()}</text>
-      <text x="9" y="169" font-size="8" fill="${light}" class="art-small">${lang === "ja" ? "日本語版" : "ENGLISH"}</text>
+      <text x="9" y="169" font-size="8" fill="${light}" class="art-small">${EDITION[lang as Language]}</text>
     </g>`;
 }
 
@@ -52,6 +53,12 @@ const crimp = (y: number): Html =>
 
 function packShape(theme: Theme, code: string, lang: string): Html {
   return html`${face(theme, code, lang)}${crimp(4)}${crimp(169)}<path d="M0 0H22L4 176H0Z" fill="#fff" opacity=".16" />`;
+}
+
+/** One pack on a hanging card, as shops hang it on a hook. */
+function blisterShape(theme: Theme, code: string, lang: string): Html {
+  return html`<path fill-rule="evenodd" d="M4-6H116a8 8 0 0 1 8 8V186a8 8 0 0 1-8 8H4a8 8 0 0 1-8-8V2a8 8 0 0 1 8-8ZM46 4a5 5 0 0 0 0 10H74a5 5 0 0 0 0-10Z" fill="${theme.colours[2]}" />
+    ${at("translate(16 24) scale(.88)", packShape(theme, code, lang))}<path d="M12 20H108V182H12Z" fill="#fff" opacity=".14" />`;
 }
 
 /** A standing box: the face, and one side in shadow. */
@@ -77,7 +84,7 @@ function displayShape(theme: Theme, code: string, lang: string): Html {
       <text x="140" y="121" text-anchor="middle" font-size="60" fill="${deep}" class="art-kanji">${theme.kanji}</text>
       <path d="M0 52H84L58 152H0Z" fill="${deep}" opacity=".9" />
       <text x="10" y="106" font-size="22" fill="#fff" class="art-code">${code}</text>
-      <text x="10" y="124" font-size="9" fill="${light}" class="art-small">${lang === "ja" ? "日本語版" : "ENGLISH"}</text>
+      <text x="10" y="124" font-size="9" fill="${light}" class="art-small">${EDITION[lang as Language]}</text>
     </g>`;
 }
 
@@ -117,6 +124,7 @@ function shape(product: Product, unit: string): Html {
     case "booster_case":
     case "starter_case":
     case "double_case":
+    case "blister_case":
       return at("translate(50 36)", cartonShape(theme, code));
     case "booster_box":
     case "display":
@@ -124,6 +132,8 @@ function shape(product: Product, unit: string): Html {
       return at("translate(44 40)", displayShape(theme, code, lang));
     case "booster_pack":
       return html`${at("translate(88 44) rotate(-9 50 88) scale(.94)", packShape(theme, code, lang))}${at("translate(136 30) rotate(5 50 88)", packShape(theme, code, lang))}`;
+    case "blister":
+      return at("translate(96 26)", blisterShape(theme, code, lang));
     case "double_pack":
       return html`${at("translate(74 40) rotate(-8 50 88) scale(.95)", packShape(look.by_code[inside[0]!] ?? theme, inside[0] ?? code, lang))}${at("translate(148 36) rotate(8 50 88) scale(.95)", packShape(theme, code, lang))}`;
     case "starter_set":

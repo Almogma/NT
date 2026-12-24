@@ -1,0 +1,292 @@
+{
+  "about": "Read by backend/tests/test_games.py and frontend/src/games.test.ts: a blister is never taken for a box, a pack or another edition.",
+  "products": [
+    {
+      "id": "op-18-en",
+      "code": "OP-18",
+      "language": "en",
+      "kind": "booster_pack",
+      "name": "op-18-en",
+      "name_ja": null,
+      "release_date": null,
+      "msrp": null,
+      "status": "unverified",
+      "official_url": null,
+      "contents": [],
+      "units": [
+        {
+          "kind": "booster_box",
+          "contains": "booster_pack",
+          "quantity": 24,
+          "status": "unverified",
+          "sources": [
+            {
+              "url": "https://shop.example/x",
+              "checked_at": "2026-12-24T11:00:00Z",
+              "kind": "retailer_page"
+            }
+          ]
+        },
+        {
+          "kind": "booster_case",
+          "contains": "booster_box",
+          "quantity": 12,
+          "status": "unverified",
+          "sources": [
+            {
+              "url": "https://shop.example/x",
+              "checked_at": "2026-12-24T11:00:00Z",
+              "kind": "retailer_page"
+            }
+          ]
+        }
+      ],
+      "note": null,
+      "sources": [
+        {
+          "url": "https://shop.example/x",
+          "checked_at": "2026-12-24T11:00:00Z",
+          "kind": "retailer_page"
+        }
+      ]
+    },
+    {
+      "id": "op-18-ja",
+      "code": "OP-18",
+      "language": "ja",
+      "kind": "booster_pack",
+      "name": "op-18-ja",
+      "name_ja": null,
+      "release_date": null,
+      "msrp": null,
+      "status": "unverified",
+      "official_url": null,
+      "contents": [],
+      "units": [
+        {
+          "kind": "booster_box",
+          "contains": "booster_pack",
+          "quantity": 24,
+          "status": "unverified",
+          "sources": [
+            {
+              "url": "https://shop.example/x",
+              "checked_at": "2026-12-24T11:00:00Z",
+              "kind": "retailer_page"
+            }
+          ]
+        },
+        {
+          "kind": "booster_case",
+          "contains": "booster_box",
+          "quantity": 12,
+          "status": "unverified",
+          "sources": [
+            {
+              "url": "https://shop.example/x",
+              "checked_at": "2026-12-24T11:00:00Z",
+              "kind": "retailer_page"
+            }
+          ]
+        }
+      ],
+      "note": null,
+      "sources": [
+        {
+          "url": "https://shop.example/x",
+          "checked_at": "2026-12-24T11:00:00Z",
+          "kind": "retailer_page"
+        }
+      ]
+    },
+    {
+      "id": "op-18-blister-fr",
+      "code": "OP-18",
+      "language": "fr",
+      "kind": "blister",
+      "name": "op-18-blister-fr",
+      "name_ja": null,
+      "release_date": null,
+      "msrp": null,
+      "status": "unverified",
+      "official_url": null,
+      "contents": [],
+      "units": [
+        {
+          "kind": "blister_case",
+          "contains": "blister",
+          "quantity": 24,
+          "status": "unverified",
+          "sources": [
+            {
+              "url": "https://shop.example/x",
+              "checked_at": "2026-12-24T11:00:00Z",
+              "kind": "retailer_page"
+            }
+          ]
+        }
+      ],
+      "note": null,
+      "sources": [
+        {
+          "url": "https://shop.example/x",
+          "checked_at": "2026-12-24T11:00:00Z",
+          "kind": "retailer_page"
+        }
+      ]
+    },
+    {
+      "id": "op-17-en",
+      "code": "OP-17",
+      "language": "en",
+      "kind": "booster_pack",
+      "name": "op-17-en",
+      "name_ja": null,
+      "release_date": null,
+      "msrp": null,
+      "status": "unverified",
+      "official_url": null,
+      "contents": [],
+      "units": [
+        {
+          "kind": "booster_box",
+          "contains": "booster_pack",
+          "quantity": 24,
+          "status": "unverified",
+          "sources": [
+            {
+              "url": "https://shop.example/x",
+              "checked_at": "2026-12-24T11:00:00Z",
+              "kind": "retailer_page"
+            }
+          ]
+        },
+        {
+          "kind": "booster_case",
+          "contains": "booster_box",
+          "quantity": 12,
+          "status": "unverified",
+          "sources": [
+            {
+              "url": "https://shop.example/x",
+              "checked_at": "2026-12-24T11:00:00Z",
+              "kind": "retailer_page"
+            }
+          ]
+        }
+      ],
+      "note": null,
+      "sources": [
+        {
+          "url": "https://shop.example/x",
+          "checked_at": "2026-12-24T11:00:00Z",
+          "kind": "retailer_page"
+        }
+      ]
+    },
+    {
+      "id": "op-17-blister-fr",
+      "code": "OP-17",
+      "language": "fr",
+      "kind": "blister",
+      "name": "op-17-blister-fr",
+      "name_ja": null,
+      "release_date": null,
+      "msrp": null,
+      "status": "unverified",
+      "official_url": null,
+      "contents": [],
+      "units": [
+        {
+          "kind": "blister_case",
+          "contains": "blister",
+          "quantity": 24,
+          "status": "unverified",
+          "sources": [
+            {
+              "url": "https://shop.example/x",
+              "checked_at": "2026-12-24T11:00:00Z",
+              "kind": "retailer_page"
+            }
+          ]
+        }
+      ],
+      "note": null,
+      "sources": [
+        {
+          "url": "https://shop.example/x",
+          "checked_at": "2026-12-24T11:00:00Z",
+          "kind": "retailer_page"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "title": "One Piece Card Game OP-18 La Domination de Dieu - Booster sous blister",
+      "product": "op-18-blister-fr",
+      "unit": "blister",
+      "comparable": true
+    },
+    {
+      "title": "Cartes à collectionner One Piece OP18 Booster Blister FR",
+      "product": "op-18-blister-fr",
+      "unit": "blister",
+      "comparable": true
+    },
+    {
+      "title": "Case de 24 Blisters One Piece OP18 La Domination de Dieu - VF",
+      "product": "op-18-blister-fr",
+      "unit": "blister_case",
+      "comparable": true
+    },
+    {
+      "title": "CaseBox Blisters One Piece OP-17 FR",
+      "product": "op-17-blister-fr",
+      "unit": "blister_case",
+      "comparable": true
+    },
+    {
+      "title": "Carton de 20 Boosters sous Blisters One Piece OP-18 VF",
+      "product": "op-18-blister-fr",
+      "unit": "blister_case",
+      "comparable": false
+    },
+    {
+      "title": "One Piece OP-18 Booster Box English",
+      "product": "op-18-en",
+      "unit": "booster_box",
+      "comparable": true
+    },
+    {
+      "title": "One Piece OP-18 Booster Case (12 boxes) English",
+      "product": "op-18-en",
+      "unit": "booster_case",
+      "comparable": true
+    },
+    {
+      "title": "One Piece OP-18 display 24 boosters FR",
+      "product": null,
+      "unit": null,
+      "comparable": false
+    },
+    {
+      "title": "One Piece OP-18 Sleeved Booster Pack English",
+      "product": null,
+      "unit": null,
+      "comparable": false
+    },
+    {
+      "title": "One Piece OP-18 Sleeved Booster Pack",
+      "product": "op-18-blister-fr",
+      "unit": "blister",
+      "comparable": false
+    },
+    {
+      "title": "Double pack de Booster sous blister One Piece OP-17 - FR",
+      "product": null,
+      "unit": null,
+      "comparable": false
+    }
+  ]
+}
