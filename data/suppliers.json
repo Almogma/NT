@@ -15720,10 +15720,28 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
-      "carriers": [],
-      "cost": null,
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://buzzer.gr/tropoi-exoda-apostolis/",
+          "checked_at": "2026-12-24T07:21:00Z",
+          "kind": "retailer_page",
+          "text": "Ships to other countries by DHL Express. Its shipping page does not name Israel or the USA.",
+          "text_he": "שולחת למדינות אחרות ב-DHL Express. עמוד המשלוחים לא מזכיר את ישראל או את ארה\"ב.",
+          "quote": "Υπόλοιπες χώρες"
+        }
+      ],
+      "carriers": [
+        "DHL Express"
+      ],
+      "cost": {
+        "url": "https://buzzer.gr/tropoi-exoda-apostolis/",
+        "checked_at": "2026-12-24T07:21:00Z",
+        "kind": "retailer_page",
+        "text": "For countries outside Europe, the cost is calculated at checkout by country and weight.",
+        "text_he": "למדינות מחוץ לאירופה העלות מחושבת בקופה לפי מדינה ומשקל.",
+        "quote": null
+      },
       "israel_rate": null,
       "delivery_time": null,
       "minimum_order": null,
