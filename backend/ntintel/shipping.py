@@ -103,7 +103,7 @@ TOPICS = {
     r"|倉庫",
     "abroad": r"international|worldwide|abroad|weltweit|ausland|internazional|internacional"
     r"|à l.étranger|海外|國際",
-    "cost": r"[€$£¥]\s?\d|\d\s?[€£¥]|\b(?:eur|usd|gbp|jpy|hkd|sgd|cad)\b",
+    "cost": r"[€$£¥]\s?\d|\d\s?[€£¥]|\b(?:euros?|eur|usd|gbp|jpy|hkd|sgd|cad)\b",
 }
 PLACES_ALONE = ("israel", "forwarding", "origin")  # worth a look in any sentence
 
@@ -111,14 +111,14 @@ PLACES_ALONE = ("israel", "forwarding", "origin")  # worth a look in any sentenc
 def read_page(html: str) -> list[str]:
     """A fingerprint of each line about shipping, by topic. The text itself is not kept."""
     found: set[str] = set()
-    for line in read_lines(html):
-        about = re.search(SHIPS, line, re.IGNORECASE)
+    lines = [(line, re.search(SHIPS, line, re.IGNORECASE)) for line in read_lines(html)]
+    if not any(about for _, about in lines):
+        raise Unreadable("the page says nothing about shipping")
+    for line, about in lines:
         for topic, words in TOPICS.items():
             if (about or topic in PLACES_ALONE) and re.search(words, line, re.IGNORECASE):
                 found.add(f"{topic}:{hashlib.sha256(line.encode()).hexdigest()[:12]}")
-    if not found:
-        raise Unreadable("the page says nothing about shipping")
-    return sorted(found)
+    return sorted(found)  # Empty for a shop that only speaks of its own country.
 
 
 READERS = {COUNTRIES: read_countries, PAGE: read_page}

@@ -26,7 +26,7 @@ export const command = {
   "command.stat.suppliers.sub": ["{n} list {game}", "{n} מציגים {game}"],
   "command.stat.msrp.sub": ["published, of {total} products", "פורסמו, מתוך {total} מוצרים"],
   "command.stat.israel": ["Ship to Israel", "שולחים לישראל"],
-  "command.stat.israel.sub": ["{n} more through a warehouse", "עוד {n} דרך מחסן שילוח"],
+  "command.stat.israel.sub": ["{n} more through ShipMyCards", "עוד {n} דרך ShipMyCards"],
   "command.stat.deals": ["Your open deals", "העסקאות הפתוחות שלך"],
   "command.stat.deals.sub": ["{n} units allocated", "{n} יחידות הוקצו"],
 

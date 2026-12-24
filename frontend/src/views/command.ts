@@ -1,4 +1,5 @@
 import { AGENTS, REPORT_SECTIONS, agentHealth } from "../agent";
+import { factsOf, goesTo } from "../explorer";
 import { officialPrices } from "../msrp";
 import { heroScene, productArt } from "../art";
 import { cover } from "../cover";
@@ -146,8 +147,9 @@ export const command: View = {
     const leads = openLeads(offers);
     const best = leads.find((l) => l.perBox !== null);
     const next = events.filter((e) => (e.end ?? e.start) >= now);
-    const toIsrael = suppliers.filter((s) => s.ships_to_israel || s.shipping.status === "confirmed").length;
-    const forwarded = suppliers.filter((s) => s.shipping.status === "forwarder").length;
+    const reached = suppliers.map(factsOf);
+    const toIsrael = reached.filter((f) => goesTo(f, "israel")).length;
+    const forwarded = reached.filter((f) => goesTo(f, "shipmycards") && !goesTo(f, "israel")).length;
     const openDeals = deals.filter((d) => d.stage !== "delivered");
     const allocated = openDeals.reduce((sum, d) => sum + (d.allocated ?? 0), 0);
     const mine = agenda().filter((e) => e.origin === "personal").slice(0, 6);
@@ -221,7 +223,7 @@ export const command: View = {
         ${stat(t("command.stat.open"), formatNumber(leads.length), t("command.stat.open.sub", { n: new Set(leads.map((l) => l.supplier.id)).size }), "#/hunter")}
         ${stat(t("command.stat.best"), best ? formatAbout(best.perBox!, currency) : "–", best ? best.supplier.name : rates() ? t("command.stat.best.none") : t("price.norates"), "#/prices?only=open")}
         ${stat(t("command.stat.suppliers"), formatNumber(suppliers.length), t("command.stat.suppliers.sub", { n: suppliers.filter((s) => s.naruto_listed).length }), "#/suppliers")}
-        ${stat(t("command.stat.israel"), formatNumber(toIsrael), t("command.stat.israel.sub", { n: forwarded }), "#/suppliers?israel=1")}
+        ${stat(t("command.stat.israel"), formatNumber(toIsrael), t("command.stat.israel.sub", { n: forwarded }), "#/suppliers?to=israel")}
         ${stat(t("msrp.official.title"), formatNumber(priced), t("command.stat.msrp.sub", { total: products.length }), "#/prices?tab=official")}
         ${openDeals.length > 0 && stat(t("command.stat.deals"), formatNumber(openDeals.length), t("command.stat.deals.sub", { n: allocated }), "#/crm")}
       </div>

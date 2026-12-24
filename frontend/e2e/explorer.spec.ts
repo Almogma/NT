@@ -49,6 +49,14 @@ test("every number on the dashboard shows exactly that many stores", async ({ pa
   }
 });
 
+test("the home screen and the stores page count the stores that ship to Israel alike", async ({ page }) => {
+  await page.goto("./#/command");
+  const stat = page.locator('#main a[href="#/suppliers?to=israel"]').first();
+  const n = (await stat.locator("strong").textContent())!;
+  await stat.click();
+  await expect(page.locator(".result-bar output")).toHaveText(new RegExp(`^${n} of `));
+});
+
 test("several filters work together, show their counts, stay open, and come off one by one", async ({ page }) => {
   await page.goto("./#/suppliers");
   await openFilters(page);
