@@ -208,8 +208,14 @@ def test_discord_shows_an_offer_as_a_card():
     assert said["🛡 אמינות"] == "▰▰▰▰▰▰▰▰▱▱\n**84/100**"
     assert said["🚚 משלוח"] == "✅ ישראל\n❔ ארה״ב"
     assert "עד 20.01" in said["📦 מצב"]
-    assert "נבדק 05.01 11:30" in card["footer"]["text"]
+    assert "נבדק 05.01 11:30" in card["description"] and "לא מאומת" not in card["description"]
     assert "fields" not in plain and "הבוקס חזר" in plain["title"]
+
+
+def test_a_card_says_plainly_when_shipping_to_israel_is_not_confirmed():
+    for answer, said in (("inquiry", "המשלוח לישראל לא מאומת"), ("no", "לא שולחת לישראל")):
+        card = CARD | {"shipping": {"israel": answer, "usa": None}}
+        assert said in discord.offer(card, "he", "x")["description"]
 
 
 def test_what_is_open_now_is_not_told_as_news():

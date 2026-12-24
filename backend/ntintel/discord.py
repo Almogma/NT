@@ -60,13 +60,15 @@ WORDS = {
         "sold_out": "Sold out",
         "until": "until {day}",
         "checked": "Checked {when}",
+        "unsure": "⚠️ Shipping to Israel is not confirmed",
+        "never": "⛔ Does not ship to Israel",
         "buy": "🛒 To the store",
         "proof": "🔎 Details and proof",
         "compare": "⚖️ Compare prices",
         "unknown": "not stated",
         "now": "🟢 Open now at reliable stores",
-        "now_text": "Open for orders when last read, at the time on each card. Not news. Stores with a credibility score"
-        " of 70 and above. ❔ means that shipping there is not confirmed.",
+        "now_text": "Open for orders when last read, at the time on each card. Not news."
+        " Stores with a credibility score of 70 and above. ❔ means that shipping there is not confirmed.",
         "now_none": "Right now no reliable store that ships to Israel or the USA has a box or a"
         " case open.",
         "waiting": "⏳ Sold out, and watched",
@@ -95,13 +97,15 @@ WORDS = {
         "sold_out": "אזל",
         "until": "עד {day}",
         "checked": "נבדק {when}",
+        "unsure": "⚠️ המשלוח לישראל לא מאומת",
+        "never": "⛔ לא שולחת לישראל",
         "buy": "🛒 לחנות",
         "proof": "🔎 פרטים והוכחות",
         "compare": "⚖️ השוואת מחירים",
         "unknown": "לא צוין",
         "now": "🟢 פתוח עכשיו בחנויות אמינות",
-        "now_text": "מה שהיה פתוח להזמנה בבדיקה האחרונה, והשעה רשומה בכל כרטיס. לא חדשות. רק חנויות עם ציון אמינות 70 ומעלה."
-        " ❔ פירושו שהמשלוח ליעד הזה לא אומת.",
+        "now_text": "מה שהיה פתוח להזמנה בבדיקה האחרונה, והשעה רשומה בכל כרטיס. לא חדשות."
+        " רק חנויות עם ציון אמינות 70 ומעלה. ❔ פירושו שהמשלוח ליעד הזה לא אומת.",
         "now_none": "כרגע אין בוקס או קייס פתוח בחנות אמינה ששולחת לישראל או לארה״ב.",
         "waiting": "⏳ אזלו, ונמצאים במעקב",
         "waiting_text": "תגיע לכאן הודעה כשאחד מהם ייפתח שוב:",
@@ -173,20 +177,23 @@ def offer(
     name = f"{getattr(unit, language)} {name}" if unit else name
     read = card["verification"]["verified_at"]
     checked = words["checked"].format(when=_clock(read)) if read else None
+    lines = _price(card["price"], words, was)
+    if card["shipping"]["israel"] != "confirmed":
+        never = card["shipping"]["israel"] == "no"
+        lines.append(f"**{words['never' if never else 'unsure']}**")
+    if checked:
+        lines.append(f"🕐 {checked}")
     shown: Embed = {
         "author": {"name": _side(head, language)[:250]},
         "title": _side(f"{name} · {words[product['language']]}", language)[:250],
         "url": card["url"],
         "color": _quality(card["price"]),
-        "description": "\n".join(
-            _side(line, language)
-            for line in [*_price(card["price"], words, was), "", _links(card, words)]
-        ),
+        "description": _sides("\n".join([*lines, "", _links(card, words)]), language),
         "fields": [
             {"name": name, "value": _sides(value, language), "inline": True}
             for name, value in _fields(card, shop, words)
         ],
-        "footer": {"text": " · ".join(filter(None, (checked, NAME))), "icon_url": ICON},
+        "footer": {"text": NAME, "icon_url": ICON},
     }
     if picture := _picture(product):
         shown["image" if large else "thumbnail"] = {"url": picture}
