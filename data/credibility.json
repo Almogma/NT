@@ -11621,5 +11621,117 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "losers-club-es",
+  "checked_at": "2026-12-24T22:28:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.losersclub.es/aviso-legal/",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice gives a tax number and a shop address in Sabadell. The owner is a private person, not a company.",
+    "text_he": "ההודעה המשפטית נותנת מספר מס וכתובת חנות בסבאדל. הבעלים הוא אדם פרטי ולא חברה.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.losersclub.es/envios-y-devoluciones/",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "kind": "retailer_page",
+    "text": "What was paid as a deposit for a pre-order is not given back when the buyer cancels.",
+    "text_he": "מה ששולם כמקדמה על הזמנה מוקדמת לא מוחזר כשהקונה מבטל.",
+    "quote": null,
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "deckdynastie",
+  "checked_at": "2026-12-24T22:28:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://de.trustpilot.com/review/deckdynastie.com",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 17,
+    "recent_count": 17,
+    "one_star_percent": 6,
+    "invited": true,
+    "as_of": "2026-10-21T00:00:00Z",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery.",
+      "text_he": "משלוח מהיר."
+     },
+     {
+      "topic": "sealed",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Boxes came well packed and in their original seal.",
+      "text_he": "הבוקסים הגיעו ארוזים היטב ובאטימה המקורית."
+     }
+    ],
+    "caution": {
+     "en": "Few reviews, most from the first months of the shop, and it invites buyers to write them.",
+     "he": "מעט ביקורות, רובן מהחודשים הראשונים של החנות, והיא מזמינה קונים לכתוב אותן."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://deckdynastie.com/en/products/naruto-card-game-1st-edition",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "kind": "supplier_document",
+    "text": "The site names register number HRB 751890 at the Ulm court and a VAT number. We did not check them in the register.",
+    "text_he": "האתר מציין מספר HRB 751890 בבית המשפט באולם ומספר מע\"מ. לא בדקנו אותם במרשם.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/deckdynastie.com",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "kind": "third_party_report",
+    "text": "The address deckdynastie.com was registered on 2026-05-04, so the site is less than a year old.",
+    "text_he": "הכתובת deckdynastie.com נרשמה בתאריך 2026-05-04, כלומר האתר בן פחות משנה.",
+    "quote": null,
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-05-04"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "comic-stores-es",
+  "checked_at": "2026-12-24T22:28:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://comicstores.es/especial/condiciones-de-venta",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "kind": "supplier_document",
+    "text": "The terms name the company Comic Stores Group SL, its tax number and its address in Málaga.",
+    "text_he": "התקנון מציין את החברה Comic Stores Group SL, את מספר המס שלה ואת כתובתה במלאגה.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]

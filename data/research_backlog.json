@@ -1313,10 +1313,98 @@
     "name": "Fuji Card Shop",
     "country": "JP",
     "website": "https://fujicardshop.com/",
-    "reason": "Trustpilot shows 4.9 from 291 reviews. Its own pages were not read.",
-    "reason_he": "ב-Trustpilot יש לה 4.9 לפי 291 ביקורות. עמודי החנות לא נקראו.",
-    "next_step": "Read its terms, what it sells and where it ships.",
-    "next_step_he": "לקרוא תנאים, מה היא מוכרת ולאן היא שולחת.",
+    "reason": "Trustpilot shows 4.9 from 291 reviews, 93 of them in the last 12 months. Its terms bar crawling and scraping, so it cannot be read by a program.",
+    "reason_he": "ב-Trustpilot יש לה 4.9 לפי 291 ביקורות, 93 מהן ב-12 החודשים האחרונים. התקנון אוסר קריאה אוטומטית, ולכן תוכנה לא יכולה לקרוא אותה.",
+    "next_step": "A person should look whether Israel is in its list of countries, and whether it takes orders for Naruto.",
+    "next_step_he": "אדם צריך לבדוק אם ישראל ברשימת המדינות שלה, ואם היא לוקחת הזמנות לנארוטו.",
     "found_at": "2026-12-24T21:56:00Z"
+  },
+  {
+    "id": "toysonejapan",
+    "name": "ToysOneJapan",
+    "country": "JP",
+    "website": "https://toysonejapan.com/",
+    "reason": "Trustpilot shows 4.9 from 249 reviews. It sells Japanese One Piece boxes. Its terms bar crawling and scraping.",
+    "reason_he": "ב-Trustpilot יש לה 4.9 לפי 249 ביקורות. היא מוכרת בוקסים של One Piece ביפנית. התקנון אוסר קריאה אוטומטית.",
+    "next_step": "A person should look whether it ships to Israel and whether it takes orders for Naruto.",
+    "next_step_he": "אדם צריך לבדוק אם היא שולחת לישראל ואם היא לוקחת הזמנות לנארוטו.",
+    "found_at": "2026-12-24T22:28:00Z"
+  },
+  {
+    "id": "krucis-games",
+    "name": "Krucis Games",
+    "country": "ES",
+    "website": null,
+    "reason": "A comparison page (hokagetcg.com/shop) lists it for the English NT-01 box, by message only.",
+    "reason_he": "אתר השוואה (hokagetcg.com/shop) מציג אותה לבוקס NT-01 באנגלית, בפנייה בלבד.",
+    "next_step": "Find its own page, then read its terms, price and shipping.",
+    "next_step_he": "למצוא את העמוד שלה, ואז לקרוא תנאים, מחיר ומשלוחים.",
+    "found_at": "2026-12-24T22:28:00Z"
+  },
+  {
+    "id": "dragon-world-store",
+    "name": "Dragon World Store",
+    "country": "CZ",
+    "website": null,
+    "reason": "A comparison page (hokagetcg.com/shop) lists it for the English NT-01 box, by message only.",
+    "reason_he": "אתר השוואה (hokagetcg.com/shop) מציג אותה לבוקס NT-01 באנגלית, בפנייה בלבד.",
+    "next_step": "Find its own page, then read its terms, price and shipping.",
+    "next_step_he": "למצוא את העמוד שלה, ואז לקרוא תנאים, מחיר ומשלוחים.",
+    "found_at": "2026-12-24T22:28:00Z"
+  },
+  {
+    "id": "wargen-wargames",
+    "name": "WarGen Wargames",
+    "country": "ES",
+    "website": null,
+    "reason": "A comparison page (hokagetcg.com/shop) lists it with DP-01 at EUR 15 as open and the NT-01 box as sold out.",
+    "reason_he": "אתר השוואה (hokagetcg.com/shop) מציג אותה עם DP-01 ב-15 אירו כפתוח ובוקס NT-01 שאזל.",
+    "next_step": "Find its own page, then read its terms, price and shipping.",
+    "next_step_he": "למצוא את העמוד שלה, ואז לקרוא תנאים, מחיר ומשלוחים.",
+    "found_at": "2026-12-24T22:28:00Z"
+  },
+  {
+    "id": "cardoya-hk",
+    "name": "Cardoya",
+    "country": "HK",
+    "website": null,
+    "reason": "A comparison page (hokagetcg.com/shop) lists it with a Japanese NT-01 box at HK$500.",
+    "reason_he": "אתר השוואה (hokagetcg.com/shop) מציג אותה עם בוקס NT-01 ביפנית ב-HK$500.",
+    "next_step": "Find its own page, then read its terms, price and shipping.",
+    "next_step_he": "למצוא את העמוד שלה, ואז לקרוא תנאים, מחיר ומשלוחים.",
+    "found_at": "2026-12-24T22:28:00Z"
+  },
+  {
+    "id": "two-degree-studio-hk",
+    "name": "2 Degree Studio",
+    "country": "HK",
+    "website": null,
+    "reason": "A comparison page (hokagetcg.com/shop) lists it with a Japanese NT-01 box at HK$450.",
+    "reason_he": "אתר השוואה (hokagetcg.com/shop) מציג אותה עם בוקס NT-01 ביפנית ב-HK$450.",
+    "next_step": "Find its own page, then read its terms, price and shipping.",
+    "next_step_he": "למצוא את העמוד שלה, ואז לקרוא תנאים, מחיר ומשלוחים.",
+    "found_at": "2026-12-24T22:28:00Z"
+  },
+  {
+    "id": "felimar-it",
+    "name": "Felimar",
+    "country": "IT",
+    "website": "https://www.felimar.it/",
+    "reason": "It has a page for the English NT-01 box, seen in a search. The page did not answer.",
+    "reason_he": "יש לה עמוד לבוקס NT-01 באנגלית, לפי תוצאת חיפוש. העמוד לא נפתח.",
+    "next_step": "Try the page again, then read its terms, price and shipping.",
+    "next_step_he": "לנסות שוב את העמוד, ואז לקרוא תנאים, מחיר ומשלוחים.",
+    "found_at": "2026-12-24T22:28:00Z"
+  },
+  {
+    "id": "gameshop360-it",
+    "name": "GameShop360",
+    "country": "IT",
+    "website": "https://www.gameshop360.it/",
+    "reason": "A comparison page (hokagetcg.com/shop) lists it without a price.",
+    "reason_he": "אתר השוואה (hokagetcg.com/shop) מציג אותה בלי מחיר.",
+    "next_step": "Read its terms, then its Naruto page and shipping.",
+    "next_step_he": "לקרוא את התקנון, ואז את עמוד נארוטו והמשלוחים.",
+    "found_at": "2026-12-24T22:28:00Z"
   }
 ]
