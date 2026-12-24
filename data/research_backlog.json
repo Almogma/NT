@@ -265,9 +265,9 @@
   },
   {
     "id": "getthosemons-nz",
-    "name": "Get Those Mons",
+    "name": "Get Those Cards",
     "country": "NZ",
-    "website": "https://getthosemons.co.nz/",
+    "website": "https://getthosecards.co.nz/",
     "reason": "Its checkout country list has five countries, without Israel. Its Bandai products were not checked.",
     "reason_he": "רשימת המדינות בקופה כוללת חמש מדינות, בלי ישראל. מוצרי Bandai שלה לא נבדקו.",
     "next_step": "Confirm that it sells Bandai card games before adding it.",
@@ -969,9 +969,9 @@
   },
   {
     "id": "gamers-guild-az",
-    "name": "Gamers Guild AZ",
+    "name": "Gamers Guild USA",
     "country": "US",
-    "website": "https://gamersguildaz.com/",
+    "website": "https://www.gamersguildusa.com/",
     "reason": "Bandai names it in its shop list for the Gundam trial event. Its checkout lists the US, not Israel by name.",
     "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. בקופה שלה מופיעה ארה\"ב, וישראל לא מופיעה בשמה.",
     "next_step": "Read its terms, shipping page and Bandai products.",
