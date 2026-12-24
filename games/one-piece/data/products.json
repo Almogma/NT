@@ -1962,15 +1962,7 @@
             "url": "https://aquitaz.se/en/products/one-piece-the-azure-seas-seven-op-14-booster-display-24-pack-eng",
             "checked_at": "2026-12-24T10:22:00Z",
             "kind": "retailer_page"
-          }
-        ]
-      },
-      {
-        "kind": "booster_box",
-        "contains": "booster_pack",
-        "quantity": 24,
-        "status": "unverified",
-        "sources": [
+          },
           {
             "url": "https://www.jedcards.com/product/the-azure-seas-seven-booster-box-op14/",
             "checked_at": "2026-11-08T06:50:00Z",

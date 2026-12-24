@@ -44,5 +44,11 @@
   {"host": "mypops.ca", "reason": "Its terms bar crawling and scraping."},
   {"host": "escollectible.com", "reason": "Its terms bar spiders, crawling and scraping."},
   {"host": "boardgamebliss.com", "reason": "Its terms bar scraping and automated collection of product data."},
-  {"host": "destocktcg.fr", "reason": "Its terms bar bots, automated tools and monitoring of prices or stock."}
+  {"host": "destocktcg.fr", "reason": "Its terms bar bots, automated tools and monitoring of prices or stock."},
+  {"host": "anime-market.co.il", "reason": "Its terms bar robots, spiders and crawlers."},
+  {"host": "pokezone.co.il", "reason": "Its terms bar automated systems, robots and scraping, except for search engines."},
+  {"host": "queenscards.com", "reason": "Its terms bar collecting data with software."},
+  {"host": "coolam.co.il", "reason": "Leads to queenscards.com, whose terms bar collecting data with software."},
+  {"host": "pokecards.co.il", "reason": "Its terms bar scraping and automatic collection of content and prices."},
+  {"host": "animanga-israel.com", "reason": "Its terms bar collecting data with software."}
 ]
