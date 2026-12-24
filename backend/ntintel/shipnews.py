@@ -1,7 +1,11 @@
-"""Which changes in a shop's shipping deserve a message of their own, and its words."""
+"""Which changes in a shop's shipping deserve a message of their own, and its words.
+
+By the owner's rule, a shop that ships to the USA ships to ShipMyCards too, unless the shop itself
+says something else about forwarding companies. The messages say when an answer follows from that.
+"""
 
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import datetime, timedelta
 from typing import Literal, get_args
 
@@ -35,8 +39,12 @@ def _amount(text: str | None) -> tuple[str, float] | None:
     return (found[1], float(found[2].replace(",", ""))) if found else None
 
 
-def kind_of(change: Change) -> News | None:
-    """None also where a gap was only filled: that the shop ships to the USA may be old news."""
+def follows(change: Change, said: Mapping[str, str | None]) -> bool:
+    """The change also settles ShipMyCards. `said` is what shops say about it themselves."""
+    return change.field == "usa" and said.get(change.ref) is None
+
+
+def kind_of(change: Change, said: Mapping[str, str | None]) -> News | None:
     if change.record != "supplier":
         return None
     before, after = change.before, change.after
@@ -48,18 +56,22 @@ def kind_of(change: Change) -> News | None:
             return None
         added = set(before.split(", ")) < set(after.split(", "))
         return "route_new" if added else "origin_changed"
+    if change.field == "shipmycards" and before is None and after not in YES:
+        return "shipping_lost"  # until now the owner's rule may have counted it as a yes
     if change.field not in PLACES or (before in YES) == (after in YES):
         return None
     if before in YES:
         return "shipping_lost" if after else None
+    if follows(change, said):
+        return "shipmycards_confirmed"
     if change.field == "israel":
         return "ships_israel_new"
     if change.field == "shipmycards":
         return "shipmycards_confirmed"
-    return "route_new" if before else None
+    return "route_new" if before else None  # otherwise only a gap was filled
 
 
-def title(change: Change, kind: News) -> Text:
+def title(change: Change, kind: News, said: Mapping[str, str | None]) -> Text:
     shop, before, after = change.title.en, change.before, change.after
     if kind == "shipping_cheaper":
         return Text(
@@ -77,7 +89,22 @@ def title(change: Change, kind: News) -> Text:
             he=f"{shop}: נוסף מקום שממנו שולחים: {after}",
         )
     place = PLACES[change.field]
+    if follows(change, said) and kind == "shipping_lost":
+        return Text(
+            en=f"{shop} no longer ships to the USA, and so not to ShipMyCards",
+            he=f"{shop}: אין יותר משלוח לארה״ב, ולכן גם לא ל-ShipMyCards",
+        )
+    if follows(change, said):
+        return Text(
+            en=f"{shop} ships to the USA, and so to ShipMyCards",
+            he=f"{shop}: יש משלוח לארה״ב, ולכן גם ל-ShipMyCards",
+        )
     if kind == "shipping_lost":
+        if change.field == "shipmycards" and after == "unsupported":
+            return Text(
+                en=f"{shop} does not ship to forwarding companies such as ShipMyCards",
+                he=f"{shop}: אין משלוח לחברות שילוח כמו ShipMyCards",
+            )
         if after in ("no", "unsupported"):
             return Text(
                 en=f"{shop} no longer ships to {place.en}",
@@ -106,7 +133,9 @@ def _to(name: str) -> str:
     return f"-{name}" if name.isascii() else name
 
 
-def recent(changes: Iterable[Change], now: datetime) -> dict[str, list[tuple[bool, Said]]]:
+def recent(
+    changes: Iterable[Change], now: datetime, said: Mapping[str, str | None]
+) -> dict[str, list[tuple[bool, Said]]]:
     """By supplier: this week's shipping news, the last word on each subject. True: a warning."""
     found: dict[str, list[tuple[bool, Said]]] = {}
     seen = set()
@@ -115,7 +144,7 @@ def recent(changes: Iterable[Change], now: datetime) -> dict[str, list[tuple[boo
             break
         if change.record != "supplier" or (change.ref, change.field) in seen:
             continue
-        if kind := kind_of(change):
+        if kind := kind_of(change, said):
             seen.add((change.ref, change.field))
             said = Said(id=kind, url=change.url)
             if said not in [s for _, s in found.get(change.ref, [])]:

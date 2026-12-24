@@ -58,6 +58,15 @@ class Laid(Model):
     reverify: bool = False
 
 
+def reaches_warehouse(supplier: Supplier) -> bool:
+    """The owner's rule: a shop that ships to the USA ships to ShipMyCards, their warehouse there.
+    What the shop itself says about forwarding companies wins. A US shop ships within the USA."""
+    said, usa = supplier.shipping.shipmycards, supplier.shipping.usa
+    if said:
+        return said.status in ("verified", "policy")
+    return usa.answer == "yes" if usa else supplier.country == "US"
+
+
 # ---------- Reading ----------
 
 

@@ -86,8 +86,8 @@ list goes on.
 5. **Suppliers** in the list, for the topics it names: shipping, payment methods and refund rules, reviews,
    contact and company details. A Shopify shop's `/meta.json` lists `ships_to_countries`; only a list that
    names IL confirms Israel. When you read shipping, look for all of it: `shipping.status` (Israel), `usa`, `arizona`,
-   `shipmycards` (only what the shop says about forwarding companies or ShipMyCards itself; shipping to the USA proves
-   neither), `origins` (where goods leave from, only when a page says so), `israel_rate`, carriers, times and restrictions.
+   `shipmycards` (only what the shop says about forwarding companies or ShipMyCards itself; the site itself
+   counts shipping to the USA as shipping to ShipMyCards, so never write that into the field, but do record a refusal), `origins` (where goods leave from, only when a page says so), `israel_rate`, carriers, times and restrictions.
    When a shop changed something, correct the fact: the history keeps the earlier one, and the owner is told.
 6. **Reviews and background** in the list. Trustpilot, Google and Facebook restrict automated reading: when a
    page refuses, note it as `barred` and go on.

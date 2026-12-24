@@ -135,7 +135,7 @@ def test_failures_are_reported_and_slow_the_checks_down(site, client, engine):
 def test_only_reviewed_pages_are_watched(site, client):
     data = read_dataset()
     watched = {s["watch"] for s in client.get("/api/status").json()["sources"]}
-    assert watched == {w.id for w in data.watch if w.allowed}
+    assert watched == {w.id for w in data.watch if w.allowed and not w.supplier}
 
 
 def test_a_page_removed_from_the_list_is_switched_off(site, client, engine):

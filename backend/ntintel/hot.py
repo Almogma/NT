@@ -39,7 +39,6 @@ SHIPPING_PROOF = timedelta(days=30)  # an older look at the shipping page proves
 PRICE_NEWS = timedelta(days=7)
 MANY = 6  # boxes; from here a quantity is worth a word
 BROKEN = -20  # several recent buyers whose pre-orders were cancelled or never came
-WAREHOUSE = "US"  # where the owner's forwarding warehouse is
 
 # Any of these sends an offer to "needs verification", whatever its price or score.
 VERIFY_GATES = {
@@ -162,7 +161,7 @@ def read_reviews(record: Credibility | None) -> Reviews | None:
 def route(item: "Opportunity") -> Route:
     if item.ships_to_israel == "confirmed":
         return "direct"
-    if item.country == WAREHOUSE and item.supplier:
+    if item.to_warehouse:
         return "us_forwarding"
     return "none" if item.ships_to_israel == "no" else "unknown"
 

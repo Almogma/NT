@@ -135,6 +135,11 @@ class Review:
             update={"msrp": merge_readings(run.data.msrp, run.live.msrp)}
         )
         self.changes: list[history.Change] = []
+        self.said = {  # what shops say about ShipMyCards or forwarding companies themselves
+            s.id: s.shipping.shipmycards.status
+            for s in run.data.suppliers
+            if s.shipping.shipmycards
+        }
         self.workers: list[run_log.Worker] = []
 
     def run(self, report_now: bool) -> run_log.Run:
@@ -204,7 +209,7 @@ class Review:
         )
         self._log(self.changes)
         log = self.files.changes
-        moved = shipnews.recent(log.items, self.now)
+        moved = shipnews.recent(log.items, self.now, self.said)
         for item in ranked.items:
             for warning, said in moved.get(item.supplier or "", []):
                 (item.limits if warning else item.reasons).insert(0, said)
@@ -293,7 +298,7 @@ class Review:
             if c.importance in ("critical", "high")
             and c.method != "monitoring"
             and c.field not in ("added", "removed", "tier")
-            and shipnews.kind_of(c) is None
+            and shipnews.kind_of(c, self.said) is None
         ]
         if len(news) > BULK * 2:
             urgent = [c for c in news if c.importance == "critical"]
@@ -306,7 +311,7 @@ class Review:
 
     def _tell_shipping(self, ranked: Opportunities) -> None:
         """Shops that buyers rated well come first, and among them those with open offers."""
-        found = [(kind, c) for c in self.changes if (kind := shipnews.kind_of(c))]
+        found = [(kind, c) for c in self.changes if (kind := shipnews.kind_of(c, self.said))]
         records = {c.supplier: c for c in self.data.credibility}
         limits = self.settings.thresholds
         ready = []
@@ -341,7 +346,7 @@ class Review:
                 self.pass_._add(
                     f"shipping:{change.id}",
                     kind=kind,
-                    title=shipnews.title(change, kind),
+                    title=shipnews.title(change, kind, self.said),
                     details=_about_shop(score, seen, len(offers)),
                     url=change.url,
                     source="dataset",

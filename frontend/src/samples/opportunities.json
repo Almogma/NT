@@ -125,6 +125,7 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "direct",
+   "to_warehouse": true,
    "purchase": {
     "stage": "listed",
     "marks": [
@@ -384,6 +385,7 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "none",
+   "to_warehouse": false,
    "purchase": {
     "stage": "listed",
     "marks": [],
@@ -626,6 +628,7 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "unknown",
+   "to_warehouse": true,
    "purchase": {
     "stage": "listed",
     "marks": [],
@@ -869,6 +872,7 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "to_warehouse": false,
    "purchase": null,
    "allocation": null,
    "identity": null,
@@ -1095,6 +1099,7 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "to_warehouse": false,
    "purchase": null,
    "allocation": null,
    "identity": null,
@@ -1321,6 +1326,7 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "unknown",
+   "to_warehouse": false,
    "purchase": {
     "stage": "listed",
     "marks": [],
@@ -1571,6 +1577,7 @@
    "monitored": false,
    "reviews": null,
    "route": "none",
+   "to_warehouse": false,
    "purchase": {
     "stage": "available",
     "marks": [
@@ -1817,6 +1824,7 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "to_warehouse": false,
    "purchase": {
     "stage": "available",
     "marks": [
@@ -2064,6 +2072,7 @@
    "monitored": false,
    "reviews": null,
    "route": "direct",
+   "to_warehouse": true,
    "purchase": {
     "stage": "listed",
     "marks": [
@@ -2309,6 +2318,7 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "to_warehouse": false,
    "purchase": null,
    "allocation": {
     "kind": "unconfirmed",
@@ -2530,6 +2540,7 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "to_warehouse": false,
    "purchase": null,
    "allocation": {
     "kind": "unconfirmed",
@@ -2758,6 +2769,7 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "to_warehouse": false,
    "purchase": {
     "stage": "available",
     "marks": [
@@ -2997,6 +3009,7 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "to_warehouse": true,
    "purchase": {
     "stage": "available",
     "marks": [
@@ -3228,6 +3241,7 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "unknown",
+   "to_warehouse": true,
    "purchase": {
     "stage": "listed",
     "marks": [],
@@ -3458,6 +3472,7 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "to_warehouse": false,
    "purchase": null,
    "allocation": null,
    "identity": null,
@@ -3651,6 +3666,7 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "direct",
+   "to_warehouse": true,
    "purchase": {
     "stage": "listed",
     "marks": [],
@@ -3874,6 +3890,7 @@
    "monitored": false,
    "reviews": null,
    "route": "us_forwarding",
+   "to_warehouse": true,
    "purchase": {
     "stage": "listed",
     "marks": [],
@@ -4125,6 +4142,7 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "direct",
+   "to_warehouse": true,
    "purchase": {
     "stage": "listed",
     "marks": [],
@@ -4369,6 +4387,7 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "direct",
+   "to_warehouse": true,
    "purchase": {
     "stage": "listed",
     "marks": [],
@@ -4603,6 +4622,7 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "to_warehouse": false,
    "purchase": {
     "stage": "listed",
     "marks": [],

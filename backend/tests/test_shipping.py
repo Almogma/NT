@@ -137,8 +137,11 @@ def change(field, before, after):
         ("israel", "no", "inquiry", None),
         ("shipmycards", None, "policy", "shipmycards_confirmed"),
         ("shipmycards", "policy", "restricted", "shipping_lost"),
-        ("usa", "unsupported", "verified", "route_new"),
-        ("usa", None, "verified", None),  # we learned it, the shop did not change
+        ("shipmycards", None, "unsupported", "shipping_lost"),
+        ("usa", "unsupported", "verified", "shipmycards_confirmed"),
+        ("usa", None, "verified", "shipmycards_confirmed"),
+        ("arizona", "unsupported", "policy", "route_new"),
+        ("arizona", None, "policy", None),  # we learned it, the shop did not change
         ("usa", "policy", "verified", None),
         ("usa", "verified", None, None),
         ("israel_rate", "EUR 25.00", "EUR 20.00", "shipping_cheaper"),
@@ -151,9 +154,9 @@ def change(field, before, after):
 )
 def test_what_is_news(field, before, after, kind):
     found = change(field, before, after)
-    assert shipnews.kind_of(found) == kind
+    assert shipnews.kind_of(found, {}) == kind
     if kind:
-        title = shipnews.title(found, kind)
+        title = shipnews.title(found, kind, {})
         assert "None" not in title.en + title.he
 
 
@@ -190,3 +193,15 @@ def test_lost_shipping_is_told_ranked_and_kept_in_the_history(site, tmp_path):
     assert "now ships to Israel" in told.title.en
     reasons = [{r.id for r in o.reasons} for o in files.opportunities.items if o.supplier == name]
     assert all("ships_israel_new" in r for r in reasons)
+
+
+def test_what_a_shop_says_about_forwarders_wins_over_shipping_to_the_usa(site):
+    refuses = next(s for s in site.data.suppliers if s.id == "blue-mist-collectibles")
+    assert refuses.country == "US" and not shipping.reaches_warehouse(refuses)
+    told = {SHOP: "unsupported"}
+    assert shipnews.kind_of(change("usa", None, "verified"), told) is None
+    assert shipnews.kind_of(change("usa", "unsupported", "verified"), told) == "route_new"
+    abroad = next(s for s in site.data.suppliers if s.id == SHOP)
+    assert abroad.country != "US" and shipping.reaches_warehouse(abroad)
+    found = change("usa", "unsupported", "verified")
+    assert "and so to ShipMyCards" in shipnews.title(found, "shipmycards_confirmed", {}).en
