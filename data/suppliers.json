@@ -25008,5 +25008,663 @@
     "terms": [],
     "discovered_at": "2026-12-24T13:58:50Z",
     "verified_at": "2026-12-24T13:58:50Z"
+  },
+  {
+    "id": "ktcards-de",
+    "name": "KTCards",
+    "country": "DE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://ktcards.de/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "Info@ktcards.de",
+        "source": {
+          "url": "https://ktcards.de/Impressum",
+          "checked_at": "2026-12-24T15:19:25Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "041912748564",
+        "source": {
+          "url": "https://ktcards.de/Impressum",
+          "checked_at": "2026-12-24T15:19:25Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-europe.pdf",
+        "checked_at": "2026-12-24T12:57:25Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the Gundam Card Game store trial event.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירוע ההתנסות במשחק הקלפים Gundam.",
+        "quote": null
+      },
+      {
+        "url": "https://ktcards.de/one-piece-booster-displays",
+        "checked_at": "2026-12-24T15:19:25Z",
+        "kind": "retailer_page",
+        "text": "Lists an English PEB-01 One Piece box at EUR 124.99, waiting for stock. No Naruto was seen.",
+        "text_he": "מציגה בוקס One Piece PEB-01 באנגלית ב-124.99 אירו, בהמתנה לסחורה. לא נראה שם נארוטו.",
+        "quote": null
+      },
+      {
+        "url": "https://ktcards.de/Impressum",
+        "checked_at": "2026-12-24T15:19:25Z",
+        "kind": "retailer_page",
+        "text": "VAT number DE363683470.",
+        "text_he": "מספר מע\"מ DE363683470.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Kaltenkirchen",
+    "premises": [
+      {
+        "url": "https://ktcards.de/Impressum",
+        "checked_at": "2026-12-24T15:19:25Z",
+        "kind": "retailer_page",
+        "text": "Gives an address in the centre of Kaltenkirchen, Germany.",
+        "text_he": "נותנת כתובת במרכז קלטנקירכן, גרמניה.",
+        "quote": null,
+        "use": "office",
+        "country": "DE",
+        "city": "Kaltenkirchen"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://ktcards.de/one-piece-booster-displays"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://ktcards.de/Versandinformationen"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://ktcards.de/Versandinformationen",
+          "checked_at": "2026-12-24T15:19:10Z",
+          "kind": "retailer_page",
+          "text": "The shipping page names Israel in its worldwide list.",
+          "text_he": "עמוד המשלוחים מציין את ישראל ברשימת המשלוחים לעולם.",
+          "quote": "Länder: Israel, Japan, Kanada, Saudi-Arabien, Vereinigte Arabische Emirate"
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://ktcards.de/Versandinformationen",
+        "checked_at": "2026-12-24T15:19:10Z",
+        "kind": "retailer_page",
+        "text": "EUR 25.90 up to EUR 300, EUR 39.90 up to EUR 500 and EUR 70.90 up to EUR 1,000.",
+        "text_he": "25.90 אירו עד 300 אירו, 39.90 אירו עד 500 אירו ו-70.90 אירו עד 1,000 אירו.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://ktcards.de/Versandinformationen",
+        "checked_at": "2026-12-24T15:19:10Z",
+        "kind": "retailer_page",
+        "text": "2 to 9 working days.",
+        "text_he": "2 עד 9 ימי עבודה.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://ktcards.de/Versandinformationen",
+        "checked_at": "2026-12-24T15:19:10Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays customs duty and import tax.",
+        "text_he": "הקונה משלם מכס ומיסי ייבוא.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://ktcards.de/AGB",
+          "checked_at": "2026-12-24T15:19:10Z",
+          "kind": "retailer_page",
+          "text": "Takes PayPal.",
+          "text_he": "מקבלת PayPal.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://ktcards.de/AGB",
+          "checked_at": "2026-12-24T15:19:10Z",
+          "kind": "retailer_page",
+          "text": "Takes payment in advance by bank transfer.",
+          "text_he": "מקבלת תשלום מראש בהעברה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://ktcards.de/AGB",
+        "checked_at": "2026-12-24T15:19:10Z",
+        "kind": "retailer_page",
+        "text": "The right to cancel does not cover buyers who live outside the EU.",
+        "text_he": "זכות הביטול לא חלה על קונים שגרים מחוץ לאיחוד האירופי.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-24T15:19:25Z",
+    "verified_at": "2026-12-24T15:19:25Z"
+  },
+  {
+    "id": "op-shop-it",
+    "name": "OP SHOP",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://opshop.it/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@opshop.it",
+        "source": {
+          "url": "https://opshop.it/policies/terms-of-service",
+          "checked_at": "2026-12-24T15:19:38Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+39 352 084 4875",
+        "source": {
+          "url": "https://opshop.it/policies/terms-of-service",
+          "checked_at": "2026-12-24T15:19:38Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://opshop.it/en/products/naruto-card-game-bandai-nt-01-eng",
+        "checked_at": "2026-12-24T15:19:38Z",
+        "kind": "retailer_page",
+        "text": "Offers Bandai's Naruto box NT-01 in English by invitation, one per customer. The price is not announced, and a request does not hold a box.",
+        "text_he": "מציעה את בוקס הנארוטו NT-01 של Bandai באנגלית בהזמנה אישית בלבד, אחד ללקוח. המחיר לא פורסם, ובקשה לא שומרת בוקס.",
+        "quote": null
+      },
+      {
+        "url": "https://opshop.it/policies/terms-of-service",
+        "checked_at": "2026-12-24T15:19:38Z",
+        "kind": "retailer_page",
+        "text": "Run by Outplayed Gaming SRL, VAT number 03922150986, registered as MI 2657207.",
+        "text_he": "מופעלת על ידי Outplayed Gaming SRL, מספר מע\"מ 03922150986, רשומה כ-MI 2657207.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Milan",
+    "premises": [
+      {
+        "url": "https://opshop.it/policies/terms-of-service",
+        "checked_at": "2026-12-24T15:19:38Z",
+        "kind": "retailer_page",
+        "text": "Registered in Milan, Italy.",
+        "text_he": "רשומה במילאנו, איטליה.",
+        "quote": null,
+        "use": "registered",
+        "country": "IT",
+        "city": "Milan"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://opshop.it/en/products/naruto-card-game-bandai-nt-01-eng"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://opshop.it/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://opshop.it/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://opshop.it/meta.json",
+          "checked_at": "2026-12-24T15:19:25Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://opshop.it/policies/shipping-policy",
+        "checked_at": "2026-12-24T15:19:38Z",
+        "kind": "retailer_page",
+        "text": "Shown at checkout by destination.",
+        "text_he": "מוצג בקופה לפי היעד.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": {
+        "url": "https://opshop.it/policies/shipping-policy",
+        "checked_at": "2026-12-24T15:19:38Z",
+        "kind": "retailer_page",
+        "text": "Insured shipping is offered for an extra charge.",
+        "text_he": "אפשר להוסיף ביטוח למשלוח בתשלום.",
+        "quote": null
+      },
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://opshop.it/meta.json",
+            "checked_at": "2026-12-24T15:19:25Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://opshop.it/policies/terms-of-service",
+          "checked_at": "2026-12-24T15:19:38Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://opshop.it/policies/terms-of-service",
+          "checked_at": "2026-12-24T15:19:38Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://opshop.it/policies/terms-of-service",
+        "checked_at": "2026-12-24T15:19:38Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid in full and does not guarantee the goods. What cannot be supplied is refunded.",
+        "text_he": "הזמנה מוקדמת משולמת מראש ולא מבטיחה את הסחורה. מה שלא יסופק יוחזר.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-24T15:19:38Z",
+    "verified_at": "2026-12-24T15:19:38Z"
+  },
+  {
+    "id": "manga-comics-market",
+    "name": "Manga Comics Market",
+    "country": "IT",
+    "region": null,
+    "kind": "marketplace_seller",
+    "website": "https://www.mangacomicsmarket.it/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.mangacomicsmarket.it/catalogo/prodotti/naruto-card-game-nt-01-enter-naruto-uzumaki-box-24-buste-eng",
+        "checked_at": "2026-12-24T15:18:30Z",
+        "kind": "retailer_page",
+        "text": "Lists Bandai's Naruto box NT-01 in English at EUR 120, marked unavailable.",
+        "text_he": "מציגה את בוקס הנארוטו NT-01 של Bandai באנגלית ב-120 אירו, מסומן כלא זמין.",
+        "quote": null
+      },
+      {
+        "url": "https://www.mangacomicsmarket.it/catalogo/prodotti/naruto-card-game-nt-01-enter-naruto-uzumaki-box-24-buste-eng",
+        "checked_at": "2026-12-24T15:18:30Z",
+        "kind": "retailer_page",
+        "text": "Run by Manga Comics Market srl, VAT number 03156410593.",
+        "text_he": "מופעלת על ידי Manga Comics Market srl, מספר מע\"מ 03156410593.",
+        "quote": null
+      },
+      {
+        "url": "https://www.mangacomicsmarket.it/faq",
+        "checked_at": "2026-12-24T15:19:00Z",
+        "kind": "retailer_page",
+        "text": "It is a marketplace: each seller on it arranges its own shipping.",
+        "text_he": "זה אתר שמוכרים בו כמה מוכרים, וכל אחד מהם מטפל במשלוח שלו.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Formia",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.mangacomicsmarket.it/catalogo/prodotti/naruto-card-game-nt-01-enter-naruto-uzumaki-box-24-buste-eng"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.mangacomicsmarket.it/faq",
+          "checked_at": "2026-12-24T15:19:00Z",
+          "kind": "retailer_page",
+          "text": "The FAQ says each seller sets the shipping, and does not mention Israel.",
+          "text_he": "בעמוד השאלות כתוב שכל מוכר קובע את המשלוח. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.mangacomicsmarket.it/faq",
+          "checked_at": "2026-12-24T15:19:00Z",
+          "kind": "retailer_page",
+          "text": "Takes PayPal.",
+          "text_he": "מקבלת PayPal.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.mangacomicsmarket.it/faq",
+          "checked_at": "2026-12-24T15:19:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-24T15:19:00Z",
+    "verified_at": "2026-12-24T15:19:00Z"
+  },
+  {
+    "id": "actionfiguremania-it",
+    "name": "Actionfiguremania",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://actionfiguremania.it/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": false,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@actionfiguremania.it",
+        "source": {
+          "url": "https://actionfiguremania.it/naruto-card-game/box-naruto-uzumaki-nt-01-eng.html",
+          "checked_at": "2026-12-24T15:19:25Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-europe.pdf",
+        "checked_at": "2026-12-24T12:57:25Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the Gundam Card Game store trial event.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירוע ההתנסות במשחק הקלפים Gundam.",
+        "quote": null
+      },
+      {
+        "url": "https://actionfiguremania.it/naruto-card-game/box-naruto-uzumaki-nt-01-eng.html",
+        "checked_at": "2026-12-24T15:19:25Z",
+        "kind": "retailer_page",
+        "text": "Lists Bandai's Naruto box NT-01 in English as sold out, without a price. It sells Bandai's Naruto game only to players in its own tournaments.",
+        "text_he": "מציגה את בוקס הנארוטו NT-01 של Bandai באנגלית כאזל, בלי מחיר. היא מוכרת את המשחק רק למי שמשתתף בטורנירים שלה.",
+        "quote": null
+      },
+      {
+        "url": "https://actionfiguremania.it/naruto-card-game/box-naruto-uzumaki-nt-01-eng.html",
+        "checked_at": "2026-12-24T15:19:25Z",
+        "kind": "retailer_page",
+        "text": "VAT number IT02351530692.",
+        "text_he": "מספר מע\"מ IT02351530692.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Chieti",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://actionfiguremania.it/naruto-card-game/box-naruto-uzumaki-nt-01-eng.html"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://actionfiguremania.it/content/spedizioni-e-pagamenti.html"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://actionfiguremania.it/content/spedizioni-e-pagamenti.html",
+          "checked_at": "2026-12-24T15:19:38Z",
+          "kind": "retailer_page",
+          "text": "The shipping page covers only Italy and does not mention Israel.",
+          "text_he": "עמוד המשלוחים עוסק רק באיטליה ולא מזכיר את ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://actionfiguremania.it/content/spedizioni-e-pagamenti.html",
+          "checked_at": "2026-12-24T15:19:38Z",
+          "kind": "retailer_page",
+          "text": "Trading cards can be paid for only by bank transfer.",
+          "text_he": "על קלפים אפשר לשלם רק בהעברה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-24T15:19:38Z",
+    "verified_at": "2026-12-24T15:19:38Z"
+  },
+  {
+    "id": "il-covo-del-nerd",
+    "name": "Il Covo del Nerd",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.ilcovodelnerd.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+        "checked_at": "2026-12-24T15:19:25Z",
+        "kind": "retailer_page",
+        "text": "Offers Bandai's Naruto box NT-01 in English by invitation, first to its most loyal customers. The page says the price is still to be announced.",
+        "text_he": "מציעה את בוקס הנארוטו NT-01 של Bandai באנגלית בהזמנה אישית בלבד, קודם ללקוחות הקבועים שלה. בעמוד כתוב שהמחיר עוד יפורסם.",
+        "quote": null
+      },
+      {
+        "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+        "checked_at": "2026-12-24T15:19:25Z",
+        "kind": "retailer_page",
+        "text": "VAT number 03931320711.",
+        "text_he": "מספר מע\"מ 03931320711.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Foggia",
+    "premises": [
+      {
+        "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+        "checked_at": "2026-12-24T15:19:25Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Foggia, Italy.",
+        "text_he": "יש לה חנות בפוג'ה, איטליה.",
+        "quote": null,
+        "use": "store",
+        "country": "IT",
+        "city": "Foggia"
+      },
+      {
+        "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+        "checked_at": "2026-12-24T15:19:25Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Rome, Italy.",
+        "text_he": "יש לה חנות ברומא, איטליה.",
+        "quote": null,
+        "use": "store",
+        "country": "IT",
+        "city": "Rome"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.ilcovodelnerd.com/politiche-spese-e-tempi-di-spedizione/"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+          "checked_at": "2026-12-24T15:19:25Z",
+          "kind": "retailer_page",
+          "text": "It ships to Italy and Europe. Israel is not among its destinations.",
+          "text_he": "היא שולחת לאיטליה ולאירופה. ישראל לא בין היעדים.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+        "checked_at": "2026-12-24T15:19:25Z",
+        "kind": "retailer_page",
+        "text": "EUR 24.90 to Europe with DHL Express.",
+        "text_he": "24.90 אירו לאירופה עם DHL Express.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T15:19:25Z",
+    "verified_at": "2026-12-24T15:19:25Z"
   }
 ]

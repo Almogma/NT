@@ -1400,5 +1400,64 @@
     "checked_at": "2026-12-24T14:01:00Z",
     "status": "unverified",
     "title": "Naruto Card Game Beginners Deck Gaara [ST-03] ENG"
+  },
+  {
+    "supplier": "op-shop-it",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": "By invitation only. A request does not hold a box.",
+    "url": "https://opshop.it/en/products/naruto-card-game-bandai-nt-01-eng",
+    "checked_at": "2026-12-24T15:19:38Z",
+    "status": "unverified",
+    "title": "Naruto Card Game – Booster Box ENTER: Naruto Uzumaki! [NT-01] (ENG)"
+  },
+  {
+    "supplier": "manga-comics-market",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 120,
+      "currency": "EUR"
+    },
+    "state": "announced",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Marked unavailable. The page does not say if pre-orders will open.",
+    "url": "https://www.mangacomicsmarket.it/catalogo/prodotti/naruto-card-game-nt-01-enter-naruto-uzumaki-box-24-buste-eng",
+    "checked_at": "2026-12-24T15:18:30Z",
+    "status": "unverified",
+    "title": "Naruto Card Game – NT-01 Enter: Naruto Uzumaki Box 24 Buste (ENG)"
+  },
+  {
+    "supplier": "actionfiguremania-it",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Sold only to players in the shop's own tournaments.",
+    "url": "https://actionfiguremania.it/naruto-card-game/box-naruto-uzumaki-nt-01-eng.html",
+    "checked_at": "2026-12-24T15:19:25Z",
+    "status": "unverified",
+    "title": "Box Naruto Uzumaki [NT-01] ENG"
+  },
+  {
+    "supplier": "il-covo-del-nerd",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "By invitation only, first to loyal customers.",
+    "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+    "checked_at": "2026-12-24T15:19:25Z",
+    "status": "unverified",
+    "title": "Box Naruto Card Game NT-01 Enter: Naruto Uzumaki ENG"
   }
 ]
