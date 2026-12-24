@@ -41,6 +41,7 @@
 - A Hot Opportunities section at the top of the Command Center, a page for each offer with its proof, whole cost and price history, personal rules, target prices and saved offers. When nothing passes, it says so and shows what comes closest
 - An estimated price from One Piece launch prices plus 15%, until Bandai publishes one, always shown as an estimate
 - Alert rules by class, seller credibility, reviews, quantity, PayPal and confirmed shipping to Israel
+- Websites that bar automated reading are listed with the reason, and neither agent opens them ([list](research/closed.json))
 - The web research runs every six hours, day and night, and rotates between marketplaces, regions and languages
 - Opportunity score, with what is unknown shown as unknown, and a separate group for what still needs verification
 - Daily report with an archive, a public change history, and a log of every run of both agents, failures included

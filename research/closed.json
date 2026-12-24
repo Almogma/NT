@@ -1,0 +1,17 @@
+[
+  {"host": "ebay.com", "reason": "Its user agreement bars robots and AI agents without permission."},
+  {"host": "ebay.co.uk", "reason": "Its user agreement bars robots and AI agents without permission."},
+  {"host": "ebay.de", "reason": "Its user agreement bars robots and AI agents without permission."},
+  {"host": "ebay.fr", "reason": "Its user agreement bars robots and AI agents without permission."},
+  {"host": "ebay.it", "reason": "Its user agreement bars robots and AI agents without permission."},
+  {"host": "ebay.es", "reason": "Its user agreement bars robots and AI agents without permission."},
+  {"host": "ebay.ca", "reason": "Its user agreement bars robots and AI agents without permission."},
+  {"host": "ebay.com.au", "reason": "Its user agreement bars robots and AI agents without permission."},
+  {"host": "tcgisland.com", "reason": "Its terms bar automated tools."},
+  {"host": "mythicvault.com", "reason": "The site refuses automated reading of every page."},
+  {"host": "mythicvault.co.uk", "reason": "Its terms bar crawling."},
+  {"host": "arcanecafe.com", "reason": "Its terms bar robots and any automated system."},
+  {"host": "skyfoxgames.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "teostore.it", "reason": "Its terms bar crawling and scraping."},
+  {"host": "401games.ca", "reason": "Its terms bar crawling and scraping."}
+]
