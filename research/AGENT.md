@@ -102,7 +102,8 @@ list goes on.
    unknown stays missing. Check `research/closed.json` before you open a shop's own site. What worked:
    - reviews: Trustpilot (when it has no page for the shop, say so in `searched`), Feefo, Trusted Shops,
      ProductReview, Tripadvisor for a shop with premises, and local guides that quote Google, such as
-     sportscardsnearme.ca, thecardshopfinder.com and birdeye.com. Search again with trustpilot.com blocked, because
+     sportscardsnearme.ca, thecardshopfinder.com, cardshophub.com, keepupcards.com and birdeye.com. Many Shopify
+     stores have a page at judge.me/reviews/stores/<host>; those reviews are invited (`invited: true`). Search again with trustpilot.com blocked, because
      its pages of other shops hide them;
    - identity: the EU VAT register names the holder for most countries, but not for Germany and Spain. When the
      name differs from the shop's, the finding is `neutral`. Never write down a private person's name;
