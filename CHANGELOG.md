@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The site can hold more than one card game, with a button in the top bar that switches between them. One Piece is the second: its sets and official prices, pre-orders, release dates and news, each with its source. Naruto's addresses, stored data and backups stay as they were ([how](GAMES.md))
+- One Piece: 132 listings of 19 stores, each page read again on its own, and the allocation and refund rules of 22 stores
 - The platform is called TCG MA. In Hebrew a case is "קייס"
 - Every store card and store page says before any price whether the set can be ordered: open now, was open and has to be checked again, not open yet, sold out or not known, with the time each listing was read. A set can be chosen, stores stand in groups by their stock, and one press keeps only the credible ones. A sold out price is no longer compared or shown as a price to pay
 - A pass reads at most 20 shop pages, a few seconds apart, and leaves the rest for the next one when three shops answer "too many requests"

@@ -76,7 +76,8 @@ KNOWN_LINES = 3000
 PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
 FASTEST = {"official_site": 30, "retailer": 60}  # minutes between two readings of one page
-SHOP_PAGES = 20  # of all shops together, in one pass
+# Of all shops together, in one pass. The games are read one after another from one address.
+SHOP_PAGES = 20 if GAME.id == "naruto" else 10
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
 CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
 HOT_EVERY = 30  # minutes, for the one page of a hot offer

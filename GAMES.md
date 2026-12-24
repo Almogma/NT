@@ -47,4 +47,8 @@ Two things need code first. A publisher other than Bandai has its own regions an
 
 To monitor another game: list its pages in `watch.json`, only from sites whose terms were reviewed, add a step like One Piece's to the workflow, and set `live`. Until then the site says that the game is not monitored. `monitor.paused` in the game's `agent.json` stops the readings.
 
+Shops are read slowly, because several games ask from one address: at most 20 shop pages of Naruto and 10 of another game in one pass (`SHOP_PAGES` in `backend/ntintel/cloud.py`).
+
+What a store says about its own rules, such as refunds when an allocation is cut, was collected for Naruto and holds for every game. What it says about one allocation does not pass on. A game's own `allocations.json` comes first.
+
 Web research of One Piece is off, because every run uses the owner's Claude plan. It needs the owner's yes, `NT_GAME=one-piece` and a run of its own.
