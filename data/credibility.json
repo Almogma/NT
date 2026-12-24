@@ -10703,5 +10703,412 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "miniature-market",
+  "checked_at": "2026-12-24T21:44:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/miniaturemarket.com",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 89,
+    "recent_count": 42,
+    "one_star_percent": 35,
+    "invited": true,
+    "as_of": "2026-10-29T17:59:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Quick delivery at a fair price.",
+      "text_he": "משלוח מהיר במחיר סביר.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Orders that were not sent for more than a week, with calls and mails unanswered.",
+      "text_he": "הזמנות שלא נשלחו במשך יותר משבוע, בלי מענה לטלפון ולמייל.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A damaged game was sent back, and the replacement had not come weeks later.",
+      "text_he": "משחק פגום הוחזר, והמוצר החלופי לא הגיע גם אחרי שבועות.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "caution": {
+     "en": "Opinions are split: 51% give five stars and 35% give one. Some of the reviews were invited.",
+     "he": "הדעות חלוקות: 51% נותנים חמישה כוכבים ו-35% נותנים כוכב אחד. חלק מהביקורות הוזמנו."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.reviews.io/company-reviews/store/miniature-market/rj",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 38104,
+    "invited": null,
+    "as_of": "2025-02-18T00:00:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery, and orders that arrive whole and well packed.",
+      "text_he": "משלוח מהיר, והזמנות שמגיעות שלמות וארוזות היטב."
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A pre-order was sent on release day.",
+      "text_he": "הזמנה מוקדמת נשלחה ביום ההשקה."
+     }
+    ],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "caution": {
+     "en": "The newest dated review we saw is from February 2025.",
+     "he": "הביקורת החדשה ביותר עם תאריך שראינו היא מפברואר 2025."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/us/mo/saint-louis/profile/games/miniature-market-llc-0734-310240951",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists MINIATURE MARKET LLC as a company formed on 10 May 2007, with an A+ grade. The grade does not count buyers' reviews.",
+    "text_he": "ה-Better Business Bureau מציג את MINIATURE MARKET LLC כחברה שהוקמה ב-10 במאי 2007, עם ציון A+. הציון לא כולל ביקורות של קונים.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2007-05-10"
+   },
+   {
+    "url": "https://www.miniaturemarket.com/terms-of-use",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "The terms name Miniature Market LLC, in Hazelwood, Missouri.",
+    "text_he": "בתקנון מופיעה Miniature Market LLC, בהייזלווד, מיזורי.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.ksdk.com/article/entertainment/television/show-me-st-louis/damaged-board-games-are-flying-off-the-shelves-at-this-des-peres-store/63-572027325",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "A St. Louis television station reported from its store at 13380 Manchester Road, Des Peres.",
+    "text_he": "תחנת טלוויזיה מסנט לואיס דיווחה מהחנות שלה ב-13380 Manchester Road, Des Peres.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/miniaturemarket.com",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The address miniaturemarket.com was registered on 2004-09-12.",
+    "text_he": "הכתובת miniaturemarket.com נרשמה בתאריך 2004-09-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2004-09-12"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.miniaturemarket.com/utility/customer-service",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "A 15% fee on cancellations, and only store credit after 30 days. A pre-order is paid in full in advance, so it may be tied up for longer than that.",
+    "text_he": "עמלה של 15% על ביטול, ואחרי 30 יום רק זיכוי לחנות. הזמנה מוקדמת משולמת במלואה מראש, ולכן הכסף עלול להיות תקוע יותר מזה.",
+    "rule": "cancellation_fee",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "noble-knight-games",
+  "checked_at": "2026-12-24T21:44:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://tcgshopfinder.com/tcgshop/united-states/wi/fitchburg/noble-knight-games/",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 1412,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "as_of": "2026-12-24T21:44:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/nobleknight.com",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 185,
+    "recent_count": 74,
+    "one_star_percent": 7,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery, also abroad.",
+      "text_he": "משלוח מהיר, גם לחו\"ל.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Orders are packed well.",
+      "text_he": "ההזמנות ארוזות היטב.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A parcel lost by the post was replaced.",
+      "text_he": "חבילה שאבדה בדואר הוחלפה.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A dispute over a set with missing parts.",
+      "text_he": "מחלוקת על ערכה שחסרו בה חלקים.",
+      "latest": "2026-08"
+     }
+    ],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "as_of": "2026-12-24T21:44:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/us/wi/fitchburg/profile/retail-hobby-supplies/noble-knight-games-inc-0694-44098694",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists Noble Knight Games, Inc. as a corporation formed on 3 July 2002, with an A+ grade.",
+    "text_he": "ה-Better Business Bureau מציג את Noble Knight Games, Inc. כחברה שהוקמה ב-3 ביולי 2002, עם ציון A+.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2002-07-03"
+   },
+   {
+    "url": "https://www.nobleknight.com/About",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "Its site names Noble Knight Games, Inc. and says the shop was founded in 1997.",
+    "text_he": "באתר מופיעה Noble Knight Games, Inc., ולפיו החנות נוסדה ב-1997.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/nobleknight.com",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The address nobleknight.com was registered on 1999-08-16.",
+    "text_he": "הכתובת nobleknight.com נרשמה בתאריך 1999-08-16.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1999-08-16"
+   },
+   {
+    "url": "https://tcgshopfinder.com/tcgshop/united-states/wi/fitchburg/noble-knight-games/",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists it at 2835 Commerce Park Drive, Fitchburg, the address on its own site.",
+    "text_he": "מדריך חנויות קלפים מציג אותה ב-2835 Commerce Park Drive, פיצ'בורג, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "titan-toyz",
+  "checked_at": "2026-12-24T21:44:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/titantoyz.com",
+    "rating": 3.3,
+    "scale": 5,
+    "count": 25,
+    "recent_count": 5,
+    "one_star_percent": 28,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "An order was cancelled after the goods had been shown as in stock.",
+      "text_he": "הזמנה בוטלה אחרי שהמוצרים הוצגו כבמלאי.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A Pokémon pre-order was not sent and was cancelled. The shop says the buyer agreed to another solution.",
+      "text_he": "הזמנה מוקדמת של פוקימון לא נשלחה ובוטלה. החנות אומרת שהקונה הסכים לפתרון אחר.",
+      "latest": "2025-03",
+      "cards": true
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "In 2024 a buyer said the refund came only after a dispute with the bank.",
+      "text_he": "ב-2024 קונה סיפר שההחזר הגיע רק אחרי פנייה לבנק."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Unclear tracking, and import duties that buyers did not expect.",
+      "text_he": "מעקב לא ברור, ומיסי יבוא שהקונים לא ציפו להם.",
+      "latest": "2026-02"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Earlier reviews praise the packing.",
+      "text_he": "ביקורות ישנות יותר משבחות את האריזה."
+     }
+    ],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "as_of": "2026-12-24T21:44:00Z",
+    "caution": {
+     "en": "Few reviews, and only five from the last year.",
+     "he": "מעט ביקורות, ורק חמש מהן מהשנה האחרונה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/titantoyz.com",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The address titantoyz.com was registered on 2021-09-12.",
+    "text_he": "הכתובת titantoyz.com נרשמה בתאריך 2021-09-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-09-12"
+   },
+   {
+    "url": "https://www.dnb.com/business-directory/company-profiles.titan_toyz.0ffc524af6f569ad1d85bedc5266f142.html",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "Dun & Bradstreet lists it at 43 Goldthorne Ave, unit 202, Etobicoke, the address on its own site.",
+    "text_he": "Dun & Bradstreet מציגה אותה ב-43 Goldthorne Ave, יחידה 202, אטוביקו, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://titantoyz.com/policies/refund-policy",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "A cancellation can cost 15%, and deposits are not returned.",
+    "text_he": "ביטול יכול לעלות 15%, ומקדמות לא מוחזרות.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "card-dynasty",
+  "checked_at": "2026-12-24T21:44:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://judge.me/reviews/stores/carddynasty.ca",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 1827,
+    "invited": true,
+    "themes": [],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "as_of": "2026-12-24T21:44:00Z",
+    "caution": {
+     "en": "A rating from Judge.me, which the shop uses to ask buyers for reviews. Only the rating and the number were readable.",
+     "he": "דירוג מ-Judge.me, שהחנות משתמשת בו כדי לבקש ביקורות מקונים. אפשר היה לקרוא רק את הדירוג ואת המספר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://carddynasty.ca/policies/terms-of-service",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "The terms name Card Dynasty inc, 175 Chemin Jean-Adam #103, Saint-Sauveur.",
+    "text_he": "בתקנון מופיעה Card Dynasty inc, 175 Chemin Jean-Adam #103, Saint-Sauveur.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://valleesaintsauveur.com/en/directory/saint-sauveur/card-dynasty/",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The regional tourism site lists the shop at 175 Jean Adam #103, Saint-Sauveur, with the same phone number.",
+    "text_he": "אתר התיירות האזורי מציג את החנות ב-175 Jean Adam #103, Saint-Sauveur, עם אותו מספר טלפון.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://riftbound.org/events/stores/card-dynasty-saint-sauveur",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "An events site for the Riftbound card game lists two coming tournaments at the shop.",
+    "text_he": "אתר אירועים של משחק הקלפים Riftbound מציג שני טורנירים קרובים בחנות.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/carddynasty.ca",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The address carddynasty.ca was registered on 2025-04-03.",
+    "text_he": "הכתובת carddynasty.ca נרשמה בתאריך 2025-04-03.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-04-03"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://carddynasty.ca/policies/refund-policy",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "Cancelling a pre-order costs 10%, unless the buyer takes store credit.",
+    "text_he": "ביטול הזמנה מוקדמת עולה 10%, אלא אם הקונה לוקח זיכוי לחנות.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
+  "searched": []
  }
 ]
