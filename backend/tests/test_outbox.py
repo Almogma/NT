@@ -121,6 +121,7 @@ def test_a_pass_writes_the_events_the_cards_and_its_health(days, data):
     cards = Cards.model_validate_json((days.directory / "cards.json").read_text())
     active = [o for o in files.opportunities.items if o.stage in ("pending", "active")]
     assert [c["id"] for c in cards.cards] == [o.id for o in active]
+    assert all(c["verification"]["found_at"].endswith("Z") for c in cards.cards)
     assert drop.id in {e["id"] for e in cards.recent}
     assert len(cards.model_dump_json()) < 260_000  # the Worker reads it in 10 milliseconds
     known = {c["id"]: c for c in cards.suppliers}
