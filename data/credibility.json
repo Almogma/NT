@@ -2409,7 +2409,7 @@
  },
  {
   "supplier": "nosolomerch",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T10:25:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -2443,6 +2443,41 @@
      "en": "Very few reviews, so the rating says little.",
      "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
     }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.opinamos.io/nosolomerch",
+    "rating": 1.0,
+    "scale": 5,
+    "count": 4,
+    "recent_count": 0,
+    "one_star_percent": 100,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Three buyers wrote in February and March 2025 that paid pre-orders never shipped, One Piece boxes among them, and that messages went unanswered.",
+      "text_he": "שלושה קונים כתבו בפברואר ובמרץ 2025 שהזמנות מוקדמות ששולמו לא נשלחו, גם של קופסאות One Piece, ושהודעות נשארו בלי מענה.",
+      "latest": "2025-03",
+      "cards": true
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer who asked to cancel got no answer for a week. The store cancelled only after the bank opened a dispute.",
+      "text_he": "קונה שביקש לבטל לא קיבל מענה במשך שבוע. החנות ביטלה רק אחרי שהבנק פתח מחלוקת.",
+      "latest": "2025-10"
+     }
+    ],
+    "checked_at": "2026-12-24T10:25:00Z",
+    "as_of": "2026-12-24T10:25:00Z",
+    "caution": {
+     "en": "Only four reviews, all from February to October 2025. This site checks its reviews by hand, but it is a small one.",
+     "he": "רק ארבע ביקורות, כולן מפברואר עד אוקטובר 2025. האתר הזה בודק ביקורות ידנית, אבל הוא קטן."
+    }
    }
   ],
   "findings": [
@@ -2464,9 +2499,37 @@
     "text_he": "בתנאים מופיעים בעלים רשום, מספר מס וכתובת ב-Blanes, Girona.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.ocu.org/reclamar/lista-reclamaciones-publicas/pedido-no-entregado/e1ca0fc841fff75605",
+    "checked_at": "2026-12-24T10:25:00Z",
+    "kind": "third_party_report",
+    "text": "A complaint of November 2024 with the Spanish consumer organisation OCU says a pre-order of about €550 did not arrive on its release date and that messages went unanswered. It is marked closed, without an outcome.",
+    "text_he": "בתלונה מנובמבר 2024 בארגון הצרכנים הספרדי OCU נכתב שהזמנה מוקדמת של כ-550 אירו לא הגיעה במועד ההשקה, ושהודעות נשארו בלי מענה. היא מסומנת כסגורה, בלי פירוט התוצאה.",
+    "topic": "fulfilment",
+    "direction": "against"
+   },
+   {
+    "url": "https://www.ocu.org/reclamar/lista-reclamaciones-publicas/no-he-recibido-el-pedido-ni-co/6e8cf61bbec754a1b0",
+    "checked_at": "2026-12-24T10:25:00Z",
+    "kind": "third_party_report",
+    "text": "A complaint of December 2024 with OCU says a paid order of €6,840 from March 2024 was never delivered, and that calls and messages went unanswered. It is marked closed, without an outcome.",
+    "text_he": "בתלונה מדצמבר 2024 ב-OCU נכתב שהזמנה ששולמה ב-6,840 אירו במרץ 2024 לא סופקה, ושטלפונים והודעות נשארו בלי מענה. היא מסומנת כסגורה, בלי פירוט התוצאה.",
+    "topic": "fulfilment",
+    "direction": "against"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://www.opinamos.io/nosolomerch",
+    "checked_at": "2026-12-24T10:25:00Z",
+    "kind": "third_party_report",
+    "text": "Five reports on two sites tell of paid orders, mostly pre-orders, that were not delivered in 2024 and early 2025, with no answer to messages. How they ended is not known. The four Trustpilot reviews, from October 2025 to December 2026, are good.",
+    "text_he": "חמישה דיווחים בשני אתרים מספרים על הזמנות ששולמו, רובן מוקדמות, ולא סופקו ב-2024 ובתחילת 2025, בלי מענה להודעות. לא ידוע איך זה הסתיים. ארבע הביקורות ב-Trustpilot, מאוקטובר 2025 עד דצמבר 2026, טובות.",
+    "rule": "undelivered_orders",
+    "severity": 4
+   }
+  ],
   "searched": []
  },
  {
@@ -2978,7 +3041,7 @@
  },
  {
   "supplier": "skyfox",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T10:25:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -3027,6 +3090,20 @@
     "caution": {
      "en": "Very few reviews, so the rating says little.",
      "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   },
+   {
+    "platform": "google",
+    "url": "https://sportscardsnearme.ca/ontario/oshawa/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 2434,
+    "themes": [],
+    "checked_at": "2026-12-24T10:25:00Z",
+    "as_of": "2026-12-24T10:25:00Z",
+    "caution": {
+     "en": "Google's rating as quoted by a directory. It is mostly about the shop in Oshawa, not about online orders.",
+     "he": "הדירוג של Google כפי שצוטט במדריך חנויות. הוא בעיקר על החנות באושאווה, לא על הזמנות באינטרנט."
     }
    }
   ],
@@ -4468,8 +4545,61 @@
  },
  {
   "supplier": "opss-market",
-  "checked_at": "2026-12-23T23:09:26Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T10:25:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/onepikassaiyan.com",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 59,
+    "recent_count": 20,
+    "one_star_percent": 2,
+    "invited": true,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping and careful packing.",
+      "text_he": "משלוח מהיר ואריזה קפדנית.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly and helpful staff.",
+      "text_he": "צוות אדיב ועוזר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer found folded cards inside One Piece packs.",
+      "text_he": "קונה אחד מצא קלפים מקופלים בתוך חבילות One Piece.",
+      "latest": "2026-09",
+      "cards": true
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer complained about a pre-order and its refund.",
+      "text_he": "קונה אחד התלונן על הזמנה מוקדמת ועל ההחזר שלה.",
+      "latest": "2025-11",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-24T10:25:00Z",
+    "as_of": "2026-12-24T10:25:00Z",
+    "caution": {
+     "en": "The page is under the store's earlier address, onepikassaiyan.com. Most reviewers were invited by the store.",
+     "he": "העמוד רשום על הכתובת הקודמת של החנות, onepikassaiyan.com. רוב הכותבים הוזמנו לכתוב על ידי החנות."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/com/v1/domain/opssmarket.com",
@@ -4498,16 +4628,29 @@
     "text_he": "מרשם המע\"מ של האיחוד האירופי מציג את מספר המע\"מ כפעיל, על שם עוסק יחיד בפאנצה בשם אחר. החנות מציינת כתובת בפורלי, ולכן ההתאמה לא ודאית.",
     "topic": "registration",
     "direction": "neutral"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/onepikassaiyan.com",
+    "checked_at": "2026-12-24T10:25:00Z",
+    "kind": "third_party_report",
+    "text": "The store's earlier address, onepikassaiyan.com, was registered on 2022-07-20. It now leads to the current one.",
+    "text_he": "הכתובת הקודמת של החנות, onepikassaiyan.com, נרשמה בתאריך 2022-07-20. היום היא מובילה לכתובת הנוכחית.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-07-20"
+   },
+   {
+    "url": "https://www.cardtrader.com/it-IT/users/opssmarket",
+    "checked_at": "2026-12-24T10:25:00Z",
+    "kind": "third_party_report",
+    "text": "A seller called OPSSMARKET has 100% positive feedback from over 8,000 orders on the card marketplace CardTrader. Only the name links it to the store, so it does not count in the score.",
+    "text_he": "מוכר בשם OPSSMARKET מציג 100% משוב חיובי מיותר מ-8,000 הזמנות בזירת הקלפים CardTrader. רק השם מקשר אותו לחנות, ולכן זה לא נספר בציון.",
+    "topic": "fulfilment",
+    "direction": "neutral"
    }
   ],
   "risks": [],
-  "searched": [
-   {
-    "place": "trustpilot",
-    "result": "nothing",
-    "checked_at": "2026-12-23T22:30:00Z"
-   }
-  ]
+  "searched": []
  },
  {
   "supplier": "stalozaidimai",
@@ -4554,9 +4697,29 @@
  },
  {
   "supplier": "decks-y-mazos",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T10:25:00Z",
   "reviews": [],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://topdeck.gg/decksymazos",
+    "checked_at": "2026-12-24T10:25:00Z",
+    "kind": "third_party_report",
+    "text": "A tournament site lists it as an organiser at Boulevard Acapulco 402, Guadalupe, Mexico, and links to its site.",
+    "text_he": "אתר טורנירים מציג אותה כמארגנת ב-Boulevard Acapulco 402, Guadalupe, מקסיקו, ומקשר לאתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/decksymazos.com",
+    "checked_at": "2026-12-24T10:25:00Z",
+    "kind": "third_party_report",
+    "text": "The address decksymazos.com was registered on 2025-08-12.",
+    "text_he": "הכתובת decksymazos.com נרשמה בתאריך 2025-08-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-08-12"
+   }
+  ],
   "risks": [],
   "searched": [
    {
@@ -4887,7 +5050,7 @@
  },
  {
   "supplier": "p-rex-hobby",
-  "checked_at": "2026-12-23T23:21:00Z",
+  "checked_at": "2026-12-24T10:25:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -4942,9 +5105,28 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2022-07-31"
+   },
+   {
+    "url": "https://satellite.bandai-hobby.net/store/map_canada.php",
+    "checked_at": "2026-12-24T10:25:00Z",
+    "kind": "official_statement",
+    "text": "Bandai's model kit site lists it among hobby shops in Canada, at 8700 McKim Way, Unit 1193, Richmond. That is about model kits, not cards.",
+    "text_he": "אתר ערכות ההרכבה של בנדאי מציג אותה בין חנויות התחביבים בקנדה, ב-8700 McKim Way, יחידה 1193, ריצ'מונד. זה על ערכות הרכבה, לא על קלפים.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "checked_at": "2026-12-24T10:25:00Z",
+    "kind": "retailer_page",
+    "text": "Card pre-orders are final sale. Most take only a 5% deposit, and the buyer is refunded in full if supply falls short.",
+    "text_he": "הזמנות מוקדמות של קלפים הן מכירה סופית. ברובן נגבית רק מקדמה של 5%, ואם אין מספיק מלאי הקונה מקבל החזר מלא.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
   "searched": []
  },
  {
@@ -5449,8 +5631,32 @@
  },
  {
   "supplier": "rgfk",
-  "checked_at": "2026-12-24T04:30:02Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T10:25:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://reviews.ratingcaptain.com/pl/96327/rgfk",
+    "rating": 4.67,
+    "scale": 5,
+    "count": 12,
+    "as_of": "2022-06-11T00:00:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good customer service.",
+      "text_he": "שירות לקוחות טוב.",
+      "latest": "2021-12"
+     }
+    ],
+    "checked_at": "2026-12-24T10:25:00Z",
+    "caution": {
+     "en": "Google's rating as quoted by a review site in June 2022. Very few reviews, and all are old.",
+     "he": "הדירוג של Google כפי שצוטט באתר ביקורות ביוני 2022. מעט מאוד ביקורות, וכולן ישנות."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/PL/vat/8971845968",
