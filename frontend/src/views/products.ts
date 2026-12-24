@@ -1,6 +1,6 @@
 import { productArt } from "../art";
 import { leadCard, productCard } from "../cards";
-import { events, offers, productById, products, type Product } from "../data";
+import { EDITIONS, events, offers, productById, products, type Product, type Language } from "../data";
 import { formatDate, formatMonth, formatRange, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
 import { pick, t, tn, tr } from "../i18n";
@@ -20,8 +20,14 @@ import { allPosts } from "../finds";
 import { empty, followButton, header, layoutOf, link, outside, params as current, resultBar, saveListButton, section, select, sourceLink, tabs, type View } from "../view";
 
 /** The same product in the other language shares an id apart from its ending. */
-const family = (p: Product): string => p.id.replace(/-(en|ja)$/, "");
-const edition = (p: Product, code: "en" | "ja"): Product | undefined => productById.get(`${family(p)}-${code}`);
+const family = (p: Product): string => p.id.replace(/-(en|ja|fr)$/, "");
+const edition = (p: Product, code: Language): Product | undefined => productById.get(`${family(p)}-${code}`);
+
+/** The columns of a comparison: English and Japanese even where one is missing, unless the product exists in neither. */
+const columns = (id: string): Language[] => {
+  const known = EDITIONS.filter((code) => productById.has(`${id}-${code}`));
+  return known.some((code) => code === "en" || code === "ja") ? EDITIONS.filter((code) => code === "en" || code === "ja" || known.includes(code)) : known;
+};
 
 const releaseText = (p: Product): Html | string =>
   p.release_date ? html`${formatDate(p.release_date)} <small>${relativeDays(today(), p.release_date)}</small>` : t("date.none");
@@ -29,13 +35,15 @@ const releaseText = (p: Product): Html | string =>
 /** Pictures of each unit somebody has documented, so an unknown case size is never drawn as fact. */
 const unitsOf = (p: Product): string[] => [p.kind, ...p.units.map((u) => u.kind)];
 
-function compareTable(pair: (Product | undefined)[]): Html {
+function compareTable(id: string): Html {
+  const codes = columns(id);
+  const pair = codes.map((code) => productById.get(`${id}-${code}`));
   const dash = html`<span class="muted" aria-label="${t("unknown")}">–</span>`;
   const row = (label: string, cell: (p: Product) => Html | string | null) =>
     html`<tr><th scope="row">${label}</th>${pair.map((p) => html`<td>${(p && cell(p)) ?? dash}</td>`)}</tr>`;
   const kinds = [...new Set(pair.flatMap((p) => p?.units.map((u) => u.kind) ?? []))];
   return html`<div class="table-wrap"><table class="versus">
-    <thead><tr><td></td>${(["en", "ja"] as const).map((code) => html`<th scope="col">${language(code)}</th>`)}</tr></thead>
+    <thead><tr><td></td>${codes.map((code) => html`<th scope="col">${language(code)}</th>`)}</tr></thead>
     <tbody>
       ${row(t("product.name"), (p) => html`<a href="#/products?id=${p.id}"><bdi>${p.name}</bdi></a>${p.name_ja && html`<span class="ja block" lang="ja"><bdi>${p.name_ja}</bdi></span>`}`)}
       ${row(t("event.release"), (p) => (p.release_date ? formatDate(p.release_date) : null))}
@@ -59,8 +67,8 @@ function detail(p: Product, params: URLSearchParams): Html {
   const countries = [...new Set(leads.map((l) => l.supplier.country).filter((c) => c !== null))];
   const about = allPosts().filter((post) => post.products.includes(p.id));
   const dates = events.filter((e) => e.language === p.language && e.start === p.release_date);
-  const other = edition(p, p.language === "en" ? "ja" : "en");
   const missing = p.language === "en" ? "ja" : "en";
+  const alone = p.language !== "fr" && !edition(p, missing);
   const views = unitsOf(p);
   const shown = views.includes(params.get("unit") ?? "") ? params.get("unit")! : p.kind;
   const currency = displayCurrency();
@@ -103,7 +111,7 @@ function detail(p: Product, params: URLSearchParams): Html {
     ${live.history.some((h) => h.product === p.id) && section(t("supplier.history"), historyOf((h) => h.product === p.id))}
     ${historySection({ product: p.id })}
     ${freshSection(recordsOf(["product", "msrp"], p.id))}
-    ${section(t("product.editions"), html`${!other && html`<p class="quiet">${t("product.edition.none", { language: languageName(missing) })}</p>`}${compareTable([edition(p, "en"), edition(p, "ja")])}`)}
+    ${section(t("product.editions"), html`${alone && html`<p class="quiet">${t("product.edition.none", { language: languageName(missing) })}</p>`}${compareTable(family(p))}`)}
     ${about.length > 0 && section(t("product.posts"), html`<ul class="claims">${about.map((post) => html`<li>${pick(post.summary)} ${post.url && sourceLink(post)}</li>`)}</ul>`)}
     ${dates.length > 0 && section(t("product.dates"), html`<ul class="claims">${dates.map((e) => html`<li>${tr(e.title)}, ${formatRange(e.start, e.end)} ${sourceLink(e.source)}</li>`)}</ul>`)}
     ${section(t("product.sources"), html`<ul class="claims">${p.sources.map((s) => html`<li>${sourceLink(s)}</li>`)}</ul>${evidenceBox({ record: "product", ref: p.id })}`)}
@@ -158,7 +166,7 @@ export const productsView: View = {
       ${mode === "identify" ? identifier(params) : html`
       <form class="filters" data-filters>
         <input type="hidden" name="view" value="${mode}" />
-        ${mode !== "compare" && select(t("filter.language"), "language", [["", t("filter.all")], ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
+        ${mode !== "compare" && select(t("filter.language"), "language", [["", t("filter.all")], ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
         ${select(t("filter.type"), "kind", [["", t("filter.all")], ...kinds.map((k): [string, string] => [k, kindName(k)])], params)}
         ${mode === "compare" && html`<output>${t("filter.count", { n: families.length, total: new Set(products.map(family)).size })}</output>`}
         ${mode !== "compare" && html`${select(t("filter.code"), "code", [["", t("filter.all")], ...[...new Set(products.map((p) => p.code).filter((c) => c !== null))].map((c): [string, string] => [c, c])], params)}
@@ -168,9 +176,8 @@ export const productsView: View = {
       ${(mode === "" || mode === "upcoming") && resultBar("products", shown.length, products.length)}
       ${mode === "compare"
         ? html`<p class="muted">${t("products.compare.lead")}</p>${families.map((f) => {
-            const pair = [productById.get(`${f}-en`), productById.get(`${f}-ja`)];
-            const some = (pair[0] ?? pair[1])!;
-            return html`<section class="block pair"><div class="pair-art">${productArt(some)}<h2>${some.code ?? some.name}</h2></div>${compareTable(pair)}</section>`;
+            const some = products.find((p) => family(p) === f)!;
+            return html`<section class="block pair"><div class="pair-art">${productArt(some)}<h2>${some.code ?? some.name}</h2></div>${compareTable(f)}</section>`;
           })}`
         : !shown.length
           ? empty(t("products.none"), { text: t("do.clear.filters"), hash: "#/products" })

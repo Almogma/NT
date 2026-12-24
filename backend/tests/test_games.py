@@ -73,3 +73,51 @@ def test_only_bandai_can_name_a_distributor_of_another_game():
     # Without a listing, being Naruto's distributor says nothing about another game.
     seen = for_game(data, GAMES["one-piece"])
     assert next(s for s in seen.suppliers if s.id == verified.id).status == "trusted_candidate"
+
+
+def test_a_stores_own_rules_hold_for_every_game():
+    from ntintel.dataset import ALLOCATION_ANSWERS, AllocationTerms, read_dataset, store_terms
+
+    def answer(value: str, url: str) -> dict:
+        source = {"url": url, "checked_at": "2026-12-24T00:00:00Z", "kind": "retailer_page"}
+        return {"value": value, "source": source | {"text": "Read there."}}
+
+    empty = dict.fromkeys(ALLOCATION_ANSWERS)
+    policy, page = "https://shop.example/refunds", "https://shop.example/products/naruto-nt-01"
+    shared = [
+        {"supplier": "a", "products": None}
+        | empty
+        | {
+            "basis": answer("retailer_confirmed", policy),
+            "reducible": answer("yes", page),
+            "cancellation": answer("no", policy),
+            "deposit": answer("no", policy),
+        },
+        {"supplier": "b", "products": ["nt-01-en"]} | empty | {"deposit": answer("no", policy)},
+    ]
+    own = {"supplier": "a", "products": None} | empty | {"deposit": answer("refundable", policy)}
+    data = read_dataset(ROOT / "data").model_copy(
+        update={"allocations": [AllocationTerms.model_validate(own)]}
+    )
+    [row] = store_terms([AllocationTerms.model_validate(x) for x in shared], data)
+    # Nothing about one allocation or from a page about Naruto, and this game's answer comes first.
+    assert row.basis is None and row.reducible is None
+    assert row.cancellation and row.cancellation.value == "no"
+    assert row.deposit and row.deposit.value == "refundable"
+
+
+CASES = json.loads((ROOT / "frontend/src/samples/blister_cases.json").read_text("utf-8"))
+
+
+@pytest.mark.parametrize("case", CASES["cases"], ids=lambda c: c["title"])
+def test_a_blister_is_never_taken_for_something_else(monkeypatch, case):
+    from ntintel import identity
+
+    rules = json.loads((ROOT / GAMES["one-piece"].data / "recognition.json").read_text("utf-8"))
+    monkeypatch.setattr(identity, "_rules", lambda: rules)
+    raw = {"products": CASES["products"]}
+    data = Dataset.model_validate({name: raw.get(name, []) for name in Dataset.model_fields})
+    found = identity.identify(data, case["title"])
+    assert {name: getattr(found, name) for name in ("product", "unit", "comparable")} == {
+        name: case[name] for name in ("product", "unit", "comparable")
+    }

@@ -1,6 +1,6 @@
 import { landedUnit } from "../assumptions";
 import { leadCard, leadTable, offerTitle, place } from "../cards";
-import { offers, products, type Offer } from "../data";
+import { EDITIONS, offers, products, type Offer } from "../data";
 import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t } from "../i18n";
@@ -128,7 +128,7 @@ export const hunterView: View = {
         <input type="hidden" name="state" value="${params.get("state")}" /><input type="hidden" name="compare" value="${params.get("compare")}" />
         ${select(t("filter.product"), "product", [all, ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
         ${select(t("hunter.unit"), "unit", [all, ...[...new Set(offers.map((o) => o.unit))].map((u): [string, string] => [u, kindName(u)])], params)}
-        ${select(t("filter.language"), "language", [all, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
+        ${select(t("filter.language"), "language", [all, ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
         ${select(t("filter.country"), "country", [all, ...countries.map((c): [string, string] => [c, countryName(c)])], params)}
         ${select(t("msrp.filter"), "premium", [all, ...LIMITS.map((n): [string, string] => [n, t(`msrp.filter.${n}`)])], params)}
         <label>${t("hunter.max", { currency: displayCurrency() })} <input type="number" name="max" min="0" inputmode="decimal" value="${params.get("max")}" /></label>

@@ -5,7 +5,7 @@ import {
   BASES, CONDITIONS, FORMS, GRADERS, fromDeal, gain, history, holdings, left, newHolding, putHolding, rememberToday, removeHolding, sold, totals, worth,
   type Form, type Holding, type Worth,
 } from "../collection";
-import { productById, products, suppliers, supplierById, unitsOf } from "../data";
+import { EDITIONS, productById, products, suppliers, supplierById, unitsOf } from "../data";
 import { formatDate, today } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, t, term, tn } from "../i18n";
@@ -269,7 +269,7 @@ export const collectionView: View = {
             <label class="grow">${t("filter.search")}<input type="search" name="q" value="${text}" /></label>
             ${select(t("filter.sort"), "sort", [["", t("hot.sort.found")], ["value", t("col.total.value")], ["bought", t("col.bought")]], params)}
             ${select(t("col.form"), "form", [any, ...FORMS.map((f): [string, string] => [f, t(`col.form.${f}`)])], params)}
-            ${select(t("filter.language"), "language", [any, ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
+            ${select(t("filter.language"), "language", [any, ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
             ${places.length > 0 && select(t("col.location"), "location", [any, ...places.map((p): [string, string] => [p, p])], params)}
             <label class="toggle"><input type="checkbox" name="sold" value="1" ${params.has("sold") && "checked"} /><span>${t("col.show.all")}</span></label>
           </form>

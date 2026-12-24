@@ -20,6 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from pywebpush import WebPushException, webpush
 
 from ntintel.connectors import ZERO_DECIMAL
+from ntintel.dataset import Language
 from ntintel.games import GAME
 from ntintel.items import Item, Kind, Text, premium_text
 from ntintel.msrp import within_premium
@@ -59,7 +60,7 @@ class Rule(Model):
     products: list[str] = []
     suppliers: list[str] = []
     countries: list[str] = []
-    languages: list[Literal["en", "ja"]] = []
+    languages: list[Language] = []
     units: list[str] = []
     max_price: MaxPrice | None = None
     max_premium: float | None = None  # percent above Bandai's price; 0 is at or below it

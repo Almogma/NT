@@ -1,7 +1,7 @@
 import { landedUnit } from "../assumptions";
 import { offerTitle } from "../cards";
 import { bars } from "../charts";
-import { offers, products, type Language } from "../data";
+import { offers, products } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, list, t, tn, tr } from "../i18n";
@@ -109,7 +109,7 @@ export const pricesView: View = {
         : tab === "countries"
           ? countries(rows)
           : tab === "editions"
-            ? html`<p class="muted">${t("prices.editions.lead")}</p><div class="split even">${(["en", "ja"] as Language[]).map((code) => {
+            ? html`<p class="muted">${t("prices.editions.lead")}</p><div class="split even">${(["en", "ja"] as const).map((code) => {
                 const mine = rows.filter((l) => l.product.language === code);
                 return section(t(`edition.${code}`), mine.some((l) => l.perBox !== null) ? chart(mine, t(`edition.${code}`)) : html`<p class="quiet">${t("prices.editions.none", { language: languageName(code) })}</p>`);
               })}</div>`

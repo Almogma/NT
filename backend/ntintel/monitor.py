@@ -31,6 +31,8 @@ KIND_WORDS = {
     "booster_case": "booster case",
     "starter_deck": "starter deck",
     "double_pack": "double pack",
+    "blister": "blister",
+    "blister_case": "case of blisters",
 }
 
 

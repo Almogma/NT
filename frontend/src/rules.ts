@@ -99,7 +99,7 @@ export function findMistakes({ version, language, quiet, rules }: NotifySettings
   rules.forEach((rule, index) => {
     const at = `rules.${index}`;
     check(rule.kinds.every((k) => ITEM_KINDS.includes(k) || (k as string) === "israel_shipping"), `${at}.kinds`);
-    check(rule.languages.every((l) => ["en", "ja"].includes(l)), `${at}.languages`);
+    check(rule.languages.every((l) => ["en", "ja", "fr"].includes(l)), `${at}.languages`);
     check(rule.channels.every((c) => CHANNELS.includes(c)), `${at}.channels`);
     check([1, 2, 3].includes(rule.priority), `${at}.priority`);
     const limit = rule.max_price;

@@ -43,5 +43,6 @@
   {"host": "acardtcg.com", "reason": "Its terms bar web spiders and scraping."},
   {"host": "mypops.ca", "reason": "Its terms bar crawling and scraping."},
   {"host": "escollectible.com", "reason": "Its terms bar spiders, crawling and scraping."},
-  {"host": "boardgamebliss.com", "reason": "Its terms bar scraping and automated collection of product data."}
+  {"host": "boardgamebliss.com", "reason": "Its terms bar scraping and automated collection of product data."},
+  {"host": "destocktcg.fr", "reason": "Its terms bar bots, automated tools and monitoring of prices or stock."}
 ]

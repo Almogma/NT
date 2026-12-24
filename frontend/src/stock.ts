@@ -26,16 +26,19 @@ export function bestStock(leads: Lead[], listsNaruto: boolean): Stock {
 
 export const byStock = (a: Lead, b: Lead): number => STOCKS.indexOf(stockOf(a.offer)) - STOCKS.indexOf(stockOf(b.offer));
 
-/** The English and the Japanese edition of one set share it. */
-export const setOf = (p: Pick<Product, "id">): string => p.id.replace(/-(en|ja)$/, "");
+/** The editions of one set share it. */
+export const setOf = (p: Pick<Product, "id">): string => p.id.replace(/-(en|ja|fr)$/, "");
 /** One product for each set, to name it by. */
 export const SETS = new Map(products.toReversed().map((p) => [setOf(p), p]));
 
-const bare = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+const bare = (text: string): string => text.toLowerCase().replace(/[^a-z0-9א-ת]/g, "");
 /** The set that is asked for: the one chosen, or the one whose code is typed in the search. */
 export function askedSet(params: URLSearchParams): string | null {
   const chosen = params.get("set");
   if (chosen && SETS.has(chosen)) return chosen;
   const words = (params.get("q") ?? "").split(/\s+/).map(bare);
-  return [...SETS].find(([, p]) => p.code && words.includes(bare(p.code)))?.[0] ?? null;
+  const named = [...SETS].filter(([, p]) => p.code && words.includes(bare(p.code)));
+  // A set and its blisters have one code, and without the word the set is meant.
+  const blister = words.some((word) => /^blisters?$|^בליסטר/.test(word));
+  return (named.find(([, p]) => (p.kind === "blister") === blister) ?? named[0])?.[0] ?? null;
 }

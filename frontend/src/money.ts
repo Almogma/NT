@@ -4,6 +4,9 @@ import { load, save } from "./store";
 
 export const CURRENCIES = ["USD", "ILS", "EUR", "JPY", "GBP", "AUD", "CAD", "SGD", "MYR", "PHP", "HKD", "THB"];
 
+/** Stores ask in these too. They are converted, and not offered as a currency to show prices in. */
+const ASKED_IN = ["PLN", "SEK", "NOK", "DKK", "CHF", "MXN", "NZD", "KRW", "TWD"];
+
 /** ILS value of one unit of each currency, with where it came from. */
 export interface Rates {
   ilsPer: Record<string, number>;
@@ -48,7 +51,7 @@ export function setOverride(currency: string, ilsPerUnit: number | null): void {
 }
 
 export async function refreshRates(): Promise<void> {
-  const quotes = CURRENCIES.filter((c) => c !== "ILS").join(",");
+  const quotes = [...CURRENCIES.filter((c) => c !== "ILS"), ...ASKED_IN].join(",");
   const response = await fetch(`https://api.frankfurter.dev/v2/rates?base=ILS&quotes=${quotes}`);
   if (!response.ok) throw new Error(`Rate feed answered ${response.status}`);
   feed = parseRates((await response.json()) as Row[]);

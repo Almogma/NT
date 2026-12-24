@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.connectors import ZERO_DECIMAL
+from ntintel.dataset import Language
 from ntintel.msrp import AT
 
 Kind = Literal[
@@ -59,7 +60,7 @@ class Item(BaseModel):
     product: str | None = None
     supplier: str | None = None
     unit: str | None = None
-    language: Literal["en", "ja"] | None = None
+    language: Language | None = None
     country: str | None = None
     codes: list[str] = []
     state: str | None = None
@@ -92,6 +93,8 @@ UNITS = {
     "starter_case": Text(en="starter deck case", he="קייס חפיסות התחלה"),
     "starter_set": Text(en="starter set", he="ערכת התחלה"),
     "double_pack": Text(en="double pack", he="חבילה כפולה"),
+    "blister": Text(en="blister", he="בליסטר"),
+    "blister_case": Text(en="case of blisters", he="קייס בליסטרים"),
     "display": Text(en="double pack display", he="מארז חבילות כפולות"),
     "double_case": Text(en="double pack case", he="קייס חבילות כפולות"),
 }

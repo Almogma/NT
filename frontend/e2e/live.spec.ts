@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, openFilters, test } from "./site";
+import { expect, openFilters, test, remember } from "./site";
 
 const at = (time: string) => `2026-12-24T${time}:00Z`;
 const item = (id: number, over: object) => ({
@@ -61,6 +61,7 @@ const running = {
 test.use({ serviceWorkers: "block" });
 
 test("without any monitoring the site says so", async ({ page }) => {
+  await remember(page, { homeAdded: ["monitoring"] });
   await page.goto("#/command");
   await expect(page.getByText("Showing research last checked")).toBeVisible();
   await page.goto("#/feed");

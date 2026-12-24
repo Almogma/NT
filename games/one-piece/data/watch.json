@@ -61,7 +61,7 @@
     "kind": "retailer",
     "connector": "product_page",
     "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-24-packs-english",
-    "every_minutes": 180,
+    "every_minutes": 360,
     "offer": {
       "supplier": "universe-tcg",
       "product": "op-19-en",
@@ -79,7 +79,7 @@
     "kind": "retailer",
     "connector": "product_page",
     "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-booster-box-24-packs-english",
-    "every_minutes": 180,
+    "every_minutes": 360,
     "offer": {
       "supplier": "universe-tcg",
       "product": "eb-06-en",
@@ -97,7 +97,7 @@
     "kind": "retailer",
     "connector": "product_page",
     "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-box-12-packs-english",
-    "every_minutes": 180,
+    "every_minutes": 360,
     "offer": {
       "supplier": "universe-tcg",
       "product": "peb-01-en",
@@ -115,7 +115,7 @@
     "kind": "retailer",
     "connector": "product_page",
     "url": "https://www.turolgames.com/en/one-piece-tcg/135885-one-piece-card-game-booster-display-op-20-24-packs-english",
-    "every_minutes": 180,
+    "every_minutes": 360,
     "offer": {
       "supplier": "turol",
       "product": "op-20-en",
@@ -133,7 +133,7 @@
     "kind": "retailer",
     "connector": "product_page",
     "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
-    "every_minutes": 180,
+    "every_minutes": 360,
     "offer": {
       "supplier": "nosolomerch",
       "product": "eb-07-en",
@@ -151,7 +151,7 @@
     "kind": "retailer",
     "connector": "product_page",
     "url": "https://fantasiacards.de/products/one-piece-card-game-op19-come-in-world-display-jp",
-    "every_minutes": 180,
+    "every_minutes": 360,
     "offer": {
       "supplier": "fantasiacards",
       "product": "op-19-ja",
@@ -162,5 +162,2897 @@
     "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
     "allowed": true,
     "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-op-19-en-case",
+    "name": "Universe TCG, OP-19 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-case-12-boxes-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "op-19-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-op-20-en",
+    "name": "Universe TCG, OP-20 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-20-booster-box-24-packs-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "op-20-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-op-20-en-case",
+    "name": "Universe TCG, OP-20 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-20-booster-box-case-12-boxes-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "op-20-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-eb-07-en",
+    "name": "Universe TCG, EB-07 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-07-booster-box-24-packs-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "eb-07-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-eb-07-en-case",
+    "name": "Universe TCG, EB-07 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-07-case-12-booster-boxes-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "eb-07-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-eb-06-en-case",
+    "name": "Universe TCG, EB-06 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-case-12-booster-boxes-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "eb-06-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-peb-01-en-case",
+    "name": "Universe TCG, PEB-01 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-case-12-boxes-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "peb-01-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-turol-eb-07-en",
+    "name": "Turol Games, EB-07 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/136199-one-piece-card-game-booster-box-eb-07-display-24-booster-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "turol",
+      "product": "eb-07-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice and terms say nothing against automated reading. Only the price is followed: the page's data says it can be ordered while the page itself says it is waiting for stock.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-turol-peb-01-en",
+    "name": "Turol Games, PEB-01 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134513-one-piece-card-game-premium-extra-booster-display-peb-01-12-booster-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "turol",
+      "product": "peb-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice and terms say nothing against automated reading. Only the price is followed: the page's data says it can be ordered while the page itself says it is waiting for stock.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-turol-st-39-en",
+    "name": "Turol Games, ST-39 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134384-one-piece-card-game-st-39-starter-deck-1-decks-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "turol",
+      "product": "st-39-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice and terms say nothing against automated reading. Only the price is followed: the page's data says it can be ordered while the page itself says it is waiting for stock.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-turol-st-40-en",
+    "name": "Turol Games, ST-40 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134385-one-piece-card-game-st-40-starter-deck-1-decks-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "turol",
+      "product": "st-40-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice and terms say nothing against automated reading. Only the price is followed: the page's data says it can be ordered while the page itself says it is waiting for stock.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-turol-st-41-en",
+    "name": "Turol Games, ST-41 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134386-one-piece-card-game-st-41-starter-deck-1-decks-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "turol",
+      "product": "st-41-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice and terms say nothing against automated reading. Only the price is followed: the page's data says it can be ordered while the page itself says it is waiting for stock.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-turol-st-42-en",
+    "name": "Turol Games, ST-42 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134387-one-piece-card-game-st-42-starter-deck-1-decks-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "turol",
+      "product": "st-42-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice and terms say nothing against automated reading. Only the price is followed: the page's data says it can be ordered while the page itself says it is waiting for stock.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-turol-st-43-en",
+    "name": "Turol Games, ST-43 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134388-one-piece-card-game-st-43-starter-deck-1-decks-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "turol",
+      "product": "st-43-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice and terms say nothing against automated reading. Only the price is followed: the page's data says it can be ordered while the page itself says it is waiting for stock.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-turol-st-44-en",
+    "name": "Turol Games, ST-44 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134389-one-piece-card-game-st-44-starter-deck-1-decks-english",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "turol",
+      "product": "st-44-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Legal notice and terms say nothing against automated reading. Only the price is followed: the page's data says it can be ordered while the page itself says it is waiting for stock.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-the-one-piece-vault-op-19-en-case",
+    "name": "The One Piece Vault, OP-19 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/op-19-sealed-case-12-booster-boxes-english-pre-order",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "op-19-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-banana-games-eb-06-en",
+    "name": "Banana Games & Hobby, EB-06 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "banana-games",
+      "product": "eb-06-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://bananagames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-toywiz-op-19-en",
+    "name": "ToyWiz, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://toywiz.com/one-piece-trading-card-game-tbd-booster-box-op-19-english-24-packs-1/",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "toywiz",
+      "product": "op-19-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://toywiz.com/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-aquitaz-op-19-en",
+    "name": "Aquitaz, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "aquitaz",
+      "product": "op-19-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://aquitaz.se/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-op-20-en",
+    "name": "Oupi, OP-20 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/booster-box-one-piece/8496-op-20-sealed-booster-box-english-one-piece-card-game.html",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "oupi",
+      "product": "op-20-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-op-20-en-case",
+    "name": "Oupi, OP-20 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/sealed-booster-box-case/8497-op-20-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "oupi",
+      "product": "op-20-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-op-21-en",
+    "name": "Oupi, OP-21 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/booster-box-one-piece/8500-op-21-sealed-booster-box-english-one-piece-card-game.html",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "oupi",
+      "product": "op-21-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-op-21-en-case",
+    "name": "Oupi, OP-21 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "oupi",
+      "product": "op-21-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-op-19-en",
+    "name": "MasterPacks, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-booster-box-display-op-19-english-bandai-1762",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "op-19-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-op-20-en",
+    "name": "MasterPacks, OP-20 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-booster-box-op-20-english-bandai-2805",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "op-20-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-eb-07-en",
+    "name": "MasterPacks, EB-07 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-eb-07-extra-booster-display-24-boosters-en-3057",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "eb-07-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-eb-06-en",
+    "name": "MasterPacks, EB-06 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-extra-booster-box-eb-06-bandai-1309",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "eb-06-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-peb-01-en",
+    "name": "MasterPacks, PEB-01 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-premium-booster-the-best-peb-01-box-bandai-12-boosters-2310",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "peb-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-st-39-en",
+    "name": "MasterPacks, ST-39 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-39-bandai-2017",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "st-39-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-st-40-en",
+    "name": "MasterPacks, ST-40 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-40-english-bandai-2018",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "st-40-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-st-41-en",
+    "name": "MasterPacks, ST-41 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-41-english-bandai-2019",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "st-41-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-st-42-en",
+    "name": "MasterPacks, ST-42 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-42-english-bandai-2020",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "st-42-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-st-43-en",
+    "name": "MasterPacks, ST-43 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-43-english-bandai-2021",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "st-43-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-st-44-en",
+    "name": "MasterPacks, ST-44 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-44-bandai-2014",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "st-44-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-one-piece-vault-op-19-en",
+    "name": "The One Piece Vault, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/op-19-booster-box-display-english-pre-order",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "op-19-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-one-piece-vault-op-20-en",
+    "name": "The One Piece Vault, OP-20 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/op-20-booster-box-display-english-pre-order",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "op-20-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-one-piece-vault-op-21-en",
+    "name": "The One Piece Vault, OP-21 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/op-21-booster-box-display-english-pre-order",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "op-21-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-one-piece-vault-op-21-en-case",
+    "name": "The One Piece Vault, OP-21 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/op-21-sealed-case-12-booster-boxes-english-pre-order",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "op-21-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-one-piece-vault-eb-06-en",
+    "name": "The One Piece Vault, EB-06 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/eb06-booster-box-display-english-pre-order",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "eb-06-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-one-piece-vault-eb-06-en-case",
+    "name": "The One Piece Vault, EB-06 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/one-piece-card-game-eb06-sealed-case-12-booster-boxes-english-pre-order",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "eb-06-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-s-games-op-19-en",
+    "name": "S-Games, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op19",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "s-games",
+      "product": "op-19-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://s-games.at/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-s-games-op-20-en",
+    "name": "S-Games, OP-20 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://s-games.at/products/preorder-box-one-piece-card-game-op20",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "s-games",
+      "product": "op-20-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://s-games.at/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-s-games-eb-06-en",
+    "name": "S-Games, EB-06 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://s-games.at/products/preorder-box-one-piece-card-game-eb-06-extra-booster-tcg",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "s-games",
+      "product": "eb-06-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://s-games.at/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-s-games-eb-07-en",
+    "name": "S-Games, EB-07 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://s-games.at/products/preorder-one-piece-card-game-extra-booster-eb-07-eng",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "s-games",
+      "product": "eb-07-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://s-games.at/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-s-games-peb-01-en",
+    "name": "S-Games, PEB-01 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://s-games.at/products/preorder-tcg-one-piece-card-game-premium-extra-booster-display-peb-01-12-booster-en",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "s-games",
+      "product": "peb-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://s-games.at/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-uncommon-shop-op-19-en",
+    "name": "The Uncommon Shop, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://theuncommonshop.ch/en/product/one-piece-come-in-world-op19-booster-display/",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "the-uncommon-shop",
+      "product": "op-19-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://theuncommonshop.ch/agb/",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-uncommon-shop-op-20-en",
+    "name": "The Uncommon Shop, OP-20 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://theuncommonshop.ch/en/product/one-piece-booster-display-op20/",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "the-uncommon-shop",
+      "product": "op-20-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://theuncommonshop.ch/agb/",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-uncommon-shop-peb-01-en",
+    "name": "The Uncommon Shop, PEB-01 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://theuncommonshop.ch/en/product/one-piece-premium-extra-booster-display-peb01/",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "the-uncommon-shop",
+      "product": "peb-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://theuncommonshop.ch/agb/",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-p-rex-hobby-op-19-en",
+    "name": "P-Rex Hobby, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.prexhobby.com/products/one-piece-cg-op-19-booster",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "p-rex-hobby",
+      "product": "op-19-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.prexhobby.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-p-rex-hobby-op-20-en",
+    "name": "P-Rex Hobby, OP-20 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.prexhobby.com/products/one-piece-cg-op-20-booster",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "p-rex-hobby",
+      "product": "op-20-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.prexhobby.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-p-rex-hobby-eb-07-en",
+    "name": "P-Rex Hobby, EB-07 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.prexhobby.com/products/one-piece-cg-eb-07-extra-booster",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "p-rex-hobby",
+      "product": "eb-07-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.prexhobby.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-p-rex-hobby-peb-01-en",
+    "name": "P-Rex Hobby, PEB-01 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.prexhobby.com/products/one-piece-cg-peb-01-premium-extra-booster",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "p-rex-hobby",
+      "product": "peb-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.prexhobby.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-brickznmore-op-19-en",
+    "name": "Brickznmore, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op19-24-packs-en-vorbestellung",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "brickznmore",
+      "product": "op-19-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://brickznmore.myshopify.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-brickznmore-op-20-en",
+    "name": "Brickznmore, OP-20 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op20-24-packs-en-vorbestellung",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "brickznmore",
+      "product": "op-20-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://brickznmore.myshopify.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-tcg-europe-op-19-ja",
+    "name": "TCG Europe, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://tcgeurope.it/products/one-piece-op-19-come-in-world-box-jp",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "tcg-europe",
+      "product": "op-19-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://tcgeurope.it/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-tcg-europe-eb-06-ja",
+    "name": "TCG Europe, EB-06 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://tcgeurope.it/products/one-piece-eb-06-east-blue-box-jp",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "tcg-europe",
+      "product": "eb-06-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://tcgeurope.it/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-avacyn-tcg-op-19-en",
+    "name": "Avacyn's TCG, OP-19 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.avacynstcg.com/products/one-piece-tcg-title-tba-booster-box-op-19-pre-order",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "avacyn-tcg",
+      "product": "op-19-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.avacynstcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-avacyn-tcg-eb-06-en",
+    "name": "Avacyn's TCG, EB-06 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.avacynstcg.com/products/extra-booster-east-blue-box-extra-booster-east-blue-733408",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "avacyn-tcg",
+      "product": "eb-06-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.avacynstcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-toywiz-op-20-en",
+    "name": "ToyWiz, OP-20 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://toywiz.com/one-piece-trading-card-game-tbd-booster-box-op-20-english-24-packs/",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "toywiz",
+      "product": "op-20-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://toywiz.com/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-banana-games-op-21-en",
+    "name": "Banana Games & Hobby, OP-21 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-english-pre-order",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "banana-games",
+      "product": "op-21-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://bananagames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-banana-games-eb-07-en",
+    "name": "Banana Games & Hobby, EB-07 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-eb-07-booster-box-english-2027-07-23",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "banana-games",
+      "product": "eb-07-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://bananagames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-banana-games-op-21-en-case",
+    "name": "Banana Games & Hobby, OP-21 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-case-english-pre-order",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "banana-games",
+      "product": "op-21-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://bananagames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "list-aquitaz-op",
+    "name": "Aquitaz, all listings",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://aquitaz.se/en/collections/one-piece-booster-display",
+    "every_minutes": 720,
+    "offer": null,
+    "terms_url": "https://aquitaz.se/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Same shop and terms as its product page. Only the addresses of its One Piece Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "list-oupi-op",
+    "name": "Oupi, all listings",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://oupi.eu/en/413-pre-order-one-piece",
+    "every_minutes": 720,
+    "offer": null,
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Same shop and terms as its product page. Only the addresses of its One Piece Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "list-s-games-op",
+    "name": "S-Games, all listings",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://s-games.at/collections/one-piece-card-game",
+    "every_minutes": 720,
+    "offer": null,
+    "terms_url": "https://s-games.at/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Same shop and terms as its product page. Only the addresses of its One Piece Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "list-brickznmore-op",
+    "name": "Brickznmore, all listings",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://brickznmore.myshopify.com/collections/tcg-one-piece-card-game",
+    "every_minutes": 720,
+    "offer": null,
+    "terms_url": "https://brickznmore.myshopify.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Same shop and terms as its product page. Only the addresses of its One Piece Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "list-tcg-europe-op",
+    "name": "TCG Europe, all listings",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://tcgeurope.it/collections/preorder",
+    "every_minutes": 720,
+    "offer": null,
+    "terms_url": "https://tcgeurope.it/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Same shop and terms as its product page. Only the addresses of its One Piece Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "list-p-rex-hobby-op",
+    "name": "P-Rex Hobby, all listings",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://www.prexhobby.com/collections/one-piece-card-game",
+    "every_minutes": 720,
+    "offer": null,
+    "terms_url": "https://www.prexhobby.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Same shop and terms as its product page. Only the addresses of its One Piece Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-op-18-en",
+    "name": "Universe TCG, OP-18 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-24-packs-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "op-18-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-op-18-en-case",
+    "name": "Universe TCG, OP-18 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-case-12-boxes-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "op-18-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-op-16-en",
+    "name": "Universe TCG, OP-16 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-24-packs-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "op-16-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-op-16-en-case",
+    "name": "Universe TCG, OP-16 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-case-12-boxes-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "op-16-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-op-17-en",
+    "name": "Universe TCG, OP-17 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-17-kingdom-of-elbaf-booster-box-24-packs-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "op-17-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-eb-05-en",
+    "name": "Universe TCG, EB-05 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-05-booster-box-24-packs-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "eb-05-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-st-37-en",
+    "name": "Universe TCG, ST-37 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-the-desert-princess-and-the-pirates-st-37-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "st-37-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-st-38-en",
+    "name": "Universe TCG, ST-38 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-baroque-works-st-38-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "st-38-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-st-31-en",
+    "name": "Universe TCG, ST-31 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-red-monkey-d-luffy-st-31-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "st-31-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-sd-01-en",
+    "name": "Universe TCG, SD-01 set",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/one-piece-card-game-set-sail-deck-sd-01-sd-01-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "sd-01-en",
+      "unit": "starter_set"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-18-en",
+    "name": "FantasiaCards, OP-18 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op18-the-dominance-of-god-display-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-18-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-eb-05-en",
+    "name": "FantasiaCards, EB-05 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb05-heroines-edition-vol-2-display-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "eb-05-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-17-en",
+    "name": "FantasiaCards, OP-17 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op17-the-worlds-strongest-warriors-display-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-17-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-16-en",
+    "name": "FantasiaCards, OP-16 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op15-display-eng-vorbestellung-release-12-06-26",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-16-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-15-en",
+    "name": "FantasiaCards, OP-15 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op15-adventure-on-kamis-island-display-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-15-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-09-en",
+    "name": "FantasiaCards, OP-09 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-09-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-08-en",
+    "name": "FantasiaCards, OP-08 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op08-two-legends-display-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-08-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-07-en",
+    "name": "FantasiaCards, OP-07 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-op-07-booster-display-englisch",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-07-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-06-en",
+    "name": "FantasiaCards, OP-06 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op-06-booster-display-englisch",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-06-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-05-en",
+    "name": "FantasiaCards, OP-05 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op05-awakening-of-the-new-era-display-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-05-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-03-en",
+    "name": "FantasiaCards, OP-03 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op03-pillars-of-strength-display-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-03-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-18-ja",
+    "name": "FantasiaCards, OP-18 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op18-the-dominance-of-god-display-jp",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-18-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-eb-05-ja",
+    "name": "FantasiaCards, EB-05 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb05-heroines-edition-vol-2-display-jp-2",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "eb-05-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-17-ja",
+    "name": "FantasiaCards, OP-17 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op17-the-worlds-strongest-warriors-display-jp-1",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-17-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-16-ja",
+    "name": "FantasiaCards, OP-16 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op16-the-time-of-battle-display-jp",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-16-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-eb-04-ja",
+    "name": "FantasiaCards, EB-04 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb04-egghead-crisis-display-jp",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "eb-04-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-eb-03-ja",
+    "name": "FantasiaCards, EB-03 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb03-heroines-edition-display-jp-kopie",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "eb-03-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-prb-02-ja",
+    "name": "FantasiaCards, PRB-02 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-prb-02-the-best-booster-display-jp",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "prb-02-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-op-12-ja",
+    "name": "FantasiaCards, OP-12 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op12-bonds-of-master-and-disciple-display-jp-1",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "op-12-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-st-31-en",
+    "name": "FantasiaCards, ST-31 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-red-monkey-d-luffy-st-31-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "st-31-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-st-32-en",
+    "name": "FantasiaCards, ST-32 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-green-roronoa-zoro-st-32-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "st-32-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-st-33-en",
+    "name": "FantasiaCards, ST-33 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-blue-kuzan-st-33-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "st-33-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-st-34-en",
+    "name": "FantasiaCards, ST-34 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-purple-charlotte-katakuri-st-34-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "st-34-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-st-35-en",
+    "name": "FantasiaCards, ST-35 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-red-black-sabo-st-35-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "st-35-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasiacards-st-36-en",
+    "name": "FantasiaCards, ST-36 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-yellow-eustasscaptainkid-st-36-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasiacards",
+      "product": "st-36-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-aquitaz-op-16-en",
+    "name": "Aquitaz, OP-16 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://aquitaz.se/en/products/one-piece-op-16-the-time-of-battle-booster-display-24-pack-eng-limit-one-per-person",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "aquitaz",
+      "product": "op-16-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://aquitaz.se/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-aquitaz-op-14-en",
+    "name": "Aquitaz, OP-14 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://aquitaz.se/en/products/one-piece-the-azure-seas-seven-op-14-booster-display-24-pack-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "aquitaz",
+      "product": "op-14-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://aquitaz.se/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-aquitaz-op-18-en",
+    "name": "Aquitaz, OP-18 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://aquitaz.se/en/products/one-piece-op-18-the-dominance-of-god-booster-display-24-pack-eng",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "aquitaz",
+      "product": "op-18-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://aquitaz.se/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-aquitaz-op-17-en",
+    "name": "Aquitaz, OP-17 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://aquitaz.se/en/products/one-piece-op-17-the-worlds-strongest-warrior-booster-display-24-pack-eng-one-per-person",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "aquitaz",
+      "product": "op-17-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://aquitaz.se/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-op-18-en-case",
+    "name": "Oupi, OP-18 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "oupi",
+      "product": "op-18-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-op-17-en-case",
+    "name": "Oupi, OP-17 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "oupi",
+      "product": "op-17-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-op-16-en-case",
+    "name": "Oupi, OP-16 case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7211-op-16-sealed-booster-box-case-english-one-piece-card-game.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "oupi",
+      "product": "op-16-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-st-37-en",
+    "name": "Oupi, ST-37 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8395-starter-deck-the-desert-princess-and-the-pirates-st-37-english-one-piece-card-game.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "oupi",
+      "product": "st-37-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-st-38-en",
+    "name": "Oupi, ST-38 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8394-starter-deck-baroque-works-st-38-english-one-piece-card-game.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "oupi",
+      "product": "st-38-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-op-18-en",
+    "name": "MasterPacks, OP-18 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/2nd-wave-one-piece-card-game-booster-box-the-dominance-of-god-op-18-bandai-3000",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "op-18-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks-eb-05-en",
+    "name": "MasterPacks, EB-05 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/2nd-wave-one-piece-card-game-booster-box-display-eb-05-heroines-edition-vol-2-english-bandai-2999",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "eb-05-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-one-piece-vault-op-18-en",
+    "name": "The One Piece Vault, OP-18 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/one-piece-card-game-op-18-booster-box-display-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "op-18-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-one-piece-vault-eb-05-en",
+    "name": "The One Piece Vault, EB-05 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/eb05-booster-box-display-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "eb-05-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-one-piece-vault-op-16-en",
+    "name": "The One Piece Vault, OP-16 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/op-16-the-time-of-battle-booster-box-display-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "op-16-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-one-piece-vault-op-07-en",
+    "name": "The One Piece Vault, OP-07 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/op-07-500-years-into-the-future-booster-box-display-english",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "op-07-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-s-games-op-18-en",
+    "name": "S-Games, OP-18 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op18",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "s-games",
+      "product": "op-18-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://s-games.at/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-s-games-eb-05-en",
+    "name": "S-Games, EB-05 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-extra-booster-eb-05",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "s-games",
+      "product": "eb-05-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://s-games.at/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-s-games-st-37-en",
+    "name": "S-Games, ST-37 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://s-games.at/products/preorder-one-piece-card-game-starter-deck-st-37-tcg",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "s-games",
+      "product": "st-37-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://s-games.at/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-s-games-st-38-en",
+    "name": "S-Games, ST-38 deck",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://s-games.at/products/preorder-one-piece-card-game-starter-deck-st-38-tcg",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "s-games",
+      "product": "st-38-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://s-games.at/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-p-rex-hobby-op-18-en",
+    "name": "P-Rex Hobby, OP-18 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.prexhobby.com/products/one-piece-cg-op-18-booster",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "p-rex-hobby",
+      "product": "op-18-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.prexhobby.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-p-rex-hobby-eb-05-en",
+    "name": "P-Rex Hobby, EB-05 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.prexhobby.com/products/one-piece-cg-eb-05-extra-booster",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "p-rex-hobby",
+      "product": "eb-05-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.prexhobby.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-brickznmore-op-18-en",
+    "name": "Brickznmore, OP-18 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op-18-24-packs-en",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "brickznmore",
+      "product": "op-18-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://brickznmore.myshopify.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-brickznmore-eb-05-en",
+    "name": "Brickznmore, EB-05 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-eb-05-extra-booster-display-24-booster-en-vorbestellung",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "brickznmore",
+      "product": "eb-05-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://brickznmore.myshopify.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-brickznmore-op-17-en",
+    "name": "Brickznmore, OP-17 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-op-17-booster-display-24-booster-en-vorbestellung",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "brickznmore",
+      "product": "op-17-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://brickznmore.myshopify.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-decks-y-mazos-op-18-en",
+    "name": "Decks y Mazos, OP-18 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://decksymazos.com/products/one-piece-booster-display-op-18",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "decks-y-mazos",
+      "product": "op-18-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://decksymazos.com/pages/terminos-y-condiciones",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-decks-y-mazos-op-17-en",
+    "name": "Decks y Mazos, OP-17 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://decksymazos.com/products/one-piece-booster-display-op-17-ing",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "decks-y-mazos",
+      "product": "op-17-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://decksymazos.com/pages/terminos-y-condiciones",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-brints-op-16-ja",
+    "name": "Brints Collectibles, OP-16 box",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://brintsco.com/products/one-piece-card-game-op-16-the-time-of-battle-booster-box-jp",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "brints",
+      "product": "op-16-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://brintsco.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-18-blister",
+    "name": "PlayShop, OP-18 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-blister-la-domination-de-dieu-op-18",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-18-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-18-blister-case",
+    "name": "PlayShop, OP-18 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-la-domination-de-dieu-op-18",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-18-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-17-blister",
+    "name": "PlayShop, OP-17 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/blister-les-guerriers-les-plus-puissants-op-17",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-17-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-17-blister-case",
+    "name": "PlayShop, OP-17 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/case-blister-les-guerriers-les-plus-puissants-op-17",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-17-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-eb-05-blister",
+    "name": "PlayShop, EB-05 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-blister-heroines-edition-vol-2-eb-05",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "eb-05-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-eb-05-blister-case",
+    "name": "PlayShop, EB-05 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-heroines-edition-vol-2-eb-05",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "eb-05-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-16-blister",
+    "name": "PlayShop, OP-16 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-blister-l-heure-de-la-bataille-decisive-op-16",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-16-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-16-blister-case",
+    "name": "PlayShop, OP-16 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-l-heure-de-la-bataille-decisive-op-16",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-16-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-15-blister",
+    "name": "PlayShop, OP-15 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-15-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-15-blister-case",
+    "name": "PlayShop, OP-15 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-15-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-prb-02-blister",
+    "name": "PlayShop, PRB-02 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-blister-premium-booster-the-best-vol-2-prb-02",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "prb-02-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-prb-02-blister-case",
+    "name": "PlayShop, PRB-02 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-premium-booster-the-best-vol-2-prb-02",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "prb-02-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-14-blister-case",
+    "name": "PlayShop, OP-14 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-sept-de-la-mer-d-azur-op14-eb04",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-14-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-13-blister-case",
+    "name": "PlayShop, OP-13 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-successeurs-op-13",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-13-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-playshop-op-12-blister-case",
+    "name": "PlayShop, OP-12 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://playshop.fr/products/one-piece-case-blister-l-heritage-du-maitre-op-12",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "playshop",
+      "product": "op-12-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-op-15-blister",
+    "name": "LorenZone, OP-15 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "op-15-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-op-15-blister-case",
+    "name": "LorenZone, OP-15 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/case-blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "op-15-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-eb-05-blister",
+    "name": "LorenZone, EB-05 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/blister-one-piece-heroines-edition-vol-2-eb-05",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "eb-05-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-op-16-blister-case",
+    "name": "LorenZone, OP-16 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/case-blister-lheure-de-la-bataille-decisive-op16",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "op-16-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-figurines-goodies-op-18-blister-case",
+    "name": "Figurines-Goodies, OP-18 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.figurines-goodies.com/12413-case-de-24-blisters-one-piece-op-18-la-domination-de-dieu-carte-vf.html",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "figurines-goodies",
+      "product": "op-18-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://www.figurines-goodies.com/content/3-conditions-utilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-figurines-goodies-op-14-blister-case",
+    "name": "Figurines-Goodies, OP-14 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.figurines-goodies.com/11203-carton-de-24-boosters-sous-blisters-one-piece-op-14-les-sept-de-la-mer-d-azur-carte-vf.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "figurines-goodies",
+      "product": "op-14-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://www.figurines-goodies.com/content/3-conditions-utilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-figurines-goodies-op-13-blister-case",
+    "name": "Figurines-Goodies, OP-13 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.figurines-goodies.com/10971-carton-de-24-boosters-sous-blisters-one-piece-op-13-successeurs-carte-vf.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "figurines-goodies",
+      "product": "op-13-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://www.figurines-goodies.com/content/3-conditions-utilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-figurines-goodies-op-12-blister-case",
+    "name": "Figurines-Goodies, OP-12 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.figurines-goodies.com/10508-carton-de-24-boosters-sous-blisters-one-piece-op-12-l-heritage-du-maitre-carte-vf.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "figurines-goodies",
+      "product": "op-12-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://www.figurines-goodies.com/content/3-conditions-utilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-figurines-goodies-prb-02-blister",
+    "name": "Figurines-Goodies, PRB-02 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.figurines-goodies.com/10749-boosters-blisters-one-piece-the-best-2-prb-02-carte-vf.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "figurines-goodies",
+      "product": "prb-02-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://www.figurines-goodies.com/content/3-conditions-utilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasy-sphere-op-18-blister",
+    "name": "Fantasy Sphere, OP-18 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://en.fantasysphere.net/product/booster-blister-op18-one-piece-cg-op-18-fr-10045253",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasy-sphere",
+      "product": "op-18-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasy-sphere-op-17-blister",
+    "name": "Fantasy Sphere, OP-17 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://en.fantasysphere.net/product/booster-blister-op17-one-piece-cg-op-17-fr-10042442",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasy-sphere",
+      "product": "op-17-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasy-sphere-op-17-blister-case",
+    "name": "Fantasy Sphere, OP-17 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://en.fantasysphere.net/product/carton-de-24-boosters-blister-op17-one-piece-cg-op-17-fr-10042443",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasy-sphere",
+      "product": "op-17-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasy-sphere-op-16-blister",
+    "name": "Fantasy Sphere, OP-16 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://en.fantasysphere.net/product/booster-blister-op16-one-piece-cg-op-16-fr-10040808",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasy-sphere",
+      "product": "op-16-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasy-sphere-op-16-blister-case",
+    "name": "Fantasy Sphere, OP-16 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.fantasysphere.net/product/carton-de-24-boosters-blister-op16-one-piece-cg-op-16-fr-10040809",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasy-sphere",
+      "product": "op-16-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-ilan-tcg-belgium-op-17-blister-case",
+    "name": "Ilan TCG Belgium, OP-17 case of blisters",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "ilan-tcg-belgium",
+      "product": "op-17-blister-fr",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://ilantcgbelgium.com/conditions-generales",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-smartoys-op-18-blister",
+    "name": "Smartoys, OP-18 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.smartoys.be/catalog/trading-cards-one-piece-card-game-one-piece-card-game-pack-booster-sous-blister-domination-dieu-booster-aleatoire-p-4582770067439.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "smartoys",
+      "product": "op-18-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://www.smartoys.be/catalog/conditions-generales-n-2082.html",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-smartoys-op-16-blister",
+    "name": "Smartoys, OP-16 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.smartoys.be/catalog/trading-cards-one-piece-card-game-one-piece-card-game-pack-booster-sous-blister-lheure-bataille-booster-aleatoire-p-4582770058703.html",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "smartoys",
+      "product": "op-16-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://www.smartoys.be/catalog/conditions-generales-n-2082.html",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": false
   }
 ]
