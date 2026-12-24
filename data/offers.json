@@ -1323,7 +1323,7 @@
       "amount": 160,
       "currency": "EUR"
     },
-    "state": "unknown",
+    "state": "announced",
     "quantity": null,
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
@@ -1340,7 +1340,7 @@
       "amount": 25,
       "currency": "EUR"
     },
-    "state": "unknown",
+    "state": "announced",
     "quantity": null,
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
@@ -1357,7 +1357,7 @@
       "amount": 25,
       "currency": "EUR"
     },
-    "state": "unknown",
+    "state": "announced",
     "quantity": null,
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
@@ -1374,7 +1374,7 @@
       "amount": 25,
       "currency": "EUR"
     },
-    "state": "unknown",
+    "state": "announced",
     "quantity": null,
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
