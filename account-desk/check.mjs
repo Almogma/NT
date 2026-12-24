@@ -17,7 +17,7 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 await page.addInitScript((rows) => {
-  const data = { stores: Object.fromEntries(rows.map((r) => [r.id, r])), accounts: {}, addresses: {}, readings: {}, carts: {}, log: {} };
+  const data = { stores: Object.fromEntries(rows.map((r) => [r.id, r])), accounts: {}, addresses: {}, readings: {}, carts: {}, replies: {}, log: {} };
   const heard = {};
   const tell = (name) => heard[name]?.({ docs: Object.entries(data[name]).map(([id, d]) => ({ id, data: () => structuredClone(d) })) });
   window.saved = data;
@@ -75,6 +75,15 @@ const [cart] = Object.values((await saved()).carts);
 assert.deepEqual([cart.listing, cart.member, cart.add_to_cart, cart.ships_to_israel, cart.ships_to_us, cart.shipping_cost, cart.total], [listing, false, true, false, null, 0, null]);
 assert.equal(await page.locator("#carts article").count(), 1);
 
+// A store's reply is shown word for word, as text. A store that was asked and is silent says nothing about shipping.
+await page.evaluate(async () => {
+  const db = await window.claude.use();
+  await db.doc("replies/a").set({ store: "a", name: "Sample a", country: "GR", asked: "2026-12-24T06:00:00Z", at: "2026-12-24T07:00:00Z", text: "Yes, <b>we ship</b>.", ships_to_israel: true, link: "https://mail.example/" });
+  await db.doc("replies/b").set({ store: "b", name: "Sample b", country: "ES", asked: "2026-12-24T06:00:00Z", at: null, text: null, ships_to_israel: null, link: null });
+});
+assert.equal(await page.locator("#replies blockquote").innerText(), "Yes, <b>we ship</b>.");
+assert.deepEqual([await page.locator("#replies article").count(), await page.locator("#replies details li").count()], [1, 1]);
+
 const { routes, tiers, strong } = await page.evaluate(() => ({
   routes: [window.desk.routes({ goods: 100, direct: 60, domestic: 10, onward: 30, boxes: 2, cases: null }), window.desk.routes({ goods: 100, direct: null, domestic: 10, onward: 30, boxes: 1, cases: 0 })],
   tiers: window.desk.tiers([
@@ -89,6 +98,7 @@ assert.ok(new Set(strong).size === 50 && strong.every((p) => p.length === 24));
 for (const [name, width] of [["desktop", 1200], ["pane", 720], ["phone", 390]]) {
   await page.setViewportSize({ width, height: 900 });
   await fits();
+  if (pictures) await page.locator("#replies").screenshot({ path: `${pictures}/replies-${name}.png` });
   if (pictures) await page.screenshot({ path: `${pictures}/${name}.png` });
 }
 await page.locator("#lang").click();
