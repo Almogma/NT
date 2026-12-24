@@ -19,7 +19,16 @@ from urllib.parse import urlsplit
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel import history, runs
-from ntintel.dataset import (Checkout, CheckoutMethod, Claim, Dataset, MsrpRecord, Product, Source, Supplier)
+from ntintel.dataset import (
+    Checkout,
+    CheckoutMethod,
+    Claim,
+    Dataset,
+    MsrpRecord,
+    Product,
+    Source,
+    Supplier,
+)
 from ntintel.items import UNITS, Text, money
 from ntintel.opportunities import Opportunities, Opportunity
 
