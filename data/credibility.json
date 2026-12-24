@@ -11733,5 +11733,237 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "kantgame21",
+  "checked_at": "2026-12-24T23:49:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/kantgame21.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 38,
+    "recent_count": 10,
+    "one_star_percent": 0,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast and well packed delivery.",
+      "text_he": "משלוח מהיר וארוז היטב.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good communication and friendly staff.",
+      "text_he": "תקשורת טובה וצוות אדיב.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good prices.",
+      "text_he": "מחירים טובים.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-24T23:49:00Z",
+    "as_of": "2026-12-24T23:49:00Z",
+    "caution": {
+     "en": "All reviews give five stars. Of the 20 we read, 12 are from writers with a single review, eight are from April 2025, and none speaks of a pre-order.",
+     "he": "כל הביקורות נותנות חמישה כוכבים. מתוך 20 שקראנו, 12 הן של כותבים עם ביקורת אחת בלבד, שמונה הן מאפריל 2025, ואף אחת לא מדברת על הזמנה מוקדמת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kantgame21.com",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "The address kantgame21.com was registered on 2025-01-26.",
+    "text_he": "הכתובת kantgame21.com נרשמה בתאריך 2025-01-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-01-26"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.kantgame21.com/privacy-policy/",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "retailer_page",
+    "text": "Its refund and privacy pages give a name and an address in Vacallo, but no company and no register number.",
+    "text_he": "בעמודי ההחזרות והפרטיות מופיעים שם וכתובת בוואקאלו, אבל לא חברה ולא מספר רישום.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kantgame21.com",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "The site's address was registered in January 2025, less than two years ago.",
+    "text_he": "כתובת האתר נרשמה בינואר 2025, לפני פחות משנתיים.",
+    "rule": "new_domain",
+    "severity": 2
+   },
+   {
+    "url": "https://www.kantgame21.com/refund-policy/",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "retailer_page",
+    "text": "A buyer who cancels a pre-order may lose the deposit, while the Naruto page says that Bandai has not announced all the details of the case.",
+    "text_he": "קונה שמבטל הזמנה מוקדמת עלול לאבד את המקדמה, ובעמוד של נארוטו כתוב ש-Bandai עוד לא פרסמה את כל פרטי הקייס.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "otakura-it",
+  "checked_at": "2026-12-24T23:49:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/otakura.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 273,
+    "recent_count": 46,
+    "one_star_percent": 3,
+    "invited": true,
+    "as_of": "2026-10-09T15:59:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery with tracking.",
+      "text_he": "משלוח מהיר עם מעקב.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Well packed, and products in good condition.",
+      "text_he": "אריזה טובה ומוצרים במצב טוב.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Pre-orders came in full and on time.",
+      "text_he": "הזמנות מוקדמות הגיעו במלואן ובזמן.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A One Piece deck came with a slightly dented box.",
+      "text_he": "חפיסת וואן פיס הגיעה עם קופסה מעט מעוכה.",
+      "latest": "2026-12",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-24T23:49:00Z",
+    "caution": {
+     "en": "Part of the reviews were invited by the shop. We could not read the one star reviews, 3% of the total.",
+     "he": "חלק מהביקורות נכתבו בהזמנת החנות. לא יכולנו לקרוא את הביקורות עם כוכב אחד, 3% מהסך הכול."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://otakura.com/en/pages/returns-and-refunds-policy",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "retailer_page",
+    "text": "The returns page names an Italian limited partnership, VAT number IT13044310012.",
+    "text_he": "בעמוד ההחזרות מופיעה שותפות איטלקית רשומה, מספר מע\"מ IT13044310012.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/13044310012",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the number and names the same partnership, at Via Susa 35, Turin.",
+    "text_he": "מרשם המע\"מ האירופי מאשר את המספר ומציג את אותה שותפות, ב-Via Susa 35, טורינו.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/otakura.com",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "The address otakura.com was registered on 2023-09-05.",
+    "text_he": "הכתובת otakura.com נרשמה בתאריך 2023-09-05.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-09-05"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tako-games",
+  "checked_at": "2026-12-24T23:49:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://closo.co/tools/registry/places/p/trading-card-shops-tx-kyle-tako-games-and-collectibles",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 63,
+    "invited": null,
+    "as_of": "2026-10-01T00:00:00Z",
+    "themes": [],
+    "checked_at": "2026-12-24T23:49:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://closo.co/tools/registry/places/p/trading-card-shops-tx-kyle-tako-games-and-collectibles",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "A shop directory lists it at 19121 Marketplace Ave, Bldg. 2, Kyle, the address on its own site.",
+    "text_he": "מדריך חנויות מציג אותה ב-19121 Marketplace Ave, Bldg. 2, קייל, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://tcg.ravensburgerplay.com/events/510627",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "The play network of the Lorcana card game records a tournament of 10 players at the shop on 14 June 2026.",
+    "text_he": "רשת המשחק של Lorcana מתעדת טורניר של 10 שחקנים בחנות ב-14 ביוני 2026.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/takognc.com",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "The address takognc.com was registered on 2022-12-22.",
+    "text_he": "הכתובת takognc.com נרשמה בתאריך 2022-12-22.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-12-22"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
