@@ -140,6 +140,8 @@ class Repository:
                 shutil.copytree(source, self.work / part, ignore=ignore)
             else:
                 shutil.copy(source, self.work / part)
+        (self.work / "research").mkdir()
+        shutil.copy(ROOT / "research/excluded.json", self.work / "research")
         # The script calls uv. Here the tests' own Python stands in for it.
         tools = place / "tools"
         tools.mkdir()
@@ -185,7 +187,6 @@ class Repository:
     def research(self, change) -> str:
         """A research branch with its record and the change. Returns its commit."""
         self.git("checkout", "-q", "-b", "claude/research-1")
-        (self.work / "research").mkdir()
         (self.work / "research/run.json").write_text(json.dumps(RECORD))
         change()
         sha = self.commit("findings")
@@ -233,7 +234,7 @@ def test_a_finding_reaches_the_default_branch_as_one_commit(repository):
 
     assert repository.publish(sha) == ("published", "")
     assert repository.published()[:2] == ["Daily research: 1 offers updated", "other work"]
-    assert not (repository.work / "research").exists()
+    assert not (repository.work / "research/run.json").exists()
     offers = json.loads((repository.work / "data/offers.json").read_text())
     assert offers[0]["state"] == "sold_out"
 

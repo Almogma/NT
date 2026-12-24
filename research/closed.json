@@ -67,7 +67,7 @@
   {"host": "heavyarm-asia.com", "reason": "Its terms bar data mining and extraction."},
   {"host": "cartellgames.com.au", "reason": "Its terms bar robots and AI tools."},
   {"host": "thekavecollectibles.com", "reason": "Its terms bar automated reading."},
-  {"host": "collectorsemporium.com", "reason": "Its terms bar automated reading."},
+  {"host": "collectorsemporium.com", "reason": "Its terms bar automated reading. The owner also left this shop out: research/excluded.json."},
   {"host": "popcollectibles.ca", "reason": "Its terms bar automated reading."},
   {"host": "x-playground.com", "reason": "Its terms bar automated reading."},
   {"host": "pushas.com", "reason": "Its terms bar automated reading."},

@@ -1,9 +1,9 @@
 from datetime import UTC, datetime
 
 import pytest
-from pydantic import ValidationError
+from pydantic import HttpUrl, ValidationError
 
-from ntintel.dataset import Dataset, Destination, find_problems, read_dataset
+from ntintel.dataset import Dataset, Destination, excluded_hosts, find_problems, read_dataset
 
 
 @pytest.fixture(scope="module")
@@ -193,3 +193,12 @@ def test_delivery_in_the_usa_is_no_evidence_for_a_narrower_destination(place):
     others = [broken if s is supplier else s for s in data.suppliers]
     problems = find_problems(data.model_copy(update={"suppliers": others}))
     assert f"supplier {supplier.id}: the evidence for {place} never mentions it" in problems
+
+
+@pytest.mark.parametrize("name", ["suppliers", "research_backlog"])
+def test_a_shop_the_owner_left_out_cannot_return(data, name):
+    host = min(excluded_hosts())
+    row = getattr(data, name)[0]
+    back = row.model_copy(update={"website": HttpUrl(f"https://store.{host}/shop")})
+    problems = find_problems(data.model_copy(update={name: [back, *getattr(data, name)[1:]]}))
+    assert any("the owner left this shop out" in p for p in problems)
