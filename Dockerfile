@@ -16,6 +16,7 @@ COPY backend ./
 RUN uv sync --locked --no-dev
 COPY data ../data
 COPY games ../games
+COPY research ../research
 COPY --from=site /app/frontend/dist ../frontend/dist
 ENV PATH="/app/backend/.venv/bin:$PATH" PYTHONUNBUFFERED=1
 USER nobody

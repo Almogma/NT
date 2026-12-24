@@ -65,5 +65,7 @@
   {"host": "instagram.com", "reason": "Its robots.txt bars automated reading without written permission."},
   {"host": "opshop.it", "reason": "Its terms bar scraping that burdens the service or breaks the law, and publishing its content. Treated as closed to be safe."},
   {"host": "heavyarm-asia.com", "reason": "Its terms bar data mining and extraction."},
-  {"host": "cartellgames.com.au", "reason": "Its terms bar robots and AI tools."}
+  {"host": "cartellgames.com.au", "reason": "Its terms bar robots and AI tools."},
+  {"host": "collectorsemporium.com", "reason": "Its terms bar automated reading. The owner also left this shop out: research/excluded.json."},
+  {"host": "tcglegit.com", "reason": "Its terms bar automated reading."}
 ]

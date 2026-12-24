@@ -924,6 +924,12 @@ class Dataset(Model):
     sets: list[SetProfile] = []
 
 
+def excluded_hosts() -> set[str]:
+    """Shops the owner decided to leave out, so that nothing adds them again."""
+    rows = json.loads((ROOT / "research/excluded.json").read_text("utf-8"))
+    return {row["host"] for row in rows}
+
+
 def read_dataset(directory: Path | None = None) -> Dataset:
     """The chosen game's data, or that of one folder."""
     data = Dataset(
@@ -1071,6 +1077,13 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
         for entry in data.research_backlog
         if entry.id in supplier_ids or (entry.website and _site(entry.website) in websites)
     ]
+    excluded = excluded_hosts()
+    for kind, rows in (("supplier", data.suppliers), ("research_backlog", data.research_backlog)):
+        problems += [
+            f"{kind} {row.id}: the owner left this shop out, see research/excluded.json"
+            for row in rows
+            if row.website and _on_host(row.website, excluded)
+        ]
     problems += [
         f"forwarder {f.id}: destination stated without evidence"
         for f in data.forwarders
@@ -1156,6 +1169,11 @@ def _hours(event: Event) -> list[str]:
 def _site(url: HttpUrl) -> str:
     """The address that identifies a shop. Marketplaces host many shops, so the path counts."""
     return f"{(url.host or '').removeprefix('www.')}{(url.path or '').rstrip('/')}"
+
+
+def _on_host(url: HttpUrl, hosts: set[str]) -> bool:
+    """Also true for a subdomain, such as store.example.com."""
+    return any(f".{url.host or ''}".endswith(f".{host}") for host in hosts)
 
 
 def _names_israel(claim: Claim) -> bool:
