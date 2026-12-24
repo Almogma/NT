@@ -816,6 +816,7 @@ def _supplier_conflicts(supplier: Supplier) -> list[str]:
 
 
 INDEPENDENT = {"official_statement", "third_party_report"}
+NAMELESS_VAT = ("/vies/rest-api/ms/DE/", "/vies/rest-api/ms/ES/")  # these hide the holder's name
 
 
 def _credibility_problems(data: Dataset, now: datetime) -> list[str]:
@@ -860,6 +861,8 @@ def _credibility_problems(data: Dataset, now: datetime) -> list[str]:
                 problems.append(f"{label}: {finding.topic} needs a date")
             if finding.topic == "registration" and finding.kind not in INDEPENDENT:
                 problems.append(f"{label}: a registration needs the register as its source")
+            if finding.direction == "supports" and any(p in str(finding.url) for p in NAMELESS_VAT):
+                problems.append(f"{label}: this VAT register names no holder, so it is neutral")
             if finding.since and finding.since > now.date():
                 problems.append(f"{label}: {finding.topic} starts in the future")
         for risk in record.risks:

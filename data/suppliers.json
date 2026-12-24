@@ -17159,23 +17159,23 @@
     "risks": [
       {
         "url": "https://www.trustpilot.com/review/efantasy.gr",
-        "checked_at": "2026-12-24T06:33:00Z",
+        "checked_at": "2026-12-24T06:40:00Z",
         "kind": "third_party_report",
         "text": "Several Trustpilot reviewers from different countries say card pre-orders were cancelled after months, citing allocation limits. 52% of 52 reviews give one star.",
         "text_he": "כמה מבקרים ממדינות שונות כותבים ב-Trustpilot שהזמנות מוקדמות של קלפים בוטלו אחרי חודשים בגלל הקצאה. 52% מתוך 52 ביקורות הן של כוכב אחד.",
         "quote": null,
         "rule": "cancelled_preorder",
-        "severity": 5
+        "severity": 4
       },
       {
         "url": "https://www.trustpilot.com/review/efantasy.gr",
-        "checked_at": "2026-12-24T06:33:00Z",
+        "checked_at": "2026-12-24T06:40:00Z",
         "kind": "third_party_report",
-        "text": "Several reviewers say promised refunds did not arrive. Some opened payment disputes.",
-        "text_he": "כמה מבקרים כותבים שהחזרים שהובטחו לא הגיעו. חלקם פתחו מחלוקת על התשלום.",
+        "text": "At least eight reviewers say a refund for a cancelled pre-order did not arrive. Some opened payment disputes. We could not confirm the reports.",
+        "text_he": "לפחות שמונה מבקרים כותבים שהחזר על הזמנה מוקדמת שבוטלה לא הגיע. חלקם פתחו מחלוקת על התשלום. לא הצלחנו לאמת את הדיווחים.",
         "quote": null,
         "rule": "refund_not_paid",
-        "severity": 5
+        "severity": 4
       }
     ],
     "city": "Thessaloniki",
