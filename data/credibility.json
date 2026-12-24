@@ -5667,5 +5667,111 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "buzzer-gr",
+  "checked_at": "2026-12-24T07:17:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.skroutz.gr/shop/23546/Buzzer",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 54,
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Careful packaging: 93% were satisfied with it over the last year.",
+      "text_he": "אריזה קפדנית: 93% היו מרוצים ממנה בשנה האחרונה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "90% say that the order came on time.",
+      "text_he": "90% כותבים שההזמנה הגיעה בזמן.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer did not get what they expected.",
+      "text_he": "קונה אחד לא קיבל את מה שציפה לו.",
+      "latest": "2026-10"
+     }
+    ],
+    "checked_at": "2026-12-24T07:17:00Z",
+    "as_of": "2026-12-24T07:17:00Z",
+    "caution": {
+     "en": "Skroutz shows 4.9 from 54 ratings, and 174 good and 13 bad among 187 reviews, without explaining the difference. They are about orders in general, mostly inside Greece, and not about card pre-orders.",
+     "he": "ב-Skroutz מופיע 4.9 לפי 54 דירוגים, וגם 174 ביקורות טובות ו-13 רעות מתוך 187, בלי הסבר להבדל. הן על הזמנות בכלל, רובן בתוך יוון, ולא על הזמנות מוקדמות של קלפים."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.bestprice.gr/m/13583/buzzer.html",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 11,
+    "themes": [],
+    "checked_at": "2026-12-24T07:17:00Z",
+    "as_of": "2026-12-24T07:17:00Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/802013750",
+    "checked_at": "2026-12-24T07:17:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms VAT number EL802013750 as active, for a partnership trading as Buzzer GR at the store's address.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר EL802013750 פעיל, על שם שותפות בשם המסחרי Buzzer GR בכתובת של החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://buzzer.gr/oroi-chrisis/",
+    "checked_at": "2026-12-24T07:17:00Z",
+    "kind": "supplier_document",
+    "text": "The terms name the business, its address in Tavros, tax number 802013750 and company registry number 168144703000.",
+    "text_he": "בתנאים מופיעים שם העסק, הכתובת ב-Tavros, מספר המס 802013750 ומספר רישום החברה 168144703000.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.top100ofgreece.eu/company/3241272/buzzer-gr",
+    "checked_at": "2026-12-24T07:17:00Z",
+    "kind": "third_party_report",
+    "text": "A Greek business award lists the shop as Buzzer.gr, at 86 Grigoriou Lambraki, Tavros, among toy stores for 2023 and 2024. It quotes 4.8 of 5 from 264 Google Maps ratings, which we could not check at the source.",
+    "text_he": "פרס עסקים יווני מציג את החנות בשם Buzzer.gr, ב-86 Grigoriou Lambraki, Tavros, בין חנויות הצעצועים של 2023 ו-2024. הוא מצטט 4.8 מתוך 5 לפי 264 דירוגים ב-Google Maps, שלא יכולנו לבדוק במקור.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.skroutz.gr/shop/23546/Buzzer",
+    "checked_at": "2026-12-24T07:17:00Z",
+    "kind": "third_party_report",
+    "text": "The Greek marketplace Skroutz says that the store has sold there for more than three years, with over 400 orders a week.",
+    "text_he": "אתר המסחר היווני Skroutz כותב שהחנות מוכרת בו יותר משלוש שנים, עם יותר מ-400 הזמנות בשבוע.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-12-24"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T07:17:00Z"
+   }
+  ]
  }
 ]
