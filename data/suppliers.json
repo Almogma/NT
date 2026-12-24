@@ -27061,7 +27061,7 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": null,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -27192,7 +27192,41 @@
         }
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.steelcitycollectibles.com/terms-conditions",
+          "checked_at": "2026-12-24T20:03:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.steelcitycollectibles.com/terms-conditions",
+          "checked_at": "2026-12-24T20:03:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.steelcitycollectibles.com/terms-conditions",
+          "checked_at": "2026-12-24T20:03:00Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://www.steelcitycollectibles.com/terms-conditions",
@@ -27202,6 +27236,33 @@
         "text_he": "היא רשאית להגביל כמה אדם או כתובת יכולים להזמין, ולבטל הזמנה גם אחרי תשלום.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://www.steelcitycollectibles.com/presale-information",
+        "checked_at": "2026-12-24T20:03:00Z",
+        "kind": "retailer_page",
+        "text": "The full price is charged when a pre-order is placed, and it stays fixed until delivery.",
+        "text_he": "המחיר המלא נגבה בעת ההזמנה המוקדמת, והוא לא משתנה עד המשלוח.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.steelcitycollectibles.com/presale-information",
+        "checked_at": "2026-12-24T20:03:00Z",
+        "kind": "retailer_page",
+        "text": "Cancelling a pre-order is up to the shop and may cost 10%. After 180 days it may return site credit instead of money.",
+        "text_he": "ביטול הזמנה מוקדמת תלוי בהסכמת החנות ועשוי לעלות 10%. אחרי 180 יום היא רשאית להחזיר זיכוי באתר במקום כסף.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.steelcitycollectibles.com/returns-and-exchanges",
+        "checked_at": "2026-12-24T20:03:00Z",
+        "kind": "retailer_page",
+        "text": "Sales of cards, boxes and cases are final. A return may be considered only if asked for on the day of delivery, with the seal intact.",
+        "text_he": "המכירה של קלפים, בוקסים וקייסים סופית. החזרה תישקל רק אם מבקשים אותה ביום המסירה והאטימה שלמה.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-24T19:58:40Z",
