@@ -131,7 +131,9 @@ async function render(): Promise<void> {
   const root = document.createElement("div");
   root.className = `view view-${page.path}`;
   // A page whose code is still on its way shows shapes, but only if it takes long enough to notice.
-  const slow = setTimeout(() => mine === turn && main.replaceChildren(document.createRange().createContextualFragment(String(waiting(t("app.loading"))))), 200);
+  // A page that is drawn again, such as for new live data, stays up until its next drawing is ready.
+  const again = main.querySelector(`:scope > .view-${page.path}`) !== null;
+  const slow = setTimeout(() => mine === turn && !again && main.replaceChildren(document.createRange().createContextualFragment(String(waiting(t("app.loading"))))), 200);
   try {
     const view = await page.load().finally(() => clearTimeout(slow));
     if (mine !== turn) return; // The reader has moved on while this page was loading.
