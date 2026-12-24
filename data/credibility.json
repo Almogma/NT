@@ -5773,5 +5773,203 @@
     "checked_at": "2026-12-24T07:17:00Z"
    }
   ]
+ },
+ {
+  "supplier": "acardtcg",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/acardtcg.com",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The address acardtcg.com was registered on 2023-05-02.",
+    "text_he": "הכתובת acardtcg.com נרשמה בתאריך 2023-05-02.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-05-02"
+   },
+   {
+    "url": "https://asia.pokemon-card.com/hk/archive/special/card/classic/assets/images/%E3%80%90HK%E3%80%91Classic%E9%A0%90%E8%B3%BC%E5%BA%97%E5%AE%B6%E5%90%8D%E5%96%AE.pdf",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The official Pokémon card site for Hong Kong listed its shop, with this address, among those taking pre-orders for the Classic set. The list has no date.",
+    "text_he": "אתר הקלפים הרשמי של פוקימון להונג קונג כלל את החנות, בכתובת הזאת, ברשימת החנויות שלקחו הזמנות לסט Classic. ברשימה אין תאריך.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.acardtcg.com/pages/about",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "retailer_page",
+    "text": "Its page gives an address in San Po Kong, but no company name or registration number.",
+    "text_he": "בעמוד שלה יש כתובת ב-San Po Kong, אבל אין שם חברה או מספר רישום.",
+    "topic": "address",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T07:51:30Z"
+   }
+  ]
+ },
+ {
+  "supplier": "general-card-shop-hk",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/generalcardshop.com",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The address generalcardshop.com was registered on 2024-06-05 although the store says it has sold cards since 1991.",
+    "text_he": "הכתובת generalcardshop.com נרשמה בתאריך 2024-06-05 אף שהחנות כותבת שהיא מוכרת קלפים מאז 1991.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-06-05"
+   },
+   {
+    "url": "https://asia.pokemon-card.com/hk/archive/special/card/classic/assets/images/%E3%80%90HK%E3%80%91Classic%E9%A0%90%E8%B3%BC%E5%BA%97%E5%AE%B6%E5%90%8D%E5%96%AE.pdf",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The official Pokémon card site for Hong Kong listed its shop, with this address, among those taking pre-orders for the Classic set. The list has no date.",
+    "text_he": "אתר הקלפים הרשמי של פוקימון להונג קונג כלל את החנות, בכתובת הזאת, ברשימת החנויות שלקחו הזמנות לסט Classic. ברשימה אין תאריך.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T07:51:30Z"
+   }
+  ]
+ },
+ {
+  "supplier": "pochacards",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/pochacards.com",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The address pochacards.com was registered on 2026-01-15, so the website is less than a year old.",
+    "text_he": "הכתובת pochacards.com נרשמה בתאריך 2026-01-15, כלומר האתר קיים פחות משנה.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-01-15"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/pochacards.com",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "retailer_page",
+    "text": "The website address was registered in January 2026 and already takes deposits.",
+    "text_he": "כתובת האתר נרשמה בינואר 2026, והאתר כבר לוקח מקדמות.",
+    "quote": null,
+    "rule": "new_domain",
+    "severity": 2
+   },
+   {
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "retailer_page",
+    "text": "Its page shows an address and a phone number, but no company name or registration number.",
+    "text_he": "בדף יש כתובת וטלפון, אבל אין שם חברה או מספר רישום.",
+    "quote": null,
+    "rule": "no_legal_identity",
+    "severity": 2
+   },
+   {
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "retailer_page",
+    "text": "Online orders are paid only by FPS bank transfer, deposit included. That gives the buyer no protection if the goods do not come.",
+    "text_he": "הזמנות באינטרנט, כולל מקדמה, משולמות רק בהעברה בנקאית FPS. היא לא מגינה על הקונה אם הסחורה לא מגיעה.",
+    "quote": null,
+    "rule": "irreversible_payment_only",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "kritik",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/llibreriakritik.com",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The address llibreriakritik.com was registered on 2021-11-23.",
+    "text_he": "הכתובת llibreriakritik.com נרשמה בתאריך 2021-11-23.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-11-23"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "hope-club",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T07:51:30Z"
+   }
+  ]
+ },
+ {
+  "supplier": "up-next-hk",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.facebook.com/Up.Next.HK/",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "It has a Facebook page under the same name. The page cannot be read automatically, so its reviews are not checked.",
+    "text_he": "יש לה עמוד פייסבוק באותו שם. אי אפשר לקרוא אותו אוטומטית, ולכן הביקורות בו לא נבדקו.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T07:51:30Z"
+   }
+  ]
+ },
+ {
+  "supplier": "player1-il",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T07:51:30Z"
+   }
+  ]
  }
 ]
