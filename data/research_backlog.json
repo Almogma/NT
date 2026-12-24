@@ -33,6 +33,17 @@
     "found_at": "2026-12-23T22:26:00Z"
   },
   {
+    "id": "beam-card-shop",
+    "name": "Beam Card Shop",
+    "country": "NL",
+    "website": "https://beamcardshop.com/",
+    "reason": "A Dutch shop with One Piece, rated 4.8 in about 4,300 reviews. Israel is not among its 40 checkout countries.",
+    "reason_he": "חנות הולנדית עם One Piece וציון 4.8 בכ-4,300 ביקורות. ישראל לא ב-40 המדינות שבקופה.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-24T06:33:00Z"
+  },
+  {
     "id": "beanie-games",
     "name": "Beanie Games",
     "country": "GB",
@@ -77,15 +88,15 @@
     "found_at": "2026-12-23T22:26:00Z"
   },
   {
-    "id": "cards-hive-gr",
-    "name": "CardsHive",
+    "id": "cardshop-gr",
+    "name": "Cardshop.gr",
     "country": "GR",
-    "website": null,
-    "reason": "A card seller in Thessaloniki, found among convention exhibitors. No website was found.",
-    "reason_he": "מוכר קלפים בסלוניקי שנמצא בין המציגים בכנס. לא נמצא אתר.",
-    "next_step": "Find its website.",
-    "next_step_he": "למצוא את האתר שלו.",
-    "found_at": "2026-12-23T23:25:00Z"
+    "website": "https://cardshop.gr/",
+    "reason": "A Greek seller of One Piece that sells through Instagram. No company, address or terms are given.",
+    "reason_he": "מוכר יווני של One Piece שמוכר דרך Instagram. אין שם חברה, כתובת או תנאים.",
+    "next_step": "Wait until it publishes company details.",
+    "next_step_he": "לחכות עד שיפרסם פרטי חברה.",
+    "found_at": "2026-12-24T06:33:00Z"
   },
   {
     "id": "cardstore-nl",
@@ -132,6 +143,17 @@
     "found_at": "2026-12-23T18:59:30Z"
   },
   {
+    "id": "dungeon-marvels",
+    "name": "Dungeon Marvels",
+    "country": null,
+    "website": "https://dungeonmarvels.com/",
+    "reason": "A comparison page links to its NT-01 box. The shop page could not be read.",
+    "reason_he": "אתר השוואה מקשר לקופסת NT-01 שלה. דף החנות לא נקרא.",
+    "next_step": "Try again, then check stock, shipping and company details.",
+    "next_step_he": "לנסות שוב, ואז לבדוק מלאי, משלוחים ופרטי חברה.",
+    "found_at": "2026-12-24T04:30:02Z"
+  },
+  {
     "id": "dxcollection-sg",
     "name": "DXCOLLECTION",
     "country": "SG",
@@ -141,17 +163,6 @@
     "next_step": "The home page shows One Piece, Dragon Ball and Gundam cards. Still missing: company details, shipping countries and payment methods.",
     "next_step_he": "דף הבית מציג קלפי One Piece, ‏Dragon Ball ו-Gundam. עדיין חסרים פרטי החברה, מדינות המשלוח ואמצעי התשלום.",
     "found_at": "2026-12-23T19:19:00Z"
-  },
-  {
-    "id": "efantasy-gr",
-    "name": "eFantasy",
-    "country": "GR",
-    "website": "https://www.efantasy.gr/",
-    "reason": "A Greek games shop with One Piece and Digimon, open to the public. Shipping abroad was not found.",
-    "reason_he": "חנות משחקים יוונית עם One Piece ו-Digimon, פתוחה לקהל הרחב. לא נמצא מידע על משלוח לחו\"ל.",
-    "next_step": "Read its shipping page and its Bandai products.",
-    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
-    "found_at": "2026-12-23T23:25:00Z"
   },
   {
     "id": "gamecorner-nz",
@@ -242,6 +253,17 @@
     "found_at": "2026-12-23T22:26:00Z"
   },
   {
+    "id": "genx-gr",
+    "name": "GenX Gaming Store",
+    "country": "GR",
+    "website": "https://www.genx.gr/",
+    "reason": "A Greek game shop found by search. The site did not open.",
+    "reason_he": "חנות משחקים יוונית שנמצאה בחיפוש. האתר לא נפתח.",
+    "next_step": "Read its shipping page and its Bandai products.",
+    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
+    "found_at": "2026-12-24T06:33:00Z"
+  },
+  {
     "id": "getthosemons-nz",
     "name": "Get Those Mons",
     "country": "NZ",
@@ -297,6 +319,17 @@
     "found_at": "2026-12-23T22:26:00Z"
   },
   {
+    "id": "hobby-games-bg",
+    "name": "Hobby Games",
+    "country": "BG",
+    "website": "https://hobbygamesbg.com/",
+    "reason": "Search results show One Piece booster boxes on pre-order. The page did not open.",
+    "reason_he": "בתוצאות החיפוש מופיעות קופסאות One Piece בהזמנה מוקדמת. הדף לא נפתח.",
+    "next_step": "Read its shipping page and its Bandai products.",
+    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
+    "found_at": "2026-12-24T06:33:00Z"
+  },
+  {
     "id": "holo-horse-games",
     "name": "Holo Horse Games",
     "country": "US",
@@ -341,6 +374,17 @@
     "found_at": "2026-12-23T19:19:00Z"
   },
   {
+    "id": "kartoues-cy",
+    "name": "The Kartoues Co.",
+    "country": "CY",
+    "website": "https://www.thekartoues.co/",
+    "reason": "A Limassol shop with One Piece. It mentions delivery only in Cyprus and Greece.",
+    "reason_he": "חנות בלימסול עם One Piece. היא מזכירה משלוח רק בקפריסין וביוון.",
+    "next_step": "Ask whether it ships to Israel, once the owner approves.",
+    "next_step_he": "לשאול אם היא שולחת לישראל, אחרי אישור.",
+    "found_at": "2026-12-24T06:33:00Z"
+  },
+  {
     "id": "kyodai-card",
     "name": "Kyodai Card",
     "country": "HK",
@@ -361,6 +405,17 @@
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:00:00Z"
+  },
+  {
+    "id": "loot-lounge-cy",
+    "name": "Loot Lounge TCG",
+    "country": "CY",
+    "website": "https://lootloungetcg.com/",
+    "reason": "A Cyprus shop with One Piece. Its page showed no products or terms.",
+    "reason_he": "חנות קפריסאית עם One Piece. בדף שלה לא הופיעו מוצרים או תנאים.",
+    "next_step": "Read its shipping page and its Bandai products.",
+    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
+    "found_at": "2026-12-24T06:33:00Z"
   },
   {
     "id": "maxsoft-sg",
@@ -528,6 +583,17 @@
     "found_at": "2026-12-23T22:26:00Z"
   },
   {
+    "id": "pokeland-cy",
+    "name": "PokelandCY",
+    "country": "CY",
+    "website": "https://pokelandcy.com/",
+    "reason": "A Nicosia shop with One Piece. It ships only to Cyprus and Greece.",
+    "reason_he": "חנות בניקוסיה עם One Piece. היא שולחת רק לקפריסין וליוון.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-24T06:33:00Z"
+  },
+  {
     "id": "pushas-au",
     "name": "Pushas",
     "country": "AU",
@@ -627,6 +693,17 @@
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
+    "id": "tcg-shop-ro",
+    "name": "TCG Shop",
+    "country": "RO",
+    "website": "https://www.tcg-shop.ro/",
+    "reason": "A Romanian shop with sealed One Piece boxes. It mentions delivery only within Romania.",
+    "reason_he": "חנות רומנית עם קופסאות One Piece אטומות. היא מזכירה משלוח רק בתוך רומניה.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-24T06:33:00Z"
+  },
+  {
     "id": "tcgkorea-kr",
     "name": "TCGkorea (티씨지코리아)",
     "country": "KR",
@@ -671,6 +748,17 @@
     "found_at": "2026-12-23T19:10:00Z"
   },
   {
+    "id": "tradingtcg-pt",
+    "name": "TradingTCG",
+    "country": "PT",
+    "website": "https://tradingtcg.com/",
+    "reason": "Its NT-01 page is sold out and shows no price. It names a physical store in Paços de Ferreira and shipping across Europe.",
+    "reason_he": "דף NT-01 שלה מסומן כאזל ובלי מחיר. מצוינים חנות פיזית ב-Paços de Ferreira ומשלוח ברחבי אירופה.",
+    "next_step": "Read its country list, company details and independent reviews.",
+    "next_step_he": "לקרוא את רשימת המדינות, פרטי החברה וביקורות עצמאיות.",
+    "found_at": "2026-12-24T04:30:02Z"
+  },
+  {
     "id": "vaultgames-au",
     "name": "Vault Games",
     "country": "AU",
@@ -708,32 +796,10 @@
     "name": "YGO.gr",
     "country": "GR",
     "website": "https://ygo.gr/",
-    "reason": "A Greek card shop that sells One Piece. Shipping abroad was not found.",
-    "reason_he": "חנות קלפים יוונית שמוכרת One Piece. לא נמצא מידע על משלוח לחו\"ל.",
-    "next_step": "Read its shipping page and its Bandai products.",
-    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
-    "found_at": "2026-12-23T23:25:00Z"
-  },
-  {
-    "id": "tradingtcg-pt",
-    "name": "TradingTCG",
-    "country": "PT",
-    "website": "https://tradingtcg.com/",
-    "reason": "Its NT-01 page is sold out and shows no price. It names a physical store in Paços de Ferreira and shipping across Europe.",
-    "reason_he": "דף NT-01 שלה מסומן כאזל ובלי מחיר. מצוינים חנות פיזית ב-Paços de Ferreira ומשלוח ברחבי אירופה.",
-    "next_step": "Read its country list, company details and independent reviews.",
-    "next_step_he": "לקרוא את רשימת המדינות, פרטי החברה וביקורות עצמאיות.",
-    "found_at": "2026-12-24T04:30:02Z"
-  },
-  {
-    "id": "dungeon-marvels",
-    "name": "Dungeon Marvels",
-    "country": null,
-    "website": "https://dungeonmarvels.com/",
-    "reason": "A comparison page links to its NT-01 box. The shop page could not be read.",
-    "reason_he": "אתר השוואה מקשר לקופסת NT-01 שלה. דף החנות לא נקרא.",
-    "next_step": "Try again, then check stock, shipping and company details.",
-    "next_step_he": "לנסות שוב, ואז לבדוק מלאי, משלוחים ופרטי חברה.",
-    "found_at": "2026-12-24T04:30:02Z"
+    "reason": "A Greek card shop that sells One Piece. Its delivery page describes only Greece.",
+    "reason_he": "חנות קלפים יוונית שמוכרת One Piece. דף המשלוחים שלה מתאר רק את יוון.",
+    "next_step": "Low priority. Add it only for use with a local forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
+    "found_at": "2026-12-24T06:33:00Z"
   }
 ]
