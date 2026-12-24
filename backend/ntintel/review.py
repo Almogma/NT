@@ -13,7 +13,7 @@ from ntintel.dataset import Dataset, Watch
 from ntintel.games import GAME
 from ntintel.hot import Reviews, premium_of, read_reviews
 from ntintel.items import Text, listing_title, money
-from ntintel.msrp import merge_readings
+from ntintel.msrp import merge_readings, of_another_edition
 from ntintel.opportunities import HOT, Opportunities, Opportunity, Ranking, Rating
 
 T = Text
@@ -152,6 +152,7 @@ class Review:
         followed = self._compare(earlier, ranked)
         self._keep_evidence(ranked)
         self._take_back_prices(ranked)
+        self._take_back_pages()
         self.files.market = market.build(
             ranked, self.files.evidence.records, self.data, self.state.rates, self.now
         )
@@ -212,6 +213,7 @@ class Review:
             history.opportunities(earlier),
             history.opportunities(ranked),
         )
+        self._take_back_editions()
         self._log(self.changes)
         log = self.files.changes
         moved = shipnews.recent(log.items, self.now, self.said)
@@ -233,6 +235,38 @@ class Review:
         self.files.evidence.update(
             found, self.files.runs, self.run_id, self.now, evidence.barred_hosts(self.data)
         )
+
+    def _take_back_editions(self) -> None:
+        """An official price of one edition does not move to another currency. On 24 December 2026
+        an English price was logged as the Japanese edition's, and then its own came back."""
+
+        def moved(c: history.Change) -> bool:
+            prices = c.record == "msrp" and c.field == "price" and c.before and c.after
+            return bool(prices) and c.before.split()[0] != c.after.split()[0]
+
+        log = self.files.changes
+        wrong = {(c.ref, c.at) for c in (*self.changes, *log.items) if moved(c)}
+        self.changes, log.items = (
+            [c for c in found if c.record != "msrp" or (c.ref, c.at) not in wrong]
+            for found in (self.changes, log.items)
+        )
+
+    def _take_back_pages(self) -> None:
+        """Take readings of another edition's page out of the evidence of an official price."""
+        vault = self.files.evidence
+        assert vault
+        for key, record in vault.records.items():
+            if record.record != "msrp" or not record.product:
+                continue
+            for name, readings in list(record.facts.items()):
+                kept = [
+                    r
+                    for r in readings
+                    if not of_another_edition(self.pass_.data.msrp, record.product, r.url)
+                ]
+                if kept and len(kept) < len(readings):
+                    record.facts[name] = kept
+                    vault.touched.add(key)
 
     def _take_back_prices(self, ranked: Opportunities) -> None:
         """Until 24 December 2026 a person's reading followed by the program's counted as a price
