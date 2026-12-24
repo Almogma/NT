@@ -77,7 +77,7 @@ MAX_BACKOFF = timedelta(hours=24)
 # A short pass between two whole ones reads only a few pages, so it asks no shop for much.
 QUICK_PAGES = 10
 QUICK_OF_A_SHOP = 2
-QUICK_EARLY = timedelta(minutes=2)
+QUICK_EARLY = timedelta(minutes=4)  # a whole pass in between must not cost a page its turn
 QUICK_LASTS = timedelta(hours=1)  # without a short pass for so long, none is counted on
 FEED_SIZE = 300
 HISTORY_POINTS = 500
