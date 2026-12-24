@@ -307,11 +307,19 @@ export function shop(w: World, id: string, list?: string, page?: string): Messag
 
 // ---------- Dates, status, briefing ----------
 
+/** Bandai gives the Japanese and English editions the same title on different days. Its page's address says which one it is. */
+function releaseTitle(w: World, r: Cards["releases"][number]): string {
+  const title = voice(w).pick(r.title);
+  if (w.data.releases.filter((other) => voice(w).pick(other.title) === title).length < 2) return escape(title);
+  const edition = /naruto-cardgame\.com\/(jp|en)\//.exec(r.url ?? "")?.[1];
+  return escape(title) + (edition ? ` ${edition === "jp" ? "🇯🇵" : "🇬🇧"}` : "");
+}
+
 export function releases(w: World): Message {
   const v = voice(w);
   const today = dayIn(w.now);
   const ahead = w.data.releases.filter((r) => r.date >= today).toSorted((a, b) => a.date.localeCompare(b.date)).slice(0, 12);
-  return plain(assemble(v, [[bold(say(w.settings, "releases"))], ...(ahead.length ? ahead.map((r) => [`${bold(v.day(r.date))}`, `${web(r.url) ? `<a href="${escape(r.url)}">${escape(v.pick(r.title))}</a>` : escape(v.pick(r.title))}`]) : [[say(w.settings, "releases.none")]])]), [menuRow(w)]);
+  return plain(assemble(v, [[bold(say(w.settings, "releases"))], ...(ahead.length ? ahead.map((r) => [`${bold(v.day(r.date))}`, `${web(r.url) ? `<a href="${escape(r.url)}">${releaseTitle(w, r)}</a>` : releaseTitle(w, r)}`]) : [[say(w.settings, "releases.none")]])]), [menuRow(w)]);
 }
 
 export function status(w: World): Message {
@@ -350,7 +358,7 @@ export function briefing(w: World, example = false): Message {
   const today = dayIn(w.now);
   const until = dayIn(w.now + AHEAD);
   const dates = [
-    ...w.data.releases.filter((r) => r.date >= today && r.date <= until).map((r) => ({ date: r.date, text: escape(v.pick(r.title)) })),
+    ...w.data.releases.filter((r) => r.date >= today && r.date <= until).map((r) => ({ date: r.date, text: releaseTitle(w, r) })),
     ...w.data.cards.filter((c) => c.active && c.purchase.deadline && c.purchase.deadline >= today && c.purchase.deadline <= until).map((c) => ({ date: c.purchase.deadline!, text: say(w.settings, "digest.closes", { name: joined([escape(c.product.code ?? c.product.name), v.unit(c.product.unit)]), shop: shopName(v, c.supplier?.name ?? "") }) })),
   ].toSorted((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
   const failed = w.health?.counts?.sources_failing;

@@ -387,3 +387,12 @@ test("changes as the monitoring writes them", () => {
   expect(text).toContain("Shipping to ShipMyCards: not confirmed → <b>confirmed</b>");
   expect(text).toContain("Shipping to the USA: confirmed → <b>no</b>");
 });
+
+test("the two editions of one release are told apart", () => {
+  const title = { en: "NT-01 release", he: "השקת NT-01" };
+  const both = { ...data, releases: ["en", "jp"].map((site, i) => ({ title, date: `2027-06-2${i + 5}`, url: `https://www.naruto-cardgame.com/${site}/products/` })) };
+  const text = open(world({ data: both }), "releases")!.text;
+  expect(text).toContain("השקת NT-01 🇬🇧");
+  expect(text).toContain("השקת NT-01 🇯🇵");
+  expect(open(world(), "releases")!.text).not.toMatch(/🇬🇧|🇯🇵/);
+});
