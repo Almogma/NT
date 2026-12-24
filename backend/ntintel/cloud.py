@@ -24,7 +24,7 @@ from zoneinfo import ZoneInfo
 import httpx
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
-from ntintel import alerts, daily, shipping
+from ntintel import alerts, daily, shipping, social
 from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import Intervals, read_settings
@@ -222,6 +222,7 @@ class State(Model):
     etags: dict[str, str] = {}  # by address, so that an unchanged page is not sent again
     rates: dict[str, float] = {}  # the last ones received, for when the service is down
     deliveries: list[system.Delivery] = []
+    discord_after: str | None = None  # the last message read in the owner's own channel
     research_missed: date | None = None  # the last day its absence was reported
 
 
@@ -369,6 +370,7 @@ class Pass:
                 "product_page": self._read_offer,
                 "official_page": self._read_bandai,
                 "collection_page": self._read_collection,
+                "news_feed": self._read_feed,
                 "shipping_countries": self._read_shipping,
                 "shipping_page": self._read_shipping,
             }[watch.connector]
@@ -569,6 +571,65 @@ class Pass:
                 language=found.language if found.confidence in ("certain", "likely") else None,
                 codes=read_codes(words),
             )
+
+    # ---------- News and social posts ----------
+
+    def _read_feed(self, watch: Watch, source: SourceState, page: str) -> None:
+        """Tell of new articles about buying. The headline is the site's, so it stays private."""
+        articles = social.read_feed(page, str(watch.url))
+        known = source.known
+        source.known = [*dict.fromkeys([*(known or []), *(a.url for a in articles)])][-KNOWN_LINES:]
+        if known is None:
+            return  # The first reading is the starting point, not news.
+        for article in articles:
+            about = social.subject(article.title)
+            if article.url in known or about is None:
+                continue
+            words = social.SUBJECTS[about][1]
+            codes = read_codes(article.title)
+            suffix = f" ({', '.join(codes)})" if codes else ""
+            item = self._add(
+                f"article:{article.url}",
+                kind="social_post",
+                title=Text(
+                    en=f"{watch.name}: new article about {words.en}{suffix}",
+                    he=f"{watch.name}: כתבה חדשה על {words.he}{suffix}",
+                ),
+                url=article.url,
+                source=watch.id,
+                status="unverified",
+                priority=2 if about in ("preorder", "restock") else 3,
+                codes=codes,
+            )
+            self.quotes[item.id] = article.title[: alerts.QUOTE_LIMIT]
+
+    def take_posts(self, posts: list[social.Followed]) -> None:
+        """Announcements from Discord servers the owner follows. Their text stays private."""
+        for post in posts:
+            found = identify(self.data, post.text)
+            if {w.id for w in found.warnings} & {"other_game", "not_this_game"}:
+                continue
+            sure = found.confidence in ("certain", "likely")
+            product = self.products.get(found.product or "") if sure else None
+            codes = [product.code] if product and product.code else []
+            suffix = f" ({codes[0]})" if codes else ""
+            item = self._add(
+                f"discord:{post.id}",
+                kind="social_post",
+                title=Text(
+                    en=f"{post.server}: new announcement on Discord{suffix}",
+                    he=f"{post.server}: הודעה חדשה בדיסקורד{suffix}",
+                ),
+                url=post.url,
+                source="discord",
+                status="unverified",
+                priority=1 if found.unit == "booster_case" else 2,
+                product=product.id if product else None,
+                unit=found.unit,
+                language=product.language if product else None,
+                codes=codes,
+            )
+            self.quotes[item.id] = post.text[: alerts.QUOTE_LIMIT]
 
     # ---------- Shipping ----------
 
@@ -1318,6 +1379,25 @@ def _rates_once(client: httpx.Client):
     return rates
 
 
+def _read_discord(
+    run: Pass, client: httpx.Client, env: dict[str, str], problems: list[str]
+) -> None:
+    """Off until the owner has made a server and a bot of their own: SOCIAL.md says how."""
+    token, channel = (
+        env.get(name, "").strip() for name in ("DISCORD_READ_TOKEN", "DISCORD_READ_CHANNEL")
+    )
+    if not (token and channel):
+        return
+    try:
+        posts, run.state.discord_after = social.followed_posts(
+            client, token, channel, run.state.discord_after
+        )
+    except social.DiscordError as error:
+        problems.append(str(error))
+        return
+    run.take_posts(posts)
+
+
 def main() -> int:
     from ntintel import sites
     from ntintel.review import review  # it builds on this module
@@ -1365,6 +1445,7 @@ def main() -> int:
             patience=1 if resting else SLOW_DOWN_AFTER,
             intervals=settings.intervals,
         )
+        _read_discord(run, client, env, problems)
         run.run()
         if busy and run.told_to_slow_down():
             busy.touch()

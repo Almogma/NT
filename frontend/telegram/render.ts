@@ -1,0 +1,273 @@
+/** Turns news into a Telegram message. The bot and the site's preview both call it, so what is previewed is what is sent. */
+import { PICTURES } from "./pictures";
+import type { Marks, Settings } from "./settings";
+import type { Card, Change, Event, ListedShop, Said } from "./types";
+import { Voice, escape, type Word } from "./words";
+
+export const SITE = "https://almogma.github.io/NT/";
+export interface Button {
+  text: string;
+  url?: string;
+  callback_data?: string;
+  style?: "primary" | "success" | "danger";
+}
+export interface Message {
+  /** Telegram's HTML. */
+  text: string;
+  photo: string | null;
+  buttons: Button[][];
+}
+export interface Context {
+  rates?: Record<string, number>;
+  marks?: Marks;
+  /** Made up, for the preview and the test message. */
+  example?: boolean;
+  /** Rows added under the message's own buttons. */
+  under?: Button[][];
+}
+
+const page = (path: string, query: Record<string, string>): string => `${SITE}#/${path}?${new URLSearchParams(query)}`;
+export const links = {
+  offer: (id: string) => page("opportunities", { id }),
+  product: (id: string) => page("products", { id }),
+  shop: (id: string) => page("suppliers", { id }),
+  shipping: (id: string) => page("suppliers", { id, tab: "shipping" }),
+  reviews: (id: string) => page("suppliers", { report: id }),
+  prices: (product: string) => page("prices", { product }),
+  report: (date: string) => page("reports", { date }),
+  health: `${SITE}#/agents`,
+};
+/** Only a web address may stand behind a button, whatever a file says. */
+export const web = (url: string | null | undefined): string | null => (url && /^https:\/\/[^\s"<>]+$/.test(url) ? url : null);
+
+/** Short enough for a button's 64 bytes, where an offer's own id may not be. */
+export function hash(text: string): string {
+  let a = 0xdeadbeef;
+  let b = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    a = Math.imul(a ^ c, 2654435761);
+    b = Math.imul(b ^ c, 1597334677);
+  }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+}
+
+export function picture(product: string, unit: string | null): string | null {
+  const name = [`${product}-${unit}`, product].find((n) => PICTURES.includes(n));
+  return name ? `${SITE}bot/${name}.jpg` : null;
+}
+
+export const bold = (text: string): string => `<b>${text}</b>`;
+export const joined = (parts: (string | number | null | undefined | false)[]): string => parts.filter(Boolean).join(" · ");
+const COLOUR: Record<string, Button["style"]> = { super_hot: "success", hot_deal: "success", good_price: "success", shipmycards_deal: "success" };
+
+export const shopName = (v: Voice, name: string): string => v.keep(escape(name));
+export function productLines(v: Voice, { product }: Card): string[] {
+  return [bold(v.keep(escape((v.he && product.name_he) || product.name))), joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.edition(product.language)])];
+}
+
+export function premium(v: Voice, { price }: Card): string | null {
+  if (price.premium === null || !price.reference) return null;
+  const kind = price.reference.kind === "estimate" ? "estimate" : "official";
+  const n = Math.round(price.premium);
+  return v.t(`${n > 0 ? "above" : n < 0 ? "below" : "at"}.${kind}`, { n: Math.abs(n) });
+}
+
+function priceLines(v: Voice, card: Card, full: boolean): (string | null)[] {
+  const { price } = card;
+  if (price.minor === null || !price.currency) return [`💰 ${v.t("price.none")}`];
+  const now = { minor: price.minor, currency: price.currency };
+  const against = premium(v, card);
+  const before = price.previous_minor && price.previous_minor !== price.minor ? { minor: price.previous_minor, currency: price.currency } : null;
+  return [
+    `💰 ${bold(v.both(now, price.ils))}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}`,
+    before && `${price.minor < before.minor ? "📉" : "📈"} ${arrow(v, v.money(before), v.money(now))}${price.change === null ? "" : ` (${v.keep(`${price.change > 0 ? "+" : "−"}${v.number(Math.abs(price.change), 1)}%`)})`}`,
+    against && `🎯 ${against}`,
+    full && price.reference ? `🏷 ${v.t(`reference.${price.reference.kind}`, { price: v.both(price.reference) })}` : null,
+    full && price.landed_ils !== null ? `🧾 ${v.t("landed", { price: v.about(price.landed_ils) ?? v.money({ minor: Math.round(price.landed_ils) * 100, currency: "ILS" }) })}${price.landed_unknown.length ? `, ${v.t("landed.without", { parts: v.list(price.landed_unknown.map((p) => v.site(`part.${p}`) ?? p)) })}` : ""}` : null,
+  ];
+}
+
+/** The arrow points the way the line is read. */
+const arrow = (v: Voice, before: string, after: string): string => `${before} ${v.he ? "←" : "→"} ${after}`;
+
+export function shopLines(v: Voice, shop: Card["supplier"] | ListedShop): (string | null)[] {
+  if (!shop) return [];
+  const place = joined([v.country(shop.country), shop.city && v.keep(escape(shop.city))]);
+  return [
+    `🏪 ${bold(shopName(v, shop.name))}${place ? ` · ${place}` : ""}`,
+    joined([
+      shop.credibility === null ? v.t("credibility.none") : v.t("credibility", { n: shop.credibility }),
+      shop.rating !== null && shop.reviews ? v.t("reviews", { rating: v.number(shop.rating, 1), n: v.number(shop.reviews) }) : null,
+    ]),
+    shop.ships_from ? `📍 ${v.t("ships.from", { place: v.country(shop.ships_from) ?? v.keep(escape(shop.ships_from)) })}` : null,
+  ];
+}
+
+const mark = (answer: string | null): string => (answer === "confirmed" || answer === "yes" ? "✅" : answer === "no" || answer === "forwarder" ? "❌" : "❔");
+export function shippingLine(v: Voice, s: { israel: string | null; usa: string | null; shipmycards: string | null; cost_ils?: number | null }): string {
+  const cost = v.about(s.cost_ils);
+  return `🚚 ${(["israel", "usa", "shipmycards"] as const).map((to) => `${v.t(`to.${to}`)} ${mark(s[to])}`).join(" · ")}${cost ? ` · ${v.t("shipping.cost", { price: cost })}` : ""}`;
+}
+
+function purchaseLines(v: Voice, { purchase: p }: Card, full: boolean): (string | null)[] {
+  return [
+    `📦 ${joined([v.state(p.state), p.quantity && v.t("quantity", { n: v.number(p.quantity) }), p.max_per_customer && v.t("limit", { n: p.max_per_customer })])}`,
+    p.deadline ? `⏰ ${v.t("deadline", { date: v.day(p.deadline) })}` : null,
+    p.deposit_minor && p.deposit_currency ? `💳 ${v.t("deposit", { price: v.both({ minor: p.deposit_minor, currency: p.deposit_currency }) })}` : null,
+    full && p.allocation ? `📊 ${v.t("allocation", { level: v.site(`allocation.level.${p.allocation.level}`) ?? p.allocation.level })}` : null,
+    full && p.paypal ? `🅿️ ${v.t("paypal.yes")}` : null,
+  ];
+}
+
+function said(v: Voice, group: "reason" | "limit", items: Said[], most: number): string[] {
+  const rows: string[] = [];
+  for (const { id, value } of items) {
+    const n = typeof value === "number" ? v.number(value, id === "good_reviews" ? 1 : 0) : value ? v.day(String(value)) : "";
+    const text = v.site(`opp.${group}.${id}`, { n });
+    if (text) rows.push(text);
+    if (rows.length === most) break;
+  }
+  return rows;
+}
+
+const FOLD = "\u0000";
+/** The parts of a message with an empty line between them. A long one folds what matters less. */
+export function assemble(v: Voice, parts: (string | null)[][]): string {
+  return parts
+    .map((rows) => rows.filter((r): r is string => Boolean(r)))
+    .filter((rows) => rows.length)
+    .map((rows) => (rows[0] === FOLD ? `<blockquote expandable>${v.lines(rows.slice(1))}</blockquote>` : v.lines(rows)))
+    .join("\n\n");
+}
+
+function changeLines(v: Voice, changes: Change[]): string[] {
+  const value = (field: string, x: Change["before"]): string => {
+    if (x === null) return v.t(field === "israel" || field === "usa" || field === "shipmycards" ? "ship.unknown" : "none");
+    if (typeof x === "object") return v.money(x);
+    if (field === "state") return v.state(String(x));
+    if (field === "tier") return v.site(`opp.tier.${x}`) ?? escape(String(x));
+    if (field === "deadline") return v.day(String(x));
+    if (field === "credibility") return v.keep(`${x}/100`);
+    if (field === "premium") return v.keep(`${x}%`);
+    if (field === "israel" || field === "usa" || field === "shipmycards") return v.t(x === "confirmed" || x === "yes" ? "ship.confirmed" : x === "no" || x === "forwarder" ? "ship.no" : "ship.unknown");
+    return typeof x === "number" ? v.number(x) : v.keep(escape(x));
+  };
+  return changes.map((c) => `${v.site(`field.${c.field}`) ?? escape(c.field.replaceAll("_", " "))}: ${arrow(v, value(c.field, c.before), bold(value(c.field, c.after)))}`);
+}
+
+export function cardBody(v: Voice, card: Card, settings: Settings): (string | null)[][] {
+  const full = settings.detail === "full";
+  const { verification: seen } = card;
+  const why = said(v, "reason", seen.why, full ? 6 : 3).map((r) => `✔️ ${r}`);
+  const but = said(v, "limit", seen.but, full ? 8 : 4).map((r) => `• ${r}`);
+  const sources = seen.sources.map(web).filter((u) => u !== null).slice(0, 4);
+  const checked = joined([`🕐 ${v.t("checked", { when: v.moment(seen.verified_at) })}`, seen.score !== null && v.t("score", { n: seen.score })]);
+  if (settings.detail === "short") return [productLines(v, card), [...priceLines(v, card, false).slice(0, 3)], [shopLines(v, card.supplier)[0] ?? null, shopLines(v, card.supplier)[1] ?? null, shippingLine(v, card.shipping)], [checked]];
+  const more = [
+    ...(full ? [] : priceLines(v, card, true).slice(3)),
+    ...(full ? [] : purchaseLines(v, card, true).slice(3)),
+    but.length ? bold(v.t("watch")) : null,
+    ...but,
+    sources.length ? `${v.t("sources")}: ${sources.map((u, i) => `<a href="${escape(u)}">${i + 1}. ${escape(new URL(u).hostname.replace(/^www\./, ""))}</a>`).join(", ")}` : null,
+  ];
+  return [
+    productLines(v, card),
+    priceLines(v, card, full),
+    [...shopLines(v, card.supplier), shippingLine(v, card.shipping)],
+    purchaseLines(v, card, full),
+    why.length ? [bold(v.t("why")), ...why] : [],
+    more.some(Boolean) ? [FOLD, ...more] : [],
+    [checked],
+  ];
+}
+
+export function markButtons(v: Voice, card: Card, marks?: Marks): Button[][] {
+  const shop = card.supplier?.id;
+  const on = (key: Word, then: Word, set: Set<string> | undefined, id: string): string => v.t(set?.has(id) ? then : key);
+  return [
+    [
+      { text: on("button.save", "button.saved", marks?.saved, card.id), callback_data: `sv:${hash(card.id)}` },
+      { text: on("button.follow", "button.followed", marks?.followed, card.product.id), callback_data: `fo:${card.product.id}` },
+    ],
+    shop ? [{ text: on("button.mute", "button.muted", marks?.muted, shop), callback_data: `mu:${shop}` }] : [],
+  ];
+}
+
+/** The buttons of an offer. An example has none that lead to a shop or an offer, because there is none. */
+export function cardButtons(v: Voice, card: Card, context: Context, category = ""): Button[][] {
+  const style = COLOUR[category] ?? "primary";
+  if (context.example) return [[{ text: v.t("button.compare"), url: links.prices(card.product.id) }, { text: v.t("button.product"), url: links.product(card.product.id) }]];
+  const buy = web(card.url);
+  const shop = card.supplier;
+  return [
+    buy ? [{ text: v.t("button.buy"), url: buy, style }] : [],
+    [{ text: v.t("button.evidence"), url: links.offer(card.id) }, { text: v.t("button.compare"), url: links.prices(card.product.id) }],
+    shop ? [{ text: v.t("button.shop"), url: links.shop(shop.id) }, { text: v.t("button.reviews"), url: links.reviews(shop.id) }, { text: v.t("button.shipping"), url: links.shipping(shop.id) }] : [],
+    ...markButtons(v, card, context.marks),
+  ];
+}
+
+const finish = (rows: Button[][], context: Context): Button[][] => [...rows, ...(context.under ?? [])].filter((r) => r.length);
+
+/** One offer as a command shows it. */
+export function renderCard(card: Card, settings: Settings, context: Context = {}): Message {
+  const v = new Voice(settings, context.rates);
+  const icon = { super_hot: "🔥", hot: "⚡", hot_forwarding: "📮", needs_verification: "🔎" }[card.tier] ?? "🃏";
+  const head = `${icon} ${bold(v.site(`opp.tier.${card.tier}`) ?? card.tier)}`;
+  return { text: assemble(v, [[head], ...cardBody(v, card, settings)]), photo: settings.images ? picture(card.product.id, card.product.unit) : null, buttons: finish(cardButtons(v, card, context), context) };
+}
+
+/** One piece of news. `ended` marks an old message whose offer closed since. */
+export function renderEvent(event: Event, settings: Settings, context: Context = {}, ended = false): Message {
+  const v = new Voice(settings, context.rates);
+  const { icon, name } = v.category(event.category);
+  const { card, supplier } = event;
+  const head = [context.example && `🧪 <i>${v.t("example")}</i>`, ended ? `⛔ ${bold(v.t("ended"))}` : null, `${icon} ${bold(name)}`].filter((r): r is string => Boolean(r));
+  const changes = event.changes?.length ? [bold(v.t("changed")), ...changeLines(v, event.changes)] : [];
+  if (card) {
+    return {
+      text: assemble(v, [head, changes, ...cardBody(v, card, settings)]),
+      photo: settings.images ? picture(card.product.id, card.product.unit) : null,
+      buttons: finish(cardButtons(v, card, context, event.category), context),
+    };
+  }
+  const shop = supplier ? [...shopLines(v, supplier), shippingLine(v, supplier)] : [];
+  const source = web(event.url);
+  const buttons: Button[][] = [];
+  if (!context.example) {
+    if (source) buttons.push([{ text: v.t(source.startsWith(SITE) ? "button.site" : "button.source"), url: source, style: event.category === "risk" ? "danger" : "primary" }]);
+    if (event.category === "health") buttons.push([{ text: v.t("button.health"), url: links.health }]);
+    if (supplier) {
+      buttons.push([{ text: v.t("button.shop"), url: links.shop(supplier.id) }, { text: v.t("button.reviews"), url: links.reviews(supplier.id) }, { text: v.t("button.shipping"), url: links.shipping(supplier.id) }]);
+      buttons.push([{ text: v.t(context.marks?.muted.has(supplier.id) ? "button.muted" : "button.mute"), callback_data: `mu:${supplier.id}` }]);
+    }
+  }
+  return { text: assemble(v, [head, [bold(escape(v.pick(event.title)))], changes, shop, [`🕐 ${v.moment(event.at)}`]]), photo: null, buttons: finish(buttons, context) };
+}
+
+/** Several pieces of news that waited, in one message with a button for each offer. */
+export function renderBundle(events: Event[], settings: Settings, context: Context = {}): Message {
+  const v = new Voice(settings, context.rates);
+  const shown = events.toSorted((a, b) => a.priority - b.priority).slice(0, 10);
+  const rows = shown.map((e, i) => {
+    const { icon } = v.category(e.category);
+    if (!e.card) return `${i + 1}. ${icon} ${escape(v.pick(e.title))}`;
+    return `${i + 1}. ${icon} ${line(v, e.card)}`;
+  });
+  const open = shown.flatMap((e, i): Button[] => (e.card ? [{ text: `${i + 1}`, callback_data: `c:${hash(e.card.id)}` }] : web(e.url) ? [{ text: `${i + 1} 🔗`, url: web(e.url)! }] : []));
+  return { text: assemble(v, [[`📬 ${bold(v.t("many", { n: events.length }))}`], ...rows.map((r) => [r])]), photo: null, buttons: finish(chunk(open, 5), context) };
+}
+
+/** An offer in two short lines, for lists. */
+export function line(v: Voice, card: Card): string {
+  const { price, product, supplier } = card;
+  const name = joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.edition(product.language)]) || v.keep(escape(product.name));
+  const amount = price.minor !== null && price.currency ? bold(v.both({ minor: price.minor, currency: price.currency }, price.ils)) : v.t("price.none");
+  const where = supplier ? `${shopName(v, supplier.name)}${supplier.credibility === null ? "" : ` (${supplier.credibility}/100)`}` : null;
+  return `${bold(name)}\n${v.he ? "\u200F" : ""}${joined([amount, premium(v, card)])}\n${v.he ? "\u200F" : ""}${joined([where, v.state(card.purchase.state)])}`;
+}
+
+export const chunk = <T>(items: T[], size: number): T[][] => Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, (i + 1) * size));

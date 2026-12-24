@@ -12,3 +12,4 @@ __pycache__/
 !.env.example
 frontend/dist-desk/
 .wrangler/
+frontend/dist-bot/

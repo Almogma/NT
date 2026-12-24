@@ -1,0 +1,148 @@
+/** What the monitoring publishes for the bot on the live-data branch. Null means not known, and is never guessed. */
+export interface Words {
+  en: string;
+  he: string;
+}
+export interface Amount {
+  minor: number;
+  currency: string;
+}
+/** A reason or a limitation. The site's own texts put it into words. */
+export interface Said {
+  id: string;
+  value?: number | string | null;
+}
+export interface Shop {
+  id: string;
+  name: string;
+  country: string | null;
+  city?: string | null;
+  ships_from?: string | null;
+  wholesale?: boolean | null;
+  credibility: number | null;
+  rating: number | null;
+  reviews: number | null;
+  reviews_url?: string | null;
+}
+export interface Shipping {
+  /** "confirmed", "no", "forwarder", or anything else for not confirmed. */
+  israel: string | null;
+  usa: string | null;
+  shipmycards: string | null;
+  cost_ils?: number | null;
+}
+export interface Card {
+  id: string;
+  tier: string;
+  active: boolean;
+  url: string;
+  product: { id: string; name: string; name_he?: string | null; code: string | null; language: string; unit: string | null };
+  supplier: Shop | null;
+  price: {
+    minor: number | null;
+    currency: string | null;
+    /** "deposit" when the price buys only a place in the queue. */
+    kind: string;
+    ils: number | null;
+    reference: (Amount & { kind: "official" | "calculated" | "estimate"; url: string | null }) | null;
+    /** Percent above the reference. */
+    premium: number | null;
+    previous_minor: number | null;
+    change: number | null;
+    landed_ils: number | null;
+    landed_unknown: string[];
+  };
+  shipping: Shipping;
+  purchase: {
+    state: string;
+    quantity: number | null;
+    max_per_customer: number | null;
+    allocation: { level: string; confidence: number | null } | null;
+    deposit_minor: number | null;
+    deposit_currency: string | null;
+    deadline: string | null;
+    paypal: boolean | null;
+  };
+  verification: {
+    verified_at: string;
+    found_at?: string | null;
+    status: string;
+    sources: string[];
+    score: number | null;
+    why: Said[];
+    but: Said[];
+    conflicts?: boolean;
+  };
+}
+export interface Change {
+  field: string;
+  before: Amount | string | number | null;
+  after: Amount | string | number | null;
+}
+export interface Event {
+  id: string;
+  /** One for each offer, so its earlier message can be found again. */
+  key: string;
+  at: string;
+  category: string;
+  /** 1 is the most urgent, 3 the least. */
+  priority: number;
+  /** May come in quiet hours, when the owner allows it. */
+  critical?: boolean;
+  /** What else it is about: sealed_case, wholesale, shipmycards, estimate. */
+  tags?: string[];
+  ref?: string | null;
+  previous?: string | null;
+  changes?: Change[];
+  card?: Card | null;
+  supplier?: ListedShop | null;
+  title: Words;
+  url?: string | null;
+}
+export interface ListedShop extends Shop {
+  israel: string | null;
+  usa: string | null;
+  shipmycards: string | null;
+  url: string | null;
+}
+export interface ListedProduct {
+  id: string;
+  name: string;
+  code: string | null;
+  language: string;
+  release_date: string | null;
+  official_url: string | null;
+  msrp: Amount | null;
+}
+export interface Cards {
+  version: number;
+  generated_at: string;
+  /** Shekels for one unit of each currency. */
+  rates: Record<string, number>;
+  cards: Card[];
+  suppliers: ListedShop[];
+  products: ListedProduct[];
+  releases: { title: Words; date: string; url: string }[];
+  recent?: Event[];
+}
+export interface Outbox {
+  version: number;
+  events: Event[];
+}
+/** The same record as the health page of the site. */
+export interface Health {
+  worker: { status: "ok" | "late" | "stopped"; last_ok_at: string | null; next_at: string | null; down_since?: string | null };
+  /** Without a pass for this long the monitoring counts as stopped. */
+  stopped_after_minutes?: number | null;
+  /** When something urgent should be read again, before the next pass. */
+  due_at?: string | null;
+  queue?: { waiting: number | null; retrying?: number | null; dead?: number | null } | null;
+  latency_minutes?: { median: number | null; p90: number | null } | null;
+  usage?: { name: string; used: number; limit: number; period: string }[] | null;
+  incidents?: { at: string; ended_at: string | null; what: Words }[] | null;
+  stores?: number | null;
+  products?: number | null;
+  sources_ok?: number | null;
+  sources_failed?: number | null;
+  pending_verification?: number | null;
+}

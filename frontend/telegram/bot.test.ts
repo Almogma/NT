@@ -1,0 +1,380 @@
+import { DatabaseSync, type SQLInputValue } from "node:sqlite";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { TelegramError, body, caller, type Call } from "./api";
+import { CATEGORY_IDS, MODES } from "./categories";
+import { deliver, type Sender } from "./deliver";
+import { exampleCard, exampleEvent } from "./examples";
+import { PICTURES } from "./pictures";
+import { hash, picture, renderBundle, renderCard, renderEvent, web } from "./render";
+import { COMMANDS, briefing, offerList, open, press, prices, settingsPage, type World } from "./screens";
+import { DEFAULTS, decide, decode, encode, modeOf, nextHour, type Marks, type Settings } from "./settings";
+import { Store } from "./store";
+import type { Card, Cards, Event } from "./types";
+import schema from "./schema.sql?raw";
+import worker, { onMessage, onPress, sha256, tick, webhookSecret, type Env } from "./worker";
+
+/** D1 is SQLite, so the real statements run here. */
+function database(): D1Database {
+  const db = new DatabaseSync(":memory:");
+  db.exec(schema);
+  const prepare = (sql: string, values: SQLInputValue[] = []): D1PreparedStatement => ({
+    bind: (...v) => prepare(sql, v),
+    async all<T>() {
+      const results = db.prepare(sql).all(...values) as T[];
+      return { results, meta: { changes: (db.prepare("SELECT changes() AS n").get() as { n: number }).n } };
+    },
+    run<T>() { return this.all<T>(); },
+    async first<T>() { return ((db.prepare(sql).get(...values) as T | undefined) ?? null); },
+  });
+  return { prepare, batch: async <T>(all: D1PreparedStatement[]) => { const out: D1Result<T>[] = []; for (const s of all) out.push(await s.all<T>()); return out; } };
+}
+
+const NOW = Date.parse("2026-12-24T15:00:00Z"); // 17:00 in Israel
+const OWNER = 42;
+const none: Marks = { followed: new Set(), saved: new Set(), muted: new Set() };
+const settings = (more: Partial<Settings> = {}): Settings => ({ ...DEFAULTS, ...more });
+const offer = (id: string, more: Partial<Card> = {}): Card => ({ ...exampleCard(new Date(NOW)), id, url: "https://shop.example/p", supplier: { ...exampleCard().supplier!, id: "shop", name: "Tom & <Jerry>" }, ...more });
+const news = (id: string, category: string, more: Partial<Event> = {}): Event => ({ id, key: `offer:${id}`, at: new Date(NOW).toISOString(), category, priority: 2, title: { en: `News ${id}`, he: `חדשות ${id}` }, card: offer(`offer:${id}`), changes: [], ...more });
+const data: Cards = {
+  version: 1, generated_at: new Date(NOW).toISOString(), rates: { USD: 3, EUR: 3.5, JPY: 0.02 },
+  cards: [offer("offer:a"), offer("offer:b", { tier: "interesting", product: { ...exampleCard().product, unit: "booster_case", language: "ja", id: "nt-01-ja" } })],
+  suppliers: [{ ...exampleCard().supplier!, id: "shop", name: "Tom & <Jerry>", israel: "confirmed", usa: null, shipmycards: null, url: "https://shop.example/" }],
+  products: [], releases: [{ title: { en: "NT-01 release", he: "השקת NT-01" }, date: "2026-12-30", url: "https://www.naruto-cardgame.com/" }],
+};
+const world = (more: Partial<World> = {}): World => ({ data, settings: settings(), marks: none, health: null, recent: [], delivery: { sent: 0, waiting: 0, failed: 0 }, now: NOW, ...more });
+
+let calls: { method: string; body: Record<string, any> }[];
+let fail: TelegramError | null;
+const call: Call = async <T>(method: string, sent: object) => {
+  if (fail) throw fail;
+  calls.push({ method, body: sent });
+  return { message_id: 100 + calls.length } as T;
+};
+let files: Record<string, unknown>;
+let env: Env;
+let store: Store;
+let to: Sender;
+beforeEach(async () => {
+  calls = [];
+  fail = null;
+  files = { cards: data, outbox: { version: 1, events: [] } };
+  env = { DB: database(), DATA: "https://data.example", ADDRESS: "https://bot.example/telegram", TELEGRAM_BOT_TOKEN: "1:secret" };
+  store = new Store(env.DB);
+  to = { call, chat: OWNER, store };
+  await store.put("owner", String(OWNER));
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    const name = /\/(\w+)\.json$/.exec(url)?.[1] ?? "";
+    return files[name] ? Response.json(files[name], { headers: { etag: '"1"' } }) : new Response(null, { status: 404 });
+  }));
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const write = (text: string, id = OWNER) => onMessage(env, { call, store }, { message_id: 1, text, chat: { id, type: "private" } }, NOW);
+const tap = (button: string, id = OWNER) => onPress(env, { call, store }, { id: "q", data: button, from: { id }, message: { message_id: 7, chat: { id, type: "private" }, reply_markup: { inline_keyboard: [[{ text: "old", callback_data: button }]] } } }, NOW);
+const statuses = async () => Object.fromEntries((await env.DB.prepare("SELECT id, status FROM events").all<{ id: string; status: string }>()).results.map((r) => [r.id, r.status]));
+
+/** Telegram refuses a message with a tag it does not know, or one left open. */
+function wellFormed(text: string): void {
+  const open: string[] = [];
+  for (const [, close, tag] of text.matchAll(/<(\/?)(\w+)[^>]*>/g)) {
+    expect(["b", "i", "a", "blockquote"]).toContain(tag);
+    if (close) expect(open.pop()).toBe(tag);
+    else open.push(tag!);
+  }
+  expect(open).toEqual([]);
+}
+
+test("every message in both languages is valid for Telegram", () => {
+  for (const language of ["he", "en"] as const) for (const detail of ["short", "normal", "full"] as const) {
+    const s = settings({ language, detail });
+    const all = [...CATEGORY_IDS.map((c) => renderEvent(exampleEvent(c), s, { example: true })), renderEvent(news("x", "super_hot"), s, { marks: none }), renderCard(offer("offer:a"), s, { marks: none }), renderBundle([news("x", "restock"), news("y", "official", { card: null })], s), ...COMMANDS.map((c) => open(world({ settings: s, recent: [news("x", "price_drop")] }), c)!), briefing(world({ settings: s }), true)];
+    for (const m of all) {
+      wellFormed(m.text);
+      expect(m.text).not.toMatch(/undefined|null|NaN|\{\w+\}/);
+      expect(m.text.length).toBeLessThan(4096);
+      for (const b of m.buttons.flat()) {
+        expect(b.text).toBeTruthy();
+        expect(Boolean(b.url) !== Boolean(b.callback_data)).toBe(true);
+        if (b.callback_data) expect(new TextEncoder().encode(b.callback_data).length).toBeLessThanOrEqual(64);
+        if (b.url) expect(web(b.url)).toBe(b.url);
+      }
+    }
+  }
+});
+
+test("a shop's name cannot add markup, and a bad address gets no button", () => {
+  const message = renderEvent(news("x", "super_hot", { card: offer("offer:x", { url: "javascript:alert(1)" }) }), settings(), { marks: none });
+  expect(message.text).toContain("Tom &amp; &lt;Jerry&gt;");
+  expect(JSON.stringify(message.buttons)).not.toContain("javascript");
+});
+
+test("prices are shown as asked and in the owner's currency, against a named reference", () => {
+  const { text } = renderEvent(news("x", "super_hot"), settings({ language: "en" }), { rates: data.rates });
+  expect(text).toContain("$109 USD (≈ ₪327)");
+  expect(text).toContain("6% below our estimate");
+  expect(text).toContain("Bandai has published no price yet");
+  expect(renderEvent(news("x", "super_hot"), settings({ language: "en", currency: "USD" }), { rates: data.rates }).text).not.toContain("≈");
+});
+
+test("what changed is shown with both values", () => {
+  const { text } = renderEvent(exampleEvent("price_drop"), settings({ language: "en" }));
+  expect(text).toContain("Price: $139 USD → <b>$109 USD</b>");
+});
+
+test("a US route is never called direct shipping to Israel", () => {
+  const { text } = renderEvent(exampleEvent("shipmycards_deal"), settings({ language: "en" }));
+  expect(text).toContain("Israel ❌ · USA ✅ · ShipMyCards ✅");
+});
+
+test("every picture is a file of the site", () => {
+  const files = Object.keys(import.meta.glob("../public/bot/*.jpg")).map((path) => /([^/]+)\.jpg$/.exec(path)![1]);
+  expect(files.toSorted()).toEqual([...PICTURES]);
+  expect(picture("nt-01-en", "booster_box")).toBe("https://almogma.github.io/NT/bot/nt-01-en-booster_box.jpg");
+  expect(picture("nt-01-en", "odd")).toBe("https://almogma.github.io/NT/bot/nt-01-en.jpg");
+  expect(picture("odd", null)).toBeNull();
+});
+
+test("settings survive the trip through a link", () => {
+  const all: Settings = { language: "en", currency: "JPY", detail: "full", images: false, categories: ["super_hot", "update"], frequency: "daily", quiet: { from: 23, to: 7 }, urgent: true, minScore: 100, maxPremium: 0, destinations: "direct", digest: 23 };
+  for (const s of [all, DEFAULTS]) {
+    expect(decode(encode(s))).toEqual(s);
+    expect(encode(s)).toMatch(/^[\w-]{1,57}$/);
+  }
+  for (const bad of ["", "short", "________________", `${encode(all)}!`]) expect(decode(bad)).toBeNull();
+});
+
+test("only good deals are sent until the owner chooses more", () => {
+  expect(modeOf(DEFAULTS)).toBe("deals");
+  expect(decide(news("x", "good_price"), DEFAULTS, none, NOW).send).toBe("now");
+  expect(decide(news("x", "price_drop"), DEFAULTS, none, NOW).send).toBe("no");
+  expect(decide(news("x", "price_drop"), settings({ categories: ["sealed_case"] }), none, NOW).send).toBe("no");
+  expect(decide(news("x", "price_drop", { tags: ["sealed_case"] }), settings({ categories: ["sealed_case"] }), none, NOW).send).toBe("now");
+});
+
+test("followed, saved and muted", () => {
+  expect(decide(news("x", "price_rise"), DEFAULTS, { ...none, followed: new Set(["nt-01-en"]) }, NOW).send).toBe("now");
+  expect(decide(news("x", "price_rise"), DEFAULTS, { ...none, saved: new Set(["offer:x"]) }, NOW).send).toBe("now");
+  const muted = { ...none, muted: new Set(["shop"]) };
+  expect(decide(news("x", "super_hot"), DEFAULTS, muted, NOW).send).toBe("no");
+  expect(decide(news("x", "risk"), settings({ categories: ["risk"] }), muted, NOW).send).toBe("now");
+});
+
+test("what is not known does not pass a limit", () => {
+  const card = offer("offer:x");
+  const unknown = news("x", "good_price", { card: { ...card, price: { ...card.price, premium: null }, verification: { ...card.verification, score: null } } });
+  expect(decide(unknown, settings({ maxPremium: 10 }), none, NOW).send).toBe("no");
+  expect(decide(unknown, settings({ minScore: 60 }), none, NOW).send).toBe("no");
+  expect(decide(exampleEvent("shipmycards_deal"), settings({ destinations: "direct" }), none, NOW).send).toBe("no");
+  expect(decide(exampleEvent("shipmycards_deal"), settings({ destinations: "reach" }), none, NOW).send).toBe("now");
+});
+
+test("quiet hours hold news, and let critical news through only when allowed", () => {
+  const night = Date.parse("2026-12-24T23:30:00Z"); // 01:30 in Israel
+  const quiet = settings({ quiet: { from: 23, to: 7 } });
+  expect(decide(news("x", "good_price"), quiet, none, night)).toEqual({ send: "later", at: Date.parse("2026-12-25T05:00:00Z") });
+  expect(decide(news("x", "super_hot", { critical: true }), quiet, none, night).send).toBe("later");
+  expect(decide(news("x", "super_hot", { critical: true }), { ...quiet, urgent: true }, none, night).send).toBe("now");
+  expect(decide(news("x", "good_price"), quiet, none, NOW).send).toBe("now");
+  expect(nextHour(Date.parse("2027-03-25T22:30:00Z"), 8)).toBe(Date.parse("2027-03-26T05:00:00Z")); // the night summer time begins
+});
+
+test("an event is sent once, whatever happens", async () => {
+  await store.add([news("x", "good_price")], "2026");
+  await deliver(to, world());
+  await store.add([news("x", "good_price")], "2026");
+  await deliver(to, world());
+  expect(calls.map((c) => c.method)).toEqual(["sendMessage"]);
+  expect(await statuses()).toEqual({ x: "sent" });
+});
+
+test("a failure keeps the news and tries again later", async () => {
+  await store.add([news("x", "good_price"), news("y", "good_price")], "2026");
+  fail = new TelegramError("sendMessage: 429", 429, 30);
+  await deliver(to, world());
+  expect(await statuses()).toEqual({ x: "retry", y: "retry" });
+  fail = null;
+  await deliver(to, world({ now: NOW + 10_000 }));
+  expect(calls).toHaveLength(0);
+  await deliver(to, world({ now: NOW + 31_000 }));
+  expect(calls).toHaveLength(2);
+});
+
+test("a run that broke off gives its news back", async () => {
+  await store.add([news("x", "good_price")], "2026");
+  await store.take(NOW, 10);
+  await deliver(to, world({ now: NOW + 60_000 }));
+  expect(calls).toHaveLength(0);
+  await deliver(to, world({ now: NOW + 601_000 }));
+  expect(calls).toHaveLength(1);
+});
+
+test("an important change answers the earlier message, a small one rewrites it", async () => {
+  await store.add([news("x", "good_price", { key: "k" })], "2026");
+  await deliver(to, world());
+  const first = 101;
+  await store.add([news("y", "super_hot", { key: "k" })], "2026");
+  await deliver(to, world({ now: NOW + 1000 }));
+  expect(calls[1]!.body.reply_parameters.message_id).toBe(first);
+  const card = offer("offer:x");
+  await store.add([news("z", "sold_out", { key: "k", card: { ...card, active: false }, changes: [{ field: "state", before: "preorder", after: "sold_out" }] })], "2026");
+  await deliver(to, world({ now: NOW + 2000 }));
+  expect(calls[2]!.method).toBe("editMessageText");
+  expect(calls[2]!.body.message_id).toBe(102);
+  expect(calls[2]!.body.text).toContain("אי אפשר להזמין יותר");
+  expect(await statuses()).toEqual({ x: "sent", y: "sent", z: "edited" });
+});
+
+test("many at once become one message, except the critical", async () => {
+  await store.add([...Array(7).keys()].map((i) => news(`n${i}`, "good_price", { critical: i === 0 })), "2026");
+  await deliver(to, world());
+  expect(calls).toHaveLength(2);
+  expect(calls[1]!.body.text).toContain("6 עדכונים");
+});
+
+test("the clock reads the news, leaves out what came before the bot, and registers once", async () => {
+  files.outbox = { version: 1, events: [news("old", "good_price", { at: "2026-12-24T14:00:00Z" })] };
+  await tick(env, env.ADDRESS, NOW, call);
+  files.outbox = { version: 1, events: [news("old", "good_price", { at: "2026-12-24T14:00:00Z" }), news("new", "good_price", { at: "2026-12-24T15:01:00Z" })] };
+  await tick(env, env.ADDRESS, NOW + 120_000, call);
+  expect(await statuses()).toEqual({ old: "old", new: "sent" });
+  expect(calls.filter((c) => c.method === "setWebhook")).toHaveLength(1);
+  expect(calls.find((c) => c.method === "setWebhook")!.body.secret_token).toBe(await webhookSecret("1:secret"));
+});
+
+test("a stop of the monitoring is told once, and so is its return", async () => {
+  const health = (last: string) => ({ worker: { status: "ok", last_ok_at: last, next_at: null }, stopped_after_minutes: 90 });
+  files.health = health("2026-12-24T13:00:00Z");
+  await tick(env, env.ADDRESS, NOW, call);
+  await tick(env, env.ADDRESS, NOW + 120_000, call);
+  files.health = health("2026-12-24T15:03:00Z");
+  await tick(env, env.ADDRESS, NOW + 240_000, call);
+  await tick(env, env.ADDRESS, NOW + 360_000, call);
+  const said = calls.filter((c) => c.method === "sendMessage").map((c) => c.body.text);
+  expect(said).toHaveLength(2);
+  expect(said[0]).toContain("הניטור נעצר");
+  expect(said[1]).toContain("חזר לפעול");
+});
+
+test("the briefing comes once a day at the chosen hour", async () => {
+  await store.put("settings", JSON.stringify(settings({ digest: 18 })));
+  await tick(env, env.ADDRESS, NOW, call);
+  await tick(env, env.ADDRESS, NOW + 3_600_000, call);
+  await tick(env, env.ADDRESS, NOW + 3_720_000, call);
+  expect(calls.filter((c) => c.body.text?.includes("התקציר היומי"))).toHaveLength(1);
+});
+
+test("nobody but the owner gets anything", async () => {
+  await write("/hot", 7);
+  await tap("mu:shop", 7);
+  await tap("ap:" + encode(settings({ language: "en" })), 7);
+  expect(calls.map((c) => c.method)).toEqual(["answerCallbackQuery", "answerCallbackQuery"]);
+  expect((await store.memory()).marks.muted.size).toBe(0);
+  await write("/start", 7);
+  expect(calls.at(-1)!.body.text).toBe("זה בוט פרטי.");
+});
+
+test("the pairing link works once, and not after its time", async () => {
+  await store.drop("owner");
+  await store.put("pair", JSON.stringify({ hash: await sha256("abc"), until: NOW - 1 }));
+  await write("/start pair_abc", 7);
+  expect((await store.memory()).meta.get("owner")).toBeUndefined();
+  await store.put("pair", JSON.stringify({ hash: await sha256("abc"), until: NOW + 1 }));
+  await write("/start pair_wrong", 7);
+  await write("/start pair_abc", 7);
+  await write("/start pair_abc", 8);
+  expect((await store.memory()).meta.get("owner")).toBe("7");
+});
+
+test("every button of the lists and the menu opens something", async () => {
+  const seen = new Set<string>();
+  const queue = ["m", ...COMMANDS.map((c) => `l:${c}:0`)];
+  while (queue.length) {
+    const data = queue.pop()!;
+    if (seen.has(data)) continue;
+    seen.add(data);
+    calls = [];
+    await tap(data);
+    const shown = calls.find((c) => c.method === "editMessageText");
+    expect(shown, data).toBeTruthy();
+    for (const b of shown!.body.reply_markup.inline_keyboard.flat()) if (b.callback_data && /^(m|l|c|p|s|sc)(:|$)/.test(b.callback_data)) queue.push(b.callback_data);
+  }
+  expect(seen.size).toBeGreaterThan(20);
+});
+
+test("save, follow and mute change the button and are remembered", async () => {
+  await tap(`sv:${hash("offer:a")}`);
+  await tap("fo:nt-01-en");
+  await tap("mu:shop");
+  let { marks } = await store.memory();
+  expect([marks.saved.has("offer:a"), marks.followed.has("nt-01-en"), marks.muted.has("shop")]).toEqual([true, true, true]);
+  expect(calls.find((c) => c.method === "editMessageReplyMarkup")!.body.reply_markup.inline_keyboard[0][0].text).toBe("❤️ נשמר");
+  await tap("mu:shop");
+  ({ marks } = await store.memory());
+  expect(marks.muted.size).toBe(0);
+});
+
+test("a link with settings asks first, and changes them on a press", async () => {
+  const code = encode(settings({ language: "en", categories: [...MODES.all] }));
+  await write(`/start set_${code}`);
+  expect((await store.memory()).settings.language).toBe("he");
+  await tap(`ap:${code}`);
+  const { settings: now } = await store.memory();
+  expect([now.language, modeOf(now)]).toEqual(["en", "all"]);
+});
+
+test("every line of the settings changes something and returns", () => {
+  const lines = settingsPage(world()).buttons.flat().map((b) => b.callback_data ?? "").filter((d) => d.startsWith("st:"));
+  expect(lines.length).toBeGreaterThan(12);
+  for (const line of lines) {
+    const [, what, value] = line.split(":");
+    let s = settings({ categories: [] });
+    expect(press(s, what!, value), line).not.toEqual(s);
+    for (let i = 0; i < 12; i++) s = press(s, what!, value)!;
+  }
+  expect(press(DEFAULTS, "nothing")).toBeNull();
+  expect(press(DEFAULTS, "mode", "constructor")).toBeNull();
+});
+
+test("the examples say that they are made up", async () => {
+  for (const c of [...CATEGORY_IDS, "daily"]) await write(`/start test_${c}`);
+  expect(calls).toHaveLength(CATEGORY_IDS.length + 1);
+  for (const c of calls) expect(c.body.text).toContain("דוגמה בלבד");
+});
+
+test("an empty hot list says so and does not fill up", () => {
+  const { text } = offerList(world({ data: { ...data, cards: [data.cards[1]!] } }), "hot", 0);
+  expect(text).toContain("כרגע אין הצעה שעוברת את כל הבדיקות");
+  expect(prices(world({ data: { ...data, cards: [] } }), null).text).toContain("אין כאן כלום");
+});
+
+test("only Telegram may call the bot", async () => {
+  const ask = (secret: string) => worker.fetch(new Request("https://bot.example/telegram", { method: "POST", headers: { "x-telegram-bot-api-secret-token": secret }, body: "{}" }), env);
+  expect((await ask("wrong")).status).toBe(403);
+  expect((await ask(await webhookSecret("1:secret"))).status).toBe(200);
+  expect((await worker.fetch(new Request("https://bot.example/"), env)).status).toBe(404);
+  const health = await (await worker.fetch(new Request("https://bot.example/health"), env)).text();
+  expect(health).not.toContain(String(OWNER));
+});
+
+test("no error shows the token", async () => {
+  const bad = caller("1:secret", async () => Response.json({ ok: false, description: "bad 1:secret" }, { status: 400 }));
+  await expect(bad("sendMessage", {})).rejects.toThrow(/^(?!.*secret).*$/);
+});
+
+test("a message that is too long is cut between paragraphs", () => {
+  const long = body({ text: Array(100).fill(`<b>${"x".repeat(60)}</b>`).join("\n\n"), photo: null, buttons: [] }) as { text: string };
+  expect(long.text.length).toBeLessThanOrEqual(4000);
+  wellFormed(long.text);
+});
+
+test("a forwarded post is judged, and nothing of it is kept", async () => {
+  files.cards = { ...data, products: [{ id: "nt-01-en", name: "Booster Pack", code: "NT-01", language: "en", release_date: null, official_url: null, msrp: null }] };
+  await write("Naruto NT-01 English booster box, USD 40, PayPal friends and family only, DM me");
+  const { text } = calls.at(-1)!.body;
+  wellFormed(text);
+  expect(text).toContain("לא לשלם");
+  expect(text).toContain("65% מתחת לאומדן שלנו");
+  await write("hello there");
+  expect(calls.at(-1)!.body.text).toContain("לא מצאתי");
+  expect((await env.DB.prepare("SELECT value FROM meta").all<{ value: string }>()).results).toEqual([{ value: String(OWNER) }]);
+});
