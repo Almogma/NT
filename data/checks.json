@@ -16,6 +16,22 @@
     "reason": null
   },
   {
+    "ref": "avacyn-tcg",
+    "topic": "contact",
+    "attempted_at": "2026-12-24T16:27:35.770942Z",
+    "verified_at": "2026-12-24T16:27:35.770942Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "blackfire",
+    "topic": "contact",
+    "attempted_at": "2026-12-24T16:27:37.566260Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "cartinha",
     "topic": "contact",
     "attempted_at": "2026-12-24T10:25:59.826293Z",
@@ -88,6 +104,46 @@
     "reason": null
   },
   {
+    "ref": "offer:banana-games/dp-01-en/double_pack",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T16:27:28.437726Z",
+    "verified_at": "2026-12-24T16:27:28.437726Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:banana-games/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T16:27:25.325424Z",
+    "verified_at": "2026-12-24T16:27:25.325424Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:banana-games/st-01-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T16:27:26.114392Z",
+    "verified_at": "2026-12-24T16:27:26.114392Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:banana-games/st-02-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T16:27:26.886387Z",
+    "verified_at": "2026-12-24T16:27:26.886387Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:banana-games/st-03-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T16:27:27.638739Z",
+    "verified_at": "2026-12-24T16:27:27.638739Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:brickznmore/nt-01-en/booster_box",
     "topic": "listing",
     "attempted_at": "2026-12-24T04:30:34.941178Z",
@@ -136,6 +192,38 @@
     "reason": null
   },
   {
+    "ref": "offer:pochacards/nt-01-ja/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T16:27:29.395128Z",
+    "verified_at": "2026-12-24T16:27:29.395128Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:pochacards/nt-01-ja/booster_case",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T16:27:30.283880Z",
+    "verified_at": "2026-12-24T16:27:30.283880Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:stalozaidimai/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T16:27:23.448831Z",
+    "verified_at": "2026-12-24T16:27:23.448831Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:tcg-factory/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T16:27:24.406890Z",
+    "verified_at": "2026-12-24T16:27:24.406890Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:tcghaven/nt-01-en/booster_box",
     "topic": "listing",
     "attempted_at": "2026-12-24T04:30:34.941162Z",
@@ -160,12 +248,44 @@
     "reason": null
   },
   {
+    "ref": "avacyn-tcg",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T16:27:34.941471Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "barto-store",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T16:29:31.091707Z",
+    "verified_at": "2026-12-24T16:29:31.091707Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "blackfire",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T16:27:36.747229Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "cartinha",
     "topic": "payments",
     "attempted_at": "2026-12-24T10:25:59.098295Z",
     "verified_at": null,
     "failures": 1,
     "reason": "barred"
+  },
+  {
+    "ref": "coqui",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T16:27:34.087971Z",
+    "verified_at": "2026-12-24T16:27:34.087971Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "gameology",
@@ -176,9 +296,33 @@
     "reason": "unclear"
   },
   {
+    "ref": "gametrade",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T16:32:17.767805Z",
+    "verified_at": "2026-12-24T16:27:33.271244Z",
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "general-card-shop-hk",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T16:27:41.697522Z",
+    "verified_at": "2026-12-24T16:27:41.697522Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "gts",
     "topic": "payments",
     "attempted_at": "2026-12-24T10:25:51.129964Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "kritik",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T16:27:39.112107Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
@@ -216,10 +360,26 @@
     "reason": "unclear"
   },
   {
+    "ref": "tcg-europe",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T16:27:40.840733Z",
+    "verified_at": "2026-12-24T16:27:40.840733Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "tcg-pro-japan",
     "topic": "payments",
     "attempted_at": "2026-12-24T10:25:50.395647Z",
     "verified_at": "2026-12-24T10:25:50.395647Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "tcghaven",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T16:27:40.047102Z",
+    "verified_at": "2026-12-24T16:27:40.047102Z",
     "failures": 0,
     "reason": null
   },
@@ -320,12 +480,36 @@
     "reason": null
   },
   {
+    "ref": "banana-games",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T16:27:31.062275Z",
+    "verified_at": "2026-12-24T16:27:31.062275Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "barto-store",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T16:29:30.306206Z",
+    "verified_at": "2026-12-24T16:29:30.306206Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "cartinha",
     "topic": "shipping",
     "attempted_at": "2026-12-24T10:25:58.358731Z",
     "verified_at": null,
     "failures": 1,
     "reason": "barred"
+  },
+  {
+    "ref": "coqui",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T16:27:32.518807Z",
+    "verified_at": "2026-12-24T16:27:32.518807Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "gameology",
@@ -336,9 +520,41 @@
     "reason": null
   },
   {
+    "ref": "gametrade",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T16:27:31.790137Z",
+    "verified_at": "2026-12-24T16:27:31.790137Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "general-card-shop-hk",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T16:27:42.454551Z",
+    "verified_at": "2026-12-24T16:27:42.454551Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "gts",
     "topic": "shipping",
     "attempted_at": "2026-12-24T10:25:51.922471Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "heavyarm-asia",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T16:27:43.157101Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "barred"
+  },
+  {
+    "ref": "kritik",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T16:27:38.316977Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"

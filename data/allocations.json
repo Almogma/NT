@@ -1180,5 +1180,45 @@
     "quote": null
    }
   }
+ },
+ {
+  "supplier": "barto-store",
+  "products": null,
+  "basis": {
+   "value": "depends_on_distributor",
+   "source": {
+    "url": "https://bartostore.es/terminos-y-condiciones/",
+    "checked_at": "2026-12-22T08:14:00Z",
+    "kind": "retailer_page",
+    "text": "If the distributor sends fewer units, orders are filled by date and the rest get a full refund.",
+    "text_he": "אם המפיץ שולח פחות יחידות, ההזמנות מסופקות לפי התאריך והשאר מקבלים החזר מלא.",
+    "quote": "servimos por orden de reserva"
+   }
+  },
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://bartostore.es/terminos-y-condiciones/",
+    "checked_at": "2026-12-22T08:14:00Z",
+    "kind": "retailer_page",
+    "text": "If the distributor sends fewer units, orders are filled by date and the rest get a full refund.",
+    "text_he": "אם המפיץ שולח פחות יחידות, ההזמנות מסופקות לפי התאריך והשאר מקבלים החזר מלא.",
+    "quote": "servimos por orden de reserva"
+   }
+  },
+  "cancellation": {
+   "value": "free",
+   "source": {
+    "url": "https://bartostore.es/terminos-y-condiciones/",
+    "checked_at": "2026-12-22T08:14:00Z",
+    "kind": "retailer_page",
+    "text": "A pre-order can be cancelled at any time before shipping, with a full refund.",
+    "text_he": "אפשר לבטל הזמנה מוקדמת בכל זמן לפני המשלוח, בהחזר מלא.",
+    "quote": "Puedes cancelar una preventa en cualquier momento antes del envío"
+   }
+  },
+  "deposit": null
  }
 ]

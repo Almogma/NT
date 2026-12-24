@@ -202,5 +202,22 @@
       "checked_at": "2026-12-23T20:59:00Z",
       "kind": "retailer_page"
     }
+  },
+  {
+    "id": "pochacards-deadline",
+    "title": "PochaCards pre-order deadline for NT-01",
+    "start": "2026-12-26",
+    "end": null,
+    "kind": "deadline",
+    "language": "ja",
+    "status": "unverified",
+    "note": "Hong Kong shop, Japanese edition. Closes at 20:00 Hong Kong time.",
+    "source": {
+      "url": "https://www.pochacards.com/shop/box-nt-01",
+      "checked_at": "2026-12-24T16:27:22Z",
+      "kind": "retailer_page"
+    },
+    "closes_at": "2026-12-26T20:00:00+08:00",
+    "time_zone": "Asia/Hong_Kong"
   }
 ]
