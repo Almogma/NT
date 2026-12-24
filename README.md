@@ -46,7 +46,7 @@ uv run python -m ntintel.cloud /tmp/live   # reads the real pages; sends only if
 | | Monitoring | Research |
 |---|---|---|
 | What runs it | GitHub Actions, `monitor.yml` | A scheduled task in the owner's Claude account, every six hours. Each run searches other places, listed in [research/places.json](research/places.json) |
-| What it does | Reads the reviewed pages, ranks opportunities, logs changes, writes the daily report, sends alerts | Follows [research/AGENT.md](research/AGENT.md): searches, reads pages again, adds and corrects records |
+| What it does | Reads the reviewed pages, ranks opportunities, logs changes, writes the daily report, sends alerts | Follows [research/AGENT.md](research/AGENT.md): searches, reads pages again, adds and corrects records. A second, short task follows [research/PULSE.md](research/PULSE.md) every three hours: it judges what changed for Naruto, tells the owner, and changes no data |
 | Run now | [Monitor](https://github.com/Almogma/NT/actions/workflows/monitor.yml), **Run workflow** | [Scheduled tasks](https://claude.ai/code/scheduled), **Run now** |
 | Pause | **Disable workflow** on the same page | Switch the task off, or set `research.paused` in `data/agent.json` |
 | Cost | None, for a public repository | Part of the Claude plan's quota |

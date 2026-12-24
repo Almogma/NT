@@ -48,6 +48,9 @@ Never reduce it to one hour because of `daily_at` alone.
 Work through the list `due` printed, in this order. Stop when the budget is spent; the next run's
 list goes on.
 
+0. **Doubts of the three-hour pass** (`research/PULSE.md`), if `/mnt/project-files/naruto-watch/doubts.md` exists: each
+   line names a listing and what looks wrong with it. Treat it as a lead, not a fact. Read the page, correct the
+   record or leave it, and delete the line. This file is outside the repository, so nothing of it is published.
 1. **Problems the monitoring found.** Read the page again and correct the record. `shipping_page_changed` and
    `shipping_differs` name a supplier: read its shipping rules in full, correct every shipping fact below, and note
    `shipping SUPPLIER ok`, which closes the problem.
