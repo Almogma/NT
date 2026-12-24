@@ -11162,5 +11162,446 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "potomac-distribution",
+  "checked_at": "2026-12-24T22:12:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://reviews.birdeye.com/potomac-distribution-166600321341252",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 46,
+    "invited": null,
+    "as_of": "2026-10-18T11:01:00Z",
+    "themes": [
+     {
+      "topic": "sealed",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A repeat buyer says all sealed products came in great shape.",
+      "text_he": "קונה חוזר מספר שכל המוצרים האטומים הגיעו במצב מצוין.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Repeated online orders were fast and accurate.",
+      "text_he": "הזמנות חוזרות באתר היו מהירות ומדויקות.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Good prices for buying in quantity.",
+      "text_he": "מחירים טובים לקנייה בכמות."
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. Only five of the reviews could be read.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. אפשר היה לקרוא רק חמש מהביקורות."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://business.walmart.com/seller/101038853?itemId=925726835",
+    "rating": 4.3,
+    "scale": 5,
+    "count": 9,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "as_of": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "Its rating as a seller on Walmart, from nine reviews.",
+     "he": "הדירוג שלה כמוכרת ב-Walmart, מתשע ביקורות."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/us/va/sterling/profile/auto-distributor/potomac-distribution-llc-0241-7003962",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau dates the business to January 1990 and rates it A+. It is not an accredited member.",
+    "text_he": "BBB מתארך את העסק לינואר 1990 ונותן לו A+. הוא אינו חבר מוסמך בארגון.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1990-01-01"
+   },
+   {
+    "url": "https://www.bbb.org/us/va/sterling/profile/auto-distributor/potomac-distribution-llc-0241-7003962",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau shows no complaint in the last three years.",
+    "text_he": "ב-BBB לא מופיעה אף תלונה בשלוש השנים האחרונות.",
+    "topic": "fulfilment",
+    "direction": "supports"
+   },
+   {
+    "url": "https://business.walmart.com/seller/101038853?itemId=925726835",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "Walmart's seller page gives its address as 8340 Ulmerton Rd, Suite 212, Largo, Florida, the address in its own terms. Older listings, the Better Business Bureau's among them, still show Sterling, Virginia.",
+    "text_he": "עמוד המוכר ב-Walmart מציג את הכתובת 8340 Ulmerton Rd, Suite 212, לארגו, פלורידה, הכתובת שמופיעה גם בתנאים שלה. רישומים ישנים, ובהם BBB, עדיין מציגים את סטרלינג, וירג'יניה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/potomacdist.com",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "The address potomacdist.com was registered on 1998-12-30.",
+    "text_he": "הכתובת potomacdist.com נרשמה בתאריך 1998-12-30.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1998-12-30"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.potomacdist.com/terms.asp",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "retailer_page",
+    "text": "An order cannot be cancelled or returned, pre-orders included, unless the release is more than 60 days late.",
+    "text_he": "אי אפשר לבטל או להחזיר הזמנה, גם הזמנה מוקדמת, אלא אם ההשקה מתעכבת ביותר מ-60 יום.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "philibert",
+  "checked_at": "2026-12-24T22:12:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://magasin.tel/f/philibert-5533662/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 1817,
+    "one_star_percent": 4,
+    "invited": null,
+    "as_of": "2026-12-23T00:00:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast and well packed orders.",
+      "text_he": "הזמנות מהירות וארוזות היטב."
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Reliable pre-orders.",
+      "text_he": "הזמנות מוקדמות אמינות."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "High prices for One Piece and Pokémon.",
+      "text_he": "מחירים גבוהים לוואן פיס ולפוקימון.",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "Google rating as quoted by a shop directory. Part of it is about the physical shop.",
+     "he": "דירוג Google כפי שמדריך חנויות מצטט אותו. חלק ממנו על החנות הפיזית."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://fr.trustpilot.com/review/www.philibertnet.com",
+    "rating": 3.1,
+    "scale": 5,
+    "count": 247,
+    "recent_count": 53,
+    "one_star_percent": 28,
+    "invited": false,
+    "as_of": "2026-10-25T23:52:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery and careful packing.",
+      "text_he": "משלוח מהיר ואריזה מוקפדת.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Orders cancelled by the shop, some of them of card games.",
+      "text_he": "הזמנות שהחנות ביטלה, חלקן של משחקי קלפים.",
+      "latest": "2026-10",
+      "cards": true
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Pre-orders that came weeks or months late.",
+      "text_he": "הזמנות מוקדמות שהתעכבו שבועות או חודשים.",
+      "latest": "2026-07"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Refunds that took time.",
+      "text_he": "החזרים שהתעכבו.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://api-avis-situation-sirene.insee.fr/identification/pdf/31364261300035",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "official_statement",
+    "text": "The French statistics office lists PHILIBERT, 313 642 613, as an active company in Strasbourg.",
+    "text_he": "לשכת הסטטיסטיקה הצרפתית מציגה את PHILIBERT, מספר 313 642 613, כחברה פעילה בשטרסבורג.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://api-avis-situation-sirene.insee.fr/identification/pdf/31364261300035",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "official_statement",
+    "text": "The French statistics office dates the company to 1 January 1978.",
+    "text_he": "לשכת הסטטיסטיקה הצרפתית מתארכת את החברה ל-1 בינואר 1978.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1978-01-01"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/philibertnet.com",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "The address philibertnet.com was registered on 2000-08-18.",
+    "text_he": "הכתובת philibertnet.com נרשמה בתאריך 2000-08-18.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2000-08-18"
+   },
+   {
+    "url": "https://magasin.tel/f/philibert-5533662/",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "A French shop directory lists its shop at 12 Rue de la Grange, Strasbourg, the address in its own terms.",
+    "text_he": "מדריך חנויות צרפתי מציג את החנות ב-12 Rue de la Grange, שטרסבורג, הכתובת שמופיעה גם בתנאים שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://fr.trustpilot.com/review/www.philibertnet.com",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "Six reviews from August to October 2026 say the shop cancelled their orders, some for lack of stock.",
+    "text_he": "שש ביקורות מאוגוסט עד אוקטובר 2026 אומרות שהחנות ביטלה הזמנות, חלקן בגלל חוסר במלאי.",
+    "rule": "preorders_cancelled",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "total-cards",
+  "checked_at": "2026-12-24T22:12:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/totalcards.net",
+    "rating": 2.8,
+    "scale": 5,
+    "count": 15193,
+    "recent_count": 31,
+    "one_star_percent": 3,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Refunds that took weeks, some of them only after a dispute with the card company or PayPal.",
+      "text_he": "החזרים שהתעכבו שבועות, חלקם רק אחרי פנייה לחברת האשראי או ל-PayPal.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Pre-orders that were not sent.",
+      "text_he": "הזמנות מוקדמות שלא נשלחו.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Goods shown as in stock that could not be supplied.",
+      "text_he": "מוצרים שהוצגו כבמלאי ולא היה אפשר לספק.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Some orders came quickly and well packed.",
+      "text_he": "חלק מההזמנות הגיעו מהר וארוזות היטב.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "as_of": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "Most of the 15,193 reviews are old and good. Of the 31 from the last year, most of those we read are bad.",
+     "he": "רוב 15,193 הביקורות ישנות וטובות. מתוך 31 מהשנה האחרונה, רוב אלה שקראנו רעות."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.reviews.io/company-reviews/store/www.totalcards.net/insights/delivery",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 4433,
+    "invited": null,
+    "as_of": "2026-12-19T01:38:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast dispatch and careful packing.",
+      "text_he": "שליחה מהירה ואריזה מוקפדת.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "A rating from reviews.io, where shops usually invite their buyers. It differs sharply from the recent Trustpilot reviews.",
+     "he": "דירוג מ-reviews.io, שבו חנויות בדרך כלל מזמינות קונים לכתוב. הוא שונה מאוד מהביקורות האחרונות ב-Trustpilot."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://open.endole.co.uk/insight/company/11698908-total-cards-ltd",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the UK register lists TOTAL CARDS LTD, 11698908, as an active company at 6 Maple Way, Newton Aycliffe.",
+    "text_he": "העתק של מרשם החברות הבריטי מציג את TOTAL CARDS LTD, מספר 11698908, כחברה פעילה ב-6 Maple Way, Newton Aycliffe.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://open.endole.co.uk/insight/company/11698908-total-cards-ltd",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the UK register dates the company to 27 November 2018.",
+    "text_he": "העתק של מרשם החברות הבריטי מתארך את החברה ל-27 בנובמבר 2018.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2018-11-27"
+   },
+   {
+    "url": "https://rdap.verisign.com/net/v1/domain/totalcards.net",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "The address totalcards.net was registered on 2015-05-19.",
+    "text_he": "הכתובת totalcards.net נרשמה בתאריך 2015-05-19.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2015-05-19"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://uk.trustpilot.com/review/totalcards.net",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "Of 16 reviews from August to December 2026, about five say paid orders did not arrive and about eight say a refund was late or missing. The shop replied that several were refunded.",
+    "text_he": "מתוך 16 ביקורות מאוגוסט עד דצמבר 2026, כחמש אומרות שהזמנות ששולמו לא הגיעו וכשמונה אומרות שהחזר התעכב או לא הגיע. החנות ענתה שכמה מהן קיבלו החזר.",
+    "rule": "undelivered_orders",
+    "severity": 4
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "oasis-trading-jp",
+  "checked_at": "2026-12-24T22:12:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/eeyan.jp",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 4,
+    "recent_count": 4,
+    "one_star_percent": 0,
+    "invited": false,
+    "as_of": "2026-10-29T00:26:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery from Japan with tracking.",
+      "text_he": "משלוח מהיר מיפן עם מעקב.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "sealed",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Sealed Pokémon boxes were received.",
+      "text_he": "בוקסים אטומים של פוקימון התקבלו."
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.invoice-kohyo.nta.go.jp/regno-search/detail?selRegNo=9810320772211",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "official_statement",
+    "text": "Japan's tax office lists the shop's number, T9810320772211, as a registered invoice issuer since 1 January 2025. We did not record a holder's name, so this alone does not tie it to the shop.",
+    "text_he": "רשות המסים של יפן מציגה את המספר של החנות, T9810320772211, כמנפיק חשבוניות רשום מ-1 בינואר 2025. לא רשמנו שם של בעל המספר, ולכן זה לבדו לא קושר אותו לחנות.",
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://eeyan.jp/service/trading/",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "retailer_page",
+    "text": "Everything is paid in advance, and a pre-order cannot be cancelled after payment.",
+    "text_he": "הכול משולם מראש, ואי אפשר לבטל הזמנה מוקדמת אחרי התשלום.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": []
  }
 ]

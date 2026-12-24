@@ -28669,6 +28669,15 @@
         "text_he": "כל המכירות סופיות, כולל הזמנות מוקדמות. הזמנה מוקדמת שמתעכבת יותר מ-60 יום אפשר לבטל בלי עלות.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://www.potomacdist.com/terms.asp",
+        "checked_at": "2026-12-24T22:12:00Z",
+        "kind": "retailer_page",
+        "text": "The 10% deposit is returned only if the manufacturer cancels the product.",
+        "text_he": "המקדמה של 10% מוחזרת רק אם היצרן מבטל את המוצר.",
+        "quote": null,
+        "topic": "deposit"
       }
     ],
     "discovered_at": "2026-12-24T21:56:00Z",
@@ -28813,6 +28822,24 @@
         "text_he": "אם מקצצים לה את האספקה, ההזמנות המוקדמות האחרונות מתבטלות ומוחזר הכסף.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://www.philibertnet.com/fr/content/3-conditions-generales-de-ventes",
+        "checked_at": "2026-12-24T22:12:00Z",
+        "kind": "retailer_page",
+        "text": "If a pre-order is delayed, the buyer may keep or cancel it. If the product becomes unavailable, it is cancelled and refunded.",
+        "text_he": "אם הזמנה מוקדמת מתעכבת, הקונה יכול להשאיר או לבטל אותה. אם המוצר כבר לא זמין, היא מבוטלת והכסף מוחזר.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.philibertnet.com/fr/content/3-conditions-generales-de-ventes",
+        "checked_at": "2026-12-24T22:12:00Z",
+        "kind": "retailer_page",
+        "text": "After a withdrawal the money is returned within 14 days. Opened booster packs are not taken back.",
+        "text_he": "אחרי ביטול עסקה הכסף מוחזר בתוך 14 יום. בוסטרים שנפתחו לא מתקבלים בחזרה.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-24T21:56:00Z",
@@ -28927,7 +28954,26 @@
       }
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.totalcards.net/terms-and-conditions",
+        "checked_at": "2026-12-24T22:12:00Z",
+        "kind": "retailer_page",
+        "text": "If the shop cannot get a pre-ordered product, it offers another one or a full refund.",
+        "text_he": "אם החנות לא מצליחה להשיג מוצר שהוזמן מראש, היא מציעה מוצר אחר או החזר מלא.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.totalcards.net/terms-and-conditions",
+        "checked_at": "2026-12-24T22:12:00Z",
+        "kind": "retailer_page",
+        "text": "A refund takes about two weeks after the returned item is received.",
+        "text_he": "החזר לוקח בערך שבועיים אחרי שהמוצר המוחזר מתקבל.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-24T21:56:00Z",
     "verified_at": "2026-12-24T21:56:00Z"
   },
@@ -29088,6 +29134,15 @@
         "text_he": "החזר מלא או החלפה אם מתגלה זיוף. על נזק מדווחים תוך 7 ימים עם סרטון פתיחה.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://eeyan.jp/service/trading/",
+        "checked_at": "2026-12-24T22:12:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order cannot be cancelled after payment.",
+        "text_he": "אי אפשר לבטל הזמנה מוקדמת אחרי התשלום.",
+        "quote": null,
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-24T21:56:00Z",
