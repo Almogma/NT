@@ -1,11 +1,12 @@
 /** "What if" plans. They never touch the orders and are never added to real commitments. */
+import { allocationOf } from "../src/allocation";
 import { offers, productById, supplierById, type Money, type Offer } from "../src/data";
 import { landedCost, type Part } from "../src/landed";
 import { convert, type Rates } from "../src/money";
 import { estimatedPremium, premium } from "../src/msrp";
 import { isOpen } from "../src/offers";
 import { ratio } from "./calc";
-import { isFirm, type SavedScenario, type ScenarioLine, type Target } from "./model";
+import { isFirm, type Allocation, type SavedScenario, type ScenarioLine, type Target } from "./model";
 
 export interface Outcome {
   /** Shekels. null when no line has a price that can be converted. */
@@ -89,9 +90,14 @@ export function above(l: { product: string; unit: string; price: number | null; 
   return guess && { percent: guess.percent, basis: "estimate" };
 }
 
+/** What the store says about supply, or that nobody confirmed it. An advertised stock number confirms nothing. */
+const allocationFor = (o: Offer): Allocation => {
+  const { kind } = allocationOf(o);
+  return kind === "in_hand" ? "physical" : kind === "interest_list" ? "interest" : kind === "depends_on_distributor" ? "depends" : kind;
+};
 export const lineFrom = (o: Offer, quantity: number): ScenarioLine => ({
   id: crypto.randomUUID(), supplier: o.supplier, supplierName: supplierById.get(o.supplier)?.name ?? o.supplier, product: o.product, unit: o.unit, quantity,
-  price: o.price?.amount ?? null, currency: o.price?.currency ?? "USD", shipping: null, allocation: o.state === "interest_list" ? "interest" : "unconfirmed", route: null, depositPercent: null,
+  price: o.price?.amount ?? null, currency: o.price?.currency ?? "USD", shipping: null, allocation: allocationFor(o), route: null, depositPercent: null,
 });
 export const blankScenario = (name: string, lines: ScenarioLine[] = []): SavedScenario => ({ id: crypto.randomUUID(), name, lines, forwarding: null, paymentFeePercent: null, conversionFeePercent: null, dutyPercent: null, vatPercent: null });
 

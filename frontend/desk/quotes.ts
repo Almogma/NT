@@ -4,6 +4,7 @@
  */
 import { products, productById, suppliers, type Money } from "../src/data";
 import { CURRENCIES } from "../src/money";
+import { identify, type Finding, type Identity } from "../src/identity";
 import { ALLOCATIONS, newOrder, QUOTE_FIELDS, type Allocation, type Order, type Quote, type QuoteField, type QuoteLine, type Read } from "./model";
 
 export const MOST_TEXT = 40_000;
@@ -206,8 +207,19 @@ export function fromClaude(answer: unknown, source: string): QuoteLine[] {
 
 // ---------- To the database ----------
 
-/** The product only when the code and the language both say which one. */
+/** What the site's own recognition makes of the line. It knows names as well as codes, and what does not fit. */
+function recognise(line: QuoteLine): Identity | null {
+  const title = [line.code?.value, line.product?.value].filter(Boolean).join(" ");
+  const language = line.language?.value;
+  return title ? identify({ title, code: line.code?.value ?? null, language: language === "en" || language === "ja" ? language : null }) : null;
+}
+/** Package and price are read into fields of their own, so only doubts about the product itself are worth showing. */
+const DOUBTS = new Set(["other_game", "not_this_game", "code_and_name", "several_products", "promo", "edition_untracked", "not_genuine", "not_sealed", "empty_box", "mystery", "digital"]);
+export const doubts = (line: QuoteLine): Finding[] => recognise(line)?.warnings.filter((f) => DOUBTS.has(f.id)) ?? [];
+/** The product, only when the edition is stated and the name or the code says which one. */
 export function productOf(line: QuoteLine): string | null {
+  const seen = recognise(line);
+  if (line.language && seen?.product && (seen.confidence === "certain" || seen.confidence === "likely")) return seen.product;
   const fits = products.filter((p) => p.code && p.code === line.code?.value && p.language === line.language?.value);
   return fits.length === 1 ? fits[0]!.id : null;
 }
