@@ -8,7 +8,8 @@ export const FIXED = process.env.NT_DATA === "fixed";
 /** The game this build is for. See GAMES.md. */
 export const GAME = process.env.VITE_GAME || "naruto";
 const ROOT = new URL("../", import.meta.url);
-const record = (JSON.parse(readFileSync(new URL("games/games.json", ROOT), "utf8")) as { id: string; data: string; official_name: string }[]).find((g) => g.id === GAME);
+const games = JSON.parse(readFileSync(new URL("games/games.json", ROOT), "utf8")) as { id: string; status: string; data: string; official_name: string }[];
+const record = games.find((g) => g.id === GAME);
 if (!record) throw new Error(`games/games.json has no game "${GAME}"`);
 
 export const OFFICIAL_NAME = record.official_name;
@@ -22,6 +23,22 @@ export function dataFile(name: string): URL {
   return new URL(`${SHARED.has(name) ? "data" : record!.data}/${name}.json`, ROOT);
 }
 const HEBREW = fileURLToPath(dataFile("he"));
+
+/** What the private page shows of every game together. An order can be for any of them. */
+const TOGETHER = new Set(["products", "offers", "events", "msrp", "estimates", "allocations", "he"]);
+/** For the private page only, before gameData. Each product also says which game it is of. */
+export const everyGame: Plugin = {
+  name: "every-game",
+  enforce: "pre",
+  load: (id) => {
+    const name = [...TOGETHER].find((n) => id === fileURLToPath(dataFile(n)));
+    if (!name) return null;
+    const read = (url: URL): object => JSON.parse(readFileSync(url, "utf8")) as object;
+    const all = games.filter((g) => g.status === "ready").map((g) => ({ game: g.id, data: read(g.id === GAME ? dataFile(name) : new URL(`${g.data}/${name}.json`, ROOT)) }));
+    if (name === "he") return JSON.stringify(Object.assign({}, ...all.toReversed().map((x) => x.data)));
+    return JSON.stringify(all.flatMap(({ game, data }) => (data as object[]).map((row) => (name === "products" ? { ...row, game } : row))));
+  },
+};
 
 export const gameData: Plugin = {
   name: "game-data",

@@ -4,7 +4,7 @@
  * The same rules as backend/ntintel/identity.py, from the same data/recognition.json, tested on the same
  * cases. A price is compared with MSRP only when `comparable` is true.
  */
-import rules from "../../data/recognition.json";
+import ownRules from "../../data/recognition.json";
 import { products, type Language, type Offer, type Product, type Unit } from "./data";
 import { t, type Key } from "./i18n";
 import { kindName, languageName } from "./labels";
@@ -110,7 +110,10 @@ export function packaging(product: Product): { kind: string; packed: Unit | null
 const base = (product: Product): string => product.id.replace(new RegExp(`-${product.language}$`), "");
 type Held = { product: Product; unit: string; value: string } | null;
 
-export function identify(listing: ListingText, catalogue: Product[] = products): Identity {
+export type Rules = typeof ownRules;
+
+/** Another game is recognised by its own rules among its own products. Without them, the game of this site is meant. */
+export function identify(listing: ListingText, catalogue: Product[] = products, rules: Rules = ownRules): Identity {
   const text = new Text(listing.title, listing.url);
   const result: Identity = { product: null, unit: null, language: null, price_kind: "unknown", confidence: "none", reasons: [], warnings: [], comparable: false };
   const { reasons, warnings } = result;
@@ -354,7 +357,7 @@ export function identify(listing: ListingText, catalogue: Product[] = products):
 export function checkOffer(offer: Offer, percent: number | null = null): Identity | null {
   if (!offer.title) return null;
   const title = plain(offer.title);
-  const says = Object.values(rules.language).some((source) => search(source, title));
+  const says = Object.values(ownRules.language).some((source) => search(source, title));
   // A shop may leave the edition out of its title: the record says how it was read.
   const language = says ? null : (products.find((p) => p.id === offer.product)?.language ?? null);
   const found = identify({ title: offer.title, unit: offer.unit, language, price_kind: offer.price_kind ?? "full", percent });

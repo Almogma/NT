@@ -314,11 +314,11 @@ export interface Listing {
 }
 const NARUTO_ONLY = /naruto|ナルト|火影|\bnt-?\d/i;
 /** The same store as seen from another game: what it says about Naruto alone gives way to what it says about this game. */
-export function forGame(s: Supplier, bandaiGame: string, listing: Listing | undefined, sold: Offer[]): Supplier {
+export function forGame(s: Supplier, bandaiGame: string | null, listing: Listing | undefined, sold: Offer[]): Supplier {
   const about = <T extends Claim>(claims: T[]): T[] => claims.filter((c) => !NARUTO_ONLY.test(c.text));
   return {
     ...s,
-    naruto_listed: listing !== undefined || sold.length > 0 || (s.bandai_games as string[]).includes(bandaiGame),
+    naruto_listed: listing !== undefined || sold.length > 0 || (s.bandai_games as string[]).includes(bandaiGame ?? ""),
     naruto_languages: [...new Set([...(listing?.languages ?? []), ...sold.map((o) => productById.get(o.product)!.language)])],
     // Bandai confirms a distributor for one game at a time.
     status: s.status === "verified_supplier" && !listing?.distributor ? "trusted_candidate" : s.status,
@@ -332,7 +332,7 @@ export const importRules = importRulesJson as ImportRule[];
 export const researchBacklog = researchBacklogJson as BacklogEntry[];
 const allOffers = offersJson as Offer[];
 const listings = new Map((listingsJson as Listing[]).map((l) => [l.supplier, l]));
-export const suppliers = (suppliersJson as Supplier[]).map((s) => (game.bandai_game ? forGame(s, game.bandai_game, listings.get(s.id), allOffers.filter((o) => o.supplier === s.id)) : s));
+export const suppliers = (suppliersJson as Supplier[]).map((s) => (game.id !== "naruto" ? forGame(s, game.bandai_game, listings.get(s.id), allOffers.filter((o) => o.supplier === s.id)) : s));
 export const offers = allOffers.filter((o) => !blocked.has(o.supplier));
 export const events = (eventsJson as CalendarEvent[]).toSorted((a, b) => a.start.localeCompare(b.start));
 export const monitoring = monitoringJson as MonitoringSource[];

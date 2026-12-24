@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import { FIXED, gameData } from "../game-data";
+import { everyGame, FIXED, gameData } from "../game-data";
 
 /** Builds the private page's own files beside a copy of the page: `node desk/rates.mjs /tmp/rates.json && DESK_RATES=/tmp/rates.json npm run build:desk`, then publish dist-desk. */
 const here = (path: string): string => fileURLToPath(new URL(path, import.meta.url));
@@ -13,7 +13,7 @@ export default defineConfig({
   base: "./",
   publicDir: false,
   define: { __RATES__: JSON.stringify(rates), __FACTS__: JSON.stringify(new Date().toISOString().slice(0, 10)) },
-  plugins: [gameData, { name: "page", generateBundle(_, bundle) {
+  plugins: [everyGame, gameData, { name: "page", generateBundle(_, bundle) {
     // The site's labels can load a flag for each country. The page shows none, so the files stay out.
     for (const file of Object.keys(bundle)) if (/^desk-[a-z]{2}\.js$/.test(file)) delete bundle[file];
     this.emitFile({ type: "asset", fileName: "index.html", source: readFileSync(here("../../account-desk/index.html"), "utf8") });

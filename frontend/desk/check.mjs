@@ -334,6 +334,13 @@ for (const [name, width] of [["desktop", 1200], ["pane", 720], ["phone", 360]]) 
 }
 assert.deepEqual((await text()).split("\n").filter((l) => /[\u0590-\u05ff]/.test(l) && !/Scenario/.test(l)), [], "Hebrew left in the English page"); // a scenario keeps the name it was given
 
+// Every game is on one page: a quote for another game is read by that game's rules, and finds its product.
+await go("quotes");
+await page.locator("#k-text").fill("One Piece OP-19 English\n€130 per box, €1,500 per case");
+await act("read", "rules");
+await page.waitForFunction(() => Object.values(JSON.parse(localStorage.db)).some((q) => q.lines?.[0]?.code?.value === "OP-19"));
+assert.match(await page.locator("#desk .k-quote", { hasText: "OP-19" }).first().innerText(), /Come In, World/);
+
 // Delete everything: the store accounts stay.
 await page.evaluate(() => { const all = JSON.parse(localStorage.db); for (const k of ["accounts/gameology", "replies/gameology"]) delete all[k]; all["accounts/shop"] = { status: "active" }; localStorage.db = JSON.stringify(all); });
 await go("data");

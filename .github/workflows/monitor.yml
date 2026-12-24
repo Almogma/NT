@@ -64,15 +64,21 @@ jobs:
           EMAIL_SMTP_HOST: ${{ secrets.EMAIL_SMTP_HOST }}
           WEB_PUSH: ${{ secrets.WEB_PUSH }}
         run: uv run --no-sync python -m ntintel.cloud "$RUNNER_TEMP/live"
-      # Another game's trouble must not hold back Naruto's pass. Its site shows how old its data is.
-      - name: Check the pages of One Piece
+      # Every other game in games/games.json with a "live" folder. Their trouble must not hold back Naruto's
+      # pass, and a game's site shows how old its data is.
+      - name: Check the pages of the other games
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 8
         working-directory: backend
         env:
-          NT_GAME: one-piece
           PLANNED: ${{ inputs.planned }}
-        run: uv run --no-sync python -m ntintel.cloud "$RUNNER_TEMP/live/one-piece"
+        run: |
+          failed=0
+          while read -r game folder; do
+            [ "$folder" = . ] && continue
+            NT_GAME=$game timeout 240 uv run --no-sync python -m ntintel.cloud "$RUNNER_TEMP/live/$folder" < /dev/null || { echo "::warning::$game was not read"; failed=1; }
+          done < <(uv run --no-sync python -m ntintel.games)
+          exit $failed
       - name: Publish this pass
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -86,7 +92,10 @@ jobs:
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: uv run --no-sync python -m ntintel.ebay
+        run: |
+          uv run --no-sync python -m ntintel.games | while read -r game _; do
+            NT_GAME=$game uv run --no-sync python -m ntintel.ebay < /dev/null
+          done
       # A failed pass leaves the files of the last good one as they were, so only the log grows.
       - name: Record a failed pass
         if: failure() && steps.load.outcome == 'success'

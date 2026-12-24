@@ -185,7 +185,7 @@ Valid until 15 January 2027`;
     expect(productOf(read("Naruto Card Game Booster Pack ENTER: Naruto Uzumaki", "en"))).toBe("nt-01-en");
     expect(productOf(read("Naruto Card Game Booster Pack ENTER: Naruto Uzumaki"))).toBeNull();
     expect(productOf(read("One Piece Card Game OP-01 booster box", "en"))).toBeNull();
-    expect(doubts(read("One Piece Card Game OP-01 booster box", "en")).map((f) => f.id)).toEqual(["not_this_game"]);
+    expect(doubts(read("Pokémon TCG elite trainer box", "en")).map((f) => f.id)).toEqual(["not_this_game"]);
     expect(doubts(read("Naruto Kayou booster box", "en")).map((f) => f.id)).toEqual(["other_game"]);
     expect(doubts(read("NT-01 booster", "en"))).toEqual([]);
   });

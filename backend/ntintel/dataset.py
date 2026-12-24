@@ -12,6 +12,7 @@ from typing import Annotated, Literal
 from zoneinfo import ZoneInfo, available_timezones
 
 from pydantic import (
+    AfterValidator,
     AwareDatetime,
     BaseModel,
     ConfigDict,
@@ -21,7 +22,7 @@ from pydantic import (
     model_validator,
 )
 
-from ntintel.games import GAME, ROOT, Game, data_file
+from ntintel.games import GAME, ROOT, Game, data_file, topics
 
 DATA_DIR = ROOT / "data"
 
@@ -32,6 +33,15 @@ Verification = Literal["unverified", "corroborated", "verified"]
 Language = Literal["en", "ja"]
 Currency = Annotated[str, Field(pattern=r"^[A-Z]{3}$")]
 Country = Annotated[str, Field(pattern=r"^[A-Z]{2}$")]
+
+
+def _known_topic(topic: str) -> str:
+    if topic not in topics():
+        raise ValueError("games/games.json has no game with this topic")
+    return topic
+
+
+Topic = Annotated[str, AfterValidator(_known_topic)]
 Slug = Annotated[str, Field(pattern=r"^[a-z0-9-]+$")]
 
 
@@ -525,7 +535,7 @@ class Channel(Model):
     languages: list[SocialLanguage] = Field(min_length=1)
     owner: Literal["official", "distributor", "retailer", "community", "creator", "marketplace"]
     supplier: Slug | None
-    topics: list[Literal["naruto", "one_piece", "bandai_tcg", "tcg"]] = Field(min_length=1)
+    topics: list[Topic] = Field(min_length=1)
     uses: list[
         Literal["announcements", "preorders", "restocks", "buy_sell", "wholesale", "discussion"]
     ] = Field(min_length=1)
@@ -896,7 +906,7 @@ def read_dataset(directory: Path | None = None) -> Dataset:
             for name in Dataset.model_fields
         }
     )
-    return data if GAME.bandai_game is None else for_game(data, GAME)
+    return data if GAME.id == "naruto" else for_game(data, GAME)
 
 
 NARUTO_ONLY = re.compile(r"naruto|ナルト|火影|\bnt-?\d", re.IGNORECASE)
