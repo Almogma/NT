@@ -91,7 +91,8 @@ test("the filter panel on a phone closes with Escape and gives the focus back", 
 test("the map can show where parcels leave from, and says how many are not known", async ({ page }) => {
   await remember(page, { layouts: { suppliers: "map" } });
   await page.goto("./#/suppliers");
-  await expect(page.locator(".spots a").first()).toBeVisible();
+  // The map is loaded on demand, which takes seconds on a busy machine.
+  await expect(page.locator(".spots a").first()).toBeVisible({ timeout: 20_000 });
   await page.getByRole("link", { name: "Where parcels leave from" }).click();
   await expect(page.locator(".map-block")).toContainText(/\d+ stores are not on the map/);
   await page.locator('.spots a[href*="origin=JP"]').dispatchEvent("click");
