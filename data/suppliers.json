@@ -10232,7 +10232,7 @@
     "website": "https://tcgisrael.co.il/",
     "status": "needs_verification",
     "naruto_listed": false,
-    "ships_to_israel": null,
+    "ships_to_israel": true,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -10289,6 +10289,14 @@
         "text": "Lists an address at Zhabotinsky 11, Givat Shmuel.",
         "text_he": "מופיעה כתובת: ז'בוטינסקי 11, גבעת שמואל.",
         "quote": "ז'בוטינסקי 11, גבעת שמואל"
+      },
+      {
+        "url": "https://tcgisrael.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1",
+        "checked_at": "2026-12-24T11:34:40Z",
+        "kind": "retailer_page",
+        "text": "Lists Japanese boxes of 25 One Piece sets, from OP-01 to OP-18.",
+        "text_he": "מציגה קופסאות ביפנית של 25 סדרות One Piece, מ-OP-01 עד OP-18.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -10322,20 +10330,34 @@
       }
     ],
     "shipping": {
-      "status": "inquiry",
+      "status": "confirmed",
       "evidence": [
         {
-          "url": "https://tcgisrael.co.il/policies/shipping-policy",
-          "checked_at": "2026-12-23T19:00:00Z",
+          "url": "https://tcgisrael.co.il/meta.json",
+          "checked_at": "2026-12-24T11:36:38Z",
           "kind": "retailer_page",
-          "text": "The shipping policy offers home delivery or a pickup point within 14 business days, but the text read does not name Israel.",
-          "text_he": "מדיניות המשלוחים מציעה משלוח עד הבית או לנקודת איסוף תוך 14 ימי עסקים, אך הטקסט שנקרא לא מזכיר את ישראל.",
-          "quote": "עד 14 ימי עסקים מיום ביצוע ההזמנה"
+          "text": "Israel is the only country in the shop's checkout.",
+          "text_he": "ישראל היא המדינה היחידה בקופה של החנות.",
+          "quote": null
         }
       ],
       "carriers": [],
-      "cost": null,
-      "delivery_time": null,
+      "cost": {
+        "url": "https://tcgisrael.co.il/products/op-14-the-azure-seas-seven-booster-box-japanese",
+        "checked_at": "2026-12-24T11:36:05Z",
+        "kind": "retailer_page",
+        "text": "ILS 35, free over ILS 500. Pickup in Givat Shmuel is free.",
+        "text_he": "35 ש\"ח, חינם מעל 500 ש\"ח. איסוף עצמי בגבעת שמואל בחינם.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://tcgisrael.co.il/products/op-14-the-azure-seas-seven-booster-box-japanese",
+        "checked_at": "2026-12-24T11:36:05Z",
+        "kind": "retailer_page",
+        "text": "In-stock items are sent within one business day. The policy allows up to 14.",
+        "text_he": "מוצר שבמלאי נשלח תוך יום עסקים אחד. המדיניות מאפשרת עד 14.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -10366,7 +10388,7 @@
       }
     ],
     "discovered_at": "2026-12-23T19:00:00Z",
-    "verified_at": "2026-12-23T19:00:00Z"
+    "verified_at": "2026-12-24T11:36:38Z"
   },
   {
     "id": "pokezone-il",
@@ -10653,9 +10675,19 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://pokecards.co.il/terms",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled for a full refund until it ships.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת ולקבל החזר מלא כל עוד לא נשלחה.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
     "discovered_at": "2026-12-23T19:00:00Z",
-    "verified_at": "2026-12-23T19:00:00Z"
+    "verified_at": "2026-12-24T11:34:00Z"
   },
   {
     "id": "queenscards",
@@ -10826,7 +10858,7 @@
     "website": "https://mister-helium.co.il/",
     "status": "needs_verification",
     "naruto_listed": false,
-    "ships_to_israel": null,
+    "ships_to_israel": true,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -10878,22 +10910,33 @@
       {
         "kind": "products",
         "url": "https://mister-helium.co.il/product-category/%D7%A4%D7%95%D7%A7%D7%99%D7%9E%D7%95%D7%9F-%D7%97%D7%93%D7%A9/%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-one-piece-%D7%A4%D7%95%D7%A7%D7%99%D7%9E%D7%95%D7%9F-%D7%97%D7%93%D7%A9/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://mister-helium.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/"
       }
     ],
     "shipping": {
-      "status": "inquiry",
+      "status": "confirmed",
       "evidence": [
         {
-          "url": "https://mister-helium.co.il/product-category/%D7%A4%D7%95%D7%A7%D7%99%D7%9E%D7%95%D7%9F-%D7%97%D7%93%D7%A9/%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-one-piece-%D7%A4%D7%95%D7%A7%D7%99%D7%9E%D7%95%D7%9F-%D7%97%D7%93%D7%A9/",
-          "checked_at": "2026-12-23T19:00:00Z",
+          "url": "https://mister-helium.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/",
+          "checked_at": "2026-12-24T11:34:40Z",
           "kind": "retailer_page",
-          "text": "Free home delivery over ILS 400; the page read does not name the delivery country.",
-          "text_he": "משלוח חינם עד הבית מעל 400 ש\"ח; העמוד שנקרא לא מציין את מדינת המשלוח.",
-          "quote": "משלוח עד הבית בחינם ברכישה מעל 400 ₪"
+          "text": "Delivers to the home across Israel.",
+          "text_he": "שולחת עד הבית לכל רחבי הארץ.",
+          "quote": "לכל רחבי הארץ"
         }
       ],
       "carriers": [],
-      "cost": null,
+      "cost": {
+        "url": "https://mister-helium.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/",
+        "checked_at": "2026-12-24T11:34:40Z",
+        "kind": "retailer_page",
+        "text": "ILS 30 to 50. Free over ILS 400, except items on sale.",
+        "text_he": "30 עד 50 ש\"ח. חינם מעל 400 ש\"ח, חוץ ממוצרים במבצע.",
+        "quote": "משלוח עד הבית בחינם ברכישה מעל 400 ₪ (לא כולל מוצרים במבצע)"
+      },
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -10903,7 +10946,20 @@
     "payments": [],
     "terms": [],
     "discovered_at": "2026-12-23T19:00:00Z",
-    "verified_at": "2026-12-23T19:00:00Z"
+    "verified_at": "2026-12-24T11:34:40Z",
+    "premises": [
+      {
+        "url": "https://mister-helium.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/",
+        "checked_at": "2026-12-24T11:34:40Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Ashkelon.",
+        "text_he": "יש לה חנות באשקלון.",
+        "quote": null,
+        "use": "store",
+        "country": "IL",
+        "city": "Ashkelon"
+      }
+    ]
   },
   {
     "id": "the-card-vault-uk",
@@ -20597,5 +20653,737 @@
     ],
     "discovered_at": "2026-12-24T11:31:00Z",
     "verified_at": "2026-12-24T11:31:00Z"
+  },
+  {
+    "id": "pizzacards-il",
+    "name": "PizzaCards",
+    "country": "IL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://pizzacards.co.il/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://pizzacards.co.il/product-category/onepiece/",
+        "checked_at": "2026-12-24T11:35:32Z",
+        "kind": "retailer_page",
+        "text": "Lists 11 sealed One Piece boxes from OP-05 to OP-18. Only two pages say the edition, both Japanese.",
+        "text_he": "מציגה 11 קופסאות One Piece אטומות, מ-OP-05 עד OP-18. רק בשתיים כתובה המהדורה, ושתיהן ביפנית.",
+        "quote": null
+      },
+      {
+        "url": "https://pizzacards.co.il/product/one-pieceop18/",
+        "checked_at": "2026-12-24T11:34:40Z",
+        "kind": "retailer_page",
+        "text": "Lists an OP-18 box at ILS 399 with 33 in stock. The page does not say if it is Japanese or English.",
+        "text_he": "מציגה קופסת OP-18 ב-399 ש\"ח עם 33 במלאי. לא כתוב בעמוד אם היא ביפנית או באנגלית.",
+        "quote": "33 במלאי"
+      }
+    ],
+    "risks": [],
+    "city": "Tel Aviv",
+    "premises": [
+      {
+        "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Dizengoff Center, Tel Aviv.",
+        "text_he": "יש לה חנות בדיזנגוף סנטר בתל אביב.",
+        "quote": null,
+        "use": "store",
+        "country": "IL",
+        "city": "Tel Aviv"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://pizzacards.co.il/product-category/onepiece/"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+          "checked_at": "2026-12-24T11:34:00Z",
+          "kind": "retailer_page",
+          "text": "Ships by post across Israel, with same-day delivery in the Tel Aviv area.",
+          "text_he": "שולחת בדואר לכל הארץ, ובאזור תל אביב באותו יום.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "Delivery is charged separately. The terms give no price.",
+        "text_he": "המשלוח בתשלום נפרד. בתקנון לא כתוב מחיר.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "Up to 3 business days.",
+        "text_he": "עד 3 ימי עסקים.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "Unused items in original condition can be returned. Opened packs cannot.",
+        "text_he": "אפשר להחזיר מוצר שלא נעשה בו שימוש ובמצבו המקורי. חבילות שנפתחו לא.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-24T11:32:00Z",
+    "verified_at": "2026-12-24T11:35:32Z"
+  },
+  {
+    "id": "jed-cards",
+    "name": "JED Cards",
+    "country": "IL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.jedcards.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "whatsapp",
+        "value": "054-591-2121",
+        "source": {
+          "url": "https://www.jedcards.com/",
+          "checked_at": "2026-12-24T11:32:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.jedcards.com/product-category/one-piece/booster-box-one-piece/",
+        "checked_at": "2026-12-24T11:35:08Z",
+        "kind": "retailer_page",
+        "text": "Lists 24 One Piece booster boxes, English editions according to the pages read. Six show a price.",
+        "text_he": "מציגה 24 קופסאות בוסטרים של One Piece, באנגלית לפי העמודים שנקראו. בשש מהן מופיע מחיר.",
+        "quote": null
+      },
+      {
+        "url": "https://www.jedcards.com/",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Sells the One Piece, Dragon Ball Super Fusion World and Gundam card games. The site names the company as JED Cards Ltd (ג'ד קארדס בע\"מ).",
+        "text_he": "מוכרת את משחקי הקלפים One Piece, Dragon Ball Super Fusion World ו-Gundam. באתר מופיע שם החברה ג'ד קארדס בע\"מ.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Mevaseret Zion",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.jedcards.com/product-category/one-piece/booster-box-one-piece/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.jedcards.com/refund_returns/"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.jedcards.com/refund_returns/"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.jedcards.com/policy/",
+          "checked_at": "2026-12-24T11:34:00Z",
+          "kind": "retailer_page",
+          "text": "Ships across Israel, with free pickup in Mevaseret Zion.",
+          "text_he": "שולחת לכל הארץ, ואפשר לאסוף עצמאית במבשרת ציון.",
+          "quote": "משלוחים לכל הארץ"
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": {
+        "url": "https://www.jedcards.com/refund_returns/",
+        "checked_at": "2026-12-24T11:34:40Z",
+        "kind": "retailer_page",
+        "text": "Sent by courier within 1 to 7 business days.",
+        "text_he": "נשלח עם שליח תוך 1 עד 7 ימי עסקים.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.jedcards.com/refund_returns/",
+        "checked_at": "2026-12-24T11:34:40Z",
+        "kind": "retailer_page",
+        "text": "Sealed items can be returned within 14 days for a refund to the original payment method.",
+        "text_he": "אפשר להחזיר מוצר סגור תוך 14 יום ולקבל החזר לאמצעי התשלום המקורי.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-24T11:32:00Z",
+    "verified_at": "2026-12-24T11:35:32Z"
+  },
+  {
+    "id": "popimon-il",
+    "name": "Popimon (פופימון)",
+    "country": "IL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://popimon.co.il/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "PopiMoon01@gmail.com",
+        "source": {
+          "url": "https://popimon.co.il/policies/terms-of-service",
+          "checked_at": "2026-12-24T11:32:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "055-562-5035",
+        "source": {
+          "url": "https://popimon.co.il/policies/terms-of-service",
+          "checked_at": "2026-12-24T11:32:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1",
+        "checked_at": "2026-12-24T11:34:40Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed One Piece boxes in Japanese and English, among them OP-18 in Japanese at ILS 350.",
+        "text_he": "מוכרת קופסאות One Piece אטומות ביפנית ובאנגלית, ביניהן OP-18 ביפנית ב-350 ש\"ח.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Kfar Saba",
+    "premises": [
+      {
+        "url": "https://popimon.co.il/policies/terms-of-service",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Kfar Saba.",
+        "text_he": "יש לה חנות בכפר סבא.",
+        "quote": null,
+        "use": "store",
+        "country": "IL",
+        "city": "Kfar Saba"
+      },
+      {
+        "url": "https://popimon.co.il/policies/terms-of-service",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Petah Tikva.",
+        "text_he": "יש לה חנות בפתח תקווה.",
+        "quote": null,
+        "use": "store",
+        "country": "IL",
+        "city": "Petah Tikva"
+      },
+      {
+        "url": "https://popimon.co.il/policies/terms-of-service",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Ramat HaSharon.",
+        "text_he": "יש לה חנות ברמת השרון.",
+        "quote": null,
+        "use": "store",
+        "country": "IL",
+        "city": "Ramat HaSharon"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://popimon.co.il/meta.json",
+          "checked_at": "2026-12-24T11:36:38Z",
+          "kind": "retailer_page",
+          "text": "Israel is the only country in the shop's checkout.",
+          "text_he": "ישראל היא המדינה היחידה בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://popimon.co.il/policies/terms-of-service",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Free over ILS 999.",
+        "text_he": "חינם מעל 999 ש\"ח.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://popimon.co.il/policies/terms-of-service",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "The terms say 5 to 14 business days, while the site banner says 1 to 3.",
+        "text_he": "בתקנון כתוב 5 עד 14 ימי עסקים, ובבאנר של האתר 1 עד 3.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://popimon.co.il/policies/terms-of-service",
+          "checked_at": "2026-12-24T11:32:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://popimon.co.il/policies/terms-of-service",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Can be cancelled within 14 days of delivery, less 5% or ILS 100, whichever is lower.",
+        "text_he": "אפשר לבטל תוך 14 יום מהקבלה, בניכוי 5% או 100 ש\"ח, הנמוך מביניהם.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-24T11:32:00Z",
+    "verified_at": "2026-12-24T11:36:38Z"
+  },
+  {
+    "id": "kaboom-il",
+    "name": "Kaboom Collectible",
+    "country": "IL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.kaboom.co.il/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.kaboom.co.il/category/one-piece",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "Lists EB-03 One Piece boxes in English and in Japanese.",
+        "text_he": "מציגה קופסאות One Piece של EB-03 באנגלית וביפנית.",
+        "quote": null
+      },
+      {
+        "url": "https://www.kaboom.co.il/terms-and-conditions",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Run by Y.M. Collectibles Ltd (י.מ אספנות בע\"מ), company number 517140497.",
+        "text_he": "מופעלת על ידי י.מ אספנות בע\"מ, ח.פ. 517140497.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Petah Tikva",
+    "premises": [
+      {
+        "url": "https://www.kaboom.co.il/shipping-and-returns",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Petah Tikva.",
+        "text_he": "יש לה חנות בפתח תקווה.",
+        "quote": null,
+        "use": "store",
+        "country": "IL",
+        "city": "Petah Tikva"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.kaboom.co.il/category/one-piece"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.kaboom.co.il/shipping-and-returns"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.kaboom.co.il/terms-and-conditions"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.kaboom.co.il/shipping-and-returns",
+          "checked_at": "2026-12-24T11:34:00Z",
+          "kind": "retailer_page",
+          "text": "Delivers to the home with an Israeli courier, from its shop in Petah Tikva. Orders can also be collected there.",
+          "text_he": "שולחת עד הבית עם שליחויות \"אילה שלוחה\" מהחנות בפתח תקווה, ואפשר גם לאסוף משם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://www.kaboom.co.il/shipping-and-returns",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "ILS 35, free over ILS 799.",
+        "text_he": "35 ש\"ח, חינם מעל 799 ש\"ח.",
+        "quote": "עלות משלוח 35 ש\"ח והמשלוח חינם בביצוע הזמנה מעל 799 ש\"ח"
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.kaboom.co.il/terms-and-conditions",
+          "checked_at": "2026-12-24T11:32:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.kaboom.co.il/terms-and-conditions",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Can be cancelled within 14 days, less 5% or ILS 100, whichever is lower. No fee if the item is defective or late.",
+        "text_he": "אפשר לבטל תוך 14 יום, בניכוי 5% או 100 ש\"ח, הנמוך מביניהם. בלי דמי ביטול אם המוצר פגום או מאחר.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-24T11:32:00Z",
+    "verified_at": "2026-12-24T11:34:40Z"
+  },
+  {
+    "id": "nexus-il",
+    "name": "Nexus (נקסוס)",
+    "country": "IL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.inexus.co.il/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "03-9500339",
+        "source": {
+          "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
+          "checked_at": "2026-12-24T11:32:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.inexus.co.il/product-page/one-piece-card-game-royal-blood-booster-box-op-10",
+        "checked_at": "2026-12-24T11:34:40Z",
+        "kind": "retailer_page",
+        "text": "Lists an OP-10 One Piece booster box at ILS 1,000, in stock. The page does not say the edition.",
+        "text_he": "מציגה קופסת One Piece OP-10 ב-1,000 ש\"ח, במלאי. בעמוד לא כתובה המהדורה.",
+        "quote": null
+      },
+      {
+        "url": "https://www.inexus.co.il/digimon",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Sells Digimon booster boxes, such as BT-23 in English at ILS 450.",
+        "text_he": "מוכרת קופסאות Digimon, למשל BT-23 באנגלית ב-450 ש\"ח.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": null,
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "digimon"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.inexus.co.il/one-piece"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
+          "checked_at": "2026-12-24T11:32:00Z",
+          "kind": "retailer_page",
+          "text": "Delivers by courier to an address in Israel.",
+          "text_he": "שולחת עם שליח לכתובת בישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays for delivery. The terms give no price.",
+        "text_he": "הקונה משלם על המשלוח. בתקנון לא כתוב מחיר.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Within 14 business days.",
+        "text_he": "עד 14 ימי עסקים.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
+          "checked_at": "2026-12-24T11:32:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Can be cancelled within 14 days, less 5% or ILS 100, whichever is lower.",
+        "text_he": "אפשר לבטל תוך 14 יום, בניכוי 5% או 100 ש\"ח, הנמוך מביניהם.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-24T11:32:00Z",
+    "verified_at": "2026-12-24T11:34:40Z"
+  },
+  {
+    "id": "popiece-il",
+    "name": "Popiece (פופיס)",
+    "country": "IL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://popiece.co.il/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://popiece.co.il/onepiece/",
+        "checked_at": "2026-12-24T11:32:00Z",
+        "kind": "retailer_page",
+        "text": "Sells single One Piece packs, such as OP-17 at ILS 80 in English and ILS 25 in Japanese. No boxes were listed.",
+        "text_he": "מוכרת חבילות One Piece בודדות, למשל OP-17 ב-80 ש\"ח באנגלית וב-25 ש\"ח ביפנית. לא הופיעו קופסאות.",
+        "quote": null
+      },
+      {
+        "url": "https://popiece.co.il/privacy/",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "Run by Popiece Toys Ltd (פופיס טויס בע\"מ), company number 516877479.",
+        "text_he": "מופעלת על ידי פופיס טויס בע\"מ, ח.פ. 516877479.",
+        "quote": null
+      },
+      {
+        "url": "https://popiece.co.il/privacy/",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "Some items are sold only to be opened in a live broadcast, so no sealed pack is sent.",
+        "text_he": "חלק מהמוצרים נמכרים רק לפתיחה בשידור חי, ואז לא נשלחת חבילה סגורה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Ashkelon",
+    "premises": [
+      {
+        "url": "https://popiece.co.il/privacy/",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "Registered in Ashkelon.",
+        "text_he": "רשומה באשקלון.",
+        "quote": null,
+        "use": "registered",
+        "country": "IL",
+        "city": "Ashkelon"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://popiece.co.il/onepiece/"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://popiece.co.il/privacy/",
+          "checked_at": "2026-12-24T11:34:00Z",
+          "kind": "retailer_page",
+          "text": "Delivers anywhere in Israel that its courier reaches.",
+          "text_he": "שולחת לכל מקום בישראל שחברת השליחויות מגיעה אליו.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://popiece.co.il/privacy/",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "ILS 35 per order.",
+        "text_he": "35 ש\"ח להזמנה.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://popiece.co.il/privacy/",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "3 to 6 business days from payment approval.",
+        "text_he": "3 עד 6 ימי עסקים מאישור התשלום.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://popiece.co.il/privacy/",
+          "checked_at": "2026-12-24T11:34:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://popiece.co.il/privacy/",
+        "checked_at": "2026-12-24T11:34:00Z",
+        "kind": "retailer_page",
+        "text": "Sealed items can be cancelled within 14 days of delivery, less 5% or ILS 100, whichever is lower.",
+        "text_he": "אפשר לבטל מוצר סגור תוך 14 יום מהקבלה, בניכוי 5% או 100 ש\"ח, הנמוך מביניהם.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-24T11:32:00Z",
+    "verified_at": "2026-12-24T11:34:00Z"
   }
 ]

@@ -36,5 +36,8 @@
   "The page has an order button and does not say plainly whether the item is in stock.": "בעמוד יש כפתור הזמנה, והוא לא אומר במפורש אם המוצר במלאי.",
   "The page says available, and also that the item cannot be ordered online and to ask a store.": "העמוד מציין שהמוצר זמין, וגם שאי אפשר להזמין אותו באינטרנט ושצריך לפנות לסניף.",
   "Sold by Fnac itself. Its terms let it refuse orders of 3 or more of the same item.": "נמכר על ידי Fnac עצמה. התנאים מאפשרים לה לסרב להזמנה של 3 יחידות ומעלה מאותו מוצר.",
-  "The shop says its online sales are paused, apart from pre-orders.": "החנות מציינת שהמכירה באתר מושהית, חוץ מהזמנות מוקדמות."
+  "The shop says its online sales are paused, apart from pre-orders.": "החנות מציינת שהמכירה באתר מושהית, חוץ מהזמנות מוקדמות.",
+  "Not on the shelf, but the shop takes orders and says it arrives within 10 business days.": "לא נמצא על המדף, אבל החנות מקבלת הזמנות ואומרת שזה מגיע תוך 10 ימי עסקים.",
+  "The page does not name the edition. It says 12 cards per pack, as in the English edition.": "בעמוד לא כתובה המהדורה. כתוב בו 12 קלפים בחבילה, כמו במהדורה האנגלית.",
+  "The shop's list shows a price and an order button, but also a line about being out of stock.": "ברשימה של החנות מופיעים מחיר וכפתור הזמנה, אבל גם שורה על כך שאזל מהמלאי."
 }
