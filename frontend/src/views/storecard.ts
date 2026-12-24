@@ -4,11 +4,12 @@ import { credibilityBand, moveBadge, offerTitle, place } from "../cards";
 import { monogram } from "../art";
 import type { Supplier } from "../data";
 import { formatStamp } from "../dates";
+import { STOCKS, stockOf, type Stock } from "../stock";
 import { factsOf, type Choice, type Facts } from "../explorer";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t, term, tn } from "../i18n";
-import { icon } from "../icons";
-import { flag, kindName, language, supplierStatus, yesNo } from "../labels";
+import { icon, type Icon } from "../icons";
+import { flag, kindName, language, stateName, supplierStatus, yesNo } from "../labels";
 import { formatAbout, formatPrice } from "../money";
 import { offerPremium, premiumBadge } from "../premiums";
 import { research } from "../research";
@@ -29,9 +30,28 @@ export const reviewFigure = (f: Facts): Html => f.reviews
 export const reliability = (f: Facts): Html => html`<a class="rely" href="#/suppliers?report=${f.s.id}">${trustRing(f.trust)}
   <span>${credibilityBand(f.trust)}<small>${t("fact.coverage", { n: f.trust.coverage })}</small></span><span class="rely-reviews">${reviewFigure(f)}</span></a>`;
 
+const STOCK_ICON: Record<Stock, Icon> = { open: "check", lapsed: "clock", soon: "clock", out: "cross", unknown: "question", none: "cross" };
+export const STOCK_TONE: Record<Stock, string> = { open: "yes", lapsed: "ask", soon: "ask", out: "no", unknown: "none", none: "none" };
+export const stockPill = (stock: Stock): Html => html`<span class="pill pill-${STOCK_TONE[stock]}">${icon(STOCK_ICON[stock])}${t(`stock.${stock}`)}</span>`;
+
+const LINES = 3;
+/** What can be ordered, before any price: each listing with its state, and when that was read. */
+export function stockBox(f: Facts, some = LINES): Html | null {
+  if (f.stock === "none") return null;
+  const lines = f.leads.toSorted((a, b) => STOCKS.indexOf(stockOf(a.offer)) - STOCKS.indexOf(stockOf(b.offer))).map(({ offer: o, product }) => {
+    const stock = stockOf(o);
+    return html`<li><span>${outside(o.url, offerTitle(product, o.unit))} ${language(product.language)}</span>
+      ${(f.leads.length > 1 || stock === "open" || o.state === "interest_list") && html`<span class="pill pill-${STOCK_TONE[stock]}">${icon(STOCK_ICON[stock])}${stock === "lapsed" ? t("stock.lapsed") : stateName(o.state)}</span>`}
+      <small>${o.price ? html`${stock === "out" ? t("stock.price.out") : t("stock.price")} ${formatPrice(o.price)}. ` : null}${t("date.checked", { when: formatStamp(o.checked_at) })}</small></li>`;
+  });
+  return html`<div class="stock stock-${f.stock}"><p class="stock-head">${stockPill(f.stock)}</p>
+    ${lines.length ? html`<ul>${lines.slice(0, some)}</ul>${lines.length > some && html`<details><summary>${tn("stock.more", lines.length - some)}</summary><ul>${lines.slice(some)}</ul></details>`}`
+      : html`<p class="muted">${t("stock.unread")}</p>`}</div>`;
+}
+
 /** Only what is known to be so. An empty place is not a no: the details say what is unknown. */
 export function goods(f: Facts): Html {
-  const preorders = f.leads.filter((l) => l.offer.state === "preorder").length;
+  const preorders = f.open.filter((l) => l.offer.state === "preorder").length;
   return html`<p class="tags">${editionsOf(f).map((l) => language(l))}
     ${preorders > 0 && html`<span class="tag strong">${tn("fact.preorders", preorders)}</span>`}
     ${(f.s.sells_cases === true || f.leads.some((l) => l.offer.unit === "booster_case")) && html`<span class="tag">${icon("box")}${t("fact.cases")}</span>`}
@@ -39,18 +59,19 @@ export function goods(f: Facts): Html {
     ${!f.leads.length && html`<span class="muted">${t(!f.s.naruto_listed ? "supplier.naruto.no" : f.s.kind === "distributor" ? "supplier.naruto.distributor" : "supplier.naruto.yes")}</span>`}</p>`;
 }
 
-export const lowPrice = (f: Facts): Html | null => f.low && html`<div class="low">
+/** Only for something that may still be ordered. The price of a sold out listing stands beside its state instead. */
+export const lowPrice = (f: Facts): Html | false | null => f.low && stockOf(f.low.offer) !== "out" && html`<div class="low">
   <span class="muted">${t("fact.price")}: ${offerTitle(f.low.product, f.low.offer.unit)}${f.low.offer.quantity !== null && html`, ${tn("offer.listed", f.low.offer.quantity)}`}</span>
   <b>${formatPrice(f.low.offer.price!)}</b><span class="tags">${premiumBadge(offerPremium(f.low.offer))}${moveBadge(f.low.offer)}</span>
   ${f.landed !== null && html`<small class="muted">${t("fact.landed")}: ${formatAbout(f.landed, "ILS")}</small>`}</div>`;
 
-export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null, choice: Choice = "all"): Html {
-  const f = factsOf(s);
+export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null, choice: Choice = "all", f: Facts = factsOf(s)): Html {
   const access = accountOf(s.id);
   const pays = s.payments.map((p) => term("pay", p.method));
   return html`<li class="supplier card status-edge-${s.status}"><div class="card-body">
     <div class="store-top">${monogram(s.name)}<div><h2><a href="#/suppliers?id=${s.id}">${s.name}</a></h2>
       <p class="muted">${flag(s.country)} ${place(s)}, ${kindName(s.kind)}</p></div>${followButton("supplier", s.id, s.name, true)}</div>
+    ${stockBox(f)}
     ${reliability(f)}
     ${destinationRows(f)}
     ${routeBox(f, choice)}
@@ -81,4 +102,12 @@ export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null, 
         ${f.checked && html`<span class="card-checked">${t("date.checked", { when: formatStamp(f.checked) })}</span>`}
       </div></div>
   </div></li>`;
+}
+
+/** Stores under a heading for each state of their stock, those that can be ordered from first. */
+export function byStockGroup<T>(all: T[], stock: (one: T) => Stock, grid: (some: T[]) => Html, narrowed = false): Html {
+  return html`${!narrowed && !all.some((one) => stock(one) === "open") && html`<p class="notice no-open">${icon("clock")}<span>${t("stock.noopen")}</span></p>`}${STOCKS.map((key) => {
+    const group = all.filter((one) => stock(one) === key);
+    return group.length > 0 && html`<h2 class="group-title">${t(`stock.${key}`)} <span class="tab-count">${group.length}</span></h2><p class="group-why">${t(`stock.${key}.why`)}</p>${grid(group)}`;
+  })}`;
 }

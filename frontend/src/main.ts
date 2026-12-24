@@ -188,6 +188,9 @@ setTheme((document.documentElement.dataset.theme as "dark" | "light" | undefined
 void render();
 
 window.addEventListener("hashchange", (event) => {
+  // The address has already moved on, and its own event follows. Drawing it now would open its form twice,
+  // and closing the first of the two would take the address back.
+  if (event.newURL && event.newURL !== location.href) return;
   // The back button closes a form that is open over the page. A redraw of the same page has no old address.
   if (event.oldURL) document.querySelector<HTMLDialogElement>("#sheet[open]")?.close();
   void render();
@@ -205,10 +208,10 @@ document.addEventListener("keydown", (event) => {
 });
 
 /** A redraw must not take away what someone is typing, or a window they have open. */
-const busy = () =>
-  path() === "calculator" ||
+const typing = () =>
   Boolean(document.querySelector("dialog[open]")) ||
   Boolean(document.activeElement?.closest("main input, main textarea, main select"));
+const busy = () => path() === "calculator" || typing();
 
 connect((news) => {
   record();
@@ -228,9 +231,11 @@ setInterval(followAgents, 5 * 60_000);
 
 const day = 86_400_000;
 if (!rates()?.date || Date.now() - Date.parse(rates()!.date) > day) {
+  // Without any rates the calculator has nothing to show, so the first ones are drawn there too.
+  const first = !rates();
   refreshRates()
     .then(() => {
-      if (!busy()) void render();
+      if (first ? !typing() : !busy()) void render();
     })
     .catch(() => undefined); // Each page already says when rates are missing or how old they are.
 }

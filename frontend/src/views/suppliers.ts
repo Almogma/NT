@@ -19,11 +19,12 @@ import { displayCurrency } from "../offers";
 import { offerPremium, premiumBadge } from "../premiums";
 import { blocked, load, save } from "../store";
 import { openWatch } from "../watchform";
-import { download, empty, header, kept, layoutOf, link, params as current, resultBar, saveListButton, select, toast, toCsv, type View } from "../view";
+import { download, empty, header, kept, layoutOf, link, options, params as current, resultBar, saveListButton, select, toast, toCsv, type View } from "../view";
 import { originLine, SIGN, statusText, TONE } from "./delivery";
 import { profile } from "./profile";
 import { bandOptions, credibilityBadge, report } from "./report";
-import { editionsOf, reviewFigure, storeCard } from "./storecard";
+import { byStockGroup, editionsOf, reviewFigure, stockPill, storeCard } from "./storecard";
+import { askedSet, SETS, STOCKS, stockOf } from "../stock";
 import { MOST, picked, tray, versus } from "./versus";
 
 const choiceOf = (params: URLSearchParams): Choice => DESTINATION_CHOICES.find((c) => c === params.get("to")) ?? "all";
@@ -43,6 +44,18 @@ const MARK: Record<Choice, () => Html | null> = {
 function destinations(params: URLSearchParams): Html {
   const [now, counts] = [choiceOf(params), tally(params, "to", [...DESTINATION_CHOICES])];
   return html`<nav class="to-nav" aria-label="${t("to.label")}">${DESTINATION_CHOICES.map((c) => html`<a href="${link("suppliers", params, { to: c })}" data-destination="${c}" ${c === now && html`aria-current="true"`}>${MARK[c]()}<span>${t(`to.${c}`)}</span><b>${formatNumber(counts.get(c)!)}</b></a>`)}</nav>`;
+}
+
+/** The first question about any store: can the set be ordered now? */
+function stockBar(params: URLSearchParams): Html {
+  const [chosen, set, counts] = [answers(params).get("stock") ?? [], askedSet(params), tally(params, "stock", [...STOCKS])];
+  const credible = (answers(params).get("trust") ?? []).includes("credible");
+  const total = [...counts.values()].reduce((n, x) => n + x, 0);
+  const tab = (value: string, label: string, n: number, on: boolean) => html`<a href="${link("suppliers", params, { stock: value })}" data-stock="${value || "all"}" ${on && html`aria-current="true"`}><span>${label}</span><b>${formatNumber(n)}</b></a>`;
+  return html`<div class="stock-bar"><label>${t("stock.set")} <select form="explorer" name="set">${options([["", t("stock.set.all")], ...[...SETS].toReversed().map(([id, p]): [string, string] => [id, p.code ? `${p.code} ${p.name}` : p.name])], set ?? "")}</select></label>
+    <nav class="to-nav" aria-label="${t("stock.label")}">${tab("", t("filter.all"), total, !chosen.length)}${STOCKS.filter((s) => counts.get(s) || chosen.includes(s)).map((s) => tab(s, t(`stock.${s}`), counts.get(s)!, chosen.includes(s)))}</nav>
+    <a class="button small" data-credible href="${link("suppliers", params, { trust: credible ? "" : "credible" })}" ${credible && html`aria-current="true"`}>${icon(credible ? "check" : "shield")}${t("stock.credible")} <b>${formatNumber(tally(params, "trust", ["credible"]).get("credible")!)}</b></a></div>
+    <p class="fine">${t("stock.help")}</p>`;
 }
 
 /** Each number counts the stores in the data, and pressing it shows exactly those. */
@@ -104,7 +117,7 @@ function facets(params: URLSearchParams, shown: number): Html {
       ${boxes("wholesale", [["1", t("suppliers.only.wholesale")]])}
       ${boxes("found", [["1", t("dash.found")]])}
       ${select(t("filter.checked"), "checked", checkedOptions(), params)}`)}
-    ${group("products", html`${words("edition", ["en", "ja"], (l) => t(l === "en" ? "lang.en" : "lang.ja"), t("suppliers.edition"))}${words("sells", ["naruto", "preorder", "boxes", "cases", "decks", "upcoming", "later"], said("facet.sells"), t("facet.products"))}`)}
+    ${group("products", html`${words("stock", STOCKS, (v) => t(`stock.${v as "open"}`), t("stock.label"))}${words("edition", ["en", "ja"], (l) => t(l === "en" ? "lang.en" : "lang.ja"), t("suppliers.edition"))}${words("sells", ["naruto", "preorder", "boxes", "cases", "decks", "upcoming", "later"], said("facet.sells"), t("facet.products"))}`)}
     ${group("prices", html`${number("max", t("facet.max", { currency: displayCurrency() }))}${number("landed", t("facet.landed"))}
       ${select(t("facet.premium"), "premium", [["", t("filter.all")], ...PRICE_CHOICES.map((p): [string, string] => [p, p === "below" ? t("facet.premium.below") : t("facet.premium.up", { n: p })])], params)}
       ${boxes("drop", [["1", t("facet.drop")]])}`)}
@@ -140,7 +153,7 @@ const cell = (f: Facts, place: "israel" | "usa" | "shipmycards"): Html => {
   return html`<button type="button" class="dest-cell pill pill-${TONE[a.status]}" data-dest="${f.s.id}:${place}">${icon(SIGN[a.status])}<span>${statusText(a)}</span><span class="sr">${t("reach.open.table", { place: t(`place.${place}`), name: f.s.name })}</span></button>${a.checkedAt && html`<small class="block muted">${formatDate(a.checkedAt.slice(0, 10))}</small>`}`;
 };
 const table = (shown: Facts[], chosen: string[]): Html => html`<div class="table-wrap explorer-table" tabindex="0" role="region" aria-label="${t("nav.suppliers")}"><table class="price-table">
-  <thead><tr><th class="stick-0">${t("product.name")}</th><th>${t("filter.country")}</th><th>${t("loc.origin")}</th><th class="stick-1">${t("place.israel")}</th><th class="stick-2">${t("place.usa")}</th><th class="stick-3">${t("place.shipmycards")}</th><th>${t("cred.title")}</th><th>${t("filter.rating")}</th><th>${t("col.languages")}</th><th>${t("col.premium")}</th><th>${t("col.checked")}</th><th><span class="sr">${t("do.compare")}</span></th></tr></thead>
+  <thead><tr><th class="stick-0">${t("product.name")}</th><th>${t("filter.country")}</th><th>${t("loc.origin")}</th><th class="stick-1">${t("place.israel")}</th><th class="stick-2">${t("place.usa")}</th><th class="stick-3">${t("place.shipmycards")}</th><th>${t("stock.label")}</th><th>${t("cred.title")}</th><th>${t("filter.rating")}</th><th>${t("col.languages")}</th><th>${t("col.premium")}</th><th>${t("col.checked")}</th><th><span class="sr">${t("do.compare")}</span></th></tr></thead>
   <tbody>${shown.map((f) => {
     const { s, low } = f;
     return html`<tr class="supplier-row">
@@ -150,10 +163,11 @@ const table = (shown: Facts[], chosen: string[]): Html => html`<div class="table
       <td class="stick-1" data-label="${t("place.israel")}">${cell(f, "israel")}</td>
       <td class="stick-2" data-label="${t("place.usa")}">${cell(f, "usa")}</td>
       <td class="stick-3" data-label="${t("place.shipmycards")}">${cell(f, "shipmycards")}</td>
+      <td data-label="${t("stock.label")}">${stockPill(f.stock)}</td>
       <td data-label="${t("cred.title")}"><a class="cred-link" href="#/suppliers?report=${s.id}">${credibilityBadge(f.trust)}</a></td>
       <td data-label="${t("filter.rating")}">${reviewFigure(f)}</td>
       <td data-label="${t("col.languages")}">${editionsOf(f).map((l) => language(l))}${!editionsOf(f).length && html`<span class="muted">${t("unknown")}</span>`}</td>
-      <td data-label="${t("col.premium")}">${low ? html`${premiumBadge(offerPremium(low.offer))}<small class="block muted">${offerTitle(low.product, low.offer.unit)}, ${formatPrice(low.offer.price!)}</small>` : html`<span class="muted">${t("price.none")}</span>`}</td>
+      <td data-label="${t("col.premium")}">${low ? html`${stockOf(low.offer) !== "out" && premiumBadge(offerPremium(low.offer))}<small class="block muted">${offerTitle(low.product, low.offer.unit)}, ${formatPrice(low.offer.price!)}${stockOf(low.offer) === "out" && html`, ${t("stock.out")}`}</small>` : html`<span class="muted">${t("price.none")}</span>`}</td>
       <td class="checked">${f.checked && formatStamp(f.checked)}</td>
       <td>${compareButton(s, chosen)}</td></tr>`;
   })}</tbody>
@@ -176,7 +190,7 @@ const views = (): Html | false => {
 
 function cards(shown: Facts[], params: URLSearchParams): Html {
   const [chosen, to, sort] = [picked(params), choiceOf(params), params.get("sort")];
-  const grid = (all: Facts[]) => html`<ul class="suppliers">${all.map((f) => storeCard(f.s, compareButton(f.s, chosen), null, to))}</ul>`;
+  const grid = (all: Facts[]) => html`<ul class="suppliers">${all.map((f) => storeCard(f.s, compareButton(f.s, chosen), null, to, f))}</ul>`;
   if (sort === "status") return html`${STATUS_GROUPS.map(([key, test]) => {
     const group = shown.filter((f) => test(f.s));
     return group.length > 0 && html`<h2 class="group-title">${t(`suppliers.group.${key}`)} <span class="tab-count">${group.length}</span></h2>${grid(group)}`;
@@ -185,6 +199,7 @@ function cards(shown: Facts[], params: URLSearchParams): Html {
     const group = shown.filter((f) => test(f.s, f.trust.score));
     return group.length > 0 && html`<h2 class="group-title">${t(`glance.group.${key}`)} <span class="tab-count">${group.length}</span></h2><p class="group-why">${t(`glance.group.${key}.why`, { n })}</p>${grid(group)}`;
   })}`;
+  if (!sort) return byStockGroup(shown, (f) => f.stock, grid, answers(params).has("stock"));
   return grid(shown);
 }
 
@@ -203,6 +218,7 @@ export const suppliersView: View = {
     return html`
       ${header(t("nav.suppliers"), t("explore.lead"))}
       ${dashboard(params)}
+      ${stockBar(params)}
       ${destinations(params)}
       <div class="explorer">
         ${facets(params, shown.length)}
@@ -305,11 +321,11 @@ function exportCsv(): void {
     const trust = credibilityOf(s.id);
     return [
       s.name, countryName(s.country), kindName(s.kind), supplierStatusName(s.status), trust.score, trust.coverage, f.reviews?.rating ?? null, f.reviews?.count ?? null, s.website,
-      list(f.origins.map(countryName)), reach(f, "israel"), reach(f, "usa"), reach(f, "shipmycards"), yesNo(s.accepts_paypal), yesNo(s.wholesale),
+      list(f.origins.map(countryName)), reach(f, "israel"), reach(f, "usa"), reach(f, "shipmycards"), t(`stock.${f.stock}`), yesNo(s.accepts_paypal), yesNo(s.wholesale),
       s.contacts.map((c) => `${term("contact", c.channel)}: ${c.value}`).join("; "),
       s.claims.map(own).join(" | "), s.risks.map(own).join(" | "), s.claims.map((c) => c.url).join(" "),
     ];
   });
-  const head = [t("product.name"), t("filter.country"), t("filter.type"), t("csv.status"), t("cred.score"), t("cred.coverage"), t("filter.rating"), t("facet.reviews"), t("supplier.website"), t("loc.origin"), t("place.israel"), t("place.usa"), t("place.shipmycards"), t("supplier.paypal"), t("supplier.wholesale"), t("csv.contacts"), t("supplier.known"), t("supplier.risks"), t("csv.sources")];
+  const head = [t("product.name"), t("filter.country"), t("filter.type"), t("csv.status"), t("cred.score"), t("cred.coverage"), t("filter.rating"), t("facet.reviews"), t("supplier.website"), t("loc.origin"), t("place.israel"), t("place.usa"), t("place.shipmycards"), t("stock.label"), t("supplier.paypal"), t("supplier.wholesale"), t("csv.contacts"), t("supplier.known"), t("supplier.risks"), t("csv.sources")];
   download("nt-suppliers.csv", "text/csv", toCsv([head, ...rows]));
 }

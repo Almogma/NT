@@ -117,7 +117,7 @@
     "kind": "retailer",
     "connector": "product_page",
     "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
-    "every_minutes": 180,
+    "every_minutes": 90,
     "offer": {
       "supplier": "nosolomerch",
       "product": "nt-01-en",
@@ -149,7 +149,7 @@
     "kind": "retailer",
     "connector": "product_page",
     "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
-    "every_minutes": 180,
+    "every_minutes": 90,
     "offer": {
       "supplier": "turol",
       "product": "nt-01-en",
@@ -181,7 +181,7 @@
     "kind": "retailer",
     "connector": "product_page",
     "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
-    "every_minutes": 180,
+    "every_minutes": 90,
     "offer": {
       "supplier": "fantasiacards",
       "product": "nt-01-en",
@@ -213,7 +213,7 @@
     "kind": "retailer",
     "connector": "product_page",
     "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
-    "every_minutes": 180,
+    "every_minutes": 90,
     "offer": {
       "supplier": "universe-tcg",
       "product": "nt-01-en",
@@ -245,7 +245,7 @@
     "kind": "retailer",
     "connector": "product_page",
     "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
-    "every_minutes": 180,
+    "every_minutes": 90,
     "offer": {
       "supplier": "gameology",
       "product": "nt-01-en",
@@ -364,6 +364,672 @@
     "terms_checked_at": "2026-12-23T18:10:00Z",
     "terms_note": "Not monitored. Terms bar crawling and scraping.",
     "allowed": false,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-nt-01-case",
+    "name": "Universe TCG (NT-01 case)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/naruto-card-game-case-12-boxes-pre-order-english",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "nt-01-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-st-01",
+    "name": "Universe TCG (ST-01 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-01-pre-order-english",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "st-01-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-st-02",
+    "name": "Universe TCG (ST-02 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-02-pre-order-english",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "st-02-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-st-03",
+    "name": "Universe TCG (ST-03 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-03-pre-order-english",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "st-03-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-universe-tcg-dp-01",
+    "name": "Universe TCG (DP-01 double pack)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.universetcg.com/products/naruto-card-game-double-pack-set-vol-1-dp-01-pre-order-english",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "universe-tcg",
+      "product": "dp-01-en",
+      "unit": "double_pack"
+    },
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi",
+    "name": "Oupi",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/naruto-booster-boxes-packs/8604-sealed-booster-box-enter-naruto-uzumaki-nt-01-24-booster-packs-english-naruto-card-game.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "oupi",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-nt-01-case",
+    "name": "Oupi (NT-01 case)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/naruto-sealed-cases/8607-sealed-case-of-12-booster-boxes-enter-naruto-uzumaki-nt-01-english-naruto-card-game.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "oupi",
+      "product": "nt-01-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-st-01",
+    "name": "Oupi (ST-01 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/naruto-starter-decks/8609-naruto-uzumaki-beginners-deck-st-01-english-naruto-card-game.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "oupi",
+      "product": "st-01-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-st-02",
+    "name": "Oupi (ST-02 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/naruto-starter-decks/8610-sasuke-uchiha-beginners-deck-st-02-english-naruto-card-game.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "oupi",
+      "product": "st-02-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-st-03",
+    "name": "Oupi (ST-03 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/naruto-starter-decks/8611-gaara-beginners-deck-st-03-english-naruto-card-game.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "oupi",
+      "product": "st-03-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-oupi-dp-01",
+    "name": "Oupi (DP-01 double pack)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://oupi.eu/en/naruto-double-packs/8608-double-pack-set-vol01-enter-naruto-uzumaki-dp-01-english-naruto-card-game.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "oupi",
+      "product": "dp-01-en",
+      "unit": "double_pack"
+    },
+    "terms_url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-banana-games",
+    "name": "Banana Games & Hobby",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "banana-games",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://bananagames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-brickznmore",
+    "name": "Brickznmore",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "brickznmore",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://brickznmore.myshopify.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-s-games",
+    "name": "S-Games",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "s-games",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://s-games.at/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-aquitaz",
+    "name": "Aquitaz",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://aquitaz.se/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-eng",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "aquitaz",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://aquitaz.se/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-uncommon-shop",
+    "name": "The Uncommon Shop",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://theuncommonshop.ch/product/naruto-card-game-enter-naruto-uzumaki-nt01-booster-display/",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "the-uncommon-shop",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://theuncommonshop.ch/agb/",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone",
+    "name": "LorenZone",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/display-naruto-card-game-enter-naruto-uzumaki-nt-01-anglais",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-masterpacks",
+    "name": "MasterPacks",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://masterpacks.pt/pt/produto/trading-card-games/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-bandai-3050",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "masterpacks",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://masterpacks.pt/pt/termos",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-brints",
+    "name": "Brints Collectibles",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "brints",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://brintsco.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-tcg-europe",
+    "name": "TCG Europe",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "tcg-europe",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://tcgeurope.it/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-the-one-piece-vault",
+    "name": "The One Piece Vault",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "the-one-piece-vault",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-decks-y-mazos",
+    "name": "Decks y Mazos",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "decks-y-mazos",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://decksymazos.com/pages/terminos-y-condiciones",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-opss-market",
+    "name": "OPSS Market",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "opss-market",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://opssmarket.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-st-01",
+    "name": "LorenZone (ST-01 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/beginners-deck-naruto-uzumaki-st-01-naruto-card-game-anglais",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "st-01-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-st-02",
+    "name": "LorenZone (ST-02 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/beginners-deck-sasuke-uchiha-st-02-naruto-card-game-anglais",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "st-02-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-st-03",
+    "name": "LorenZone (ST-03 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/beginners-deck-gaara-st-03-naruto-card-game-anglais",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "st-03-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-lorenzone-dp-01",
+    "name": "LorenZone (DP-01 double pack)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://lorenzone.fr/products/double-pack-naruto-card-game-dp-01-anglais",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "lorenzone",
+      "product": "dp-01-en",
+      "unit": "double_pack"
+    },
+    "terms_url": "https://lorenzone.fr/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-punkouter-games",
+    "name": "PunkOuter Games",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "punkouter-games",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://punkouter.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-avacyn-tcg",
+    "name": "Avacyn's TCG",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.avacynstcg.com/products/preorder-naruto-tcg-enter-naruto-uzumaki",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "avacyn-tcg",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.avacynstcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-p-rex-hobby",
+    "name": "P-Rex Hobby",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "p-rex-hobby",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.prexhobby.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-shumiya",
+    "name": "Shumiya",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "shumiya",
+      "product": "nt-01-ja",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://shumiya.com.hk/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-shumiya-st-01",
+    "name": "Shumiya (ST-01 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "shumiya",
+      "product": "st-01-ja",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://shumiya.com.hk/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-banana-games-st-01",
+    "name": "Banana Games & Hobby (ST-01 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st01-naruto-uzumaki-starter-deck-2027-06-25",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "banana-games",
+      "product": "st-01-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://bananagames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-banana-games-st-02",
+    "name": "Banana Games & Hobby (ST-02 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st02-sasuke-uchiha-starter-deck-2027-06-25",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "banana-games",
+      "product": "st-02-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://bananagames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-banana-games-st-03",
+    "name": "Banana Games & Hobby (ST-03 deck)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st03-gaara-starter-deck-2027-06-25",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "banana-games",
+      "product": "st-03-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://bananagames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-banana-games-dp-01",
+    "name": "Banana Games & Hobby (DP-01 double pack)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-dp01-double-pack-set-vol-1-2027-08-20",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "banana-games",
+      "product": "dp-01-en",
+      "unit": "double_pack"
+    },
+    "terms_url": "https://bananagames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-toywiz",
+    "name": "ToyWiz",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://toywiz.com/enter-naruto-uzumaki-booster-box-nt-01-24-packs/",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "toywiz",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://toywiz.com/terms-of-service",
+    "terms_checked_at": "2026-12-24T09:35:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
     "status_reliable": true
   },
   {
