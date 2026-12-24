@@ -9,7 +9,7 @@ from test_daily import NOW, OFFER, RATES, Days, edit_offer, make_settings
 from ntintel import alerts, opportunities
 from ntintel.agent import Thresholds
 from ntintel.cloud import credibility_ratings
-from ntintel.dataset import Checkout, Money, read_dataset
+from ntintel.dataset import AllocationTerms, Checkout, Money, ReviewTheme, read_dataset
 from ntintel.hot import WAREHOUSE
 from ntintel.opportunities import Opportunities, Ranking, Rating
 from ntintel.sites import Sites
@@ -45,7 +45,9 @@ def official(data, amount: float | None, **update):
 
 def reviewed(data, rating: float = 4.8, count: int = 300):
     record = next(c for c in data.credibility if c.supplier == "nosolomerch")
-    page = record.reviews[0].model_copy(update={"rating": rating, "scale": 5, "count": count})
+    page = record.reviews[0].model_copy(
+        update={"rating": rating, "scale": 5, "count": count, "themes": []}
+    )
     return edit(data, "credibility", lambda c: c is record, reviews=[page])
 
 
@@ -344,3 +346,74 @@ def test_what_the_cart_showed_is_kept_as_evidence(days, data):
     facts = days.files.evidence.records["opportunity", OFFER].facts
     [reading] = facts["checkout/add_to_cart"]
     assert (reading.value, reading.seen_in, reading.method) == ("yes", "cart", "research")
+
+
+# ---------- Whether the goods will come ----------
+
+
+def allocated(data, basis: str, **answers: str):
+    source = {
+        "url": "https://nosolomerch.com/terms",
+        "checked_at": NOW,
+        "kind": "official_statement",
+        "text": "What the store says.",
+        "text_he": "מה שהחנות אומרת.",
+    }
+    said = {"basis": basis, **answers}
+    names = ("basis", "guaranteed", "reducible", "refund_if_cut", "cancellation", "deposit")
+    row = AllocationTerms.model_validate(
+        {"supplier": "nosolomerch", "products": None}
+        | {n: {"value": said[n], "source": source} if n in said else None for n in names}
+    )
+    return data.model_copy(update={"allocations": [row]})
+
+
+def complained(data, reports: str):
+    record = next(c for c in data.credibility if c.supplier == "nosolomerch")
+    theme = ReviewTheme(
+        topic="preorder",
+        direction="negative",
+        reports=reports,
+        cards=True,
+        latest=f"{NOW:%Y-%m}",
+        text="Orders were cancelled.",
+        text_he="הזמנות בוטלו.",
+    )
+    page = record.reviews[0].model_copy(update={"themes": [theme]})
+    return edit(data, "credibility", lambda c: c is record, reviews=[page])
+
+
+def test_an_advertised_number_is_not_an_allocation(data):
+    item, _ = rank(data)  # 24 "in stock", half a year before the release
+    parts = {f.id: f.earned for f in item.factors}
+    assert (item.quantity, parts["quantity"]) == (24, None)
+    assert "quantity" not in ids(item.reasons)
+    assert "stock_before_release" in ids(item.limits)
+
+    sure, _ = rank(allocated(edit_offer(data, state="preorder"), "retailer_confirmed"))
+    assert {f.id: f.earned for f in sure.factors}["quantity"] == 5
+    assert {"allocation_confirmed", "quantity"} <= ids(sure.reasons)
+    assert sure.credibility == item.credibility  # the two are never mixed
+
+
+def test_an_unconfirmed_allocation_is_said_and_bars_nothing(data):
+    item, _ = rank(allocated(data, "depends_on_distributor", reducible="yes"))
+    assert item.tier == "super_hot"
+    assert {"allocation_unconfirmed", "allocation_terms"} <= ids(item.limits)
+
+
+def test_only_several_broken_preorders_keep_an_offer_from_being_hot(data):
+    one, _ = rank(complained(data, "one"))
+    assert one.tier == "super_hot"
+    assert "preorders_broken" in ids(one.limits)
+    several, _ = rank(complained(data, "several"))
+    assert several.tier == "interesting"
+    assert several.gates == ["preorders_broken"]
+    assert ids(several.limits) >= {"preorders_broken"}
+
+
+def test_what_a_store_says_of_its_allocation_is_kept_as_evidence(days, data):
+    days.data = allocated(data, "expected")
+    days.check(hours=1)
+    facts = days.files.evidence.records["supplier", "nosolomerch"].facts
+    assert facts["allocation_terms/basis"][0].url == "https://nosolomerch.com/terms"

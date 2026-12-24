@@ -5,10 +5,10 @@ export const EVIDENCE_KINDS = ["supplier", "opportunity", "product", "msrp", "ev
 export type EvidenceKind = (typeof EVIDENCE_KINDS)[number];
 export const EVIDENCE_METHODS = ["monitoring", "research"] as const;
 export const CONFIDENCES = ["high", "medium", "low"] as const;
-/** Before the "/" in a fact's name. After it: a checkout fact, a payment method, a risk rule, a review platform or a unit. */
+/** Before the "/" in a fact's name. After it: an allocation question, a checkout fact, a payment method, a risk rule, a review platform or a unit. */
 export const EVIDENCE_FIELDS = [
   "state", "price", "quantity", "max_per_customer", "deposit", "deadline",
-  "wholesale_account", "bulk_discount", "minimum_quantity", "allocation", "preorder", "cancellation", "refund",
+  "wholesale_account", "bulk_discount", "minimum_quantity", "allocation", "allocation_terms", "preorder", "cancellation", "refund",
   "israel", "carriers", "shipping_cost", "israel_rate", "delivery_time", "minimum_order", "restrictions", "insurance", "tracking",
   "checkout", "payments", "risks", "reviews", "review_summary",
   "code", "name", "release_date", "packaging", "start", "end",
@@ -74,8 +74,10 @@ export interface EvidenceIndex {
 /** One fact of a record, ready to show. */
 export interface FactEvidence {
   field: EvidenceField;
-  /** A checkout fact, a payment method, a risk rule, a review platform or a unit. */
+  /** An allocation question ("basis" too), a checkout fact, a payment method, a risk rule, a review platform or a unit. */
   detail: string | null;
+  /** Set when a store's terms are about one product only. */
+  product: string | null;
   now: Reading;
   /** Newest first, `now` included. */
   readings: Reading[];
@@ -123,11 +125,11 @@ export function evidenceOf(record: EvidenceRecord | null, field?: string): FactE
   if (!record) return [];
   const found: FactEvidence[] = [];
   for (const [name, readings] of Object.entries(record.facts)) {
-    const [head = "", detail = null] = name.split("/");
+    const [head = "", detail = null, product = null] = name.split("/");
     const known = EVIDENCE_FIELDS.find((f) => f === head);
     // "paypal" in the list of changes is one of the payment methods here.
     const wanted = !field || field === head || (field === "paypal" && name === "payments/paypal");
-    if (known && wanted && readings[0]) found.push({ field: known, detail, now: readings[0], readings, steps: stepsOf(readings) });
+    if (known && wanted && readings[0]) found.push({ field: known, detail, product, now: readings[0], readings, steps: stepsOf(readings) });
   }
   return found.sort((a, b) => EVIDENCE_FIELDS.indexOf(a.field) - EVIDENCE_FIELDS.indexOf(b.field) || (a.detail ?? "").localeCompare(b.detail ?? ""));
 }

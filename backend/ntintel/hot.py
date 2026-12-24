@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
+from ntintel.allocation import PROVEN, Reason
 from ntintel.checkout import LISTING
 from ntintel.connectors import OPEN
 from ntintel.dataset import Credibility, Supplier
@@ -37,6 +38,7 @@ Route = Literal["direct", "us_forwarding", "none", "unknown"]
 SHIPPING_PROOF = timedelta(days=30)  # an older look at the shipping page proves nothing today
 PRICE_NEWS = timedelta(days=7)
 MANY = 6  # boxes; from here a quantity is worth a word
+BROKEN = -20  # several recent buyers whose pre-orders were cancelled or never came
 WAREHOUSE = "US"  # where the owner's forwarding warehouse is
 
 # Any of these sends an offer to "needs verification", whatever its price or score.
@@ -150,6 +152,12 @@ def route(item: "Opportunity") -> Route:
     return "none" if item.ships_to_israel == "no" else "unknown"
 
 
+def broken_promises(item: "Opportunity") -> Reason | None:
+    """What buyers wrote of earlier pre-orders that were cut, cancelled or never came."""
+    found = item.allocation.reasons if item.allocation else []
+    return next((r for r in found if r.id == "past_broken"), None)
+
+
 def refused(item: "Opportunity", now: datetime) -> bool:
     """The page says that orders are open, and a newer look at the cart says they are not."""
     return (
@@ -246,6 +254,9 @@ def run_checks(
     recent = age <= timedelta(hours=limits.max_age_hours)
     gone_stale = age > timedelta(days=limits.stale_days)
     check("recent", recent, "stale" if gone_stale else "not_recent", item.url, item.verified_at)
+    past = broken_promises(item)
+    if past and past.effect <= BROKEN:
+        gates.append("preorders_broken")
     if item.coverage < limits.min_coverage:
         gates.append("low_coverage")
     return checks, gates
@@ -293,6 +304,39 @@ def is_promising(item: "Opportunity", limits: "Thresholds") -> bool:
     )
 
 
+def promised(item: "Opportunity") -> bool:
+    """The store or its distributor says that these goods were allocated."""
+    found = item.allocation
+    return found is not None and found.kind in PROVEN and found.kind != "in_hand"
+
+
+def holds(item: "Opportunity") -> bool:
+    """The number on the page is of goods that exist or were allocated, and not only advertised."""
+    return item.allocation is not None and item.allocation.kind in PROVEN
+
+
+def _doubts(item: "Opportunity") -> list[Said]:
+    """Why the goods may not come, or not all of them."""
+    found = item.allocation
+    if found is None:
+        early = item.state in ("preorder", "interest_list", "announced")
+        return [Said(id="allocation_unknown")] if early else []
+    said = {r.id: r for r in found.reasons}
+    doubts: list[Said] = []
+    if found.confidence is None:
+        doubts.append(Said(id="allocation_unknown"))
+    elif found.kind not in PROVEN:
+        basis = found.reasons[0].url
+        doubts.append(Said(id="allocation_unconfirmed", value=found.confidence, url=basis))
+    names = {
+        "reducible": "allocation_terms",
+        "stock_before_release": "stock_before_release",
+        "past_broken": "preorders_broken",
+    }
+    doubts += [Said(id=name, url=said[r].url) for r, name in names.items() if r in said]
+    return doubts
+
+
 def explain(
     item: "Opportunity", supplier: Supplier | None, limits: "Thresholds", now: datetime
 ) -> tuple[list[Said], list[Said]]:
@@ -338,7 +382,9 @@ def explain(
         why.append(Said(id="in_stock", url=item.url))
     if item.unit == "booster_case":
         why.append(Said(id="sealed_case"))
-    if item.quantity and item.quantity >= MANY:
+    if promised(item) and item.allocation:
+        why.append(Said(id="allocation_confirmed", url=item.allocation.reasons[0].url))
+    if item.quantity and item.quantity >= MANY and holds(item):
         why.append(Said(id="quantity", value=item.quantity, url=item.url))
     if item.paypal:
         why.append(Said(id="paypal"))
@@ -352,10 +398,7 @@ def explain(
     if prices.landed is None or prices.landed.shipping_ils is None:
         but.append(Said(id="shipping_cost_unknown"))
     said = {t.topic: t for t in supplier.terms} if supplier else {}
-    if "allocation" in said:
-        but.append(Said(id="allocation_terms", url=str(said["allocation"].url)))
-    elif item.state in ("preorder", "interest_list", "announced"):
-        but.append(Said(id="allocation_unknown"))
+    but += _doubts(item)
     if item.deposit_minor:
         but.append(Said(id="deposit", value=item.deposit_minor, url=item.url))
     elif "deposit" in said:

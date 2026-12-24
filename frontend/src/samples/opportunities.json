@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-24T06:49:38.098377Z",
+ "generated_at": "2026-12-24T06:52:18.504568Z",
  "counts": {
   "interesting": 1,
   "standard": 2,
@@ -69,6 +69,10 @@
    "count": 7
   },
   {
+   "gate": "preorders_broken",
+   "count": 2
+  },
+  {
    "gate": "weak_reviews",
    "count": 1
   },
@@ -128,6 +132,25 @@
     "shipping": "stated",
     "read_at": null
    },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 5,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     },
+     {
+      "id": "past_broken",
+      "effect": -20,
+      "url": "https://www.trustpilot.com/review/gameology.com.au",
+      "checked_at": "2026-12-23T20:32:00Z"
+     }
+    ]
+   },
    "prices": {
     "msrp": null,
     "estimate": {
@@ -147,7 +170,7 @@
    "coverage": 60,
    "tier": "interesting",
    "tier_changed": {
-    "at": "2026-12-24T06:49:38.098377Z",
+    "at": "2026-12-24T06:52:18.504568Z",
     "before": "needs_verification",
     "after": "interesting",
     "because": [
@@ -267,7 +290,8 @@
     "identity_unverified",
     "not_orderable",
     "no_price",
-    "msrp_estimated"
+    "msrp_estimated",
+    "preorders_broken"
    ],
    "reasons": [
     {
@@ -293,9 +317,14 @@
      "url": null
     },
     {
-     "id": "allocation_unknown",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 5.0,
      "url": null
+    },
+    {
+     "id": "preorders_broken",
+     "value": null,
+     "url": "https://www.trustpilot.com/review/gameology.com.au"
     },
     {
      "id": "cancellation_terms",
@@ -334,7 +363,7 @@
    "deposit_currency": null,
    "premium": null,
    "market_gap": null,
-   "credibility": 89,
+   "credibility": 84,
    "ships_to_israel": "no",
    "paypal": true,
    "deadline": null,
@@ -358,6 +387,19 @@
     "shipping": "no",
     "read_at": null
    },
+   "allocation": {
+    "kind": "retailer_confirmed",
+    "confidence": 65,
+    "level": "medium",
+    "reasons": [
+     {
+      "id": "retailer_confirmed",
+      "effect": 65,
+      "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+      "checked_at": "2026-12-23T08:56:00Z"
+     }
+    ]
+   },
    "prices": {
     "msrp": null,
     "estimate": {
@@ -373,11 +415,11 @@
     "comparable": null,
     "landed": null
    },
-   "score": 58,
+   "score": 56,
    "coverage": 65,
    "tier": "standard",
    "tier_changed": {
-    "at": "2026-12-24T06:49:38.098377Z",
+    "at": "2026-12-24T06:52:18.504568Z",
     "before": "needs_verification",
     "after": "standard",
     "because": [
@@ -399,7 +441,7 @@
     {
      "id": "credibility",
      "weight": 25,
-     "earned": 22.25
+     "earned": 21.0
     },
     {
      "id": "shipping",
@@ -504,13 +546,18 @@
    "reasons": [
     {
      "id": "credible",
-     "value": 89.0,
+     "value": 84.0,
      "url": null
     },
     {
      "id": "good_reviews",
      "value": 4.5,
      "url": "https://www.trustpilot.com/review/fantasiacards.de"
+    },
+    {
+     "id": "allocation_confirmed",
+     "value": null,
+     "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027"
     },
     {
      "id": "paypal",
@@ -521,11 +568,6 @@
    "limits": [
     {
      "id": "shipping_cost_unknown",
-     "value": null,
-     "url": null
-    },
-    {
-     "id": "allocation_unknown",
      "value": null,
      "url": null
     },
@@ -584,6 +626,25 @@
     "marks": [],
     "shipping": "unknown",
     "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 32,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     },
+     {
+      "id": "past_kept",
+      "effect": 7,
+      "url": "https://www.trustpilot.com/review/nin-nin-game.com",
+      "checked_at": "2026-12-23T20:32:00Z"
+     }
+    ]
    },
    "prices": {
     "msrp": {
@@ -757,8 +818,8 @@
      "url": null
     },
     {
-     "id": "allocation_unknown",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 32.0,
      "url": null
     },
     {
@@ -802,6 +863,7 @@
    "reviews": null,
    "route": "unknown",
    "purchase": null,
+   "allocation": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -1025,6 +1087,7 @@
    "reviews": null,
    "route": "unknown",
    "purchase": null,
+   "allocation": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -1253,6 +1316,25 @@
     "shipping": "unknown",
     "read_at": null
    },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 5,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     },
+     {
+      "id": "past_broken",
+      "effect": -20,
+      "url": "https://www.trustpilot.com/review/turolgames.com",
+      "checked_at": "2026-12-23T20:32:00Z"
+     }
+    ]
+   },
    "prices": {
     "msrp": null,
     "estimate": {
@@ -1395,7 +1477,8 @@
     "state_unknown",
     "msrp_estimated",
     "not_attractive",
-    "israel_unconfirmed"
+    "israel_unconfirmed",
+    "preorders_broken"
    ],
    "reasons": [
     {
@@ -1419,6 +1502,16 @@
      "id": "shipping_cost_unknown",
      "value": null,
      "url": null
+    },
+    {
+     "id": "allocation_unconfirmed",
+     "value": 5.0,
+     "url": null
+    },
+    {
+     "id": "preorders_broken",
+     "value": null,
+     "url": "https://www.trustpilot.com/review/turolgames.com"
     },
     {
      "id": "refund_unknown",
@@ -1461,7 +1554,7 @@
    "verified_at": "2026-12-23T20:59:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:49:38.098377Z",
+   "changed_at": "2026-12-24T06:52:18.504568Z",
    "monitored": false,
    "reviews": null,
    "route": "none",
@@ -1472,6 +1565,19 @@
     ],
     "shipping": "no",
     "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 25,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+      "checked_at": "2026-12-23T20:59:00Z"
+     }
+    ]
    },
    "prices": {
     "msrp": null,
@@ -1652,8 +1758,8 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 25.0,
      "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng"
     },
     {
@@ -1692,7 +1798,7 @@
    "verified_at": "2026-12-23T22:26:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:49:38.098377Z",
+   "changed_at": "2026-12-24T06:52:18.504568Z",
    "monitored": false,
    "reviews": null,
    "route": "unknown",
@@ -1703,6 +1809,19 @@
     ],
     "shipping": "unknown",
     "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 25,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+      "checked_at": "2026-12-23T22:26:00Z"
+     }
+    ]
    },
    "prices": {
     "msrp": null,
@@ -1880,8 +1999,8 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 25.0,
      "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai"
     },
     {
@@ -1920,7 +2039,7 @@
    "verified_at": "2026-12-23T20:59:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:49:38.098377Z",
+   "changed_at": "2026-12-24T06:52:18.504568Z",
    "monitored": false,
    "reviews": null,
    "route": "direct",
@@ -1931,6 +2050,25 @@
     ],
     "shipping": "stated",
     "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 20,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://www.universetcg.com/policies/refund-policy",
+      "checked_at": "2026-12-24T06:44:00Z"
+     },
+     {
+      "id": "reducible",
+      "effect": -5,
+      "url": "https://www.universetcg.com/policies/refund-policy",
+      "checked_at": "2026-12-24T06:44:00Z"
+     }
+    ]
    },
    "prices": {
     "msrp": null,
@@ -2097,6 +2235,11 @@
      "url": null
     },
     {
+     "id": "allocation_unconfirmed",
+     "value": 20.0,
+     "url": "https://www.universetcg.com/policies/refund-policy"
+    },
+    {
      "id": "allocation_terms",
      "value": null,
      "url": "https://www.universetcg.com/policies/refund-policy"
@@ -2144,6 +2287,19 @@
    "reviews": null,
    "route": "unknown",
    "purchase": null,
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
+   },
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -2302,9 +2458,9 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
+     "id": "allocation_unknown",
      "value": null,
-     "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng"
+     "url": null
     },
     {
      "id": "refund_unknown",
@@ -2350,6 +2506,19 @@
    "reviews": null,
    "route": "unknown",
    "purchase": null,
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
+   },
    "prices": {
     "msrp": null,
     "estimate": {
@@ -2518,9 +2687,9 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
+     "id": "allocation_unknown",
      "value": null,
-     "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng"
+     "url": null
     },
     {
      "id": "refund_unknown",
@@ -2558,7 +2727,7 @@
    "verified_at": "2026-12-24T04:30:02Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:49:38.098377Z",
+   "changed_at": "2026-12-24T06:52:18.504568Z",
    "monitored": false,
    "reviews": null,
    "route": "unknown",
@@ -2569,6 +2738,19 @@
     ],
     "shipping": "unknown",
     "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
    },
    "prices": {
     "msrp": null,
@@ -2790,6 +2972,19 @@
     "shipping": "unknown",
     "read_at": null
    },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
+   },
    "prices": {
     "msrp": null,
     "estimate": {
@@ -2805,8 +3000,8 @@
     "comparable": null,
     "landed": null
    },
-   "score": 74,
-   "coverage": 15,
+   "score": 90,
+   "coverage": 10,
    "tier": "needs_verification",
    "tier_changed": null,
    "promising": false,
@@ -2849,7 +3044,7 @@
     {
      "id": "quantity",
      "weight": 5,
-     "earned": 2.08
+     "earned": null
     }
    ],
    "checks": [
@@ -2931,13 +3126,7 @@
     "not_recent",
     "low_coverage"
    ],
-   "reasons": [
-    {
-     "id": "quantity",
-     "value": 10.0,
-     "url": "https://www.ebay.com/itm/801059201802"
-    }
-   ],
+   "reasons": [],
    "limits": [
     {
      "id": "checkout_unverified",
@@ -2995,7 +3184,7 @@
    "verified_at": "2026-12-24T04:30:34.941206Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:49:38.098377Z",
+   "changed_at": "2026-12-24T06:52:18.504568Z",
    "monitored": false,
    "reviews": {
     "rating": 4.0,
@@ -3009,6 +3198,19 @@
     "marks": [],
     "shipping": "unknown",
     "read_at": null
+   },
+   "allocation": {
+    "kind": "interest_list",
+    "confidence": 10,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "interest_list",
+      "effect": 10,
+      "url": null,
+      "checked_at": null
+     }
+    ]
    },
    "prices": {
     "msrp": {
@@ -3157,8 +3359,8 @@
      "url": null
     },
     {
-     "id": "allocation_unknown",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 10.0,
      "url": null
     },
     {
@@ -3220,6 +3422,7 @@
    "reviews": null,
    "route": "unknown",
    "purchase": null,
+   "allocation": null,
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -3415,6 +3618,19 @@
     "shipping": "stated",
     "read_at": null
    },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 25,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://oupi.eu/en/566-naruto-card-game",
+      "checked_at": "2026-12-23T17:43:00Z"
+     }
+    ]
+   },
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -3578,8 +3794,8 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 25.0,
      "url": "https://oupi.eu/en/566-naruto-card-game"
     }
    ]
@@ -3613,7 +3829,7 @@
    "verified_at": "2026-12-23T17:43:00Z",
    "closed_at": "2026-12-23T17:43:00Z",
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:49:38.098377Z",
+   "changed_at": "2026-12-24T06:52:18.504568Z",
    "monitored": false,
    "reviews": null,
    "route": "us_forwarding",
@@ -3622,6 +3838,19 @@
     "marks": [],
     "shipping": "no",
     "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
    },
    "prices": {
     "msrp": null,
@@ -3794,6 +4023,11 @@
      "url": null
     },
     {
+     "id": "allocation_unknown",
+     "value": null,
+     "url": null
+    },
+    {
      "id": "cancellation_terms",
      "value": null,
      "url": "https://manyrealms.com/policies/refund-policy"
@@ -3853,6 +4087,19 @@
     "marks": [],
     "shipping": "stated",
     "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 25,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://oupi.eu/en/566-naruto-card-game",
+      "checked_at": "2026-12-23T17:43:00Z"
+     }
+    ]
    },
    "prices": {
     "msrp": null,
@@ -4033,8 +4280,8 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 25.0,
      "url": "https://oupi.eu/en/566-naruto-card-game"
     }
    ]
@@ -4082,6 +4329,19 @@
     "marks": [],
     "shipping": "stated",
     "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 25,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://oupi.eu/en/566-naruto-card-game",
+      "checked_at": "2026-12-23T17:43:00Z"
+     }
+    ]
    },
    "prices": {
     "msrp": null,
@@ -4257,8 +4517,8 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 25.0,
      "url": "https://oupi.eu/en/566-naruto-card-game"
     }
    ]
@@ -4292,7 +4552,7 @@
    "verified_at": "2026-12-24T04:30:02Z",
    "closed_at": "2026-12-24T04:30:02Z",
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:49:38.098377Z",
+   "changed_at": "2026-12-24T06:52:18.504568Z",
    "monitored": false,
    "reviews": null,
    "route": "unknown",
@@ -4301,6 +4561,19 @@
     "marks": [],
     "shipping": "unknown",
     "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
    },
    "prices": {
     "msrp": null,
@@ -4452,6 +4725,11 @@
     },
     {
      "id": "shipping_cost_unknown",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "allocation_unknown",
      "value": null,
      "url": null
     },

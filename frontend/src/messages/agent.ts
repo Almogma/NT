@@ -65,6 +65,10 @@ export const agent = {
   "opp.reason.paypal": ["Accepts PayPal", "מקבל PayPal"],
   "opp.reason.checkout_verified": ["Checked by a person as far as the cart", "נבדק ידנית עד לעגלה"],
   "opp.reason.shipping_verified": ["Checked by a person as far as the shipping step", "נבדק ידנית עד לשלב המשלוח"],
+  "opp.reason.allocation_confirmed": ["The store or its distributor confirms the allocation", "החנות או המפיץ מאשרים את ההקצאה"],
+  "opp.limit.allocation_unconfirmed": ["The allocation is not confirmed, confidence {n} of 100", "ההקצאה לא מאושרת, ודאות {n} מתוך 100"],
+  "opp.limit.stock_before_release": ["Listed as in stock before the release, which proves nothing", "מופיע כזמין במלאי לפני ההשקה, וזה לא מוכיח דבר"],
+  "opp.limit.preorders_broken": ["Buyers report trouble with earlier pre-orders", "קונים מדווחים על בעיות בהזמנות מוקדמות קודמות"],
   "opp.limit.checkout_unverified": ["Nobody has tried yet whether the cart accepts it", "עדיין לא נבדק אם העגלה מקבלת את המוצר"],
   "opp.limit.cart_refused": ["The shop's cart did not accept it", "העגלה בחנות לא קיבלה את המוצר"],
   "opp.limit.above_msrp": ["{n}% above Bandai's price", "{n}% מעל המחיר של בנדאי"],
@@ -107,6 +111,7 @@ export const agent = {
   "opp.gate.israel_old_proof": ["the proof of shipping to Israel is old", "ההוכחה למשלוח לישראל ישנה"],
   "opp.gate.risk_unchecked": ["the seller's risks were not checked", "הסיכונים של המוכר לא נבדקו"],
   "opp.gate.not_recent": ["it was not verified lately", "לא אומתה לאחרונה"],
+  "opp.gate.preorders_broken": ["several buyers report pre-orders that were cancelled or never came", "כמה קונים מדווחים על הזמנות מוקדמות שבוטלו או לא הגיעו"],
   "opp.gate.low_coverage": ["too little is known", "ידוע עליה מעט מדי"],
   "opp.gate.msrp_estimated": ["Bandai has published no price, so it can't be Super Hot", "בנדאי לא פרסמה מחיר, ולכן אי אפשר לסמן אותה כסופר חמה"],
 

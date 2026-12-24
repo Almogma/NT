@@ -38,6 +38,7 @@ EXCERPT = 200  # characters
 # Their terms do not let anyone show their wording, so only the fact and the link are kept.
 NO_EXCERPT = ("naruto-cardgame.com", "bandai.com", "bandai.co.jp", "bandai-tcg-plus.com")
 
+ALLOCATION = ("basis", "guaranteed", "reducible", "refund_if_cut", "cancellation", "deposit")
 Kind = Literal["supplier", "opportunity", "product", "msrp", "event"]
 Method = Literal["monitoring", "research"]  # a program read the page, or the research did
 Place = CheckoutMethod  # "cart": a person looked at the cart or the shipping step in a browser
@@ -210,6 +211,15 @@ class Gather:
         for topic in history.TERMS:
             if said := [t for t in supplier.terms if t.topic == topic]:
                 about.add(topic, self._claim(said[-1]))
+        for row in self.data.allocations:
+            if row.supplier != supplier.id:
+                continue
+            for name in ALLOCATION:
+                if answer := getattr(row, name):
+                    read = self._claim(answer.source)
+                    for product in row.products or [None]:
+                        path = "/".join(filter(None, ("allocation_terms", name, product)))
+                        about.facts[path] = [read]
         self._shipping(about, supplier)
         for payment in supplier.payments:
             proof = payment.evidence
