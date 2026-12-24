@@ -55,5 +55,9 @@
   {"host": "cartamagica.com", "reason": "Its robots.txt refuses our reader."},
   {"host": "nakamastcg.com", "reason": "Its robots.txt refuses our reader."},
   {"host": "themanalounge.com", "reason": "Its robots.txt refuses our reader."},
-  {"host": "firestormcards.co.uk", "reason": "Its robots.txt refuses our reader."}
+  {"host": "firestormcards.co.uk", "reason": "Its robots.txt refuses our reader."},
+  {"host": "gamestimeaversa.com", "reason": "Its terms bar robots or scraping."},
+  {"host": "isengard.com.cy", "reason": "Its terms bar robots or scraping."},
+  {"host": "spellboundgames.co.uk", "reason": "Its terms bar robots or scraping."},
+  {"host": "nerdragegaming.com", "reason": "Its robots.txt refuses our reader."}
 ]
