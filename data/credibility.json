@@ -1186,10 +1186,10 @@
     "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/361493111",
     "checked_at": "2026-12-24T04:30:02Z",
     "kind": "official_statement",
-    "text": "The EU VAT register confirms the VAT number in the legal notice as active. Germany does not show the holder's name.",
-    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבעמוד המשפטי פעיל. גרמניה לא מציגה את שם הבעלים.",
+    "text": "The EU VAT register confirms that the number in the legal notice is active. Germany does not show whose number it is, so it does not confirm the company.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר שבעמוד המשפטי פעיל. גרמניה לא מציגה של מי המספר, ולכן זה לא מאמת את החברה.",
     "topic": "registration",
-    "direction": "supports"
+    "direction": "neutral"
    }
   ],
   "risks": [],
@@ -4795,7 +4795,7 @@
  },
  {
   "supplier": "mythic-vault-gr",
-  "checked_at": "2026-12-23T23:32:00Z",
+  "checked_at": "2026-12-24T06:40:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -4869,6 +4869,16 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2021-03-30"
+   },
+   {
+    "url": "https://volonakinews.gr/agora/%CF%80%CF%89%CF%82-%CE%AD%CE%BD%CE%B1-%CE%BC%CE%B1%CE%B3%CE%B1%CE%B6%CE%AF-%CF%83%CF%84%CE%BF%CE%BD-%CE%B2%CF%8C%CE%BB%CE%BF-%CE%BA%CE%B1%CF%84%CF%8C%CF%81%CE%B8%CF%89%CF%83%CE%B5-%CE%BD%CE%B1-%CE%B3.html",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "third_party_report",
+    "text": "A local news site wrote about the shop at Ermou 105, Volos, on 2023-11-04. The article reads like promotion.",
+    "text_he": "אתר חדשות מקומי כתב על החנות ב-Ermou 105, Volos, בתאריך 2023-11-04. הכתבה נקראת כמו פרסום.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-11-04"
    }
   ],
   "risks": [],
@@ -4948,7 +4958,7 @@
  },
  {
   "supplier": "athens-collectibles",
-  "checked_at": "2026-12-23T23:32:00Z",
+  "checked_at": "2026-12-24T06:40:00Z",
   "reviews": [],
   "findings": [
    {
@@ -4958,6 +4968,15 @@
     "text": "The EU VAT register confirms this VAT number as active, for ATHENS COLLECTIBLES in Athens.",
     "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם ATHENS COLLECTIBLES באתונה.",
     "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://en.onepiece-cardgame.com/events/regional-season2-26-27.html",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "official_statement",
+    "text": "Bandai lists it as the organiser of an official One Piece regional tournament in Athens, September 2026.",
+    "text_he": "בנדאי מציגה אותה כמארגנת של טורניר One Piece אזורי רשמי באתונה, ספטמבר 2026.",
+    "topic": "bandai_history",
     "direction": "supports"
    }
   ],
@@ -5343,5 +5362,310 @@
     "checked_at": "2026-12-24T04:30:02Z"
    }
   ]
+ },
+ {
+  "supplier": "efantasy-gr",
+  "checked_at": "2026-12-24T06:40:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/efantasy.gr",
+    "rating": 2.0,
+    "scale": 5,
+    "count": 52,
+    "recent_count": 35,
+    "one_star_percent": 52,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "At least eight buyers wrote between June and December 2026 that a refund for a cancelled pre-order had not arrived. Some opened payment disputes.",
+      "text_he": "לפחות שמונה קונים כתבו בין יוני לדצמבר 2026 שהחזר על הזמנה מוקדמת שבוטלה לא הגיע. חלקם פתחו מחלוקת על התשלום.",
+      "latest": "2026-12",
+      "cards": true
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Card pre-orders were cancelled after months of waiting, often because of allocations.",
+      "text_he": "הזמנות מוקדמות של קלפים בוטלו אחרי חודשים של המתנה, הרבה פעמים בגלל הקצאות.",
+      "latest": "2026-12",
+      "cards": true
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Emails about orders were not answered.",
+      "text_he": "מיילים על הזמנות נשארו בלי מענה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Goods in stock arrived quickly, also outside Greece.",
+      "text_he": "מוצרים שהיו במלאי הגיעו מהר, גם מחוץ ליוון.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-24T06:40:00Z",
+    "as_of": "2026-12-24T06:40:00Z",
+    "caution": {
+     "en": "Most bad reviews are from late 2026 and speak of card pre-orders. Older reviews are mostly good.",
+     "he": "רוב הביקורות הרעות מסוף 2026 ועוסקות בהזמנות מוקדמות של קלפים. הביקורות הישנות יותר טובות ברובן."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bestprice.gr/m/1317/efantasygr.html",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "third_party_report",
+    "text": "A Greek price comparison site lists the store with company registry number 141133106000 and shops in Thessaloniki and Heraklion. The registry bars automated reading, so the number is not confirmed.",
+    "text_he": "אתר השוואת מחירים יווני מציג את החנות עם מספר רישום חברה 141133106000 וחנויות בסלוניקי ובהרקליון. המרשם לא מאפשר קריאה אוטומטית, ולכן המספר לא אומת.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.tripadvisor.com/Attraction_Review-g189473-d18206251-Reviews-EFantasy_gr_Games_n_Comics-Thessaloniki_Thessaloniki_Region_Central_Macedonia.html",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "third_party_report",
+    "text": "Tripadvisor lists its shop in Thessaloniki, rated 4.8 of 5 by 11 visitors. That is about the shop, not about online orders.",
+    "text_he": "ב-Tripadvisor מופיעה החנות בסלוניקי, עם 4.8 מתוך 5 לפי 11 מבקרים. זה על החנות הפיזית ולא על הזמנות באינטרנט.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "magic-omens",
+  "checked_at": "2026-12-24T06:40:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/magicomens.com",
+    "rating": 3.5,
+    "scale": 5,
+    "count": 225,
+    "recent_count": 1,
+    "one_star_percent": 0,
+    "invited": false,
+    "as_of": "2026-10-14T17:28:00Z",
+    "themes": [],
+    "checked_at": "2026-12-24T06:40:00Z",
+    "caution": {
+     "en": "97% of the reviews give five stars, but only one is from the last year. Trustpilot lowers the score of a page without new reviews.",
+     "he": "97% מהביקורות נותנות חמישה כוכבים, אבל רק אחת מהשנה האחרונה. Trustpilot מורידה ציון של עמוד בלי ביקורות חדשות."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/events/regional-season2-26-27.html",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "official_statement",
+    "text": "Bandai lists it as the organiser of an official One Piece regional tournament in Zagreb, August 2026.",
+    "text_he": "בנדאי מציגה אותה כמארגנת של טורניר One Piece אזורי רשמי בזאגרב, אוגוסט 2026.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/magicomens.com",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "third_party_report",
+    "text": "The address magicomens.com was registered on 2020-08-06.",
+    "text_he": "הכתובת magicomens.com נרשמה בתאריך 2020-08-06.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-08-06"
+   },
+   {
+    "url": "https://magicomens.com/pages/about",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "supplier_document",
+    "text": "The store names Magic Omens d.o.o., Savska cesta 144A, Zagreb, without a company number.",
+    "text_he": "החנות מציינת את Magic Omens d.o.o., Savska cesta 144A, זאגרב, בלי מספר חברה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "olli-baba",
+  "checked_at": "2026-12-24T06:40:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.reviewhero.io/olli-baba-maxstrasse-45-essen-1fff",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 187,
+    "as_of": "2026-03-15T00:00:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Large selection, and friendly staff who know the games.",
+      "text_he": "מבחר גדול וצוות ידידותי שמכיר את המשחקים.",
+      "latest": "2026-03"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some pre-orders were cancelled.",
+      "text_he": "חלק מההזמנות המוקדמות בוטלו."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Customer support is hard to reach.",
+      "text_he": "קשה להשיג את שירות הלקוחות."
+     }
+    ],
+    "checked_at": "2026-12-24T06:40:00Z",
+    "caution": {
+     "en": "A total of 158 Google and 29 other reviews, as quoted by a review site in March 2026. They are mostly about the shop in Essen.",
+     "he": "סך של 158 ביקורות Google ו-29 אחרות, כפי שצוטטו באתר ביקורות במרץ 2026. רובן על החנות באסן."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://en.onepiece-cardgame.com/events/regional-season2-26-27.html",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "official_statement",
+    "text": "Bandai lists it as the organiser of an official One Piece regional tournament in Utrecht, December 2026.",
+    "text_he": "בנדאי מציגה אותה כמארגנת של טורניר One Piece אזורי רשמי באוטרכט, דצמבר 2026.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.olli-baba.de/policies/legal-notice",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice names Olli-Baba Sammelkarten GmbH, Essen, register number HRB 28296 and VAT number DE313073303.",
+    "text_he": "העמוד המשפטי מציין את Olli-Baba Sammelkarten GmbH, אסן, מספר רישום HRB 28296 ומספר מע\"מ DE313073303.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/313073303",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms that DE313073303 is active. Germany does not show whose number it is, so it does not confirm the company.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר ש-DE313073303 פעיל. גרמניה לא מציגה של מי המספר, ולכן זה לא מאמת את החברה.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://www.online-handelsregister.de/handelsregisterauszug/nw/Essen/HRB/28296/Olli-Baba-Sammelkarten-GmbH",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "third_party_report",
+    "text": "A site that copies the German commercial register lists Olli-Baba Sammelkarten GmbH, Essen, HRB 28296, as active and registered since 2017-07-12. The number matches the legal notice.",
+    "text_he": "אתר שמעתיק את מרשם החברות הגרמני מציג את Olli-Baba Sammelkarten GmbH, אסן, HRB 28296, כפעילה ורשומה מאז 2017-07-12. המספר תואם לעמוד המשפטי.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tcg-island-cy",
+  "checked_at": "2026-12-24T06:40:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tcgisland.com",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "third_party_report",
+    "text": "The address tcgisland.com was registered on 2025-06-19, so the store is new or uses a new address.",
+    "text_he": "הכתובת tcgisland.com נרשמה בתאריך 2025-06-19, כלומר החנות חדשה או עברה לכתובת חדשה.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-06-19"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "magic-island-cy",
+  "checked_at": "2026-12-24T06:40:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.tripadvisor.com/Attraction_Review-g190379-d28564966-Reviews-Magic_Island-Larnaca_Larnaka_District.html",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 10,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly and helpful staff.",
+      "text_he": "צוות ידידותי ועוזר.",
+      "latest": "2026-05"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One visitor found the staff rude.",
+      "text_he": "מבקר אחד כתב שהצוות היה גס.",
+      "latest": "2026-08"
+     }
+    ],
+    "checked_at": "2026-12-24T06:40:00Z",
+    "as_of": "2026-12-24T06:40:00Z",
+    "caution": {
+     "en": "Ten Tripadvisor reviews of the shop in Larnaca, not of online orders.",
+     "he": "עשר ביקורות Tripadvisor על החנות בלרנקה, לא על הזמנות באינטרנט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://unityleague.gg/organizer/110",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "third_party_report",
+    "text": "A European Magic league lists magicisland.store as an event organiser at Ermou 27, Larnaca.",
+    "text_he": "ליגת Magic אירופית מציגה את magicisland.store כמארגנת אירועים ב-Ermou 27, לרנקה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "cards-hive-gr",
+  "checked_at": "2026-12-24T06:40:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://thecomiccon.gr/exhibitors/cardshive/",
+    "checked_at": "2026-12-24T06:40:00Z",
+    "kind": "third_party_report",
+    "text": "A Greek convention lists it as an exhibitor with an address at Alexandrou Svolou 44, Thessaloniki.",
+    "text_he": "כנס יווני מציג אותה כמציגה עם כתובת ב-Alexandrou Svolou 44, סלוניקי.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]

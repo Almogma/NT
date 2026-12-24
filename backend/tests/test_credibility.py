@@ -73,6 +73,14 @@ FINDING = {
             {"topic": "registration", "kind": "supplier_document"},
             "a registration needs the register as its source",
         ),
+        (
+            {
+                "topic": "registration",
+                "kind": "official_statement",
+                "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/361493111",
+            },
+            "this VAT register names no holder, so it is neutral",
+        ),
         ({"topic": "domain", "kind": "supplier_document"}, "domain needs a date"),
         (
             {"topic": "trading", "kind": "supplier_document", "since": "2030-01-01"},

@@ -15,6 +15,7 @@ from typing import Literal, get_args
 from pydantic import AwareDatetime, BaseModel, ConfigDict, model_validator
 
 from ntintel.agent import FACTORS, ZONE, AgentSettings, Factor
+from ntintel.allocation import Allocation, allocation_of
 from ntintel.checkout import Purchase, checkout_of
 from ntintel.connectors import OPEN, ZERO_DECIMAL
 from ntintel.dataset import Dataset, Money, Offer, Post, Supplier
@@ -32,6 +33,7 @@ from ntintel.hot import (
     TierChange,
     classify,
     explain,
+    holds,
     is_promising,
     premium_of,
     read_reviews,
@@ -127,6 +129,8 @@ class Opportunity(Model):
     reviews: Reviews | None = None
     route: Route = "unknown"
     purchase: Purchase | None = None  # how far buying it was seen to work. None for a post
+    # How sure it is that the goods will come. Apart from the seller's credibility.
+    allocation: Allocation | None = None
     prices: Prices = Prices()
     score: int
     coverage: int
@@ -232,11 +236,14 @@ def _firmness(item: Opportunity) -> float:
     return item.score * item.coverage / 100 + (100 if item.promising else 0)
 
 
-def _proof(item: Opportunity) -> int:
-    """Within a class, what was seen to work up to the shipping step or the cart comes first."""
-    if item.purchase is None or item.tier in ("needs_verification", "expired"):
-        return 2
-    return {"shipping": 0, "checkout": 1}.get(item.purchase.stage, 2)
+def _proof(item: Opportunity) -> tuple[int, bool]:
+    """Within a class, first what was seen to work up to the shipping step or the cart, and then
+    what the store is likely to get. What is not known counts as neither good nor bad."""
+    if item.tier in ("needs_verification", "expired"):
+        return 0, False
+    tried = {"shipping": -2, "checkout": -1}.get(item.purchase.stage, 0) if item.purchase else 0
+    sure = item.allocation is not None and item.allocation.level in ("high", "medium")
+    return tried, not sure
 
 
 class Ranking:
@@ -421,6 +428,10 @@ class Ranking:
             ):
                 others[seller] = min(amount, others.get(seller, amount))
         self._compare(item, others, credible)
+        if item.supplier:
+            item.allocation = allocation_of(
+                self.data, item.supplier, item.product, item.state, self.today
+            )
         parts, weights = self._parts(item), self.settings.weights
         item.factors = [
             FactorScore(
@@ -560,7 +571,8 @@ class Ranking:
         if available and item.origin == "post":
             available *= 0.6
         boxes = CASE_BOXES if item.unit == "booster_case" else 1
-        many = None if item.quantity is None else min(1.0, item.quantity * boxes / 24)
+        # A number that is only advertised does not say how many will come.
+        many = min(1.0, item.quantity * boxes / 24) if item.quantity and holds(item) else None
         if item.unit == "booster_case":
             many = 1.0
         return {

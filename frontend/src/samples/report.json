@@ -2,7 +2,7 @@
  "version": 1,
  "date": "2026-12-24",
  "since": "2026-12-23T06:47:47.008679Z",
- "generated_at": "2026-12-24T06:49:38.098377Z",
+ "generated_at": "2026-12-24T06:52:18.504568Z",
  "runs": {
   "monitor": 26,
   "research": 2,
@@ -1134,7 +1134,7 @@
     "change": {
      "field": "credibility",
      "before": null,
-     "after": "89",
+     "after": "84",
      "before_he": null,
      "after_he": null,
      "price": null
@@ -1495,18 +1495,6 @@
    },
    {
     "title": {
-     "en": "NT-01 booster box at TCG Europe, EUR 199.90",
-     "he": "NT-01 קופסת בוסטרים ב-TCG Europe, EUR 199.90"
-    },
-    "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
-    "change": null,
-    "importance": "high",
-    "supplier": "tcg-europe",
-    "product": "nt-01-en",
-    "opportunity": "offer:tcg-europe/nt-01-en/booster_box"
-   },
-   {
-    "title": {
      "en": "NT-01 booster box at ACardTCG, HKD 500.00",
      "he": "NT-01 קופסת בוסטרים ב-ACardTCG, HKD 500.00"
     },
@@ -1528,6 +1516,18 @@
     "supplier": "acardtcg",
     "product": "st-01-ja",
     "opportunity": "offer:acardtcg/st-01-ja/starter_deck"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at TCG Europe, EUR 199.90",
+     "he": "NT-01 קופסת בוסטרים ב-TCG Europe, EUR 199.90"
+    },
+    "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+    "change": null,
+    "importance": "high",
+    "supplier": "tcg-europe",
+    "product": "nt-01-en",
+    "opportunity": "offer:tcg-europe/nt-01-en/booster_box"
    },
    {
     "title": {
@@ -2868,7 +2868,7 @@
     "change": {
      "field": "credibility",
      "before": null,
-     "after": "89",
+     "after": "84",
      "before_he": null,
      "after_he": null,
      "price": null

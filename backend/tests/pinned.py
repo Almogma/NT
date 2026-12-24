@@ -15,7 +15,7 @@ OFFER = ("nosolomerch", "nt-01-en", "booster_box")
 
 def pinned(data: Dataset) -> Dataset:
     """The catalogue of the MSRP tests, where boosters have no official price, and a known offer
-    whose cart nobody looked at."""
+    whose cart and allocation nobody asked about."""
     catalogue = json.loads((SAMPLES / "msrp_catalogue.json").read_text("utf-8"))
     fixed = Dataset.model_validate({n: catalogue.get(n, []) for n in Dataset.model_fields})
     known = {p.id for p in fixed.products}
@@ -29,6 +29,7 @@ def pinned(data: Dataset) -> Dataset:
                 o.model_copy(update=offer) if (o.supplier, o.product, o.unit) == OFFER else o
                 for o in data.offers
             ],
+            "allocations": [r for r in data.allocations if r.supplier != OFFER[0]],
             "checkouts": [c for c in data.checkouts if (c.supplier, c.product, c.unit) != OFFER],
         }
     )

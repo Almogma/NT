@@ -2,8 +2,8 @@
  "version": 1,
  "items": [
   {
-   "id": "ec32fa021930ef76",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "aa915ec734a2f807",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "tcg-factory",
    "field": "allocation",
@@ -25,8 +25,8 @@
    "because": []
   },
   {
-   "id": "307f77d0628d3d6c",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "e56e2f6765c89527",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "risks",
@@ -48,8 +48,8 @@
    "because": []
   },
   {
-   "id": "d6fb2c27941a5979",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "11a2bb7eaa18ab07",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "israel",
@@ -71,8 +71,8 @@
    "because": []
   },
   {
-   "id": "47663ec7dc10191f",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "a977e5733ed50f83",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "carriers",
@@ -94,8 +94,8 @@
    "because": []
   },
   {
-   "id": "73bcfd49ef320bc4",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "aef6889029112111",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "shipping_cost",
@@ -117,8 +117,8 @@
    "because": []
   },
   {
-   "id": "59ccf230ff05d82d",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "8dad6130adc8355c",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "paypal",
@@ -140,8 +140,8 @@
    "because": []
   },
   {
-   "id": "c37c82c07e30e637",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "9158e2cd1bee9ec3",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "payments",
@@ -163,8 +163,8 @@
    "because": []
   },
   {
-   "id": "65717fa254848833",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "7229185acad00f66",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "universe-tcg",
    "field": "contact",
@@ -186,8 +186,8 @@
    "because": []
   },
   {
-   "id": "915c341e2fa2fce7",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "ef32183e8888d028",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "universe-tcg",
    "field": "allocation",
@@ -209,8 +209,8 @@
    "because": []
   },
   {
-   "id": "57579b198873eca9",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "dca1d5bcbab225f5",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "jumanji",
    "field": "israel",
@@ -232,8 +232,8 @@
    "because": []
   },
   {
-   "id": "ffbe65d9c15bc263",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "799ad53b6ee29141",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "jumanji",
    "field": "shipping_cost",
@@ -255,8 +255,8 @@
    "because": []
   },
   {
-   "id": "d0f8d4c25d79c5fc",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "569a006e99826cce",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "credibility",
@@ -278,8 +278,8 @@
    "because": []
   },
   {
-   "id": "2ede48f064f01c86",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "7fb4cfd50cdff6e6",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "contact",
@@ -301,8 +301,8 @@
    "because": []
   },
   {
-   "id": "6ff39c71a9d86fcf",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "8fb62eb8f0e1cf2d",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "israel_rate",
@@ -324,8 +324,8 @@
    "because": []
   },
   {
-   "id": "57c328328c91a87a",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "4bc0b31179df35ba",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "paypal",
@@ -347,8 +347,8 @@
    "because": []
   },
   {
-   "id": "18fc071bb3e2592e",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "205e455266aa6723",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "payments",
@@ -370,8 +370,8 @@
    "because": []
   },
   {
-   "id": "6d1c5962a078a3e8",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "2f9dfbca740e1f33",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "wholesale_account",
@@ -393,8 +393,8 @@
    "because": []
   },
   {
-   "id": "4c2653ffef774377",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "08f867fd84022fd1",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "preorder",
@@ -416,8 +416,8 @@
    "because": []
   },
   {
-   "id": "c80876fb066cb8ed",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "0937c2d0caec8663",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "refund",
@@ -439,13 +439,13 @@
    "because": []
   },
   {
-   "id": "2c4dd701e95a763d",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "c3910a79911e30e0",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "fantasiacards",
    "field": "credibility",
    "before": null,
-   "after": "89",
+   "after": "84",
    "before_he": null,
    "after_he": null,
    "title": {
@@ -462,8 +462,8 @@
    "because": []
   },
   {
-   "id": "578b6224ee708640",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "a6abd4a29dd5c68c",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "gameology",
    "field": "carriers",
@@ -485,8 +485,8 @@
    "because": []
   },
   {
-   "id": "baf7e9a396e70b6d",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "83bb2f6f008c7bc6",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "gameology",
    "field": "cancellation",
@@ -508,8 +508,8 @@
    "because": []
   },
   {
-   "id": "5a033b657c2e51c2",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "93349113428e43f0",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "jct",
    "field": "cancellation",
@@ -531,8 +531,8 @@
    "because": []
   },
   {
-   "id": "73e99730f1ab6d29",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "42e51841ffc7ffe0",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "sc-collection",
    "field": "deposit",
@@ -554,8 +554,8 @@
    "because": []
   },
   {
-   "id": "d9e4443cb924ed8b",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "6d75615fa30c8c4b",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "ktcg",
    "field": "risks",
@@ -577,8 +577,8 @@
    "because": []
   },
   {
-   "id": "bc184ac7aae063ab",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "815347c15e4f58af",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "ktcg",
    "field": "refund",
@@ -600,8 +600,8 @@
    "because": []
   },
   {
-   "id": "0a1424a314f2faa9",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "9dda97899a983cfa",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "game-academia",
    "field": "preorder",
@@ -623,8 +623,8 @@
    "because": []
   },
   {
-   "id": "b3c7f954c4d80ef8",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "b291ffb122df2149",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "baruzcard",
    "field": "deposit",
@@ -646,8 +646,8 @@
    "because": []
   },
   {
-   "id": "059b41e45b692d86",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "635bbd80d6a9ff93",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "masterpacks",
    "field": "added",
@@ -669,8 +669,8 @@
    "because": []
   },
   {
-   "id": "cfdc23db649cbac2",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "c51e2e44127997ba",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "supplier",
    "ref": "stalozaidimai",
    "field": "added",
@@ -692,8 +692,8 @@
    "because": []
   },
   {
-   "id": "82b77398a0e9c46d",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "7f9bb30c5adb78b0",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "opportunity",
    "ref": "offer:gameology/nt-01-en/booster_box",
    "field": "tier",
@@ -717,8 +717,8 @@
    ]
   },
   {
-   "id": "ebfabd608ae988f0",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "9b1e48c1aefe362e",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "opportunity",
    "ref": "offer:fantasiacards/nt-01-en/booster_box",
    "field": "tier",
@@ -742,8 +742,8 @@
    ]
   },
   {
-   "id": "ec898222dd00d1f8",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "aa79703b6f0d7662",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "opportunity",
    "ref": "offer:brints/nt-01-en/booster_case",
    "field": "added",
@@ -765,8 +765,8 @@
    "because": []
   },
   {
-   "id": "2edb91d69d690165",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "4608f59e66148e36",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/nt-01-en/booster_case",
    "field": "quantity",
@@ -788,8 +788,8 @@
    "because": []
   },
   {
-   "id": "19f745e45b837e2d",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "594531ec28239f79",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "opportunity",
    "ref": "offer:brints/nt-01-en/booster_box",
    "field": "added",
@@ -811,31 +811,8 @@
    "because": []
   },
   {
-   "id": "d3badb9c1a5f5df1",
-   "at": "2026-12-24T06:49:38.098377Z",
-   "record": "opportunity",
-   "ref": "offer:tcghaven/nt-01-en/booster_box",
-   "field": "quantity",
-   "before": "71",
-   "after": "70",
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "NT-01 booster box at TCG Haven",
-    "he": "NT-01 קופסת בוסטרים ב-TCG Haven"
-   },
-   "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
-   "supplier": "tcghaven",
-   "product": "nt-01-en",
-   "method": "research",
-   "evidence": "unverified",
-   "importance": "medium",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "66e571e5c7f34da3",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "5200abc847cfecf7",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/dp-01-en/double_pack",
    "field": "state",
@@ -857,8 +834,8 @@
    "because": []
   },
   {
-   "id": "f577c693b1c1195b",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "74576c0cd0a2ecf1",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/st-01-en/starter_deck",
    "field": "state",
@@ -880,8 +857,31 @@
    "because": []
   },
   {
-   "id": "8ae823e04bae194d",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "5d5c1a474059e149",
+   "at": "2026-12-24T06:52:18.504568Z",
+   "record": "opportunity",
+   "ref": "offer:tcghaven/nt-01-en/booster_box",
+   "field": "quantity",
+   "before": "71",
+   "after": "70",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NT-01 booster box at TCG Haven",
+    "he": "NT-01 קופסת בוסטרים ב-TCG Haven"
+   },
+   "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+   "supplier": "tcghaven",
+   "product": "nt-01-en",
+   "method": "research",
+   "evidence": "unverified",
+   "importance": "medium",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "0e33e7ccc5955c67",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "product",
    "ref": "nt-01-ja",
    "field": "packaging",
@@ -903,8 +903,8 @@
    "because": []
   },
   {
-   "id": "24c0e9ec4842e76e",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "3eab265e146827df",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "event",
    "ref": "tcg-factory-deadline",
    "field": "added",
@@ -926,8 +926,8 @@
    "because": []
   },
   {
-   "id": "f22d5532402d46ff",
-   "at": "2026-12-24T06:49:38.098377Z",
+   "id": "049e11a5cd43b088",
+   "at": "2026-12-24T06:52:18.504568Z",
    "record": "event",
    "ref": "brints-deadline",
    "field": "added",

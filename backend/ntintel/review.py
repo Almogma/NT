@@ -30,6 +30,7 @@ WHY = {
     "price_drop": T(en="the price fell by {n}%", he="המחיר ירד ב-{n}%"),
     "good_reviews": T(en="rated {n} of 5 by buyers", he="דירוג {n} מתוך 5 אצל קונים"),
     "sealed_case": T(en="sealed case", he="קרטון סגור"),
+    "allocation_confirmed": T(en="allocation confirmed", he="ההקצאה מאושרת"),
     "in_stock": T(en="in stock", he="במלאי"),
     "shipping_verified": T(en="tried up to the shipping step", he="נבדקה עד לשלב המשלוח"),
     "checkout_verified": T(en="tried up to the cart", he="נבדקה עד לעגלה"),
@@ -41,6 +42,10 @@ LOST = {
     "not_attractive": T(en="the price rose", he="המחיר עלה"),
     "no_price": T(en="the price is no longer shown", he="המחיר כבר לא מוצג"),
     "no_msrp": T(en="there is no reference price", he="אין מחיר ייחוס"),
+    "preorders_broken": T(
+        en="buyers report pre-orders that never came",
+        he="קונים מדווחים על הזמנות מוקדמות שלא הגיעו",
+    ),
     "stale": T(en="it was not verified lately", he="לא אומתה לאחרונה"),
     "not_recent": T(en="it was not verified lately", he="לא אומתה לאחרונה"),
     "state_unknown": T(en="the stock is unclear", he="המלאי לא ברור"),

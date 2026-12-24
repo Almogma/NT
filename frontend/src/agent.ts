@@ -1,3 +1,4 @@
+import type { Allocation, AllocationReasonId } from "./allocation";
 import type { Language, OfferState, ShippingStatus, Verification } from "./data";
 
 /**
@@ -67,6 +68,7 @@ export const CAP_GATES = [
   "israel_old_proof",
   "risk_unchecked",
   "not_recent",
+  "preorders_broken",
   "low_coverage",
   "msrp_estimated",
 ] as const;
@@ -98,6 +100,8 @@ export const REASONS = [
   /** A person put it in the cart, or saw the shipping step, on the shop's own site. */
   "checkout_verified",
   "shipping_verified",
+  /** The store or its distributor says so. A stock number never counts. */
+  "allocation_confirmed",
 ] as const;
 /** What a buyer must know before paying. */
 export const LIMITS = [
@@ -122,6 +126,10 @@ export const LIMITS = [
   "unreachable",
   "checkout_unverified",
   "cart_refused",
+  /** The value is the confidence, 0 to 100. */
+  "allocation_unconfirmed",
+  "stock_before_release",
+  "preorders_broken",
 ] as const;
 export interface Said<Id extends string> {
   id: Id;
@@ -220,6 +228,8 @@ export interface Opportunity {
   route: "direct" | "us_forwarding" | "none" | "unknown";
   /** How far buying it was seen to work. Null for a post, missing in a file from before the check existed. */
   purchase?: { stage: "listed" | "available" | "checkout" | "shipping"; marks: ("cost_unknown" | "restricted" | "manual")[]; shipping: "verified" | "stated" | "no" | "unknown"; read_at: string | null } | null;
+  /** How sure it is that the goods will come, apart from the seller's credibility. Null without a supplier, missing in an older file. */
+  allocation?: Pick<Allocation, "kind" | "confidence" | "level"> & { reasons: { id: AllocationReasonId; effect: number; url: string | null; checked_at: string | null }[] } | null;
   prices: Prices;
   factors: FactorScore[];
   /** Empty in a file from before 24 December 2026. */

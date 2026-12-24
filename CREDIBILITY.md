@@ -85,7 +85,20 @@ What could not be checked is "not checked". It never counts as passed, and keeps
 
 Quad9 and Cloudflare are first asked about one good name and one test name that they block, because some networks answer in their place. OpenPhish is left out: its terms bar showing its data to others. No page of a store is opened for these checks, so they do not see a store that was taken over without being reported.
 
-`registration` with the direction `neutral` records a register entry that may belong to someone else. It does not count.
+`registration` with the direction `neutral` records a register entry that may belong to someone else. It does not count. A German or Spanish VAT number is always neutral: the EU register says that it is active, but not whose it is, so a copied number would pass.
+
+## Allocation confidence
+
+How sure it is that a store will get the goods it sells ahead of release is another question than whether the store is honest, so it has its own number and never moves the credibility score. `data/allocations.json` holds what each store says about it, `backend/ntintel/allocation.py` and `frontend/src/allocation.ts` read it, and the points are under `allocation` in `data/scoring.json`.
+
+- Each offer gets one of seven classes: in stock, confirmed by the distributor, confirmed by the store, expected, dependent on the distributor, not confirmed, or an interest list only. Each class has a starting value.
+- Points come off when the store may cut orders, and when buyers report trouble with earlier pre-orders. They are added when earlier pre-orders arrived. Reports older than a year count half.
+- Your own settled orders with the store count too, on your device only.
+- Without a confirmation the confidence stays at 60 or less, and at 15 or less for a store marked as high risk.
+- A stock number on a page is never counted. "In stock" before the release date is not counted as stock.
+- With no statement and no experience the confidence is unknown, not low.
+
+The points are a judgement, not a measured probability.
 
 ## Not covered yet
 

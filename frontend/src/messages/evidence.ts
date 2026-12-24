@@ -2,6 +2,7 @@ export const evidence = {
   "log.field.delivery_time": ["Delivery time", "זמן אספקה"],
   "log.field.insurance": ["Shipping insurance", "ביטוח משלוח"],
   "log.field.tracking": ["Tracking", "מעקב משלוח"],
+  "log.field.allocation_terms": ["What the store says about its allocation", "מה החנות אומרת על ההקצאה שלה"],
   "log.field.checkout": ["Checkout", "קופה"],
   "log.field.reviews": ["Buyers' rating", "דירוג הקונים"],
   "log.field.review_summary": ["What buyers write", "מה הקונים כותבים"],

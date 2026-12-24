@@ -41,7 +41,7 @@ const GATE_OF: Record<GateId, CheckId | null> = {
   no_price: "price", no_msrp: "msrp", price_unmeasured: "attractive", not_attractive: "attractive", israel_no: "israel", israel_unconfirmed: "israel", israel_old_proof: "israel",
   supplier_high_risk: "risk", risk_unchecked: "risk", stale: "recent", not_recent: "recent",
   // These two are about the offer as a whole.
-  low_coverage: null, msrp_estimated: null,
+  preorders_broken: null, low_coverage: null, msrp_estimated: null,
 };
 
 /** Every part of the cost, and in plain words the parts nobody knows. */
