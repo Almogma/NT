@@ -7960,11 +7960,7 @@
    {
     "platform": "trustpilot",
     "url": "https://fr-be.trustpilot.com/review/ilantcgbelgium.com",
-    "rating": 4.9,
     "scale": 5,
-    "count": 115,
-    "recent_count": 73,
-    "one_star_percent": 0,
     "invited": true,
     "themes": [
      {
@@ -7991,14 +7987,36 @@
       "text_he": "בוקס שנפתח בדרך פוצה במוצרים אחרים באותו ערך.",
       "latest": "2026-10",
       "cards": true
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A sealing defect on one product, which the shop answered.",
+      "text_he": "פגם באיטום של מוצר אחד, והחנות ענתה.",
+      "latest": "2025-12"
      }
     ],
-    "checked_at": "2026-12-24T11:29:00Z",
-    "as_of": "2026-12-24T11:29:00Z",
     "caution": {
      "en": "The store invites its customers to write, and every review gives five stars.",
      "he": "החנות מזמינה לקוחות לכתוב, וכל הביקורות נותנות חמישה כוכבים."
-    }
+    },
+    "as_of": "2026-12-24T22:21:55Z",
+    "checked_at": "2026-12-24T22:21:55Z",
+    "rating": 4.9,
+    "count": 115,
+    "history": [
+     {
+      "as_of": "2026-12-24T11:29:00Z",
+      "checked_at": "2026-12-24T11:29:00Z",
+      "rating": 4.9,
+      "count": 115,
+      "recent_count": 73,
+      "one_star_percent": 0
+     }
+    ],
+    "recent_count": 73,
+    "one_star_percent": 0
    }
   ],
   "findings": [
