@@ -191,7 +191,7 @@ function seaScene(): Html {
     <g class="clouds">${[[150, 90, 1], [470, 60, 0.7], [1060, 100, 0.9]].map(([x, y, s]) => html`<path transform="translate(${x!} ${y!}) scale(${s!})" d="M-70 20a22 22 0 0 1 10-42 34 34 0 0 1 62-8 26 26 0 0 1 44 18 17 17 0 0 1 4 32Z" />`)}</g>
     <path class="ridge ridge-1" d="M560 312 600 262 634 276 668 226 706 268 742 252 790 312Z" />
     <path class="ridge ridge-1" d="${swell(306, 150, 9)}" />
-    <g transform="translate(600 322) scale(.74)"><path class="ridge ridge-3" d="M-92-22H96L70 26H-62ZM-4-22V-168H4V-22ZM-58-22V-112H-52V-22Z" /><path class="sail" d="M-46-150H48C62-118 62-86 48-54H-46C-34-86-34-118-46-150ZM-84-100H-32C-24-82-24-60-32-42H-84C-78-60-78-82-84-100Z" /><path class="flag" d="M4-190H44L34-179 44-168H4Z" /></g>
+    <g class="ship" transform="translate(600 322) scale(.74)"><path class="ridge ridge-3" d="M-92-22H96L70 26H-62ZM-4-22V-168H4V-22ZM-58-22V-112H-52V-22Z" /><path class="sail" d="M-46-150H48C62-118 62-86 48-54H-46C-34-86-34-118-46-150ZM-84-100H-32C-24-82-24-60-32-42H-84C-78-60-78-82-84-100Z" /><path class="flag" d="M4-190H44L34-179 44-168H4Z" /></g>
     <path class="ridge ridge-2" d="${swell(340, 200, 16)}" />
     <path class="ridge ridge-3" d="${swell(382, 260, 16)}" />
   </svg>`;

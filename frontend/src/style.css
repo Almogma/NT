@@ -55,6 +55,8 @@
   .sun-a { stop-color: light-dark(#fffbe8, #fff0c2); } .sun-b { stop-color: light-dark(#ffe6a0, #d9a23c); }
   .ridge-1 { fill: light-dark(#5fa9d8, #1b4e75); } .ridge-2 { fill: light-dark(#2f7fb8, #123a5a); } .ridge-3 { fill: light-dark(#14507f, #0a2338); }
   .clouds, .sail { fill: light-dark(#fff, #b9d3e6); opacity: 0.9; } .flag { fill: light-dark(#c8372f, #e2584f); }
+  /* On a phone the words stand where the ship would be. */
+  @media (max-width: 760px) { .ship { display: none; } }
   .launch-hero:not(.launch-ja) { background: radial-gradient(circle at 50% 45%, light-dark(#c3e2fa, #17466d), light-dark(#f0f7fc, #0e151b) 70%); }
 }
 :root[data-theme="dark"] { color-scheme: dark; }
