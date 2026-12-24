@@ -1,6 +1,6 @@
 {
   "name": "tcg-ma-bot",
-  "main": "worker.ts",
+  "main": "index.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
@@ -10,6 +10,6 @@
     "ADDRESS": "https://tcg-ma-bot.almogma10.workers.dev/telegram"
   },
   "triggers": { "crons": ["*/2 * * * *"] },
-  "d1_databases": [{ "binding": "DB", "database_name": "tcg-ma-bot", "database_id": "PENDING" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "tcg-ma-bot", "database_id": "75aa312b-9ac9-4103-8f20-9220f198568e" }]
   // Secrets, set by hand and never here: TELEGRAM_BOT_TOKEN, and GITHUB_TOKEN if wanted.
 }

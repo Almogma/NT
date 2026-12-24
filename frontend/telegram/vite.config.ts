@@ -13,6 +13,6 @@ export default defineConfig({
   }],
   build: {
     target: "es2023", outDir: fileURLToPath(new URL("../dist-bot", import.meta.url)), emptyOutDir: true, minify: true,
-    lib: { entry: fileURLToPath(new URL("worker.ts", import.meta.url)), formats: ["es"], fileName: () => "worker.js" },
+    lib: { entry: fileURLToPath(new URL("index.ts", import.meta.url)), formats: ["es"], fileName: () => "worker.js" },
   },
 });
