@@ -1914,6 +1914,14 @@
         "text": "Free shipping over €70 to mainland Spain. No other destinations are shown.",
         "text_he": "משלוח חינם מעל 70 אירו לספרד היבשתית. לא מוצגים יעדים אחרים.",
         "quote": null
+      },
+      {
+        "url": "https://www.turolgames.com/en/content/4-who-we-are",
+        "checked_at": "2026-12-24T08:22:00Z",
+        "kind": "retailer_page",
+        "text": "Says that it ships in Spain and abroad, and that it has a physical shop in Alcañiz.",
+        "text_he": "כותבת שהיא שולחת בספרד ומחוץ לה, ושיש לה חנות פיזית ב-Alcañiz.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -1930,8 +1938,17 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "supplier_document",
+          "text": "Sells to countries outside the EU, and the buyer pays customs. No list of countries is given.",
+          "text_he": "מוכרת גם למדינות מחוץ לאיחוד האירופי, והקונה משלם את המכס. אין רשימת מדינות.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": {
         "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
@@ -1948,7 +1965,26 @@
       "tracking": null
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+        "checked_at": "2026-12-24T08:22:00Z",
+        "kind": "supplier_document",
+        "text": "An order with a pre-order ships only when everything in it is available. The terms do not say what happens if a pre-order is cancelled.",
+        "text_he": "הזמנה שכוללת מוצר בהזמנה מוקדמת נשלחת רק כשכל המוצרים זמינים. התנאים לא מסבירים מה קורה אם הזמנה מוקדמת מתבטלת.",
+        "quote": "the entire order will be shipped once all products are available",
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+        "checked_at": "2026-12-24T08:22:00Z",
+        "kind": "supplier_document",
+        "text": "Products in perfect condition can be returned within 14 days of delivery.",
+        "text_he": "אפשר להחזיר מוצר במצב מושלם תוך 14 יום מהמסירה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T17:43:00Z",
     "verified_at": "2026-12-23T20:01:29Z"
   },
