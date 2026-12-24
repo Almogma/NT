@@ -5017,27 +5017,21 @@
  },
  {
   "supplier": "da-card-world",
-  "checked_at": "2026-12-23T22:30:00Z",
+  "checked_at": "2026-12-24T18:23:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/dacardworld.com",
-    "rating": 2.2,
     "scale": 5,
-    "count": 91,
-    "recent_count": 32,
-    "one_star_percent": 60,
     "invited": false,
-    "as_of": "2026-10-27T17:02:00Z",
-    "checked_at": "2026-12-23T22:30:00Z",
     "themes": [
      {
       "topic": "cancellation",
       "direction": "negative",
       "reports": "several",
-      "latest": "2026-10",
-      "text": "After paying by card, buyers were asked for a bank transfer or another method. Some orders were cancelled or returned.",
-      "text_he": "אחרי תשלום בכרטיס, קונים התבקשו לשלם בהעברה בנקאית או בדרך אחרת. חלק מההזמנות בוטלו או הוחזרו."
+      "latest": "2026-11",
+      "text": "After ordering by card or PayPal, buyers were asked for a bank transfer instead, three of them in November 2026 alone. Some orders were cancelled or returned.",
+      "text_he": "אחרי הזמנה בכרטיס או ב-PayPal, קונים התבקשו לשלם בהעברה בנקאית, שלושה מהם בנובמבר 2026 לבדו. חלק מההזמנות בוטלו או הוחזרו."
      },
      {
       "topic": "preorder",
@@ -5086,11 +5080,97 @@
       "latest": "2026-10",
       "text": "Helpful staff and quick answers.",
       "text_he": "צוות עוזר ומענה מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer got boxes without their original packaging and says the shop blamed the carrier.",
+      "text_he": "קונה קיבל בוקסים בלי האריזה המקורית, ולדבריו החנות האשימה את חברת השילוח.",
+      "latest": "2026-12"
      }
     ],
     "caution": {
      "en": "The reviews we saw are mostly about sports and collectible cards, not card games.",
      "he": "הביקורות שראינו עוסקות בעיקר בקלפי ספורט ואספנות, ולא במשחקי קלפים."
+    },
+    "as_of": "2026-12-24T18:23:39Z",
+    "checked_at": "2026-12-24T18:23:39Z",
+    "rating": 2.1,
+    "count": 95,
+    "history": [
+     {
+      "as_of": "2026-10-27T17:02:00Z",
+      "checked_at": "2026-12-23T22:30:00Z",
+      "rating": 2.2,
+      "count": 91,
+      "recent_count": 32,
+      "one_star_percent": 60
+     }
+    ]
+   },
+   {
+    "platform": "google",
+    "url": "https://reviews.birdeye.com/dave-adams-card-world-149132705136880",
+    "rating": 4.3,
+    "scale": 5,
+    "count": 1608,
+    "invited": null,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good prices and selection in the physical store.",
+      "text_he": "מחירים ומבחר טובים בחנות הפיזית.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A first online order was not delivered and could not be redirected.",
+      "text_he": "הזמנה ראשונה באתר לא נמסרה, ואי אפשר היה להפנות אותה לנקודת איסוף.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-24T18:23:00Z",
+    "as_of": "2026-12-24T18:23:00Z",
+    "caution": {
+     "en": "Google reviews as quoted by Birdeye. They are mostly about the physical store, not online orders.",
+     "he": "ביקורות Google כפי ש-Birdeye מצטט אותן. רובן על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.bbb.org/us/ny/buffalo/profile/collectibles/dave-and-adams-card-world-llc-0041-17000924/customer-reviews",
+    "rating": 1,
+    "scale": 5,
+    "count": 5,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers were asked for a bank transfer after their card was charged. The shop answers that this is a check on first orders.",
+      "text_he": "קונים התבקשו להעביר כסף בהעברה בנקאית אחרי חיוב הכרטיס. החנות עונה שזו בדיקה של הזמנות ראשונות.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Disputes over refunds for damaged or lost parcels.",
+      "text_he": "מחלוקות על החזר כספי בגין חבילות שניזוקו או אבדו.",
+      "latest": "2025-12"
+     }
+    ],
+    "checked_at": "2026-12-24T18:23:00Z",
+    "as_of": "2026-12-24T18:23:00Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
     }
    }
   ],
@@ -5123,15 +5203,34 @@
     "text_he": "אותה כתבה מתארת את החנויות הפיזיות שלה באזור באפלו.",
     "topic": "premises",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/us/ny/buffalo/profile/collectibles/dave-and-adams-card-world-llc-0041-17000924",
+    "checked_at": "2026-12-24T18:23:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau, a US consumer body, gives the company its top grade, A+, and dates the business to May 1991. The company is not an accredited member.",
+    "text_he": "ארגון הצרכנים האמריקאי BBB נותן לחברה את הציון הגבוה ביותר, A+, ומתארך את העסק למאי 1991. החברה אינה חברה מוסמכת בו.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1991-05-01"
+   },
+   {
+    "url": "https://www.bbb.org/us/ny/buffalo/profile/collectibles/dave-and-adams-card-world-llc-0041-17000924/complaints",
+    "checked_at": "2026-12-24T18:23:00Z",
+    "kind": "third_party_report",
+    "text": "Thirteen complaints to the Better Business Bureau in three years, five of them in the last twelve months. The shop answered all ten we could read; several were about undelivered items or refunds, and some ended in a refund.",
+    "text_he": "שלוש עשרה תלונות ל-BBB בשלוש שנים, חמש מהן בשנה האחרונה. החנות ענתה לכל עשר התלונות שיכולנו לקרוא. כמה מהן על פריטים שלא הגיעו או על החזרים, וחלקן הסתיימו בהחזר.",
+    "topic": "fulfilment",
+    "direction": "neutral"
    }
   ],
   "risks": [
    {
     "url": "https://www.trustpilot.com/review/dacardworld.com",
-    "checked_at": "2026-12-23T22:30:00Z",
+    "checked_at": "2026-12-24T18:23:00Z",
     "kind": "third_party_report",
-    "text": "Several buyers in 2026 say they were asked to pay by bank transfer after ordering by card.",
-    "text_he": "כמה קונים ב-2026 מספרים שהתבקשו לשלם בהעברה בנקאית אחרי שהזמינו בכרטיס.",
+    "text": "Buyers in 2026, up to November, say they were asked to pay by bank transfer after ordering by card. The shop says it is a check on first orders.",
+    "text_he": "קונים ב-2026, עד נובמבר, מספרים שהתבקשו לשלם בהעברה בנקאית אחרי שהזמינו בכרטיס. החנות אומרת שזו בדיקה של הזמנות ראשונות.",
     "rule": "payment_switch",
     "severity": 3
    }
