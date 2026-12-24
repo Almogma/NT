@@ -188,6 +188,9 @@ setTheme((document.documentElement.dataset.theme as "dark" | "light" | undefined
 void render();
 
 window.addEventListener("hashchange", (event) => {
+  // The address has already moved on, and its own event follows. Drawing it now would open its form twice,
+  // and closing the first of the two would take the address back.
+  if (event.newURL && event.newURL !== location.href) return;
   // The back button closes a form that is open over the page. A redraw of the same page has no old address.
   if (event.oldURL) document.querySelector<HTMLDialogElement>("#sheet[open]")?.close();
   void render();
