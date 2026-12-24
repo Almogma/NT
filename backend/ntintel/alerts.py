@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import smtplib
+import time as clock
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime, time
@@ -30,6 +31,8 @@ SITE = f"https://almogma.github.io/NT/{GAME.path}"
 SITE_ORIGIN = "https://almogma.github.io"  # push services take no path here
 MAX_LISTED = 10  # items spelled out in one message
 QUOTE_LIMIT = 500
+WAITS = (2.0, 6.0)  # seconds before each new attempt to send
+LONGEST_WAIT = 30.0
 
 log = logging.getLogger("ntintel.alerts")
 
@@ -108,12 +111,12 @@ class Quiet(Model):
 
 class Settings(Model):
     """The NOTIFY_RULES secret. Without it only offers worth a look now are sent, as the owner asked
-    on 24 December 2026: a good price at a credible shop."""
+    on 24 December 2026: a good price at a credible shop. And word when the monitoring fails."""
 
     version: Literal[1] = 1
     language: Literal["en", "he"] = "he"
     quiet: Quiet | None = None
-    rules: list[Rule] = [Rule(kinds=["opportunity", "good_price"])]
+    rules: list[Rule] = [Rule(kinds=["opportunity", "good_price", "health"])]
 
 
 def read_settings(env: Mapping[str, str]) -> Settings:
@@ -261,13 +264,37 @@ def configured(env: Mapping[str, str], client: httpx.Client) -> dict[str, Sender
 
 
 def _post(client: httpx.Client, url: str, body: dict) -> httpx.Response:
+    """Tries again when the service is busy or down. After that the message waits a whole pass."""
+    for wait in (*WAITS, None):
+        try:
+            response = client.post(url, json=body)
+        except httpx.InvalidURL as error:
+            raise AlertError(f"could not connect ({type(error).__name__})") from None
+        except httpx.HTTPError as error:
+            # Without an answer it may have arrived, and a message twice beats one that is lost.
+            problem = f"could not connect ({type(error).__name__})"
+        else:
+            if response.status_code < 400:
+                return response
+            problem = f"the service answered {response.status_code}"
+            if response.status_code == 429:
+                wait = wait and _asked_to_wait(response, wait)
+            elif response.status_code < 500:
+                break
+        if wait is None:
+            break
+        clock.sleep(wait)
+    raise AlertError(problem)
+
+
+def _asked_to_wait(response: httpx.Response, usual: float) -> float | None:
+    """Telegram and Discord say how many seconds to wait. A long wait is left to the next pass."""
     try:
-        response = client.post(url, json=body)
-    except (httpx.HTTPError, httpx.InvalidURL) as error:
-        raise AlertError(f"could not connect ({type(error).__name__})") from None
-    if response.status_code >= 400:
-        raise AlertError(f"the service answered {response.status_code}")
-    return response
+        said = response.json()
+        seconds = float(said.get("retry_after") or said["parameters"]["retry_after"])
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return usual
+    return max(seconds, usual) if seconds <= LONGEST_WAIT else None
 
 
 def _telegram(client: httpx.Client, env: Mapping[str, str], message: Message) -> None:
@@ -398,7 +425,7 @@ def deliver(
     try:
         send(compose(wanted, settings.language, quotes))
     except AlertError as error:
-        return Outcome(pending=[i.id for i in items], error=str(error))
+        return Outcome(pending=[i.id for i in items if i in wanted or i in held], error=str(error))
     return Outcome(pending=[i.id for i in held], sent=len(wanted))
 
 

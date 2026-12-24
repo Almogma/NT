@@ -5,11 +5,10 @@
   "workers_dev": true,
   "preview_urls": false,
   "vars": {
-    // Where the monitoring publishes, and where Telegram finds the bot.
-    "DATA": "https://raw.githubusercontent.com/Almogma/NT/live-data",
-    "ADDRESS": "https://tcg-ma-bot.almogma10.workers.dev/telegram"
+    // Where the monitoring publishes.
+    "DATA": "https://raw.githubusercontent.com/Almogma/NT/live-data"
   },
   "triggers": { "crons": ["*/2 * * * *"] },
   "d1_databases": [{ "binding": "DB", "database_name": "tcg-ma-bot", "database_id": "75aa312b-9ac9-4103-8f20-9220f198568e" }]
-  // Secrets, set by hand and never here: TELEGRAM_BOT_TOKEN, and GITHUB_TOKEN if wanted.
+  // Secrets, set by hand and never here: ADDRESS (the Worker's own address, ending in /telegram), TELEGRAM_BOT_TOKEN, and GITHUB_TOKEN if wanted.
 }

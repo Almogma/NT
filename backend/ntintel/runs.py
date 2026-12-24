@@ -162,11 +162,11 @@ def store(directory: Path, runs: Runs) -> None:
     write(directory / "runs.json", runs)
 
 
-def write(path: Path, record: BaseModel) -> None:
+def write(path: Path, record: BaseModel, indent: int | None = 1) -> None:
     """Whole or not at all: a run that is stopped must not leave half a file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(f"{path.name}.new")
-    temporary.write_text(record.model_dump_json(indent=1) + "\n", encoding="utf-8")
+    temporary.write_text(record.model_dump_json(indent=indent) + "\n", encoding="utf-8")
     temporary.replace(path)
 
 

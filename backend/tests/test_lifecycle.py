@@ -201,13 +201,14 @@ def test_what_matters_now_is_read_more_often(days, data):
     watch = next(w for w in data.watch if w.offer and w.offer.supplier == "nosolomerch")
     run = Pass(data, days.live, days.state, None, NOW, lambda: RATES)
     usual = run.minutes(watch)
+    assert usual == run.intervals.standard or usual == run.intervals.preorder
     ratings = credibility_ratings(data, NOW)
     review = Review(run, days.files, make_settings(), ratings)
     ranked = days.files.opportunities
     item = history.opportunities(ranked)[OFFER]
     item.deadline = NOW.date() + timedelta(days=1)
     review._set_pace(ranked)
-    assert 60 <= run.minutes(watch) < usual
+    assert run.minutes(watch) == run.intervals.high < usual
     item.deadline, item.tier = None, "standard"
     run._history(watch).points[-1].at = NOW - timedelta(days=30)
     review._set_pace(ranked)

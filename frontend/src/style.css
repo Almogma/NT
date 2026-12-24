@@ -249,9 +249,9 @@ section.open-block { background: none; border: 0; box-shadow: none; padding: 0; 
 .switch button { min-height: 36px; padding: 4px 12px; border: 0; border-radius: 10px; background: none; color: var(--ink-2); font-size: 0.92rem; }
 .switch [aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px #0003; }
 .segments { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 3px; border-radius: 13px; background: var(--raised); width: fit-content; max-width: 100%; }
-.segments a { padding: 6px 12px; border-radius: 10px; color: var(--ink-2); font-size: 0.9rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.segments a:hover { color: var(--ink); }
-.segments [aria-current] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px #0003; }
+.segments :is(a, button) { padding: 6px 12px; border-radius: 10px; color: var(--ink-2); font-size: 0.9rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.segments :is(a, button):hover { color: var(--ink); }
+.segments :is([aria-current], [aria-pressed="true"]) { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px #0003; }
 .filters label { min-width: 120px; }
 .filters label:not(.toggle) { flex: 1 1 140px; max-width: 220px; }
 .filters .grow { flex: 1 1 240px; max-width: none; }
@@ -1531,3 +1531,27 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .result-bar [aria-current].button, .order-bar [aria-current].button { background: var(--good-soft); border-color: var(--good); color: var(--good); }
 .numbers { margin-block: 26px 14px; }
 @media (max-width: 680px) { .quick { display: grid; grid-template-columns: 1fr 1fr; } .quick a { padding: 6px 12px; font-size: 0.95rem; line-height: 1.25; } .explorer .find-bar { flex-wrap: nowrap; } .explorer .find-bar .grow { flex: 1 1 0; } }
+
+/* The bot's messages, as Telegram shows them. */
+.tg { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.tg-side { position: sticky; top: 84px; display: grid; gap: 10px; min-width: 0; }
+.tg-kind { display: grid; gap: 4px; }
+.tg-screen { padding: 14px; border-radius: 18px; background: #0e1621; color: #f5f5f5; }
+.tg-bubble { overflow: hidden; border-radius: 14px; background: #182533; }
+.tg-bubble img { display: block; width: 100%; height: auto; }
+.tg-text { padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.97rem; line-height: 1.5; }
+.tg-form, .tg-form > *, .tg-form details { min-width: 0; }
+.tg-modes { flex-wrap: wrap; }
+.tg-text blockquote { color: inherit; font-size: inherit; margin: 4px 0; padding: 6px 12px; border-inline-start: 3px solid #6ab3f3; border-radius: 6px; background: #1f3042; white-space: pre-wrap; }
+.tg-buttons { display: grid; gap: 5px; margin-top: 6px; }
+.tg-buttons > div { display: flex; gap: 5px; }
+.tg-buttons span { flex: 1 1 0; min-width: 0; padding: 8px 6px; border-radius: 8px; background: #2b3b4c; text-align: center; font-size: 0.87rem; overflow-wrap: anywhere; }
+.tg-buttons .tg-success { background: #1f6b3f; }
+.tg-buttons .tg-primary { background: #2a5f8f; }
+.tg-buttons .tg-danger { background: #8a2f2f; }
+.tg-modes button { border: 0; background: none; min-height: 38px; }
+.tg-form details > summary { padding-block: 10px; }
+@media (max-width: 900px) {
+  .tg { grid-template-columns: minmax(0, 1fr); }
+  .tg-side { position: static; }
+}

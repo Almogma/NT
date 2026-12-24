@@ -25,8 +25,9 @@ import httpx
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel import alerts, daily, shipping, social
+from ntintel import health as system
 from ntintel import runs as run_log
-from ntintel.agent import read_settings
+from ntintel.agent import Intervals, read_settings
 from ntintel.connectors import (
     OPEN,
     Listing,
@@ -76,14 +77,11 @@ HISTORY_POINTS = 500
 KNOWN_LINES = 3000
 PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
-# Minutes between two readings of one page.
-FASTEST = {"official_site": 30, "retailer": 60, "news_site": 60}
 # Of all shops together, in one pass. The games are read one after another from one address.
-SHOP_PAGES = 20 if GAME.id == "naruto" else 10
+SHOP_PAGES = 28 if GAME.id == "naruto" else 10
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
 SHOPIFY = re.compile(r"/(products|collections|policies|pages)/|/meta\.json$")  # its addresses
 CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
-HOT_EVERY = 30  # minutes, for the one page of a hot offer
 READ_WHOLE = timedelta(hours=24)
 PROBLEM_AFTER = 5  # failures in a row
 DEADLINE_DAYS = (14, 3, 1, 0)
@@ -168,6 +166,7 @@ class Live(Model):
     feed: list[Item] = []  # newest first
     channels: list[Channel] = []
     problems: list[Problem] = []
+    health: system.Health | None = None
     msrp: list[OfficialReading] = []
     shipping: list[Laid] = []  # newer than data/suppliers.json
 
@@ -222,6 +221,7 @@ class State(Model):
     good: dict[str, GoodPrice] = {}  # by opportunity still open: the price that was told
     etags: dict[str, str] = {}  # by address, so that an unchanged page is not sent again
     rates: dict[str, float] = {}  # the last ones received, for when the service is down
+    deliveries: list[system.Delivery] = []
     discord_after: str | None = None  # the last message read in the owner's own channel
     research_missed: date | None = None  # the last day its absence was reported
 
@@ -262,7 +262,9 @@ class Pass:
         rates: Callable[[], alerts.Rates] = dict,
         shop_pages: int | None = None,
         patience: int = SLOW_DOWN_AFTER,
+        intervals: Intervals | None = None,
     ) -> None:
+        self.intervals = intervals or Intervals()
         self.data = data
         self.shop_pages = shop_pages  # how many a pass may read; the others wait for the next
         self.patience = patience  # refusals by Shopify before its other shops are left alone
@@ -332,7 +334,13 @@ class Pass:
         shops = [w for w in due if w.kind == "retailer"]
         first = datetime.min.replace(tzinfo=UTC)
         refused = {w.id for w in shops if self.state.sources[w.id].last_status == 429}
-        shops.sort(key=lambda w: (w.id in refused, self.state.sources[w.id].next_run_at or first))
+        shops.sort(
+            key=lambda w: (
+                w.id in refused,
+                self._pace(w) >= 1,  # What is urgent now never waits for its turn.
+                self.state.sources[w.id].next_run_at or first,
+            )
+        )
         left_out = set() if self.shop_pages is None else {w.id for w in shops[self.shop_pages :]}
         due = [w for w in due if w.id not in left_out]
         again = [w for w in shops if w.id in refused and w.id not in left_out]
@@ -401,11 +409,27 @@ class Pass:
         source.next_run_at = self.now + max(wait, timedelta(seconds=min(retry_after, 7 * 86_400)))
 
     def minutes(self, watch: Watch) -> int:
-        """How often a page is read: its own pace, but never faster than is polite."""
-        least = FASTEST[watch.kind]
-        if self._pace(watch) == 0:  # a hot offer
-            return min(HOT_EVERY, watch.every_minutes)
-        return max(min(least, watch.every_minutes), int(watch.every_minutes * self._pace(watch)))
+        """How often a page should be read, by how much depends on it now. See `Intervals`."""
+        usual, pace, want = watch.every_minutes, self._pace(watch), self.intervals
+        if watch.kind not in ("official_site", "retailer"):
+            return usual
+        if pace < 1:
+            return min(usual, want.critical if pace == 0 else want.high)
+        if pace > 1:
+            return int(usual * pace)
+        if watch.kind == "official_site":
+            return min(usual, want.official)
+        if not watch.offer or _shares_a_limit(watch):
+            return usual  # Shopify counts all requests from GitHub together, so more get refused.
+        return min(usual, want.preorder if self._is_open(watch) else want.standard)
+
+    def _is_open(self, watch: Watch) -> bool:
+        ref = watch.offer
+        return any(
+            (o.supplier, o.product, o.unit) == (ref.supplier, ref.product, ref.unit)
+            and o.state in OPEN
+            for o in self.live.offers
+        )
 
     def _pace(self, watch: Watch) -> float:
         return self.state.pace.get(watch.id, 1)
@@ -1211,9 +1235,17 @@ def _fingerprint(line: str) -> str:
 
 
 def notify(
-    run: Pass, env: dict[str, str], client: httpx.Client, *, test: bool, problems: list[str]
+    run: Pass,
+    env: dict[str, str],
+    client: httpx.Client,
+    *,
+    test: bool,
+    problems: list[str],
+    worker_sends: bool = False,
 ) -> None:
-    """Send to each channel that has its secrets, and record honestly what happened."""
+    """Send to each channel that has its secrets, and record honestly what happened.
+
+    With `worker_sends` the bot's own Worker sends to Telegram, from outbox.json."""
     senders = alerts.configured(env, client)
     earlier = {c.channel: c for c in run.live.channels}
     channels = {
@@ -1241,6 +1273,9 @@ def notify(
 
     rates = run.rates
     by_id = {item.id: item for item in run.live.feed}
+    if worker_sends and senders.pop("telegram", None):
+        channels["telegram"].last_error = None
+        run.state.pending.pop("telegram", None)
     for name, send in senders.items():
         channel = channels[name]
         if test:
@@ -1257,14 +1292,45 @@ def notify(
         items = [
             by_id[i] for i in waiting if i in by_id and run.now - by_id[i].found_at < PENDING_FOR
         ]
+        lost = sum(i not in {item.id for item in items} for i in waiting)
+        if lost:
+            _note(run, name, "dead", lost)
         outcome = alerts.deliver(name, send, items, settings, run.quotes, rates, run.now)
         run.state.pending[name] = outcome.pending
+        if outcome.error or outcome.sent:
+            _note(run, name, "failed" if outcome.error else "sent", outcome.sent or 1)
         if outcome.error:
             channel.last_error = outcome.error
             problems.append(f"{name}: {outcome.error}")
         elif outcome.sent:
             channel.last_error, channel.last_sent_at = None, run.now
             log.info("%s: sent", name)
+
+
+def _note(run: Pass, channel: str, result: str, items: int) -> None:
+    kept = [d for d in run.state.deliveries if run.now - d.at < system.KEEP_DELIVERIES]
+    kept.append(system.Delivery(channel=channel, at=run.now, result=result, items=items))  # type: ignore[arg-type]
+    run.state.deliveries = kept
+
+
+def measure_delivery(run: Pass, files: daily.Files) -> None:
+    """What is known only after sending."""
+    record = run.live.health
+    if record is None:
+        return
+    found = {i.id: i.found_at for i in run.live.feed}
+    failing = {c.channel for c in run.live.channels if c.last_error}
+    queues = run.state.pending.items()
+    pending = [(name, found[i]) for name, ids in queues for i in ids if i in found]
+    record.queue = system.Queue(
+        waiting=sum(name not in failing for name, _ in pending),
+        retrying=sum(name in failing for name, _ in pending),
+        dead=sum(d.items for d in run.state.deliveries if d.result == "dead"),
+        oldest_at=min((at for _, at in pending), default=None),
+    )
+    errors = {c.channel: c.last_error for c in run.live.channels if c.configured}
+    record.delivery = system.deliveries(run.state.deliveries, errors, run.now)
+    record.usage = system.usage(files.runs, run.now)
 
 
 # A failed one keeps a shop's offers out of Hot. A young address or a chance likeness does not.
@@ -1377,6 +1443,7 @@ def main() -> int:
             _rates_once(client),
             shop_pages=SHOP_PAGES,
             patience=1 if resting else SLOW_DOWN_AFTER,
+            intervals=settings.intervals,
         )
         _read_discord(run, client, env, problems)
         run.run()
@@ -1396,7 +1463,10 @@ def main() -> int:
         files.runs.add(record.model_copy(update=me))
         files.runs.describe(settings, datetime.now(UTC))
         test = os.environ.get("TEST_NOTIFICATION") == "true"
-        notify(run, alerts.environment(), client, test=test, problems=problems)
+        worker = settings.alerts.telegram == "worker"
+        env = alerts.environment()
+        notify(run, env, client, test=test, problems=problems, worker_sends=worker)
+        measure_delivery(run, files)
     store(directory, run.live, run.state)
     if not checks_stores:
         files.sites = None  # it stays in the one place where the site reads it

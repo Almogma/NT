@@ -30,3 +30,11 @@ def db(engine: Engine) -> Iterator[Connection]:
     with engine.connect() as connection:
         yield connection
         connection.rollback()
+
+
+@pytest.fixture(autouse=True)
+def no_waiting(monkeypatch):
+    """A message that could not be sent is tried again a few seconds later."""
+    waited: list[float] = []
+    monkeypatch.setattr("ntintel.alerts.clock.sleep", waited.append)
+    return waited

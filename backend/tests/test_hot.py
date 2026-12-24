@@ -10,7 +10,7 @@ from ntintel import alerts, opportunities
 from ntintel.agent import Thresholds
 from ntintel.alerts import Settings, fits
 from ntintel.cloud import credibility_ratings
-from ntintel.dataset import AllocationTerms, Checkout, Money, ReviewTheme, read_dataset
+from ntintel.dataset import AllocationTerms, Checkout, Money, ReviewTheme, Term, read_dataset
 from ntintel.opportunities import Opportunities, Ranking, Rating
 from ntintel.sites import Sites
 
@@ -43,6 +43,12 @@ def official(data, amount: float | None, **update):
     return data.model_copy(update={"msrp": [*others, box], **update})
 
 
+def with_terms(data):
+    supplier = next(s for s in data.suppliers if s.id == "nosolomerch")
+    refund = Term(**supplier.claims[0].model_dump(), topic="refund")
+    return shop(data, terms=[refund])
+
+
 def reviewed(data, rating: float = 4.8, count: int = 300):
     record = next(c for c in data.credibility if c.supplier == "nosolomerch")
     page = record.reviews[0].model_copy(
@@ -61,7 +67,7 @@ def data():
         quantity=24,
         checked_at=NOW - timedelta(hours=2),
     )
-    return ship(reviewed(official(data, MSRP)), "confirmed", accepts_paypal=True)
+    return with_terms(ship(reviewed(official(data, MSRP)), "confirmed", accepts_paypal=True))
 
 
 def rank(data, now=NOW, limits: dict | None = None, **about):
@@ -117,6 +123,27 @@ def test_one_missing_check_is_enough_and_is_named(data, gate):
     assert item.tier == ("needs_verification" if tier == "check" else tier)
     # The offer is excellent otherwise, so only the check can have stopped it.
     assert item.tier not in opportunities.HOT
+
+
+@pytest.mark.parametrize("gate", ["terms_unread", "small_unit"])
+def test_some_checks_bar_only_the_highest_class(data, gate):
+    if gate == "terms_unread":
+        item, ranked = rank(shop(data, terms=[]))
+    else:
+        ref = OFFER
+        single = edit(
+            data,
+            "offers",
+            lambda o: OFFER == f"offer:{o.supplier}/{o.product}/{o.unit}",
+            unit="premium",
+        )
+        settings = make_settings()
+        ranked = Ranking(single, settings, NOW, rates=RATES, ratings=SURE).rank()
+        item = next(o for o in ranked.items if o.id == ref.replace("booster_box", "premium"))
+        assert gate in item.gates and item.tier != "super_hot"
+        return
+    assert (item.tier, item.gates) == ("hot", [gate])
+    assert gate not in {b.gate for b in ranked.blockers}
 
 
 def test_a_low_price_does_not_make_up_for_an_unknown_seller(data):

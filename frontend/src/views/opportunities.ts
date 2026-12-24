@@ -82,6 +82,13 @@ const tabAsked = (params: URLSearchParams): Tab => {
 export const matchOpportunities = (params: URLSearchParams): string[] | null =>
   research.opportunities && wantedBy(params, research.opportunities.items).filter((i) => inTab(i, tabAsked(params))).map((i) => i.id);
 
+/** A link in an old message still leads to the shop and the product it was about. */
+function gone(id: string): Html {
+  const [supplier, product] = id.replace(/^[a-z_]+:/, "").split("/");
+  const [s, p] = [supplierById.get(supplier ?? ""), productById.get(product ?? "")];
+  return html`<div class="notice"><p>${t("opp.gone")}</p>${(s || p) && html`<p>${t("opp.gone.about")}: ${s && html`<a href="#/suppliers?id=${s.id}">${s.name}</a>`}${s && p && ", "}${p && html`<a href="#/hunter?product=${p.id}&state=all">${p.code ?? p.name}, ${languageName(p.language)}</a>`}</p>`}</div>`;
+}
+
 export const opportunitiesView: View = {
   render(params) {
     const file = research.opportunities;
@@ -132,7 +139,7 @@ export const opportunitiesView: View = {
       </form>
       ${resultBar("opportunities", shown.length, file.items.length)}
       ${tab === "check" && html`<p class="notice">${t("opp.check.lead")}</p>`}
-      ${id && html`<p class="notice">${t("opp.gone")}</p>`}
+      ${id && gone(id)}
       ${!shown.length
         ? empty(t(tab === "verified" && unverified ? "opp.none.verified" : "opp.none"), tab === "verified" && unverified ? { text: `${t("opp.tab.check")} (${unverified})`, hash: link("opportunities", params, { view: "check", tier: "" }) } : { text: t("do.clear.filters"), hash: "#/opportunities" })
         : groups.length ? groups.filter(([, items]) => items.length > 0).map(([name, items]) => html`<h2 class="group-title">${t(name)} <span class="tab-count">${formatNumber(items.length)}</span></h2>${draw(items)}`) : draw(shown)}
