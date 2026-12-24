@@ -164,3 +164,20 @@ def test_hours_fall_on_the_days_of_their_event(data, changes, problem):
     assert find_problems(altered(data, "events", index, **changes)) == [
         f"event jp-general-1: {problem}"
     ]
+
+
+def test_a_forwarder_fee_needs_an_amount_unless_it_only_gives_free_days():
+    data = read_dataset()
+    forwarder = next(f for f in data.forwarders if f.id == "shipmycards")
+    fee = forwarder.tariff[0].model_copy(update={"amount": None})
+    broken = forwarder.model_copy(update={"tariff": [fee]})
+    problems = find_problems(data.model_copy(update={"forwarders": [broken]}))
+    assert "forwarder shipmycards: incoming fee is incomplete" in problems
+
+
+def test_an_import_rule_needs_the_value_its_topic_is_about():
+    data = read_dataset()
+    vat = next(r for r in data.import_rules if r.topic == "vat")
+    broken = vat.model_copy(update={"percent": None})
+    problems = find_problems(data.model_copy(update={"import_rules": [broken]}))
+    assert "import rule vat: has no value" in problems

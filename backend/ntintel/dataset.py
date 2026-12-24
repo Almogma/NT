@@ -295,6 +295,36 @@ class Supplier(Model):
     verified_at: AwareDatetime | None = None
 
 
+class ForwarderFee(Claim):
+    """A published charge of a forwarder, in a form that can be calculated with."""
+
+    kind_of_fee: Literal[
+        "incoming", "outgoing", "consolidation", "membership", "insurance", "storage"
+    ]
+    basis: Literal[
+        "parcel", "shipment", "booster_box", "booster_case", "month", "per_100_usd", "days"
+    ]
+    amount: Money | None  # None only for storage, where what counts is how long it is free
+    plan: str | None = None  # None when every plan pays it
+    warehouse: str | None = None  # None when every warehouse charges it
+    free_days: int | None = Field(default=None, gt=0)
+    up_to: float | None = Field(default=None, gt=0)  # the most that insurance covers, in dollars
+    unclear: bool = False  # the page does not say plainly that the fee applies, or that it is fixed
+
+
+class ImportRule(Claim):
+    """An Israeli import threshold, tax or clearance fee."""
+
+    id: Slug
+    topic: Literal["vat_exempt", "duty_exempt", "vat", "resale", "commercial", "clearance"]
+    percent: float | None = Field(ge=0)
+    fee: Money | None
+    over_usd: float | None = Field(ge=0)
+    up_to_usd: float | None = Field(gt=0)
+    measured_on: Literal["goods", "cif"]  # cif adds shipping and insurance
+    carrier: str | None
+
+
 class Forwarder(Model):
     """A service that receives parcels abroad and sends them on."""
 
@@ -305,6 +335,7 @@ class Forwarder(Model):
     ships_to_israel: bool | None
     evidence: list[Claim] = Field(min_length=1)
     fees: list[Claim] = []
+    tariff: list[ForwarderFee] = []
     restrictions: list[Claim] = []
     verified_at: AwareDatetime
 
@@ -793,6 +824,7 @@ class Dataset(Model):
     checks: list[Check] = []
     accounts: list[AccountAccess] = []
     checkouts: list[Checkout] = []
+    import_rules: list[ImportRule] = []
 
 
 def read_dataset(directory: Path = DATA_DIR) -> Dataset:
@@ -821,6 +853,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
         "research_backlog",
         "channels",
         "posts",
+        "import_rules",
     ):
         ids = [record.id for record in getattr(data, name)]
         problems += [
@@ -868,6 +901,19 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
         for f in data.forwarders
         if f.ships_to_israel is not None and not any(_names_israel(c) for c in f.evidence)
     ]
+
+    for f in data.forwarders:
+        for fee in f.tariff:
+            if (fee.amount is None) != (fee.basis == "days") or (fee.basis == "days") != bool(
+                fee.free_days
+            ):
+                problems.append(f"forwarder {f.id}: {fee.kind_of_fee} fee is incomplete")
+    needed = {"vat": "percent", "vat_exempt": "up_to_usd", "duty_exempt": "up_to_usd"}
+    for rule in data.import_rules:
+        if rule.topic != "resale" and getattr(rule, needed.get(rule.topic, "over_usd")) is None:
+            problems.append(f"import rule {rule.id}: has no value")
+        if rule.topic == "clearance" and not (rule.fee and rule.carrier):
+            problems.append(f"import rule {rule.id}: has no fee or no carrier")
 
     for offer in data.offers:
         label = f"offer {offer.supplier}/{offer.product}/{offer.unit}"
@@ -1314,7 +1360,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
             *s.terms,
         ]
     for f in data.forwarders:
-        found += [*f.evidence, *f.fees, *f.restrictions]
+        found += [*f.evidence, *f.fees, *f.tariff, *f.restrictions]
     for c in data.credibility:
         found += [*c.findings, *c.risks]
     found += [answer.source for row in data.allocations for answer in row.answers]
@@ -1322,6 +1368,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
         found += _account_claims(a)
     found += [f.source for c in data.checkouts for f in c.facts]
     found += [e.source for e in data.events]
+    found += data.import_rules
     return found
 
 
