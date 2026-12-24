@@ -52,7 +52,7 @@ export interface Opening {
 export interface MarketFile {
   version: 1;
   generated_at: string;
-  since: string;
+  since: string | null; // the first price the monitoring read, if it read one
   all: MarketPart;
   units: Partial<Record<string, MarketPart>>;
   groups: MarketGroup[];

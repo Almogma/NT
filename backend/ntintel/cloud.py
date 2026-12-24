@@ -79,6 +79,7 @@ FASTEST = {"official_site": 30, "retailer": 60}  # minutes between two readings 
 # Of all shops together, in one pass. The games are read one after another from one address.
 SHOP_PAGES = 20 if GAME.id == "naruto" else 10
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
+SHOPIFY = re.compile(r"/(products|collections|policies|pages)/|/meta\.json$")  # its addresses
 CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
 HOT_EVERY = 30  # minutes, for the one page of a hot offer
 READ_WHOLE = timedelta(hours=24)
@@ -251,9 +252,11 @@ class Pass:
         now: datetime,
         rates: Callable[[], alerts.Rates] = dict,
         shop_pages: int | None = None,
+        patience: int = SLOW_DOWN_AFTER,
     ) -> None:
         self.data = data
         self.shop_pages = shop_pages  # how many a pass may read; the others wait for the next
+        self.patience = patience  # refusals by Shopify before its other shops are left alone
         self.state = state
         self.fetcher = fetcher
         self.rates = rates
@@ -272,8 +275,7 @@ class Pass:
 
     def run(self) -> None:
         for watch in self._due():
-            shop = watch.kind == "retailer"
-            if not (shop and self.told_to_slow_down()):
+            if not (_shares_a_limit(watch) and self.told_to_slow_down()):
                 self._check(watch, self.state.sources[watch.id])
         self._lay_shipping()
         ids = {w.id for w in self.watched}
@@ -284,7 +286,10 @@ class Pass:
         self._measure()
 
     def _due(self) -> list[Watch]:
-        """What this pass reads. Of the shops' pages, those that waited longest."""
+        """What this pass reads. Of the shops' pages, those that waited longest.
+
+        A page that was refused last time comes after the others, so it can't cost them their turn.
+        """
         due = []
         for watch in self.watched:
             source = self.state.sources.setdefault(watch.id, SourceState())
@@ -292,16 +297,22 @@ class Pass:
                 due.append(watch)
         shops = [w for w in due if w.kind == "retailer"]
         first = datetime.min.replace(tzinfo=UTC)
-        shops.sort(key=lambda w: self.state.sources[w.id].next_run_at or first)
+        refused = {w.id for w in shops if self.state.sources[w.id].last_status == 429}
+        shops.sort(key=lambda w: (w.id in refused, self.state.sources[w.id].next_run_at or first))
         left_out = set() if self.shop_pages is None else {w.id for w in shops[self.shop_pages :]}
-        return _alternate([w for w in due if w.id not in left_out])
+        due = [w for w in due if w.id not in left_out]
+        again = [w for w in shops if w.id in refused and w.id not in left_out]
+        return _alternate([w for w in due if w.id not in refused]) + again
 
     def told_to_slow_down(self) -> bool:
-        """Several shops answered "too many requests": the rest are left for the next pass."""
+        """Shopify, which runs most of the shops, answered "too many requests" several times.
+
+        The rest of its shops are left for the next pass. A shop with a server of its own is not.
+        """
         busy = sum(
-            self.state.sources[w.id].last_status == 429 for w in self.read if w.kind == "retailer"
+            self.state.sources[w.id].last_status == 429 for w in self.read if _shares_a_limit(w)
         )
-        return busy >= SLOW_DOWN_AFTER
+        return busy >= self.patience
 
     def _check(self, watch: Watch, source: SourceState) -> None:
         retry_after = 0
@@ -1027,6 +1038,11 @@ class Pass:
         return problems
 
 
+def _shares_a_limit(watch: Watch) -> bool:
+    """Is it a page of a Shopify shop? Those share servers, so one refusal speaks for them all."""
+    return watch.kind == "retailer" and bool(SHOPIFY.search(watch.url.path or ""))
+
+
 def _alternate(watched: list[Watch]) -> list[Watch]:
     """Take sites in turn, so the pause between two requests to one is spent on the others."""
     turns: dict[str, int] = {}
@@ -1234,10 +1250,10 @@ def main() -> int:
     hosts = {w.url.host for w in data.watch if w.allowed and w.publish and w.url.host}
     problems: list[str] = []
     # The games are read one after another from one address. When the shops told one of them to slow
-    # down, it leaves this file, and the next reads no shop page.
+    # down, it leaves this file, and the next stops at the first refusal.
     busy = Path(env["SHOPS_BUSY"]) if env.get("SHOPS_BUSY") else None
     if resting := bool(busy and busy.exists()):
-        log.info("the shops asked for fewer requests: none of their pages is read")
+        log.info("the shops asked for fewer requests: one more refusal is enough to stop")
     with httpx.Client(timeout=20, follow_redirects=False) as client:
         run = Pass(
             data,
@@ -1246,7 +1262,8 @@ def main() -> int:
             Fetcher(client, hosts, etags=state.etags, gap=ANY_GAP),
             datetime.now(UTC),
             _rates_once(client),
-            shop_pages=0 if resting else SHOP_PAGES,
+            shop_pages=SHOP_PAGES,
+            patience=1 if resting else SLOW_DOWN_AFTER,
         )
         run.run()
         if busy and run.told_to_slow_down():

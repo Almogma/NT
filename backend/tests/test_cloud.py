@@ -125,18 +125,28 @@ def test_shops_are_read_a_few_at_a_time_and_left_alone_when_busy(site):
         usual = 2 * timedelta(minutes=first.minutes(watch))
         assert source.next_run_at - START == (timedelta(hours=2) if watch.supplier else usual)
 
-    # The next pass takes others, and stops asking after three such answers.
+    # The next pass takes others, and stops asking Shopify's shops after three such answers.
     Busy.asked.clear()
     second = Pass(site.data, first.live, first.state, Busy(), START + timedelta(minutes=30))
     second.run()
-    assert sum(url in shops for url in Busy.asked) == 3
+    shopify = {url for url in shops if "/products/" in url or "/policies/" in url}
+    shopify |= {url for url in shops if "/pages/" in url or url.endswith("/meta.json")}
+    assert sum(url in shopify for url in Busy.asked) == 3
+    assert any(url in shops - shopify for url in Busy.asked)
     assert not {w.id for w in read} & {w.id for w in second.read if w.kind == "retailer"}
     assert second.told_to_slow_down()
 
-    # Then the next game reads none.
+    # Then the next game stops at the first refusal.
     Busy.asked.clear()
-    Pass(site.data, None, State(), Busy(), START, shop_pages=0).run()
-    assert Busy.asked and not any(url in shops for url in Busy.asked)
+    Pass(site.data, None, State(), Busy(), START, patience=1).run()
+    assert sum(url in shopify for url in Busy.asked) == 1
+
+    # A refused page never takes the turn of one that was not, however long it waited.
+    Busy.asked.clear()
+    late = Pass(site.data, first.live, first.state, Busy(), START + timedelta(days=1))
+    order = [w.id for w in late._due() if w.kind == "retailer"]
+    refused = {i for i in order if late.state.sources[i].last_status == 429}
+    assert refused and set(order[-len(refused) :]) == refused
 
 
 def test_official_news_is_announced_but_its_text_is_never_published(site):
