@@ -243,14 +243,14 @@ const actions: Record<string, (value: string, button: HTMLElement) => unknown> =
     notice(w("saved"));
   }),
   restore: (v, b) => sure(b, w("d.restore.sure")) && guard(async () => notice(w("d.restored", { n: await app.vault!.restore(await app.vault!.readBackup(v)) }))),
-  excel: () => send(`nt-private-${today()}.xlsx`, workbook()), csv: () => send(`nt-orders-${today()}.csv`, toCsv(orderRows())),
+  excel: () => send(`tcg-ma-private-${today()}.xlsx`, workbook()), csv: () => send(`tcg-ma-orders-${today()}.csv`, toCsv(orderRows())),
   json: () => guard(async () => {
     const password = $<HTMLInputElement>("k-lock").value;
     const text = JSON.stringify(await app.vault!.everything(), null, password ? 0 : 2);
-    await send(`nt-private-${today()}.json`, password ? await lock(text, password) : text);
+    await send(`tcg-ma-private-${today()}.json`, password ? await lock(text, password) : text);
   }),
   ...shopActions(() => draw()),
-  sitefile: () => send(`nt-backup-${today()}.json`, siteFile(forTheSite(), orders())),
+  sitefile: () => send(`tcg-ma-backup-${today()}.json`, siteFile(forTheSite(), orders())),
   wipe: () => ($<HTMLInputElement>("k-wipe").value.trim() !== w("d.wipe.key") ? notice(w("d.wipe.word")) : guard(async () => (await app.vault!.wipe(), notice(w("d.wiped"))))),
 };
 for (const area of [root, $("desk-nav")])
