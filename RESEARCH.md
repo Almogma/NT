@@ -44,13 +44,14 @@ In Asia, Bandai [sells the Japanese edition](https://www.naruto-cardgame.com/asi
 
 - **Personal import** is [exempt from VAT up to $75](https://www.vtaxlaw.co.il/en/insights/tax-regulation-news/personal-import-vat-exemption); above that, 18% VAT applies.
 - **Goods for resale** are a commercial import at any value, so the exemption does not apply.
-- **Duty** on trading cards: not verified. Ask a customs broker.
+- **Duty:** a personal order of up to $500 is [exempt](https://www.vtaxlaw.co.il/en/insights/tax-regulation-news/personal-import-vat-exemption). Above that, the rate for trading cards is not verified. Ask a customs broker. Above $1,000 [commercial rules apply](https://www.im-ex-port.co.il/%D7%9E%D7%9B%D7%A1-%D7%95%D7%9E%D7%A2%D7%9E-%D7%A2%D7%9C-%D7%99%D7%91%D7%95%D7%90-%D7%90%D7%99%D7%A9%D7%99/).
+- **Clearance:** [DHL's fees](https://mydhl.express.dhl/content/dam/downloads/il/en/rate-guide/service_and_rate_guide_for_personal_goods_shippers_il_en.pdf.coredownload.pdf) are in `data/import_rules.json`. The current fees of FedEx and Israel Post could not be read.
 
 ## Reaching Israel
 
 - **Carriers from Japan** stopped serving Israel in March 2026 and have since resumed: [DHL and FedEx in April, Japan Post in September](https://www.cdjapan.co.jp/info/20200401). Japan Post parcels were still expected to [take 1.5 to 2 months](https://help.japanrabbit.com/en/articles/11091329) in December, so DHL or FedEx is the safer choice.
 - **Shops** can lag behind the carriers. HobbyLink Japan's suspension notice from March gives no date for resuming.
-- **Forwarders** with an address abroad that name Israel are in `data/forwarders.json`. ShipMyCards accepts sealed boxes and cases but does not say whether it serves Israel.
+- **Forwarders** with an address abroad that name Israel are in `data/forwarders.json`. ShipMyCards accepts sealed boxes and cases but does not say whether it serves Israel. The fees each one publishes are under `tariff`; postage to Israel, and the weight of a Naruto box, are not published.
 - **How a shop is confirmed:** Israel appears in its policy or in its checkout country list. "Worldwide" alone does not count. No shop has been asked directly.
 - **Hong Kong shops** take pre-orders for the Japanese edition at about HK$400 to HK$500 a box (23 December 2026). Up Next has Israel in its checkout list and a flat international rate, but is sold out. ACardTCG charges overseas orders without naming countries. Shumiya and Dream Trading Card do not reach Israel, and PochaCards takes only a local payment method.
 

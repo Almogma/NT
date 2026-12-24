@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Published fees of parcel forwarders and Israeli import charges, each with its source, and a calculation that compares direct shipping, a warehouse and one combined shipment. What is not published stays missing
 - Store accounts: where an account is needed, what it opens, who may register and what the terms say about automated reading. The owner's own accounts are kept on a private page outside this repository ([how](ACCOUNTS.md))
 - 50 more stores, with evidence for shipping to Israel, payment and wholesale terms; parcel forwarders; and a list of stores still to check
 - Shops found through what buyers of other card shops looked at and who exhibits beside them, among them two unrelated shops both called Mythic Vault
