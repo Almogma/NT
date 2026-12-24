@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Product identity: barcodes, other names, countries of sale and case sizes for each product, with sources. One reader (`identity.py`, `identity.ts`) tells the product, edition, package and kind of price from a title, and warns about descriptions that do not fit. Deposits and waiting lists are never measured against MSRP. The Japanese box and case, and every English starter deck display, now have an estimate.
 - Store accounts: where an account is needed, what it opens, who may register and what the terms say about automated reading. The owner's own accounts are kept on a private page outside this repository ([how](ACCOUNTS.md))
 - 50 more stores, with evidence for shipping to Israel, payment and wholesale terms; parcel forwarders; and a list of stores still to check
 - Shops found through what buyers of other card shops looked at and who exhibits beside them, among them two unrelated shops both called Mythic Vault

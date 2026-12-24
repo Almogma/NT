@@ -9,6 +9,7 @@ export const msrp = {
   "msrp.reason.no_price": ["This listing shows no price.", "במודעה הזאת אין מחיר."],
   "msrp.reason.unknown_product": ["The product is not in the catalogue.", "המוצר לא נמצא בקטלוג."],
   "msrp.reason.unknown_unit": ["The listing does not say what the price buys.", "המודעה לא אומרת מה מקבלים במחיר הזה."],
+  "msrp.reason.not_full_price": ["This is a deposit or an interest list, not the full price.", "זו מקדמה או הרשמה להתעניינות, לא המחיר המלא."],
   "msrp.reason.msrp_unpublished": ["Bandai has not published a price for this product.", "בנדאי לא פרסמה מחיר למוצר הזה."],
   "msrp.reason.packaging_unconfirmed": ["Bandai priced another size, and the packaging is not confirmed well enough to calculate from it.", "בנדאי תמחרה גודל אחר, והאריזה לא מאומתת מספיק כדי לחשב ממנו."],
   "msrp.reason.other_region_only": ["Bandai published a price only for another region.", "בנדאי פרסמה מחיר רק לאזור אחר."],

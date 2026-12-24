@@ -5,6 +5,7 @@ one place. Run `python -m ntintel.dataset` to check them.
 """
 
 import json
+import re
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
@@ -67,6 +68,31 @@ class Unit(Model):
     sources: list[Source] = Field(min_length=1)
 
 
+class Barcode(Model):
+    """`unit` is what the source sells under it. Shops also print a display's code on one deck."""
+
+    value: str = Field(pattern=r"^\d{12,13}$")
+    type: Literal["upc", "ean", "jan"]
+    unit: str
+    status: Verification
+    sources: list[Source] = Field(min_length=1)
+
+
+class Alias(Model):
+    """Another name the product is sold under."""
+
+    text: str = Field(min_length=3, max_length=120)
+    source: Source
+
+
+class Market(Model):
+    """Where this edition is sold. No countries: the source does not list them."""
+
+    region: Literal["global", "japan", "asia"]
+    countries: list[Country]
+    source: Source
+
+
 class Product(Model):
     id: Slug
     code: str | None
@@ -82,6 +108,9 @@ class Product(Model):
     units: list[Unit]
     note: str | None
     sources: list[Source] = Field(min_length=1)
+    barcodes: list[Barcode] = []
+    aliases: list[Alias] = []
+    sold_in: list[Market] = []
 
 
 Region = Literal["global", "japan", "asia"]
@@ -305,6 +334,8 @@ class Offer(Model):
     url: HttpUrl
     checked_at: AwareDatetime
     status: Verification
+    title: str | None = Field(None, min_length=3, max_length=200)  # as the shop prints it
+    price_kind: Literal["full", "deposit"] = "full"  # what `price` buys
 
 
 class Event(Model):
@@ -698,6 +729,13 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
                 problems.append(f"product {product.id}: {unit.kind} verified without evidence")
             if unit.status == "corroborated" and len({s.url.host for s in unit.sources}) < 2:
                 problems.append(f"product {product.id}: {unit.kind} needs two independent sources")
+        problems += _barcode_problems(product)
+    printed = [(b.value.zfill(13), p.id) for p in data.products for b in p.barcodes]
+    problems += [
+        f"barcode {value}: belongs to more than one product or unit"
+        for value in sorted({v for v, _ in printed})
+        if sum(v == value for v, _ in printed) > 1
+    ]
 
     for supplier in data.suppliers:
         if supplier.status == "verified_supplier" and not _has_primary(supplier.claims):
@@ -956,6 +994,30 @@ def _msrp_problems(data: Dataset) -> list[str]:
 COMPARED_SITES = {"en.onepiece-cardgame.com", "www.onepiece-cardgame.com", "sec.carddass.com"}
 
 
+def valid_barcode(value: str) -> bool:
+    """Whether the last digit fits the others, as in every UPC, EAN and JAN."""
+    if not re.fullmatch(r"\d{12,13}", value):
+        return False
+    digits = [int(c) for c in value.zfill(13)]
+    return sum(d * (3 if i % 2 else 1) for i, d in enumerate(digits)) % 10 == 0
+
+
+def _barcode_problems(product: Product) -> list[str]:
+    problems = []
+    units = {product.kind, *(u.kind for u in product.units)}
+    for code in product.barcodes:
+        label = f"product {product.id}: barcode {code.value}"
+        if not valid_barcode(code.value):
+            problems.append(f"{label} has a wrong check digit")
+        if code.unit not in units:
+            problems.append(f"{label} names an unknown unit")
+        if code.status == "verified" and not _has_primary(code.sources):
+            problems.append(f"{label} verified without evidence")
+        if code.status == "corroborated" and len({s.url.host for s in code.sources}) < 2:
+            problems.append(f"{label} needs two independent sources")
+    return problems
+
+
 def _estimate_problems(data: Dataset) -> list[str]:
     """An estimate rests on a launch price from Bandai's own pages, one for each product."""
     problems: list[str] = []
@@ -1044,6 +1106,9 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
             *p.sources,
             *(f.source for f in p.contents),
             *(s for u in p.units for s in u.sources),
+            *(s for b in p.barcodes for s in b.sources),
+            *(a.source for a in p.aliases),
+            *(m.source for m in p.sold_in),
         ]
     for s in data.suppliers:
         shipping = s.shipping

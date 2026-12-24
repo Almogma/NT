@@ -42,6 +42,18 @@ export interface Product {
   units: Unit[];
   note: string | null;
   sources: Source[];
+  barcodes?: Barcode[];
+  aliases?: { text: string; source: Source }[];
+  /** Where this edition is sold. No countries: the source does not list them. */
+  sold_in?: { region: "global" | "japan" | "asia"; countries: string[]; source: Source }[];
+}
+/** `unit` is what the source sells under it. Shops also print a display's code on one deck. */
+export interface Barcode {
+  value: string;
+  type: "upc" | "ean" | "jan";
+  unit: string;
+  status: Verification;
+  sources: Source[];
 }
 export interface Claim extends Source {
   text: string;
@@ -179,6 +191,10 @@ export interface Offer {
   url: string;
   checked_at: string;
   status: Verification;
+  /** As the shop prints it. */
+  title?: string | null;
+  /** What `price` buys. Left out for a full price. */
+  price_kind?: "full" | "deposit";
 }
 export interface CalendarEvent {
   id: string;

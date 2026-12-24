@@ -98,6 +98,9 @@ def official_price(
     return next((f for r in order if (f := reference(records, item, unit, r))), None)
 
 
+NOT_A_PRICE = ("deposit", "interest")
+
+
 def premium(
     data: Dataset,
     product: str,
@@ -109,12 +112,16 @@ def premium(
     *,
     tax_included: bool | None = None,
     at: datetime | None = None,
+    price_kind: str = "full",
 ) -> float | None:
     """Percent above MSRP, negative when below. None when it cannot be known.
 
-    `rates` holds units of each currency for one shekel. A deposit is not a price.
+    `rates` holds units of each currency for one shekel. A deposit or a figure on an interest list
+    (`price_kind`, as in ntintel.identity) is not a price, and is never measured.
     `at` measures against the official price in force at that time instead of the current one.
     """
+    if price_kind in NOT_A_PRICE:
+        return None
     found = official_price(data, product, unit, country, at)
     if found is None or not price_minor or not currency:
         return None
@@ -177,8 +184,11 @@ def estimated_premium(
     rates: Mapping[str, float],
     *,
     tax_included: bool | None = None,
+    price_kind: str = "full",
 ) -> float | None:
     """Percent above the estimate. Never word it as a distance from Bandai's price."""
+    if price_kind in NOT_A_PRICE:
+        return None
     found = estimated_price(data, product, unit)
     if found is None or not price_minor or not currency:
         return None

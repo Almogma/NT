@@ -147,6 +147,16 @@ The owner asked for a stand-in until Bandai publishes a price: what Bandai asked
 - It ends by itself when Bandai publishes any price for the product.
 - A box or case is worked out from the pack, with Naruto packaging that two sources state. The markup is applied before rounding.
 
+## Product identity
+
+A price means something only when it is known what it buys. `products.json` holds each product's codes, editions, barcodes, packages, other names and the countries its edition is sold in, each with its source. `backend/ntintel/identity.py` and `frontend/src/identity.ts` read a title against it, by the same rules (`data/recognition.json`) and the same test cases.
+
+- The title decides, and the page address answers only what the title leaves open. Some shops keep an old product's address.
+- An edition that is not stated is read from the seller's country, and the result says so. Without either, the match is only possible and its price is not compared.
+- A barcode names the product, not the package: shops print a display's barcode on a single deck.
+- `comparable` is false for a deposit, a waiting list, another package size, several units, or signs that the product is not original. Such a price is never measured against MSRP or the estimate.
+- A package size needs two websites before a price is calculated from it. A size that nobody states stays unknown.
+
 ## Hosting the backend
 
 Decided on 23 December 2026: no server for now, so the monitoring runs locally. For when that changes: continuous polling rules out hosts that sleep. Prices were read in December 2026 and exclude tax; third-party pages are marked.

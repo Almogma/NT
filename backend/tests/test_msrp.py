@@ -302,3 +302,9 @@ def test_the_estimate_never_counts_as_an_official_price(data):
     assert premium(data, NT, "booster_box", 12000, "USD", "US", RATES) is None
     over = estimated_premium(data, NT, "booster_box", 23128, "USD", RATES)
     assert over == pytest.approx(100, abs=1e-3)
+
+
+@pytest.mark.parametrize("kind", ["deposit", "interest"])
+def test_a_deposit_is_never_measured(priced, data, kind):
+    assert premium(priced, NT, "booster_box", 12000, "USD", "US", RATES, price_kind=kind) is None
+    assert estimated_premium(data, NT, "booster_box", 9999, "USD", RATES, price_kind=kind) is None
