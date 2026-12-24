@@ -100,9 +100,13 @@ list goes on.
    close some of those gaps, because the owner wants a score for each store. Never invent one: what stays
    unknown stays missing. Check `research/closed.json` before you open a shop's own site. What worked:
    - reviews: Trustpilot (when it has no page for the shop, say so in `searched`), Feefo, Trusted Shops,
-     ProductReview, Tripadvisor for a shop with premises, and local guides that quote Google;
+     ProductReview, Tripadvisor for a shop with premises, and local guides that quote Google, such as
+     sportscardsnearme.ca, thecardshopfinder.com and birdeye.com. Search again with trustpilot.com blocked, because
+     its pages of other shops hide them;
    - identity: the EU VAT register names the holder for most countries, but not for Germany and Spain. When the
      name differs from the shop's, the finding is `neutral`. Never write down a private person's name;
+     Copies of a register: companies.sg, info.gbiz.go.jp and houjin.jp, israel.com/companies. Then open the
+     company's **own** site and see that it names this shop's address: a shop may borrow another company's name;
    - payment, policies and contact: the shop's own terms, returns, payment and contact pages. Japanese shops
      have a page required by trade law (特定商取引法) with all three;
    - history: the registry's RDAP answer for the address.

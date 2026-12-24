@@ -3504,10 +3504,29 @@
     "status": "needs_verification",
     "naruto_listed": true,
     "ships_to_israel": null,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@bananagames.ca",
+        "source": {
+          "url": "https://bananagames.ca/policies/refund-policy",
+          "checked_at": "2026-12-24T13:20:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "(437) 448-9291",
+        "source": {
+          "url": "https://bananagames.ca/policies/refund-policy",
+          "checked_at": "2026-12-24T13:20:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://bananagames.ca/en-us/collections/naruto-card-game",
@@ -3601,8 +3620,50 @@
         }
       ]
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://bananagames.ca/en-us/pages/address",
+          "checked_at": "2026-12-24T13:20:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://bananagames.ca/en-us/pages/address",
+          "checked_at": "2026-12-24T13:20:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://bananagames.ca/policies/refund-policy",
+        "checked_at": "2026-12-24T13:20:00Z",
+        "kind": "retailer_page",
+        "text": "All sales of card games are final, except when the shop sent the wrong item.",
+        "text_he": "כל מכירה של משחקי קלפים היא סופית, אלא אם החנות שלחה מוצר לא נכון.",
+        "quote": "All sales of TCG products, both singles and sealed products, are final.",
+        "topic": "refund"
+      },
+      {
+        "url": "https://bananagames.ca/policies/refund-policy",
+        "checked_at": "2026-12-24T13:20:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled before it ships, for a 10% fee.",
+        "text_he": "אפשר לבטל הזמנה לפני המשלוח, בעמלה של 10%.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-23T02:52:00Z",
     "verified_at": "2026-12-23T20:01:29Z"
   },
@@ -6679,7 +6740,7 @@
     "region": null,
     "kind": "wholesaler",
     "website": "https://tcgprojp.com/",
-    "status": "needs_verification",
+    "status": "high_risk",
     "naruto_listed": false,
     "ships_to_israel": null,
     "accepts_paypal": null,
@@ -6723,7 +6784,17 @@
         "quote": "Packed in our Tokyo warehouse, usually in 1–2 business days."
       }
     ],
-    "risks": [],
+    "risks": [
+      {
+        "url": "https://tcgpro.co.jp/wholesale/",
+        "checked_at": "2026-12-24T13:24:00Z",
+        "kind": "official_statement",
+        "text": "The site gives the name, number and former address of a Tokyo company, トレカプロ株式会社. That company's own wholesale page sends overseas buyers to shop.tcgprojapan.com and does not mention tcgprojp.com, which was registered on 2026-11-27 and asks mainly for crypto. This is a suspicion and not proof: it may also be a new site of the same company.",
+        "text_he": "האתר מציג את השם, המספר והכתובת הקודמת של חברה מטוקיו, トレカプロ株式会社. עמוד הסיטונאות של החברה עצמה מפנה קונים מחו\"ל ל-shop.tcgprojapan.com ולא מזכיר את tcgprojp.com, שנרשם ב-2026-11-27 ומבקש בעיקר קריפטו. זה חשד ולא הוכחה: ייתכן שזה אתר חדש של אותה חברה.",
+        "rule": "identity_not_confirmed",
+        "severity": 4
+      }
+    ],
     "city": "Tokyo",
     "bandai_games": [
       "one_piece",
@@ -21874,7 +21945,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "1-888-756-3739",
+        "source": {
+          "url": "https://www.gamenerdz.com/contact-us",
+          "checked_at": "2026-12-24T13:20:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.gamenerdz.com/faq",
@@ -22226,6 +22307,15 @@
         "text_he": "אם מקצצים לה את האספקה, היא מחזירה את מלוא הכסף על המוצר.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://www.hobbiesville.com/pages/assistance-page/return-cancellation-policy",
+        "checked_at": "2026-12-24T13:03:00Z",
+        "kind": "retailer_page",
+        "text": "No returns on card games, and no refund once an order has shipped.",
+        "text_he": "אין החזרות על משחקי קלפים, ואין החזר אחרי שההזמנה נשלחה.",
+        "quote": "Once an order has been shipped, it is no longer eligible for a refund.",
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-24T12:58:00Z",
@@ -22346,7 +22436,17 @@
       }
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://hfxgames.com/policies/refund-policy",
+        "checked_at": "2026-12-24T13:03:00Z",
+        "kind": "retailer_page",
+        "text": "Card games cannot be returned or exchanged. Other unused items can, within 30 days.",
+        "text_he": "אי אפשר להחזיר או להחליף משחקי קלפים. מוצרים אחרים שלא נעשה בהם שימוש אפשר להחזיר תוך 30 יום.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-24T12:57:25Z",
     "verified_at": "2026-12-24T12:57:25Z"
   },
@@ -22495,6 +22595,15 @@
         "text_he": "מדיניות ההחזרים נותנת 14 יום להחזיר מוצר סגור. בתנאי השימוש כתוב 7 ימים.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://gumgumcards.com/policies/terms-of-service",
+        "checked_at": "2026-12-24T13:03:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled only before it ships.",
+        "text_he": "אפשר לבטל הזמנה רק לפני שהיא נשלחת.",
+        "quote": "Only possible if the order has not yet shipped.",
+        "topic": "cancellation"
       }
     ],
     "discovered_at": "2026-12-24T12:55:10Z",
@@ -22513,7 +22622,26 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "holland-road@theboosterbox.com",
+        "source": {
+          "url": "https://theboosterbox.com/contact",
+          "checked_at": "2026-12-24T13:03:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "(757) 379-3223",
+        "source": {
+          "url": "https://theboosterbox.com/contact",
+          "checked_at": "2026-12-24T13:03:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-united-states.pdf",
@@ -22592,7 +22720,17 @@
       }
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://theboosterbox.com/policies/refund",
+        "checked_at": "2026-12-24T13:03:00Z",
+        "kind": "retailer_page",
+        "text": "Sealed products can be returned unopened within 30 days for a full refund.",
+        "text_he": "אפשר להחזיר מוצר סגור תוך 30 יום ולקבל החזר מלא.",
+        "quote": "Sealed product may be returned unopened within 30 days for a full refund.",
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-24T12:53:00Z",
     "verified_at": "2026-12-24T12:59:20Z"
   },
@@ -22606,7 +22744,7 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": false,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [],
@@ -22662,8 +22800,50 @@
         ]
       }
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://store.tak-games.com.au/",
+          "checked_at": "2026-12-24T13:03:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://store.tak-games.com.au/",
+          "checked_at": "2026-12-24T13:03:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://store.tak-games.com.au/pages/terms-and-conditions",
+        "checked_at": "2026-12-24T13:03:00Z",
+        "kind": "retailer_page",
+        "text": "An accepted order may not be possible to cancel. The shop may cancel if its supplier cannot deliver.",
+        "text_he": "ייתכן שלא יהיה אפשר לבטל הזמנה שאושרה. החנות יכולה לבטל אם הספק שלה לא מספק.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://store.tak-games.com.au/pages/terms-and-conditions",
+        "checked_at": "2026-12-24T13:03:00Z",
+        "kind": "retailer_page",
+        "text": "Unopened items can be returned within 30 days for a full refund.",
+        "text_he": "אפשר להחזיר מוצר סגור תוך 30 יום ולקבל החזר מלא.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-24T12:53:00Z",
     "verified_at": "2026-12-24T12:53:00Z"
   },
