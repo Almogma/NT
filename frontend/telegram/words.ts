@@ -77,6 +77,12 @@ export const words = {
   "example": ["Example only. The shop and the numbers are made up.", "דוגמה בלבד. החנות והמספרים מומצאים."],
   "many": ["{n} updates", "{n} עדכונים"],
 
+  "warn.unscored": ["This seller has no credibility score. Do not pay in advance.", "למוכר הזה אין ציון אמינות. לא לשלם מראש."],
+  "warn.low": ["This shop's credibility score is low. Do not pay in advance.", "ציון האמינות של החנות הזאת נמוך. לא לשלם מראש."],
+  "warn.open": ["This offer still needs to be verified.", "ההצעה הזאת עוד דורשת אימות."],
+
+  "button.details": ["📋 All the details", "📋 כל הפרטים"],
+  "button.app": ["✨ Open the full view", "✨ פתיחת התצוגה המלאה"],
   "button.buy": ["🛒 To the shop's page", "🛒 לעמוד בחנות"],
   "button.source": ["🔗 To the source", "🔗 למקור"],
   "button.evidence": ["📋 Details and evidence", "📋 פרטים והוכחות"],

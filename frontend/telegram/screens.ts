@@ -1,9 +1,10 @@
 /** The bot's own pages: menu, lists, a shop, prices, settings, status and the daily briefing. Pure, like the messages. */
 import { CATEGORIES, CATEGORY_IDS, MODES, isCategory, type Category, type Mode } from "./categories";
-import { SITE, assemble, bold, chunk, hash, joined, line, links, premium, renderCard, shippingLine, shopLines, shopName, web, type Button, type Message } from "./render";
+import { SITE, assemble, bold, chunk, hash, joined, line, links, premium, renderCard, renderPage, shippingLine, shopLines, shopName, web, type Button, type Message } from "./render";
 import { MISSING, VERDICTS, WARNINGS, measured, readPost } from "./post";
 import { CURRENCIES, DESTINATIONS, DETAILS, FREQUENCIES, dayIn, encode, modeOf, type Marks, type Settings } from "./settings";
 import { ships } from "./shipping";
+import { HOT, OPEN, best, isCase, trusted } from "./trust";
 import type { Card, Cards, Event, Health, ListedShop } from "./types";
 import { Voice, escape } from "./words";
 
@@ -43,7 +44,14 @@ const texts = {
   "help": ["❓ Help", "❓ עזרה"],
   "site": ["🌐 Open the app", "🌐 פתיחת האפליקציה"],
   "count": ["{from}–{to} of {n}", "{from}–{to} מתוך {n}"],
-  "pick": ["Press a number for the full details.", "לחיצה על מספר פותחת את כל הפרטים."],
+  "at": ["{i} of {n}", "{i} מתוך {n}"],
+  "group.trusted": ["Reliable shops", "חנויות אמינות"],
+  "group.other": ["Not verified enough", "בלי אימות מספיק"],
+  "group.none": ["No reliable shop offers this right now. These are the others.", "כרגע אין הצעה כזאת בחנות אמינה. אלה האחרות."],
+  "to.other": ["⚠️ Not verified ({n})", "⚠️ בלי אימות ({n})"],
+  "to.trusted": ["🛡 Reliable shops ({n})", "🛡 חנויות אמינות ({n})"],
+  "next": ["Next ›", "‹ הבאה"],
+  "previous": ["‹ Previous", "הקודמת ›"],
   "empty": ["Nothing here right now.", "אין כאן כלום כרגע."],
   "empty.hot": ["No offer passes every check right now. The bar is not lowered to fill the list.", "כרגע אין הצעה שעוברת את כל הבדיקות. הרף לא יורד כדי למלא את הרשימה."],
   "empty.hot.near": ["The closest ones:", "הכי קרובות לזה:"],
@@ -156,7 +164,7 @@ export function menu(w: World): Message {
   const rows: Command[][] = [["hot", "latest"], ["english", "japanese", "cases"], ["prices", "drops", "restocks"], ["israel", "usa", "shipmycards"], ["suppliers", "releases"], ["watchlist", "daily"], ["status", "settings"]];
   return plain(
     assemble(v, [[`🍥 ${bold(say(w.settings, "menu.title"))}`], [say(w.settings, "menu.lead")], w.data.generated_at ? [`🕐 ${say(w.settings, "menu.updated", { when: v.moment(w.data.generated_at) })}`] : []]),
-    [...rows.map((r) => r.map((c) => go(w, c, `l:${c}:0`))), [{ text: say(w.settings, "site"), url: SITE, style: "primary" }]],
+    [...rows.map((r) => r.map((c) => go(w, c, `l:${c}:0`))), [{ text: v.t("button.app"), web_app: { url: links.app(w.settings, "cases") }, style: "primary" }], [{ text: say(w.settings, "site"), url: SITE }]],
   );
 }
 
@@ -166,13 +174,6 @@ export function help(w: World): Message {
 }
 
 // ---------- Offers ----------
-
-const OPEN = new Set(["preorder", "in_stock"]);
-const TIERS = ["super_hot", "hot", "hot_forwarding", "interesting", "standard", "needs_verification", "expired"];
-const HOT = new Set(TIERS.slice(0, 3));
-/** What can be ordered comes first, then the better class and the higher score. */
-const best = (a: Card, b: Card): number =>
-  Number(OPEN.has(b.purchase.state)) - Number(OPEN.has(a.purchase.state)) || TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || (b.verification.score ?? 0) - (a.verification.score ?? 0);
 
 const cardsOf = (w: World, ids: string[]): Card[] => ids.map((id) => w.data.cards.find((c) => c.id === id)).filter((c) => c !== undefined);
 const newsCards = (w: World, categories: string[]): Card[] => cardsOf(w, [...new Set(w.recent.filter((e) => categories.includes(e.category) && e.card).map((e) => e.card!.id))]);
@@ -185,16 +186,15 @@ function offers(w: World, list: string): Card[] | null {
     case "latest": return open.filter((c) => c.verification.found_at).toSorted((a, b) => Date.parse(b.verification.found_at!) - Date.parse(a.verification.found_at!)).slice(0, 30);
     case "english": return open.filter((c) => c.product.language === "en").toSorted(best);
     case "japanese": return open.filter((c) => c.product.language === "ja").toSorted(best);
-    case "cases": return open.filter((c) => /_case$/.test(c.product.unit ?? "") && OPEN.has(c.purchase.state)).toSorted(best);
-    case "drops": return open.filter((c) => (c.price.change ?? 0) < 0).toSorted((a, b) => a.price.change! - b.price.change!);
+    case "cases": return open.filter((c) => isCase(c) && OPEN.has(c.purchase.state)).toSorted(best);
+    case "drops": return open.filter((c) => (c.price.change ?? 0) < 0).toSorted((a, b) => Number(trusted(b)) - Number(trusted(a)) || a.price.change! - b.price.change!);
     case "restocks": return newsCards(w, ["restock"]).filter((c) => OPEN.has(c.purchase.state));
     case "watchlist": return cards.filter((c) => w.marks.saved.has(c.id)).toSorted(best);
     default: return null;
   }
 }
 
-const PAGE = 5;
-function pager(w: World, base: string, page: number, total: number, size = PAGE): Button[] {
+function pager(w: World, base: string, page: number, total: number, size: number): Button[] {
   const v = voice(w);
   return [
     ...(page > 0 ? [{ text: v.t("button.previous"), callback_data: `${base}:${page - 1}` }] : []),
@@ -202,27 +202,41 @@ function pager(w: World, base: string, page: number, total: number, size = PAGE)
   ];
 }
 
+/** A list is leafed through, one offer at a time. Reliable shops stand first and are counted apart. */
 export function offerList(w: World, list: Command, asked: number): Message {
   const v = voice(w);
-  const found = offers(w, list) ?? [];
-  const title = `${bold(say(w.settings, list))}`;
-  const page = Math.min(asked, Math.max(0, Math.ceil(found.length / PAGE) - 1));
-  let shown = found.slice(page * PAGE, (page + 1) * PAGE);
-  const lead: string[] = [];
+  let found = offers(w, list) ?? [];
+  const lead: string[] = [bold(say(w.settings, list))];
   if (!found.length) {
     lead.push(say(w.settings, list === "hot" ? "empty.hot" : list === "watchlist" ? "empty.watchlist" : "empty"));
-    if (list === "hot") {
-      shown = w.data.cards.filter((c) => c.active && c.tier === "interesting").toSorted(best).slice(0, 3);
-      if (shown.length) lead.push("", bold(say(w.settings, "empty.hot.near")));
-    }
-  } else lead.push(say(w.settings, "count", { from: page * PAGE + 1, to: page * PAGE + shown.length, n: found.length }));
-  const extra = list === "watchlist" ? marked(w) : [];
-  return plain(assemble(v, [[title, ...lead], ...shown.map((c, i) => [`${page * PAGE + i + 1}. ${line(v, c)}`]), ...extra, shown.length ? [`<i>${say(w.settings, "pick")}</i>`] : []]), [
-    shown.map((c, i) => ({ text: `${page * PAGE + i + 1}`, callback_data: `c:${hash(c.id)}:${list}:${page}` })),
-    pager(w, `l:${list}`, page, found.length),
+    if (list === "hot") found = w.data.cards.filter((c) => c.active && c.tier === "interesting").toSorted(best).slice(0, 3);
+    if (!found.length) return plain(assemble(v, [lead, ...(list === "watchlist" ? marked(w) : [])]), [[{ text: v.t("button.app"), web_app: { url: links.app(w.settings, "cases") } }], menuRow(w)]);
+    lead.push(bold(say(w.settings, "empty.hot.near")));
+  }
+  // The newest come in their own order, so they are not split.
+  const split = list === "latest" ? found.length : found.filter(trusted).length;
+  const at = Math.min(asked, found.length - 1);
+  const card = found[at]!;
+  const [from, size] = at < split ? [0, split] : [split, found.length - split];
+  lead[0] += ` · ${say(w.settings, "at", { i: at - from + 1, n: size })}`;
+  if (list !== "latest") lead.push(`<i>${say(w.settings, at < split ? "group.trusted" : split ? "group.other" : "group.none")}</i>`);
+  const go = (to: number, key: "next" | "previous"): Button => ({ text: say(w.settings, key), callback_data: `l:${list}:${to}` });
+  const back = at > from ? [go(at - 1, "previous")] : [];
+  const on = at + 1 < from + size ? [go(at + 1, "next")] : [];
+  const buy = web(card.url);
+  const under: Button[][] = [
+    v.he ? [...on, ...back] : [...back, ...on],
+    [...(buy ? [{ text: v.t("button.buy"), url: buy, ...(trusted(card) && { style: "primary" as const }) }] : []), { text: v.t("button.details"), callback_data: `c:${hash(card.id)}:${list}:${at}` }],
+    at < split && split < found.length ? [{ text: say(w.settings, "to.other", { n: found.length - split }), callback_data: `l:${list}:${split}` }] : at >= split && split ? [{ text: say(w.settings, "to.trusted", { n: split }), callback_data: `l:${list}:0` }] : [],
+    [{ text: v.t("button.app"), web_app: { url: links.app(w.settings, APP_LISTS.has(list) ? list : "all", hash(card.id)) } }],
     menuRow(w),
-  ]);
+  ];
+  const message = renderPage(card, w.settings, { rates: w.data.rates, under }, v.lines(lead));
+  const extra = list === "watchlist" ? marked(w) : [];
+  return extra.some((x) => x.length) ? { ...message, text: `${message.text}\n\n${assemble(v, extra)}` } : message;
 }
+/** The lists that the full view has as well. */
+const APP_LISTS = new Set<string>(["cases", "hot"]);
 
 /** Followed products and muted shops, each with a way to undo it. */
 function marked(w: World): string[][] {
@@ -307,11 +321,19 @@ export function shop(w: World, id: string, list?: string, page?: string): Messag
 
 // ---------- Dates, status, briefing ----------
 
+/** Bandai gives the Japanese and English editions the same title on different days. Its page's address says which one it is. */
+function releaseTitle(w: World, r: Cards["releases"][number]): string {
+  const title = voice(w).pick(r.title);
+  if (w.data.releases.filter((other) => voice(w).pick(other.title) === title).length < 2) return escape(title);
+  const edition = /naruto-cardgame\.com\/(jp|en)\//.exec(r.url ?? "")?.[1];
+  return escape(title) + (edition ? ` ${edition === "jp" ? "🇯🇵" : "🇬🇧"}` : "");
+}
+
 export function releases(w: World): Message {
   const v = voice(w);
   const today = dayIn(w.now);
   const ahead = w.data.releases.filter((r) => r.date >= today).toSorted((a, b) => a.date.localeCompare(b.date)).slice(0, 12);
-  return plain(assemble(v, [[bold(say(w.settings, "releases"))], ...(ahead.length ? ahead.map((r) => [`${bold(v.day(r.date))}`, `${web(r.url) ? `<a href="${escape(r.url)}">${escape(v.pick(r.title))}</a>` : escape(v.pick(r.title))}`]) : [[say(w.settings, "releases.none")]])]), [menuRow(w)]);
+  return plain(assemble(v, [[bold(say(w.settings, "releases"))], ...(ahead.length ? ahead.map((r) => [`${bold(v.day(r.date))}`, `${web(r.url) ? `<a href="${escape(r.url)}">${releaseTitle(w, r)}</a>` : releaseTitle(w, r)}`]) : [[say(w.settings, "releases.none")]])]), [menuRow(w)]);
 }
 
 export function status(w: World): Message {
@@ -350,7 +372,7 @@ export function briefing(w: World, example = false): Message {
   const today = dayIn(w.now);
   const until = dayIn(w.now + AHEAD);
   const dates = [
-    ...w.data.releases.filter((r) => r.date >= today && r.date <= until).map((r) => ({ date: r.date, text: escape(v.pick(r.title)) })),
+    ...w.data.releases.filter((r) => r.date >= today && r.date <= until).map((r) => ({ date: r.date, text: releaseTitle(w, r) })),
     ...w.data.cards.filter((c) => c.active && c.purchase.deadline && c.purchase.deadline >= today && c.purchase.deadline <= until).map((c) => ({ date: c.purchase.deadline!, text: say(w.settings, "digest.closes", { name: joined([escape(c.product.code ?? c.product.name), v.unit(c.product.unit)]), shop: shopName(v, c.supplier?.name ?? "") }) })),
   ].toSorted((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
   const failed = w.health?.counts?.sources_failing;
