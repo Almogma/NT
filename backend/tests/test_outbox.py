@@ -324,8 +324,15 @@ def test_a_short_pass_reads_only_what_is_awaited(days, data):
         Review(run, days.files, make_settings(), ratings).run(False)
         return run
 
+    # Pages that were added since the last whole pass, of a shop's offer and of its shipping.
+    added = [next(w.id for w in data.watch if w.id in state.sources and w.offer)]
+    added += [next(w.id for w in data.watch if w.id in state.sources and w.supplier)]
+    for name in added:
+        del state.sources[name]
     site = Answers()
     run = go(site, days.now)
+    assert not {str(watches[n].url) for n in added} & set(site.asked)
+    assert not state.sources.keys() & set(added)
     assert 0 < len(site.asked) <= cloud.QUICK_PAGES
     assert max(Counter(httpx.URL(u).host for u in site.asked).values()) <= cloud.QUICK_OF_A_SHOP
     assert set(site.asked) <= {str(watches[n].url) for n in state.quick}
