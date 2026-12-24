@@ -14233,7 +14233,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+1 604 418 0906",
+        "source": {
+          "url": "https://satellite.bandai-hobby.net/store/map_canada.php",
+          "checked_at": "2026-12-24T10:25:00Z",
+          "kind": "official_statement"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
