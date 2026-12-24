@@ -24,8 +24,11 @@ test("the cover is whole, credited and said to be unofficial", async ({ page }) 
   await page.goto("#/command");
   const cover = page.locator("img.cover");
   await expect(cover).toBeVisible();
-  const box = (await cover.boundingBox())!;
-  expect(box.width / box.height).toBeCloseTo(480 / 640, 1);
+  // The page may be drawn again when fresh data arrives, so the picture is measured until it stands.
+  await expect(async () => {
+    const box = (await cover.boundingBox())!;
+    expect(box.width / box.height).toBeCloseTo(480 / 640, 1);
+  }).toPass({ timeout: 10_000 });
   expect(await cover.evaluate((x: HTMLImageElement) => x.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator(".cover-credit")).toContainText("MASASHI KISHIMOTO");
   await expect(page.locator(".cover-credit")).toContainText("not an official Bandai site");
