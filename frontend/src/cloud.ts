@@ -33,7 +33,6 @@ export interface LaidShipping {
 export interface CloudHealth {
   queue?: { waiting: number; retrying: number; dead: number; oldest_at: string | null } | null;
   delivery?: { channel: ChannelName; sent_24h: number; failed_24h: number; last_error: string | null }[] | null;
-  latency_minutes?: { median: number; p90: number } | null;
   usage?: { name: string; used: number; limit: number | null; period: string }[] | null;
   /** Newest first. */
   incidents?: { at: string; ended_at: string | null; what: { en: string; he: string } }[] | null;

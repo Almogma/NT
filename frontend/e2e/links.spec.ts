@@ -43,7 +43,7 @@ test("the health page counts what fails and never calls a late monitoring runnin
   Object.assign(sources[0], { health: "failing", failures: 3, last_error: "the site answered 429" });
   const channels = pass.channels.map((c: { channel: string }) => (c.channel === "telegram" ? { ...c, configured: true, last_test_at: "2026-12-24T08:00:00Z" } : c));
   const health = {
-    queue: { waiting: 2, retrying: 1, dead: 0, oldest_at: null }, delivery: [{ channel: "telegram", sent_24h: 7, failed_24h: 1, last_error: null }], latency_minutes: null, usage: null,
+    queue: { waiting: 2, retrying: 1, dead: 0, oldest_at: null }, delivery: [{ channel: "telegram", sent_24h: 7, failed_24h: 1, last_error: null }], usage: [{ name: "pages_read", used: 412, limit: null, period: "day" }],
     incidents: [{ at: "2026-12-24T02:00:00Z", ended_at: "2026-12-24T03:00:00Z", what: { en: "The monitoring stopped", he: "הניטור נעצר" } }],
   };
   await cloud(page, { sources, channels, health });
@@ -57,9 +57,10 @@ test("the health page counts what fails and never calls a late monitoring runnin
   await expect(main).toContainText("7 sent, 1 failed");
   await expect(main).toContainText("The monitoring stopped");
   await expect(main.locator(".stats")).toContainText("Messages in the queue");
-  // What was not measured is left out, not shown as zero.
-  await expect(main).not.toContainText("From a change to its message");
+  await expect(main).toContainText("Pages read412");
   await cloud(page, { ran_at: "2026-12-24T01:00:00Z" });
   await page.reload();
   await expect(main.locator(".live-line")).toHaveText("The monitoring is late. What is shown may be old.");
+  // What was not measured is left out, not shown as zero.
+  await expect(main).not.toContainText("Messages in the queue");
 });

@@ -3,7 +3,7 @@ import { agentHealth } from "../agent";
 import { CHANNELS, type CloudSource } from "../cloud";
 import { ago, formatStamp } from "../dates";
 import { html, type Html } from "../html";
-import { formatNumber, pick, t, tn } from "../i18n";
+import { formatNumber, pick, t, term, tn } from "../i18n";
 import { icon } from "../icons";
 import { lifecycle } from "../lifecycle";
 import { live, liveSummary } from "../live";
@@ -48,7 +48,7 @@ export function healthTab(): Html {
   const shops = sources.filter((s) => s.kind === "retailer");
   const read = sources.filter((s) => s.last_checked_at);
   const bad = sources.filter((s) => s.health === "failing").toSorted((a, b) => b.failures - a.failures);
-  const { queue, latency_minutes: latency, usage, incidents } = live.health ?? {};
+  const { queue, usage, incidents } = live.health ?? {};
   const good = sources.filter((s) => s.health === "ok").length;
   const middle = median(read.map((s) => age(s.last_checked_at!)));
   const agents = research.runs?.agents ?? [];
@@ -68,7 +68,6 @@ export function healthTab(): Html {
       ${runs.length > 0 && stat(t("health.passes"), formatNumber(runs.length), t("health.passes.note", { n: formatNumber(runs.filter((r) => r.status === "failed").length) }))}
       ${waiting !== undefined && stat(t("health.waiting"), formatNumber(waiting), html`<a href="#/agents?tab=coverage">${t("cover.title")}</a>`)}
       ${queue && stat(t("health.queue"), formatNumber(queue.waiting + queue.retrying), t("health.queue.note", { n: formatNumber(queue.dead) }))}
-      ${latency && stat(t("health.latency"), hours(latency.median), t("health.latency.note", { time: hours(latency.p90) }))}
     </div>
     <p class="fine">${t("health.how", { n: live.everyMinutes ?? 30 })}</p>
     ${section(t("health.failing"), bad.length ? html`<p class="muted">${t("health.failing.lead")}</p><div class="table-wrap" tabindex="0" role="region" aria-label="${t("health.failing")}"><table class="price-table">
@@ -77,6 +76,6 @@ export function healthTab(): Html {
         <td data-label="${t("health.lastgood")}">${s.last_checked_at ? formatStamp(s.last_checked_at) : t("fresh.never")}</td><td data-label="${t("fresh.next")}">${s.next_run_at ? (Date.parse(s.next_run_at) <= now ? t("fresh.next.now") : formatStamp(s.next_run_at)) : "–"}</td></tr>`)}</tbody></table></div>` : html`<p class="quiet">${icon("check")} ${t("health.failing.none")}</p>`, { text: t("sources.tab.health"), hash: "#/sources" })}
     ${section(t("health.delivery"), html`<dl class="facts">${CHANNELS.map(channel)}</dl>`, { text: t("alerts.tab.channels"), hash: "#/alerts?tab=channels" })}
     ${incidents && section(t("health.incidents"), incidents.length ? html`<ul class="claims">${incidents.map((i) => html`<li><b>${pick(i.what)}</b> <span class="muted">${formatStamp(i.at)}. ${i.ended_at ? t("health.ended", { when: formatStamp(i.ended_at) }) : t("health.open")}</span></li>`)}</ul>` : html`<p class="quiet">${t("health.incidents.none")}</p>`)}
-    ${usage && usage.length > 0 && section(t("health.usage"), html`<dl class="facts">${usage.map((u) => html`<div><dt><bdi>${u.name}</bdi></dt><dd>${u.limit === null ? formatNumber(u.used) : t("health.of", { n: formatNumber(u.used), total: formatNumber(u.limit) })} <small class="muted"><bdi>${u.period}</bdi></small></dd></div>`)}</dl>`)}
+    ${usage && usage.length > 0 && section(t("health.usage"), html`<dl class="facts">${usage.filter((u) => u.period === "day").map((u) => html`<div><dt>${term("health.usage", u.name)}</dt><dd>${u.limit === null ? formatNumber(u.used) : t("health.of", { n: formatNumber(u.used), total: formatNumber(u.limit) })}</dd></div>`)}</dl>`)}
   `;
 }
