@@ -1,27 +1,34 @@
 import { landedUnit } from "../assumptions";
-import { leadCard, leadTable, offerTitle, place } from "../cards";
+import { accountOf } from "../accounts";
+import { leadTable, moveBadge, offerTitle, place } from "../cards";
 import { EDITIONS, offers, products, type Offer } from "../data";
 import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
-import { formatNumber, list, own, t } from "../i18n";
+import { factsOf } from "../explorer";
+import { formatNumber, list, own, t, tn, tr } from "../i18n";
 import { icon } from "../icons";
-import { countryName, flag, kindName, languageName, state } from "../labels";
+import { age, countryName, flag, kindName, language, languageName, state, yesNo } from "../labels";
+import { isCredible, reachOf } from "../market";
 import { formatAbout, formatPrice } from "../money";
 import { byPrice, comparable, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
 import { withinPremium } from "../msrp";
-import { known, offerPremium, premiumBadge } from "../premiums";
+import { known, offerPremium, premiumBadge, premiumDetails } from "../premiums";
 import { isClosed, postCard } from "../posts";
 import { allPosts } from "../finds";
 import { followsOffer } from "../mine";
-import { empty, header, layoutOf, link, params as current, resultBar, saveListButton, section, select, tabs, toast, type View } from "../view";
+import { empty, header, layoutOf, layoutSwitch, link, outside, params as current, saveListButton, section, segments, select, toast, type View } from "../view";
 import { reasonNote } from "./against";
+import { trustRing } from "../signs";
+import { byStock, stockOf } from "../stock";
 import { reachesIsrael, shippingStatus, takesPaypal } from "../stores";
 import { checkedOptions, passesChecked } from "../freshness";
-import { credibilityOf } from "../credibility";
+import { credibilityOf, openRisks, recordOf } from "../credibility";
 import { STAGES, checkoutOf } from "../checkout";
 import { allocationFor, allocationTag } from "./allocation";
+import { titleWarning } from "./identify";
 import { purchaseLine } from "./purchase";
 import { bandOptions, passesBand } from "./report";
+import { reachPill, stockPill, warningPill } from "./storecard";
 
 const TABS = {
   open: isOpen,
@@ -105,53 +112,114 @@ function wantedOffers(params: URLSearchParams): Lead[] {
 }
 export const matchOffers = (params: URLSearchParams): Lead[] => wantedOffers(params).filter((l) => TABS[tabOf(params)](l.offer));
 
+const scoreOf = (l: Lead): number | null => credibilityOf(l.supplier.id).score;
+/** The most credible store first. In one store: what is open for sure, then the best price. */
+export const byTrust = (a: Lead, b: Lead): number => (scoreOf(b) ?? -1) - (scoreOf(a) ?? -1) || byStock(a, b) || byPrice(a, b);
+
+/** One line for each offer: who sells, how credible the store is, the price and whether it reaches the owner. A press opens the rest. */
+function orderRow({ offer: o, product, supplier, converted, perBox }: Lead, extra: Html): Html {
+  const currency = displayCurrency();
+  const measured = offerPremium(o);
+  const trust = credibilityOf(supplier.id);
+  const paypal = takesPaypal(supplier);
+  const risks = openRisks(supplier, recordOf.get(supplier.id));
+  return html`<li class="lead order card"><details>
+    <summary>${trustRing(trust)}
+      <span class="order-what"><b class="lead-name">${offerTitle(product, o.unit)}</b> ${language(product.language)}<small>${flag(supplier.country)} <bdi>${supplier.name}</bdi></small></span>
+      <span class="order-price"><strong>${o.price ? formatPrice(o.price) : t("price.none")}</strong>${converted !== null && o.price?.currency !== currency && html`<small>${t("price.about", { price: formatAbout(converted, currency) })}</small>`}</span>
+      <span class="tags">${stockPill(stockOf(o))}${reachPill(reachOf(factsOf(supplier)))}${o.price && known(measured) && premiumBadge(measured)}${risks.length > 0 && warningPill()}${followsOffer(o, supplier.country) && html`<span class="tag strong">${icon("star")}${t("offer.followed")}</span>`}${icon("chevron")}</span>
+    </summary>
+    <div class="order-more">
+      <p class="tags">${state(o.state)}${o.price && !known(measured) && premiumBadge(measured)}${moveBadge(o)}${perBox !== null && o.unit === "booster_case" && html`<span class="tag">${t("price.perbox", { price: formatAbout(perBox, currency) })}</span>`}${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}${accountOf(supplier.id)?.to_buy === "required" && html`<span class="tag">${icon("card")}${t("accounts.buy.required")}</span>`}</p>
+      ${risks.map((risk) => html`<p class="warn">${icon("question")}<span>${own(risk)}</span></p>`)}
+      ${titleWarning(o)}
+      ${o.note && html`<p class="note">${tr(o.note)}</p>`}
+      ${purchaseLine(o)}<p class="tags">${allocationTag(allocationFor(o))}</p>
+      <p class="note">${t("supplier.israel")}: ${t(`ship.${shippingStatus(supplier)}`)}. ${t("supplier.paypal")}: ${yesNo(paypal)}.</p>
+      ${o.quantity !== null && html`<p class="fine">${t("allocation.stock_note")}</p>`}
+      ${known(measured) && premiumDetails(measured)}
+      <div class="card-foot">
+        ${outside(o.url, html`${icon("link")}${t("card.open")}`, "button small primary")}
+        <a class="button small" href="#/suppliers?id=${supplier.id}">${icon("store")}${t("order.store")}</a>
+        ${o.price && html`<a class="button small icon-only" href="#/calculator?add=${offerKey(o)}" aria-label="${t("do.calculate")}" title="${t("do.calculate")}">${icon("calculator")}</a>`}
+        ${extra}
+        <span class="card-checked">${t("date.checked", { when: formatStamp(o.checked_at) })} ${age(o.checked_at)}</span>
+      </div>
+    </div>
+  </details></li>`;
+}
+
+/** Filters that few need. They stand one press further in, and that part is open while one of them is set. */
+const RARE = ["country", "premium", "max", "trust", "status", "checked", "stage", "sure", "paypal", "mine"];
+
+const FIRST = 12;
+function rows(leads: Lead[], extra: (l: Lead) => Html): Html {
+  const some = (part: Lead[]) => html`<ul class="orders">${part.map((l) => orderRow(l, extra(l)))}</ul>`;
+  return html`${some(leads.slice(0, FIRST))}${leads.length > FIRST && html`<details class="orders-rest"><summary>${tn("deal.more", leads.length - FIRST)}</summary>${some(leads.slice(FIRST))}</details>`}`;
+}
+
+/** From the credible stores down to those that have no score yet. */
+function groups(leads: Lead[], extra: (l: Lead) => Html): Html[] {
+  const parts = [
+    ["order.group.high", leads.filter((l) => isCredible(l.supplier.id))],
+    ["order.group.low", leads.filter((l) => scoreOf(l) !== null && !isCredible(l.supplier.id))],
+    ["order.group.none", leads.filter((l) => scoreOf(l) === null)],
+  ] as const;
+  return parts.filter(([, part]) => part.length > 0).map(([name, part]) => html`<h3 class="order-group">${t(name)} <span class="tab-count">${formatNumber(part.length)}</span></h3>${rows(part, extra)}`);
+}
+
 export const hunterView: View = {
   render(params) {
     const [product, unit] = ["product", "unit"].map((k) => params.get(k) ?? "");
     const wanted = wantedOffers(params);
     const tab = tabOf(params);
-    const shown = wanted.filter((l) => TABS[tab](l.offer));
+    const byPriceFirst = params.get("sort") === "price";
+    const found = wanted.filter((l) => TABS[tab](l.offer));
+    const shown = byPriceFirst ? found : found.toSorted(byTrust);
     const picked = chosen(params);
     const compareButton = (l: Lead) => html`<button type="button" class="small icon-only" data-compare="${offerKey(l.offer)}" aria-pressed="${String(picked.includes(l.offer))}" aria-label="${t("do.compare")}, ${l.supplier.name}" title="${t("do.compare")}">${icon("scale")}</button>`;
     const social = allPosts().filter((p) => (p.price || p.kind === "allocation" || p.kind === "restock") && !isClosed(p) && (!product || p.products.includes(product)) && (!unit || p.unit === unit));
     const all: [string, string] = ["", t("filter.all")];
     const countries = [...new Set(offers.map((o) => toLead(o).supplier.country).filter((c) => c !== null))];
+    const units = ["", "booster_box", "booster_case"] as const;
+    const rare = RARE.filter((name) => params.get(name)).length + (unit && !(units as readonly string[]).includes(unit) ? 1 : 0);
     return html`
       ${header(t("nav.hunter"), t("hunter.lead"))}
-      ${tabs(t("hunter.tabs"), (Object.keys(TABS) as Tab[]).map((key) => ({
-        text: t(`hunter.tab.${key}`),
-        hash: link("hunter", params, { state: key === "open" ? "" : key }),
-        on: key === tab,
-        count: wanted.filter((l) => TABS[key](l.offer)).length,
-      })))}
-      <form class="filters" data-filters>
-        <input type="hidden" name="state" value="${params.get("state")}" /><input type="hidden" name="compare" value="${params.get("compare")}" />
-        ${select(t("filter.product"), "product", [all, ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
-        ${select(t("hunter.unit"), "unit", [all, ...[...new Set(offers.map((o) => o.unit))].map((u): [string, string] => [u, kindName(u)])], params)}
-        ${select(t("filter.language"), "language", [all, ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
-        ${select(t("filter.country"), "country", [all, ...countries.map((c): [string, string] => [c, countryName(c)])], params)}
-        ${select(t("msrp.filter"), "premium", [all, ...LIMITS.map((n): [string, string] => [n, t(`msrp.filter.${n}`)])], params)}
-        <label>${t("hunter.max", { currency: displayCurrency() })} <input type="number" name="max" min="0" inputmode="decimal" value="${params.get("max")}" /></label>
-        ${select(t("cred.title"), "trust", bandOptions(), params)}
-        ${select(t("filter.seal"), "status", [all, ...(["verified", "corroborated", "unverified"] as const).map((s): [string, string] => [s, t(`seal.${s}`)])], params)}
-        ${select(t("filter.checked"), "checked", checkedOptions(), params)}
-        ${select(t("co.filter"), "stage", [all, ...STAGES.slice(1).map((s): [string, string] => [s, t("co.filter.from", { stage: t(`co.stage.${s}`) })])], params)}
-        ${select(t("allocation.confidence"), "sure", [all, ...(["high", "medium", "low", "unknown"] as const).map((l): [string, string] => [l, t(`allocation.level.${l}`)])], params)}
+      <div class="order-bar">
+        ${segments(t("hunter.unit"), units.map((u) => ({ text: t(u ? `deal.unit.${u}` : "filter.all"), hash: link("hunter", params, { unit: u }), on: unit === u })))}
         ${countries.includes("IL") && html`<a class="button" data-local href="${link("hunter", params, { country: params.get("country") === "IL" ? "" : "IL" })}" ${params.get("country") === "IL" && html`aria-current="true"`}>${flag("IL")}${t("stock.local")}</a>`}
-        <label class="toggle"><input type="checkbox" name="paypal" value="1" ${params.has("paypal") && "checked"} /><span>${icon("card")}${t("filter.paypal")}</span></label>
-        <label class="toggle"><input type="checkbox" name="mine" value="1" ${params.has("mine") && "checked"} /><span>${icon("star")}${t("hunter.mine")}</span></label>
-        <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>
-        ${saveListButton()}
-      </form>
+        <form class="filters" data-filters data-tucked>
+          <input type="hidden" name="compare" value="${params.get("compare")}" />
+          ${select(t("hunter.state"), "state", (Object.keys(TABS) as Tab[]).map((key): [string, string] => [key === "open" ? "" : key, `${t(`hunter.tab.${key}`)} (${formatNumber(wanted.filter((l) => TABS[key](l.offer)).length)})`]), params)}
+          ${select(t("filter.sort"), "sort", [["", t("order.sort.trust")], ["price", t("order.sort.price")]], params)}
+          ${select(t("filter.product"), "product", [all, ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
+          ${select(t("filter.language"), "language", [all, ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
+          <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>
+          <details class="more-filters" ${rare > 0 && "open"}><summary>${t("feed.more")}${rare > 0 && html` <span class="tab-count">${rare}</span>`}</summary><div>
+            ${select(t("hunter.unit"), "unit", [all, ...[...new Set(offers.map((o) => o.unit))].map((u): [string, string] => [u, kindName(u)])], params)}
+            ${select(t("filter.country"), "country", [all, ...countries.map((c): [string, string] => [c, countryName(c)])], params)}
+            ${select(t("msrp.filter"), "premium", [all, ...LIMITS.map((n): [string, string] => [n, t(`msrp.filter.${n}`)])], params)}
+            <label>${t("hunter.max", { currency: displayCurrency() })} <input type="number" name="max" min="0" inputmode="decimal" value="${params.get("max")}" /></label>
+            ${select(t("cred.title"), "trust", bandOptions(), params)}
+            ${select(t("filter.seal"), "status", [all, ...(["verified", "corroborated", "unverified"] as const).map((s): [string, string] => [s, t(`seal.${s}`)])], params)}
+            ${select(t("filter.checked"), "checked", checkedOptions(), params)}
+            ${select(t("co.filter"), "stage", [all, ...STAGES.slice(1).map((s): [string, string] => [s, t("co.filter.from", { stage: t(`co.stage.${s}`) })])], params)}
+            ${select(t("allocation.confidence"), "sure", [all, ...(["high", "medium", "low", "unknown"] as const).map((l): [string, string] => [l, t(`allocation.level.${l}`)])], params)}
+            <label class="toggle"><input type="checkbox" name="paypal" value="1" ${params.has("paypal") && "checked"} /><span>${icon("card")}${t("filter.paypal")}</span></label>
+            <label class="toggle"><input type="checkbox" name="mine" value="1" ${params.has("mine") && "checked"} /><span>${icon("star")}${t("hunter.mine")}</span></label>
+            ${saveListButton()}${layoutSwitch("hunter", ["cards", "table"])}
+          </div></details>
+        </form>
+      </div>
       <h2 class="sr">${t("supplier.listings")}</h2>
-      ${resultBar("hunter", shown.length, offers.length)}
+      <div class="result-bar"><output>${tn(tab === "open" ? "order.count.open" : "order.count", shown.length)}</output><div class="chosen" data-chosen></div></div>
       ${picked.length > 0 && compareTable(picked.map((o) => toLead(o)), params)}
       ${shown.length
-        ? layoutOf("hunter") === "table" ? leadTable(shown, compareButton) : html`<ul class="leads">${shown.map((l) => leadCard(l, compareButton(l)))}</ul>`
+        ? layoutOf("hunter") === "table" ? leadTable(shown, compareButton) : html`<div class="leads-list">${byPriceFirst ? rows(shown, compareButton) : groups(shown, compareButton)}</div>`
         : empty(t("hunter.none"), { text: t("do.clear.filters"), hash: "#/hunter?state=all" })}
+      ${social.length > 0 && html`<details class="orders-rest orders-social"><summary>${t("hunter.social")} <span class="tab-count">${formatNumber(social.length)}</span></summary><p class="muted">${t("hunter.social.lead")} <a href="#/feed">${t("nav.feed")}</a></p><ul class="posts">${social.map(postCard)}</ul></details>`}
       ${reasonNote(shown)}
-      <p class="fine">${t("command.best.fine")}</p>
-      ${social.length > 0 && section(t("hunter.social"), html`<p class="muted">${t("hunter.social.lead")}</p><ul class="posts">${social.map(postCard)}</ul>`, { text: t("nav.feed"), hash: "#/feed" })}
+      <p class="fine">${t("order.fine")}</p>
     `;
   },
   mount(root) {
