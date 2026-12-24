@@ -8,7 +8,7 @@ import pytest
 from pinned import pinned
 from test_alerts import MESSAGE
 from test_cloud import DISCORD
-from test_daily import NOW, OFFER, Days, edit_offer
+from test_daily import NOW, OFFER, Days, edit_offer, make_settings
 
 from ntintel import alerts, health
 from ntintel.alerts import AlertError
@@ -17,6 +17,7 @@ from ntintel.dataset import read_dataset
 from ntintel.history import Change
 from ntintel.items import Item, Text
 from ntintel.outbox import Event, Outbox, build
+from ntintel.review import Review
 
 HOUR = timedelta(hours=1)
 WORDS = Text(en="Box is back", he="הבוקס חזר")
@@ -121,6 +122,7 @@ def test_a_pass_writes_the_events_the_cards_and_its_health(days, data):
     cards = Cards.model_validate_json((days.directory / "cards.json").read_text())
     active = [o for o in files.opportunities.items if o.stage in ("pending", "active")]
     assert [c["id"] for c in cards.cards] == [o.id for o in active]
+    assert all(c["verification"]["found_at"].endswith("Z") for c in cards.cards)
     assert drop.id in {e["id"] for e in cards.recent}
     assert len(cards.model_dump_json()) < 260_000  # the Worker reads it in 10 milliseconds
     known = {c["id"]: c for c in cards.suppliers}
@@ -153,6 +155,24 @@ def test_a_part_that_fails_is_told_once_and_so_is_its_return():
     [(incident, over)] = health.follow(later, {"official": False}, NOW + 2 * HOUR)
     assert over and incident.ended_at == NOW + 2 * HOUR
     assert len(later.incidents) == 1
+
+
+def test_only_an_urgent_page_that_can_be_read_asks_for_an_early_pass(days, data):
+    run = days.check(hours=1)
+    watch = next(w for w in data.watch if w.offer and w.offer.supplier == "nosolomerch")
+    ranked = days.files.opportunities
+    next(o for o in ranked.items if o.id == OFFER).tier = "hot"
+    review = Review(run, days.files, make_settings(), {})
+    source, due = run.state.sources[watch.id], NOW + timedelta(minutes=5)
+    others = [s for name, s in run.state.sources.items() if name != watch.id]
+    for other in others:
+        other.failures = 1
+    source.failures, source.next_run_at = 0, due
+    review._set_pace(ranked)
+    assert run.live.health.due_at == due
+    source.failures = 1
+    review._set_pace(ranked)
+    assert run.live.health.due_at is None
 
 
 def test_nothing_is_said_of_what_was_not_measured():

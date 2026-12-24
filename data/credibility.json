@@ -9130,5 +9130,325 @@
     "checked_at": "2026-12-24T15:16:00Z"
    }
   ]
+ },
+ {
+  "supplier": "op-shop-it",
+  "checked_at": "2026-12-24T15:26:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/opshop.it",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 12,
+    "recent_count": 3,
+    "one_star_percent": 0,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A pre-order from November 2025 arrived on time.",
+      "text_he": "הזמנה מוקדמת מנובמבר 2025 הגיעה בזמן.",
+      "latest": "2026-01"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping and good packaging.",
+      "text_he": "משלוח מהיר ואריזה טובה.",
+      "latest": "2026-01"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Kind and responsive staff.",
+      "text_he": "צוות אדיב שעונה.",
+      "latest": "2025-08"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Prices described as good.",
+      "text_he": "המחירים מתוארים כטובים.",
+      "latest": "2025-08"
+     }
+    ],
+    "checked_at": "2026-12-24T15:26:00Z",
+    "as_of": "2026-12-24T15:26:00Z",
+    "caution": {
+     "en": "Only 12 reviews, and three from the last year.",
+     "he": "רק 12 ביקורות, מתוכן שלוש מהשנה האחרונה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/03922150986",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number on the shop's site as active, for OUTPLAYED GAMING S.R.L. in Milan, the company the store names.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבאתר החנות פעיל, על שם OUTPLAYED GAMING S.R.L. במילאנו, החברה שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "ktcards-de",
+  "checked_at": "2026-12-24T15:26:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ktcards.de/Impressum",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice gives an address at Am Markt 9, Kaltenkirchen, and VAT number DE363683470. It names no company register.",
+    "text_he": "הפרטים המשפטיים מציינים כתובת ב-Am Markt 9, Kaltenkirchen, ומספר מע\"מ DE363683470. לא מוזכר מרשם חברות.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ktcards.de/KTCards-Dein-Sammelkartenladen-in-Kaltenkirchen-Pokemon-One-Piece-mehr",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "supplier_document",
+    "text": "The shop says it moved to larger rooms in November 2024, so it has traded at least since then.",
+    "text_he": "החנות כותבת שעברה למקום גדול יותר בנובמבר 2024, ולכן היא פעילה לפחות מאז.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-11-18"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T15:26:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "actionfiguremania-it",
+  "checked_at": "2026-12-24T15:26:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.trustami.com/review/teate-cash-carry-di-rating",
+    "rating": 4.87,
+    "scale": 5,
+    "count": 1699,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery and good packaging.",
+      "text_he": "משלוח מהיר ואריזה טובה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some report damage on the way and high shipping costs.",
+      "text_he": "יש שמדווחים על נזק בדרך ועל משלוח יקר.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-24T15:26:00Z",
+    "as_of": "2026-12-24T15:26:00Z",
+    "caution": {
+     "en": "Ratings of the shop's Amazon sales in five countries, collected by Trustami. They are not about orders on its own site.",
+     "he": "דירוגים על המכירות של החנות באמזון בחמש מדינות, שנאספו על ידי Trustami. הם לא על הזמנות באתר שלה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/02351530692",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number on the shop's site as active, under the trade name ACTIONFIGUREMANIA in Chieti.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבאתר החנות פעיל, תחת השם ACTIONFIGUREMANIA בקייטי.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.reteimprese.it/giocattoli-giochi-dettaglio/chieti/azienda/2531221",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "third_party_report",
+    "text": "An Italian business directory lists the shop in Chieti with the same website.",
+    "text_he": "מדריך עסקים איטלקי מציג את החנות בקייטי עם אותו אתר.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T15:26:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "manga-comics-market",
+  "checked_at": "2026-12-24T15:26:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/mangacomicsmarket.it",
+    "rating": 3.8,
+    "scale": 5,
+    "count": 33,
+    "recent_count": 3,
+    "one_star_percent": 30,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping and good packaging.",
+      "text_he": "משלוח מהיר ואריזה טובה.",
+      "latest": "2024-12"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Paid orders were cancelled because items were not available.",
+      "text_he": "הזמנות ששולמו בוטלו כי המוצרים לא היו זמינים.",
+      "latest": "2025-06"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Refunds came late, and some buyers used PayPal to get their money back.",
+      "text_he": "ההחזרים התעכבו, וחלק מהקונים נעזרו ב-PayPal כדי לקבל את הכסף.",
+      "latest": "2025-06"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer reports comics that never arrived and no answer from the seller.",
+      "text_he": "קונה אחד מדווח על קומיקס שלא הגיע ועל מוכר שלא ענה.",
+      "latest": "2026-01"
+     }
+    ],
+    "checked_at": "2026-12-24T15:26:00Z",
+    "as_of": "2026-12-24T15:26:00Z",
+    "caution": {
+     "en": "It is a marketplace, so the experience depends on the seller.",
+     "he": "זה אתר שמוכרים בו מוכרים שונים, ולכן החוויה תלויה במוכר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/03156410593",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number on the shop's site as active, for MANGA COMICS MARKET SRL S in Formia, the company the store names.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבאתר החנות פעיל, על שם MANGA COMICS MARKET SRL S ב-Formia, החברה שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "il-covo-del-nerd",
+  "checked_at": "2026-12-24T15:26:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/ilcovodelnerd.com",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 2851,
+    "recent_count": 632,
+    "one_star_percent": 4,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping and secure packaging.",
+      "text_he": "משלוח מהיר ואריזה בטוחה.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Quick, helpful support.",
+      "text_he": "שירות מהיר ועוזר.",
+      "latest": "2025-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Orders delayed before Christmas. The shop answered that the carrier and the season were the cause.",
+      "text_he": "הזמנות התעכבו לפני חג המולד. החנות ענתה שהסיבה היא חברת השליחות והעונה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A pre-order was late and the shop said little about it.",
+      "text_he": "הזמנה מוקדמת התעכבה, והחנות כמעט לא עדכנה.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-24T15:26:00Z",
+    "as_of": "2026-12-24T15:26:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/03931320711",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number on the shop's site as active, under the trade name IL COVO DEL NERD in Foggia.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבאתר החנות פעיל, תחת השם IL COVO DEL NERD בפוג'ה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.statoquotidiano.it/03/11/2022/covo-del-nerd-di-foggia-al-lucca-comics-nostro-brand-forte-di-10-anni/958362/",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "third_party_report",
+    "text": "A local newspaper wrote in November 2022 that the brand was 10 years old.",
+    "text_he": "עיתון מקומי כתב בנובמבר 2022 שהמותג קיים 10 שנים.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2012-12-31"
+   },
+   {
+    "url": "https://italiarecensioni.com/apulia/the-den-of-the-nerd-751",
+    "checked_at": "2026-12-24T15:26:00Z",
+    "kind": "third_party_report",
+    "text": "An Italian review site lists the shop at Viale Michelangelo 133, Foggia, the address in its terms.",
+    "text_he": "אתר ביקורות איטלקי מציג את החנות ב-Viale Michelangelo 133, פוג'ה, הכתובת שבתקנון.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]

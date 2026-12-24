@@ -1120,5 +1120,60 @@
     "next_step": "Check by hand when the page opens.",
     "next_step_he": "לבדוק ידנית כשהעמוד ייפתח.",
     "found_at": "2026-12-24T15:19:25Z"
+  },
+  {
+    "id": "topbox-mo",
+    "name": "Top Box",
+    "country": "MO",
+    "website": "https://topbox.e-sales.app/",
+    "reason": "A shop in Macau, by the address on its page. Lists NT-01 at 500 MOP without an edition, unit or stock status.",
+    "reason_he": "חנות במקאו, לפי הכתובת בעמוד שלה. מציגה את NT-01 ב-500 פטקות מקאו, בלי מהדורה, יחידה או מצב מלאי.",
+    "next_step": "Find its terms and shipping, and what the price is for.",
+    "next_step_he": "למצוא את התקנון והמשלוחים שלה, ולמה המחיר מתייחס.",
+    "found_at": "2026-12-24T16:27:22Z"
+  },
+  {
+    "id": "bay-games-uk",
+    "name": "Bay Games",
+    "country": null,
+    "website": null,
+    "reason": "A price comparison site, cardwatch.eu, shows an NT-01 case of 12 boxes there at £3,000. Its own site was not found by search.",
+    "reason_he": "אתר השוואת המחירים cardwatch.eu מציג אצלה קייס NT-01 של 12 בוקסים ב-3,000 ליש״ט. האתר שלה לא נמצא בחיפוש.",
+    "next_step": "Find its own site and read the listing.",
+    "next_step_he": "למצוא את האתר שלה ולקרוא את דף המוצר.",
+    "found_at": "2026-12-24T16:27:22Z"
+  },
+  {
+    "id": "master-of-games-es",
+    "name": "Master of Games",
+    "country": null,
+    "website": null,
+    "reason": "A price comparison site, cardwatch.eu, shows a pre-order of 12 English NT-01 boxes there at €3,499.95. Its own site was not found by search.",
+    "reason_he": "אתר השוואת המחירים cardwatch.eu מציג אצלה הזמנה מוקדמת של 12 בוקסים NT-01 באנגלית ב-3,499.95 אירו. האתר שלה לא נמצא בחיפוש.",
+    "next_step": "Find its own site and read the listing.",
+    "next_step_he": "למצוא את האתר שלה ולקרוא את דף המוצר.",
+    "found_at": "2026-12-24T16:27:22Z"
+  },
+  {
+    "id": "pokebox-au",
+    "name": "PokeBox",
+    "country": "AU",
+    "website": "https://www.pokebox.com.au/",
+    "reason": "Lists an NT-01 box by a web search. Its robots.txt keeps programs out of its policy pages, so its terms were not read.",
+    "reason_he": "לפי חיפוש ברשת היא מציגה בוקס NT-01. קובץ robots.txt חוסם תוכנות מעמודי המדיניות, ולכן התקנון לא נקרא.",
+    "next_step": "Read its terms and listing by hand.",
+    "next_step_he": "לקרוא ידנית את התקנון ואת דף המוצר.",
+    "found_at": "2026-12-24T16:29:29Z"
+  },
+  {
+    "id": "cartell-games-au",
+    "name": "Cartell Games",
+    "country": "AU",
+    "website": "https://www.cartellgames.com.au/",
+    "reason": "Lists an NT-01 booster display by a web search. Its terms bar robots and AI tools, so the listing was not opened.",
+    "reason_he": "לפי חיפוש ברשת היא מציגה בוקס NT-01. התקנון אוסר רובוטים וכלי AI, ולכן דף המוצר לא נפתח.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-24T16:29:29Z"
   }
 ]

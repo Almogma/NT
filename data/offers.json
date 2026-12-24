@@ -333,14 +333,18 @@
     "supplier": "banana-games",
     "product": "nt-01-en",
     "unit": "booster_box",
-    "price": null,
+    "price": {
+      "amount": 389,
+      "currency": "USD"
+    },
     "state": "sold_out",
     "quantity": null,
     "max_per_customer": null,
     "note": null,
     "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
-    "checked_at": "2026-12-24T09:35:00Z",
-    "status": "unverified"
+    "checked_at": "2026-12-24T16:27:22Z",
+    "status": "unverified",
+    "title": "[PREORDER] Naruto Card Game - NT-01 - Enter: Naruto Uzumaki - Booster Box - 2027-06-25"
   },
   {
     "supplier": "gameology",
@@ -625,7 +629,7 @@
     "max_per_customer": 3,
     "note": "Marked as a pre-order, but not in stock, with a notify button.",
     "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
-    "checked_at": "2026-12-23T12:23:00Z",
+    "checked_at": "2026-12-24T14:53:00Z",
     "status": "unverified"
   },
   {
@@ -766,7 +770,7 @@
     "max_per_customer": null,
     "note": "For shops and distributors only. Order by 4 January 2027, subject to allocation. The page shows 119.76 without a currency.",
     "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
-    "checked_at": "2026-12-23T12:24:00Z",
+    "checked_at": "2026-12-24T16:27:22Z",
     "status": "unverified",
     "title": "Booster Box Display Naruto Uzumaki (24 Sobres) Inglés NT-01 - Naruto Card Game"
   },
@@ -1038,9 +1042,9 @@
     "state": "preorder",
     "quantity": null,
     "max_per_customer": null,
-    "note": null,
+    "note": "Deposit now and the balance on arrival. Pre-orders close on 26 December 2026. Supply is not guaranteed.",
     "url": "https://www.pochacards.com/shop/box-nt-01",
-    "checked_at": "2026-12-24T13:00:51Z",
+    "checked_at": "2026-12-24T16:27:22Z",
     "status": "unverified",
     "title": "NT-01 火影忍者咭牌遊戲 補充包第一彈 漩渦鳴人登場！（日版原盒／原箱）"
   },
@@ -1224,52 +1228,64 @@
     "supplier": "banana-games",
     "product": "st-01-en",
     "unit": "starter_deck",
-    "price": null,
+    "price": {
+      "amount": 65,
+      "currency": "USD"
+    },
     "state": "sold_out",
     "quantity": null,
     "max_per_customer": null,
-    "note": null,
+    "note": "Sold as one \"unit\". The page does not say whether that is a single item or a whole display.",
     "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st01-naruto-uzumaki-starter-deck-2027-06-25",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T16:27:22Z",
     "status": "unverified"
   },
   {
     "supplier": "banana-games",
     "product": "st-02-en",
     "unit": "starter_deck",
-    "price": null,
+    "price": {
+      "amount": 65,
+      "currency": "USD"
+    },
     "state": "sold_out",
     "quantity": null,
     "max_per_customer": null,
-    "note": null,
+    "note": "Sold as one \"unit\". The page does not say whether that is a single item or a whole display.",
     "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st02-sasuke-uchiha-starter-deck-2027-06-25",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T16:27:22Z",
     "status": "unverified"
   },
   {
     "supplier": "banana-games",
     "product": "st-03-en",
     "unit": "starter_deck",
-    "price": null,
+    "price": {
+      "amount": 65,
+      "currency": "USD"
+    },
     "state": "sold_out",
     "quantity": null,
     "max_per_customer": null,
-    "note": null,
+    "note": "Sold as one \"unit\". The page does not say whether that is a single item or a whole display.",
     "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st03-gaara-starter-deck-2027-06-25",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T16:27:22Z",
     "status": "unverified"
   },
   {
     "supplier": "banana-games",
     "product": "dp-01-en",
     "unit": "double_pack",
-    "price": null,
+    "price": {
+      "amount": 65,
+      "currency": "USD"
+    },
     "state": "sold_out",
     "quantity": null,
     "max_per_customer": null,
-    "note": null,
+    "note": "Sold as one \"unit\". The page does not say whether that is a single item or a whole display.",
     "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-dp01-double-pack-set-vol-1-2027-08-20",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T16:27:22Z",
     "status": "unverified"
   },
   {
@@ -1296,9 +1312,9 @@
     "state": "sold_out",
     "quantity": null,
     "max_per_customer": null,
-    "note": null,
+    "note": "Deposit now and the balance on arrival. Pre-orders close on 26 December 2026. Supply is not guaranteed.",
     "url": "https://www.pochacards.com/shop/box-nt-01",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-24T16:27:22Z",
     "status": "unverified"
   },
   {
@@ -1459,5 +1475,103 @@
     "checked_at": "2026-12-24T15:19:25Z",
     "status": "unverified",
     "title": "Box Naruto Card Game NT-01 Enter: Naruto Uzumaki ENG"
+  },
+  {
+    "supplier": "banana-games",
+    "product": "nt-01-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 4657,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "checked_at": "2026-12-24T16:27:22Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "barto-store",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 110,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 3,
+    "note": "Reservations are sold out. A form tells buyers if more open. For registered customers.",
+    "url": "https://bartostore.es/producto/naruto-card-game-nt-01-enter-naruto-uzumaki-%C2%B7-caja-de-24-sobres-ingles/",
+    "checked_at": "2026-12-24T16:29:29Z",
+    "status": "unverified",
+    "title": "Naruto Card Game NT-01 «Enter: Naruto Uzumaki!» · Caja de 24 sobres (inglés)"
+  },
+  {
+    "supplier": "barto-store",
+    "product": "dp-01-en",
+    "unit": "double_pack",
+    "price": {
+      "amount": 34,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 3,
+    "note": "Reservations are sold out. A form tells buyers if more open. For registered customers.",
+    "url": "https://bartostore.es/producto/naruto-card-game-dp-01-%C2%B7-double-pack-set-vol-1-ingles/",
+    "checked_at": "2026-12-24T16:29:29Z",
+    "status": "unverified",
+    "title": "Naruto Card Game DP-01 · Double Pack Set Vol.1 (inglés)"
+  },
+  {
+    "supplier": "barto-store",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 24,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Reservations are sold out.",
+    "url": "https://bartostore.es/producto/naruto-card-game-st-01-%C2%B7-mazo-de-inicio-naruto-uzumaki-ingles/",
+    "checked_at": "2026-12-24T16:29:29Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "barto-store",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 24,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Reservations are sold out.",
+    "url": "https://bartostore.es/producto/naruto-card-game-st-02-%C2%B7-mazo-de-inicio-sasuke-uchiha-ingles/",
+    "checked_at": "2026-12-24T16:29:29Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "barto-store",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 24,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Reservations are sold out.",
+    "url": "https://bartostore.es/producto/naruto-card-game-st-03-%C2%B7-mazo-de-inicio-gaara-ingles/",
+    "checked_at": "2026-12-24T16:29:29Z",
+    "status": "unverified"
   }
 ]
