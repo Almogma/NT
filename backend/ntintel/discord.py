@@ -1,148 +1,333 @@
-"""News as Discord shows it: one embed for each item, with the offer's card where there is one."""
+"""News as Discord shows it: one embed for each item, with the offer's card where there is one.
 
-from collections.abc import Callable, Mapping
+The words, icons and pictures are the Telegram bot's (frontend/telegram), so both look alike."""
+
+from collections.abc import Callable, Iterable, Mapping
 from datetime import datetime
 from typing import Any
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 from ntintel.games import ROOT
-from ntintel.items import Item, money
+from ntintel.items import UNITS, Item, money
 
 SITE = "https://almogma.github.io/NT/"
+NAME, ICON = "TCG MA", f"{SITE}icon-512.png"
 PICTURES = ROOT / "frontend" / "public" / "bot"  # drawn for the bot, and published with the site
 ISRAEL = ZoneInfo("Asia/Jerusalem")
 MOST = 10  # embeds, by Discord's own limit
-TEXT = 380  # characters of a description, so that ten embeds stay under Discord's 6,000 together
-GREEN, BLUE, GOLD, RED, GREY = 0x2ECC71, 0x3498DB, 0xF1C40F, 0xE74C3C, 0x95A5A6
-COLOURS = {
-    "opportunity": GREEN,
-    "good_price": GREEN,
-    "box_offer": BLUE,
-    "case_offer": BLUE,
-    "official_update": GOLD,
-    "new_product": GOLD,
-    "msrp_published": GOLD,
-    "msrp_changed": GOLD,
-    "health": RED,
+LARGE = 3  # with more cards than this in one message the pictures become small
+LONGEST = 5800  # characters of all embeds in one message. Discord allows 6,000
+TEXT = 1000
+WAITING = 6
+GREEN, AMBER, ORANGE, BLUE = 0x2ECC71, 0xF1C40F, 0xE67E22, 0x3498DB
+GOLD, RED, GREY = 0xC9A227, 0xE74C3C, 0x95A5A6
+STYLES = {  # an icon, and a colour for what has no price
+    "opportunity": ("🔥", GREEN),
+    "good_price": ("💎", GREEN),
+    "box_offer": ("🛡", BLUE),
+    "case_offer": ("📦", BLUE),
+    "restock": ("🔄", BLUE),
+    "preorder_open": ("📝", BLUE),
+    "price_down": ("📉", BLUE),
+    "official_update": ("🏛", GOLD),
+    "new_product": ("🆕", GOLD),
+    "msrp_published": ("🏛", GOLD),
+    "msrp_changed": ("🏛", GOLD),
+    "health": ("🩺", RED),
 }
 WORDS = {
     "en": {
-        "price": "Price",
-        "deposit": "Deposit",
+        "ja": "Japanese",
+        "en": "English",
+        "none": "No price shown yet",
+        "deposit": "deposit only",
         "before": "was {price}",
-        "reference": "Against {what}",
-        "msrp": "the official price",
+        "above": "{n}% above {what}",
+        "below": "{n}% below {what}",
+        "at": "At {what}",
+        "official": "the official price",
         "estimate": "our estimate",
-        "shop": "Store",
-        "unrated": "not scored",
-        "score": "score {n}/100",
-        "ships": "Shipping",
+        "shop": "🏪 Store",
+        "credibility": "🛡 Credibility",
+        "unrated": "No score yet",
+        "ships": "🚚 Shipping",
         "israel": "Israel",
         "usa": "USA",
-        "state": "Status",
+        "state": "📦 Status",
         "preorder": "Pre-order open",
         "in_stock": "In stock",
+        "sold_out": "Sold out",
         "until": "until {day}",
-        "read": "Last read",
-        "links": "Links",
-        "buy": "Product page",
-        "more": "Details and proof",
+        "checked": "Checked {when}",
+        "unsure": "⚠️ Shipping to Israel is not confirmed",
+        "never": "⛔ Does not ship to Israel",
+        "buy": "🛒 To the store",
+        "proof": "🔎 Details and proof",
+        "compare": "⚖️ Compare prices",
         "unknown": "not stated",
+        "now": "🟢 Open now at reliable stores",
+        "now_text": "Open for orders when last read, at the time on each card. Not news."
+        " Stores with a credibility score of 70 and above. ❔ means that shipping"
+        " there is not confirmed.",
+        "now_none": "Right now no reliable store that ships to Israel or the USA has a box or a"
+        " case open.",
+        "waiting": "⏳ Sold out, and watched",
+        "waiting_text": "A message comes here when one of them opens again:",
     },
     "he": {
-        "price": "מחיר",
-        "deposit": "מקדמה",
+        "ja": "יפנית",
+        "en": "אנגלית",
+        "none": "עוד לא מוצג מחיר",
+        "deposit": "מקדמה בלבד",
         "before": "היה {price}",
-        "reference": "מול {what}",
-        "msrp": "המחיר הרשמי",
-        "estimate": "ההערכה שלנו",
-        "shop": "חנות",
-        "unrated": "בלי ציון",
-        "score": "ציון {n}/100",
-        "ships": "משלוח",
+        "above": "{n}% מעל {what}",
+        "below": "{n}% מתחת ל{what}",
+        "at": "כמו {what}",
+        "official": "המחיר הרשמי",
+        "estimate": "האומדן שלנו",
+        "shop": "🏪 חנות",
+        "credibility": "🛡 אמינות",
+        "unrated": "אין עדיין ציון",
+        "ships": "🚚 משלוח",
         "israel": "ישראל",
         "usa": "ארה״ב",
-        "state": "מצב",
+        "state": "📦 מצב",
         "preorder": "הזמנה מוקדמת פתוחה",
         "in_stock": "במלאי",
+        "sold_out": "אזל",
         "until": "עד {day}",
-        "read": "נבדק לאחרונה",
-        "links": "קישורים",
-        "buy": "לעמוד המוצר בחנות",
-        "more": "פרטים והוכחות",
+        "checked": "נבדק {when}",
+        "unsure": "⚠️ המשלוח לישראל לא מאומת",
+        "never": "⛔ לא שולחת לישראל",
+        "buy": "🛒 לחנות",
+        "proof": "🔎 פרטים והוכחות",
+        "compare": "⚖️ השוואת מחירים",
         "unknown": "לא צוין",
+        "now": "🟢 פתוח עכשיו בחנויות אמינות",
+        "now_text": "מה שהיה פתוח להזמנה בבדיקה האחרונה, והשעה רשומה בכל כרטיס. לא חדשות."
+        " רק חנויות עם ציון אמינות 70 ומעלה. ❔ פירושו שהמשלוח ליעד הזה לא אומת.",
+        "now_none": "כרגע אין בוקס או קייס פתוח בחנות אמינה ששולחת לישראל או לארה״ב.",
+        "waiting": "⏳ אזלו, ונמצאים במעקב",
+        "waiting_text": "תגיע לכאן הודעה כשאחד מהם ייפתח שוב:",
     },
 }
 SHIPS = {"confirmed": "✅", "yes": "✅", "no": "❌"}  # any other answer: nobody knows yet
+Card = Mapping[str, Any]
+Embed = dict[str, Any]
 
 
-def embed(
-    item: Item, card: Mapping[str, Any] | None, language: str, more: Callable[[Item], list[str]]
-) -> dict[str, Any]:
-    found = {
-        "title": getattr(item.title, language)[:250],
-        "url": item.url,
-        "color": COLOURS.get(item.kind, GREY),
-        "timestamp": item.found_at.isoformat(),
-        "footer": {"text": "TCG MA"},
-    }
-    if not card:
-        return found | {"description": "\n".join(more(item))[:TEXT]}
-    found |= {"url": card["url"], "fields": _fields(item, card, WORDS[language])}
-    if picture := _picture(card["product"]):
-        found["thumbnail"] = {"url": picture}
+def size(embed: Embed) -> int:
+    """What Discord counts of an embed against its limit for one message."""
+    texts = [embed.get("title"), embed.get("description")]
+    texts += [embed.get("author", {}).get("name"), embed.get("footer", {}).get("text")]
+    texts += [text for f in embed.get("fields", []) for text in (f["name"], f["value"])]
+    return sum(len(t) for t in texts if t)
+
+
+def parts(embeds: Iterable[Embed]) -> list[list[Embed]]:
+    """As many messages as their number and length ask for."""
+    found: list[list[Embed]] = [[]]
+    for one in embeds:
+        full = len(found[-1]) == MOST or sum(map(size, found[-1])) + size(one) > LONGEST
+        if found[-1] and full:
+            found.append([])
+        found[-1].append(one)
     return found
 
 
-def _fields(item: Item, card: Mapping[str, Any], words: Mapping[str, str]) -> list[dict[str, Any]]:
-    price, shop, bought = card["price"], card["supplier"], card["purchase"]
-    shown = _ltr(money(price["minor"], price["currency"]))
-    cost = shown or words["unknown"]
-    if shown and price["ils"] is not None:
-        cost = f"**{_ltr(f'₪{price["ils"]:,}')}**\n{shown}"
-    if was := _ltr(money(item.previous_price_minor, item.currency)):
-        cost += f"\n{words['before'].format(price=was)}"
-    fields = [(words["deposit" if price["kind"] == "deposit" else "price"], cost)]
+def message(embeds: Iterable[Embed]) -> dict[str, Any]:
+    """Under the app's own name and icon. Outside text must not be able to call @everyone."""
+    return {
+        "username": NAME,
+        "avatar_url": ICON,
+        "embeds": [*embeds],
+        "allowed_mentions": {"parse": []},
+    }
+
+
+def embed(
+    item: Item,
+    card: Card | None,
+    language: str,
+    more: Callable[[Item], list[str]],
+    large: bool = True,
+) -> Embed:
+    icon, colour = STYLES.get(item.kind, ("📰", GREY))
+    title = getattr(item.title, language)
+    if card:
+        said, _, rest = title.partition(": ")
+        was = money(item.previous_price_minor, item.currency)
+        return offer(card, language, f"{icon} {said}" if rest else icon, was, large)
+    return {
+        "title": _side(f"{icon} {title}", language)[:250],
+        "url": item.url,
+        "color": colour,
+        "description": "\n".join(more(item))[:TEXT],
+        "timestamp": item.found_at.isoformat(),
+        "footer": {"text": NAME, "icon_url": ICON},
+    }
+
+
+def offer(
+    card: Card, language: str, head: str, was: str | None = None, large: bool = True
+) -> Embed:
+    words, product, shop = WORDS[language], card["product"], card["supplier"]
+    unit = UNITS.get(product["unit"] or "")
+    name = product["code"] or product["name"]
+    name = f"{getattr(unit, language)} {name}" if unit else name
+    read = card["verification"]["verified_at"]
+    checked = words["checked"].format(when=_clock(read)) if read else None
+    lines = _price(card["price"], words, was)
+    if card["shipping"]["israel"] != "confirmed":
+        never = card["shipping"]["israel"] == "no"
+        lines.append(f"**{words['never' if never else 'unsure']}**")
+    if checked:
+        lines.append(f"🕐 {checked}")
+    shown: Embed = {
+        "author": {"name": _side(head, language)[:250]},
+        "title": _side(f"{name} · {words[product['language']]}", language)[:250],
+        "url": card["url"],
+        "color": _quality(card["price"]),
+        "description": _sides("\n".join([*lines, "", _links(card, words)]), language),
+        "fields": [
+            {"name": name, "value": _sides(value, language), "inline": True}
+            for name, value in _fields(card, shop, words)
+        ],
+        "footer": {"text": NAME, "icon_url": ICON},
+    }
+    if picture := _picture(product):
+        shown["image" if large else "thumbnail"] = {"url": picture}
+    return shown
+
+
+def _price(price: Card, words: Mapping[str, str], was: str | None) -> list[str]:
+    own = _ltr(money(price["minor"], price["currency"]))
+    if own is None:
+        return [f"### {words['none']}"]
+    ils = None if price["ils"] is None else _ltr(f"₪{price['ils']:,}")
+    lines = [f"# {ils or own}"]
+    small = [own if ils else None, words["deposit"] if price["kind"] == "deposit" else None]
+    small.append(f"📉 {words['before'].format(price=_ltr(was))}" if was else None)
+    lines.append(" · ".join(filter(None, small)))
     if price["reference"] and price["premium"] is not None:
-        name = words["msrp" if price["reference"]["kind"] == "msrp" else "estimate"]
-        fields.append((words["reference"].format(what=name), _ltr(f"{price['premium']:+.0f}%")))
-    score = shop["credibility"]
-    rated = words["unrated"] if score is None else words["score"].format(n=score)
-    fields.append((words["shop"], f"{_plain(shop['name'])}\n{rated}"))
-    ships = (f"{words[to]} {SHIPS.get(card['shipping'][to], '❔')}" for to in ("israel", "usa"))
-    fields.append((words["ships"], "\n".join(ships)))
+        n = round(price["premium"])
+        what = words["estimate" if price["reference"]["kind"] == "estimate" else "official"]
+        said = words["above" if n > 0 else "below" if n < 0 else "at"].format(n=abs(n), what=what)
+        lines.append(f"🎯 **{said}**")
+    return [line for line in lines if line]
+
+
+def _fields(card: Card, shop: Card, words: Mapping[str, str]) -> list[tuple[str, str]]:
+    bought, score = card["purchase"], shop["credibility"]
+    flag = _flag(shop["country"])
+    ships = [f"{SHIPS.get(card['shipping'][to], '❔')} {words[to]}" for to in ("israel", "usa")]
     state = words.get(bought["state"], words["unknown"])
     if bought["deadline"]:
         day = f"{datetime.fromisoformat(bought['deadline']):%d.%m}"
-        state += f"\n{words['until'].format(day=day)}"
-    fields.append((words["state"], state))
-    if read := card["verification"]["verified_at"]:
-        fields.append(
-            (words["read"], f"{datetime.fromisoformat(read).astimezone(ISRAEL):%d.%m %H:%M}")
-        )
-    links = [_link(words["buy"], card["url"]), _link(words["more"], item.url)]
+        state += f"\n⏰ {words['until'].format(day=day)}"
+    rated = words["unrated"] if score is None else f"{meter(score)}\n**{_ltr(f'{score}/100')}**"
     return [
-        *({"name": name, "value": value, "inline": True} for name, value in fields),
-        {"name": words["links"], "value": " · ".join(links), "inline": False},
+        (words["shop"], f"**{plain(shop['name'])}** {flag}".strip()),
+        (words["credibility"], rated),
+        (words["ships"], "\n".join(ships)),
+        (words["state"], state),
     ]
 
 
-def _picture(product: Mapping[str, Any]) -> str | None:
+def _links(card: Card, words: Mapping[str, str]) -> str:
+    where = (
+        (words["buy"], card["url"]),
+        (words["proof"], f"{SITE}#/opportunities?id={_escaped(card['id'])}"),
+        (words["compare"], f"{SITE}#/prices?product={_escaped(card['product']['id'])}"),
+    )
+    return " · ".join(f"[{text}]({_escaped(url, whole=True)})" for text, url in where)
+
+
+def _escaped(text: str, whole: bool = False) -> str:
+    return quote(text, safe=":/?#&=%+,;@!~." if whole else "")
+
+
+def _quality(price: Card) -> int:
+    premium = price["premium"]
+    if price["minor"] is None or premium is None:
+        return BLUE
+    return GREEN if premium <= 10 else AMBER if premium <= 50 else ORANGE
+
+
+def open_now(offers: list[Card], waiting: list[Card], language: str, now: datetime) -> list[Embed]:
+    """A look at what is open, sent when somebody asks for it. Its head says that it is no news."""
+    words = WORDS[language]
+    head: Embed = {
+        "title": _side(words["now"], language),
+        "url": f"{SITE}#/prices",
+        "color": GREEN if offers else GREY,
+        "description": _side(words["now_text" if offers else "now_none"], language),
+        "timestamp": now.isoformat(),
+        "footer": {"text": NAME, "icon_url": ICON},
+    }
+    shown = [offer(c, language, words["now"], None, len(offers) <= LARGE) for c in offers]
+    if not waiting:
+        return [head, *shown]
+    lines = [words["waiting_text"]]
+    for card in waiting[:WAITING]:
+        price, unit = card["price"], UNITS.get(card["product"]["unit"] or "")
+        cost = _ltr(f"₪{price['ils']:,}") if price["ils"] is not None else words["none"]
+        name = f"[{plain(card['supplier']['name'])}]({_escaped(card['url'], whole=True)})"
+        kind = getattr(unit, language) if unit else ""
+        lines.append(f"• {kind} · {name} · **{cost}** · 🛡 {card['supplier']['credibility']}")
+    return [
+        head,
+        *shown,
+        {
+            "title": _side(words["waiting"], language),
+            "color": GREY,
+            "description": "\n".join(_side(line, language) for line in lines),
+        },
+    ]
+
+
+def meter(score: int) -> str:
+    """Ten steps, as the bot draws them."""
+    full = (score + 5) // 10
+    return "▰" * full + "▱" * (10 - full)
+
+
+def _picture(product: Card) -> str | None:
     for name in (f"{product['id']}-{product['unit']}", product["id"]):
         if (PICTURES / f"{name}.jpg").is_file():
             return f"{SITE}bot/{name}.jpg"
     return None
 
 
-def _link(text: str, url: str) -> str:
-    return f"[{text}]({url.replace('(', '%28').replace(')', '%29')})"
+def _flag(country: str | None) -> str:
+    if not country or len(country) != 2 or not country.isalpha():
+        return ""
+    return "".join(chr(0x1F1E6 + ord(c) - ord("A")) for c in country.upper())
 
 
-def _plain(name: str | None) -> str:
+def _clock(at: str) -> str:
+    return f"{datetime.fromisoformat(at).astimezone(ISRAEL):%d.%m %H:%M}"
+
+
+def plain(name: str | None) -> str:
     """A shop's name must not become a link or a format of Discord's."""
-    return "".join(c for c in name or "" if c not in "[]()*_~`|<>")
+    return "".join(c for c in name or "" if c not in "[]()*_~`|<>#")
 
 
 def _ltr(text: str | None) -> str | None:
     """Keeps a number and its sign together inside a Hebrew line."""
     return f"\u2066{text}\u2069" if text else None
+
+
+def _sides(text: str, language: str) -> str:
+    return "\n".join(_side(line, language) for line in text.split("\n"))
+
+
+def _side(line: str, language: str) -> str:
+    """Discord takes the side of a line from its first letter, which may be a shop's or a code's."""
+    if language != "he" or not line:
+        return line
+    mark, _, rest = line.partition(" ")
+    # A heading's mark must stay first.
+    return f"{mark} \u200f{rest}" if mark.strip("#") == "" and rest else f"\u200f{line}"

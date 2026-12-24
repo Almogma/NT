@@ -9,7 +9,7 @@ import logging
 import os
 import smtplib
 import time as clock
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime, time
 from email.message import EmailMessage
@@ -230,10 +230,17 @@ def compose(
     items = sorted(items, key=lambda i: i.priority)
     shown = tuple(
         discord.embed(
-            i, (cards or {}).get(i.ref or ""), language, lambda i: _more(i, language, quotes)
+            i,
+            (cards or {}).get(i.ref or ""),
+            language,
+            lambda i: _more(i, language, quotes),
+            large=len(items) <= discord.LARGE,
         )
         for i in items[: discord.MOST]
     )
+    if left := len(items) - len(shown):
+        more = {"title": WORDS[language]["more"].format(n=left), "url": f"{SITE}#/changes"}
+        shown = (*shown, more)
     if len(items) == 1:
         [item] = items
         body = "\n".join(_more(item, language, quotes))
@@ -332,15 +339,16 @@ def _telegram(client: httpx.Client, env: Mapping[str, str], message: Message) ->
 
 
 def _discord(client: httpx.Client, env: Mapping[str, str], message: Message) -> None:
-    url = env["DISCORD_WEBHOOK_URL"].strip()
+    plain = {"title": message.title[:250], "description": message.body[:3500], "url": message.url}
+    post_discord(client, env, message.embeds or [plain])
+
+
+def post_discord(client: httpx.Client, env: Mapping[str, str], embeds: Iterable[dict]) -> None:
+    url = env.get("DISCORD_WEBHOOK_URL", "").strip()
     if not url.startswith(("https://discord.com/api/webhooks/", "https://discordapp.com/api/")):
         raise AlertError("DISCORD_WEBHOOK_URL is not a Discord webhook address")
-    embed = {"title": message.title[:250], "description": message.body[:3500], "url": message.url}
-    # Outside text must not be able to call @everyone.
-    body = {"embeds": message.embeds or [embed], "allowed_mentions": {"parse": []}}
-    if len(message.embeds) > 1:
-        body["content"] = f"**{message.title}**\n{message.url}"
-    _post(client, url, body)
+    for part in discord.parts(embeds):
+        _post(client, url, discord.message(part))
 
 
 def _email(env: Mapping[str, str], message: Message) -> None:

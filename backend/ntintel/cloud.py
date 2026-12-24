@@ -24,7 +24,7 @@ from zoneinfo import ZoneInfo
 import httpx
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
-from ntintel import alerts, daily, shipping, social
+from ntintel import alerts, daily, discord, shipping, social
 from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import Intervals, read_settings
@@ -99,6 +99,7 @@ SUBJECTS = (
         r"|予約|抽選|再販|受注|預購|抽選|再版",
     ),
 )
+SEEN_LATELY = timedelta(hours=24)  # a reading that may still be called "open now"
 BULK = 5  # more new records of one kind than this become one line
 
 log = logging.getLogger("ntintel.cloud")
@@ -354,7 +355,11 @@ class Pass:
                 due.append(watch)
         shops = [w for w in due if w.kind == "retailer"]
         first = datetime.min.replace(tzinfo=UTC)
-        refused = {w.id for w in shops if self.state.sources[w.id].last_status == 429}
+        refused = {
+            w.id
+            for w in shops
+            if any(self.state.sources[p.id].last_status == 429 for p in self._on_page(w))
+        }
         shops.sort(
             key=lambda w: (
                 w.id in refused,
@@ -365,24 +370,32 @@ class Pass:
         left_out = set() if self.shop_pages is None else {w.id for w in shops[self.shop_pages :]}
         due = [w for w in due if w.id not in left_out]
         again = [w for w in shops if w.id in refused and w.id not in left_out]
-        return _alternate([w for w in due if w.id not in refused]) + again
+        chosen = _alternate([w for w in due if w.id not in refused]) + again
+        # A page that is asked for tells about everything on it, so nothing on it has to ask again.
+        return [*{w.id: w for first in chosen for w in self._on_page(first)}.values()]
+
+    def _on_page(self, watch: Watch) -> list[Watch]:
+        return [watch, *(w for w in self.watched if w.url == watch.url and w.id != watch.id)]
 
     def told_to_slow_down(self) -> bool:
         """Shopify, which runs most of the shops, answered "too many requests" several times.
 
         The rest of its shops are left for the next pass. A shop with a server of its own is not.
         """
-        busy = sum(
-            self.state.sources[w.id].last_status == 429 for w in self.read if _shares_a_limit(w)
-        )
-        return busy >= self.patience
+        busy = {
+            w.url
+            for w in self.read
+            if _shares_a_limit(w) and self.state.sources[w.id].last_status == 429
+        }
+        return len(busy) >= self.patience
 
     def _check(self, watch: Watch, source: SourceState) -> None:
         retry_after = 0
         self.read.append(watch)
         started = time.monotonic()
         # Once a day a page is read whole even if it did not change, in case its reader did.
-        old = source.read_whole_at is None or self.now - source.read_whole_at > READ_WHOLE
+        read_at = [self.state.sources[w.id].read_whole_at for w in self._on_page(watch)]
+        old = any(at is None or self.now - at > READ_WHOLE for at in read_at)
         if old or watch.supplier:
             self.state.etags.pop(str(watch.url), None)
         try:
@@ -1295,6 +1308,35 @@ def _fingerprint(line: str) -> str:
 # ---------- Notifications ----------
 
 
+def send_open_now(
+    run: Pass, files: daily.Files, ratings: Mapping[str, Rating], env: dict[str, str], client
+) -> int:
+    """What can be ordered now, to Discord, when the owner asks for it. Returns how many offers."""
+    from ntintel import cards, outbox
+    from ntintel.hot import SEALED, premium_of, refused
+
+    deck = cards.Deck(run.data, ratings, run.state.rates, run.now, _hebrew())
+    listed = [
+        o
+        for o in (files.opportunities.items if files.opportunities else [])
+        if o.origin == "offer"
+        and o.unit in SEALED
+        and outbox.trusted(o)
+        and o.route != "none"
+        and run.now - o.verified_at <= SEEN_LATELY
+    ]
+    reach = ("direct", "us_forwarding")
+    listed.sort(key=lambda o: (o.route not in reach, o.route != "direct", premium_of(o) or 0))
+    offers = [o for o in listed if o.state in OPEN and not refused(o, run.now)]
+    waiting = [o for o in listed if o.state == "sold_out" and o.monitored and o.route in reach]
+    language = alerts.read_settings(env).language
+    embeds = discord.open_now(
+        [deck.card(o) for o in offers[:BULK]], [deck.card(o) for o in waiting], language, run.now
+    )
+    alerts.post_discord(client, env, embeds)
+    return len(offers[:BULK])
+
+
 def notify(
     run: Pass,
     env: dict[str, str],
@@ -1531,6 +1573,12 @@ def main() -> int:
         cards = {e.ref: e.card for e in files.outbox.events if e.ref and e.card}
         notify(run, env, client, test=test, problems=problems, worker_sends=worker, cards=cards)
         measure_delivery(run, files)
+        if os.environ.get("OPEN_NOW") == "true" and checks_stores:
+            try:
+                count = send_open_now(run, files, ratings, env, client)
+                log.info("discord: %d open offers sent", count)
+            except alerts.AlertError as error:
+                problems.append(f"discord: {error}")
     store(directory, run.live, run.state)
     if not checks_stores:
         files.sites = None  # it stays in the one place where the site reads it

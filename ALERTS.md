@@ -19,6 +19,8 @@
 1. בשרת שלך: **Server Settings**, ואז **Integrations**, **Webhooks**, **New Webhook**. בוחרים ערוץ ולוחצים **Copy Webhook URL** ([הסבר של דיסקורד](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)).
 2. שומרים את הכתובת כ-secret בשם `DISCORD_WEBHOOK_URL`.
 
+כדי לקבל תמונת מצב של מה שפתוח עכשיו בחנויות אמינות, מריצים את Monitor עם `open_now`.
+
 ## אימייל
 
 1. ב-Gmail צריך אימות דו-שלבי, ואז [סיסמת אפליקציה](https://myaccount.google.com/apppasswords). הסיסמה הרגילה לא תעבוד. מומלץ חשבון נפרד לשליחה, כי סיסמת אפליקציה נותנת גישה לתיבה כולה.

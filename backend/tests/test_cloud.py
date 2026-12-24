@@ -64,6 +64,24 @@ def news(run: Pass) -> list[tuple[str, str]]:
     return [(i.kind, i.title.en) for i in run.found if i.kind != "source_problem"]
 
 
+def test_a_box_and_its_case_on_one_page_are_read_together(site):
+    offers = [
+        {"price": p, "priceCurrency": "SGD", "availability": "PreOrder"} for p in ("180", "2160")
+    ]
+    product = json.dumps({"@type": "Product", "offers": offers})
+    page = f'<script type="application/ld+json">{product}</script>'
+    site.check({"shop-brints": page}, hours=1)
+    # Only the case is due, for example because it was refused in a pass of its own.
+    site.state.sources["shop-brints"].next_run_at = site.now + timedelta(hours=1)
+    site.state.sources["shop-brints-nt-01-case"].next_run_at = site.now
+    run = site.check({"shop-brints": page})
+    assert run.asked.count(site.urls["shop-brints"]) == 1
+    ids = ("shop-brints", "shop-brints-nt-01-case")
+    assert {site.state.sources[i].last_checked_at for i in ids} == {run.now}
+    read = {o.unit: o.price_minor for o in run.live.offers if o.supplier == "brints"}
+    assert read == {"booster_box": 18000, "booster_case": 216000}
+
+
 def test_a_listing_through_its_changes(site):
     def pass_with(price, availability):
         return site.check({"shop-nosolomerch": shop_page(price, availability)})

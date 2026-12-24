@@ -10,7 +10,7 @@ import pytest
 import requests
 from cryptography.hazmat.primitives.asymmetric import ec
 
-from ntintel import alerts
+from ntintel import alerts, discord
 from ntintel.alerts import AlertError, Message, Quiet, Rule, Settings, compose, deliver, fits
 from ntintel.items import Item, Text
 
@@ -166,8 +166,9 @@ def test_discord_cannot_be_made_to_ping_everyone():
 
 CARD = {
     "url": "https://shop.test/box(1)",
-    "product": {"id": "nt-01-en", "unit": "booster_box"},
-    "supplier": {"name": "Good [shop]", "credibility": 84},
+    "id": "offer:x",
+    "product": {"id": "nt-01-en", "code": "NT-01", "language": "en", "unit": "booster_box"},
+    "supplier": {"name": "Good [shop]", "country": "ES", "credibility": 84},
     "price": {
         "minor": 14000,
         "currency": "EUR",
@@ -183,32 +184,56 @@ CARD = {
 
 
 def test_discord_shows_an_offer_as_a_card():
-    offer = item(kind="box_offer", ref="offer:x", url="https://almogma.github.io/NT/#/x")
+    said = Text(en="Back: box", he="חזר למלאי: בוקס")
+    offer = item(
+        kind="box_offer", ref="offer:x", title=said, url="https://almogma.github.io/NT/#/x"
+    )
     calls: list = []
     env = {"DISCORD_WEBHOOK_URL": "https://discord.com/api/webhooks/1/x"}
     send = alerts.configured(env, client_answering(204, calls))["discord"]
     send(compose([offer, item(id="b", kind="official_update")], "he", {}, {"offer:x": CARD}))
     body = calls[0][1]
     card, plain = body["embeds"]
-    assert body["content"].startswith("**2 עדכונים**")
-    assert card["url"] == CARD["url"]
-    assert card["thumbnail"]["url"].endswith("/bot/nt-01-en-booster_box.jpg")
-    said = {f["name"]: f["value"] for f in card["fields"]}
-    assert "₪495" in said["מחיר"] and "EUR 140.00" in said["מחיר"]
-    assert "+12%" in said["מול ההערכה שלנו"]
-    assert said["חנות"] == "Good shop\nציון 84/100"
-    assert said["משלוח"] == "ישראל ✅\nארה״ב ❔"
-    assert "עד 20.01" in said["מצב"]
-    assert "https://shop.test/box%281%29" in said["קישורים"]
-    assert "fields" not in plain and plain["title"] == "הבוקס חזר"
+    assert (body["username"], body["avatar_url"][-12:]) == ("TCG MA", "icon-512.png")
+    assert (card["url"], card["color"]) == (CARD["url"], discord.AMBER)
+    assert card["image"]["url"].endswith("/bot/nt-01-en-booster_box.jpg")
+    assert "חזר" in card["author"]["name"] and "בוקס בוסטרים NT-01" in card["title"]
+    lines = card["description"].splitlines()
+    assert lines[0].startswith("# ") and "₪495" in lines[0]
+    assert "EUR 140.00" in lines[1] and "12% מעל האומדן שלנו" in lines[2]
+    assert "https://shop.test/box%281%29" in lines[-1]
+    marks = dict.fromkeys(map(ord, "\u200f\u2066\u2069"))
+    said = {f["name"]: f["value"].translate(marks) for f in card["fields"]}
+    assert said["🏪 חנות"] == "**Good shop** 🇪🇸"
+    assert said["🛡 אמינות"] == "▰▰▰▰▰▰▰▰▱▱\n**84/100**"
+    assert said["🚚 משלוח"] == "✅ ישראל\n❔ ארה״ב"
+    assert "עד 20.01" in said["📦 מצב"]
+    assert "נבדק 05.01 11:30" in card["description"] and "לא מאומת" not in card["description"]
+    assert "fields" not in plain and "הבוקס חזר" in plain["title"]
+
+
+def test_a_card_says_plainly_when_shipping_to_israel_is_not_confirmed():
+    for answer, said in (("inquiry", "המשלוח לישראל לא מאומת"), ("no", "לא שולחת לישראל")):
+        card = CARD | {"shipping": {"israel": answer, "usa": None}}
+        assert said in discord.offer(card, "he", "x")["description"]
+
+
+def test_what_is_open_now_is_not_told_as_news():
+    now = [discord.open_now([CARD], [CARD], "he", NOON), discord.open_now([], [], "he", NOON)]
+    assert "לא חדשות" in now[0][0]["description"] and len(now[0]) == 3
+    assert "₪495" in now[0][2]["description"]
+    assert len(now[1]) == 1 and "אין" in now[1][0]["description"]
 
 
 def test_a_long_list_stays_within_what_discord_takes():
+    far = CARD | {"url": f"https://shop.test/{'long-' * 60}"}
     many = [item(id=str(n), ref="offer:x", kind="box_offer") for n in range(14)]
-    embeds = compose(many, "he", {}, {"offer:x": CARD}).embeds
-    texts = [v for e in embeds for f in e["fields"] for v in (f["name"], f["value"])]
-    assert len(embeds) == 10
-    assert sum(map(len, texts)) + sum(len(e["title"]) + 6 for e in embeds) < 6000
+    embeds = compose(many, "he", {}, {"offer:x": far}).embeds
+    assert len(embeds) == 11 and "ועוד 4" in embeds[-1]["title"]
+    messages = discord.parts(embeds)
+    assert [e for m in messages for e in m] == [*embeds]
+    assert len(messages) > 1
+    assert all(len(m) <= 10 and sum(map(discord.size, m)) < 6000 for m in messages)
 
 
 def test_discord_refuses_any_other_address():
