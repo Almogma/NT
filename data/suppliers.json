@@ -335,7 +335,7 @@
     "links": [
       {
         "kind": "wholesale",
-        "url": "http://www.southernhobby.com/new_account.php"
+        "url": "https://www.southernhobby.com/new_account.php"
       },
       {
         "kind": "shipping_policy",
@@ -1113,11 +1113,11 @@
       },
       {
         "kind": "facebook",
-        "url": "http://www.facebook.com/tcgfactory"
+        "url": "https://www.facebook.com/tcgfactory"
       },
       {
         "kind": "x",
-        "url": "http://www.twitter.com/tcgfactory"
+        "url": "https://www.twitter.com/tcgfactory"
       },
       {
         "kind": "instagram",
@@ -1860,6 +1860,10 @@
       {
         "kind": "products",
         "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/tcghavennl"
       }
     ],
     "shipping": {
@@ -2609,15 +2613,15 @@
     "links": [
       {
         "kind": "shipping_policy",
-        "url": "http://www.jumanjigames.it/page/shipping-policy"
+        "url": "https://www.jumanjigames.it/page/shipping-policy"
       },
       {
         "kind": "payment_policy",
-        "url": "http://www.jumanjigames.it/page/payment-policy"
+        "url": "https://www.jumanjigames.it/page/payment-policy"
       },
       {
         "kind": "refund_policy",
-        "url": "http://www.jumanjigames.it/page/return-policy"
+        "url": "https://www.jumanjigames.it/page/return-policy"
       },
       {
         "kind": "facebook",
@@ -2703,7 +2707,7 @@
         "topic": "allocation"
       },
       {
-        "url": "http://www.jumanjigames.it/page/return-policy",
+        "url": "https://www.jumanjigames.it/page/return-policy",
         "checked_at": "2026-12-24T12:55:00Z",
         "kind": "retailer_page",
         "text": "Full refund within 14 days for an item returned still sealed. An opened item loses 20% to 60%.",
@@ -4198,7 +4202,16 @@
     ],
     "naruto_languages": [],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/japantcgdirect"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@japantcgdirect"
+      }
+    ],
     "shipping": {
       "status": "international_unconfirmed",
       "evidence": [
@@ -4637,7 +4650,12 @@
     ],
     "naruto_languages": [],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/hobbytown_my"
+      }
+    ],
     "shipping": {
       "status": "no",
       "evidence": [
@@ -4891,7 +4909,16 @@
     ],
     "naruto_languages": [],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/KiracardsTCG"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/kiracardsTCG"
+      }
+    ],
     "shipping": {
       "status": "no",
       "evidence": [
@@ -7056,7 +7083,20 @@
     ],
     "naruto_languages": [],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/Solaris.Japan"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/solarisjapan"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@solarisjapan"
+      }
+    ],
     "shipping": {
       "status": "international_unconfirmed",
       "evidence": [
@@ -7682,6 +7722,18 @@
       {
         "kind": "products",
         "url": "https://acecards.com/collections/trading-card-game/one-piece-card-game"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/AceCardsCollectibles/"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/ace_cards_collectibles/"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@ace_cards_collectibles"
       }
     ],
     "shipping": {
@@ -8634,6 +8686,10 @@
       {
         "kind": "products",
         "url": "https://chococards.be/products/naruto-card-game-booster-box-nt-01-anglais"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/chococards.be"
       }
     ],
     "shipping": {
@@ -8795,6 +8851,18 @@
       {
         "kind": "products",
         "url": "https://alphaspel.se/3153-digimon-card-game/366172-naruto-card-game-naruto-uzumaki-nt-01-booster-display-24"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/Alphaspel"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/alphaspel"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@alphaspel"
       }
     ],
     "shipping": {
@@ -9322,6 +9390,18 @@
       {
         "kind": "refund_policy",
         "url": "https://baruzcard.it/policies/refund-policy"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/Baruz89"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/baruzcard"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@baruzcard"
       }
     ],
     "shipping": {
@@ -9453,6 +9533,14 @@
       {
         "kind": "products",
         "url": "https://metamorphcenter.com/en/collections/one-piece-card-game"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/metamorph_tcg"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@metamorphcentertcg"
       }
     ],
     "shipping": {
@@ -9692,6 +9780,18 @@
       {
         "kind": "products",
         "url": "https://lorenzone.fr/collections/naruto-card-game-bandai"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/profile.php?id=61551477920855"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/lorenzone.fr"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@lorenzone_fr"
       }
     ],
     "shipping": {
@@ -12967,7 +13067,16 @@
       "en"
     ],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/tcg.europe.it"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@tcg.europe.it"
+      }
+    ],
     "shipping": {
       "status": "international_unconfirmed",
       "evidence": [
@@ -13442,7 +13551,20 @@
       "en"
     ],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/decksymazos"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/decksymazos"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@decksymazos"
+      }
+    ],
     "shipping": {
       "status": "no",
       "evidence": [
@@ -13596,6 +13718,14 @@
       {
         "kind": "refund_policy",
         "url": "https://agingros.com/policies/refund-policy"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/itacasa.padova"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/itacasa.padova"
       }
     ],
     "shipping": {
@@ -13750,7 +13880,20 @@
       "en"
     ],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/profile.php?id=100085099793420"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/onepikassaiyan"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@onepikassaiyan"
+      }
+    ],
     "shipping": {
       "status": "no",
       "evidence": [
@@ -16322,6 +16465,14 @@
       {
         "kind": "shipping_policy",
         "url": "https://www.battlecity.com.tw/ShoppingGuide/2"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/profile.php?id=100068120029147"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/battle_city7"
       }
     ],
     "shipping": {
@@ -16925,6 +17076,14 @@
       {
         "kind": "products",
         "url": "https://heavyarm-asia.com/product-category/trading-cards/one-piece-card-game/"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/Heavyarm412"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/heavyarm_asia"
       }
     ],
     "shipping": {
@@ -17738,6 +17897,14 @@
       {
         "kind": "products",
         "url": "https://www.athenscollectibles.gr/en/trading-card-games/one-piece"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/AthensCollectibles"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/athenscollectibles"
       }
     ],
     "shipping": {
@@ -17910,6 +18077,10 @@
       {
         "kind": "products",
         "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/buzzertauros"
       }
     ],
     "shipping": {
@@ -18096,6 +18267,10 @@
       {
         "kind": "refund_policy",
         "url": "https://hikarudistribution.com/policies/refund-policy"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@hikarudistribution"
       }
     ],
     "shipping": {
@@ -18666,6 +18841,14 @@
       {
         "kind": "refund_policy",
         "url": "https://ajogar.es/en/pages/condicoes-gerais-de-venda"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/ajogarviladoconde"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@ajogar"
       }
     ],
     "shipping": {
@@ -20073,6 +20256,18 @@
       {
         "kind": "products",
         "url": "https://zatu.com/products/one-piece-card-game-extra-booster-box-eb-05"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/ZatuGames/"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/zatugames/"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@zatugames"
       }
     ],
     "shipping": {
@@ -20474,6 +20669,14 @@
       {
         "kind": "products",
         "url": "https://playshop.fr/collections/one-piece-blister"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/profile.php?id=61592037326656"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/playshop.fr"
       }
     ],
     "shipping": {
@@ -20709,6 +20912,14 @@
       {
         "kind": "products",
         "url": "https://en.fantasysphere.net/jeux-de-cartes-a-collectionner/one-piece-tcg/one-piece-cg-tcg-boite-de-boosters-francais/"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/fantasysphere"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/fantasy_sphere"
       }
     ],
     "shipping": {
@@ -20842,6 +21053,14 @@
       {
         "kind": "products",
         "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/ilantcgbelgium"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@ilantcgbelgium"
       }
     ],
     "shipping": {
@@ -21108,6 +21327,10 @@
       {
         "kind": "telegram",
         "url": "https://t.me/DeckOutDen01"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@deckout_den"
       }
     ],
     "shipping": {
@@ -21401,6 +21624,14 @@
         "text": "Sells sealed One Piece boxes in Japanese and English, among them OP-18 in Japanese at ILS 350.",
         "text_he": "מוכרת קופסאות One Piece אטומות ביפנית ובאנגלית, ביניהן OP-18 ביפנית ב-350 ש\"ח.",
         "quote": null
+      },
+      {
+        "url": "https://popimon.co.il/",
+        "checked_at": "2026-12-24T13:10:00Z",
+        "kind": "retailer_page",
+        "text": "Its home page links to the Instagram and TikTok accounts of Anime Market, another shop in Kfar Saba. The two shops may have the same owner.",
+        "text_he": "דף הבית שלה מקשר לחשבונות האינסטגרם והטיקטוק של Anime Market, חנות אחרת בכפר סבא. ייתכן ששתי החנויות שייכות לאותו בעלים.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -21595,6 +21826,14 @@
       {
         "kind": "refund_policy",
         "url": "https://www.kaboom.co.il/terms-and-conditions"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/KaboomCollectible"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/kaboom_collectible"
       }
     ],
     "shipping": {
@@ -21860,6 +22099,14 @@
       {
         "kind": "products",
         "url": "https://popiece.co.il/onepiece/"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/popiecetoys"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/popiecetoys"
       }
     ],
     "shipping": {
@@ -22400,6 +22647,14 @@
       {
         "kind": "refund_policy",
         "url": "https://hfxgames.com/policies/refund-policy"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/HFXGames"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/hfxgames"
       }
     ],
     "shipping": {
@@ -22512,6 +22767,14 @@
       {
         "kind": "refund_policy",
         "url": "https://gumgumcards.com/policies/refund-policy"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/gumgum_cards/"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@gumgum.cards"
       }
     ],
     "shipping": {
@@ -22684,6 +22947,14 @@
       {
         "kind": "shipping_policy",
         "url": "https://theboosterbox.com/policies/shipping"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/theboosterboxcardgames"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/theboosterboxtcg"
       }
     ],
     "shipping": {
