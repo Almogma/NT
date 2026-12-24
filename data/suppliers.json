@@ -3107,7 +3107,15 @@
             "text_he": "מספקת בארה״ב תוך 3 עד 10 ימי עסקים אחרי הטיפול בהזמנה.",
             "quote": "United States: 3-10 business days after processing"
           }
-        ]
+        ],
+        "delivery_time": {
+          "url": "https://arcanecafe.com/shipping-refund-and-returns-information/",
+          "checked_at": "2026-12-24T07:22:00Z",
+          "kind": "retailer_page",
+          "text": "Delivers in the United States within 3 to 10 business days after processing.",
+          "text_he": "מספקת בארה״ב תוך 3 עד 10 ימי עסקים אחרי הטיפול בהזמנה.",
+          "quote": "United States: 3-10 business days after processing"
+        }
       }
     },
     "payments": [],
@@ -5340,7 +5348,20 @@
       }
     ],
     "discovered_at": "2026-12-23T19:02:00Z",
-    "verified_at": "2026-12-23T19:02:00Z"
+    "verified_at": "2026-12-23T19:02:00Z",
+    "premises": [
+      {
+        "use": "registered",
+        "country": "JP",
+        "city": "Tokyo",
+        "url": "https://samuraiswordtokyo.com/policies/shipping-policy",
+        "checked_at": "2026-12-23T12:44:00Z",
+        "kind": "retailer_page",
+        "text": "Gives a registered address in Shibuya, Tokyo.",
+        "text_he": "מציינת כתובת רשומה בשיבויה, טוקיו.",
+        "quote": null
+      }
+    ]
   },
   {
     "id": "cardotaku",
@@ -5634,7 +5655,20 @@
             "quote": null
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "country": "JP",
+          "city": null,
+          "scope": null,
+          "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+          "checked_at": "2026-12-24T07:53:00Z",
+          "kind": "retailer_page",
+          "text": "Orders are shipped from its warehouse in Japan.",
+          "text_he": "ההזמנות נשלחות מהמחסן שלה ביפן.",
+          "quote": "Shipped from Japan"
+        }
+      ]
     },
     "payments": [
       {
@@ -6251,7 +6285,15 @@
             "text_he": "מספקת לארה״ב ב-DHL Express, בדרך כלל תוך 2 עד 5 ימי עסקים.",
             "quote": "For the United States and Canada, typical delivery is 2-5 business days via DHL Express."
           }
-        ]
+        ],
+        "delivery_time": {
+          "url": "https://tcg-akiba.com/",
+          "checked_at": "2026-12-24T07:23:00Z",
+          "kind": "retailer_page",
+          "text": "Delivers to the United States by DHL Express, usually in 2 to 5 business days.",
+          "text_he": "מספקת לארה״ב ב-DHL Express, בדרך כלל תוך 2 עד 5 ימי עסקים.",
+          "quote": "For the United States and Canada, typical delivery is 2-5 business days via DHL Express."
+        }
       }
     },
     "payments": [
@@ -9330,7 +9372,15 @@
             "text_he": "שולחת לארה״ב ב-33.90 אירו, ועוד 4.90 אירו לכל ק״ג.",
             "quote": "We ship to the United States and Canada."
           }
-        ]
+        ],
+        "cost": {
+          "url": "https://www.onytcg.it/en/spedizioni",
+          "checked_at": "2026-10-21T19:25:00Z",
+          "kind": "retailer_page",
+          "text": "Ships to the United States for €33.90, plus €4.90 per kg.",
+          "text_he": "שולחת לארה״ב ב-33.90 אירו, ועוד 4.90 אירו לכל ק״ג.",
+          "quote": "We ship to the United States and Canada."
+        }
       }
     },
     "payments": [
@@ -10791,7 +10841,20 @@
             "quote": null
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "country": "GB",
+          "city": null,
+          "scope": null,
+          "url": "https://japanesetcgsupply.co.uk/policies/shipping-policy",
+          "checked_at": "2026-12-24T07:53:00Z",
+          "kind": "retailer_page",
+          "text": "Ships from the United Kingdom.",
+          "text_he": "שולחת מבריטניה.",
+          "quote": "We ship from the UK to the United Kingdom and to the countries listed under International Shipping below."
+        }
+      ]
     },
     "payments": [
       {
@@ -10949,8 +11012,37 @@
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
           }
-        ]
-      }
+        ],
+        "cost": {
+          "url": "https://pixel-hub.co.uk/policies/shipping-policy",
+          "checked_at": "2026-12-24T07:53:00Z",
+          "kind": "retailer_page",
+          "text": "Standard shipping to the USA costs £49.99.",
+          "text_he": "משלוח רגיל לארה״ב עולה 49.99 ליש״ט.",
+          "quote": null
+        },
+        "delivery_time": {
+          "url": "https://pixel-hub.co.uk/policies/shipping-policy",
+          "checked_at": "2026-12-24T07:53:00Z",
+          "kind": "retailer_page",
+          "text": "Standard shipping to the USA takes 3 to 17 business days.",
+          "text_he": "משלוח רגיל לארה״ב לוקח 3 עד 17 ימי עסקים.",
+          "quote": null
+        }
+      },
+      "origins": [
+        {
+          "country": "GB",
+          "city": null,
+          "scope": null,
+          "url": "https://pixel-hub.co.uk/policies/shipping-policy",
+          "checked_at": "2026-12-24T07:53:00Z",
+          "kind": "retailer_page",
+          "text": "Ships every order from the United Kingdom.",
+          "text_he": "שולחת כל הזמנה מבריטניה.",
+          "quote": "All orders shipped from the UK."
+        }
+      ]
     },
     "payments": [
       {
@@ -13048,7 +13140,15 @@
             "text_he": "שולחת ב-UPS בתוך ארה״ב היבשתית: חינם מעל 199 דולר, ובין 9.95 ל-12.95 דולר מתחת לזה.",
             "quote": null
           }
-        ]
+        ],
+        "cost": {
+          "url": "https://help.dacardworld.com/en/articles/880704",
+          "checked_at": "2026-12-24T07:41:00Z",
+          "kind": "retailer_page",
+          "text": "Ships by UPS within the contiguous United States: free over $199, and $9.95 to $12.95 below that.",
+          "text_he": "שולחת ב-UPS בתוך ארה״ב היבשתית: חינם מעל 199 דולר, ובין 9.95 ל-12.95 דולר מתחת לזה.",
+          "quote": null
+        }
       },
       "arizona": {
         "status": "policy",
@@ -13272,7 +13372,20 @@
       }
     ],
     "discovered_at": "2026-12-23T02:57:00Z",
-    "verified_at": "2026-12-23T21:12:00Z"
+    "verified_at": "2026-12-23T21:12:00Z",
+    "premises": [
+      {
+        "use": "store",
+        "country": "CA",
+        "city": "Ottawa",
+        "url": "https://trinityhobby.com/policies/shipping-policy",
+        "checked_at": "2026-12-24T07:51:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop at 1320 Carling Avenue, Ottawa, where orders can be collected.",
+        "text_he": "יש לה חנות ברחוב Carling 1320 באוטווה, ואפשר לאסוף בה הזמנות.",
+        "quote": null
+      }
+    ]
   },
   {
     "id": "dragon-eye-gaming",
@@ -14277,20 +14390,7 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null,
-      "usa": {
-        "answer": "yes",
-        "evidence": [
-          {
-            "url": "https://hopeclubshop.ca/meta.json",
-            "checked_at": "2026-12-24T07:22:00Z",
-            "kind": "retailer_page",
-            "text": "The US is in the shop's checkout country list.",
-            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
-            "quote": null
-          }
-        ]
-      }
+      "tracking": null
     },
     "payments": [
       {
@@ -14340,7 +14440,20 @@
     ],
     "terms": [],
     "discovered_at": "2026-12-23T02:57:00Z",
-    "verified_at": "2026-12-23T21:12:00Z"
+    "verified_at": "2026-12-23T21:12:00Z",
+    "premises": [
+      {
+        "use": "store",
+        "country": "CA",
+        "city": "Etobicoke",
+        "url": "https://hopeclubshop.ca/policies/shipping-policy",
+        "checked_at": "2026-12-24T07:53:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Albion Mall, where orders can be collected.",
+        "text_he": "יש לה חנות בקניון Albion, ואפשר לאסוף בה הזמנות.",
+        "quote": "We are located in Albion Mall, near the inside entrance to Canadian Tire."
+      }
+    ]
   },
   {
     "id": "up-next-hk",
@@ -14565,7 +14678,20 @@
       }
     ],
     "discovered_at": "2026-12-23T22:26:00Z",
-    "verified_at": "2026-12-23T22:26:00Z"
+    "verified_at": "2026-12-23T22:26:00Z",
+    "premises": [
+      {
+        "use": "store",
+        "country": "HK",
+        "city": "Hong Kong",
+        "url": "https://zh.up-next.com.hk/pages/delivery-shipping",
+        "checked_at": "2026-12-24T07:51:00Z",
+        "kind": "retailer_page",
+        "text": "Orders can be collected at its shop in Mong Kok.",
+        "text_he": "אפשר לאסוף הזמנות בחנות שלה במונג קוק.",
+        "quote": "旺角門市取貨"
+      }
+    ]
   },
   {
     "id": "acardtcg",
@@ -15034,7 +15160,20 @@
       }
     ],
     "discovered_at": "2026-12-23T22:26:00Z",
-    "verified_at": "2026-12-23T22:26:00Z"
+    "verified_at": "2026-12-23T22:26:00Z",
+    "premises": [
+      {
+        "use": "store",
+        "country": "HK",
+        "city": "Hong Kong",
+        "url": "https://dreamtradingcard.com/pages/shipping",
+        "checked_at": "2026-12-24T07:53:00Z",
+        "kind": "retailer_page",
+        "text": "Has shops in Kwun Tong and Wan Chai, where orders can be collected.",
+        "text_he": "יש לה חנויות בקוון טונג ובוואן צ׳אי, ואפשר לאסוף בהן הזמנות.",
+        "quote": null
+      }
+    ]
   },
   {
     "id": "shumiya",
@@ -15805,7 +15944,15 @@
             "text_he": "לפי מדיניות המשלוחים, ההגעה לארה״ב לוקחת 7 עד 10 ימי עסקים.",
             "quote": "USA, UK, Europe and rest of the world:"
           }
-        ]
+        ],
+        "delivery_time": {
+          "url": "https://hypevault.co/policies/shipping-policy",
+          "checked_at": "2026-12-24T07:23:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy gives 7 to 10 working days to the USA.",
+          "text_he": "לפי מדיניות המשלוחים, ההגעה לארה״ב לוקחת 7 עד 10 ימי עסקים.",
+          "quote": "USA, UK, Europe and rest of the world:"
+        }
       }
     },
     "payments": [
@@ -15823,7 +15970,20 @@
     ],
     "terms": [],
     "discovered_at": "2026-12-23T22:26:00Z",
-    "verified_at": "2026-12-23T22:26:00Z"
+    "verified_at": "2026-12-23T22:26:00Z",
+    "premises": [
+      {
+        "use": "store",
+        "country": "MY",
+        "city": "Kuala Lumpur",
+        "url": "https://hypevault.co/policies/shipping-policy",
+        "checked_at": "2026-12-24T07:53:00Z",
+        "kind": "retailer_page",
+        "text": "Orders can be collected at its Publika and Sri Hartamas shops.",
+        "text_he": "אפשר לאסוף הזמנות בחנויות שלה ב-Publika ובסרי הרטמאס.",
+        "quote": null
+      }
+    ]
   },
   {
     "id": "heavyarm-asia",
@@ -18215,7 +18375,15 @@
             "text_he": "זמן ההגעה לארה״ב לפי הדף: 8 עד 15 ימי עסקים.",
             "quote": "USA/Canada: 8-15 business days."
           }
-        ]
+        ],
+        "delivery_time": {
+          "url": "https://www.tcgisland.com/shipping",
+          "checked_at": "2026-12-24T07:23:00Z",
+          "kind": "retailer_page",
+          "text": "Gives 8 to 15 business days for delivery to the USA.",
+          "text_he": "זמן ההגעה לארה״ב לפי הדף: 8 עד 15 ימי עסקים.",
+          "quote": "USA/Canada: 8-15 business days."
+        }
       }
     },
     "payments": [],
