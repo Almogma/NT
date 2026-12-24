@@ -43,6 +43,11 @@ export async function deliver(to: Sender, world: World): Promise<void> {
   const quiet: { row: Row; event: Event; because: string }[] = [];
   for (const row of rows) {
     const event = JSON.parse(row.json) as Event;
+    // The bot says itself that the monitoring stopped or is back, and it knows first.
+    if (event.key === "health:monitoring" || event.category === "digest") {
+      settled.push({ id: row.id, status: "skipped", note: "said by the bot itself" });
+      continue;
+    }
     const decision = decide(event, settings, marks, now, row.status !== "new");
     if (now - Date.parse(event.at) > NEWS_FOR) settled.push({ id: row.id, status: "dead", note: "too old" });
     else if (decision.send === "later") settled.push({ id: row.id, status: "later", next_at: decision.at });

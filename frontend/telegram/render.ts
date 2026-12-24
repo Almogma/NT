@@ -1,6 +1,7 @@
 /** Turns news into a Telegram message. The bot and the site's preview both call it, so what is previewed is what is sent. */
 import { PICTURES } from "./pictures";
 import type { Marks, Settings } from "./settings";
+import { ships } from "./shipping";
 import type { Card, Change, Event, ListedShop, Said } from "./types";
 import { Voice, escape, type Word } from "./words";
 
@@ -75,12 +76,12 @@ export function premium(v: Voice, { price }: Card): string | null {
   return v.t(`${n > 0 ? "above" : n < 0 ? "below" : "at"}.${kind}`, { n: Math.abs(n) });
 }
 
-function priceLines(v: Voice, card: Card, full: boolean): (string | null)[] {
+function priceLines(v: Voice, card: Card, full: boolean, told = false): (string | null)[] {
   const { price } = card;
   if (price.minor === null || !price.currency) return [`💰 ${v.t("price.none")}`];
   const now = { minor: price.minor, currency: price.currency };
   const against = premium(v, card);
-  const before = price.previous_minor && price.previous_minor !== price.minor ? { minor: price.previous_minor, currency: price.currency } : null;
+  const before = !told && price.previous_minor && price.previous_minor !== price.minor ? { minor: price.previous_minor, currency: price.currency } : null;
   return [
     `💰 ${bold(v.both(now, price.ils))}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}`,
     before && `${price.minor < before.minor ? "📉" : "📈"} ${arrow(v, v.money(before), v.money(now))}${price.change === null ? "" : ` (${v.keep(`${price.change > 0 ? "+" : "−"}${v.number(Math.abs(price.change), 1)}%`)})`}`,
@@ -102,11 +103,12 @@ export function shopLines(v: Voice, shop: Card["supplier"] | ListedShop): (strin
       shop.credibility === null ? v.t("credibility.none") : v.t("credibility", { n: shop.credibility }),
       shop.rating !== null && shop.reviews ? v.t("reviews", { rating: v.number(shop.rating, 1), n: v.number(shop.reviews) }) : null,
     ]),
-    shop.ships_from ? `📍 ${v.t("ships.from", { place: v.country(shop.ships_from) ?? v.keep(escape(shop.ships_from)) })}` : null,
+    shop.ships_from?.length ? `📍 ${v.t("ships.from", { place: v.list(shop.ships_from.map((c) => v.country(c) ?? v.keep(escape(c)))) })}` : null,
   ];
 }
 
-const mark = (answer: string | null): string => (answer === "confirmed" || answer === "yes" ? "✅" : answer === "no" || answer === "forwarder" ? "❌" : "❔");
+const MARKS = { true: "✅", false: "❌", null: "❔" } as const;
+const mark = (answer: string | null): string => MARKS[`${ships(answer)}`];
 export function shippingLine(v: Voice, s: { israel: string | null; usa: string | null; shipmycards: string | null; cost_ils?: number | null }): string {
   const cost = v.about(s.cost_ils);
   return `🚚 ${(["israel", "usa", "shipmycards"] as const).map((to) => `${v.t(`to.${to}`)} ${mark(s[to])}`).join(" · ")}${cost ? ` · ${v.t("shipping.cost", { price: cost })}` : ""}`;
@@ -143,29 +145,38 @@ export function assemble(v: Voice, parts: (string | null)[][]): string {
     .join("\n\n");
 }
 
-function changeLines(v: Voice, changes: Change[]): string[] {
+const ANSWERS = { true: "ship.confirmed", false: "ship.no", null: "ship.unknown" } as const;
+const SHIPS = new Set(["israel", "usa", "shipmycards", "arizona"]);
+function changeLines(v: Voice, changes: Change[], currency: string | null): string[] {
   const value = (field: string, x: Change["before"]): string => {
-    if (x === null) return v.t(field === "israel" || field === "usa" || field === "shipmycards" ? "ship.unknown" : "none");
+    if (SHIPS.has(field)) return v.t(ANSWERS[`${ships(x === null ? null : String(x))}`]);
+    if (x === null || x === "") return v.t("none");
     if (typeof x === "object") return v.money(x);
-    if (field === "state") return v.state(String(x));
-    if (field === "tier") return v.site(`opp.tier.${x}`) ?? escape(String(x));
-    if (field === "deadline") return v.day(String(x));
-    if (field === "credibility") return v.keep(`${x}/100`);
-    if (field === "premium") return v.keep(`${x}%`);
-    if (field === "israel" || field === "usa" || field === "shipmycards") return v.t(x === "confirmed" || x === "yes" ? "ship.confirmed" : x === "no" || x === "forwarder" ? "ship.no" : "ship.unknown");
-    return typeof x === "number" ? v.number(x) : v.keep(escape(x));
+    const text = String(x);
+    // The monitoring writes "USD 1,390.00", or the smallest unit alone.
+    const [, code, amount] = /^([A-Z]{3}) ([\d,]+(?:\.\d+)?)$/.exec(text) ?? [];
+    if (code) return v.money({ minor: Math.round(Number(amount!.replaceAll(",", "")) * (code === "JPY" || code === "KRW" ? 1 : 100)), currency: code });
+    if (field === "price" && currency && /^\d+$/.test(text)) return v.money({ minor: Number(text), currency });
+    if (field === "state") return v.state(text);
+    if (field === "tier") return v.site(`opp.tier.${text}`) ?? escape(text);
+    if (field === "deadline") return v.day(text);
+    if (field === "credibility") return v.keep(`${escape(text)}/100`);
+    if (/^true$/i.test(text)) return v.t("ship.confirmed");
+    if (/^false$/i.test(text)) return v.t("ship.no");
+    return v.keep(escape(text.length > 120 ? `${text.slice(0, 120)}…` : text));
   };
   return changes.map((c) => `${v.site(`field.${c.field}`) ?? escape(c.field.replaceAll("_", " "))}: ${arrow(v, value(c.field, c.before), bold(value(c.field, c.after)))}`);
 }
 
-export function cardBody(v: Voice, card: Card, settings: Settings): (string | null)[][] {
+/** `told`: the change of the price stands above already. */
+export function cardBody(v: Voice, card: Card, settings: Settings, told = false): (string | null)[][] {
   const full = settings.detail === "full";
   const { verification: seen } = card;
   const why = said(v, "reason", seen.why, full ? 6 : 3).map((r) => `✔️ ${r}`);
   const but = said(v, "limit", seen.but, full ? 8 : 4).map((r) => `• ${r}`);
   const sources = seen.sources.map(web).filter((u) => u !== null).slice(0, 4);
   const checked = joined([`🕐 ${v.t("checked", { when: v.moment(seen.verified_at) })}`, seen.score !== null && v.t("score", { n: seen.score })]);
-  if (settings.detail === "short") return [productLines(v, card), [...priceLines(v, card, false).slice(0, 3)], [shopLines(v, card.supplier)[0] ?? null, shopLines(v, card.supplier)[1] ?? null, shippingLine(v, card.shipping)], [checked]];
+  if (settings.detail === "short") return [productLines(v, card), priceLines(v, card, false, told).slice(0, 3), [shopLines(v, card.supplier)[0] ?? null, shopLines(v, card.supplier)[1] ?? null, shippingLine(v, card.shipping)], [checked]];
   const more = [
     ...(full ? [] : priceLines(v, card, true).slice(3)),
     ...(full ? [] : purchaseLines(v, card, true).slice(3)),
@@ -175,7 +186,7 @@ export function cardBody(v: Voice, card: Card, settings: Settings): (string | nu
   ];
   return [
     productLines(v, card),
-    priceLines(v, card, full),
+    priceLines(v, card, full, told),
     [...shopLines(v, card.supplier), shippingLine(v, card.shipping)],
     purchaseLines(v, card, full),
     why.length ? [bold(v.t("why")), ...why] : [],
@@ -205,7 +216,7 @@ export function cardButtons(v: Voice, card: Card, context: Context, category = "
   return [
     buy ? [{ text: v.t("button.buy"), url: buy, style }] : [],
     [{ text: v.t("button.evidence"), url: links.offer(card.id) }, { text: v.t("button.compare"), url: links.prices(card.product.id) }],
-    shop ? [{ text: v.t("button.shop"), url: links.shop(shop.id) }, { text: v.t("button.reviews"), url: links.reviews(shop.id) }, { text: v.t("button.shipping"), url: links.shipping(shop.id) }] : [],
+    shop?.id ? [{ text: v.t("button.shop"), url: links.shop(shop.id) }, { text: v.t("button.reviews"), url: links.reviews(shop.id) }, { text: v.t("button.shipping"), url: links.shipping(shop.id) }] : [],
     ...markButtons(v, card, context.marks),
   ];
 }
@@ -226,10 +237,10 @@ export function renderEvent(event: Event, settings: Settings, context: Context =
   const { icon, name } = v.category(event.category);
   const { card, supplier } = event;
   const head = [context.example && `🧪 <i>${v.t("example")}</i>`, ended ? `⛔ ${bold(v.t("ended"))}` : null, `${icon} ${bold(name)}`].filter((r): r is string => Boolean(r));
-  const changes = event.changes?.length ? [bold(v.t("changed")), ...changeLines(v, event.changes)] : [];
+  const changes = event.changes?.length ? [bold(v.t("changed")), ...changeLines(v, event.changes, card?.price.currency ?? null)] : [];
   if (card) {
     return {
-      text: assemble(v, [head, changes, ...cardBody(v, card, settings)]),
+      text: assemble(v, [head, changes, ...cardBody(v, card, settings, event.changes?.some((c) => c.field === "price"))]),
       photo: settings.images ? picture(card.product.id, card.product.unit) : null,
       buttons: finish(cardButtons(v, card, context, event.category), context),
     };

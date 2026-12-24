@@ -1,5 +1,6 @@
 /** What the owner asked of the bot. The site packs it into a link, and the bot keeps the only true copy. */
 import { ABOUT_OFFERS, CATEGORY_IDS, MODES, isCategory, type Category, type Mode } from "./categories";
+import { ships } from "./shipping";
 import type { Event } from "./types";
 
 export const LANGUAGES = ["he", "en"] as const;
@@ -129,9 +130,9 @@ export function decide(event: Event, settings: Settings, marks: Marks, now: numb
       // What is not known does not pass.
       if (settings.minScore !== null && (card.verification.score ?? -1) < settings.minScore) return no("score");
       if (settings.maxPremium !== null && (card.price.premium ?? Infinity) > settings.maxPremium) return no("premium");
-      const direct = card.shipping.israel === "confirmed";
+      const direct = ships(card.shipping.israel) === true;
       if (settings.destinations === "direct" && !direct) return no("destination");
-      if (settings.destinations === "reach" && !direct && card.shipping.shipmycards !== "confirmed") return no("destination");
+      if (settings.destinations === "reach" && !direct && ships(card.shipping.shipmycards) !== true) return no("destination");
     }
   }
   const urgent = event.critical === true;
