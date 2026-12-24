@@ -8010,11 +8010,7 @@
    {
     "platform": "other",
     "url": "https://www.reviews.co.uk/company-reviews/store/zatu-games/j23",
-    "rating": 4.8,
     "scale": 5,
-    "count": 46881,
-    "as_of": "2026-03-30T00:00:00Z",
-    "checked_at": "2026-12-24T10:28:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -8042,7 +8038,19 @@
     "caution": {
      "en": "A stored copy without a date. Its newest review is from 30 March 2026.",
      "he": "עותק שמור בלי תאריך. הביקורת האחרונה בו היא מ-30 במרץ 2026."
-    }
+    },
+    "as_of": "2026-12-24T17:00:00Z",
+    "checked_at": "2026-12-24T17:00:29Z",
+    "rating": 4.8,
+    "count": 50486,
+    "history": [
+     {
+      "as_of": "2026-03-30T00:00:00Z",
+      "checked_at": "2026-12-24T10:28:00Z",
+      "rating": 4.8,
+      "count": 46881
+     }
+    ]
    }
   ],
   "findings": [
