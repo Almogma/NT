@@ -55,6 +55,15 @@ test("a game that is only planned is named and cannot be opened", async ({ page 
   await expect(page.locator(".games a", { hasText: "Pokémon" })).toHaveCount(0);
 });
 
+test("a set shows its own picture and says what it is about", async ({ page }) => {
+  await page.goto("one-piece/#/products?id=op-01-en");
+  const picture = page.locator(".stage > .picture img");
+  await expect(picture).toHaveAttribute("src", /op-01/);
+  await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator(".about-set")).toContainText("2022");
+  await expect(page.locator(".stage")).toContainText("©Eiichiro Oda/Shueisha");
+});
+
 test("stores in Israel are one press away, with prices in shekels", async ({ page }) => {
   await page.goto("one-piece/#/suppliers");
   await page.locator("[data-local]").click();

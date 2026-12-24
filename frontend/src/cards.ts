@@ -2,11 +2,11 @@
 import { accountOf } from "./accounts";
 import type { Change } from "./activity";
 import { credibilityOf, type Assessment } from "./credibility";
-import { events, offers, productById, products, supplierById, type CalendarEvent, type Offer, type Product, type Supplier } from "./data";
+import { events, offers, productById, products, setOfProduct, supplierById, type CalendarEvent, type Offer, type Product, type Supplier } from "./data";
 import { daysBetween, formatDate, formatRange, formatStamp, relativeDays, today } from "./dates";
 import { monogram, productArt } from "./art";
 import { html, type Html } from "./html";
-import { formatNumber, own, t, term, tn, tr } from "./i18n";
+import { formatNumber, own, pick, t, term, tn, tr } from "./i18n";
 import { icon } from "./icons";
 import { age, countryName, flag, kindInText, kindName, language, seal, state, yesNo } from "./labels";
 import { live } from "./live";
@@ -115,6 +115,7 @@ const countdown = (date: string): string => {
 };
 
 export function productCard(p: Product): Html {
+  const about = setOfProduct.get(p.id)?.about;
   const listed = offers.filter((o) => o.product === p.id);
   const open = listed.filter(isOpen).length;
   const best = bestPremium(p.id);
@@ -127,6 +128,7 @@ export function productCard(p: Product): Html {
       <p class="tags">${p.code && html`<span class="code">${p.code}</span>`}<span class="muted">${kindName(p.kind)}</span> ${seal(p.status)}</p>
       <h2 class="card-title"><a href="#/products?id=${p.id}"><bdi>${p.name}</bdi></a></h2>
       ${p.name_ja && html`<p class="ja" lang="ja"><bdi>${p.name_ja}</bdi></p>`}
+      ${about && html`<p class="about-line">${pick(about)}</p>`}
       <dl class="figures">
         <div><dt>${t("product.msrp")}</dt><dd>${officialPrice(p)}</dd></div>
         <div><dt>${t("card.lowest")}</dt><dd>${low ? html`<b>${formatAbout(low.converted!, displayCurrency())}</b> <small>${kindInText(low.offer.unit)}</small>` : html`<span class="muted">${t("price.none")}</span>`}</dd></div>

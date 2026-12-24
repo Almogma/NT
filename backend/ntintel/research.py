@@ -107,6 +107,8 @@ def key(name: str, record) -> str:
         return "/".join([record.supplier, *(record.products or [])])
     if name == "checks":
         return f"{record.topic}:{record.ref}"
+    if name == "sets":
+        return record.products[0]
     return record.id
 
 

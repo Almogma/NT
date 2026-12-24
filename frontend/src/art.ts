@@ -1,10 +1,10 @@
-import type { Language, Product } from "./data";
+import { setOfProduct, type Language, type Product } from "./data";
 import { game, type Theme } from "./game";
 import { html, type Html } from "./html";
 
 /**
- * Original package illustrations. Bandai's artwork may not be reproduced without permission,
- * so each product gets a drawing built from its kind, code and element instead.
+ * The owner chose an official picture for each set (data/sets.json). A product without one gets a drawing of ours,
+ * built from its kind, code and element, and so does every package that a picture does not show.
  */
 // Every game's themes are in games/games.json. A planned game has none and is never built.
 const look = game.look!;
@@ -152,8 +152,16 @@ function shape(product: Product, unit: string): Html {
   }
 }
 
-/** Decorative: the product's name always stands beside it as text. */
+/** The set's own picture, with a small drawing of the package when it is not the single pack or deck. Decorative: the product's name always stands beside it as text. */
 export function productArt(product: Product, unit: string = product.kind): Html {
+  const picture = setOfProduct.get(product.id)?.picture;
+  if (!picture) return drawing(product, unit);
+  const packed = unit !== product.kind || product.kind === "blister";
+  return html`<span class="art picture ${picture.cut_out ? "picture-cut" : "picture-full"}" aria-hidden="true"><img src="./sets/${picture.file}" width="640" height="480" alt="" loading="lazy" decoding="async" />${packed && drawing(product, unit)}</span>`;
+}
+
+/** Our own drawing of a package. */
+export function drawing(product: Product, unit: string = product.kind): Html {
   return html`<svg class="art" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
     <ellipse cx="160" cy="218" rx="112" ry="9" class="art-shadow" />
     ${shape(product, unit)}

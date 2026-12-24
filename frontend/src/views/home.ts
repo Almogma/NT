@@ -1,7 +1,7 @@
 /** The five parts of the home page: the market today, prices against the reference, the next sets, reliable stores and news. */
 import { monogram, productArt } from "../art";
 import { offerTitle } from "../cards";
-import { offers, productById, shownSuppliers, supplierById, type Product } from "../data";
+import { offers, productById, setOfProduct, shownSuppliers, supplierById, type Product } from "../data";
 import { daysBetween, formatDate, formatShortDate, formatStamp } from "../dates";
 import { factsOf, type Facts } from "../explorer";
 import { allPosts } from "../finds";
@@ -124,12 +124,14 @@ const editionLine = (p: Product, now: string): Html => html`<li>${language(p.lan
 
 function setCard(set: NextSet, now: string): Html {
   const main = set.editions[0]!;
+  const about = setOfProduct.get(main.id)?.about;
   const ids = new Set(set.editions.map((p) => p.id));
   const listed = offers.filter((o) => ids.has(o.product));
   const open = new Set(listed.filter((o) => stockOf(o) === "open").map((o) => o.supplier)).size;
   return html`<li class="card next-set"><span class="next-art">${productArt(main)}</span><div class="card-body">
     <p class="tags">${main.code && html`<span class="code">${main.code}</span>`}${seal(main.status)}</p>
     <h3 class="card-title"><a href="#/products?id=${main.id}"><bdi>${main.name}</bdi></a></h3>
+    ${about && html`<p class="about-line">${pick(about)}</p>`}
     <ul class="next-dates">${set.editions.map((p) => editionLine(p, now))}</ul>
     <dl class="figures"><div><dt>${t("product.msrp")}</dt><dd>${officialPrice(main)}</dd></div>
     <div><dt>${t("sets.stores")}</dt><dd>${open ? html`<a href="#/suppliers?set=${set.id}&stock=open">${tn("sets.open", open)}</a>` : html`<span class="muted">${t(listed.length ? "sets.open.none" : "product.nolistings")}</span>`}</dd></div></dl>

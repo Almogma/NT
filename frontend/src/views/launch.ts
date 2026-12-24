@@ -2,7 +2,7 @@
 import { accountOf } from "../accounts";
 import { productArt } from "../art";
 import { offerTitle, place, trustLink } from "../cards";
-import { productById, type CalendarEvent, type Supplier } from "../data";
+import { productById, setOfProduct, type CalendarEvent, type Supplier } from "../data";
 import { clockIn, formatDate, formatIn, ISRAEL, today } from "../dates";
 import { targets } from "../hotprefs";
 import { html, type Html } from "../html";
@@ -46,6 +46,7 @@ function hero(release: Release): Html {
   const days = daysTo(event.start);
   const { done, total } = progress(release, push);
   const main = release.products[0]!;
+  const pictured = Boolean(setOfProduct.get(main.id)?.picture);
   return html`<section class="launch-hero launch-${event.language}">
     <div>
       <p class="tags">${language(event.language)} ${seal(event.status)}</p>
@@ -54,7 +55,7 @@ function hero(release: Release): Html {
       <p class="launch-ready">${ring(Math.round((100 * done) / total), done === total ? "high" : "promising", t("launch.ready", { done, total }))}<span>${t("launch.ready", { done, total })}<br /><a href="#launch-check" data-to="launch-check">${t("launch.ready.see")}</a></span></p>
       ${sourceLink(event.source)}
     </div>
-    <div class="launch-art" aria-hidden="true">${productArt(main, main.units[0]?.kind)}${productArt(main)}</div>
+    <div class="launch-art ${pictured && "launch-picture"}" aria-hidden="true">${!pictured && productArt(main, main.units[0]?.kind)}${productArt(main)}</div>
   </section>`;
 }
 

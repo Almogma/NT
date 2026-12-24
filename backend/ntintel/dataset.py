@@ -169,6 +169,32 @@ class ComparedProduct(Model):
     note: str | None
 
 
+class Picture(Model):
+    """An official picture of a set, chosen by the owner. It belongs to its rights holders."""
+
+    file: Annotated[str, Field(pattern=r"^[a-z0-9-]+\.webp$")]  # in the game's public/sets
+    source: HttpUrl
+    cut_out: bool  # a package or a figure on a clear ground, not a full picture
+
+
+class BothLanguages(Model):
+    en: str = Field(min_length=1)
+    he: str = Field(min_length=1)
+
+
+class SetProfile(Model):
+    """What one set is about, in our own words, for all its editions."""
+
+    products: list[Slug] = Field(min_length=1)
+    about: BothLanguages
+    cards: str | None  # as printed: "126+1" are 126 cards and one DON!! card
+    leaders: int | None
+    leader_names: list[str]  # the new Leader cards that the page names
+    counted_in: Language  # the edition that the numbers are of
+    picture: Picture | None
+    source: Source
+
+
 class Estimate(Model):
     """A stand-in until Bandai publishes a price. It is never an official price."""
 
@@ -890,6 +916,7 @@ class Dataset(Model):
     checkouts: list[Checkout] = []
     import_rules: list[ImportRule] = []
     listings: list[Listing] = []
+    sets: list[SetProfile] = []
 
 
 def read_dataset(directory: Path | None = None) -> Dataset:
@@ -1097,6 +1124,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _account_problems(data)
     problems += _checkout_problems(data)
     problems += _listing_problems(data)
+    problems += _set_problems(data)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
     ]
@@ -1341,6 +1369,22 @@ def _account_claims(record: AccountAccess) -> list[Claim]:
     ]
 
 
+def _set_problems(data: Dataset) -> list[str]:
+    known = {p.id for p in data.products}
+    named = [p for s in data.sets for p in s.products]
+    official = GAME.official_sites
+    problems = [
+        f"sets: {p} is described twice" for p in sorted({p for p in named if named.count(p) > 1})
+    ]
+    problems += [f"sets: unknown product {p}" for p in sorted(set(named) - known)]
+    for one in data.sets:
+        if one.source.url.host not in official:
+            problems.append(f"set {one.products[0]}: described without an official source")
+        if one.picture and one.picture.source.host not in official:
+            problems.append(f"set {one.products[0]}: its picture is not from an official site")
+    return problems
+
+
 def _host(url: HttpUrl | None) -> str:
     return (url.host or "").removeprefix("www.") if url else ""
 
@@ -1546,6 +1590,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
     found += [e.source for e in data.events]
     found += data.import_rules
     found += [c for x in data.listings for c in x.claims]
+    found += [s.source for s in data.sets]
     return found
 
 

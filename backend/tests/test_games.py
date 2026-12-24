@@ -121,3 +121,14 @@ def test_a_blister_is_never_taken_for_something_else(monkeypatch, case):
     assert {name: getattr(found, name) for name in ("product", "unit", "comparable")} == {
         name: case[name] for name in ("product", "unit", "comparable")
     }
+
+
+@pytest.mark.parametrize("game", GAMES)
+def test_every_set_picture_is_in_the_repository(game):
+    sets = json.loads((ROOT / data_path("sets", GAMES[game])).read_text("utf-8"))
+    public = ROOT / ("frontend/public" if game == "naruto" else f"games/{game}/public")
+    assert sets
+    for one in sets:
+        assert one["about"]["en"] and one["about"]["he"], one["products"]
+        if one["picture"]:
+            assert (public / "sets" / one["picture"]["file"]).is_file(), one["products"]

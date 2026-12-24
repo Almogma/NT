@@ -1,7 +1,8 @@
-import { productArt } from "../art";
+import { drawing, productArt } from "../art";
 import { leadCard, productCard } from "../cards";
-import { EDITIONS, events, offers, productById, products, type Product, type Language } from "../data";
+import { EDITIONS, events, hasPictures, offers, productById, products, setOfProduct, type Product, type Language } from "../data";
 import { formatDate, formatMonth, formatRange, relativeDays, today } from "../dates";
+import { game } from "../game";
 import { html, type Html } from "../html";
 import { pick, t, tn, tr } from "../i18n";
 import { icon } from "../icons";
@@ -61,6 +62,22 @@ function compareTable(id: string): Html {
   </table></div>`;
 }
 
+/** What the set is about, when each edition came out, and how large it is. */
+function aboutSet(p: Product): Html | null {
+  const set = setOfProduct.get(p.id);
+  if (!set) return null;
+  const editions = set.products.map((id) => productById.get(id)!).filter((x) => x.release_date !== null).toSorted((a, b) => a.release_date!.localeCompare(b.release_date!));
+  const names = set.leader_names.map((name, i) => html`${i > 0 && ", "}<bdi>${name}</bdi>`);
+  return html`<section class="about-set"><h2>${t("set.about")}</h2>
+    <p>${pick(set.about)}</p>
+    <dl class="facts">
+      ${editions.length > 0 && html`<div><dt>${t("set.year")}</dt><dd>${editions[0]!.release_date!.slice(0, 4)} <small class="block muted">${editions.map((x, i) => html`${i > 0 && ", "}${languageName(x.language)}: ${formatDate(x.release_date!)}`)}</small></dd></div>`}
+      ${set.cards && html`<div><dt>${t("set.cards")}</dt><dd><bdi dir="ltr">${set.cards}</bdi></dd></div>`}
+      ${(set.leaders !== null || names.length > 0) && html`<div><dt>${t(set.leaders === null ? "set.leaders.new" : "set.leaders")}</dt><dd>${set.leaders} ${names.length > 0 && html`<small class="block muted">${names}</small>`}</dd></div>`}
+    </dl>
+    <p class="fine">${set.cards && `${t("set.counted", { language: languageName(set.counted_in) })}. `}${sourceLink(set.source)}</p></section>`;
+}
+
 function detail(p: Product, params: URLSearchParams): Html {
   const leads = offers.filter((o) => o.product === p.id).map((o) => toLead(o)).toSorted(byPrice);
   const boxes = leads.map((l) => l.perBox).filter((x) => x !== null);
@@ -77,8 +94,8 @@ function detail(p: Product, params: URLSearchParams): Html {
     <article class="detail">
       <div class="stage stage-${p.language}">
         ${productArt(p, shown)}
-        ${views.length > 1 && html`<div class="thumbs" role="group" aria-label="${t("product.gallery")}">${views.map((u) => html`<a href="${link("products", params, { unit: u })}" ${u === shown && "aria-current=true"} title="${kindName(u)}">${productArt(p, u)}<span>${kindName(u)}</span></a>`)}</div>`}
-        <p class="fine">${t("art.note")}. ${p.official_url && outside(p.official_url, t("art.official"))}</p>
+        ${views.length > 1 && html`<div class="thumbs" role="group" aria-label="${t("product.gallery")}">${views.map((u) => html`<a href="${link("products", params, { unit: u })}" ${u === shown && "aria-current=true"} title="${kindName(u)}">${u === p.kind ? productArt(p, u) : drawing(p, u)}<span>${kindName(u)}</span></a>`)}</div>`}
+        <p class="fine">${setOfProduct.get(p.id)?.picture ? html`${t("art.note.official")}, <bdi dir="ltr">${game.picture_credit}</bdi>` : t("art.note")}. ${p.official_url && outside(p.official_url, t("art.official"))}</p>
       </div>
       <div class="detail-body">
         <p class="tags">${language(p.language)} ${seal(p.status)}</p>
@@ -91,6 +108,7 @@ function detail(p: Product, params: URLSearchParams): Html {
           ${boxes.length > 0 && html`<div><dt>${t("product.range")}</dt><dd>${t("product.range.value", { low: formatAbout(Math.min(...boxes), currency), high: formatAbout(Math.max(...boxes), currency) })}</dd></div>`}
           ${countries.length > 0 && html`<div><dt>${t("product.countries")}</dt><dd class="flags">${countries.map((c) => html`<a href="#/suppliers?country=${c}" title="${countryName(c)}">${flag(c)}<span class="sr">${countryName(c)}</span></a>`)}</dd></div>`}
         </dl>
+        ${aboutSet(p)}
         <div class="actions">
           ${followButton("product", p.id, p.name)}
           <a class="button" href="#/alerts?product=${p.id}">${icon("bell")}${t("do.alert")}</a>
@@ -184,7 +202,7 @@ export const productsView: View = {
           : mode === "timeline"
             ? timeline(shown)
             : layoutOf("products") === "table" ? table(ordered) : html`<div class="products">${ordered.map(productCard)}</div>`}
-      <p class="fine">${t("art.note")}.</p>`}
+      <p class="fine">${t(hasPictures ? "art.note.mixed" : "art.note")}.</p>`}
     `;
   },
   mount(root) {

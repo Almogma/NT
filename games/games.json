@@ -44,6 +44,7 @@
       "height": 640,
       "credit": "©岸本斉史 スコット／集英社・テレビ東京・ぴえろ ©2002 MASASHI KISHIMOTO ©2002 MASASHI KISHIMOTO / 2007 SHIPPUDEN All Rights Reserved."
     },
+    "picture_credit": "©岸本斉史 スコット／集英社・テレビ東京・ぴえろ ©2002 MASASHI KISHIMOTO ©2002 MASASHI KISHIMOTO / 2007 SHIPPUDEN All Rights Reserved.",
     "ebay_queries": ["naruto card game NT-01", "naruto card game ST-01", "naruto bandai booster"]
   },
   {
@@ -77,6 +78,7 @@
     },
     "logo": {"src": "./logo.png", "width": 256, "height": 256},
     "cover": null,
+    "picture_credit": "©Eiichiro Oda/Shueisha, Toei Animation",
     "ebay_queries": ["one piece card game booster box", "one piece card game OP-19", "one piece card game case sealed"]
   },
   {
