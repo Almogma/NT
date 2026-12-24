@@ -39,5 +39,7 @@
   {"host": "thesixtcgsmarkham.ca", "reason": "Its terms bar automated systems and scraping tools."},
   {"host": "ronintcg.it", "reason": "Its terms bar automated extraction of data."},
   {"host": "thecardvault.co.uk", "reason": "Its robots.txt refuses automated reading."},
-  {"host": "dacardworld.com", "reason": "Its terms bar robots, spiders and scrapers without written permission."}
+  {"host": "dacardworld.com", "reason": "Its terms bar robots, spiders and scrapers without written permission."},
+  {"host": "acardtcg.com", "reason": "Its terms bar web spiders and scraping."},
+  {"host": "mypops.ca", "reason": "Its terms bar crawling and scraping."}
 ]

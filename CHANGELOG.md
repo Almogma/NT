@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Stock is read automatically on 42 product pages of 23 stores, about every hour and a half, instead of 5 pages every 3 hours. Stores whose terms bar this keep the date of their last reading. When a page's data says "in stock" but whoever read the page saw it closed, the first automatic reading is not believed
 - Shipping is checked again every day at 21 stores whose terms allow it: whether the checkout accepts Israel and the USA, and whether the shipping rules changed. A new answer counts after two readings. A look that fails changes nothing and asks for another. Messages of their own for new, cheaper, moved and lost shipping, also shown on the store's offers
 - Supplier explorer: one press shows the stores that ship to Israel, the USA or ShipMyCards; twelve numbers that filter; filters with several answers each and a count beside every one; search in Hebrew, English and Japanese; fifteen orders with a printed rule for the default; cards, a table and a map of where businesses sit or where parcels leave from
 - Every store says where the business is, where its parcels leave from and which destinations it reaches, as three separate facts. Each destination opens its evidence and the day it was last checked
