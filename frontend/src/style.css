@@ -1284,26 +1284,26 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .pill-no { background: var(--bad-soft); color: var(--bad); }
 .pill-ask { background: var(--warn-soft); color: var(--warn); }
 .pill-none { background: var(--raised); color: var(--ink-2); }
-.route > summary { display: grid; gap: 6px; min-height: 44px; padding: 4px 0; cursor: pointer; list-style: none; }
-.route > summary::-webkit-details-marker { display: none; }
-.route-line { display: flex; align-items: center; gap: 8px; }
-.route-line i { flex: 1; height: 0; border-top: 2px solid var(--good); position: relative; }
-.route-line i::after { content: ""; position: absolute; inset-inline-end: 0; top: -5px; width: 7px; height: 7px; border: solid var(--good); border-width: 2px 2px 0 0; rotate: 45deg; }
-[dir="rtl"] .route-line i::after { rotate: 225deg; }
-.route-end { display: inline-flex; gap: 4px; align-items: center; }
-.route-end b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px dashed var(--ink-3); color: var(--ink-3); font-size: 0.8rem; }
-.route-unknown .route-line i, .route-none .route-line i { border-top: 2px dashed var(--line); }
-.route-unknown .route-line i::after, .route-none .route-line i::after { border-color: var(--ink-3); }
-.route-none .route-line i { border-top-color: var(--bad); }
-.route-say { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: 0.88rem; color: var(--ink-2); }
-.route-say b { font-weight: 650; }
-.route[open] > dl { margin-top: 8px; }
+.way > summary { display: grid; gap: 6px; min-height: 44px; padding: 4px 0; cursor: pointer; list-style: none; }
+.way > summary::-webkit-details-marker { display: none; }
+.way-line { display: flex; align-items: center; gap: 8px; }
+.way-line i { flex: 1; height: 0; border-top: 2px solid var(--good); position: relative; }
+.way-line i::after { content: ""; position: absolute; inset-inline-end: 0; top: -5px; width: 7px; height: 7px; border: solid var(--good); border-width: 2px 2px 0 0; rotate: 45deg; }
+[dir="rtl"] .way-line i::after { rotate: 225deg; }
+.way-end { display: inline-flex; gap: 4px; align-items: center; }
+.way-end b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px dashed var(--ink-3); color: var(--ink-3); font-size: 0.8rem; }
+.way-unknown .way-line i, .way-none .way-line i { border-top: 2px dashed var(--line); }
+.way-unknown .way-line i::after, .way-none .way-line i::after { border-color: var(--ink-3); }
+.way-none .way-line i { border-top-color: var(--bad); }
+.way-say { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: 0.88rem; color: var(--ink-2); }
+.way-say b { font-weight: 650; }
+.way[open] > dl { margin-top: 8px; }
 .low { display: grid; gap: 2px 10px; grid-template-columns: auto 1fr; align-items: center; }
 .low > span:first-child, .low small { grid-column: 1 / -1; font-size: 0.88rem; }
 .low b { font: 700 1.3rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
 .card-end .card-foot { gap: 6px; } .card-end .card-foot .small:not(.icon-only) { padding-inline: 10px; }
 .card-end { margin-top: auto; display: grid; gap: 10px; }
-.suppliers:has(.route[open], .card-details[open]) { align-items: start; }
+.suppliers:has(.way[open], .card-details[open]) { align-items: start; }
 .explorer .suppliers > .card { contain-intrinsic-size: auto 640px; }
 
 /* Table, map, comparison */

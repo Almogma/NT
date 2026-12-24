@@ -41,8 +41,8 @@ test("pressing a destination filters at once, with the number it promised, and i
 
 test("every number on the dashboard shows exactly that many stores", async ({ page }) => {
   await page.goto("./#/suppliers");
+  await expect(page.locator(".dash a")).toHaveCount(12);
   const tiles = await page.locator(".dash a").evaluateAll((all) => all.map((a) => [a.getAttribute("href")!, Number(a.querySelector("b")!.textContent)] as const));
-  expect(tiles).toHaveLength(12);
   for (const [hash, n] of tiles) {
     await page.goto(`./${hash}`);
     await expect(page.locator(".result-bar output")).toHaveText(new RegExp(`^${n} of `));
@@ -144,7 +144,7 @@ test("the stores can be searched in Hebrew and Japanese, and an unknown origin i
     await expect(page.locator("#main .supplier").first()).toContainText("Japan");
   }
   await page.goto("./#/suppliers?country=JP&origin=unknown");
-  await expect(page.locator("#main .supplier .route").first()).toContainText("Ships from: Not known");
+  await expect(page.locator("#main .supplier .way").first()).toContainText("Ships from: Not known");
 });
 
 test("the panel, the table and the comparison read right to left in Hebrew", async ({ page }) => {

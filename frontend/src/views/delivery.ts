@@ -78,9 +78,9 @@ export function originLine(s: Supplier): Html {
 export function routeBox(f: Facts, choice: Choice): Html {
   const { place, kind, answer } = routeOf(f, choice);
   const origins = f.s.shipping.origins ?? [];
-  return html`<details class="route route-${kind}"><summary>
-      <span class="route-line" aria-hidden="true"><span class="route-end">${origins.length ? origins.slice(0, 3).map((o) => flag(o.country)) : html`<b>?</b>`}</span><i></i>${kind === "forward" && html`<span class="route-end">${icon("box")}</span><i></i>`}<span class="route-end">${placeSign(place)}</span></span>
-      <span class="route-say"><span>${t("loc.origin")}: ${origins.length ? [...new Set(origins.map((o) => countryName(o.country)))].join(", ") : t("loc.unknown")}</span><b>${t(`route.${kind}`)}</b></span></summary>
+  return html`<details class="way way-${kind}"><summary>
+      <span class="way-line" aria-hidden="true"><span class="way-end">${origins.length ? origins.slice(0, 3).map((o) => flag(o.country)) : html`<b>?</b>`}</span><i></i>${kind === "forward" && html`<span class="way-end">${icon("box")}</span><i></i>`}<span class="way-end">${placeSign(place)}</span></span>
+      <span class="way-say"><span>${t("loc.origin")}: ${origins.length ? [...new Set(origins.map((o) => countryName(o.country)))].join(", ") : t("loc.unknown")}</span><b>${t(`route.${kind}`)}</b></span></summary>
     <dl class="facts">
       <div><dt>${t("loc.origin")}</dt><dd>${originLine(f.s)} ${origins.map((o) => sourceLink(o))}</dd></div>
       <div><dt>${t(`place.${place}`)}</dt><dd>${statusPill(f.to[place])}</dd></div>
