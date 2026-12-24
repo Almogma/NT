@@ -310,6 +310,16 @@ def test_another_address_starts_from_nothing(data, history):
 
 
 def test_a_pass_does_not_run_long_and_starts_with_scored_stores(data, history):
+    # Little enough is known of this one that it has no score, whatever research finds next.
+    bare = {"payments": [], "terms": [], "accepts_paypal": None}
+    data = data.model_copy(
+        update={
+            "suppliers": [
+                s.model_copy(update=bare) if s.id == "gametrade" else s for s in data.suppliers
+            ],
+            "credibility": [c for c in data.credibility if c.supplier != "gametrade"],
+        }
+    )
     ticks = iter(range(0, 10_000, LIMITS["seconds_per_pass"]))
     result = update(None, data, history, World(), NOW, clock=lambda: next(ticks))
     visited = {k for k, v in result.suppliers.items() if v.checked_at}
