@@ -1,0 +1,15 @@
+{
+  "name": "tcg-ma-bot",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    // Where the monitoring publishes, and where Telegram finds the bot.
+    "DATA": "https://raw.githubusercontent.com/Almogma/NT/live-data",
+    "ADDRESS": "https://tcg-ma-bot.almogma10.workers.dev/telegram"
+  },
+  "triggers": { "crons": ["*/2 * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "tcg-ma-bot", "database_id": "PENDING" }]
+  // Secrets, set by hand and never here: TELEGRAM_BOT_TOKEN, and GITHUB_TOKEN if wanted.
+}
