@@ -9,6 +9,7 @@ from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
 from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, Pass, Told, _hebrew
 from ntintel.connectors import OPEN
+from ntintel.dataset import Dataset, Watch
 from ntintel.items import Text, listing_title, money
 from ntintel.msrp import merge_readings
 from ntintel.opportunities import HOT, Opportunities, Opportunity, Ranking, Rating
@@ -67,6 +68,7 @@ FIELDS = {
 }
 SHORT = 40  # a longer value is a sentence, and the message then says only that it changed
 SOON = timedelta(days=3)
+OPENING = timedelta(days=2)  # before and after an official date
 QUIET = timedelta(days=14)
 HOTTEST, FASTER, SLOWER = 0.0, 1 / 3, 2.0  # 0: as often as is polite
 
@@ -484,7 +486,10 @@ class Review:
         points = {(h.supplier, h.product, h.unit): h.points[-1].at for h in self.live.history}
         today = self.now.astimezone(ZONE).date()
         pace = {}
+        openings = _openings(self.data, today)
         for watch in self.pass_.watched:
+            if openings and (watch.kind == "official_site" or self._language(watch) in openings):
+                pace[watch.id] = FASTER
             if not watch.offer:
                 continue
             key = (watch.offer.supplier, watch.offer.product, watch.offer.unit)
@@ -495,8 +500,13 @@ class Review:
             elif item.tier == "interesting" or timedelta() <= left <= SOON:
                 pace[watch.id] = FASTER
             elif key in points and self.now - points[key] > QUIET:
-                pace[watch.id] = SLOWER
+                pace.setdefault(watch.id, SLOWER)
         self.state.pace = pace
+
+    def _language(self, watch: Watch) -> str:
+        """Of what a shop's page sells. Its list of products is followed for the English edition."""
+        product = watch.offer.product if watch.offer else None
+        return next((p.language for p in self.data.products if p.id == product), "en")
 
     # ---------- Reports ----------
 
@@ -640,6 +650,18 @@ class Review:
                 for w in failed
             ],
         )
+
+
+def _openings(data: Dataset, today: date) -> set[str]:
+    """The languages with an official opening or release about now. Rumours do not count."""
+    days = [
+        (day, event.language)
+        for event in data.events
+        if event.kind in ("release", "sale") and event.status == "verified"
+        for day in (event.start, event.end)
+    ]
+    days += [(p.release_date, p.language) for p in data.products if p.status == "verified"]
+    return {language for day, language in days if day and abs(day - today) <= OPENING}
 
 
 def _ranked(item: Opportunity) -> dict:

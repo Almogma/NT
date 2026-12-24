@@ -29,6 +29,7 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 | `live.json` | `cloud.py` | Current readings, news, source health, alert channels |
 | `opportunities.json` | `opportunities.py` | Every offer and post with its score, and why |
 | `changes.json` | `history.py` | Every changed field of a supplier, listing, product, official price, event or page: before, after, source, method, evidence, importance. The last 5,000 |
+| `evidence/` | `evidence.py` | One small file for each supplier, opportunity, product, official price and event, and an index: every fact with its readings |
 | `freshness.json` | `freshness.py` | For each record: last attempt, last good reading, next check, failures in a row, status. And what was checked, failed, waiting or manual on each day |
 | `trust.json` | `trust.py` | Each supplier's score over time, with the reasons |
 | `reports/` | `daily.py` | One report a day for a year, one a week for two years, and an index |
@@ -62,6 +63,19 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 - Where a shop's post and its listing disagree, both values are published with their links.
 - Important changes become messages; the rest stays in the log. What was filled in for the first time is not news.
 - Listings that are hot, good or about to close are read up to three times as often, and those that stood still for two weeks half as often. No page is read more than once an hour, or twice for Bandai's. A page is asked for with its ETag where the site gives one, and then not sent again if it did not change. None of the 16 pages followed on 23 December 2026 gave one.
+
+- Around a verified official sale or release, from two days before to two days after, Bandai's pages and the shops' pages of that edition are read up to three times as often, within the same limits. An unconfirmed date changes nothing.
+
+### The evidence vault
+
+The change log says what changed. `evidence.py` says how each value is known. A reading holds the value, its link, when it was first and last found, whether the monitoring or the research read it, which part of the monitoring, the run, a short excerpt, the confidence and a fingerprint.
+
+- The same value found again only moves the last date. Another value, or other wording behind it, is a new reading beside the old one. A value that is stated no longer is a reading too.
+- The fingerprint covers the value and the wording it was taken from, not the whole page, which changes with every visit.
+- The confidence is high for what a business says on its own page about its own rules, and for official sources; medium for an asking price that a program read in the shop itself, or that a second source repeats; low for one unconfirmed source or a third party's word.
+- A reading from before runs were logged has no run. It is left empty, not guessed.
+- Excerpts are at most 200 characters, and there are none from Bandai's sites or from shops whose terms bar publishing. Reviews are summed up in our words and never copied.
+- It is built only from the public dataset and the pages that may be read. Orders, quotes and accounts never reach it. The site finds the evidence for a personal order in the browser, from its supplier, product and unit.
 
 ### What starts a pass
 

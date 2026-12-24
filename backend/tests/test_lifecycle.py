@@ -12,7 +12,7 @@ from ntintel.cloud import Pass, credibility_ratings
 from ntintel.dataset import Check, find_problems, read_dataset
 from ntintel.fetch import Fetcher, Unchanged
 from ntintel.opportunities import ARCHIVE_AFTER, Ranking
-from ntintel.review import Review, change_title
+from ntintel.review import FASTER, Review, change_title
 
 
 @pytest.fixture(scope="module")
@@ -196,6 +196,7 @@ def test_every_record_is_followed_and_the_day_is_counted_honestly(days, data):
 
 
 def test_what_matters_now_is_read_more_often(days, data):
+    data = days.data = data.model_copy(update={"events": []})
     days.check(hours=1)
     watch = next(w for w in data.watch if w.offer and w.offer.supplier == "nosolomerch")
     run = Pass(data, days.live, days.state, None, NOW, lambda: RATES)
@@ -211,6 +212,30 @@ def test_what_matters_now_is_read_more_often(days, data):
     run._history(watch).points[-1].at = NOW - timedelta(days=30)
     review._set_pace(ranked)
     assert run.minutes(watch) > usual
+
+
+@pytest.mark.parametrize(
+    ("change", "faster"),
+    [
+        ({}, {"official", "shops"}),
+        ({"start": NOW.date() + timedelta(days=9)}, set()),
+        ({"status": "corroborated"}, set()),  # a rumour does not raise the pace
+        ({"kind": "event"}, set()),
+        ({"language": "ja"}, {"official"}),  # the monitored shops sell the English edition
+    ],
+)
+def test_pages_are_read_more_often_around_a_verified_opening(days, data, change, faster):
+    event = next(e for e in data.events if e.kind == "release").model_copy(
+        update={"start": NOW.date(), "end": None, "language": "en", "status": "verified"} | change
+    )
+    days.data = data.model_copy(update={"events": [event]})
+    days.check(hours=1)
+    names = {
+        "official" if w.kind == "official_site" else "shops"
+        for w in data.watch
+        if days.state.pace.get(w.id) == FASTER
+    }
+    assert names == faster
 
 
 def test_an_unchanged_page_is_not_sent_again():

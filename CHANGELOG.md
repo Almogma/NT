@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Evidence for every fact about a supplier, offer, product, official price and event: link, time, method, run, confidence, short excerpt and fingerprint, with the earlier readings beside it
+- Pages are read more often around a verified sale or release date
 - Store accounts: where an account is needed, what it opens, who may register and what the terms say about automated reading. The owner's own accounts are kept on a private page outside this repository ([how](ACCOUNTS.md))
 - 50 more stores, with evidence for shipping to Israel, payment and wholesale terms; parcel forwarders; and a list of stores still to check
 - Shops found through what buyers of other card shops looked at and who exhibits beside them, among them two unrelated shops both called Mythic Vault
