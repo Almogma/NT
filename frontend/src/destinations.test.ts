@@ -23,9 +23,14 @@ it("does not take a missing answer, or a store that ships worldwide, as a no", (
   for (const a of Object.values(destinationsOf(shop({}), NOW))) expect(a.status).toBe("unknown");
 });
 
-it("never works out ShipMyCards or Arizona from delivery in the USA", () => {
-  const found = destinationsOf(shop({ usa: { answer: "yes", evidence: [checkout] } }), NOW);
-  expect([found.arizona.status, found.shipmycards.status]).toEqual(["unknown", "unknown"]);
+it("counts a store that ships to the USA as shipping to ShipMyCards, unless the store refuses", () => {
+  const [yes, no] = (["yes", "no"] as const).map((answer) => destinationsOf(shop({ usa: { answer, evidence: [checkout] } }), NOW));
+  // The checkout was tried for the USA, not for this address, so the answer is never called verified.
+  expect([yes!.arizona, yes!.shipmycards].map((a) => [a.status, a.fromUsa])).toEqual([["policy", true], ["policy", true]]);
+  expect([no!.shipmycards.status, no!.shipmycards.fromUsa]).toEqual(["unsupported", true]);
+  const refused = destinationsOf(shop({ usa: { answer: "yes", evidence: [checkout] }, shipmycards: { status: "unsupported", evidence: [page] } }), NOW).shipmycards;
+  expect([refused.status, refused.fromUsa, accepts(refused)]).toEqual(["unsupported", undefined, false]);
+  expect(destinationsOf(shop({}), NOW).shipmycards.status).toBe("unknown");
 });
 
 it("asks to check an old answer again, and remembers what it was", () => {

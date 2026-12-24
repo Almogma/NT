@@ -85,8 +85,9 @@ function shell(): void {
   });
   const main = document.querySelector<HTMLElement>("#main")!;
   main.addEventListener("input", (event) => {
-    const form = (event.target as Element).closest<HTMLFormElement>("[data-filters]");
-    if (form) void applyFilters(form);
+    // A field may stand outside its form, and a chip that is taken off speaks for the form itself.
+    const form = event.target instanceof HTMLFormElement ? event.target : (event.target as HTMLInputElement).form;
+    if (form?.matches("[data-filters]")) void applyFilters(form);
   });
   main.addEventListener("submit", (event) => event.preventDefault());
   mountPalette();
@@ -94,12 +95,14 @@ function shell(): void {
 
 /** Lists and finds are worked on from several pages. Their code loads when first needed. */
 document.addEventListener("click", async (event) => {
-  const button = (event.target as Element).closest<HTMLElement>("[data-save-list],[data-find]");
+  const button = (event.target as Element).closest<HTMLElement>("[data-save-list],[data-find],[data-dest],[data-collect]");
   if (!button) return;
   if (button.dataset.find) {
     const { editFind } = await import("./findform");
     editFind(finds.find((f) => f.id === button.dataset.find)!);
-  } else (await import("./listform")).saveList(pageAt(path()).path, button.closest("form")!);
+  } else if (button.dataset.dest) (await import("./views/delivery")).openPlace(button.dataset.dest);
+  else if (button.dataset.collect) (await import("./collectform")).openCollections(button.dataset.collect);
+  else (await import("./listform")).saveList(pageAt(path()).path, (button as HTMLButtonElement).form!);
 });
 
 /** The evidence of a record is read only when its panel is opened. The event does not bubble, so it is caught on the way down. */
@@ -128,7 +131,9 @@ async function render(): Promise<void> {
   const root = document.createElement("div");
   root.className = `view view-${page.path}`;
   // A page whose code is still on its way shows shapes, but only if it takes long enough to notice.
-  const slow = setTimeout(() => mine === turn && main.replaceChildren(document.createRange().createContextualFragment(String(waiting(t("app.loading"))))), 200);
+  // A page that is drawn again, such as for new live data, stays up until its next drawing is ready.
+  const again = main.querySelector(`:scope > .view-${page.path}`) !== null;
+  const slow = setTimeout(() => mine === turn && !again && main.replaceChildren(document.createRange().createContextualFragment(String(waiting(t("app.loading"))))), 200);
   try {
     const view = await page.load().finally(() => clearTimeout(slow));
     if (mine !== turn) return; // The reader has moved on while this page was loading.
@@ -170,8 +175,8 @@ async function applyFilters(form: HTMLFormElement): Promise<void> {
   const { name, value, type } = active ?? { name: "", value: "", type: "" };
   const caret = type === "search" ? active!.selectionStart : null;
   await render();
-  const same = `#main [data-filters] [name="${CSS.escape(name)}"]`;
-  const again = document.querySelector<HTMLInputElement>(type === "checkbox" || type === "radio" ? `${same}[value="${CSS.escape(value)}"]` : same);
+  const fields = [...(document.querySelector<HTMLFormElement>("#main [data-filters]")?.elements ?? [])] as HTMLInputElement[];
+  const again = name ? fields.find((f) => f.name === name && ((type !== "checkbox" && type !== "radio") || f.value === value)) : undefined;
   again?.focus({ preventScroll: true });
   if (caret !== null) again?.setSelectionRange(caret, caret);
 }

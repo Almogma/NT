@@ -3678,64 +3678,115 @@
  },
  {
   "supplier": "turol",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T08:22:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/turolgames.com",
-    "rating": 3.6,
     "scale": 5,
-    "count": 1894,
-    "recent_count": 18,
-    "one_star_percent": 6,
     "replies_percent": 50,
-    "as_of": "2026-10-29T15:25:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "delivery",
       "direction": "positive",
       "reports": "several",
-      "latest": "2025-02",
-      "text": "Fast delivery and good packing, mostly up to early 2025.",
-      "text_he": "משלוח מהיר ואריזה טובה, בעיקר עד תחילת 2025."
+      "text": "Fast delivery and good packing, mostly up to 2025.",
+      "text_he": "משלוח מהיר ואריזה טובה, בעיקר עד 2025.",
+      "latest": "2026-02"
      },
      {
       "topic": "delivery",
       "direction": "negative",
       "reports": "several",
-      "latest": "2026-10",
-      "text": "Orders stuck or unanswered during 2026.",
-      "text_he": "הזמנות תקועות או בלי מענה במהלך 2026."
+      "text": "Paid orders that did not ship for weeks, with no answer to messages.",
+      "text_he": "הזמנות ששולמו ולא נשלחו במשך שבועות, בלי מענה להודעות.",
+      "latest": "2026-10"
      },
      {
       "topic": "preorder",
       "direction": "negative",
       "reports": "several",
+      "text": "Pre-orders, Pokémon boxes among them, came late or were cancelled after months.",
+      "text_he": "הזמנות מוקדמות, גם של קופסאות פוקימון, איחרו או בוטלו אחרי חודשים.",
       "latest": "2026-09",
-      "text": "A €1,300 pre-order was cancelled after two months, and updates came only on request.",
-      "text_he": "הזמנה מוקדמת של 1,300 אירו בוטלה אחרי חודשיים, ועדכונים הגיעו רק לפי בקשה."
+      "cards": true
      },
      {
       "topic": "refund",
       "direction": "positive",
       "reports": "several",
-      "latest": "2025-12",
-      "text": "Refunds were given when asked.",
-      "text_he": "ניתנו החזרים לפי בקשה."
+      "text": "Most cancelled orders were refunded, sometimes only after repeated requests.",
+      "text_he": "רוב ההזמנות שבוטלו קיבלו החזר, לפעמים רק אחרי כמה פניות.",
+      "latest": "2026-08"
      },
      {
       "topic": "refund",
       "direction": "negative",
-      "reports": "one",
-      "latest": "2026-06",
-      "text": "One unanswered order ended in a chargeback.",
-      "text_he": "הזמנה אחת בלי מענה הסתיימה בהכחשת עסקה."
+      "reports": "several",
+      "text": "Some buyers say that part of the refund was missing. In one case the store answered that it had paid it in full.",
+      "text_he": "חלק מהקונים כותבים שחסר חלק מההחזר. במקרה אחד החנות ענתה ששילמה הכול.",
+      "latest": "2026-08"
      }
     ],
     "caution": {
-     "en": "The rating rests on older reviews. The 18 from the last year are much worse.",
-     "he": "הדירוג נשען על ביקורות ישנות. 18 הביקורות מהשנה האחרונה גרועות בהרבה."
+     "en": "The rating rests on older reviews. Most of the 22 from the last year are bad.",
+     "he": "הדירוג נשען על ביקורות ישנות. רוב 22 הביקורות מהשנה האחרונה רעות."
+    },
+    "as_of": "2026-12-24T08:22:29Z",
+    "checked_at": "2026-12-24T08:22:29Z",
+    "rating": 3.4,
+    "count": 1899,
+    "recent_count": 22,
+    "one_star_percent": 6,
+    "history": [
+     {
+      "as_of": "2026-10-29T15:25:00Z",
+      "checked_at": "2026-12-23T20:32:00Z",
+      "rating": 3.6,
+      "count": 1894,
+      "recent_count": 18,
+      "one_star_percent": 6
+     }
+    ]
+   },
+   {
+    "platform": "google",
+    "url": "https://www.trustami.com/review/turolgames-com-rating",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 615,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A pre-order was not filled after release. The refund came within the hour once the buyer asked.",
+      "text_he": "הזמנה מוקדמת לא סופקה אחרי ההשקה. ההחזר הגיע תוך שעה אחרי שהקונה פנה.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Quick delivery and good packing.",
+      "text_he": "משלוח מהיר ואריזה טובה.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A pre-release pack was not sent for over a month, and mails were not answered.",
+      "text_he": "חבילת טרום-השקה לא נשלחה יותר מחודש, ומיילים נשארו בלי מענה.",
+      "latest": "2026-09",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-24T08:22:00Z",
+    "as_of": "2026-12-24T08:22:00Z",
+    "caution": {
+     "en": "Google's rating as quoted by a review site. Of 13 reviews from September to November 2026, 5 were good, 3 neutral and 5 bad.",
+     "he": "הדירוג של Google כפי שצוטט באתר ביקורות. מתוך 13 ביקורות מספטמבר עד נובמבר 2026, 5 היו טובות, 3 ניטרליות ו-5 רעות."
     }
    }
   ],
@@ -3749,17 +3800,54 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2017-09-20"
+   },
+   {
+    "url": "https://www.iberinform.es/empresa/10709931/turol-games",
+    "checked_at": "2026-12-24T08:22:00Z",
+    "kind": "third_party_report",
+    "text": "A Spanish company information service, quoting the commercial register of Teruel, lists Turol Games SL, tax number B70953369, at the store's address. It is active and has been registered since April 2024.",
+    "text_he": "שירות מידע ספרדי על חברות, שמצטט את מרשם המסחר של Teruel, מציג את Turol Games SL, מספר מס B70953369, בכתובת של החנות. היא פעילה ורשומה מאז אפריל 2024.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/B70953369",
+    "checked_at": "2026-12-24T08:22:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms that ESB70953369 is active. Spain does not show whose number it is.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר ש-ESB70953369 פעיל. ספרד לא מציגה של מי המספר.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://www.turolgames.com/en/content/2-aviso-legal-turol-games",
+    "checked_at": "2026-12-24T08:22:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice names Turol Games S.L.U., its tax number B70953369, its register entry and its address in Alcañiz.",
+    "text_he": "העמוד המשפטי מציין את Turol Games S.L.U., מספר המס B70953369, הרישום שלה והכתובת ב-Alcañiz.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://forum.corvusbelli.com/threads/turol-games-envios-a-todo-el-mundo-all-around-the-world.24417/",
+    "checked_at": "2026-12-24T08:22:00Z",
+    "kind": "third_party_report",
+    "text": "The store posted in a games forum on 2018-08-09 that it ships all over the world. The post names no countries.",
+    "text_he": "החנות כתבה בפורום משחקים בתאריך 2018-08-09 שהיא שולחת לכל העולם. ההודעה לא מציינת מדינות.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2018-08-09"
    }
   ],
   "risks": [
    {
     "url": "https://www.trustpilot.com/review/turolgames.com",
-    "checked_at": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-24T08:22:00Z",
     "kind": "third_party_report",
-    "text": "Reviews turned from mostly good to complaints about unanswered and undelivered orders in 2026.",
-    "text_he": "הביקורות עברו מטובות ברובן לתלונות על הזמנות בלי מענה ובלי אספקה ב-2026.",
+    "text": "Most reviews from the last year are bad: orders that did not ship, unanswered messages and pre-orders cancelled after months. The older ones are mostly good.",
+    "text_he": "רוב הביקורות מהשנה האחרונה רעות: הזמנות שלא נשלחו, הודעות בלי מענה והזמנות מוקדמות שבוטלו אחרי חודשים. הישנות טובות ברובן.",
     "rule": "recent_decline",
-    "severity": 3
+    "severity": 4
    }
   ],
   "searched": []
@@ -5771,6 +5859,204 @@
     "place": "trustpilot",
     "result": "nothing",
     "checked_at": "2026-12-24T07:17:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "acardtcg",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/acardtcg.com",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The address acardtcg.com was registered on 2023-05-02.",
+    "text_he": "הכתובת acardtcg.com נרשמה בתאריך 2023-05-02.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-05-02"
+   },
+   {
+    "url": "https://asia.pokemon-card.com/hk/archive/special/card/classic/assets/images/%E3%80%90HK%E3%80%91Classic%E9%A0%90%E8%B3%BC%E5%BA%97%E5%AE%B6%E5%90%8D%E5%96%AE.pdf",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The official Pokémon card site for Hong Kong listed its shop, with this address, among those taking pre-orders for the Classic set. The list has no date.",
+    "text_he": "אתר הקלפים הרשמי של פוקימון להונג קונג כלל את החנות, בכתובת הזאת, ברשימת החנויות שלקחו הזמנות לסט Classic. ברשימה אין תאריך.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.acardtcg.com/pages/about",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "retailer_page",
+    "text": "Its page gives an address in San Po Kong, but no company name or registration number.",
+    "text_he": "בעמוד שלה יש כתובת ב-San Po Kong, אבל אין שם חברה או מספר רישום.",
+    "topic": "address",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T07:51:30Z"
+   }
+  ]
+ },
+ {
+  "supplier": "general-card-shop-hk",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/generalcardshop.com",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The address generalcardshop.com was registered on 2024-06-05 although the store says it has sold cards since 1991.",
+    "text_he": "הכתובת generalcardshop.com נרשמה בתאריך 2024-06-05 אף שהחנות כותבת שהיא מוכרת קלפים מאז 1991.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-06-05"
+   },
+   {
+    "url": "https://asia.pokemon-card.com/hk/archive/special/card/classic/assets/images/%E3%80%90HK%E3%80%91Classic%E9%A0%90%E8%B3%BC%E5%BA%97%E5%AE%B6%E5%90%8D%E5%96%AE.pdf",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The official Pokémon card site for Hong Kong listed its shop, with this address, among those taking pre-orders for the Classic set. The list has no date.",
+    "text_he": "אתר הקלפים הרשמי של פוקימון להונג קונג כלל את החנות, בכתובת הזאת, ברשימת החנויות שלקחו הזמנות לסט Classic. ברשימה אין תאריך.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T07:51:30Z"
+   }
+  ]
+ },
+ {
+  "supplier": "pochacards",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/pochacards.com",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The address pochacards.com was registered on 2026-01-15, so the website is less than a year old.",
+    "text_he": "הכתובת pochacards.com נרשמה בתאריך 2026-01-15, כלומר האתר קיים פחות משנה.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-01-15"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/pochacards.com",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "retailer_page",
+    "text": "The website address was registered in January 2026 and already takes deposits.",
+    "text_he": "כתובת האתר נרשמה בינואר 2026, והאתר כבר לוקח מקדמות.",
+    "quote": null,
+    "rule": "new_domain",
+    "severity": 2
+   },
+   {
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "retailer_page",
+    "text": "Its page shows an address and a phone number, but no company name or registration number.",
+    "text_he": "בדף יש כתובת וטלפון, אבל אין שם חברה או מספר רישום.",
+    "quote": null,
+    "rule": "no_legal_identity",
+    "severity": 2
+   },
+   {
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "retailer_page",
+    "text": "Online orders are paid only by FPS bank transfer, deposit included. That gives the buyer no protection if the goods do not come.",
+    "text_he": "הזמנות באינטרנט, כולל מקדמה, משולמות רק בהעברה בנקאית FPS. היא לא מגינה על הקונה אם הסחורה לא מגיעה.",
+    "quote": null,
+    "rule": "irreversible_payment_only",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "kritik",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/llibreriakritik.com",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "The address llibreriakritik.com was registered on 2021-11-23.",
+    "text_he": "הכתובת llibreriakritik.com נרשמה בתאריך 2021-11-23.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-11-23"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "hope-club",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T07:51:30Z"
+   }
+  ]
+ },
+ {
+  "supplier": "up-next-hk",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.facebook.com/Up.Next.HK/",
+    "checked_at": "2026-12-24T07:51:30Z",
+    "kind": "third_party_report",
+    "text": "It has a Facebook page under the same name. The page cannot be read automatically, so its reviews are not checked.",
+    "text_he": "יש לה עמוד פייסבוק באותו שם. אי אפשר לקרוא אותו אוטומטית, ולכן הביקורות בו לא נבדקו.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T07:51:30Z"
+   }
+  ]
+ },
+ {
+  "supplier": "player1-il",
+  "checked_at": "2026-12-24T07:51:30Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T07:51:30Z"
    }
   ]
  }

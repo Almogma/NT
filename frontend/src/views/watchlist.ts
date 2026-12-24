@@ -1,4 +1,5 @@
-import { productCard, storeCard } from "../cards";
+import { productCard } from "../cards";
+import { storeCard } from "./storecard";
 import { productById, supplierById, suppliers } from "../data";
 import { html } from "../html";
 import { t, term } from "../i18n";

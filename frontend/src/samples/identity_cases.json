@@ -2464,6 +2464,47 @@
      "code_unknown:NT-02"
     ]
    }
+  },
+  {
+   "name": "a display's barcode and nothing else about the package",
+   "listing": {
+    "title": "Naruto TCG preorder",
+    "barcode": "810233920408"
+   },
+   "expected": {
+    "product": "st-01-en",
+    "unit": "starter_display",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "barcode:810233920408",
+     "unit:starter_display"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "a starter code alone does not say how many",
+   "listing": {
+    "title": "Naruto Card Game ST-01 English"
+   },
+   "expected": {
+    "product": "st-01-en",
+    "unit": null,
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": false,
+    "reasons": [
+     "code:ST-01",
+     "language:en"
+    ],
+    "warnings": [
+     "unit_unstated"
+    ]
+   }
   }
  ]
 }

@@ -1,24 +1,25 @@
 /** "What if" plans. They never touch the orders and are never added to real commitments. */
 import { allocationOf } from "../src/allocation";
-import { offers, productById, supplierById, type Money, type Offer } from "../src/data";
-import { landedCost, type Part } from "../src/landed";
+import { forwarders, offers, productById, supplierById, type Money, type Offer } from "../src/data";
 import { convert, type Rates } from "../src/money";
 import { estimatedPremium, premium } from "../src/msrp";
 import { isOpen } from "../src/offers";
+import { routeCost, type CostPart, type CostPartKey, type ForwarderChoice, type Purchase, type RouteCost, type RouteOptions, type Warning } from "../src/routes";
 import { ratio } from "./calc";
 import { isFirm, type Allocation, type SavedScenario, type ScenarioLine, type Target } from "./model";
 
+export type Missing = CostPartKey | "price" | "quantity";
+export type Part = Omit<CostPart, "original">;
 export interface Outcome {
   /** Shekels. null when no line has a price that can be converted. */
   goods: number | null;
-  shipping: number;
-  forwarding: number | null;
-  fees: number | null;
-  duty: number | null;
-  vat: number | null;
+  /** Every cost of the way to Israel. The site's route comparison works them out, so both always agree. */
+  parts: Part[];
+  /** All that is known. The real cost is higher while something is missing. */
   total: number | null;
-  /** Costs the total leaves out. */
-  missing: (Part | "price" | "quantity" | "forwarding")[];
+  /** What the total leaves out, whole or in part. */
+  missing: Missing[];
+  warnings: Warning[];
   /** Total over the boxes or cases bought, when every line can be counted in that unit. */
   perBox: number | null;
   perCase: number | null;
@@ -30,31 +31,55 @@ export interface Outcome {
   left: number | null;
 }
 
+const NOBODY: ForwarderChoice = { id: "", name: "", ships_to_israel: null, tariff: [] };
+export const forwarderOf = (s: SavedScenario): ForwarderChoice => forwarders.find((f) => f.id === s.forwarder) ?? NOBODY;
+const RANK = ["known", "assumed", "missing"] as const;
+/** Direct orders and those through a warehouse are two journeys with one bill. */
+const together = (a: Part, b: Part): Part => ({
+  key: a.key, status: RANK[Math.max(RANK.indexOf(a.status), RANK.indexOf(b.status))]!, ils: a.ils === null && b.ils === null ? null : (a.ils ?? 0) + (b.ils ?? 0),
+  reasons: [...new Set([...a.reasons, ...b.reasons])], sources: [...new Map([...a.sources, ...b.sources].map((x) => [x.url, x])).values()],
+});
+
+/** One order for each store. Its shipping is what the lines say, and stays unknown when none of them says. */
+function purchases(lines: ScenarioLine[], through: boolean, rates: Rates | null): Purchase[] {
+  return [...Map.groupBy(lines, (l) => l.supplier ?? `own:${l.supplierName}`)].map(([id, own]) => {
+    const quoted = own.flatMap((l) => (l.shipping ? [l.shipping] : []));
+    const ils = quoted.map((m) => convert(m, "ILS", rates));
+    const known = quoted.length > 0 && ils.every((n) => n !== null);
+    const shipping = known ? { price: { amount: ils.reduce((a, n) => a + n!, 0), currency: "ILS" }, source: null } : null;
+    return {
+      id, supplier: own[0]!.supplier, parcels: null, domesticShipping: through ? shipping : null, directShipping: through ? null : shipping,
+      lines: own.map((l) => ({ label: l.product, quantity: l.quantity, price: { amount: l.price!, currency: l.currency }, product: l.product, unit: l.unit })),
+    };
+  });
+}
+
+/** What the scenario costs by the time the goods are in Israel. */
+function journeys(s: SavedScenario, lines: ScenarioLine[], rates: Rates | null): RouteCost[] {
+  const options: RouteOptions = {
+    purpose: s.purpose ?? "personal", insured: s.insured ?? false, carrier: s.carrier ?? null, storageDays: s.storageDays ?? null,
+    paymentFeePercent: s.paymentFeePercent, conversionFeePercent: s.conversionFeePercent, dutyPercent: s.dutyPercent,
+  };
+  const nothing = { amount: 0, currency: "ILS" };
+  const [through, direct] = [lines.filter((l) => l.route === "forwarder"), lines.filter((l) => l.route !== "forwarder")];
+  return [
+    direct.length ? routeCost(purchases(direct, false, rates), { id: "direct", kind: "direct" }, options, rates) : null,
+    through.length ? routeCost(purchases(through, true, rates), {
+      id: "through", kind: s.combine ? "consolidated" : "forwarder", forwarder: forwarderOf(s), plan: s.plan ?? null, warehouse: s.warehouse ?? null,
+      overrides: { ...(s.onward && { international_shipping: s.onward }), ...(s.forwarding && { forwarding: s.forwarding, warehouse: nothing, consolidation: nothing }) },
+    }, options, rates) : null,
+  ].filter((r) => r !== null);
+}
+
 export function outcome(s: SavedScenario, rates: Rates | null, budget: { budget: number | null; left: number | null }): Outcome {
   const available = s.own ? budget.budget : budget.left;
   const priced = s.lines.filter((l) => l.price !== null && convert({ amount: 1, currency: l.currency }, "ILS", rates) !== null);
   const worth = (l: ScenarioLine) => convert({ amount: l.price! * l.quantity, currency: l.currency }, "ILS", rates)!;
-  const missing = new Set<Outcome["missing"][number]>();
-  if (priced.length < s.lines.length) missing.add("price");
-  if (s.lines.some((l) => !l.quantity)) missing.add("quantity");
-  let shipping = 0;
-  for (const l of s.lines) {
-    const cost = l.shipping && convert(l.shipping, "ILS", rates);
-    if (cost === null) missing.add("shipping");
-    else shipping += cost;
-  }
-  const forwarded = s.lines.some((l) => l.route === "forwarder");
-  const forwarding = s.forwarding ? convert(s.forwarding, "ILS", rates) : null;
-  if (forwarded && forwarding === null) missing.add("forwarding");
-  const cost = priced.length
-    ? landedCost({
-        lines: priced.map((l) => ({ label: l.product, quantity: l.quantity, price: { amount: l.price!, currency: l.currency } })),
-        shipping: { amount: shipping + (forwarding ?? 0), currency: "ILS" },
-        paymentFeePercent: s.paymentFeePercent, conversionFeePercent: s.conversionFeePercent, dutyPercent: s.dutyPercent, vatPercent: s.vatPercent,
-      }, rates)
-    : null;
-  for (const part of cost?.missing ?? []) missing.add(part);
-  const goods = cost?.goods ?? null;
+  const unpriced = priced.length < s.lines.length;
+  const costs = journeys(s, priced, rates);
+  const parts: Part[] = costs.map((c) => c.parts).reduce<Part[]>((all, next) => (all.length ? all.map((p, i) => together(p, next[i]!)) : next), []);
+  const total = costs.length ? costs.reduce((sum, c) => sum + c.total, 0) : null;
+  const goods = costs.length ? parts.find((p) => p.key === "goods")!.ils : null;
   // Mixing boxes with decks would make "per box" meaningless, so every line must be countable in it.
   const count = (unit: string): number | null => {
     let n = 0;
@@ -65,19 +90,39 @@ export function outcome(s: SavedScenario, rates: Rates | null, budget: { budget:
     }
     return n || null;
   };
-  const each = (n: number | null) => (n !== null && cost && !missing.has("price") ? cost.total / n : null);
+  const each = (n: number | null) => (n !== null && total !== null && !unpriced ? total / n : null);
   const boxes = count("booster_box");
   const bySupplier = new Map<string, number>();
   for (const l of priced) bySupplier.set(l.supplierName, (bySupplier.get(l.supplierName) ?? 0) + worth(l));
   const top = [...bySupplier].toSorted((a, b) => b[1] - a[1])[0];
   return {
-    goods, shipping, forwarding, fees: cost?.fees ?? null, duty: cost?.duty ?? null, vat: cost?.vat ?? null, total: cost?.total ?? null,
-    missing: [...missing], boxes, perBox: each(boxes), perCase: each(count("booster_case")),
-    depositNow: priced.length && priced.length === s.lines.length && s.lines.every((l) => l.depositPercent !== null) ? priced.reduce((sum, l) => sum + (worth(l) * l.depositPercent!) / 100, 0) : null,
+    goods, parts, total, boxes, perBox: each(boxes), perCase: each(count("booster_case")),
+    missing: [...(unpriced ? ["price" as const] : []), ...(s.lines.some((l) => !l.quantity) ? ["quantity" as const] : []), ...parts.filter((p) => p.status === "missing").map((p) => p.key)],
+    warnings: [...new Set(costs.flatMap((c) => c.warnings))],
+    depositNow: priced.length && !unpriced && s.lines.every((l) => l.depositPercent !== null) ? priced.reduce((sum, l) => sum + (worth(l) * l.depositPercent!) / 100, 0) : null,
     firmShare: goods ? (100 * priced.filter((l) => isFirm(l.allocation)).reduce((sum, l) => sum + worth(l), 0)) / goods : null,
     biggest: top && goods ? { name: top[0], share: (100 * top[1]) / goods } : null,
-    left: available !== null && cost ? available - cost.total : null,
+    left: available !== null && total !== null ? available - total : null,
   };
+}
+
+/** The same purchase another way: straight, or through a forwarder. Amounts that belonged to the old way start unknown. */
+export function reroute(s: SavedScenario, forwarder: string | null): SavedScenario {
+  const route = forwarder === null ? "israel" as const : "forwarder" as const;
+  const stores = new Set(s.lines.map((l) => l.supplier ?? l.supplierName));
+  return {
+    ...structuredClone(s), forwarder, plan: null, warehouse: null, forwarding: null, onward: null, combine: route === "forwarder" && stores.size > 1,
+    lines: s.lines.map((l) => ({ ...l, route, shipping: l.shipping && (l.route ?? "israel") === route ? l.shipping : null })),
+  };
+}
+/** Every other way there is something to say about: direct, and the forwarders that publish their fees. */
+export function otherWays(s: SavedScenario): { forwarder: string | null; name: string | null }[] {
+  const all = s.lines.every((l) => l.route === "forwarder");
+  const some = s.lines.some((l) => l.route === "forwarder");
+  return [
+    ...(some ? [{ forwarder: null, name: null }] : []),
+    ...forwarders.filter((f) => f.tariff?.length && !(all && f.id === s.forwarder)).map((f) => ({ forwarder: f.id, name: f.name })),
+  ];
 }
 
 /** Percent above the official price, or above the owner's estimate while there is none. */
@@ -99,7 +144,7 @@ export const lineFrom = (o: Offer, quantity: number): ScenarioLine => ({
   id: crypto.randomUUID(), supplier: o.supplier, supplierName: supplierById.get(o.supplier)?.name ?? o.supplier, product: o.product, unit: o.unit, quantity,
   price: o.price?.amount ?? null, currency: o.price?.currency ?? "USD", shipping: null, allocation: allocationFor(o), route: null, depositPercent: null,
 });
-export const blankScenario = (name: string, lines: ScenarioLine[] = []): SavedScenario => ({ id: crypto.randomUUID(), name, lines, forwarding: null, paymentFeePercent: null, conversionFeePercent: null, dutyPercent: null, vatPercent: null });
+export const blankScenario = (name: string, lines: ScenarioLine[] = []): SavedScenario => ({ id: crypto.randomUUID(), name, lines, forwarding: null, paymentFeePercent: null, conversionFeePercent: null, dutyPercent: null });
 
 interface Priced { offer: Offer; each: number; size: number; most: number }
 /** Open listings for a target, cheapest first per target unit, with the most each lets one customer buy. */

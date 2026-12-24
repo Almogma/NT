@@ -7,6 +7,7 @@ import { formatMoney, type Rates } from "../src/money";
 import { assess, openRisks, recordOf } from "../src/credibility";
 import type { Scores, Sum } from "./calc";
 import { LIMITS, newOrder, NO_PLAN, type Instalment, type Limits, type Order, type Plan, type Quote, type Said, type SavedScenario, type Target } from "./model";
+import { collectionsIn, forSite, notesIn, relation, viewsIn, type Note, type Shelf } from "./shelf";
 import { w } from "./text";
 import { KEPT, type Data, type Kept, type Row, type Vault } from "./vault";
 
@@ -14,7 +15,7 @@ declare const __RATES__: Rates | null;
 declare const __FACTS__: string;
 export const FACTS_ON = __FACTS__;
 
-export const rows: Record<Kept | "history" | "backups" | "accounts", Row[]> = { orders: [], targets: [], instalments: [], scenarios: [], quotes: [], settings: [], history: [], backups: [], accounts: [] };
+export const rows: Record<Kept | "history" | "backups" | "accounts" | "replies", Row[]> = { orders: [], targets: [], instalments: [], scenarios: [], quotes: [], settings: [], history: [], backups: [], accounts: [], replies: [] };
 export const app: { vault: Vault | null; ready: Set<string>; failed: boolean; claude: { ask: ((prompt: string, images: Blob[]) => Promise<unknown>) | null; images: boolean }; save: ((name: string, data: string | Uint8Array<ArrayBuffer>) => Promise<void>) | null; upload: ((file: Blob) => Promise<string>) | null } = {
   vault: null, ready: new Set(), failed: false, claude: { ask: null, images: false }, save: null, upload: null,
 };
@@ -31,6 +32,18 @@ export const plan = (): Plan => setting("plan", NO_PLAN);
 export const limits = (): Limits => setting("limits", LIMITS);
 /** What came from the public site's backup, one record for each kind. */
 export const fromSite = (): Data => Object.fromEntries(rows.settings.filter((r) => r.id.startsWith("site.")).map((r) => [r.id.slice(5), r.data.value]));
+export const shelf = (): Shelf => {
+  const [mine, saved] = [orders(), fromSite().bookmarks];
+  return { collections: collectionsIn(rows.settings), notes: notes(), saved: Array.isArray(saved) ? (saved as string[]) : [], relation: (id) => relation(id, mine, rows.accounts, rows.replies) };
+};
+export const views = () => viewsIn(rows.settings);
+/** Notes brought before each had a record of its own stand under one key, and any record of its own wins. */
+export const notes = (): Shelf["notes"] => {
+  const early = Object.entries((fromSite().notes ?? {}) as Record<string, string>).map(([id, text]): [string, Note] => [id, { text, seen: [text], from: "" }]);
+  return new Map([...early, ...notesIn(rows.settings)]);
+};
+/** Everything the site keeps, in the site's own shape, for its backup file. */
+export const forTheSite = (): Data => ({ ...fromSite(), collections: forSite(collectionsIn(rows.settings)), notes: Object.fromEntries([...notes()].filter(([, n]) => n.text).map(([id, n]) => [id, n.text])) });
 export const base = (kind: Kept, id: string): Data | null => rows[kind].find((r) => r.id === id)?.data ?? null;
 
 /** The rates of the last publish, with the owner's own rates from the site on top. */

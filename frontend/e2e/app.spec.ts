@@ -38,7 +38,7 @@ test("data saved by the first version of the site still works", async ({ page })
   await page.goto("#/watchlist");
   await expect(page.locator("#main")).toContainText("Turol Games");
   await expect(page.locator("#main")).toContainText("Ask about cases");
-  await page.goto("#/suppliers?id=turol");
+  await page.goto("#/suppliers?id=turol&tab=notes");
   await expect(page.locator('[data-note="turol"]')).toHaveValue("Ask about cases");
 });
 
@@ -201,7 +201,7 @@ test("backs up and restores personal data", async ({ page }) => {
   await page.evaluate(() => localStorage.setItem("nt.notes", "{}"));
   await page.locator("[data-restore]").setInputFiles({ name: "backup.json", mimeType: "application/json", buffer: await (await import("node:fs/promises")).readFile(file) });
   await page.locator(".toast button").click();
-  await page.goto("#/suppliers?id=turol");
+  await page.goto("#/suppliers?id=turol&tab=notes");
   await expect(page.locator('[data-note="turol"]')).toHaveValue("Ask about cases");
 });
 

@@ -3,16 +3,18 @@ import "./desk.css";
 import { productById } from "../src/data";
 import { today } from "../src/dates";
 import { html } from "../src/html";
-import { setLang } from "../src/i18n";
+import { setLang, t } from "../src/i18n";
 import { balance, type Deal } from "../src/mine";
 import { toCsv } from "../src/view";
 import { baselineOf, confirmedUnits, dues, exposure, money, progress } from "./calc";
 import { approve, editInstalment, editLimits, editOrder, editPlan, editQuote, editScenario, editTarget, guard, keep, notice, open, scenarioById, sure } from "./forms";
 import { receive } from "./inbox";
 import { newOrder, type Channel, type Order, type SavedScenario } from "./model";
-import { blankScenario, fill } from "./scenario";
+import { blankScenario, fill, forwarderOf, reroute } from "./scenario";
+import { editSet, editShop, filterField, shopActions } from "./shops";
+import { joinCollection, joinNote, readCollections } from "./shelf";
 import { toXlsx, type Cell } from "./sheets";
-import { app, base, fromSite, he, instalments, loaded, orders, plan, productName, quotes, rates, rows, scenarios, scores, short, stageName, targets, unitName } from "./state";
+import { app, base, forTheSite, fromSite, he, instalments, loaded, notes, orders, plan, productName, quotes, rates, rows, scenarios, scores, shelf, short, stageName, targets, unitName } from "./state";
 import { w } from "./text";
 import { history, PAGES, ui, VIEWS, waiting, current, type Page } from "./views";
 import { checkBackup, isLocked, joinSettings, KEEP_VERSIONS, KEPT, lock, readSiteFile, siteFile, unlock, Vault, type Backup, type Data, type Db } from "./vault";
@@ -124,7 +126,7 @@ async function takeSite(file: File): Promise<void> {
   } catch {
     return notice(w("d.bad"));
   }
-  const { deals, ...rest } = site.data;
+  const { deals, collections, notes: written, ...rest } = site.data;
   let n = 0;
   for (const deal of Array.isArray(deals) ? (deals as Deal[]) : []) {
     if (typeof deal?.id !== "string" || !/^[\w.-]{1,150}$/.test(deal.id)) continue;
@@ -137,7 +139,7 @@ async function takeSite(file: File): Promise<void> {
   }
   const old = rows.settings.find((r) => r.id === "siteMeta")?.data as { exported_at?: string } | undefined;
   const joined = joinSettings(old ? { data: fromSite(), exported_at: old.exported_at ?? "" } : null, { data: rest, exported_at: site.exported_at });
-  let k = 0;
+  let [k, c, m] = [0, 0, 0];
   for (const [key, value] of Object.entries(joined.data)) {
     if (!/^[\w-]{1,60}$/.test(key) || JSON.stringify(value).length > 100_000) continue;
     const id = `site.${key}`;
@@ -145,8 +147,20 @@ async function takeSite(file: File): Promise<void> {
     if (JSON.stringify(now?.value) === JSON.stringify(value)) continue;
     if (await keep("settings", id, { value }, now, true)) k += 1;
   }
+  const here = shelf().collections;
+  for (const theirs of readCollections(collections)) {
+    const mine = here.find((c) => c.id === theirs.id) ?? null;
+    const next = joinCollection(mine, theirs);
+    if (JSON.stringify(next) !== JSON.stringify(mine) && (await keep("settings", `col.${theirs.id}`, next, undefined, true))) c += 1;
+  }
+  for (const [id, said] of Object.entries((written ?? {}) as Record<string, unknown>)) {
+    if (typeof said !== "string" || !said.trim() || !/^[\w-]{1,80}$/.test(id)) continue;
+    const mine = notes().get(id) ?? null;
+    const next = joinNote(mine, said, site.exported_at);
+    if (next !== mine && (await keep("settings", `note.${id}`, next, undefined, true))) m += 1;
+  }
   await keep("settings", "siteMeta", { exported_at: joined.exported_at }, base("settings", "siteMeta"), true);
-  notice(w("d.site.done", { n, k }));
+  notice(w("d.site.done", { n, k, c, m }));
 }
 async function takeBackup(file: File): Promise<void> {
   let backup: Backup;
@@ -173,16 +187,18 @@ function preset(kind: string): void {
     const { lines, short: gap } = fill(missing, rates(), kind === "one" ? 1 : 3);
     if (!lines.length) return notice(w("s.nothing"));
     if (gap.length) notice(w("s.short", { what: gap.map((g) => `${Math.ceil(g.by * 100) / 100} × ${unitName(g.target.unit)} ${short(g.target.product)}`).join(", ") }));
-    return editScenario({ ...blankScenario(w(`s.${kind}`), lines), vatPercent: 18 }, budget());
+    return editScenario(blankScenario(w(`s.${kind}`), lines), budget());
   }
   const mine = orders().filter((o) => !o.cancelled && o.stage !== "delivered" && (kind === "orders" || (confirmedUnits(o) ?? 0) > 0));
   if (!mine.length) return notice(w("s.nothing"));
-  editScenario({ ...blankScenario(w(kind === "firm" ? "s.firm" : "s.orders"), mine.map((o) => ({ id: crypto.randomUUID(), supplier: o.supplier, supplierName: o.supplierName, product: o.product, unit: o.unit, quantity: o.allocated ?? o.quantity ?? 0, price: o.unitPrice, currency: o.currency, shipping: o.shipping, allocation: o.allocation, route: null, depositPercent: null }))), vatPercent: 18, own: true }, budget());
+  editScenario({ ...blankScenario(w(kind === "firm" ? "s.firm" : "s.orders"), mine.map((o) => ({ id: crypto.randomUUID(), supplier: o.supplier, supplierName: o.supplierName, product: o.product, unit: o.unit, quantity: o.allocated ?? o.quantity ?? 0, price: o.unitPrice, currency: o.currency, shipping: o.shipping, allocation: o.allocation, route: null, depositPercent: null }))), own: true }, budget());
 }
-/** A copy to compare with. The shipping prices of the other route are not known, so they start empty. */
-const other = (s: SavedScenario): SavedScenario => {
-  const to = s.lines.some((l) => l.route === "forwarder") ? "israel" : "forwarder";
-  return { ...structuredClone(s), id: crypto.randomUUID(), name: `${s.name}, ${w(`r.${to}`)}`, forwarding: null, lines: s.lines.map((l) => ({ ...l, id: crypto.randomUUID(), route: to, shipping: null })) };
+/** A copy that comes another way, to compare with. */
+const another = (value: string): SavedScenario => {
+  const [id, forwarder] = value.split(":") as [string, string];
+  const s = scenarioById(id)!;
+  const next = reroute(s, forwarder || null);
+  return { ...next, id: crypto.randomUUID(), name: `${s.name}, ${forwarder ? t("routes.name.forwarder", { name: forwarderOf(next).name }) : w("r.israel")}`, lines: next.lines.map((l) => ({ ...l, id: crypto.randomUUID() })) };
 };
 async function read(how: string): Promise<void> {
   if (ui.reading) return;
@@ -204,7 +220,7 @@ const actions: Record<string, (value: string, button: HTMLElement) => unknown> =
   target: (v) => editTarget(v), plan: () => editPlan(), limits: () => editLimits(), order: (v) => editOrder(v), instalment: (v) => editInstalment(v),
   scenario: (v) => editScenario(scenarioById(v)!, budget()), preset,
   copy: (v) => { const s = scenarioById(v)!; editScenario({ ...structuredClone(s), id: crypto.randomUUID(), name: `${s.name} 2` }, budget()); },
-  reroute: (v) => editScenario(other(scenarioById(v)!), budget()),
+  reroute: (v) => editScenario(another(v), budget()),
   by: (v) => { ui.by = v as typeof ui.by; draw(); }, older: () => { ui.history += 40; draw(); },
   read, quote: (v) => editQuote(v.split(":")[0]!, Number(v.split(":")[1])),
   approve: (v, b) => { b.setAttribute("disabled", ""); return guard(() => approve(v.split(":")[0]!, Number(v.split(":")[1]))).finally(soon); },
@@ -233,7 +249,8 @@ const actions: Record<string, (value: string, button: HTMLElement) => unknown> =
     const text = JSON.stringify(await app.vault!.everything(), null, password ? 0 : 2);
     await send(`nt-private-${today()}.json`, password ? await lock(text, password) : text);
   }),
-  sitefile: () => send(`nt-backup-${today()}.json`, siteFile(fromSite(), orders())),
+  ...shopActions(() => draw()),
+  sitefile: () => send(`nt-backup-${today()}.json`, siteFile(forTheSite(), orders())),
   wipe: () => ($<HTMLInputElement>("k-wipe").value.trim() !== w("d.wipe.key") ? notice(w("d.wipe.word")) : guard(async () => (await app.vault!.wipe(), notice(w("d.wiped"))))),
 };
 for (const area of [root, $("desk-nav")])
@@ -244,6 +261,10 @@ for (const area of [root, $("desk-nav")])
     if (b) (e.preventDefault(), void actions[b.dataset.do!]?.(b.dataset.value ?? "", b));
   });
 root.addEventListener("submit", (e) => e.preventDefault());
+root.addEventListener("input", (e) => {
+  const f = e.target as HTMLInputElement;
+  if (filterField(f.id, f.value)) soon();
+});
 root.addEventListener("change", (e) => {
   const f = e.target as HTMLInputElement;
   const file = f.files?.[0];
@@ -325,7 +346,7 @@ async function start(): Promise<void> {
   if (!db) return void ((app.failed = true), clearTimeout(late), draw());
   app.vault = new Vault(db);
   let begun = false;
-  for (const kind of [...KEPT, "history", "backups"] as const)
+  for (const kind of [...KEPT, "history", "backups", "accounts", "replies"] as const)
     db.collection(kind).onSnapshot(
       (snap) => {
         rows[kind] = snap.docs.map((d) => ({ id: d.id, data: d.data() as Data }));
@@ -371,6 +392,8 @@ export interface Kept {
       if (o.kind === "instalment") editInstalment(o.id, d);
       if (o.kind === "order") editOrder(o.id, d);
       if (o.kind === "scenario") editScenario(d, budget());
+      if (o.kind === "shop") editShop(o.id, d);
+      if (o.kind === "set") editSet(o.id, d);
       if (o.kind === "quote") editQuote(o.id.split(":")[0]!, Number(o.id.split(":")[1]), d);
     }, 200);
     setTimeout(() => clearInterval(wait), 30_000);

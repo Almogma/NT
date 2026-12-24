@@ -27,7 +27,7 @@ test("a failed attempt never looks like a confirmation", async ({ page }) => {
   const file = structuredClone(agentFiles["freshness.json"]) as { records: Record<string, unknown>[] };
   file.records = [{ ...file.records.find((r) => r.record === "supplier"), ref: "nosolomerch", topic: "shipping", status: "unreachable", reason: "unreachable", failures: 3, verified_at: "2026-12-20T09:00:00Z", attempted_at: "2026-12-24T08:00:00Z", next_check_at: "2026-12-25T08:00:00Z" }];
   await agents(page, { "freshness.json": file });
-  await page.goto("#/suppliers?id=nosolomerch");
+  await page.goto("#/suppliers?id=nosolomerch&tab=evidence");
   const block = page.locator(".freshness");
   await expect(block).toContainText("The last 3 checks failed.");
   await expect(block.locator(".facts > div").first()).toContainText("20 Dec");

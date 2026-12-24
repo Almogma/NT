@@ -149,6 +149,14 @@ Visual identity: warm charcoal and orange, Dela Gothic One headings, and a kanji
 
 The PWA patterns (relative paths, network-first page, safe-area spacing, touch sizes) are reused from an earlier project by the same owner.
 
+## Supplier explorer
+
+`frontend/src/explorer.ts` gathers what is known about each store and answers every question of the page: search, filters, the count beside each filter, and the order. Several answers to one filter widen the list, another filter narrows it. A count is worked out with all the other choices kept, so it is always what pressing it shows. The default order is a printed sum (`WEIGHTS`), and a price counts only beside a store that has a credibility score.
+
+`destinations.ts` gives one of eight answers for Israel, the USA, the Arizona address and ShipMyCards. An answer older than `scoring.recheck_days.background` has to be checked again and no longer counts as a yes. ShipMyCards follows from the USA (`fromUsa`) unless the store's own page says otherwise. `shippinglive.ts` lays the newest automatic readings over the records.
+
+The country of a business, the places its parcels leave from (`shipping.origins`) and its premises are separate fields. None is ever filled in from another. Collections (`collections.ts`) stay in the browser and join by the later change.
+
 ## Official prices and premiums
 
 `data/msrp.json` has one record for each product, unit and regional Bandai site. `frontend/src/msrp.ts` measures asking prices against it for the pages, and `backend/ntintel/msrp.py` does the same for alerts. Both run the cases in `frontend/src/samples/premium_cases.json`, so change them together.
