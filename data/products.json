@@ -552,11 +552,16 @@
         "kind": "display",
         "contains": "double_pack",
         "quantity": 8,
-        "status": "unverified",
+        "status": "corroborated",
         "sources": [
           {
             "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
             "checked_at": "2026-12-22T22:07:00Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+            "checked_at": "2026-12-24T04:30:02Z",
             "kind": "retailer_page"
           }
         ]

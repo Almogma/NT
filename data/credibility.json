@@ -1100,7 +1100,7 @@
  },
  {
   "supplier": "fantasiacards",
-  "checked_at": "2026-12-23T23:21:00Z",
+  "checked_at": "2026-12-24T04:30:02Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -1177,9 +1177,18 @@
     "url": "https://fantasiacards.de/policies/legal-notice",
     "checked_at": "2026-12-23T23:21:00Z",
     "kind": "supplier_document",
-    "text": "The legal notice names a civil law partnership in Kassel with VAT number DE361493111. The VAT register did not answer when we tried to confirm it.",
-    "text_he": "העמוד המשפטי מציין שותפות אזרחית בקאסל עם מספר מע\"מ DE361493111. מרשם המע\"מ לא ענה כשניסינו לאמת אותו.",
+    "text": "The legal notice names a civil law partnership in Kassel with VAT number DE361493111.",
+    "text_he": "העמוד המשפטי מציין שותפות אזרחית בקאסל עם מספר מע\"מ DE361493111.",
     "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/361493111",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number in the legal notice as active. Germany does not show the holder's name.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבעמוד המשפטי פעיל. גרמניה לא מציגה את שם הבעלים.",
+    "topic": "registration",
     "direction": "supports"
    }
   ],
@@ -5264,5 +5273,75 @@
   "findings": [],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "rgfk",
+  "checked_at": "2026-12-24T04:30:02Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/PL/vat/8971845968",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for a sole trader at Opolska 13B, Wrocław, the shop's address.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם עוסק יחיד ב-Opolska 13B, ורוצלב, הכתובת של החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "a-jogar",
+  "checked_at": "2026-12-24T04:30:02Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/PT/vat/514629762",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for AJOGAR, LDA. The town is another one than on the store's site.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם AJOGAR, LDA. היישוב שונה מזה שבאתר החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://portaldaqueixa.com/brands/a-jogar-e-que-a-gente-se-entende",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "kind": "third_party_report",
+    "text": "A Portuguese complaints site shows two complaints from 2026 about late orders. Both are closed, and one buyer says the money was returned. They are unconfirmed.",
+    "text_he": "אתר תלונות פורטוגלי מציג שתי תלונות מ-2026 על הזמנות שהתעכבו. שתיהן סגורות, וקונה אחד מציין שהכסף הוחזר. הן לא אומתו.",
+    "topic": "fulfilment",
+    "direction": "against"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "avacyn-tcg",
+  "checked_at": "2026-12-24T04:30:02Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://gridinsoft.com/online-virus-scanner/url/avacynstcg-com",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "kind": "third_party_report",
+    "text": "The address avacynstcg.com was registered on 2026-01-19, by a scanner page from July 2026 that shows no security warnings but advises caution because the site is new.",
+    "text_he": "הכתובת avacynstcg.com נרשמה ב-2026-01-19, לפי דף סריקה מיולי 2026 שלא מציג אזהרות אבטחה אבל ממליץ על זהירות כי האתר חדש.",
+    "topic": "domain",
+    "direction": "neutral",
+    "since": "2026-01-19"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T04:30:02Z"
+   }
+  ]
  }
 ]

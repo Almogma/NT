@@ -1351,5 +1351,34 @@
     "limits": [],
     "automation": "unchecked",
     "automation_evidence": null
+  },
+  {
+    "supplier": "player1-il",
+    "to_buy": "unknown",
+    "audience": null,
+    "register_url": null,
+    "sign_in": null,
+    "evidence": [
+      {
+        "url": "https://player1.co.il/terms/",
+        "checked_at": "2026-12-24T04:30:02Z",
+        "kind": "retailer_page",
+        "text": "The terms, as read, do not settle whether an account is needed to buy.",
+        "text_he": "מהתקנון, כפי שנקרא, לא ברור אם צריך חשבון כדי לקנות.",
+        "quote": null
+      }
+    ],
+    "benefits": [],
+    "paid_membership": null,
+    "limits": [],
+    "automation": "barred",
+    "automation_evidence": {
+      "url": "https://player1.co.il/terms/",
+      "checked_at": "2026-12-24T04:30:02Z",
+      "kind": "retailer_page",
+      "text": "Section 9 bars collecting information from the site with automated tools.",
+      "text_he": "סעיף 9 אוסר איסוף מידע מהאתר בכלים אוטומטיים.",
+      "quote": null
+    }
   }
 ]
