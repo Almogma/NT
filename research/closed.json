@@ -82,5 +82,10 @@
   {"host": "cardshq.com", "reason": "Its terms bar automated reading."},
   {"host": "frankscardshopnj.com", "reason": "Its terms bar automated reading."},
   {"host": "dxgamesllc.com", "reason": "Its terms bar automated reading."},
-  {"host": "tcgultra.com", "reason": "Its terms bar automated reading without permission."}
+  {"host": "tcgultra.com", "reason": "Its terms bar automated reading without permission."},
+  {"host": "tefudagames.com", "reason": "Its terms bar robots or scraping."},
+  {"host": "cardboardcollectible.com", "reason": "Its terms bar robots or scraping."},
+  {"host": "stompinggroundstcg.com", "reason": "Its terms bar robots or scraping."},
+  {"host": "gtgames.ca", "reason": "Its terms bar robots or scraping."},
+  {"host": "masterofgames.es", "reason": "Its terms make a user answer for damage from robots and crawlers. Treated as closed to be safe."}
 ]

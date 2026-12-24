@@ -7903,7 +7903,7 @@
  },
  {
   "supplier": "ilan-tcg-belgium",
-  "checked_at": "2026-12-24T11:29:00Z",
+  "checked_at": "2026-12-24T21:29:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -7968,6 +7968,16 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2024-11-20"
+   },
+   {
+    "url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0792206423",
+    "checked_at": "2026-12-24T21:29:00Z",
+    "kind": "official_statement",
+    "text": "The Belgian business register lists the number as an active one-person business since 7 October 2022.",
+    "text_he": "מרשם העסקים הבלגי מציג את המספר כעסק פעיל של אדם אחד מ-7 באוקטובר 2022.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-10-07"
    }
   ],
   "risks": [],
@@ -8135,7 +8145,7 @@
  },
  {
   "supplier": "deckoutden",
-  "checked_at": "2026-12-24T11:31:00Z",
+  "checked_at": "2026-12-24T21:29:00Z",
   "reviews": [],
   "findings": [
    {
@@ -8173,6 +8183,15 @@
     "text": "A Digimon results site records a tournament of 16 players at the shop on 2026-04-17.",
     "text_he": "אתר תוצאות של Digimon מתעד טורניר של 16 שחקנים בחנות בתאריך 2026-04-17.",
     "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://cl2u.net/retail-shops/detail/jmZe6kA/deckoutden-enterprise",
+    "checked_at": "2026-12-24T21:29:00Z",
+    "kind": "third_party_report",
+    "text": "A Malaysian business directory lists it as DeckOutDen Enterprise at the same address, without a registration number.",
+    "text_he": "מדריך עסקים מלזי מציג אותה כ-DeckOutDen Enterprise באותה כתובת, בלי מספר רישום.",
+    "topic": "premises",
     "direction": "supports"
    }
   ],
@@ -10192,6 +10211,495 @@
     "text_he": "ביטול הזמנה מוקדמת עשוי לעלות 10%, ורק אם החנות מסכימה.",
     "rule": "cancellation_fee",
     "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "tefuda-games",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.scam.sg/companies/T23LL0200K/tefuda-llp",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 92,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "as_of": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.scam.sg/companies/T23LL0200K/tefuda-llp",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Singapore register lists TEFUDA LLP, T23LL0200K, as live since 22 February 2023, at 401 Macpherson Road, #B1-02.",
+    "text_he": "העתק של מרשם החברות בסינגפור מציג את TEFUDA LLP, מספר T23LL0200K, כפעילה מ-22 בפברואר 2023, ב-401 Macpherson Road, #B1-02.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tefudagames.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "The address tefudagames.com was registered on 2023-03-31.",
+    "text_he": "הכתובת tefudagames.com נרשמה בתאריך 2023-03-31.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-03-31"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T21:25:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "cardboard-collectible",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thesmartlocal.com/read/cardboard-collectible-orchard/",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 126,
+    "invited": null,
+    "as_of": "2024-09-11T00:00:00Z",
+    "themes": [],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://acrawatch.sg/company/cardboard-collectible",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Singapore register lists CARDBOARD COLLECTIBLE, 53391305E, as active since 17 December 2018, at 277 Orchard Road, #04-09.",
+    "text_he": "העתק של מרשם העסקים בסינגפור מציג את CARDBOARD COLLECTIBLE, מספר 53391305E, כפעילה מ-17 בדצמבר 2018, ב-277 Orchard Road, #04-09.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/cardboardcollectible.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "The address cardboardcollectible.com was registered on 2019-05-09.",
+    "text_he": "הכתובת cardboardcollectible.com נרשמה בתאריך 2019-05-09.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2019-05-09"
+   },
+   {
+    "url": "https://thesmartlocal.com/read/cardboard-collectible-orchard/",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A Singapore magazine visited its shop at Orchard Gateway in September 2024.",
+    "text_he": "מגזין מסינגפור ביקר בחנות שלה ב-Orchard Gateway בספטמבר 2024.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T21:25:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "master-of-games",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://masterofgames.es/es/content/2-aviso-legal-condiciones-generales-de-uso",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "retailer_page",
+    "text": "The legal notice names LA GUARIDA DEL DRAGON, S.L., tax number B95984555.",
+    "text_he": "בהודעה המשפטית מופיעה LA GUARIDA DEL DRAGON, S.L., מספר מס B95984555.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/B95984555",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms that the tax number is valid. For Spain it does not name the holder.",
+    "text_he": "מרשם המע\"מ האירופי מאשר שמספר המס תקף. בספרד הוא לא מציג את שם הבעלים.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://www.emprendedoresdehoy.com/ver/tienda-de-juegos-master-of-games-bilbao",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A business directory lists its shop at María Díaz de Haro 55, Bilbao, the address on its own site.",
+    "text_he": "מדריך עסקים מציג את החנות ב-María Díaz de Haro 55, בילבאו, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://esopiniones.com/basque-country/mulligan-a3-40706",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "Twenty five comments from 2017 to 2023 are mixed: praise for the playing space and events, complaints about prices, unanswered messages and one order that did not arrive.",
+    "text_he": "25 תגובות מ-2017 עד 2023 מעורבות: שבחים למקום המשחק ולאירועים, ותלונות על מחירים, על הודעות בלי מענה ועל הזמנה אחת שלא הגיעה.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://masterofgames.es/es/content/3-condiciones-generales-de-venta",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "retailer_page",
+    "text": "A buyer who withdraws from a pre-order loses the deposit, while the shop is not responsible for delays of its supplier.",
+    "text_he": "קונה שמבטל הזמנה מוקדמת מאבד את המקדמה, והחנות אינה אחראית לעיכובים של הספק שלה.",
+    "rule": "one_sided_cancellation",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "stomping-grounds",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thecardshopfinder.com/nv/las-vegas/stomping-grounds-game-store/",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 504,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "as_of": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/stompinggroundstcg.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 93,
+    "recent_count": 85,
+    "one_star_percent": 2,
+    "invited": false,
+    "as_of": "2026-10-24T05:22:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Orders arrived on time and well protected.",
+      "text_he": "הזמנות הגיעו בזמן וארוזות היטב.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Pre-orders were sent by release day.",
+      "text_he": "הזמנות מוקדמות נשלחו עד יום ההשקה.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "sealed",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Sealed products in good condition.",
+      "text_he": "מוצרים אטומים במצב טוב.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Some prices well above the recommended price.",
+      "text_he": "חלק מהמחירים גבוהים בהרבה מהמחיר המומלץ.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A first order was late, and was settled after a mail to the shop.",
+      "text_he": "הזמנה ראשונה התעכבה, והעניין נפתר אחרי מייל לחנות.",
+      "latest": "2026-04"
+     }
+    ],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "Most of the reviews we saw were written in the same two weeks of April 2026.",
+     "he": "רוב הביקורות שראינו נכתבו באותם שבועיים באפריל 2026."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/stompinggroundstcg.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "The address stompinggroundstcg.com was registered on 2023-03-31.",
+    "text_he": "הכתובת stompinggroundstcg.com נרשמה בתאריך 2023-03-31.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-03-31"
+   },
+   {
+    "url": "https://thecardshopfinder.com/nv/las-vegas/stomping-grounds-game-store/",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A shop directory lists it at 5300 S Eastern Ave, Suite 140, Las Vegas, the address on its own site.",
+    "text_he": "מדריך חנויות מציג אותה ב-5300 S Eastern Ave, Suite 140, לאס וגאס, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "gt-games",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.loc8nearme.com/ontario/almonte/gt-games/7221671/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 139,
+    "invited": null,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly and honest staff, good prices and selection.",
+      "text_he": "צוות אדיב וישר, מחירים ומבחר טובים.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Online purchases that were delivered.",
+      "text_he": "רכישות באתר שהגיעו.",
+      "latest": "2026-10"
+     }
+    ],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "as_of": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "Rating shown by a business directory, which does not name its source.",
+     "he": "דירוג שמציג מדריך עסקים, בלי לציין את מקורו."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.loc8nearme.com/ontario/almonte/gt-games/7221671/",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A business directory lists its shop at 10 Franklin Street, Carleton Place, the address on its own site.",
+    "text_he": "מדריך עסקים מציג את החנות ב-10 Franklin Street, Carleton Place, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T21:25:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "kingdultes",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/kingdultes.com",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 761,
+    "recent_count": 757,
+    "one_star_percent": 13,
+    "invited": true,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Praise for the shop and its service.",
+      "text_he": "שבחים לחנות ולשירות.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "as_of": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "The shop invites its customers to write. We could not read the low ratings, 15% of the total.",
+     "he": "החנות מזמינה את לקוחותיה לכתוב. לא יכולנו לקרוא את הדירוגים הנמוכים, 15% מהכלל."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.kingdultes.com/policies/terms-of-service",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "retailer_page",
+    "text": "The terms name JOUET ONLINE, a company in Voiron, register number 351 996 079.",
+    "text_he": "בתקנון מופיעה JOUET ONLINE, חברה ב-Voiron, מספר רישום 351 996 079.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/77351996079",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names SARL JOUET ONLINE in Voiron as the holder of the number.",
+    "text_he": "מרשם המע\"מ האירופי מציג את SARL JOUET ONLINE ב-Voiron כבעלת המספר.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.lejournaldesentreprises.com/breve/king-jouet-ouvre-un-magasin-kingdultes-bordeaux-2145474",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A French business paper wrote in June 2026 that Kingdultes stores in Marseille, Nantes and Paris belong to King Jouet, a toy chain founded in 1875.",
+    "text_he": "עיתון עסקים צרפתי כתב ביוני 2026 שחנויות Kingdultes במרסיי, בנאנט ובפריז שייכות ל-King Jouet, רשת צעצועים שנוסדה ב-1875.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kingdultes.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "The address kingdultes.com was registered on 2025-05-23.",
+    "text_he": "הכתובת kingdultes.com נרשמה בתאריך 2025-05-23.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-05-23"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "dungeon-marvels",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://es.trustpilot.com/review/dungeonmarvels.com",
+    "rating": 2.9,
+    "scale": 5,
+    "count": 41,
+    "recent_count": 9,
+    "one_star_percent": 49,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Pre-orders that kept being postponed or never came.",
+      "text_he": "הזמנות מוקדמות שנדחו שוב ושוב או לא הגיעו.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Refunds that came late or were refused.",
+      "text_he": "החזרים שהתעכבו או סורבו.",
+      "latest": "2026-02"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Orders cancelled because the stock shown was wrong.",
+      "text_he": "הזמנות שבוטלו כי המלאי שהוצג היה שגוי.",
+      "latest": "2025-11"
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Products that looked opened and sealed again.",
+      "text_he": "מוצרים שנראו כאילו נפתחו ונאטמו מחדש.",
+      "latest": "2024-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Others report quick orders and good prices.",
+      "text_he": "אחרים מספרים על הזמנות מהירות ומחירים טובים.",
+      "latest": "2025-04"
+     }
+    ],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "as_of": "2026-12-24T21:25:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/dungeonmarvels.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "The address dungeonmarvels.com was registered on 2013-02-22.",
+    "text_he": "הכתובת dungeonmarvels.com נרשמה בתאריך 2013-02-22.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2013-02-22"
+   },
+   {
+    "url": "https://labsk.net/consultas-de-compras-en-tiendas/experiencias-con-dungeon-marvels/75/",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "Buyers in a Spanish games forum wrote from 2019 to 2021 about orders that were late or cancelled for lack of stock, and about good packing.",
+    "text_he": "קונים בפורום משחקים ספרדי כתבו מ-2019 עד 2021 על הזמנות שהתעכבו או בוטלו בגלל חוסר מלאי, וגם על אריזה טובה.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://es.trustpilot.com/review/dungeonmarvels.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "At least six reviews from 2024 to September 2026 say that paid pre-orders or orders did not arrive. By their account, some were refunded and some are still waiting.",
+    "text_he": "לפחות שש ביקורות מ-2024 עד ספטמבר 2026 אומרות שהזמנות ששולמו לא הגיעו. לפי הכותבים, חלק קיבלו החזר וחלק עדיין מחכים.",
+    "rule": "undelivered_orders",
+    "severity": 4
    }
   ],
   "searched": []
