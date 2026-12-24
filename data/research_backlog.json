@@ -290,10 +290,10 @@
     "name": "Grosnor Distribution",
     "country": "CA",
     "website": "https://www.grosnor.com/",
-    "reason": "Canadian distributor candidate seen only in search results; no page opened, Bandai card games not confirmed.",
-    "reason_he": "מועמד למפיץ קנדי שנראה רק בתוצאות חיפוש; לא נפתח דף ולא אושרו משחקי Bandai.",
-    "next_step": "Open the site; check Bandai card lines, account terms and export.",
-    "next_step_he": "לפתוח את האתר ולבדוק מוצרי Bandai, תנאי חשבון וייצוא.",
+    "reason": "A Canadian distributor for retailers in Brampton, Ontario. Its home page lists card brands, but no Bandai line and no export terms.",
+    "reason_he": "מפיצה קנדית לקמעונאים ב-Brampton, אונטריו. בדף הבית מופיעים מותגי קלפים, אבל לא קו של Bandai ולא תנאי ייצוא.",
+    "next_step": "Low priority. Look again if it starts to carry Bandai card games.",
+    "next_step_he": "עדיפות נמוכה. לבדוק שוב אם תתחיל להפיץ משחקי קלפים של Bandai.",
     "found_at": "2026-12-23T19:00:09Z"
   },
   {
@@ -620,10 +620,10 @@
     "name": "Spellenwinkel",
     "country": "NL",
     "website": "https://www.spellenwinkel.nl/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "reason": "Found by search. Its site refused the page on 24 December 2026, so nothing about it is confirmed.",
+    "reason_he": "נמצאה בחיפוש. האתר שלה סירב לקריאה ב-24 בדצמבר 2026, ולכן שום פרט לא מאומת.",
+    "next_step": "A person should open the site and check shipping, payments and Bandai products.",
+    "next_step_he": "צריך שאדם יפתח את האתר ויבדוק משלוחים, תשלומים ומוצרי Bandai.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -642,10 +642,10 @@
     "name": "Steel City Collectibles",
     "country": "US",
     "website": "https://www.steelcitycollectibles.com/",
-    "reason": "Search shows an international-buyers page (https://www.steelcitycollectibles.com/international-buyers); not opened, Bandai stock not confirmed.",
-    "reason_he": "בחיפוש נמצא דף לקונים מחו\"ל; הדף לא נפתח ולא אושר מלאי Bandai.",
-    "next_step": "Open the international-buyers page and check Israel, PayPal and Bandai cases.",
-    "next_step_he": "לפתוח את דף הקונים הבינלאומיים ולבדוק ישראל, PayPal וקרטונים של Bandai.",
+    "reason": "Ships abroad except to a few barred countries that it does not name, so Israel is unconfirmed. It takes PayPal, cards and wire transfer. Its home page shows no Bandai products.",
+    "reason_he": "שולחת לחו\"ל, חוץ מכמה מדינות חסומות שהיא לא מפרטת, ולכן ישראל לא מאושרת. מקבלת PayPal, כרטיסי אשראי והעברה בנקאית. בדף הבית לא מופיעים מוצרי Bandai.",
+    "next_step": "Find a Bandai product page on its site before adding it.",
+    "next_step_he": "למצוא באתר דף מוצר של Bandai לפני שמוסיפים אותה.",
     "found_at": "2026-12-23T19:00:09Z"
   },
   {
@@ -763,10 +763,10 @@
     "name": "Vault Games",
     "country": "AU",
     "website": "https://vaultgames.com.au/",
-    "reason": "Its checkout country list has only Australia, New Zealand and the US. Its Bandai products were not checked.",
-    "reason_he": "רשימת המדינות בקופה כוללת רק את אוסטרליה, ניו זילנד וארה\"ב. מוצרי Bandai שלה לא נבדקו.",
-    "next_step": "Confirm that it sells Bandai card games before adding it.",
-    "next_step_he": "לוודא שהיא מוכרת משחקי קלפים של Bandai לפני שמוסיפים אותה.",
+    "reason": "Its checkout country list has only Australia, New Zealand and the US. Its home page shows no Bandai card game. It takes PayPal.",
+    "reason_he": "רשימת המדינות בקופה כוללת רק את אוסטרליה, ניו זילנד וארה\"ב. בדף הבית לא מופיע משחק קלפים של Bandai. היא מקבלת PayPal.",
+    "next_step": "Low priority. Look again if it starts to sell Bandai card games.",
+    "next_step_he": "עדיפות נמוכה. לבדוק שוב אם תתחיל למכור משחקי קלפים של Bandai.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -785,10 +785,10 @@
     "name": "Wayland Games",
     "country": "GB",
     "website": "https://waylandgames.co.uk/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "reason": "An old copy of its pre-order page shows One Piece, Digimon and Dragon Ball, and no Naruto. Shipping and payments were not read.",
+    "reason_he": "עותק ישן של דף ההזמנות המוקדמות מציג One Piece, ‏Digimon ו-Dragon Ball, בלי Naruto. משלוחים ותשלומים לא נקראו.",
+    "next_step": "Read its shipping policy and payment methods, and a current product page.",
+    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ודף מוצר עדכני.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -801,5 +801,38 @@
     "next_step": "Low priority. Add it only for use with a local forwarder.",
     "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
     "found_at": "2026-12-24T06:33:00Z"
+  },
+  {
+    "id": "exp-share-collectible",
+    "name": "Exp. Share Collectible",
+    "country": "US",
+    "website": "https://escollectible.com/",
+    "reason": "Has a page for Bandai's Japanese Naruto Card Game, with no products yet. Its checkout list names Israel and the US. Pre-orders cannot be cancelled. Its terms bar crawling.",
+    "reason_he": "יש לה דף למשחק של Bandai ביפנית, עדיין בלי מוצרים. ישראל וארה\"ב ברשימת המדינות בקופה. אי אפשר לבטל הזמנה מוקדמת. התנאים אוסרים קריאה אוטומטית.",
+    "next_step": "Only a person may read the site. Look for Naruto products and company details.",
+    "next_step_he": "רק אדם רשאי לקרוא את האתר. לחפש מוצרי Naruto ופרטי חברה.",
+    "found_at": "2026-12-24T10:28:00Z"
+  },
+  {
+    "id": "board-game-bliss",
+    "name": "Board Game Bliss",
+    "country": "CA",
+    "website": "https://www.boardgamebliss.com/",
+    "reason": "A shop in Richmond Hill, Ontario. Its checkout list names Israel and the US, and it takes PayPal. Its terms bar automated reading.",
+    "reason_he": "חנות ב-Richmond Hill, אונטריו. ישראל וארה\"ב ברשימת המדינות בקופה, והיא מקבלת PayPal. התנאים אוסרים קריאה אוטומטית.",
+    "next_step": "Only a person may read the site. Look for the Bandai Naruto Card Game.",
+    "next_step_he": "רק אדם רשאי לקרוא את האתר. לחפש את משחק הקלפים של Naruto מבית Bandai.",
+    "found_at": "2026-12-24T10:28:00Z"
+  },
+  {
+    "id": "magic-madhouse",
+    "name": "Magic Madhouse",
+    "country": "GB",
+    "website": "https://magicmadhouse.co.uk/",
+    "reason": "Sells One Piece, Dragon Ball, Digimon and Gundam cards. Trustpilot shows it beside Zatu at 4.7 from about 47,000 reviews. Its shipping countries were not found.",
+    "reason_he": "מוכרת קלפי One Piece, ‏Dragon Ball, ‏Digimon ו-Gundam. ב-Trustpilot היא מופיעה ליד Zatu עם 4.7 לפי כ-47,000 ביקורות. לא נמצאו מדינות המשלוח.",
+    "next_step": "Read its terms, shipping countries and payment methods.",
+    "next_step_he": "לקרוא את התנאים, מדינות המשלוח ואמצעי התשלום.",
+    "found_at": "2026-12-24T10:28:00Z"
   }
 ]

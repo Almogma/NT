@@ -1,0 +1,109 @@
+{
+ "id": "research-20261224-1023",
+ "agent": "research",
+ "started_at": "2026-12-24T10:23:44Z",
+ "finished_at": "2026-12-24T10:28:55Z",
+ "status": "partial",
+ "trigger": "schedule",
+ "sources_checked": 57,
+ "sources_failed": 4,
+ "searches": 24,
+ "new_suppliers": 2,
+ "new_opportunities": 0,
+ "records_updated": 8,
+ "duplicates_prevented": 10,
+ "workers": [
+  {
+   "id": "discovery",
+   "checked": 10,
+   "verified": 9,
+   "new": 2,
+   "updated": 4,
+   "unchanged": 3,
+   "failed": 1,
+   "skipped": 0,
+   "seconds": null
+  },
+  {
+   "id": "price",
+   "checked": 1,
+   "verified": 1,
+   "new": 0,
+   "updated": 0,
+   "unchanged": 1,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": null
+  },
+  {
+   "id": "shipping",
+   "checked": 8,
+   "verified": 6,
+   "new": 0,
+   "updated": 3,
+   "unchanged": 3,
+   "failed": 2,
+   "skipped": 52,
+   "seconds": null
+  },
+  {
+   "id": "reviews",
+   "checked": 5,
+   "verified": 2,
+   "new": 2,
+   "updated": 0,
+   "unchanged": 0,
+   "failed": 3,
+   "skipped": 0,
+   "seconds": null
+  }
+ ],
+ "published": null,
+ "note": {
+  "en": "No new Naruto offer was found. Two shops that sell Bandai card games and name Israel in their shipping policies were added: Zatu Games (UK), and WAFUU JAPAN, whose recent reviews report missing parcels and refund problems. Neither lists Bandai's Naruto game yet.",
+  "he": "לא נמצאה הצעה חדשה של Naruto. נוספו שתי חנויות שמוכרות משחקי קלפים של Bandai ושישראל מופיעה במדיניות המשלוחים שלהן: Zatu Games מבריטניה, ו-WAFUU JAPAN, שביקורות אחרונות עליה מדווחות על חבילות שלא הגיעו ועל בעיות בהחזרים. אף אחת מהן עוד לא מציגה את המשחק של Naruto מבית Bandai."
+ },
+ "errors": [
+  {
+   "source": "TCGplayer seller blog",
+   "message": "Opened by mistake: the list allows only search results for tcgplayer.com. Nothing from the page was used.",
+   "url": "https://seller.tcgplayer.com/blog/now-available-on-tcgplayer-naruto-card-game"
+  },
+  {
+   "source": "Exp. Share Collectible",
+   "message": "Its terms bar spiders, crawling and scraping, so reading stopped once they were read. Please add escollectible.com to the closed list.",
+   "url": "https://escollectible.com/policies/terms-of-service"
+  },
+  {
+   "source": "Board Game Bliss",
+   "message": "Its terms bar scraping and automated collection of product data. Please add boardgamebliss.com to the closed list.",
+   "url": "https://www.boardgamebliss.com/policies/terms-of-service"
+  },
+  {
+   "source": "Asmodee Netherlands",
+   "message": "The site refused the page.",
+   "url": "https://webshopnl.asmodee.com/nl-nl/"
+  },
+  {
+   "source": "Cartinha",
+   "message": "robots.txt bars reading the page.",
+   "url": "https://www.coquihobbybrasil.com.br/"
+  },
+  {
+   "source": "Spellenwinkel",
+   "message": "The site refused the page.",
+   "url": "https://www.spellenwinkel.nl/"
+  },
+  {
+   "source": "Wayland Games",
+   "message": "robots.txt could not be read at an address that was guessed. The shop itself is at waylandgames.co.uk.",
+   "url": "https://www.wayland.games/robots.txt"
+  },
+  {
+   "source": "Web search",
+   "message": "Two searches limited to social networks were rejected. One of X, Facebook and Instagram worked, so Reddit was not searched.",
+   "url": null
+  }
+ ],
+ "url": null
+}

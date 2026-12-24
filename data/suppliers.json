@@ -694,7 +694,26 @@
     "accepts_paypal": null,
     "wholesale": true,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@asmodee.co.uk",
+        "source": {
+          "url": "https://www.asmodee.co.uk/pages/contact-us",
+          "checked_at": "2026-12-23T13:10:00Z",
+          "kind": "supplier_document"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "01420 593593",
+        "source": {
+          "url": "https://www.asmodee.co.uk/pages/contact-us",
+          "checked_at": "2026-12-23T13:10:00Z",
+          "kind": "supplier_document"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.naruto-cardgame.com/en/retailers/",
@@ -767,13 +786,29 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.asmodee.co.uk/pages/terms-conditions",
+          "checked_at": "2026-12-23T11:47:00Z",
+          "kind": "supplier_document",
+          "text": "Delivery outside mainland UK needs a written agreement. Israel is not named.",
+          "text_he": "משלוח אל מחוץ לבריטניה דורש הסכמה בכתב. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
       "delivery_time": null,
       "minimum_order": null,
-      "restrictions": null,
+      "restrictions": {
+        "url": "https://www.asmodee.co.uk/pages/terms-conditions",
+        "checked_at": "2026-12-23T11:47:00Z",
+        "kind": "supplier_document",
+        "text": "Buyers may resell only within the UK and the EEA.",
+        "text_he": "לקונים מותר למכור הלאה רק בבריטניה ובאזור הכלכלי האירופי.",
+        "quote": null
+      },
       "insurance": null,
       "tracking": null
     },
@@ -787,10 +822,28 @@
         "text_he": "קמעונאים מתחברים לחשבון סוחר או מגישים בקשה לחשבון חדש.",
         "quote": "New Account Application",
         "topic": "wholesale_account"
+      },
+      {
+        "url": "https://www.asmodee.co.uk/pages/terms-conditions",
+        "checked_at": "2026-12-23T11:47:00Z",
+        "kind": "supplier_document",
+        "text": "Sells only to businesses with an active account. Payment is in advance unless credit was agreed.",
+        "text_he": "מוכרת רק לעסקים עם חשבון פעיל. התשלום מראש, אלא אם סוכם על אשראי.",
+        "quote": null,
+        "topic": "wholesale_account"
+      },
+      {
+        "url": "https://www.asmodee.co.uk/pages/terms-conditions",
+        "checked_at": "2026-12-23T11:47:00Z",
+        "kind": "supplier_document",
+        "text": "It may refuse an order or accept part of it, also when stock must be divided among customers.",
+        "text_he": "היא רשאית לסרב להזמנה או לקבל רק חלק ממנה, גם כשצריך לחלק מלאי בין לקוחות.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-23T15:22:00Z",
-    "verified_at": "2026-12-23T15:22:00Z"
+    "verified_at": "2026-12-24T10:28:00Z"
   },
   {
     "id": "gametrade",
@@ -6659,7 +6712,63 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "crypto",
+        "evidence": {
+          "url": "https://tcgprojp.com/policies/terms",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Cryptocurrency is its main payment method. It gives the buyer no way to reverse a payment.",
+          "text_he": "קריפטו הוא אמצעי התשלום העיקרי שלה. בתשלום כזה הקונה לא יכול לבטל את החיוב.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://tcgprojp.com/policies/terms",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Cards through Stripe, only where the shop offers it.",
+          "text_he": "כרטיסי אשראי דרך Stripe, רק היכן שהחנות מציעה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://tcgprojp.com/policies/terms",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay through Stripe, only where the shop offers it.",
+          "text_he": "Apple Pay דרך Stripe, רק היכן שהחנות מציעה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://tcgprojp.com/policies/terms",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay through Stripe, only where the shop offers it.",
+          "text_he": "Google Pay דרך Stripe, רק היכן שהחנות מציעה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://tcgprojp.com/policies/terms",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer against an invoice, for wholesale partners.",
+          "text_he": "העברה בנקאית מול חשבונית, לשותפים סיטונאיים.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://tcgprojp.com/",
@@ -6678,10 +6787,19 @@
         "text_he": "הנחות כמות עד 25%; נמכרים גם מארזים אטומים.",
         "quote": null,
         "topic": "bulk_discount"
+      },
+      {
+        "url": "https://tcgprojp.com/policies/terms",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Unopened sealed products can be returned within 30 days of delivery.",
+        "text_he": "אפשר להחזיר מוצר אטום שלא נפתח תוך 30 יום מהמסירה.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-23T19:28:10Z",
-    "verified_at": "2026-12-23T19:28:10Z"
+    "verified_at": "2026-12-24T10:28:00Z"
   },
   {
     "id": "hobbylink-japan",
@@ -17575,6 +17693,14 @@
         "text": "Its Naruto products are Naruto Mythos and Kayou, not Bandai's game.",
         "text_he": "מוצרי הנארוטו שלה הם Naruto Mythos ו-Kayou, לא המשחק של Bandai.",
         "quote": null
+      },
+      {
+        "url": "https://lecoindesbarons.com/legal/",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Le Coin des Barons is an SAS, number 833 140 049 in the Bordeaux register.",
+        "text_he": "Le Coin des Barons היא חברת SAS, מספר 833 140 049 במרשם של בורדו.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -17634,9 +17760,28 @@
       "tracking": null
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://lecoindesbarons.com/legal/",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is charged the same day. The availability date is an estimate, not a commitment.",
+        "text_he": "הזמנה מוקדמת מחויבת באותו יום. מועד הזמינות הוא הערכה ולא התחייבות.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://lecoindesbarons.com/legal/",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Refunds within 14 days of a withdrawal notice, once the item is back. Opened sealed products are excluded.",
+        "text_he": "החזר תוך 14 יום מהודעת הביטול, אחרי שהמוצר חזר. מוצר אטום שנפתח לא מוחזר.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T14:32:00Z",
-    "verified_at": "2026-12-23T23:25:00Z"
+    "verified_at": "2026-12-24T10:28:00Z"
   },
   {
     "id": "destocktcg",
@@ -19306,5 +19451,427 @@
     ],
     "discovered_at": "2026-12-24T06:33:00Z",
     "verified_at": "2026-12-24T06:33:00Z"
+  },
+  {
+    "id": "zatu-games",
+    "name": "Zatu Games",
+    "country": "GB",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://zatu.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "team@zatu.com",
+        "source": {
+          "url": "https://zatu.com/policies/terms-of-service",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "01603 801206",
+        "source": {
+          "url": "https://zatu.com/policies/terms-of-service",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://zatu.com/policies/terms-of-service",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Run by ZATU Limited, company number 10006286, at 40 Barnard Road, Norwich.",
+        "text_he": "מופעלת על ידי ZATU Limited, חברה מספר 10006286, ב-40 Barnard Road, Norwich.",
+        "quote": null
+      },
+      {
+        "url": "https://zatu.com/fr/blogs/news/naruto-card-game-confirms-june-2027-launch-with-demo-events-and-new-starter-decks",
+        "checked_at": "2026-12-24T08:48:00Z",
+        "kind": "retailer_page",
+        "text": "Its news page covers Bandai's Naruto Card Game, but offers no pre-order.",
+        "text_he": "דף החדשות שלה מסקר את משחק הקלפים של Naruto מבית Bandai, אבל לא מציע הזמנה מוקדמת.",
+        "quote": null
+      },
+      {
+        "url": "https://zatu.com/products/one-piece-card-game-extra-booster-box-eb-05",
+        "checked_at": "2026-12-24T08:54:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the One Piece EB-05 booster box, sold out when read.",
+        "text_he": "מציגה קופסת One Piece EB-05, שאזלה בזמן הקריאה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Norwich",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://zatu.com/policies/shipping-policy"
+      },
+      {
+        "kind": "products",
+        "url": "https://zatu.com/products/one-piece-card-game-extra-booster-box-eb-05"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://zatu.com/policies/shipping-policy",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is on the delivery list, at 3 to 7 working days.",
+          "text_he": "ישראל מופיעה ברשימת המשלוחים, תוך 3 עד 7 ימי עבודה.",
+          "quote": null
+        },
+        {
+          "url": "https://zatu.com/meta.json",
+          "checked_at": "2026-10-26T11:35:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Evri",
+        "FedEx",
+        "DPD"
+      ],
+      "cost": {
+        "url": "https://zatu.com/policies/shipping-policy",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Calculated at checkout.",
+        "text_he": "מחושב בקופה.",
+        "quote": null
+      },
+      "israel_rate": null,
+      "delivery_time": {
+        "url": "https://zatu.com/policies/shipping-policy",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "3 to 7 working days to Israel.",
+        "text_he": "3 עד 7 ימי עבודה לישראל.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://zatu.com/policies/shipping-policy",
+            "checked_at": "2026-12-24T10:28:00Z",
+            "kind": "retailer_page",
+            "text": "The US is on the delivery list, at 2 to 5 working days.",
+            "text_he": "ארה״ב מופיעה ברשימת המשלוחים, תוך 2 עד 5 ימי עבודה.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://zatu.com/products/one-piece-card-game-extra-booster-box-eb-05",
+          "checked_at": "2026-12-24T08:54:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods.",
+          "text_he": "PayPal בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://zatu.com/products/one-piece-card-game-extra-booster-box-eb-05",
+          "checked_at": "2026-12-24T08:54:00Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods.",
+          "text_he": "כרטיסי אשראי בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://zatu.com/products/one-piece-card-game-extra-booster-box-eb-05",
+          "checked_at": "2026-12-24T08:54:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among the payment methods.",
+          "text_he": "Apple Pay בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://zatu.com/products/one-piece-card-game-extra-booster-box-eb-05",
+          "checked_at": "2026-12-24T08:54:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay is among the payment methods.",
+          "text_he": "Google Pay בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://zatu.com/policies/terms-of-service",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid in full up front. It can be cancelled for a full refund until it is sent.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה מראש. אפשר לבטל ולקבל החזר מלא עד המשלוח.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://zatu.com/policies/terms-of-service",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Orders can be cancelled within 14 days of receipt, unless the packaging was opened.",
+        "text_he": "אפשר לבטל תוך 14 יום מקבלת ההזמנה, אם האריזה לא נפתחה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-24T10:28:00Z",
+    "verified_at": "2026-12-24T10:28:00Z"
+  },
+  {
+    "id": "wafuu-japan",
+    "name": "WAFUU JAPAN",
+    "country": "JP",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://wafuu.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+81 3-5726-9180",
+        "source": {
+          "url": "https://wafuu.com/policies/legal-notice",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://wafuu.com/policies/legal-notice",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Run by Qrestia Inc., 2-1-12 Shibuya, Tokyo.",
+        "text_he": "מופעלת על ידי Qrestia Inc., ‏2-1-12 Shibuya, טוקיו.",
+        "quote": null
+      },
+      {
+        "url": "https://wafuu.com/en-tr/collections/tcg",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Lists One Piece, Dragon Ball and Gundam booster boxes. Bandai's Naruto Card Game does not appear.",
+        "text_he": "מציגה קופסאות One Piece, ‏Dragon Ball ו-Gundam. משחק הקלפים של Naruto מבית Bandai לא מופיע.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Tokyo",
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://wafuu.com/policies/shipping-policy"
+      },
+      {
+        "kind": "payment_policy",
+        "url": "https://wafuu.com/pages/payment"
+      },
+      {
+        "kind": "products",
+        "url": "https://wafuu.com/en-tr/collections/tcg"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://wafuu.com/policies/shipping-policy",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy lists Israel as a supported destination.",
+          "text_he": "מדיניות המשלוחים מציגה את ישראל כיעד נתמך.",
+          "quote": null
+        },
+        {
+          "url": "https://wafuu.com/meta.json",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "FedEx",
+        "DHL",
+        "ECMS",
+        "Japan Post EMS"
+      ],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": {
+        "url": "https://wafuu.com/policies/shipping-policy",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Usually sent within 5 business days of payment. Arrival times are estimates.",
+        "text_he": "נשלחת בדרך כלל תוך 5 ימי עסקים מהתשלום. זמני ההגעה הם הערכה.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://wafuu.com/policies/shipping-policy",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays import duties, taxes and clearance fees.",
+        "text_he": "הקונה משלם מכס, מסים ועמלות שחרור.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": {
+        "url": "https://wafuu.com/policies/shipping-policy",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "A tracking number is given when available.",
+        "text_he": "ניתן מספר מעקב כשיש כזה.",
+        "quote": null
+      },
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://wafuu.com/policies/shipping-policy",
+            "checked_at": "2026-12-24T10:28:00Z",
+            "kind": "retailer_page",
+            "text": "The shipping policy lists the US as a supported destination.",
+            "text_he": "מדיניות המשלוחים מציגה את ארה״ב כיעד נתמך.",
+            "quote": null
+          }
+        ]
+      },
+      "origins": [
+        {
+          "country": "JP",
+          "city": null,
+          "scope": null,
+          "url": "https://wafuu.com/policies/shipping-policy",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Orders ship from Japan.",
+          "text_he": "ההזמנות נשלחות מיפן.",
+          "quote": null
+        }
+      ]
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://wafuu.com/pages/payment",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods.",
+          "text_he": "PayPal בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://wafuu.com/pages/payment",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods.",
+          "text_he": "כרטיסי אשראי בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://wafuu.com/pages/payment",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among the payment methods.",
+          "text_he": "Apple Pay בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://wafuu.com/pages/payment",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay is among the payment methods.",
+          "text_he": "Google Pay בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "crypto",
+        "evidence": {
+          "url": "https://wafuu.com/pages/payment",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Cryptocurrency is among the payment methods.",
+          "text_he": "מטבעות קריפטו בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://wafuu.com/policies/terms-of-service",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Returns and cancellations for a change of mind are generally not accepted. EU buyers have 14 days.",
+        "text_he": "בדרך כלל אין החזרה או ביטול בגלל חרטה. לקונים באיחוד האירופי יש 14 יום.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-24T10:28:00Z",
+    "verified_at": "2026-12-24T10:28:00Z"
   }
 ]
