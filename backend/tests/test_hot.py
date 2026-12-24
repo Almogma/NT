@@ -9,7 +9,7 @@ from test_daily import NOW, OFFER, RATES, Days, edit_offer, make_settings
 from ntintel import alerts, opportunities
 from ntintel.agent import Thresholds
 from ntintel.cloud import credibility_ratings
-from ntintel.dataset import Money, read_dataset
+from ntintel.dataset import Checkout, Money, read_dataset
 from ntintel.hot import WAREHOUSE
 from ntintel.opportunities import Opportunities, Ranking, Rating
 from ntintel.sites import Sites
@@ -274,3 +274,73 @@ def test_an_unsafe_website_keeps_its_offers_out_of_hot(data):
     assert (item.tier, item.gates) == ("needs_verification", ["supplier_high_risk"])
     # A young address calls for care and proves nothing against a shop.
     assert ratings("domain_age").severe is None
+
+
+# ---------- What a person saw in the cart ----------
+
+
+def cart(data, *facts: tuple[str, str], supplier: str = "nosolomerch", at=NOW):
+    seen = {
+        "url": "https://nosolomerch.com/cart",
+        "checked_at": at,
+        "kind": "retailer_page",
+        "text": "Seen in the cart.",
+        "text_he": "נראה בעגלה.",
+    }
+    record = Checkout.model_validate(
+        {
+            "supplier": supplier,
+            "product": "nt-01-en",
+            "unit": "booster_box",
+            "facts": [
+                {"fact": name, "answer": answer, "method": "cart", "source": seen}
+                for name, answer in facts
+            ],
+        }
+    )
+    return data.model_copy(update={"checkouts": [record]})
+
+
+def test_a_cart_nobody_tried_is_said_and_lowers_nothing(data):
+    item, _ = rank(data)
+    assert item.purchase.stage == "available"
+    assert "checkout_unverified" in ids(item.limits)
+    checked, _ = rank(cart(data, ("add_to_cart", "yes"), ("ships_to_israel", "yes")))
+    assert checked.purchase.stage == "shipping"
+    assert "shipping_verified" in ids(checked.reasons)
+    assert "checkout_unverified" not in ids(checked.limits)
+    assert (item.tier, item.score) == (checked.tier, checked.score) == ("super_hot", item.score)
+
+
+def test_a_cart_that_refuses_is_not_open_for_orders(data):
+    item, _ = rank(cart(data, ("add_to_cart", "no")))
+    assert "not_orderable" in item.gates
+    assert item.tier == "interesting"
+    assert "cart_refused" in ids(item.limits)
+
+
+def test_within_a_class_the_offer_that_was_tried_comes_first(data):
+    twins = {}
+    for name in ("suppliers", "offers", "credibility"):
+        field = "id" if name == "suppliers" else "supplier"
+        rows = getattr(data, name)
+        same = [r for r in rows if getattr(r, field) == "nosolomerch"]
+        twins[name] = [*rows, *(r.model_copy(update={field: "twin"}) for r in same)]
+    both = data.model_copy(update=twins)
+    ratings = SURE | {"twin": Rating(80, "good", identity=1.0, researched=True)}
+    twin = "offer:twin/nt-01-en/booster_box"
+
+    def order(data) -> list[str]:
+        _, found = rank(data, ratings=ratings)
+        return [o.id for o in found.items if o.id in (OFFER, twin)]
+
+    assert order(both) == [OFFER, twin]
+    assert order(cart(both, ("add_to_cart", "yes"), supplier="twin")) == [twin, OFFER]
+
+
+def test_what_the_cart_showed_is_kept_as_evidence(days, data):
+    days.data = cart(data, ("add_to_cart", "yes"))
+    days.check(hours=1)
+    facts = days.files.evidence.records["opportunity", OFFER].facts
+    [reading] = facts["checkout/add_to_cart"]
+    assert (reading.value, reading.seen_in, reading.method) == ("yes", "cart", "research")

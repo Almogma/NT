@@ -5,7 +5,7 @@ Everything told here comes from the list of changes, so a report never says more
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from statistics import mean
 from typing import Literal, get_args
@@ -16,6 +16,7 @@ from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
 from ntintel.connectors import OPEN
 from ntintel.dataset import Dataset, Topic
+from ntintel.evidence import Vault
 from ntintel.freshness import Count, Freshness
 from ntintel.history import POLICIES, SHIPPING, Change, Changes, Importance, PriceChange, label
 from ntintel.items import Item, Text, days_left, money
@@ -160,6 +161,7 @@ class Files:
     freshness: Freshness | None = None
     trust: Trust | None = None
     sites: Sites | None = None
+    evidence: Vault | None = None
     report: Report | None = None  # only when this pass wrote one
     weekly: Weekly | None = None  # the same
 
@@ -180,6 +182,7 @@ class Files:
             freshness=read("freshness.json", Freshness),
             trust=read("trust.json", Trust),
             sites=read("sites.json", Sites),
+            evidence=Vault(directory),
         )
 
     def store(self) -> None:
@@ -193,6 +196,8 @@ class Files:
             run_log.write(self.directory / "trust.json", self.trust)
         if self.sites:
             run_log.write(self.directory / "sites.json", self.sites)
+        if self.evidence:
+            self.evidence.store(datetime.now(UTC))
         run_log.write(self.directory / "changes.json", self.changes)
         if self.report:
             run_log.write(reports / f"{self.report.date.isoformat()}.json", self.report)

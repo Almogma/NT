@@ -130,6 +130,10 @@ The shapes and their rules are in `backend/ntintel/dataset.py`; look at a neighb
 - `shipping.israel_rate` only if the shop's own page states a price for sending to Israel.
 - `accounts.json`: what a store says about customer accounts, only from its own pages. `to_buy` is `required` only
   when the store says so. Never register or sign in, and never write anything about the owner's own accounts.
+- `checkouts.json`: what a product page or a policy page says about buying: an active or disabled order button, a limit,
+  sealed cases, whether orders are open. Methods `page` and `policy` only. Never open a cart or a checkout, and never
+  change a fact whose method is `cart` or `store_reply`: a person read those. A fact you could not learn has
+  `answer: null` and its `reason`.
 - A supplier that went bad (closed, new complaints from several independent sources) gets a `risks` entry
   with its source, and `status: high_risk` when the reason is stated there.
 - What a review page shows now is filed with a command, never by hand, so that its earlier numbers stay:

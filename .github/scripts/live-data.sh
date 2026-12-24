@@ -28,6 +28,7 @@ case $action in
     git init --quiet --initial-branch "$branch"
     git add -- *.json
     if [ -d reports ]; then git add -- reports/*.json; fi
+    if [ -d evidence ]; then git add -- evidence; fi
     git -c user.name="github-actions[bot]" \
       -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
       commit --quiet --message "Monitoring pass, $(date -u +%FT%RZ)"

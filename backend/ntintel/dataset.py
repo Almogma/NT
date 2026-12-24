@@ -610,6 +610,66 @@ class AccountAccess(Model):
     automation_evidence: Claim | None
 
 
+CheckoutFactName = Literal[
+    "add_to_cart",
+    "preorder_open",
+    "max_quantity",
+    "sealed_case",
+    "login_required",
+    "ships_to_israel",
+    "ships_to_us",
+    "shipping_options",
+    "shipping_cost",
+    "handling_fees",
+    "discounts",
+    "payment_options",
+    "total",
+]
+CheckoutMethod = Literal["page", "policy", "cart", "store_reply"]
+
+
+class CheckoutFact(Model):
+    """One thing a buyer must know before paying, and how it was learned.
+
+    `cart` means that a person looked at the cart or the shipping step in a browser. No program
+    opens either: robots.txt bars it at every shop checked so far, and see PURCHASING.md.
+    """
+
+    fact: CheckoutFactName
+    answer: Literal["yes", "no"] | None
+    quantity: int | None = Field(default=None, gt=0)
+    price: Money | None = None
+    method: CheckoutMethod | None
+    reason: Literal["barred", "sign_in", "by_hand", "unreachable", "not_shown"] | None = None
+    source: Claim
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "CheckoutFact":
+        if (self.answer is None) != (self.reason is not None):
+            raise ValueError("an unknown fact needs a reason, and a known one has none")
+        if (self.answer is None) != (self.method is None):
+            raise ValueError("a known fact needs the way it was learned")
+        if self.quantity and self.fact != "max_quantity":
+            raise ValueError("only max_quantity has a quantity")
+        if self.fact == "max_quantity" and self.answer == "yes" and not self.quantity:
+            raise ValueError("a limit needs its quantity")
+        if self.price and self.fact not in ("shipping_cost", "handling_fees", "total"):
+            raise ValueError("this fact has no price")
+        if self.answer is None and (self.quantity or self.price):
+            raise ValueError("an unknown fact has no value")
+        return self
+
+
+class Checkout(Model):
+    """What a shop shows a guest between its listing and payment. Nothing seen while signed in or
+    with an address typed in belongs here: that is the owner's, and stays on the private page."""
+
+    supplier: Slug
+    product: Slug
+    unit: str
+    facts: list[CheckoutFact] = Field(min_length=1)
+
+
 Topic = Literal[
     "listing",
     "shipping",
@@ -658,6 +718,7 @@ class Dataset(Model):
     credibility: list[Credibility] = []
     checks: list[Check] = []
     accounts: list[AccountAccess] = []
+    checkouts: list[Checkout] = []
 
 
 def read_dataset(directory: Path = DATA_DIR) -> Dataset:
@@ -761,6 +822,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _credibility_problems(data, now)
     problems += _check_problems(data, now)
     problems += _account_problems(data)
+    problems += _checkout_problems(data)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
     ]
@@ -916,6 +978,30 @@ def _account_problems(data: Dataset) -> list[str]:
             problems.append(f"{label}: a paid benefit needs the price of the membership")
         if any(not c.text_he for c in _account_claims(record)):
             problems.append(f"{label}: a claim has no Hebrew text")
+    return problems
+
+
+def _checkout_problems(data: Dataset) -> list[str]:
+    problems: list[str] = []
+    offers = {(o.supplier, o.product, o.unit) for o in data.offers}
+    keys = [(c.supplier, c.product, c.unit) for c in data.checkouts]
+    problems += [
+        f"checkout {'/'.join(k)}: listed twice"
+        for k in sorted({k for k in keys if keys.count(k) > 1})
+    ]
+    for record, key in zip(data.checkouts, keys, strict=True):
+        label = f"checkout {'/'.join(key)}"
+        if key not in offers:
+            problems.append(f"{label}: no such offer")
+        names = [f.fact for f in record.facts]
+        if len(names) != len(set(names)):
+            problems.append(f"{label}: a fact is listed twice")
+        for fact in record.facts:
+            if not fact.source.text_he:
+                problems.append(f"{label}: {fact.fact} has no Hebrew text")
+            if fact.fact in ("ships_to_israel", "total") and fact.answer:
+                if not _names_israel(fact.source):
+                    problems.append(f"{label}: {fact.fact} never mentions Israel")
     return problems
 
 
@@ -1095,6 +1181,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
         found += [*c.findings, *c.risks]
     for a in data.accounts:
         found += _account_claims(a)
+    found += [f.source for c in data.checkouts for f in c.facts]
     found += [e.source for e in data.events]
     return found
 

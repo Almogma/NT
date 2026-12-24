@@ -2,8 +2,8 @@
  "version": 1,
  "items": [
   {
-   "id": "d7814800f8b48286",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "ec32fa021930ef76",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "tcg-factory",
    "field": "allocation",
@@ -25,8 +25,8 @@
    "because": []
   },
   {
-   "id": "559bea6c63b51bf0",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "307f77d0628d3d6c",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "risks",
@@ -48,8 +48,8 @@
    "because": []
   },
   {
-   "id": "b48015add5aa5ae3",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "d6fb2c27941a5979",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "israel",
@@ -71,8 +71,8 @@
    "because": []
   },
   {
-   "id": "f918d429396afd9d",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "47663ec7dc10191f",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "carriers",
@@ -94,8 +94,8 @@
    "because": []
   },
   {
-   "id": "090012d07b6eb287",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "73bcfd49ef320bc4",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "shipping_cost",
@@ -117,8 +117,8 @@
    "because": []
   },
   {
-   "id": "f4fbcb4c9bf3619b",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "59ccf230ff05d82d",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "paypal",
@@ -140,8 +140,8 @@
    "because": []
   },
   {
-   "id": "5217a71587540a29",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "c37c82c07e30e637",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "nosolomerch",
    "field": "payments",
@@ -163,8 +163,8 @@
    "because": []
   },
   {
-   "id": "fffd3f5a861f136f",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "65717fa254848833",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "universe-tcg",
    "field": "contact",
@@ -186,8 +186,8 @@
    "because": []
   },
   {
-   "id": "e5d12a82ff98d0ac",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "915c341e2fa2fce7",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "universe-tcg",
    "field": "allocation",
@@ -209,8 +209,8 @@
    "because": []
   },
   {
-   "id": "99cc68dee15d70e3",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "57579b198873eca9",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "jumanji",
    "field": "israel",
@@ -232,8 +232,8 @@
    "because": []
   },
   {
-   "id": "7ddc685786b8cc6b",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "ffbe65d9c15bc263",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "jumanji",
    "field": "shipping_cost",
@@ -255,8 +255,8 @@
    "because": []
   },
   {
-   "id": "afa903bc8c210d57",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "d0f8d4c25d79c5fc",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "credibility",
@@ -278,8 +278,31 @@
    "because": []
   },
   {
-   "id": "92e490199146d2a8",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "2ede48f064f01c86",
+   "at": "2026-12-24T06:49:38.098377Z",
+   "record": "supplier",
+   "ref": "oupi",
+   "field": "contact",
+   "before": null,
+   "after": "phone: 0652779654",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/",
+   "supplier": "oupi",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "6ff39c71a9d86fcf",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "israel_rate",
@@ -301,8 +324,8 @@
    "because": []
   },
   {
-   "id": "57f0ddd3458c8443",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "57c328328c91a87a",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "paypal",
@@ -324,8 +347,8 @@
    "because": []
   },
   {
-   "id": "6ce179d7a49cc0c3",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "18fc071bb3e2592e",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "payments",
@@ -347,8 +370,8 @@
    "because": []
   },
   {
-   "id": "e45e78627d386084",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "6d1c5962a078a3e8",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "wholesale_account",
@@ -370,8 +393,8 @@
    "because": []
   },
   {
-   "id": "cf980af83846b4bb",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "4c2653ffef774377",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "preorder",
@@ -393,8 +416,8 @@
    "because": []
   },
   {
-   "id": "21825a19e9e7934a",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "c80876fb066cb8ed",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "oupi",
    "field": "refund",
@@ -416,54 +439,54 @@
    "because": []
   },
   {
-   "id": "6162ed6eebde8efa",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "2c4dd701e95a763d",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
-   "ref": "gameology",
+   "ref": "fantasiacards",
    "field": "credibility",
    "before": null,
-   "after": "74",
+   "after": "89",
    "before_he": null,
    "after_he": null,
    "title": {
-    "en": "Gameology",
-    "he": "Gameology"
+    "en": "FantasiaCards",
+    "he": "FantasiaCards"
    },
-   "url": "https://www.gameology.com.au/",
-   "supplier": "gameology",
+   "url": "https://fantasiacards.de/",
+   "supplier": "fantasiacards",
    "product": null,
    "method": "calculation",
    "evidence": null,
-   "importance": "medium",
+   "importance": "high",
    "price": null,
    "because": []
   },
   {
-   "id": "04c0d4812dae1a8a",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "578b6224ee708640",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "gameology",
-   "field": "contact",
+   "field": "carriers",
    "before": null,
-   "after": "email: contactus@gameology.com.au, phone: (03) 9068 6040",
+   "after": "Australia Post",
    "before_he": null,
    "after_he": null,
    "title": {
     "en": "Gameology",
     "he": "Gameology"
    },
-   "url": "https://www.gameology.com.au/",
+   "url": "https://www.gameology.com.au/meta.json",
    "supplier": "gameology",
    "product": null,
    "method": "research",
-   "evidence": null,
+   "evidence": "verified",
    "importance": "low",
    "price": null,
    "because": []
   },
   {
-   "id": "06e639c4bd4d5759",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "baf7e9a396e70b6d",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "gameology",
    "field": "cancellation",
@@ -485,8 +508,31 @@
    "because": []
   },
   {
-   "id": "4a918ad54ac25b75",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "5a033b657c2e51c2",
+   "at": "2026-12-24T06:49:38.098377Z",
+   "record": "supplier",
+   "ref": "jct",
+   "field": "cancellation",
+   "before": null,
+   "after": "A paid order cannot be cancelled, and it is not refunded on request.",
+   "before_he": null,
+   "after_he": "אי אפשר לבטל הזמנה ששולמה, ואין החזר לפי בקשה.",
+   "title": {
+    "en": "JCT Store",
+    "he": "JCT Store"
+   },
+   "url": "https://jctstore.jp/en/box/naruto-card-game-booster-nt-01-box",
+   "supplier": "jct",
+   "product": null,
+   "method": "research",
+   "evidence": "verified",
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "73e99730f1ab6d29",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "sc-collection",
    "field": "deposit",
@@ -508,8 +554,8 @@
    "because": []
   },
   {
-   "id": "6093536dab0a14e3",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "d9e4443cb924ed8b",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "ktcg",
    "field": "risks",
@@ -531,8 +577,8 @@
    "because": []
   },
   {
-   "id": "941f3a4e067eba38",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "bc184ac7aae063ab",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "ktcg",
    "field": "refund",
@@ -554,8 +600,8 @@
    "because": []
   },
   {
-   "id": "2ed2ef74b8e8407b",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "0a1424a314f2faa9",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "game-academia",
    "field": "preorder",
@@ -577,31 +623,8 @@
    "because": []
   },
   {
-   "id": "0f94df02d90af260",
-   "at": "2026-12-23T23:07:49.104559Z",
-   "record": "supplier",
-   "ref": "tcghobby",
-   "field": "cancellation",
-   "before": null,
-   "after": "Other orders can be cancelled within 24 hours, less a 10% fee.",
-   "before_he": null,
-   "after_he": "הזמנות אחרות אפשר לבטל תוך 24 שעות, בניכוי 10% עמלה.",
-   "title": {
-    "en": "TCGHOBBY",
-    "he": "TCGHOBBY"
-   },
-   "url": "https://www.tcghobby.com/policies/refund-policy",
-   "supplier": "tcghobby",
-   "product": null,
-   "method": "research",
-   "evidence": "verified",
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "f422230e43abc257",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "b3c7f954c4d80ef8",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "baruzcard",
    "field": "deposit",
@@ -623,31 +646,8 @@
    "because": []
   },
   {
-   "id": "29d7df575dd5cad5",
-   "at": "2026-12-23T23:07:49.104559Z",
-   "record": "supplier",
-   "ref": "new-realm-games",
-   "field": "carriers",
-   "before": null,
-   "after": "Canada Post",
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "New Realm Games",
-    "he": "New Realm Games"
-   },
-   "url": "https://newrealmgames.com/meta.json",
-   "supplier": "new-realm-games",
-   "product": null,
-   "method": "research",
-   "evidence": "verified",
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "c8562e4c6e410c35",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "059b41e45b692d86",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "masterpacks",
    "field": "added",
@@ -669,8 +669,8 @@
    "because": []
   },
   {
-   "id": "30598e8bdab4ab1d",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "cfdc23db649cbac2",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "supplier",
    "ref": "stalozaidimai",
    "field": "added",
@@ -692,8 +692,8 @@
    "because": []
   },
   {
-   "id": "3633395902f91a94",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "82b77398a0e9c46d",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "opportunity",
    "ref": "offer:gameology/nt-01-en/booster_box",
    "field": "tier",
@@ -717,8 +717,33 @@
    ]
   },
   {
-   "id": "792491c5622e9843",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "ebfabd608ae988f0",
+   "at": "2026-12-24T06:49:38.098377Z",
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/nt-01-en/booster_box",
+   "field": "tier",
+   "before": "needs_verification",
+   "after": "standard",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NT-01 booster box at FantasiaCards",
+    "he": "NT-01 קופסת בוסטרים ב-FantasiaCards"
+   },
+   "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+   "supplier": "fantasiacards",
+   "product": "nt-01-en",
+   "method": "calculation",
+   "evidence": null,
+   "importance": "low",
+   "price": null,
+   "because": [
+    "msrp_estimated"
+   ]
+  },
+  {
+   "id": "ec898222dd00d1f8",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "opportunity",
    "ref": "offer:brints/nt-01-en/booster_case",
    "field": "added",
@@ -740,8 +765,8 @@
    "because": []
   },
   {
-   "id": "f12a5b1be247e8e3",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "2edb91d69d690165",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/nt-01-en/booster_case",
    "field": "quantity",
@@ -763,8 +788,8 @@
    "because": []
   },
   {
-   "id": "67caeb5014dbe449",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "19f745e45b837e2d",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "opportunity",
    "ref": "offer:brints/nt-01-en/booster_box",
    "field": "added",
@@ -786,8 +811,31 @@
    "because": []
   },
   {
-   "id": "729d30ec36194e53",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "d3badb9c1a5f5df1",
+   "at": "2026-12-24T06:49:38.098377Z",
+   "record": "opportunity",
+   "ref": "offer:tcghaven/nt-01-en/booster_box",
+   "field": "quantity",
+   "before": "71",
+   "after": "70",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NT-01 booster box at TCG Haven",
+    "he": "NT-01 קופסת בוסטרים ב-TCG Haven"
+   },
+   "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+   "supplier": "tcghaven",
+   "product": "nt-01-en",
+   "method": "research",
+   "evidence": "unverified",
+   "importance": "medium",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "66e571e5c7f34da3",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/dp-01-en/double_pack",
    "field": "state",
@@ -809,8 +857,8 @@
    "because": []
   },
   {
-   "id": "cecdb0959fabe100",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "f577c693b1c1195b",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "opportunity",
    "ref": "offer:universe-tcg/st-01-en/starter_deck",
    "field": "state",
@@ -832,8 +880,8 @@
    "because": []
   },
   {
-   "id": "1ae359253e6bb845",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "8ae823e04bae194d",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "product",
    "ref": "nt-01-ja",
    "field": "packaging",
@@ -855,8 +903,8 @@
    "because": []
   },
   {
-   "id": "b05fdf48b0a2b840",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "24c0e9ec4842e76e",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "event",
    "ref": "tcg-factory-deadline",
    "field": "added",
@@ -878,8 +926,8 @@
    "because": []
   },
   {
-   "id": "df6e5ea5e767fc58",
-   "at": "2026-12-23T23:07:49.104559Z",
+   "id": "f22d5532402d46ff",
+   "at": "2026-12-24T06:49:38.098377Z",
    "record": "event",
    "ref": "brints-deadline",
    "field": "added",
@@ -901,190 +949,232 @@
    "because": []
   },
   {
-   "id": "ca67fcfb888678e2",
-   "at": "2026-12-23T21:45:49.514205Z",
+   "id": "31e9f9026c46e996",
+   "at": "2026-12-24T06:47:47.008679Z",
    "record": "supplier",
-   "ref": "avacyn-tcg",
-   "field": "removed",
-   "before": null,
+   "ref": "oupi",
+   "field": "israel_rate",
+   "before": "EUR 42.00",
    "after": null,
    "before_he": null,
    "after_he": null,
    "title": {
-    "en": "Avacyn's TCG",
-    "he": "Avacyn's TCG"
+    "en": "Oupi",
+    "he": "Oupi"
    },
-   "url": "https://www.avacynstcg.com/",
-   "supplier": "avacyn-tcg",
+   "url": "https://oupi.eu/",
+   "supplier": "oupi",
    "product": null,
    "method": "research",
    "evidence": null,
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "067ac815380081b3",
-   "at": "2026-12-23T21:45:49.514205Z",
-   "record": "supplier",
-   "ref": "brints",
-   "field": "removed",
-   "before": null,
-   "after": null,
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "Brints Collectibles",
-    "he": "Brints Collectibles"
-   },
-   "url": "https://brintsco.com/",
-   "supplier": "brints",
-   "product": null,
-   "method": "research",
-   "evidence": null,
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "5d746203c4c318dd",
-   "at": "2026-12-23T21:45:49.514205Z",
-   "record": "opportunity",
-   "ref": "offer:universe-tcg/nt-01-en/booster_case",
-   "field": "quantity",
-   "before": "2",
-   "after": null,
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "NT-01 sealed case at Universe TCG",
-    "he": "NT-01 קרטון סגור ב-Universe TCG"
-   },
-   "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
-   "supplier": "universe-tcg",
-   "product": "nt-01-en",
-   "method": "research",
-   "evidence": "unverified",
    "importance": "medium",
    "price": null,
    "because": []
   },
   {
-   "id": "2580f231219a5c8d",
-   "at": "2026-12-23T21:45:49.514205Z",
-   "record": "opportunity",
-   "ref": "offer:gameology/nt-01-en/booster_box",
-   "field": "tier",
-   "before": "interesting",
-   "after": "needs_verification",
+   "id": "4a69ea5b5341fbf9",
+   "at": "2026-12-24T06:47:47.008679Z",
+   "record": "supplier",
+   "ref": "oupi",
+   "field": "wholesale_account",
+   "before": "These terms cover private buyers only, not businesses.",
+   "after": null,
+   "before_he": "התנאים האלה חלים רק על קונים פרטיים, לא על עסקים.",
+   "after_he": null,
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/",
+   "supplier": "oupi",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "medium",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "ab0387cf26dddbf7",
+   "at": "2026-12-24T06:47:47.008679Z",
+   "record": "supplier",
+   "ref": "a-jogar",
+   "field": "removed",
+   "before": null,
+   "after": null,
    "before_he": null,
    "after_he": null,
    "title": {
-    "en": "NT-01 booster box at Gameology",
-    "he": "NT-01 קופסת בוסטרים ב-Gameology"
+    "en": "A Jogar É Que A Gente Se Entende",
+    "he": "A Jogar É Que A Gente Se Entende"
    },
-   "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
-   "supplier": "gameology",
+   "url": "https://ajogar.es/",
+   "supplier": "a-jogar",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "76fa60101da4a28c",
+   "at": "2026-12-24T06:47:47.008679Z",
+   "record": "supplier",
+   "ref": "acardtcg",
+   "field": "removed",
+   "before": null,
+   "after": null,
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "ACardTCG",
+    "he": "ACardTCG"
+   },
+   "url": "https://www.acardtcg.com/",
+   "supplier": "acardtcg",
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "f43bb4add3245f8d",
+   "at": "2026-12-24T06:47:47.008679Z",
+   "record": "opportunity",
+   "ref": "offer:a-jogar/nt-01-en/booster_box",
+   "field": "removed",
+   "before": null,
+   "after": null,
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NT-01 booster box at A Jogar É Que A Gente Se Entende",
+    "he": "NT-01 קופסת בוסטרים ב-A Jogar É Que A Gente Se Entende"
+   },
+   "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+   "supplier": "a-jogar",
    "product": "nt-01-en",
+   "method": "research",
+   "evidence": null,
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "2bb814ff43b687d9",
+   "at": "2026-12-24T06:47:47.008679Z",
+   "record": "opportunity",
+   "ref": "offer:acardtcg/nt-01-ja/booster_box",
+   "field": "removed",
+   "before": null,
+   "after": null,
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NT-01 booster box at ACardTCG",
+    "he": "NT-01 קופסת בוסטרים ב-ACardTCG"
+   },
+   "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+   "supplier": "acardtcg",
+   "product": "nt-01-ja",
+   "method": "research",
+   "evidence": null,
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "3026107b41867691",
+   "at": "2026-12-24T06:47:47.008679Z",
+   "record": "product",
+   "ref": "nt-01-ja",
+   "field": "packaging",
+   "before": "booster_box=24 booster_pack, booster_case=12 booster_box",
+   "after": null,
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "NT-01 Booster Pack Enter: Naruto Uzumaki!",
+    "he": "NT-01 Booster Pack Enter: Naruto Uzumaki!"
+   },
+   "url": "https://www.naruto-cardgame.com/jp/products/boosters/nt01.php",
+   "supplier": null,
+   "product": "nt-01-ja",
+   "method": "research",
+   "evidence": null,
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "fba18415c6d3bdd1",
+   "at": "2026-12-24T06:47:47.008679Z",
+   "record": "event",
+   "ref": "brints-deadline",
+   "field": "removed",
+   "before": null,
+   "after": null,
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Brints Collectibles pre-order deadline for NT-01",
+    "he": "מועד אחרון להזמנה מוקדמת של NT-01 אצל Brints Collectibles"
+   },
+   "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+   "supplier": null,
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "03ac3a8b3c736567",
+   "at": "2026-12-24T06:47:47.008679Z",
+   "record": "event",
+   "ref": "tcg-factory-deadline",
+   "field": "removed",
+   "before": null,
+   "after": null,
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "TCG Factory order deadline for NT-01",
+    "he": "מועד אחרון להזמנת NT-01 אצל TCG Factory"
+   },
+   "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+   "supplier": null,
+   "product": null,
+   "method": "research",
+   "evidence": null,
+   "importance": "low",
+   "price": null,
+   "because": []
+  },
+  {
+   "id": "cf57c85914cb50b6",
+   "at": "2026-12-23T23:06:28.561630Z",
+   "record": "supplier",
+   "ref": "da-card-world",
+   "field": "flag",
+   "before": null,
+   "after": "complaints",
+   "before_he": null,
+   "after_he": null,
+   "title": {
+    "en": "Dave & Adam's Card World",
+    "he": "Dave & Adam's Card World"
+   },
+   "url": "https://www.trustpilot.com/review/dacardworld.com",
+   "supplier": "da-card-world",
+   "product": null,
    "method": "calculation",
    "evidence": null,
-   "importance": "low",
-   "price": null,
-   "because": [
-    "identity_unverified",
-    "supplier_unrated",
-    "no_msrp"
-   ]
-  },
-  {
-   "id": "5503b9971e31998f",
-   "at": "2026-12-23T21:45:49.514205Z",
-   "record": "opportunity",
-   "ref": "offer:avacyn-tcg/nt-01-en/booster_box",
-   "field": "removed",
-   "before": null,
-   "after": null,
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "NT-01 booster box at Avacyn's TCG",
-    "he": "NT-01 קופסת בוסטרים ב-Avacyn's TCG"
-   },
-   "url": "https://www.avacynstcg.com/products/preorder-naruto-tcg-enter-naruto-uzumaki",
-   "supplier": "avacyn-tcg",
-   "product": "nt-01-en",
-   "method": "research",
-   "evidence": null,
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "65bb908cb5108d3a",
-   "at": "2026-12-23T21:45:49.514205Z",
-   "record": "opportunity",
-   "ref": "offer:brints/nt-01-en/booster_box",
-   "field": "removed",
-   "before": null,
-   "after": null,
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "NT-01 booster box at Brints Collectibles",
-    "he": "NT-01 קופסת בוסטרים ב-Brints Collectibles"
-   },
-   "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-   "supplier": "brints",
-   "product": "nt-01-en",
-   "method": "research",
-   "evidence": null,
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "a10782c7b388610d",
-   "at": "2026-12-23T21:45:49.514205Z",
-   "record": "event",
-   "ref": "brints-deadline",
-   "field": "removed",
-   "before": null,
-   "after": null,
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "Brints Collectibles pre-order deadline for NT-01",
-    "he": "מועד אחרון להזמנה מוקדמת של NT-01 אצל Brints Collectibles"
-   },
-   "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-   "supplier": null,
-   "product": null,
-   "method": "research",
-   "evidence": null,
-   "importance": "low",
-   "price": null,
-   "because": []
-  },
-  {
-   "id": "18843986ab19a4c8",
-   "at": "2026-12-23T21:45:49.514205Z",
-   "record": "event",
-   "ref": "tcg-factory-deadline",
-   "field": "removed",
-   "before": null,
-   "after": null,
-   "before_he": null,
-   "after_he": null,
-   "title": {
-    "en": "TCG Factory order deadline for NT-01",
-    "he": "מועד אחרון להזמנת NT-01 אצל TCG Factory"
-   },
-   "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
-   "supplier": null,
-   "product": null,
-   "method": "research",
-   "evidence": null,
-   "importance": "low",
+   "importance": "medium",
    "price": null,
    "because": []
   }

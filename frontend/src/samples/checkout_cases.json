@@ -1,0 +1,685 @@
+{
+ "now": "2026-12-24T12:00:00Z",
+ "cases": [
+  {
+   "name": "an open pre-order nobody took to the cart",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [],
+   "expected": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_days": null
+   }
+  },
+  {
+   "name": "a listing that cannot be ordered",
+   "offer": {
+    "state": "announced",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [],
+   "expected": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "unknown",
+    "read_days": null
+   }
+  },
+  {
+   "name": "a sold out listing with a limit",
+   "offer": {
+    "state": "sold_out",
+    "days": 1,
+    "max_per_customer": 2
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [],
+   "expected": {
+    "stage": "listed",
+    "marks": [
+     "restricted"
+    ],
+    "shipping": "unknown",
+    "read_days": null
+   }
+  },
+  {
+   "name": "an open listing seen too long ago",
+   "offer": {
+    "state": "preorder",
+    "days": 8,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [],
+   "expected": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "unknown",
+    "read_days": null
+   }
+  },
+  {
+   "name": "a button on the page is not a cart",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "yes",
+     "method": "page",
+     "days": 1
+    }
+   ],
+   "expected": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_days": null
+   }
+  },
+  {
+   "name": "a cart that took it",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    }
+   ],
+   "expected": {
+    "stage": "checkout",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_days": 1
+   }
+  },
+  {
+   "name": "a cart and a shipping step without a price",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    },
+    {
+     "fact": "ships_to_israel",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    }
+   ],
+   "expected": {
+    "stage": "shipping",
+    "marks": [
+     "cost_unknown"
+    ],
+    "shipping": "verified",
+    "read_days": 1
+   }
+  },
+  {
+   "name": "everything seen",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    },
+    {
+     "fact": "ships_to_israel",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    },
+    {
+     "fact": "shipping_cost",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1,
+     "price": true
+    }
+   ],
+   "expected": {
+    "stage": "shipping",
+    "marks": [],
+    "shipping": "verified",
+    "read_days": 1
+   }
+  },
+  {
+   "name": "an old cart reading loses its level but is still dated",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "yes",
+     "method": "cart",
+     "days": 9
+    }
+   ],
+   "expected": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_days": 9
+   }
+  },
+  {
+   "name": "the newest cart reading gives the date",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "yes",
+     "method": "cart",
+     "days": 5
+    },
+    {
+     "fact": "discounts",
+     "answer": "no",
+     "method": "cart",
+     "days": 2
+    }
+   ],
+   "expected": {
+    "stage": "checkout",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_days": 2
+   }
+  },
+  {
+   "name": "a cart that refused it after the listing was read",
+   "offer": {
+    "state": "preorder",
+    "days": 2,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "no",
+     "method": "cart",
+     "days": 1
+    }
+   ],
+   "expected": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "unknown",
+    "read_days": 1
+   }
+  },
+  {
+   "name": "a listing read again after the cart refused it",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "no",
+     "method": "cart",
+     "days": 3
+    }
+   ],
+   "expected": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_days": 3
+   }
+  },
+  {
+   "name": "the policy alone states shipping",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "confirmed",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [],
+   "expected": {
+    "stage": "available",
+    "marks": [
+     "cost_unknown",
+     "manual"
+    ],
+    "shipping": "stated",
+    "read_days": null
+   }
+  },
+  {
+   "name": "the policy gives a price for Israel",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "confirmed",
+    "days": 1,
+    "israel_rate": true
+   },
+   "facts": [],
+   "expected": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "stated",
+    "read_days": null
+   }
+  },
+  {
+   "name": "an old policy proves nothing",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "confirmed",
+    "days": 31,
+    "israel_rate": false
+   },
+   "facts": [],
+   "expected": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_days": null
+   }
+  },
+  {
+   "name": "no shipping to Israel",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "no",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [],
+   "expected": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "no",
+    "read_days": null
+   }
+  },
+  {
+   "name": "a shipping step outweighs the policy",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "confirmed",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    },
+    {
+     "fact": "ships_to_israel",
+     "answer": "no",
+     "method": "cart",
+     "days": 1
+    }
+   ],
+   "expected": {
+    "stage": "checkout",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "no",
+    "read_days": 1
+   }
+  },
+  {
+   "name": "a US shop that sends to the warehouse",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "US",
+    "status": "no",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    },
+    {
+     "fact": "ships_to_us",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    }
+   ],
+   "expected": {
+    "stage": "shipping",
+    "marks": [
+     "cost_unknown"
+    ],
+    "shipping": "verified",
+    "read_days": 1
+   }
+  },
+  {
+   "name": "a shop elsewhere that sends to the US",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "no",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    },
+    {
+     "fact": "ships_to_us",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    }
+   ],
+   "expected": {
+    "stage": "checkout",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "no",
+    "read_days": 1
+   }
+  },
+  {
+   "name": "the shop answered a letter",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "ships_to_israel",
+     "answer": "yes",
+     "method": "store_reply",
+     "days": 20
+    }
+   ],
+   "expected": {
+    "stage": "available",
+    "marks": [
+     "cost_unknown",
+     "manual"
+    ],
+    "shipping": "stated",
+    "read_days": null
+   }
+  },
+  {
+   "name": "a limit seen in the cart",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "add_to_cart",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    },
+    {
+     "fact": "max_quantity",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1,
+     "quantity": 2
+    }
+   ],
+   "expected": {
+    "stage": "checkout",
+    "marks": [
+     "restricted",
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_days": 1
+   }
+  },
+  {
+   "name": "a shipping step alone does not prove the cart",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "ships_to_israel",
+     "answer": "yes",
+     "method": "cart",
+     "days": 1
+    }
+   ],
+   "expected": {
+    "stage": "available",
+    "marks": [
+     "cost_unknown",
+     "manual"
+    ],
+    "shipping": "verified",
+    "read_days": 1
+   }
+  },
+  {
+   "name": "an unknown fact changes nothing",
+   "offer": {
+    "state": "preorder",
+    "days": 1,
+    "max_per_customer": null
+   },
+   "supplier": {
+    "country": "ES",
+    "status": "not_investigated",
+    "days": 1,
+    "israel_rate": false
+   },
+   "facts": [
+    {
+     "fact": "total",
+     "answer": null,
+     "method": null,
+     "days": 1
+    }
+   ],
+   "expected": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_days": null
+   }
+  }
+ ]
+}

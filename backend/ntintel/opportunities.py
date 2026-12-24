@@ -15,6 +15,7 @@ from typing import Literal, get_args
 from pydantic import AwareDatetime, BaseModel, ConfigDict, model_validator
 
 from ntintel.agent import FACTORS, ZONE, AgentSettings, Factor
+from ntintel.checkout import Purchase, checkout_of
 from ntintel.connectors import OPEN, ZERO_DECIMAL
 from ntintel.dataset import Dataset, Money, Offer, Post, Supplier
 from ntintel.hot import (
@@ -125,6 +126,7 @@ class Opportunity(Model):
     monitored: bool = False  # its page is read by the scheduled job
     reviews: Reviews | None = None
     route: Route = "unknown"
+    purchase: Purchase | None = None  # how far buying it was seen to work. None for a post
     prices: Prices = Prices()
     score: int
     coverage: int
@@ -230,6 +232,13 @@ def _firmness(item: Opportunity) -> float:
     return item.score * item.coverage / 100 + (100 if item.promising else 0)
 
 
+def _proof(item: Opportunity) -> int:
+    """Within a class, what was seen to work up to the shipping step or the cart comes first."""
+    if item.purchase is None or item.tier in ("needs_verification", "expired"):
+        return 2
+    return {"shipping": 0, "checkout": 1}.get(item.purchase.stage, 2)
+
+
 class Ranking:
     def __init__(
         self,
@@ -252,6 +261,7 @@ class Ranking:
         self.suppliers = {s.id: s for s in data.suppliers}
         self.channels = {c.id: c for c in data.channels}
         self.reviews = {c.supplier: read_reviews(c) for c in data.credibility}
+        self.checkouts = {(c.supplier, c.product, c.unit): c for c in data.checkouts}
         self.duplicates = 0
 
     def rank(self) -> Opportunities:
@@ -271,7 +281,7 @@ class Ranking:
         }
         for item in found:
             self._score(item, market, credible)
-        found.sort(key=lambda o: (TIERS.index(o.tier), -_firmness(o), o.id))
+        found.sort(key=lambda o: (TIERS.index(o.tier), _proof(o), -_firmness(o), o.id))
         blocked = Counter(g for o in found if o.tier not in (*HOT, "expired") for g in o.gates)
         if self.settings.thresholds.estimate_allows != "interesting":
             del blocked["msrp_estimated"]  # it only keeps an offer from being super hot
@@ -423,6 +433,15 @@ class Ranking:
         item.score, item.coverage = total(item.factors, weights)
         supplier, limits = self.suppliers.get(item.supplier or ""), self.settings.thresholds
         item.route = route(item)
+        if item.origin == "offer":
+            item.purchase = checkout_of(
+                supplier,
+                self.checkouts.get((item.supplier, item.product, item.unit)),
+                state=item.state,
+                seen_at=item.verified_at,
+                limit=item.max_per_customer,
+                now=self.now,
+            )
         rating = self.ratings.get(item.supplier or "")
         item.checks, item.gates = run_checks(item, supplier, rating, limits, self.now)
         closed = item.deadline is not None and item.deadline < self.today
