@@ -23896,5 +23896,900 @@
     ],
     "discovered_at": "2026-12-24T13:26:50Z",
     "verified_at": "2026-12-24T13:26:50Z"
+  },
+  {
+    "id": "prime-game-it",
+    "name": "Prime Game",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.primegame.it/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@primegame.it",
+        "source": {
+          "url": "https://www.primegame.it/",
+          "checked_at": "2026-12-24T14:00:50Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "(+39) 071 2366326",
+        "source": {
+          "url": "https://www.primegame.it/",
+          "checked_at": "2026-12-24T14:00:50Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-europe.pdf",
+        "checked_at": "2026-12-24T14:00:35Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the Gundam Card Game store trial event.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירוע ההתנסות במשחק הקלפים Gundam.",
+        "quote": null
+      },
+      {
+        "url": "https://www.primegame.it/Category/Naruto",
+        "checked_at": "2026-12-24T14:01:00Z",
+        "kind": "retailer_page",
+        "text": "Lists Bandai's Naruto box NT-01 in English at EUR 160 and the three starter decks at EUR 25 each. All four are marked unavailable.",
+        "text_he": "מציגה את קופסת הנארוטו NT-01 של Bandai באנגלית ב-160 אירו, ואת שלוש חפיסות ההתחלה ב-25 אירו כל אחת. כל הארבע מסומנות כלא זמינות.",
+        "quote": null
+      },
+      {
+        "url": "https://www.primegame.it/",
+        "checked_at": "2026-12-24T14:00:50Z",
+        "kind": "retailer_page",
+        "text": "Says it has sold trading card games since 2000.",
+        "text_he": "כותבת שהיא מוכרת משחקי קלפים מאז שנת 2000.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Ancona",
+    "premises": [
+      {
+        "url": "https://www.primegame.it/",
+        "checked_at": "2026-12-24T14:00:50Z",
+        "kind": "retailer_page",
+        "text": "Gives an address in Ancona, Italy.",
+        "text_he": "נותנת כתובת באנקונה, איטליה.",
+        "quote": null,
+        "use": "office",
+        "country": "IT",
+        "city": "Ancona"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.primegame.it/Category/Naruto"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.primegame.it/termini"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.primegame.it/termini",
+          "checked_at": "2026-12-24T14:01:00Z",
+          "kind": "retailer_page",
+          "text": "The terms describe international shipments but name no country, so Israel is not confirmed.",
+          "text_he": "התנאים מתארים משלוחים בינלאומיים בלי לציין מדינות, ולכן ישראל לא מאושרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://www.primegame.it/termini",
+        "checked_at": "2026-12-24T14:01:00Z",
+        "kind": "retailer_page",
+        "text": "Worked out from weight, size and method. It includes packing.",
+        "text_he": "מחושב לפי משקל, גודל ושיטת המשלוח, וכולל אריזה.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://www.primegame.it/termini",
+        "checked_at": "2026-12-24T14:01:00Z",
+        "kind": "retailer_page",
+        "text": "Sent within 24 working hours of payment.",
+        "text_he": "נשלח תוך 24 שעות עבודה מהתשלום.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": {
+        "url": "https://www.primegame.it/termini",
+        "checked_at": "2026-12-24T14:01:00Z",
+        "kind": "retailer_page",
+        "text": "Every parcel can be tracked.",
+        "text_he": "אפשר לעקוב אחרי כל חבילה.",
+        "quote": null
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.primegame.it/termini",
+          "checked_at": "2026-12-24T14:01:00Z",
+          "kind": "retailer_page",
+          "text": "Takes PayPal.",
+          "text_he": "מקבלת PayPal.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.primegame.it/termini",
+          "checked_at": "2026-12-24T14:01:00Z",
+          "kind": "retailer_page",
+          "text": "Takes bank transfers.",
+          "text_he": "מקבלת העברות בנקאיות.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-24T14:01:20Z",
+    "verified_at": "2026-12-24T14:01:20Z"
+  },
+  {
+    "id": "games-time-aversa",
+    "name": "Games Time Aversa",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://gamestimeaversa.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-europe.pdf",
+        "checked_at": "2026-12-24T14:00:35Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the Gundam Card Game store trial event.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירוע ההתנסות במשחק הקלפים Gundam.",
+        "quote": null
+      },
+      {
+        "url": "https://gamestimeaversa.com/en/products/box-one-piece-card-game-op-18",
+        "checked_at": "2026-12-24T14:00:20Z",
+        "kind": "retailer_page",
+        "text": "Lists an OP-18 One Piece box at EUR 140, available now. The page does not say the edition.",
+        "text_he": "מציגה קופסת One Piece OP-18 ב-140 אירו, זמינה מיד. בעמוד לא כתובה המהדורה.",
+        "quote": null
+      },
+      {
+        "url": "https://gamestimeaversa.com/collections/naruto-card-game",
+        "checked_at": "2026-12-24T14:00:35Z",
+        "kind": "retailer_page",
+        "text": "Has a category for Bandai's Naruto game. It was empty.",
+        "text_he": "יש לה קטגוריה למשחק נארוטו של Bandai. היא הייתה ריקה.",
+        "quote": null
+      },
+      {
+        "url": "https://gamestimeaversa.com/pages/prevendite",
+        "checked_at": "2026-12-24T14:00:35Z",
+        "kind": "retailer_page",
+        "text": "Says it is not in the Bandai TCG+ program, so Bandai products may reach it after the official release date.",
+        "text_he": "כותבת שהיא לא בתוכנית Bandai TCG+, ולכן מוצרי Bandai עשויים להגיע אליה אחרי תאריך ההשקה הרשמי.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Aversa",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://gamestimeaversa.com/en/collections/one-piece"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://gamestimeaversa.com/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://gamestimeaversa.com/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://gamestimeaversa.com/policies/shipping-policy",
+          "checked_at": "2026-12-24T14:00:35Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy names Israel among its destinations.",
+          "text_he": "מדיניות המשלוחים מציינת את ישראל בין היעדים.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://gamestimeaversa.com/policies/shipping-policy",
+        "checked_at": "2026-12-24T14:00:35Z",
+        "kind": "retailer_page",
+        "text": "Calculated at checkout by destination and weight.",
+        "text_he": "מחושב בקופה לפי היעד והמשקל.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://gamestimeaversa.com/policies/shipping-policy",
+        "checked_at": "2026-12-24T14:00:35Z",
+        "kind": "retailer_page",
+        "text": "Usually prepared within 1 business day. Transit time is shown at checkout.",
+        "text_he": "ההכנה אורכת בדרך כלל יום עסקים אחד. זמן המשלוח מוצג בקופה.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://gamestimeaversa.com/policies/shipping-policy",
+        "checked_at": "2026-12-24T14:00:35Z",
+        "kind": "retailer_page",
+        "text": "The buyer may owe customs duty and import tax on delivery.",
+        "text_he": "ייתכן שהקונה ישלם מכס ומיסי ייבוא במסירה.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://gamestimeaversa.com/policies/shipping-policy",
+            "checked_at": "2026-12-24T14:00:35Z",
+            "kind": "retailer_page",
+            "text": "The shipping policy names the US among its destinations.",
+            "text_he": "מדיניות המשלוחים מציינת את ארה\"ב בין היעדים.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://gamestimeaversa.com/policies/terms-of-service",
+          "checked_at": "2026-12-24T14:00:35Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://gamestimeaversa.com/policies/terms-of-service",
+          "checked_at": "2026-12-24T14:00:35Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://gamestimeaversa.com/pages/prevendite",
+        "checked_at": "2026-12-24T14:00:35Z",
+        "kind": "retailer_page",
+        "text": "A paid pre-order cannot be cancelled. A pre-order does not guarantee delivery until its supplier confirms the goods.",
+        "text_he": "אי אפשר לבטל הזמנה מוקדמת ששולמה. הזמנה מוקדמת לא מבטיחה אספקה עד שהספק מאשר את הסחורה.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://gamestimeaversa.com/policies/subscription-policy",
+        "checked_at": "2026-12-24T14:00:35Z",
+        "kind": "retailer_page",
+        "text": "High-demand items may need a deposit that is not refunded if you cancel.",
+        "text_he": "במוצרים מבוקשים ייתכן שתידרש מקדמה, והיא לא מוחזרת אם מבטלים.",
+        "quote": null,
+        "topic": "deposit"
+      },
+      {
+        "url": "https://gamestimeaversa.com/policies/subscription-policy",
+        "checked_at": "2026-12-24T14:00:35Z",
+        "kind": "retailer_page",
+        "text": "For high-demand items it does not sell full boxes or cases.",
+        "text_he": "במוצרים מבוקשים היא לא מוכרת קופסאות או קייסים שלמים.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-24T14:00:35Z",
+    "verified_at": "2026-12-24T14:00:35Z"
+  },
+  {
+    "id": "flipside-gaming",
+    "name": "Flipside Gaming",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://flipsidegaming.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "518.541.2012",
+        "source": {
+          "url": "https://flipsidegaming.com/",
+          "checked_at": "2026-12-24T13:59:10Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-united-states.pdf",
+        "checked_at": "2026-12-24T13:57:50Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the Gundam Card Game store trial event.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירוע ההתנסות במשחק הקלפים Gundam.",
+        "quote": null
+      },
+      {
+        "url": "https://flipsidegaming.com/products/one-piece-tbd-op-18-x12-booster-case",
+        "checked_at": "2026-12-24T13:59:45Z",
+        "kind": "retailer_page",
+        "text": "Lists an OP-18 One Piece case of 12 boxes at USD 2,159.88 and a box at USD 179.99. The pages do not say the edition or whether they are in stock.",
+        "text_he": "מציגה קייס OP-18 של One Piece עם 12 קופסאות ב-2,159.88 דולר, וקופסה ב-179.99 דולר. בעמודים לא כתוב מה המהדורה ואם הם במלאי.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Clifton Park",
+    "premises": [
+      {
+        "url": "https://flipsidegaming.com/",
+        "checked_at": "2026-12-24T13:59:10Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Clifton Park, New York.",
+        "text_he": "יש לה חנות בקליפטון פארק, ניו יורק.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Clifton Park"
+      },
+      {
+        "url": "https://flipsidegaming.com/",
+        "checked_at": "2026-12-24T13:59:10Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in East Greenbush, New York.",
+        "text_he": "יש לה חנות באיסט גרינבוש, ניו יורק.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "East Greenbush"
+      },
+      {
+        "url": "https://flipsidegaming.com/",
+        "checked_at": "2026-12-24T13:59:10Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Saratoga Springs, New York.",
+        "text_he": "יש לה חנות בסרטוגה ספרינגס, ניו יורק.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Saratoga Springs"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://flipsidegaming.com/collections/one-piece"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://flipsidegaming.com/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://flipsidegaming.com/pages/frequently-asked-questions",
+          "checked_at": "2026-12-24T03:28:00Z",
+          "kind": "retailer_page",
+          "text": "The FAQ says it does not ship outside the US. Its checkout list names Israel, but the written policy counts.",
+          "text_he": "בעמוד השאלות כתוב שהיא לא שולחת אל מחוץ לארה\"ב. ישראל מופיעה ברשימה בקופה, אבל המדיניות הכתובה קובעת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://flipsidegaming.com/pages/frequently-asked-questions",
+        "checked_at": "2026-12-24T03:28:00Z",
+        "kind": "retailer_page",
+        "text": "It is not responsible for loss, theft or damage when a forwarding service is used.",
+        "text_he": "היא לא אחראית לאובדן, גניבה או נזק כשמשתמשים בחברת שילוח.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://flipsidegaming.com/meta.json",
+            "checked_at": "2026-12-24T13:58:50Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://flipsidegaming.com/pages/frequently-asked-questions",
+          "checked_at": "2026-12-24T03:28:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://flipsidegaming.com/pages/frequently-asked-questions",
+          "checked_at": "2026-12-24T03:28:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://flipsidegaming.com/pages/frequently-asked-questions",
+        "checked_at": "2026-12-24T03:28:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled for a full refund until the day it ships.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת ולקבל החזר מלא עד יום המשלוח.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://flipsidegaming.com/pages/frequently-asked-questions",
+        "checked_at": "2026-12-24T03:28:00Z",
+        "kind": "retailer_page",
+        "text": "Unopened items can be returned within 30 days of delivery.",
+        "text_he": "אפשר להחזיר מוצר סגור תוך 30 יום מהמסירה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-24T13:59:45Z",
+    "verified_at": "2026-12-24T13:59:45Z"
+  },
+  {
+    "id": "funside-it",
+    "name": "Funside",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://funside.it/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "shop@funside.it",
+        "source": {
+          "url": "https://funside.it/pages/spedizione",
+          "checked_at": "2026-12-24T14:00:20Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-europe.pdf",
+        "checked_at": "2026-12-24T14:00:35Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the Gundam Card Game store trial event.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירוע ההתנסות במשחק הקלפים Gundam.",
+        "quote": null
+      },
+      {
+        "url": "https://funside.it/policies/terms-of-service",
+        "checked_at": "2026-12-24T14:00:00Z",
+        "kind": "retailer_page",
+        "text": "Run by Manicomix Retail SRL, VAT number 02749320988. Bandai lists the same company, with its shop in Gravina di Catania.",
+        "text_he": "מופעלת על ידי Manicomix Retail SRL, מספר מע\"מ 02749320988. אותה חברה מופיעה ברשימה של Bandai, עם החנות בגרווינה די קטאניה.",
+        "quote": null
+      },
+      {
+        "url": "https://funside.it/collections/one-piece-carte-collezionabili",
+        "checked_at": "2026-12-24T14:00:20Z",
+        "kind": "retailer_page",
+        "text": "Sells One Piece card sets. The sets on the page were out of stock, and it showed no booster boxes.",
+        "text_he": "מוכרת סטים של קלפי One Piece. הסטים שבעמוד אזלו, ולא הופיעו בו קופסאות בוסטרים.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Brescia",
+    "premises": [
+      {
+        "url": "https://funside.it/policies/terms-of-service",
+        "checked_at": "2026-12-24T14:00:00Z",
+        "kind": "retailer_page",
+        "text": "Registered in Brescia, Italy.",
+        "text_he": "רשומה בברשיה, איטליה.",
+        "quote": null,
+        "use": "registered",
+        "country": "IT",
+        "city": "Brescia"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://funside.it/collections/one-piece-carte-collezionabili"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://funside.it/pages/spedizione"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://funside.it/meta.json",
+          "checked_at": "2026-12-24T13:59:45Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://funside.it/pages/spedizione",
+        "checked_at": "2026-12-24T14:00:20Z",
+        "kind": "retailer_page",
+        "text": "The shipping page gives EUR 5.99, free from EUR 49, and does not say if that covers other countries.",
+        "text_he": "בעמוד המשלוחים כתוב 5.99 אירו, וחינם מ-49 אירו. לא כתוב אם זה כולל מדינות אחרות.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://funside.it/meta.json",
+            "checked_at": "2026-12-24T13:59:45Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://funside.it/policies/terms-of-service",
+        "checked_at": "2026-12-24T14:00:00Z",
+        "kind": "retailer_page",
+        "text": "If the supplier cancels a pre-ordered item, the buyer is refunded.",
+        "text_he": "אם הספק מבטל מוצר שהוזמן מראש, הקונה מקבל החזר.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://funside.it/pages/spedizione",
+        "checked_at": "2026-12-24T14:00:20Z",
+        "kind": "retailer_page",
+        "text": "New, unopened items can be returned within 30 days.",
+        "text_he": "אפשר להחזיר מוצר חדש וסגור תוך 30 יום.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-24T14:00:20Z",
+    "verified_at": "2026-12-24T14:00:20Z"
+  },
+  {
+    "id": "gamescape-gr",
+    "name": "Gamescape",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://gamescape.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@gamescape.gr",
+        "source": {
+          "url": "https://gamescape.gr/en/home/",
+          "checked_at": "2026-12-24T13:58:50Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "211 0011626",
+        "source": {
+          "url": "https://gamescape.gr/en/home/",
+          "checked_at": "2026-12-24T13:58:50Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-europe.pdf",
+        "checked_at": "2026-12-24T12:55:10Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the Gundam Card Game store trial event.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירוע ההתנסות במשחק הקלפים Gundam.",
+        "quote": null
+      },
+      {
+        "url": "https://gamescape.gr/en/product-category/trading-card-games/one-piece/booster-boxes-one-piece/",
+        "checked_at": "2026-12-24T13:59:10Z",
+        "kind": "retailer_page",
+        "text": "Lists English One Piece boxes marked available, among them OP-18 at EUR 138.",
+        "text_he": "מציגה קופסאות One Piece באנגלית שמסומנות כזמינות, ביניהן OP-18 ב-138 אירו.",
+        "quote": null
+      },
+      {
+        "url": "https://gamescape.gr/en/terms-of-use/",
+        "checked_at": "2026-12-24T13:59:10Z",
+        "kind": "retailer_page",
+        "text": "VAT number 133791624, registry number 167020303000.",
+        "text_he": "מספר מס 133791624, מספר רישום 167020303000.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Athens",
+    "premises": [
+      {
+        "url": "https://gamescape.gr/en/home/",
+        "checked_at": "2026-12-24T13:58:50Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Agios Dimitrios, Athens.",
+        "text_he": "יש לה חנות באגיוס דימיטריוס, אתונה.",
+        "quote": null,
+        "use": "store",
+        "country": "GR",
+        "city": "Athens"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://gamescape.gr/en/product-category/trading-card-games/one-piece/booster-boxes-one-piece/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://gamescape.gr/en/shipping-methods/"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://gamescape.gr/en/product-return-policy/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://gamescape.gr/en/shipping-methods/",
+          "checked_at": "2026-12-24T13:59:10Z",
+          "kind": "retailer_page",
+          "text": "The shipping page gives prices for Greece, Albania and EU countries. Israel is not mentioned.",
+          "text_he": "בעמוד המשלוחים יש מחירים ליוון, לאלבניה ולמדינות האיחוד האירופי. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://gamescape.gr/en/terms-of-use/",
+        "checked_at": "2026-12-24T13:59:10Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled until it ships.",
+        "text_he": "אפשר לבטל הזמנה עד שהיא נשלחת.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-24T13:59:10Z",
+    "verified_at": "2026-12-24T13:59:10Z"
+  },
+  {
+    "id": "isengard-cy",
+    "name": "Isengard Fantasy Shop",
+    "country": "CY",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://isengard.com.cy/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-europe.pdf",
+        "checked_at": "2026-12-24T12:55:10Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the Gundam Card Game store trial event.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירוע ההתנסות במשחק הקלפים Gundam.",
+        "quote": null
+      },
+      {
+        "url": "https://isengard.com.cy/",
+        "checked_at": "2026-12-18T08:53:00Z",
+        "kind": "retailer_page",
+        "text": "Has sections for the One Piece, Gundam and Dragon Ball Super card games. Naruto is not mentioned.",
+        "text_he": "יש לה אזורים למשחקי הקלפים One Piece, Gundam ו-Dragon Ball Super. נארוטו לא מוזכר.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Nicosia",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "gundam",
+      "dragon_ball"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://isengard.com.cy/collections/one-piece-tcg"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://isengard.com.cy/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://isengard.com.cy/meta.json",
+          "checked_at": "2026-12-24T13:58:50Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://isengard.com.cy/meta.json",
+            "checked_at": "2026-12-24T13:58:50Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://isengard.com.cy/policies/terms-of-service",
+          "checked_at": "2026-10-21T15:33:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-24T13:58:50Z",
+    "verified_at": "2026-12-24T13:58:50Z"
   }
 ]
