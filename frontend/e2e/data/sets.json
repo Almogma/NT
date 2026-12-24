@@ -1,0 +1,128 @@
+[
+  {
+    "products": [
+      "nt-01-en",
+      "nt-01-ja"
+    ],
+    "about": {
+      "en": "The first booster set of the game. Bandai has shown the art of its Leader cards, and has not said yet how many cards it has.",
+      "he": "סט הבוסטרים הראשון של המשחק. Bandai הציגה את איורי קלפי המנהיג, ועוד לא מסרה כמה קלפים יש בו."
+    },
+    "cards": null,
+    "leaders": null,
+    "leader_names": [],
+    "counted_in": "en",
+    "picture": null,
+    "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
+      "checked_at": "2026-12-24T13:15:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "products": [
+      "st-01-en",
+      "st-01-ja"
+    ],
+    "about": {
+      "en": "A ready deck about Naruto, the ninja of the Leaf who wants to become Hokage.",
+      "he": "חפיסה מוכנה על נארוטו, הנינג'ה מכפר העלה שרוצה להיות הוקאגה."
+    },
+    "cards": null,
+    "leaders": 1,
+    "leader_names": [
+      "Naruto Uzumaki"
+    ],
+    "counted_in": "en",
+    "picture": null,
+    "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/decks/st01.php",
+      "checked_at": "2026-12-24T13:15:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "products": [
+      "st-02-en",
+      "st-02-ja"
+    ],
+    "about": {
+      "en": "A ready deck about Sasuke, who gave up every bond for revenge.",
+      "he": "חפיסה מוכנה על סאסקה, שוויתר על כל קשר בשביל הנקמה."
+    },
+    "cards": null,
+    "leaders": null,
+    "leader_names": [],
+    "counted_in": "en",
+    "picture": null,
+    "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/decks/st02.php",
+      "checked_at": "2026-12-24T13:15:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "products": [
+      "st-03-en",
+      "st-03-ja"
+    ],
+    "about": {
+      "en": "A ready deck about Gaara, the Kazekage of the Sand.",
+      "he": "חפיסה מוכנה על גאארה, הקאזקאגה של כפר החול."
+    },
+    "cards": null,
+    "leaders": null,
+    "leader_names": [],
+    "counted_in": "en",
+    "picture": null,
+    "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/decks/st03.php",
+      "checked_at": "2026-12-24T13:15:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "products": [
+      "limited-set-en",
+      "limited-set-ja"
+    ],
+    "about": {
+      "en": "The first product of the game, before the regular sets: two starter decks in one box, Naruto and Sasuke.",
+      "he": "המוצר הראשון של המשחק, לפני הסטים הרגילים: שתי חפיסות פתיחה בקופסה אחת, נארוטו וסאסקה."
+    },
+    "cards": null,
+    "leaders": null,
+    "leader_names": [],
+    "counted_in": "en",
+    "picture": {
+      "file": "limited-set.webp",
+      "source": "https://www.naruto-cardgame.com/en/images/products/decks/starter-set/item01.webp",
+      "cut_out": true
+    },
+    "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/decks/starter-set.php",
+      "checked_at": "2026-12-24T13:15:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "products": [
+      "pcc-00-en",
+      "pcc-00-ja"
+    ],
+    "about": {
+      "en": "A small collector's set sold at events: five Chakra cards and one Summon card.",
+      "he": "ערכת אספנים קטנה שנמכרת באירועים: חמישה קלפי צ'אקרה וקלף זימון אחד."
+    },
+    "cards": null,
+    "leaders": null,
+    "leader_names": [],
+    "counted_in": "en",
+    "picture": null,
+    "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/accessories/premium-card-collection.php",
+      "checked_at": "2026-12-24T13:15:00Z",
+      "kind": "official_statement"
+    }
+  }
+]

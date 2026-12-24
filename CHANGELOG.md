@@ -10,6 +10,7 @@
 - The site can hold more than one card game, with a button in the top bar that switches between them. One Piece is the second: its sets and official prices, pre-orders, release dates and news, each with its source. Naruto's addresses, stored data and backups stay as they were ([how](GAMES.md))
 - One Piece: 132 listings of 19 stores, each page read again on its own, and the allocation and refund rules of 22 stores
 - One Piece: blisters are a kind of product of their own, never compared with a box or a single pack. 15 French blisters, with 33 listings of 7 stores in France and Belgium
+- Every released One Piece set shows its official picture, chosen by the owner, and a short text about what it focuses on, when it came out and how many cards and Leaders it has
 - One press shows only stores in Israel, among the stores and among the pre-orders. One Piece has 24 booster boxes of five Israeli stores, priced in shekels
 - One Piece: the owner's logo in the header and as the app icon
 - Letters to suppliers name the game they are about

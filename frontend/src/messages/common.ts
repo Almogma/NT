@@ -3,12 +3,12 @@ export const common = {
   "app.short": ["TCG MA", "TCG MA"],
   "app.skip": ["Skip to content", "דילוג לתוכן"],
   "app.footer": [
-    "This is an unofficial fan site. It is not run by Bandai or connected to it. The logo and the poster belong to their rights holders. Product pictures are our own illustrations. What you save stays in this browser.",
-    "זה אתר מעריצים לא רשמי. בנדאי לא מפעילה אותו ואין לו קשר אליה. הלוגו והפוסטר שייכים לבעלי הזכויות. תמונות המוצרים הן איורים שלנו. מה ששמרת נשאר בדפדפן הזה.",
+    "This is an unofficial fan site. It is not run by Bandai or connected to it. The logo and the poster belong to their rights holders. Pictures of sets are official and belong to them too. Drawn packages are our own. What you save stays in this browser.",
+    "זה אתר מעריצים לא רשמי. בנדאי לא מפעילה אותו ואין לו קשר אליה. הלוגו והפוסטר שייכים לבעלי הזכויות. גם תמונות הסטים רשמיות ושייכות להם. האריזות המצוירות הן שלנו. מה ששמרת נשאר בדפדפן הזה.",
   ],
   "app.footer.logo": [
-    "This is an unofficial fan site. It is not run by Bandai or connected to it. The logo belongs to its rights holders. Product pictures are our own illustrations. What you save stays in this browser.",
-    "זה אתר מעריצים לא רשמי. בנדאי לא מפעילה אותו ואין לו קשר אליה. הלוגו שייך לבעלי הזכויות. תמונות המוצרים הן איורים שלנו. מה ששמרת נשאר בדפדפן הזה.",
+    "This is an unofficial fan site. It is not run by Bandai or connected to it. The logo belongs to its rights holders. Pictures of sets are official and belong to them too. Drawn packages are our own. What you save stays in this browser.",
+    "זה אתר מעריצים לא רשמי. בנדאי לא מפעילה אותו ואין לו קשר אליה. הלוגו שייך לבעלי הזכויות. גם תמונות הסטים רשמיות ושייכות להם. האריזות המצוירות הן שלנו. מה ששמרת נשאר בדפדפן הזה.",
   ],
   "app.footer.drawn": [
     "This is an unofficial fan site. It is not run by Bandai or connected to it. All pictures are our own illustrations. What you save stays in this browser.",
@@ -198,5 +198,13 @@ export const common = {
   "price.norates": ["Exchange rates are not loaded", "שערי החליפין לא נטענו"],
 
   "art.note": ["Our illustration, not Bandai's artwork", "איור שלנו, לא של בנדאי"],
+  "art.note.official": ["Official picture", "תמונה רשמית"],
+  "art.note.mixed": ["Pictures of sets are official and belong to their rights holders. Drawn packages are ours", "תמונות הסטים רשמיות ושייכות לבעלי הזכויות. האריזות המצוירות הן שלנו"],
+  "set.about": ["About the set", "על הסט"],
+  "set.cards": ["Different cards", "קלפים שונים"],
+  "set.leaders": ["Leaders", "קלפי מנהיג"],
+  "set.leaders.new": ["New Leader", "מנהיג חדש"],
+  "set.year": ["Released", "שנת יציאה"],
+  "set.counted": ["Numbers of the {language} edition", "המספרים הם של המהדורה ה{language}"],
   "art.official": ["Bandai page and artwork", "העמוד והאיורים של בנדאי"],
 } as const satisfies Record<string, readonly [string, string]>;

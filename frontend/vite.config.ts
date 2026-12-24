@@ -44,7 +44,7 @@ function gameFiles(): Plugin {
       out = resolve(config.root, config.build.outDir);
     },
     writeBundle() {
-      for (const name of ["logo.png", "cover.jpg", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable.png"]) rmSync(resolve(out, name), { force: true });
+      for (const name of ["logo.png", "cover.jpg", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable.png", "sets"]) rmSync(resolve(out, name), { force: true, recursive: true });
       cpSync(new URL(`../games/${GAME}/public/`, import.meta.url), out, { recursive: true });
     },
   };

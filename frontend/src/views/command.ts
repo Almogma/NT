@@ -6,7 +6,7 @@ import { cover } from "../cover";
 import { eventRow, leadCard, productCard } from "../cards";
 import { storeCard } from "./storecard";
 import { credibilityOf } from "../credibility";
-import { events, lastChecked, mainProduct, offers, productById, products, shownSuppliers, supplierById, suppliers, type CalendarEvent } from "../data";
+import { events, hasPictures, lastChecked, mainProduct, offers, productById, products, setOfProduct, shownSuppliers, supplierById, suppliers, type CalendarEvent } from "../data";
 import { game } from "../game";
 import { addDays, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
@@ -177,6 +177,7 @@ export const command: View = {
     const main = productById.get(mainProduct)!;
     const stores = radar();
 
+    const pictured = Boolean(setOfProduct.get(main.id)?.picture);
     return html`
       <section class="hero ${cover && "has-cover"}">
         ${!cover && heroScene()}
@@ -188,7 +189,7 @@ export const command: View = {
         </div>
         ${cover
           ? html`<img class="cover" src="${cover.src}" width="${cover.width}" height="${cover.height}" alt="${t("home.cover.alt")}" fetchpriority="high" />`
-          : html`<div class="hero-art" aria-hidden="true">${productArt(main, "booster_box")}${productArt(main)}</div>`}
+          : html`<div class="hero-art ${pictured && "hero-picture"}" aria-hidden="true">${!pictured && productArt(main, "booster_box")}${productArt(main)}</div>`}
       </section>
       ${cover && html`<p class="cover-credit">${t("home.cover.credit")} <bdi lang="ja" dir="ltr">${cover.credit}</bdi></p>`}
       ${nextStep(now, shows("next"))}
@@ -225,7 +226,7 @@ export const command: View = {
         </div>
       </div>
 
-      ${section("products", t("command.products"), html`<div class="products row-scroll">${first.map(productCard)}</div><p class="fine">${t("art.note")}.</p>`, { text: t("command.products.all"), hash: "#/products" }, "open-block")}
+      ${section("products", t("command.products"), html`<div class="products row-scroll">${first.map(productCard)}</div><p class="fine">${t(hasPictures ? "art.note.mixed" : "art.note")}.${game.picture_credit && html` <bdi dir="ltr">${game.picture_credit}</bdi>`}</p>`, { text: t("command.products.all"), hash: "#/products" }, "open-block")}
 
       ${stores.length > 0 && section("radar", t("home.radar"), html`<p class="muted">${t("home.radar.lead")}</p><ul class="suppliers row-scroll">${stores}</ul>`, { text: t("nav.suppliers"), hash: "#/suppliers" }, "open-block")}
 

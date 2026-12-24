@@ -56,3 +56,9 @@ Shops are read slowly, because several games ask from one address: at most 20 sh
 What a store says about its own rules, such as refunds when an allocation is cut, was collected for Naruto and holds for every game. What it says about one allocation does not pass on. A game's own `allocations.json` comes first.
 
 Web research of One Piece is off, because every run uses the owner's Claude plan. It needs the owner's yes, `NT_GAME=one-piece` and a run of its own.
+
+## Sets
+
+`sets.json` says what each set is about in our own words, in English and Hebrew, with the year, the number of cards and the new Leaders, read from Bandai's page of the set. One record serves all editions of a set, and `counted_in` names the edition that the numbers are of. Do not copy Bandai's text.
+
+`picture` is an official picture that the owner chose, cut to 640 by 480 and kept in `public/sets` of the game. Set it to null and the site shows its own drawing. The packages that Naruto's site showed on 2026-12-24 for NT-01 and the three starter decks were the same white placeholder, so those keep our drawings until Bandai shows the real ones.

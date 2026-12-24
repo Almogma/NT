@@ -6,6 +6,7 @@ import monitoringJson from "../../data/monitoring.json";
 import offersJson from "../../data/offers.json";
 import productsJson from "../../data/products.json";
 import researchBacklogJson from "../../data/research_backlog.json";
+import setsJson from "../../data/sets.json";
 import suppliersJson from "../../data/suppliers.json";
 import watchJson from "../../data/watch.json";
 import { game } from "./game";
@@ -327,6 +328,24 @@ export function forGame(s: Supplier, bandaiGame: string | null, listing: Listing
     terms: about(s.terms),
   };
 }
+export interface SetProfile {
+  products: string[];
+  about: { en: string; he: string };
+  /** As printed: "126+1" are 126 cards and one DON!! card. */
+  cards: string | null;
+  leaders: number | null;
+  /** The new Leader cards that the page names. */
+  leader_names: string[];
+  /** The edition that the numbers are of. */
+  counted_in: Language;
+  /** An official picture, chosen by the owner, from the game's public/sets. A cut out one is a package or a figure on a clear ground. */
+  picture: { file: string; source: string; cut_out: boolean } | null;
+  source: Source;
+}
+const sets = setsJson as SetProfile[];
+/** What the set is about and its picture, the same for all its editions. */
+export const setOfProduct = new Map(sets.flatMap((s) => s.products.map((id) => [id, s] as const)));
+export const hasPictures = sets.some((s) => s.picture);
 export const forwarders = forwardersJson as Forwarder[];
 export const importRules = importRulesJson as ImportRule[];
 export const researchBacklog = researchBacklogJson as BacklogEntry[];

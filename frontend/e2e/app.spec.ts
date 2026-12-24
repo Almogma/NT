@@ -276,7 +276,7 @@ test("text keeps enough contrast in both themes", async ({ page }) => {
 test("opens offline after the first visit", async ({ page, context }) => {
   await page.goto("");
   await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.reload();
+  await page.reload({ waitUntil: "networkidle" }); // Pictures are kept once they have loaded.
   await expect(page.locator(".home-stores li").first()).toBeVisible();
   await context.setOffline(true);
   await page.reload();

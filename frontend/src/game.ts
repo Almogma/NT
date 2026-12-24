@@ -50,6 +50,8 @@ export interface Game {
   /** The owner's own choice of pictures. Null: the site's drawings. */
   logo: { src: string; width: number; height: number } | null;
   cover: { src: string; width: number; height: number; credit: string } | null;
+  /** The copyright line of the sets' pictures. */
+  picture_credit: string | null;
 }
 
 export const games = list as unknown as Game[];
