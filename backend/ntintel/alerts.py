@@ -20,6 +20,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from pywebpush import WebPushException, webpush
 
+from ntintel import discord
 from ntintel.connectors import ZERO_DECIMAL
 from ntintel.dataset import Language
 from ntintel.games import GAME
@@ -206,6 +207,7 @@ class Message:
     title: str
     body: str
     url: str
+    embeds: tuple[dict, ...] = ()  # the same news as Discord shows it
 
 
 WORDS = {
@@ -218,20 +220,31 @@ TEST_BODY = Text(
 )
 
 
-def compose(items: list[Item], language: str, quotes: Mapping[str, str]) -> Message:
+def compose(
+    items: list[Item],
+    language: str,
+    quotes: Mapping[str, str],
+    cards: Mapping[str, dict] | None = None,  # by the offer's id
+) -> Message:
     """One message for everything found in one pass, the most urgent first."""
     items = sorted(items, key=lambda i: i.priority)
+    shown = tuple(
+        discord.embed(
+            i, (cards or {}).get(i.ref or ""), language, lambda i: _more(i, language, quotes)
+        )
+        for i in items[: discord.MOST]
+    )
     if len(items) == 1:
         [item] = items
         body = "\n".join(_more(item, language, quotes))
-        return Message(getattr(item.title, language), body, item.url)
+        return Message(getattr(item.title, language), body, item.url, shown)
     lines = []
     for item in items[:MAX_LISTED]:
         lines += [f"• {getattr(item.title, language)}", item.url]
         lines += _more(item, language, quotes)
     if len(items) > MAX_LISTED:
         lines.append(WORDS[language]["more"].format(n=len(items) - MAX_LISTED))
-    return Message(WORDS[language]["many"].format(n=len(items)), "\n".join(lines), SITE)
+    return Message(WORDS[language]["many"].format(n=len(items)), "\n".join(lines), SITE, shown)
 
 
 def _more(item: Item, language: str, quotes: Mapping[str, str]) -> list[str]:
@@ -324,7 +337,10 @@ def _discord(client: httpx.Client, env: Mapping[str, str], message: Message) -> 
         raise AlertError("DISCORD_WEBHOOK_URL is not a Discord webhook address")
     embed = {"title": message.title[:250], "description": message.body[:3500], "url": message.url}
     # Outside text must not be able to call @everyone.
-    _post(client, url, {"embeds": [embed], "allowed_mentions": {"parse": []}})
+    body = {"embeds": message.embeds or [embed], "allowed_mentions": {"parse": []}}
+    if len(message.embeds) > 1:
+        body["content"] = f"**{message.title}**\n{message.url}"
+    _post(client, url, body)
 
 
 def _email(env: Mapping[str, str], message: Message) -> None:
@@ -421,6 +437,7 @@ def deliver(
     quotes: Mapping[str, str],
     rates: Callable[[], Rates],
     now: datetime,
+    cards: Mapping[str, dict] | None = None,
 ) -> Outcome:
     """Send what fits the rules. What must wait, or failed, stays pending."""
     wanted = [i for i in items if any(fits(i, r, channel, rates) for r in settings.rules)]
@@ -431,7 +448,7 @@ def deliver(
     if not wanted:
         return Outcome(pending=[i.id for i in held])
     try:
-        send(compose(wanted, settings.language, quotes))
+        send(compose(wanted, settings.language, quotes, cards))
     except AlertError as error:
         return Outcome(pending=[i.id for i in items if i in wanted or i in held], error=str(error))
     return Outcome(pending=[i.id for i in held], sent=len(wanted))

@@ -336,6 +336,17 @@ def test_a_test_message_is_recorded(site):
     assert service.titles == ["TCG MA: הודעת בדיקה"]
 
 
+def test_discord_goes_on_when_the_bot_sends_to_telegram_itself(site):
+    service = Service()
+    site.check({"shop-nosolomerch": shop_page("140", "PreOrder")})
+    run = site.check({"shop-nosolomerch": shop_page("130", "PreOrder")}, hours=3)
+    env = {**DISCORD, "NOTIFY_RULES": '{"rules": [{}]}'}
+    env |= {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "1"}
+    notify(run, env, service.client, test=False, problems=[], worker_sends=True)
+    sent = {c.channel: c.last_sent_at for c in run.live.channels}
+    assert (sent["discord"], sent["telegram"]) == (run.now, None)
+
+
 def test_broken_settings_do_not_silence_the_alerts(site):
     service, problems = Service(), []
     site.check({"shop-nosolomerch": shop_page("140", "PreOrder")})

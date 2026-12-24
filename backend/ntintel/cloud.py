@@ -13,7 +13,7 @@ import os
 import re
 import sys
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from functools import cache
@@ -1303,10 +1303,12 @@ def notify(
     test: bool,
     problems: list[str],
     worker_sends: bool = False,
+    cards: Mapping[str, dict] | None = None,
 ) -> None:
     """Send to each channel that has its secrets, and record honestly what happened.
 
-    With `worker_sends` the bot's own Worker sends to Telegram, from outbox.json."""
+    With `worker_sends` the bot's own Worker sends to Telegram, from outbox.json. The other channels
+    stay here. `cards` are the offers that the queue describes, by their ids."""
     senders = alerts.configured(env, client)
     earlier = {c.channel: c for c in run.live.channels}
     channels = {
@@ -1356,7 +1358,7 @@ def notify(
         lost = sum(i not in {item.id for item in items} for i in waiting)
         if lost:
             _note(run, name, "dead", lost)
-        outcome = alerts.deliver(name, send, items, settings, run.quotes, rates, run.now)
+        outcome = alerts.deliver(name, send, items, settings, run.quotes, rates, run.now, cards)
         run.state.pending[name] = outcome.pending
         if outcome.error or outcome.sent:
             _note(run, name, "failed" if outcome.error else "sent", outcome.sent or 1)
@@ -1526,7 +1528,8 @@ def main() -> int:
         test = os.environ.get("TEST_NOTIFICATION") == "true"
         worker = settings.alerts.telegram == "worker"
         env = alerts.environment()
-        notify(run, env, client, test=test, problems=problems, worker_sends=worker)
+        cards = {e.ref: e.card for e in files.outbox.events if e.ref and e.card}
+        notify(run, env, client, test=test, problems=problems, worker_sends=worker, cards=cards)
         measure_delivery(run, files)
     store(directory, run.live, run.state)
     if not checks_stores:
