@@ -276,11 +276,17 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
       if (!["en", "ja"].includes(any[0]!.language)) warn("language_unstated");
       return any[0]!;
     }
-    if (search(rules.kana, text.places[0])) {
+    const { country } = listing;
+    // Shops in France and its neighbours sell the French edition and often leave that out.
+    const atHome = Object.entries((rules as { home_of?: Record<string, string[]> }).home_of ?? {}).find(([, countries]) => country && countries.includes(country))?.[0] as Language | undefined;
+    if (atHome && editions.has(atHome)) {
+      warn("language_unstated");
+      return editions.get(atHome)!;
+    }
+    if (editions.has("ja") && search(rules.kana, text.places[0])) {
       reason("language", "ja");
       return editions.get("ja")!;
     }
-    const { country } = listing;
     // China has an edition of its own, which is not followed here.
     const market = country ? (any.find((p) => p.sold_in?.some((m) => m.countries.includes(country))) ?? (country === "CN" ? null : editions.get("en")!)) : null;
     if (market) {
@@ -288,7 +294,7 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
       return market;
     }
     warn("language_unstated");
-    return editions.get(/[\u4e00-\u9fff]/.test(text.places[0]) ? "ja" : "en")!;
+    return editions.get(editions.has("ja") && /[\u4e00-\u9fff]/.test(text.places[0]) ? "ja" : "en")!;
   }
 
   function unitOf(product: Product): string | null {

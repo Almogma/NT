@@ -197,7 +197,10 @@
   "language": {
     "en": "english|(?<![a-z])eng(?![a-z])|ingl[eé]s(e)?|anglais|englisch|engelsk|英文版|英語版|英版|אנגלית|[\\[(]en[\\])]|(?<![a-z])en$|(?<![a-z])en (?=bandai)",
     "ja": "japan(ese)?(?![a-z])|japon(ais|[eé]s)|giapponese|japanisch|(?<![a-z])(jap|jpn|jp)(?![a-z])|日版|日文|日本語|日本版|יפנית",
-    "fr": "fran[cç]aise?(?![a-z])|french|französisch|צרפתית|[\\[(](fr|vf)[\\])]|(?<![a-z])(fr|vf)$|domination de dieu|guerriers les plus puissants|bataille d[ée]cisive|aventure sur l.[iî]le|sept de la mer|successeurs|h[ée]ritage du ma[iî]tre|poings vifs|sang royal|nouveaux empereurs"
+    "fr": "fran[cç]aise?(?![a-z])|french|französisch|צרפתית|[\\[(](fr|vf)[\\])]|(?<![a-z])(fr|vf)$|domination de dieu|guerriers les plus puissants|bataille d[ée]cisive|aventure sur l.[iî]le|sept de la mer|successeurs|h[ée]ritage du ma[iî]tre|poings vifs|sang royal|nouveaux empereurs|sous blister"
+  },
+  "home_of": {
+    "fr": ["FR", "BE", "LU", "MC", "CH"]
   },
   "other_editions": "simplified chinese|chinese (version|edition)|简体|簡體|korean (version|edition)|한글판",
   "kana": "[\\u3041-\\u309f\\u30a1-\\u30fa]",
