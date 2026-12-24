@@ -4523,7 +4523,7 @@
       }
     ],
     "units": [],
-    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of this set. The one English case found, of OP-17, held 144.",
     "sources": [
       {
         "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
@@ -4554,8 +4554,22 @@
         }
       }
     ],
-    "units": [],
-    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "units": [
+      {
+        "kind": "blister_case",
+        "contains": "blister",
+        "quantity": 144,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-144-pack-case",
+            "checked_at": "2026-10-23T17:26:00Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
+    "note": "The English edition calls it a sleeved booster. The size of the case is what one shop states.",
     "sources": [
       {
         "url": "https://godpackgames.ca/products/one-piece-op-17-blister-pack",
@@ -4570,6 +4584,11 @@
       {
         "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
         "checked_at": "2026-12-24T19:41:25Z",
+        "kind": "retailer_page"
+      },
+      {
+        "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-pack",
+        "checked_at": "2026-12-24T19:59:10Z",
         "kind": "retailer_page"
       }
     ]
@@ -4587,7 +4606,7 @@
     "official_url": null,
     "contents": [],
     "units": [],
-    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of this set. The one English case found, of OP-17, held 144.",
     "sources": [
       {
         "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
@@ -4619,7 +4638,7 @@
       }
     ],
     "units": [],
-    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of this set. The one English case found, of OP-17, held 144.",
     "sources": [
       {
         "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
@@ -4651,7 +4670,7 @@
       }
     ],
     "units": [],
-    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of this set. The one English case found, of OP-17, held 144.",
     "sources": [
       {
         "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
@@ -4688,7 +4707,7 @@
       }
     ],
     "units": [],
-    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of this set. The one English case found, of OP-17, held 144.",
     "sources": [
       {
         "url": "https://toywiz.com/one-piece-trading-card-game-emperors-in-the-new-world-sleeved-booster-pack-op-09-english-12-cards/",
@@ -4725,11 +4744,43 @@
       }
     ],
     "units": [],
-    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of them, so how many a case holds is not known.",
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of this set. The one English case found, of OP-17, held 144.",
     "sources": [
       {
         "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
         "checked_at": "2026-12-24T19:43:10Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "eb-03-blister-en",
+    "code": "EB-03",
+    "language": "en",
+    "kind": "blister",
+    "name": "Sleeved Extra Booster One Piece Heroines Edition",
+    "name_ja": null,
+    "release_date": "2026-02-20",
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [
+      {
+        "text": "One booster pack of 12 cards, sealed in a hanging card package",
+        "status": "unverified",
+        "source": {
+          "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+          "checked_at": "2026-12-24T19:59:10Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "units": [],
+    "note": "The English edition calls it a sleeved booster. No shop was found selling a sealed case of this set. The one English case found, of OP-17, held 144.",
+    "sources": [
+      {
+        "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+        "checked_at": "2026-12-24T19:59:10Z",
         "kind": "retailer_page"
       }
     ]

@@ -26914,5 +26914,161 @@
     "terms": [],
     "discovered_at": "2026-12-24T19:41:25Z",
     "verified_at": "2026-12-24T19:41:25Z"
+  },
+  {
+    "id": "steel-city-collectibles",
+    "name": "Steel City Collectibles",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.steelcitycollectibles.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "412-465-5539",
+        "source": {
+          "url": "https://www.steelcitycollectibles.com/about-scc",
+          "checked_at": "2026-12-24T17:56:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.steelcitycollectibles.com/about-scc",
+        "checked_at": "2026-12-24T17:56:00Z",
+        "kind": "retailer_page",
+        "text": "Sells trading cards since 2002, and names itself an authorised internet retailer of Upper Deck, Panini and Wizards of the Coast. Bandai is not on that list.",
+        "text_he": "מוכרת קלפים מאז 2002, ומציגה את עצמה כמשווקת אונליין מורשית של Upper Deck, Panini ו-Wizards of the Coast. Bandai לא ברשימה הזאת.",
+        "quote": null
+      },
+      {
+        "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-144-pack-case",
+        "checked_at": "2026-10-23T17:26:00Z",
+        "kind": "retailer_page",
+        "text": "Has a page for a sealed case of 144 sleeved One Piece OP-17 boosters. It was out of stock and showed no price.",
+        "text_he": "יש לה עמוד לקייס אטום של 144 בוסטרים מוסלבים של One Piece OP-17. הוא אזל ולא הוצג לו מחיר.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "White Oak",
+    "premises": [
+      {
+        "url": "https://www.steelcitycollectibles.com/retail-locations",
+        "checked_at": "2026-12-24T13:12:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop at 1931 Lincoln Way, White Oak, Pennsylvania.",
+        "text_he": "יש לה חנות ב-1931 Lincoln Way, White Oak, פנסילבניה.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "White Oak"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.steelcitycollectibles.com/c/gaming-cards?game=one_piece"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.steelcitycollectibles.com/shipping-information"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.steelcitycollectibles.com/returns-and-exchanges"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.steelcitycollectibles.com/international-buyers",
+          "checked_at": "2026-12-24T19:58:40Z",
+          "kind": "retailer_page",
+          "text": "Ships to most countries. A few are barred, and the page names neither them nor Israel.",
+          "text_he": "שולחת לרוב המדינות. כמה מדינות חסומות, והעמוד לא מציין אילו ולא מזכיר את ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "USPS",
+        "UPS"
+      ],
+      "cost": {
+        "url": "https://www.steelcitycollectibles.com/international-buyers",
+        "checked_at": "2026-12-24T19:58:40Z",
+        "kind": "retailer_page",
+        "text": "Depends on the country and the carrier.",
+        "text_he": "תלוי במדינה ובחברת המשלוחים.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://www.steelcitycollectibles.com/shipping-information",
+        "checked_at": "2026-12-24T16:31:00Z",
+        "kind": "retailer_page",
+        "text": "Most orders leave in 1 to 2 business days.",
+        "text_he": "רוב ההזמנות יוצאות תוך יום עד שני ימי עסקים.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://www.steelcitycollectibles.com/international-buyers",
+        "checked_at": "2026-12-24T19:58:40Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays duties and taxes. For a large order from abroad it may ask for another way to pay, and suggests writing first.",
+        "text_he": "הקונה משלם מכס ומיסים. בהזמנה גדולה מחו\"ל היא עשויה לבקש אמצעי תשלום אחר, ומציעה לכתוב לה קודם.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.steelcitycollectibles.com/shipping-information",
+            "checked_at": "2026-12-24T16:31:00Z",
+            "kind": "retailer_page",
+            "text": "Ships inside the US by USPS or UPS.",
+            "text_he": "שולחת בתוך ארה\"ב ב-USPS או ב-UPS.",
+            "quote": null
+          }
+        ],
+        "cost": {
+          "url": "https://www.steelcitycollectibles.com/shipping-information",
+          "checked_at": "2026-12-24T16:31:00Z",
+          "kind": "retailer_page",
+          "text": "Free over USD 199 in the contiguous US.",
+          "text_he": "חינם מעל 199 דולר בארה\"ב היבשתית.",
+          "quote": null
+        }
+      }
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.steelcitycollectibles.com/terms-conditions",
+        "checked_at": "2026-12-19T09:51:00Z",
+        "kind": "retailer_page",
+        "text": "It may limit how many one person or address can order, and may cancel an order after payment.",
+        "text_he": "היא רשאית להגביל כמה אדם או כתובת יכולים להזמין, ולבטל הזמנה גם אחרי תשלום.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-24T19:58:40Z",
+    "verified_at": "2026-12-24T19:58:40Z"
   }
 ]

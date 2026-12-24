@@ -638,17 +638,6 @@
     "found_at": "2026-12-23T22:26:00Z"
   },
   {
-    "id": "steel-city-collectibles",
-    "name": "Steel City Collectibles",
-    "country": "US",
-    "website": "https://www.steelcitycollectibles.com/",
-    "reason": "Ships abroad except to a few barred countries that it does not name, so Israel is unconfirmed. It takes PayPal, cards and wire transfer. Its home page shows no Bandai products.",
-    "reason_he": "שולחת לחו\"ל, חוץ מכמה מדינות חסומות שהיא לא מפרטת, ולכן ישראל לא מאושרת. מקבלת PayPal, כרטיסי אשראי והעברה בנקאית. בדף הבית לא מופיעים מוצרי Bandai.",
-    "next_step": "Find a Bandai product page on its site before adding it.",
-    "next_step_he": "למצוא באתר דף מוצר של Bandai לפני שמוסיפים אותה.",
-    "found_at": "2026-12-23T19:00:09Z"
-  },
-  {
     "id": "talonsong-gaming",
     "name": "TalonSong Gaming",
     "country": "US",
