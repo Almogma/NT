@@ -17,8 +17,8 @@
     "website": "https://bangkoktcg.com/",
     "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
     "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "next_step": "Its site did not answer on 24 December 2026. Try again, then read shipping, payments and Bandai products.",
+    "next_step_he": "האתר לא ענה ב-24 בדצמבר 2026. לנסות שוב, ואז לקרוא על משלוחים, תשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:19:00Z"
   },
   {
@@ -138,8 +138,8 @@
     "website": "https://dxcollection.com.sg/",
     "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
     "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "next_step": "The home page shows One Piece, Dragon Ball and Gundam cards. Still missing: company details, shipping countries and payment methods.",
+    "next_step_he": "דף הבית מציג קלפי One Piece, ‏Dragon Ball ו-Gundam. עדיין חסרים פרטי החברה, מדינות המשלוח ואמצעי התשלום.",
     "found_at": "2026-12-23T19:19:00Z"
   },
   {
@@ -182,8 +182,8 @@
     "website": "https://gameone.ph/",
     "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
     "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "next_step": "Its site did not answer on 24 December 2026. Try again, then read shipping, payments and Bandai products.",
+    "next_step_he": "האתר לא ענה ב-24 בדצמבר 2026. לנסות שוב, ואז לקרוא על משלוחים, תשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:19:00Z"
   },
   {
@@ -314,8 +314,8 @@
     "website": "https://i-gamez.com/",
     "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
     "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "next_step": "Its country list could not be read on 24 December 2026. Read its shipping policy, payment methods and Bandai products.",
+    "next_step_he": "רשימת המדינות שלה לא נקראה ב-24 בדצמבר 2026. לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:19:00Z"
   },
   {
@@ -539,17 +539,6 @@
     "found_at": "2026-12-23T19:10:00Z"
   },
   {
-    "id": "rgfk",
-    "name": "RGFK",
-    "country": "PL",
-    "website": "https://rgfk.pl/",
-    "reason": "A comparison page shows an NT-01 English display at PLN 840 as a pre-order. The shop page could not be read.",
-    "reason_he": "אתר השוואה מציג קופסת NT-01 באנגלית ב-840 זלוטי בהזמנה מוקדמת. דף החנות לא נקרא.",
-    "next_step": "Open the shop in a browser and check the listing, stock and shipping countries.",
-    "next_step_he": "לפתוח את החנות בדפדפן ולבדוק את המוצר, המלאי ומדינות המשלוח.",
-    "found_at": "2026-12-23T20:59:00Z"
-  },
-  {
     "id": "sasom-th",
     "name": "SASOM",
     "country": "TH",
@@ -724,5 +713,27 @@
     "next_step": "Read its shipping page and its Bandai products.",
     "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
     "found_at": "2026-12-23T23:25:00Z"
+  },
+  {
+    "id": "tradingtcg-pt",
+    "name": "TradingTCG",
+    "country": "PT",
+    "website": "https://tradingtcg.com/",
+    "reason": "Its NT-01 page is sold out and shows no price. It names a physical store in Paços de Ferreira and shipping across Europe.",
+    "reason_he": "דף NT-01 שלה מסומן כאזל ובלי מחיר. מצוינים חנות פיזית ב-Paços de Ferreira ומשלוח ברחבי אירופה.",
+    "next_step": "Read its country list, company details and independent reviews.",
+    "next_step_he": "לקרוא את רשימת המדינות, פרטי החברה וביקורות עצמאיות.",
+    "found_at": "2026-12-24T04:30:02Z"
+  },
+  {
+    "id": "dungeon-marvels",
+    "name": "Dungeon Marvels",
+    "country": null,
+    "website": "https://dungeonmarvels.com/",
+    "reason": "A comparison page links to its NT-01 box. The shop page could not be read.",
+    "reason_he": "אתר השוואה מקשר לקופסת NT-01 שלה. דף החנות לא נקרא.",
+    "next_step": "Try again, then check stock, shipping and company details.",
+    "next_step_he": "לנסות שוב, ואז לבדוק מלאי, משלוחים ופרטי חברה.",
+    "found_at": "2026-12-24T04:30:02Z"
   }
 ]

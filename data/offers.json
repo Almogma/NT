@@ -24,11 +24,11 @@
       "currency": "EUR"
     },
     "state": "preorder",
-    "quantity": 71,
+    "quantity": 70,
     "max_per_customer": null,
     "note": "The page gives a release date of 2 July 2027.",
     "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
-    "checked_at": "2026-12-23T01:20:00Z",
+    "checked_at": "2026-12-24T04:30:02Z",
     "status": "unverified"
   },
   {
@@ -294,7 +294,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://arcanecafe.com/product/naruto-card-game-enter-naruto-uzumaki-nt01-nt-01-booster-box-english-24-packs/",
-    "checked_at": "2026-12-23T03:03:00Z",
+    "checked_at": "2026-12-24T04:30:02Z",
     "status": "unverified"
   },
   {
@@ -370,12 +370,12 @@
     "product": "pcc-00-ja",
     "unit": "premium",
     "price": null,
-    "state": "announced",
+    "state": "interest_list",
     "quantity": null,
     "max_per_customer": null,
-    "note": null,
-    "url": "https://jctstore.jp/en",
-    "checked_at": "2026-12-23T03:07:00Z",
+    "note": "A free waiting list, not a sale. No price or quantity has been announced.",
+    "url": "https://jctstore.jp/en/box/naruto-card-game-premium-card-collection-vol-00-chakra-set",
+    "checked_at": "2026-12-24T04:30:02Z",
     "status": "unverified"
   },
   {
@@ -420,7 +420,7 @@
     "max_per_customer": null,
     "note": "Page shows both \"sold out\" and \"7 in stock\"; allocation not confirmed by the supplier.",
     "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
-    "checked_at": "2026-12-22T21:55:00Z",
+    "checked_at": "2026-12-24T04:30:02Z",
     "status": "unverified"
   },
   {
@@ -542,7 +542,7 @@
     "max_per_customer": 2,
     "note": "Preorder page also shows out of stock.",
     "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-box-eng-24-buste",
-    "checked_at": "2026-12-23T19:19:00Z",
+    "checked_at": "2026-12-24T04:30:02Z",
     "status": "unverified"
   },
   {
@@ -906,9 +906,9 @@
     "state": "unknown",
     "quantity": null,
     "max_per_customer": null,
-    "note": "Estimated price. It may change at release.",
+    "note": "Labelled as a pre-order, in full or with a deposit, but the page does not show that it can be ordered now. The price is an estimate and may change at release.",
     "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
-    "checked_at": "2026-12-23T02:54:00Z",
+    "checked_at": "2026-12-24T04:30:02Z",
     "status": "unverified"
   },
   {
@@ -1098,6 +1098,96 @@
     "note": null,
     "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
     "checked_at": "2026-12-23T22:26:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "jct",
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "price": null,
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "A free waiting list, not a sale. No price or quantity has been announced.",
+    "url": "https://jctstore.jp/en/box/naruto-card-game-booster-nt-01-box",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "jct",
+    "product": "st-01-ja",
+    "unit": "starter_deck",
+    "price": null,
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "A free waiting list, not a sale. No price or quantity has been announced.",
+    "url": "https://jctstore.jp/en/box/naruto-card-game-starter-deck-st-01",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "rgfk",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 840,
+      "currency": "PLN"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Available on order as a pre-order, shipping in June 2027.",
+    "url": "https://rgfk.pl/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24/68951.html",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "rgfk",
+    "product": "st-01-en",
+    "unit": "starter_display",
+    "price": {
+      "amount": 570,
+      "currency": "PLN"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Available on order as a pre-order, shipping in June 2027.",
+    "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "rgfk",
+    "product": "dp-01-en",
+    "unit": "display",
+    "price": {
+      "amount": 552,
+      "currency": "PLN"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+    "checked_at": "2026-12-24T04:30:02Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "a-jogar",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 134.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "checked_at": "2026-12-23T06:55:00Z",
     "status": "unverified"
   }
 ]
