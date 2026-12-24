@@ -96,9 +96,9 @@ export interface NextSet {
   editions: Product[];
   date: string | null;
 }
-/** Sets that are still to come, nearest first. Those without a date come last, and accessories are no sets. */
+/** Sets that are still to come, nearest first. Those without a date come last. Accessories and blisters are no sets. */
 export function nextSets(today: string, all: Product[] = products): NextSet[] {
-  const ahead = all.filter((p) => p.kind !== "accessory" && (p.release_date === null || p.release_date >= today));
+  const ahead = all.filter((p) => p.kind !== "accessory" && p.kind !== "blister" && (p.release_date === null || p.release_date >= today));
   return [...Map.groupBy(ahead, setOf)].map(([id, editions]) => ({
     id, editions: editions.toSorted((a, b) => a.language.localeCompare(b.language)), date: editions.map((p) => p.release_date).filter((d) => d !== null).toSorted()[0] ?? null,
   })).toSorted((a, b) => (a.date ?? "9").localeCompare(b.date ?? "9") || Number(b.id.length < a.id.length) - Number(a.id.length < b.id.length));
