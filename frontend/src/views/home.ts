@@ -19,13 +19,11 @@ import { research } from "../research";
 import { trustRing } from "../signs";
 import { stockOf } from "../stock";
 import { channelById } from "../posts";
-import { empty, link, outside, section } from "../view";
-import { stockPill } from "./storecard";
+import { empty, link, outside, section, segments } from "../view";
+import { reachPill, stockPill } from "./storecard";
 
 const n = formatNumber;
 const oneDecimal = (x: number): string => n(Math.abs(Math.round(x * 10) / 10));
-const segments = (label: string, items: { text: string; hash: string; on: boolean }[]): Html =>
-  html`<p class="segments" role="group" aria-label="${label}">${items.map((i) => html`<a href="${i.hash}" ${i.on && "aria-current=true"}>${i.text}</a>`)}</p>`;
 
 /* The market today. */
 
@@ -81,7 +79,7 @@ export function marketToday(params: URLSearchParams): Html {
     <div class="stats">
       ${SEALED.map((unit) => trendTile(unit, file?.units[unit]?.trends[window], window))}
       <a class="stat" href="#/hunter"><span>${t("market.stat.open")}</span><strong>${n(open)}</strong><small>${file ? t("market.stat.opened", { n: n(back) }) : t("market.stat.now")}</small></a>
-      <a class="stat" href="#/hunter?state=sold_out"><span>${t("market.stat.out")}</span><strong>${n(out)}</strong><small>${file ? t("market.stat.closed", { n: n(turns.length - back) }) : t("market.stat.now")}</small></a>
+      <a class="stat" href="#/hunter?state=out"><span>${t("market.stat.out")}</span><strong>${n(out)}</strong><small>${file ? t("market.stat.closed", { n: n(turns.length - back) }) : t("market.stat.now")}</small></a>
     </div>
     ${moves.length > 0 && html`<h3>${t("market.moves")}</h3><ul class="market-moves">${moves.slice(0, 5)}</ul>`}
     ${all.length ? quoteTable(all) : empty(t("market.empty"), undefined, "chart")}
@@ -89,9 +87,6 @@ export function marketToday(params: URLSearchParams): Html {
 }
 
 /* Boxes and cases against the reference price. */
-
-const REACH = { israel: ["yes", "plane"], shipmycards: ["yes", "box"], no: ["no", "cross"], unknown: ["none", "question"] } as const;
-export const reachPill = (reach: Deal["reach"]): Html => html`<span class="pill pill-${REACH[reach][0]}">${icon(REACH[reach][1])}${t(`home.reach.${reach}`)}</span>`;
 
 function dealCard(d: Deal): Html {
   const { offer: o, product, supplier, converted } = d.lead;

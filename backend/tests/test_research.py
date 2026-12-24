@@ -40,6 +40,7 @@ def test_the_daily_list_gives_every_keyword_and_backlog_entry_a_turn(data):
     one_day = "\n".join(days[:4])
     assert all(f"- {place['id']}: " in one_day for place in places)
     assert "ebay: eBay" in one_day
+    assert all("- game-nerdz: " in day for day in days)  # its deals sell out fast
     assert all("do not open its pages" in line for line in one_day.splitlines() if "ebay:" in line)
     # A run that starts late has the same turn, and the next one another.
     assert due(data, settings, None, [], NOW + timedelta(hours=1)) == days[0] != days[1]

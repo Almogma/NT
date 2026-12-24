@@ -1469,3 +1469,44 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
   .market-moves .row-price { grid-column: 2; }
 }
 @media (max-width: 860px) { .price-table.market-table td:last-child { grid-column: auto; } }
+
+/* Orders: one line for each offer, and every filter behind one button. */
+.order-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.order-bar .segments a { padding: 9px 16px; }
+.order-bar .filters-fold { display: inline-flex; width: auto; margin: 0; margin-inline-start: auto; }
+.order-bar .filters { flex: 1 0 100%; margin: 0; }
+.order-bar .filters:not(.open) { display: none; }
+.order-bar .filters .switch { margin-inline-start: auto; }
+.order-group { display: flex; align-items: center; gap: 8px; margin: 22px 0 10px; font-size: 1.05rem; }
+.leads-list > .order-group:first-child { margin-top: 0; }
+.orders { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 10px; align-items: start; }
+.order > details > summary { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 12px 14px; cursor: pointer; list-style: none; }
+.order > details > summary::-webkit-details-marker { display: none; }
+.order summary .tags { grid-column: 1 / -1; }
+.order summary .tags { position: relative; padding-inline-end: 26px; }
+.order summary .tags > .icon { position: absolute; inset-block-end: 4px; inset-inline-end: 0; width: 18px; color: var(--ink-3); }
+.order > [open] > summary .tags > .icon { rotate: 180deg; }
+.order-what small, .order-price small { display: block; color: var(--ink-2); font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; }
+.order-price { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.order-price strong { font: 740 1.15rem/1.25 var(--display); }
+.order-more { display: grid; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid var(--line); }
+.orders-rest { margin-top: 10px; }
+.orders-rest > summary { width: fit-content; padding: 10px 0; font-weight: 650; cursor: pointer; }
+.orders-social { margin-top: 26px; }
+@media (max-width: 760px) { .order-bar .filters { display: grid; } .order-bar .filters:not(.open) { display: none; } .order-bar .filters .switch { margin: 0; } }
+
+/* Stores: the questions asked most in one strip, and the whole panel behind one button. */
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.quick a { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
+.quick a > .icon { width: 18px; color: var(--ink-3); }
+.quick b { margin-inline-start: auto; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.quick [aria-current] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.quick [aria-current] :is(b, .icon) { color: inherit; }
+.explorer:not(:has(.facets.open)) { grid-template-columns: minmax(0, 1fr); }
+.facets:not(.open) { display: none; }
+.facets-head button { display: inline-flex; }
+.facets-first { display: grid; gap: 10px; padding: 14px 0; }
+.explorer .find-bar .filters-fold { display: inline-flex; width: auto; margin: 0; min-height: 48px; }
+.result-bar [aria-current].button, .order-bar [aria-current].button { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.numbers { margin-block: 26px 14px; }
+@media (max-width: 680px) { .quick { display: grid; grid-template-columns: 1fr 1fr; } .quick a { padding: 6px 12px; font-size: 0.95rem; line-height: 1.25; } .explorer .find-bar { flex-wrap: nowrap; } .explorer .find-bar .grow { flex: 1 1 0; } }

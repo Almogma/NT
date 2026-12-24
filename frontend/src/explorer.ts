@@ -240,20 +240,20 @@ export function fit(f: Facts, choice: Choice): number {
   return WEIGHTS.shipping * reach + WEIGHTS.trust * ((f.trust.score ?? 0) / 100) + WEIGHTS.products * goods + WEIGHTS.price * price;
 }
 
-export const SORTS = ["", "groups", "trust", "reviews", "rating", "israel", "usa", "premium", "landed", "price", "checked", "newest", "preorders", "status", "country", "name"] as const;
+export const SORTS = ["", "best", "trust", "reviews", "rating", "israel", "usa", "premium", "landed", "price", "checked", "newest", "preorders", "status", "country", "name"] as const;
 const STATUS_ORDER = ["verified_supplier", "trusted_candidate", "needs_verification", "high_risk", "blacklisted"];
 /** Not known stands between yes and no: it may still turn out to be a yes. */
 const ANSWER_ORDER = ["1", "unknown", "no"];
 const LAST = Number.POSITIVE_INFINITY;
 export function sorted(all: Facts[], sort: string, choice: Choice): Facts[] {
   const byName = (a: Facts, b: Facts) => a.s.name.localeCompare(b.s.name);
-  const byScore = (a: Facts, b: Facts) => (b.trust.score ?? -1) - (a.trust.score ?? -1) || b.trust.coverage - a.trust.coverage || byName(a, b);
+  const byScore = (a: Facts, b: Facts) => (b.trust.score ?? -1) - (a.trust.score ?? -1) || STOCKS.indexOf(a.stock) - STOCKS.indexOf(b.stock) || b.trust.coverage - a.trust.coverage || byName(a, b);
   const rise = (of: (f: Facts) => number | null) => (a: Facts, b: Facts) => {
     const [x, y] = [of(a) ?? LAST, of(b) ?? LAST];
     return x === y ? byScore(a, b) : x - y;
   };
   const order: Record<string, (a: Facts, b: Facts) => number> = {
-    groups: byScore, trust: byScore, name: byName,
+    "": byScore, groups: byScore, trust: byScore, name: byName,
     reviews: rise((f) => (f.reviews ? -f.reviews.count : null)), rating: rise((f) => (f.reviews ? -f.reviews.rating : null)),
     israel: rise((f) => ANSWER_ORDER.indexOf(reaches(f, "israel"))), usa: rise((f) => ANSWER_ORDER.indexOf(reaches(f, "usa"))),
     premium: rise((f) => f.premium), landed: rise((f) => f.landed), price: rise((f) => f.leads.find((l) => l.perBox !== null && stockOf(l.offer) !== "out")?.perBox ?? null),

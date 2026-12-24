@@ -1,10 +1,11 @@
-import { cloud, expect, openFilters, remember, test } from "./site";
+import { cloud, expect, openFilters, openRows, remember, test } from "./site";
 
 const phone = (width: number) => width < 1100;
 const total = async (page: import("@playwright/test").Page) => Number((await page.locator(".result-bar output").innerText()).match(/\d+/)![0]);
 
 test("a card answers where to, how reliable, and opens the evidence of each destination", async ({ page }) => {
   await page.goto("./#/suppliers?to=israel");
+  await openRows(page);
   const card = page.locator("#main .supplier").first();
   await expect(card.locator(".rely .ring")).toBeVisible();
   await expect(card.locator(".dest-place")).toHaveText(["Israel", "USA", "ShipMyCards"]);
@@ -18,6 +19,7 @@ test("a card answers where to, how reliable, and opens the evidence of each dest
 test("a yes for ShipMyCards that follows from the USA says so, and a refusal stays a no", async ({ page }) => {
   await page.goto("./#/suppliers?id=nosolomerch");
   await page.goto("./#/suppliers?to=shipmycards");
+  await openRows(page);
   const derived = page.locator(".dest", { hasText: "Yes, ships to the USA" }).first();
   await derived.click();
   await expect(page.locator("#sheet")).toContainText("The store did not name the warehouse itself.");
@@ -27,15 +29,15 @@ test("a yes for ShipMyCards that follows from the USA says so, and a refusal sta
 
 test("pressing a destination filters at once, with the number it promised, and is remembered", async ({ page }) => {
   await page.goto("./#/suppliers");
-  const israel = page.locator('[data-destination="israel"]');
+  const israel = page.locator('.quick [data-destination="israel"]');
   const n = Number(await israel.locator("b").innerText());
   await israel.click();
-  await expect(page.locator('[data-destination="israel"]')).toHaveAttribute("aria-current", "true");
+  await expect(page.locator('.quick [data-destination="israel"]')).toHaveAttribute("aria-current", "true");
   expect(await total(page)).toBe(n);
   await page.goto("./#/products");
   await page.goto("./#/suppliers");
   await expect(page).toHaveURL(/to=israel/);
-  await page.locator('[data-destination="all"]').click();
+  await page.locator('.quick [data-destination="all"]').first().click();
   await expect.poll(() => total(page)).toBeGreaterThan(n);
 });
 
@@ -61,6 +63,7 @@ test("the home screen and the stores page count the stores that ship to Israel a
 test("several filters work together, show their counts, stay open, and come off one by one", async ({ page }) => {
   await page.goto("./#/suppliers");
   await openFilters(page);
+  await page.locator('.facet-group[data-group="origin"] > summary').click();
   const box = page.locator('.facets input[name=country][value=JP]');
   const n = Number(await box.locator("..").locator("small").innerText());
   await box.check();
@@ -70,7 +73,7 @@ test("several filters work together, show their counts, stay open, and come off 
   await page.locator('.facets input[name=country][value=US]').check();
   await expect(page.locator(".chosen-one")).toHaveCount(2);
   await expect.poll(() => total(page)).toBeGreaterThan(n);
-  if (phone(page.viewportSize()!.width)) await page.locator(".facets-foot .primary").click();
+  await page.locator('[data-panel="close"]:visible').first().click();
   await expect(page.locator(".facets.open")).toHaveCount(0);
   await page.locator(".chosen-one").first().click();
   await expect(page.locator(".chosen-one")).toHaveCount(1);
@@ -102,9 +105,11 @@ test("the map can show where parcels leave from, and says how many are not known
 
 test("stores are chosen into a tray and compared, with only the differences on request", async ({ page }) => {
   await page.goto("./#/suppliers");
+  await openRows(page);
   const buttons = page.locator("#main .supplier [data-compare]");
   await buttons.nth(0).click();
   await expect(page.locator(".tray li")).toHaveCount(1);
+  await openRows(page);
   await buttons.nth(1).click();
   await page.locator(".tray .primary").click();
   await expect(page.locator(".versus thead th")).toHaveCount(2);
@@ -118,6 +123,7 @@ test("stores are chosen into a tray and compared, with only the differences on r
 
 test("a collection is made from a card, filters the list, and stays after a reload", async ({ page }) => {
   await page.goto("./#/suppliers");
+  await openRows(page);
   await page.locator("[data-collect]").first().click();
   await page.locator("#sheet [name=name]").fill("Japan trip");
   await page.locator("#sheet").getByRole("button", { name: "Create" }).click();
@@ -127,6 +133,7 @@ test("a collection is made from a card, filters the list, and stays after a relo
   await page.goto(`./#/suppliers?collection=${id}`);
   await page.reload();
   await expect(page.locator("#main .supplier")).toHaveCount(1);
+  await openRows(page);
   await page.locator("[data-collect]").first().click();
   await page.locator("#sheet [data-drop]").click();
   await page.locator("#sheet [data-drop]").click();
@@ -137,6 +144,7 @@ test("a collection is made from a card, filters the list, and stays after a relo
 test("every part of a store's page opens at its own address", async ({ page }) => {
   await cloud(page);
   await page.goto("./#/suppliers?id=nosolomerch");
+  await page.locator("#main .tabs a").first().waitFor();
   const parts = await page.locator("#main .tabs a").evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
   expect(parts).toHaveLength(10);
   for (const hash of parts) {
@@ -171,13 +179,14 @@ test("the panel, the table and the comparison read right to left in Hebrew", asy
 });
 
 test("a store that is sold out says so before its price, and stands apart from those that can be ordered from", async ({ page }) => {
-  await page.goto("./#/suppliers?set=nt-01");
+  await page.goto("./#/suppliers?set=nt-01&sort=best");
   await expect(page.locator(".group-title").first()).toContainText("Can be ordered now");
   await expect(page.locator(".group-title", { hasText: "Sold out" })).toBeVisible();
-  await page.locator('[data-stock="out"]').click();
+  await page.goto("./#/suppliers?set=nt-01&sort=best&stock=out");
   await expect(page.locator(".group-title")).toHaveCount(1);
   const cards = page.locator("#main .supplier");
-  const shop = cards.filter({ has: page.locator('h2 a[href="#/suppliers?id=punkouter-games"]') });
+  const shop = cards.filter({ has: page.locator('a[href="#/suppliers?id=punkouter-games"]') });
+  await openRows(page);
   await expect(shop.locator(".stock-head")).toHaveText("Sold out");
   await expect(shop.locator(".stock")).toContainText("Price on the sold out page:");
   // Nothing on the card may look like a price to pay.
@@ -185,23 +194,26 @@ test("a store that is sold out says so before its price, and stands apart from t
   await expect(page.locator("#main .supplier .low")).toHaveCount(0);
   await page.locator('[data-stock="open"]').click();
   await expect(cards.first().locator(".stock-head")).toHaveText("Can be ordered now");
-  await expect(cards.filter({ has: page.locator('h2 a[href="#/suppliers?id=punkouter-games"]') })).toHaveCount(0);
+  await expect(cards.filter({ has: page.locator('a[href="#/suppliers?id=punkouter-games"]') })).toHaveCount(0);
 });
 
 test("the set is chosen from a list or by its code, and only credible stores can be kept", async ({ page }) => {
   await page.goto("./#/suppliers");
+  await openFilters(page);
   await page.locator("select[name=set]").selectOption("st-01");
   await expect(page).toHaveURL(/set=st-01/);
-  await expect(page.locator("#main .supplier .stock").first()).toContainText("ST-01");
+  await expect(page.locator("#main .supplier .stock", { hasText: "ST-01" })).not.toHaveCount(0);
+  await page.locator('[data-panel="close"]:visible').first().click();
   await expect(page.locator("#main .supplier .stock a", { hasText: "NT-01" })).toHaveCount(0);
   await page.goto("./#/suppliers?q=NT-01");
   await expect(page.locator("select[name=set]")).toHaveValue("nt-01");
-  await page.locator("[data-credible]").click();
+  await openFilters(page);
+  await page.locator("#explorer [name=trust]").selectOption("credible");
   await expect(page).toHaveURL(/trust=credible/);
-  await expect(page.locator("#main .supplier .stock").first()).toBeVisible();
+  await expect(page.locator("#main .supplier .stock").first()).toBeAttached();
   await expect(page.locator("#main .supplier .cred-unrated")).toHaveCount(0);
   // With nothing to order in the list, the page says so instead of only showing the rest.
-  const open = await page.locator('[data-stock="open"]').count();
+  const open = await page.locator("#main .supplier .stock-open").count();
   await expect(page.locator(".no-open")).toHaveCount(open ? 0 : 1);
 });
 

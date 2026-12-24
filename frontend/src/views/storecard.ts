@@ -2,6 +2,7 @@
 import { accountOf } from "../accounts";
 import { credibilityBand, moveBadge, offerTitle, place } from "../cards";
 import { monogram } from "../art";
+import { openRisks, recordOf } from "../credibility";
 import type { Language, Supplier } from "../data";
 import { EDITIONS } from "../data";
 import { formatStamp } from "../dates";
@@ -11,6 +12,7 @@ import { html, type Html } from "../html";
 import { formatNumber, list, own, t, term, tn } from "../i18n";
 import { icon, type Icon } from "../icons";
 import { flag, kindName, language, stateName, supplierStatus, yesNo } from "../labels";
+import { reachOf, type Deal } from "../market";
 import { formatAbout, formatPrice } from "../money";
 import { offerPremium, premiumBadge } from "../premiums";
 import { research } from "../research";
@@ -34,6 +36,10 @@ export const reliability = (f: Facts): Html => html`<a class="rely" href="#/supp
 const STOCK_ICON: Record<Stock, Icon> = { open: "check", lapsed: "clock", soon: "clock", out: "cross", unknown: "question", none: "cross" };
 export const STOCK_TONE: Record<Stock, string> = { open: "yes", lapsed: "ask", soon: "ask", out: "no", unknown: "none", none: "none" };
 export const stockPill = (stock: Stock): Html => html`<span class="pill pill-${STOCK_TONE[stock]}">${icon(STOCK_ICON[stock])}${t(`stock.${stock}`)}</span>`;
+
+/** Whether what the store sells can get to the owner. */
+const REACH = { israel: ["yes", "plane"], shipmycards: ["yes", "box"], no: ["no", "cross"], unknown: ["none", "question"] } as const;
+export const reachPill = (reach: Deal["reach"]): Html => html`<span class="pill pill-${REACH[reach][0]}">${icon(REACH[reach][1])}${t(`home.reach.${reach}`)}</span>`;
 
 const LINES = 3;
 /** What can be ordered, before any price: each listing with its state, and when that was read. */
@@ -66,13 +72,11 @@ export const lowPrice = (f: Facts): Html | false | null => f.low && stockOf(f.lo
   <b>${formatPrice(f.low.offer.price!)}</b><span class="tags">${premiumBadge(offerPremium(f.low.offer))}${moveBadge(f.low.offer)}</span>
   ${f.landed !== null && html`<small class="muted">${t("fact.landed")}: ${formatAbout(f.landed, "ILS")}</small>`}</div>`;
 
-export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null, choice: Choice = "all", f: Facts = factsOf(s)): Html {
+/** Everything a card says below the name of the store. */
+function storeBody(s: Supplier, extra: Html | null | undefined, note: Html | null | undefined, choice: Choice, f: Facts): Html {
   const access = accountOf(s.id);
   const pays = s.payments.map((p) => term("pay", p.method));
-  return html`<li class="supplier card status-edge-${s.status}"><div class="card-body">
-    <div class="store-top">${monogram(s.name)}<div><h2><a href="#/suppliers?id=${s.id}">${s.name}</a></h2>
-      <p class="muted">${flag(s.country)} ${place(s)}, ${kindName(s.kind)}</p></div>${followButton("supplier", s.id, s.name, true)}</div>
-    ${stockBox(f)}
+  return html`${stockBox(f)}
     ${reliability(f)}
     ${destinationRows(f)}
     ${routeBox(f, choice)}
@@ -101,8 +105,30 @@ export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null, 
         ${extra}
         <button type="button" class="small icon-only" data-collect="${s.id}" aria-label="${t("coll.add", { name: s.name })}" title="${t("coll.add", { name: s.name })}">${icon("plus")}</button>
         ${f.checked && html`<span class="card-checked">${t("date.checked", { when: formatStamp(f.checked) })}</span>`}
-      </div></div>
+      </div></div>`;
+}
+
+export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null, choice: Choice = "all", f: Facts = factsOf(s)): Html {
+  return html`<li class="supplier card status-edge-${s.status}"><div class="card-body">
+    <div class="store-top">${monogram(s.name)}<div><h2><a href="#/suppliers?id=${s.id}">${s.name}</a></h2>
+      <p class="muted">${flag(s.country)} ${place(s)}, ${kindName(s.kind)}</p></div>${followButton("supplier", s.id, s.name, true)}</div>
+    ${storeBody(s, extra, note, choice, f)}
   </div></li>`;
+}
+
+export const warningPill = (): Html => html`<span class="pill pill-ask">${icon("question")}${t("order.warning")}</span>`;
+
+/** One line for a store: its score, where it is, whether it has something to order and whether that arrives. A press opens the whole card. */
+export function storeRow(f: Facts, extra: Html, choice: Choice): Html {
+  const { s } = f;
+  const reach = reachOf(f);
+  return html`<li class="supplier order card"><details>
+    <summary>${trustRing(f.trust)}
+      <span class="order-what"><b class="lead-name">${s.name}</b><small>${flag(s.country)} ${place(s)}</small></span>
+      <span class="tags">${stockPill(f.stock)}${s.country === "IL" ? html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>` : reachPill(reach)}${openRisks(s, recordOf.get(s.id)).length > 0 && warningPill()}${icon("chevron")}</span>
+    </summary>
+    <div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>
+  </details></li>`;
 }
 
 /** Stores under a heading for each state of their stock, those that can be ordered from first. */

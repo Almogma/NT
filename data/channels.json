@@ -622,8 +622,8 @@
     "monitoring_source": "discord",
     "access": "join",
     "audience": {
-      "count": 113,
-      "as_of": "2026-12-23"
+      "count": 128,
+      "as_of": "2026-12-24"
     },
     "status": "confirmed",
     "note": {
@@ -731,8 +731,8 @@
     "monitoring_source": "discord",
     "access": "join",
     "audience": {
-      "count": 3685,
-      "as_of": "2026-12-23"
+      "count": 3686,
+      "as_of": "2026-12-24"
     },
     "status": "confirmed",
     "note": null,
@@ -767,16 +767,16 @@
     "monitoring_source": "discord",
     "access": "join",
     "audience": {
-      "count": 168,
-      "as_of": "2026-12-23"
+      "count": 169,
+      "as_of": "2026-12-24"
     },
     "status": "found",
     "note": null,
     "discovered_at": "2026-12-23T19:11:00Z",
     "evidence": [
       {
-        "text": "Public invite page shows the name and 168 members",
-        "text_he": "עמוד ההזמנה הציבורי מציג את השם ו-168 חברים",
+        "text": "Public invite page shows the name and 169 members",
+        "text_he": "עמוד ההזמנה הציבורי מציג את השם ו-169 חברים",
         "url": "https://discord.com/invite/FBZw6p9uMU",
         "checked_at": "2026-12-23T19:11:00Z"
       }
@@ -839,8 +839,8 @@
     "monitoring_source": "discord",
     "access": "join",
     "audience": {
-      "count": 997,
-      "as_of": "2026-12-23"
+      "count": 996,
+      "as_of": "2026-12-24"
     },
     "status": "confirmed",
     "note": null,
@@ -1879,7 +1879,7 @@
     "access": "public",
     "audience": {
       "count": 492,
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-24"
     },
     "status": "confirmed",
     "note": null,
@@ -2552,7 +2552,7 @@
     "access": "public",
     "audience": {
       "count": 50,
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-24"
     },
     "status": "confirmed",
     "note": null,
@@ -2864,8 +2864,8 @@
     "monitoring_source": "discord",
     "access": "join",
     "audience": {
-      "count": 960,
-      "as_of": "2026-12-23"
+      "count": 963,
+      "as_of": "2026-12-24"
     },
     "status": "confirmed",
     "note": null,
@@ -3547,7 +3547,7 @@
       "pl"
     ],
     "owner": "retailer",
-    "supplier": null,
+    "supplier": "rgfk",
     "topics": [
       "naruto",
       "tcg"
@@ -3594,7 +3594,7 @@
     "access": "join",
     "audience": {
       "count": 1437,
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-24"
     },
     "status": "confirmed",
     "note": null,
@@ -4078,7 +4078,7 @@
     "access": "join",
     "audience": {
       "count": 77,
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-24"
     },
     "status": "confirmed",
     "note": null,
@@ -4204,7 +4204,7 @@
       "en"
     ],
     "owner": "retailer",
-    "supplier": null,
+    "supplier": "thesix-tcgs-markham",
     "topics": [
       "naruto",
       "tcg"
@@ -4241,7 +4241,7 @@
       "en"
     ],
     "owner": "retailer",
-    "supplier": null,
+    "supplier": "thesix-tcgs-markham",
     "topics": [
       "naruto",
       "tcg"
@@ -4275,7 +4275,7 @@
       "en"
     ],
     "owner": "retailer",
-    "supplier": null,
+    "supplier": "thesix-tcgs-markham",
     "topics": [
       "naruto",
       "tcg"
@@ -4669,8 +4669,8 @@
     "monitoring_source": "telegram",
     "access": "public",
     "audience": {
-      "count": 2269,
-      "as_of": "2026-12-23"
+      "count": 2273,
+      "as_of": "2026-12-24"
     },
     "status": "found",
     "note": null,
@@ -4706,8 +4706,8 @@
     "monitoring_source": "telegram",
     "access": "public",
     "audience": {
-      "count": 15302,
-      "as_of": "2026-12-23"
+      "count": 15305,
+      "as_of": "2026-12-24"
     },
     "status": "found",
     "note": null,
@@ -4742,8 +4742,8 @@
     "monitoring_source": "telegram",
     "access": "join",
     "audience": {
-      "count": 324,
-      "as_of": "2026-12-23"
+      "count": 325,
+      "as_of": "2026-12-24"
     },
     "status": "found",
     "note": null,
@@ -4816,7 +4816,7 @@
     "access": "join",
     "audience": {
       "count": 291,
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-24"
     },
     "status": "backlog",
     "note": {
@@ -4856,7 +4856,7 @@
     "access": "public",
     "audience": {
       "count": 17631,
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-24"
     },
     "status": "found",
     "note": {
@@ -4896,8 +4896,8 @@
     "monitoring_source": "telegram",
     "access": "public",
     "audience": {
-      "count": 1375,
-      "as_of": "2026-12-23"
+      "count": 1376,
+      "as_of": "2026-12-24"
     },
     "status": "found",
     "note": {
@@ -4936,7 +4936,7 @@
     "access": "public",
     "audience": {
       "count": 852,
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-24"
     },
     "status": "found",
     "note": {
@@ -4976,8 +4976,8 @@
     "monitoring_source": "discord",
     "access": "join",
     "audience": {
-      "count": 5449,
-      "as_of": "2026-12-23"
+      "count": 5454,
+      "as_of": "2026-12-24"
     },
     "status": "found",
     "note": {
@@ -5017,8 +5017,8 @@
     "monitoring_source": "discord",
     "access": "join",
     "audience": {
-      "count": 2241,
-      "as_of": "2026-12-23"
+      "count": 2244,
+      "as_of": "2026-12-24"
     },
     "status": "found",
     "note": {
@@ -5056,8 +5056,8 @@
     "monitoring_source": "telegram",
     "access": "join",
     "audience": {
-      "count": 1410,
-      "as_of": "2026-12-23"
+      "count": 1411,
+      "as_of": "2026-12-24"
     },
     "status": "confirmed",
     "note": {
@@ -5198,7 +5198,10 @@
     "monitoring": "authorization",
     "monitoring_source": "telegram",
     "access": "unknown",
-    "audience": null,
+    "audience": {
+      "count": 3182,
+      "as_of": "2026-12-24"
+    },
     "status": "confirmed",
     "note": null,
     "discovered_at": "2026-12-23T20:59:00Z",

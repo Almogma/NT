@@ -61,7 +61,7 @@ test("stores in Israel are one press away, with prices in shekels", async ({ pag
   await expect(page).toHaveURL(/country=IL/);
   await expect(page.locator("[data-local]")).toHaveAttribute("aria-current", "true");
   await page.goto("one-piece/#/hunter?state=all&country=IL&unit=booster_box");
-  await expect(page.locator(".card-price strong").first()).toContainText("₪");
+  await expect(page.locator(".order-price strong").first()).toContainText("₪");
 });
 
 test("the look is shared between the games, and what you follow is not", async ({ page }) => {
@@ -98,4 +98,15 @@ test("One Piece has the same dashboard with its own sets", async ({ page }) => {
   await expect(page.locator(".next-sets")).not.toContainText("NT-01");
   await expect(page.locator(".market-table").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("stores that stand in Israel are one press away, apart from those that ship there", async ({ page }) => {
+  await page.goto("one-piece/#/suppliers");
+  const local = page.locator(".quick [data-local]");
+  const promised = Number(await local.locator("b").innerText());
+  await expect(page.locator('.quick [data-destination="israel"]:not([data-local])')).toBeVisible();
+  await local.click();
+  await expect(local).toHaveAttribute("aria-current", "true");
+  await expect(page).toHaveURL(/country=IL/);
+  await expect(page.locator("#main .supplier")).toHaveCount(promised);
 });
