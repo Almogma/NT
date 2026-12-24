@@ -81,3 +81,14 @@ test("offers are filtered by how far buying them was checked", async ({ page }) 
   await expect(page.locator(".versus")).toContainText("Can it be bought?");
   await expect(page.locator(".versus")).toContainText("Allocation confidence");
 });
+
+test("the routes appear when the first exchange rates arrive after the page", async ({ page }) => {
+  await remember(page, { draft });
+  let answer = () => {};
+  const wait = new Promise<void>((resolve) => { answer = resolve; });
+  await page.context().route("https://api.frankfurter.dev/**", async (route) => { await wait; await route.fallback(); });
+  await page.goto("./#/calculator?view=routes");
+  await expect(page.locator('[data-part="result"] .warn')).toBeVisible();
+  answer();
+  await expect(page.locator(".route")).toHaveCount(3);
+});
