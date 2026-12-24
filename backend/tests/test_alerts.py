@@ -147,6 +147,16 @@ def test_telegram_tells_a_newcomer_only_their_own_id():
     assert not alerts.answer_telegram_newcomers(TELEGRAM, client)
 
 
+def test_telegram_names_the_bot_that_nobody_wrote_to():
+    def answer(request: httpx.Request) -> httpx.Response:
+        asked = request.url.path.endswith("/getMe")
+        return httpx.Response(200, json={"result": {"username": "some_bot"} if asked else []})
+
+    client = httpx.Client(transport=httpx.MockTransport(answer))
+    with pytest.raises(AlertError, match="@some_bot"):
+        alerts.answer_telegram_newcomers({"TELEGRAM_BOT_TOKEN": "t"}, client)
+
+
 def test_discord_cannot_be_made_to_ping_everyone():
     calls: list = []
     env = {"DISCORD_WEBHOOK_URL": "https://discord.com/api/webhooks/1/x"}

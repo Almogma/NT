@@ -359,7 +359,11 @@ def answer_telegram_newcomers(env: Mapping[str, str], client: httpx.Client) -> b
     for chat in chats:
         text = f"TELEGRAM_CHAT_ID\n{chat}"
         _post(client, f"{base}/sendMessage", {"chat_id": chat, "text": text})
-    return bool(chats)
+    if not chats:
+        # A bot's name is public. It shows whether the token is of the bot that was opened.
+        name = _post(client, f"{base}/getMe", {}).json().get("result", {}).get("username")
+        raise AlertError(f"nobody wrote to the bot of this token, @{name}, in the last day")
+    return True
 
 
 # ---------- Delivery ----------
