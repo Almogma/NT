@@ -4,7 +4,7 @@ import time
 from datetime import UTC, date, datetime, timedelta
 from urllib.parse import quote
 
-from ntintel import alerts, daily, freshness, history, trust
+from ntintel import alerts, daily, evidence, freshness, history, trust
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
 from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, Pass, Told, _hebrew
@@ -78,14 +78,21 @@ def review(
     ratings: dict[str, Rating],
     *,
     report_now: bool = False,
+    run_id: str | None = None,
 ) -> run_log.Run:
-    return Review(run, files, settings, ratings).run(report_now)
+    return Review(run, files, settings, ratings, run_id).run(report_now)
 
 
 class Review:
     def __init__(
-        self, run: Pass, files: daily.Files, settings: AgentSettings, ratings: dict[str, Rating]
+        self,
+        run: Pass,
+        files: daily.Files,
+        settings: AgentSettings,
+        ratings: dict[str, Rating],
+        run_id: str | None = None,
     ) -> None:
+        self.run_id = run_id
         self.pass_, self.files, self.settings, self.ratings = run, files, settings, ratings
         self.now, self.state, self.live = run.now, run.state, run.live
         self.data = run.data.model_copy(
@@ -101,6 +108,7 @@ class Review:
         earlier = self.files.opportunities
         ranked = self._rank(earlier)
         followed = self._compare(earlier, ranked)
+        self._keep_evidence(ranked)
         self._follow_trust()
         self.files.opportunities = ranked
         ranking = time.monotonic() - started
@@ -167,6 +175,14 @@ class Review:
                 if item.discovered_at < item.changed_at:
                     item.flags.append("updated")
         return True
+
+    def _keep_evidence(self, ranked: Opportunities) -> None:
+        points = {(h.supplier, h.product, h.unit): h.points for h in self.live.history}
+        found = evidence.Gather(self.data, ranked, _hebrew(), points, self.pass_.data).run()
+        self.files.evidence = self.files.evidence or evidence.Vault(self.files.directory)
+        self.files.evidence.update(
+            found, self.files.runs, self.run_id, self.now, evidence.barred_hosts(self.data)
+        )
 
     def _log(self, changes: list[history.Change]) -> None:
         log = self.files.changes

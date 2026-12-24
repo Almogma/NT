@@ -307,7 +307,7 @@ export interface Runs {
   runs: AgentRun[];
 }
 
-interface Bilingual {
+export interface Bilingual {
   en: string;
   he: string;
 }

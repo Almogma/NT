@@ -1,0 +1,20 @@
+export const evidence = {
+  "log.field.delivery_time": ["Delivery time", "זמן אספקה"],
+  "log.field.insurance": ["Shipping insurance", "ביטוח משלוח"],
+  "log.field.tracking": ["Tracking", "מעקב משלוח"],
+  "log.field.reviews": ["Buyers' rating", "דירוג הקונים"],
+  "log.field.review_summary": ["What buyers write", "מה הקונים כותבים"],
+
+  "evidence.method.monitoring": ["Read by the monitoring", "נקרא על ידי הניטור"],
+  "evidence.method.research": ["Read during research", "נקרא במהלך מחקר"],
+  "evidence.connector.product_page": ["Product page reader", "קורא עמודי מוצר"],
+  "evidence.connector.collection_page": ["Product list reader", "קורא רשימות מוצרים"],
+  "evidence.connector.official_page": ["Official page reader", "קורא העמודים הרשמיים"],
+  "evidence.confidence.high": ["High confidence", "ודאות גבוהה"],
+  "evidence.confidence.medium": ["Medium confidence", "ודאות בינונית"],
+  "evidence.confidence.low": ["Low confidence", "ודאות נמוכה"],
+  "evidence.confidence.high.help": ["The page of the business itself, or an official source, says so.", "כך כתוב בעמוד של העסק עצמו או במקור רשמי."],
+  "evidence.confidence.medium.help": ["Read directly from the offer, or found in more than one place, and not confirmed officially.", "נקרא ישירות מההצעה או נמצא ביותר ממקום אחד, בלי אישור רשמי."],
+  "evidence.confidence.low.help": ["One source that nothing else confirms yet.", "מקור אחד ששום דבר אחר עוד לא מאשר."],
+  "evidence.gone": ["No longer stated", "כבר לא מצוין"],
+} as const satisfies Record<string, readonly [string, string]>;
