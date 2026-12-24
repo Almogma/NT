@@ -1033,6 +1033,78 @@
     "status_reliable": true
   },
   {
+    "id": "shop-prime-game",
+    "name": "Prime Game",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.primegame.it/Product/149610/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_(24_Booster_Packs)_ENG",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "prime-game-it",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.primegame.it/termini",
+    "terms_checked_at": "2026-12-24T14:06:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-prime-game-st-01",
+    "name": "Prime Game",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.primegame.it/Product/149612/Naruto_Card_Game_Beginners_Deck_Naruto_Uzumaki_ST-01_ENG",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "prime-game-it",
+      "product": "st-01-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.primegame.it/termini",
+    "terms_checked_at": "2026-12-24T14:06:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-prime-game-st-02",
+    "name": "Prime Game",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.primegame.it/Product/149614/Naruto_Card_Game_Beginners_Deck_Sasuke_Uchiha_ST-02_ENG",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "prime-game-it",
+      "product": "st-02-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.primegame.it/termini",
+    "terms_checked_at": "2026-12-24T14:06:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-prime-game-st-03",
+    "name": "Prime Game",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.primegame.it/Product/149616/Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "prime-game-it",
+      "product": "st-03-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.primegame.it/termini",
+    "terms_checked_at": "2026-12-24T14:06:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
     "id": "ships-to-universe-tcg",
     "name": "Universe TCG: countries it ships to",
     "kind": "retailer",

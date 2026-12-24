@@ -305,7 +305,7 @@
         "checked_at": "2026-12-23T18:59:55Z",
         "kind": "supplier_document",
         "text": "The home page lists a One Piece OP-19 booster box and the Naruto NT-01 booster display.",
-        "text_he": "בדף הבית מופיעים קופסת בוסטר One Piece OP-19 ותצוגת בוסטרים Naruto NT-01.",
+        "text_he": "בדף הבית מופיעים בוקס בוסטר One Piece OP-19 ותצוגת בוסטרים Naruto NT-01.",
         "quote": "Bandai - Naruto Card Game: NT-01 Enter: NARUTO UZUMAKI Booster Display"
       },
       {
@@ -892,7 +892,7 @@
         "checked_at": "2026-12-23T07:11:00Z",
         "kind": "supplier_document",
         "text": "NT-01 box can be ordered only by stores active on Bandai TCG+. Quantities are subject to allocation.",
-        "text_he": "את קופסת NT-01 יכולות להזמין רק חנויות פעילות ב-Bandai TCG+. הכמויות כפופות להקצאה.",
+        "text_he": "את בוקס NT-01 יכולות להזמין רק חנויות פעילות ב-Bandai TCG+. הכמויות כפופות להקצאה.",
         "quote": null
       },
       {
@@ -1663,7 +1663,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Buying 12 boxes gets a sealed case. Limit of one case per customer.",
-        "text_he": "בקניית 12 קופסאות מקבלים קייס אטום. מוגבל לקייס אחד ללקוח.",
+        "text_he": "בקניית 12 בוקסים מקבלים קייס אטום. מוגבל לקייס אחד ללקוח.",
         "quote": null
       },
       {
@@ -1780,7 +1780,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Buying 12 boxes gets a sealed case. Limit of one case per customer.",
-        "text_he": "בקניית 12 קופסאות מקבלים קייס אטום. מוגבל לקייס אחד ללקוח.",
+        "text_he": "בקניית 12 בוקסים מקבלים קייס אטום. מוגבל לקייס אחד ללקוח.",
         "quote": null,
         "topic": "allocation"
       }
@@ -2216,7 +2216,7 @@
         "checked_at": "2026-12-22T19:41:00Z",
         "kind": "retailer_page",
         "text": "Box price is well over twice the €140 to €146 asked by other European shops.",
-        "text_he": "מחיר הקופסה גבוה ביותר מפי שניים מ-140 עד 146 אירו שמבקשות חנויות אירופיות אחרות.",
+        "text_he": "מחיר הבוקס גבוה ביותר מפי שניים מ-140 עד 146 אירו שמבקשות חנויות אירופיות אחרות.",
         "quote": null,
         "rule": "price_outlier",
         "severity": 2
@@ -2406,7 +2406,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "The distributor may deliver fewer boxes than ordered.",
-        "text_he": "המפיץ עשוי לספק פחות קופסאות ממה שהוזמן.",
+        "text_he": "המפיץ עשוי לספק פחות בוקסים ממה שהוזמן.",
         "quote": null
       }
     ],
@@ -2528,7 +2528,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "The distributor may deliver fewer boxes than ordered.",
-        "text_he": "המפיץ עשוי לספק פחות קופסאות ממה שהוזמן.",
+        "text_he": "המפיץ עשוי לספק פחות בוקסים ממה שהוזמן.",
         "quote": null,
         "topic": "allocation"
       }
@@ -2575,7 +2575,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Maximum 3 boxes per person. Waiting list through WhatsApp, no deposit.",
-        "text_he": "מקסימום 3 קופסאות לאדם. רשימת המתנה דרך WhatsApp, בלי מקדמה.",
+        "text_he": "מקסימום 3 בוקסים לאדם. רשימת המתנה דרך WhatsApp, בלי מקדמה.",
         "quote": null
       },
       {
@@ -2702,7 +2702,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Maximum 3 boxes per person. Waiting list through WhatsApp, no deposit.",
-        "text_he": "מקסימום 3 קופסאות לאדם. רשימת המתנה דרך WhatsApp, בלי מקדמה.",
+        "text_he": "מקסימום 3 בוקסים לאדם. רשימת המתנה דרך WhatsApp, בלי מקדמה.",
         "quote": null,
         "topic": "allocation"
       },
@@ -2749,7 +2749,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Lists a sealed case of 12 boxes. Says allocations are not confirmed by the distributor.",
-        "text_he": "מוצע קייס אטום של 12 קופסאות. בחנות מציינים שהמפיץ עדיין לא אישר הקצאות.",
+        "text_he": "מוצע קייס אטום של 12 בוקסים. בחנות מציינים שהמפיץ עדיין לא אישר הקצאות.",
         "quote": null
       },
       {
@@ -2886,7 +2886,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Lists a sealed case of 12 boxes. Says allocations are not confirmed by the distributor.",
-        "text_he": "מוצע קייס אטום של 12 קופסאות. בחנות מציינים שהמפיץ עדיין לא אישר הקצאות.",
+        "text_he": "מוצע קייס אטום של 12 בוקסים. בחנות מציינים שהמפיץ עדיין לא אישר הקצאות.",
         "quote": null,
         "topic": "allocation"
       },
@@ -2960,7 +2960,7 @@
         "checked_at": "2026-12-23T08:56:00Z",
         "kind": "retailer_page",
         "text": "Pre-orders start only after an allocation is received. 12 displays make a sealed case.",
-        "text_he": "הזמנות מוקדמות נפתחות רק אחרי קבלת הקצאה. 12 קופסאות תצוגה הן קייס אטום.",
+        "text_he": "הזמנות מוקדמות נפתחות רק אחרי קבלת הקצאה. 12 בוקסים הם קייס אטום.",
         "quote": null
       },
       {
@@ -3091,7 +3091,7 @@
         "checked_at": "2026-12-23T08:56:00Z",
         "kind": "retailer_page",
         "text": "Pre-orders start only after an allocation is received. 12 displays make a sealed case.",
-        "text_he": "הזמנות מוקדמות נפתחות רק אחרי קבלת הקצאה. 12 קופסאות תצוגה הן קייס אטום.",
+        "text_he": "הזמנות מוקדמות נפתחות רק אחרי קבלת הקצאה. 12 בוקסים הם קייס אטום.",
         "quote": null,
         "topic": "preorder"
       },
@@ -3964,7 +3964,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Wholesale from one box. Deposit and balance terms possible after a first completed order.",
-        "text_he": "סיטונאות החל מקופסה אחת. אחרי הזמנה ראשונה שהושלמה אפשר לשלם במקדמה ויתרה.",
+        "text_he": "סיטונאות החל מבוקס אחד. אחרי הזמנה ראשונה שהושלמה אפשר לשלם במקדמה ויתרה.",
         "quote": null
       },
       {
@@ -3972,7 +3972,7 @@
         "checked_at": "2026-12-24T04:30:02Z",
         "kind": "retailer_page",
         "text": "Lists the Japanese NT-01 box, the three starter decks, the limited set and the CHAKRA set. The product pages read are free waiting lists, not sales.",
-        "text_he": "מציגה את קופסת NT-01 היפנית, שלוש חפיסות ההתחלה, הסט המוגבל וסט CHAKRA. דפי המוצר שנקראו הם רשימות המתנה בחינם, לא מכירה.",
+        "text_he": "מציגה את בוקס NT-01 היפני, שלוש חפיסות ההתחלה, הסט המוגבל וסט CHAKRA. דפי המוצר שנקראו הם רשימות המתנה בחינם, לא מכירה.",
         "quote": null
       },
       {
@@ -4117,7 +4117,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Wholesale from one box. Deposit and balance terms possible after a first completed order.",
-        "text_he": "סיטונאות החל מקופסה אחת. אחרי הזמנה ראשונה שהושלמה אפשר לשלם במקדמה ויתרה.",
+        "text_he": "סיטונאות החל מבוקס אחד. אחרי הזמנה ראשונה שהושלמה אפשר לשלם במקדמה ויתרה.",
         "quote": null,
         "topic": "wholesale_account"
       },
@@ -4126,7 +4126,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Wholesale from one box. Deposit and balance terms possible after a first completed order.",
-        "text_he": "סיטונאות החל מקופסה אחת. אחרי הזמנה ראשונה שהושלמה אפשר לשלם במקדמה ויתרה.",
+        "text_he": "סיטונאות החל מבוקס אחד. אחרי הזמנה ראשונה שהושלמה אפשר לשלם במקדמה ויתרה.",
         "quote": null,
         "topic": "deposit"
       },
@@ -4657,7 +4657,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Hobby Town (M) Sdn. Bhd. Sells One Piece booster boxes and a sealed premium case.",
-        "text_he": "Hobby Town (M) Sdn. Bhd. מוכרים קופסאות בוסטר של One Piece וקייס פרימיום אטום.",
+        "text_he": "Hobby Town (M) Sdn. Bhd. מוכרים בוקסים של בוסטר של One Piece וקייס פרימיום אטום.",
         "quote": null
       }
     ],
@@ -5244,7 +5244,7 @@
         "checked_at": "2026-12-24T11:48:14Z",
         "kind": "retailer_page",
         "text": "The One Piece category lists only starter decks, ST-31 to ST-36, at ILS 70 to 100. No boxes.",
-        "text_he": "בקטגוריית One Piece מופיעות רק חפיסות פתיחה, ST-31 עד ST-36, ב-70 עד 100 ש\"ח. אין קופסאות.",
+        "text_he": "בקטגוריית One Piece מופיעות רק חפיסות פתיחה, ST-31 עד ST-36, ב-70 עד 100 ש\"ח. אין בוקסים.",
         "quote": null
       }
     ],
@@ -5310,7 +5310,7 @@
         "checked_at": "2026-12-24T11:47:47Z",
         "kind": "retailer_page",
         "text": "The One Piece boxes on this page, OP-06 and OP-10, are sold out. An OP-04 pack and the ST-08 deck are in stock.",
-        "text_he": "קופסאות One Piece בעמוד הזה, OP-06 ו-OP-10, אזלו. חבילת OP-04 וחפיסת ST-08 במלאי.",
+        "text_he": "בוקסים של One Piece בעמוד הזה, OP-06 ו-OP-10, אזלו. חבילת OP-04 וחפיסת ST-08 במלאי.",
         "quote": null
       }
     ],
@@ -5419,7 +5419,7 @@
         "checked_at": "2026-12-24T11:48:37Z",
         "kind": "retailer_page",
         "text": "On the first of two pages of sealed One Piece items, every box is out of stock. Two card collections and an EB-02 pack are in stock.",
-        "text_he": "בעמוד הראשון מתוך שניים של One Piece אטום, כל הקופסאות אזלו. במלאי שני מארזי קלפים וחבילת EB-02.",
+        "text_he": "בעמוד הראשון מתוך שניים של One Piece אטום, כל הבוקסים אזלו. במלאי שני מארזי קלפים וחבילת EB-02.",
         "quote": null
       }
     ],
@@ -5857,7 +5857,7 @@
         "checked_at": "2026-12-23T19:17:30Z",
         "kind": "retailer_page",
         "text": "Proven defects are reimbursed or replaced; box condition is not covered.",
-        "text_he": "פגם מוכח מזכה בהחזר או החלפה; מצב הקופסה אינו מכוסה.",
+        "text_he": "פגם מוכח מזכה בהחזר או החלפה; מצב הבוקס אינו מכוסה.",
         "quote": "the condition of the boxes will not be taken into account for this type of complaint.",
         "topic": "refund"
       }
@@ -7276,7 +7276,7 @@
         "checked_at": "2026-12-23T19:00:00Z",
         "kind": "retailer_page",
         "text": "The shop's store lists a Japanese One Piece OP-13 booster box.",
-        "text_he": "בחנות מופיעה קופסת בוסטרים יפנית של One Piece OP-13.",
+        "text_he": "בחנות מופיע בוקס בוסטרים יפני של One Piece OP-13.",
         "quote": "One Piece Card Game - [OP-13] Carrying On His Will Japanese Booster Bo"
       },
       {
@@ -7284,7 +7284,7 @@
         "checked_at": "2026-12-23T19:00:00Z",
         "kind": "retailer_page",
         "text": "The shop has a Union Arena booster box collection.",
-        "text_he": "בחנות יש קטגוריה של קופסאות בוסטרים Union Arena.",
+        "text_he": "בחנות יש קטגוריה של בוקסים של בוסטרים Union Arena.",
         "quote": "Union Arena TCG Booster Box"
       }
     ],
@@ -7422,7 +7422,7 @@
         "checked_at": "2026-12-23T18:59:50Z",
         "kind": "retailer_page",
         "text": "The shop lists One Piece booster boxes; all five were sold out when checked.",
-        "text_he": "החנות מציגה קופסאות בוסטרים של One Piece; כל החמש אזלו בזמן הבדיקה.",
+        "text_he": "החנות מציגה בוקסים של בוסטרים של One Piece; כל החמישה אזלו בזמן הבדיקה.",
         "quote": null
       },
       {
@@ -9467,7 +9467,7 @@
         "checked_at": "2026-12-23T18:59:56Z",
         "kind": "retailer_page",
         "text": "Has a One Piece booster box collection.",
-        "text_he": "יש בה קטגוריה של קופסאות בוסטרים של One Piece.",
+        "text_he": "יש בה קטגוריה של בוקסים של בוסטרים של One Piece.",
         "quote": null
       },
       {
@@ -9856,7 +9856,7 @@
         "checked_at": "2026-12-23T19:19:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 display for pre-order by invitation request.",
-        "text_he": "מציגה את קופסת NT-01 באנגלית להזמנה מוקדמת לפי בקשת הזמנה.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית להזמנה מוקדמת לפי בקשת הזמנה.",
         "quote": "Demander une invitation"
       },
       {
@@ -10226,7 +10226,7 @@
         "checked_at": "2026-12-23T02:57:00Z",
         "kind": "retailer_page",
         "text": "The NT-01 booster box pre-order is listed at CA$349.99 and marked sold out.",
-        "text_he": "הזמנה מוקדמת של קופסת בוסטרים NT-01 מופיעה במחיר CA$349.99 ומסומנת כאזלה.",
+        "text_he": "הזמנה מוקדמת של בוקס בוסטרים NT-01 מופיעה במחיר CA$349.99 ומסומנת כאזלה.",
         "quote": null
       },
       {
@@ -10394,7 +10394,7 @@
         "checked_at": "2026-12-23T02:57:00Z",
         "kind": "retailer_page",
         "text": "The English NT-01 booster box pre-order is listed and marked sold out, with no price.",
-        "text_he": "הזמנה מוקדמת של קופסת NT-01 באנגלית מופיעה באתר ומסומנת כאזלה, ללא מחיר.",
+        "text_he": "הזמנה מוקדמת של בוקס NT-01 באנגלית מופיעה באתר ומסומנת כאזלה, ללא מחיר.",
         "quote": null
       },
       {
@@ -10517,7 +10517,7 @@
         "checked_at": "2026-12-23T18:59:30Z",
         "kind": "retailer_page",
         "text": "The NT-01 booster box (24 packs) pre-order is listed, out of stock, with no price shown; language not stated.",
-        "text_he": "הזמנה מוקדמת של קופסת NT-01 (24 חבילות) מופיעה באתר, אזלה מהמלאי וללא מחיר; השפה לא צוינה.",
+        "text_he": "הזמנה מוקדמת של בוקס NT-01 (24 חבילות) מופיעה באתר, אזלה מהמלאי וללא מחיר; השפה לא צוינה.",
         "quote": "Booster Box NT-01 [24 Packs] (Pre-Order ships July)"
       },
       {
@@ -10525,7 +10525,7 @@
         "checked_at": "2026-12-24T04:30:02Z",
         "kind": "retailer_page",
         "text": "Has a physical store at 347 West Route 59, Nanuet, New York. The NT-01 box is still out of stock.",
-        "text_he": "יש לה חנות פיזית ב-347 West Route 59, Nanuet, ניו יורק. קופסת NT-01 עדיין אזלה.",
+        "text_he": "יש לה חנות פיזית ב-347 West Route 59, Nanuet, ניו יורק. בוקס NT-01 עדיין אזל.",
         "quote": null
       }
     ],
@@ -10795,7 +10795,7 @@
         "checked_at": "2026-12-24T11:34:40Z",
         "kind": "retailer_page",
         "text": "Lists Japanese boxes of 25 One Piece sets, from OP-01 to OP-18.",
-        "text_he": "מציגה קופסאות ביפנית של 25 סדרות One Piece, מ-OP-01 עד OP-18.",
+        "text_he": "מציגה בוקסים ביפנית של 25 סדרות One Piece, מ-OP-01 עד OP-18.",
         "quote": null
       }
     ],
@@ -11655,7 +11655,7 @@
         "checked_at": "2026-12-23T20:38:00Z",
         "kind": "retailer_page",
         "text": "Sells sealed Japanese One Piece booster boxes and calls itself a wholesale specialist. No wholesale terms are given.",
-        "text_he": "מוכרת קופסאות One Piece יפניות אטומות ומציגה את עצמה כמתמחה בסיטונאות. תנאי סיטונאות לא מפורטים.",
+        "text_he": "מוכרת בוקסים יפניים של One Piece אטומים ומציגה את עצמה כמתמחה בסיטונאות. תנאי סיטונאות לא מפורטים.",
         "quote": "Pokémon & One Piece Wholesaler Specialists"
       },
       {
@@ -11990,7 +11990,7 @@
         "checked_at": "2026-12-23T20:38:00Z",
         "kind": "retailer_page",
         "text": "Lists sealed One Piece booster displays.",
-        "text_he": "מציגה קופסאות בוסטרים אטומות של One Piece.",
+        "text_he": "מציגה בוקסים אטומים של בוסטרים של One Piece.",
         "quote": null
       },
       {
@@ -12155,7 +12155,7 @@
         "checked_at": "2026-12-23T20:38:00Z",
         "kind": "retailer_page",
         "text": "Sells Korean One Piece booster boxes and starter decks.",
-        "text_he": "מוכרת קופסאות בוסטרים וחפיסות התחלה של One Piece בקוריאנית.",
+        "text_he": "מוכרת בוקסים של בוסטרים וחפיסות התחלה של One Piece בקוריאנית.",
         "quote": "BANDAI ONE PIECE Card Game ADVENTURE ON KAMI'S ISLAND OPK-15 Booster Box Korean Ver."
       },
       {
@@ -12264,7 +12264,7 @@
         "checked_at": "2026-12-23T20:38:00Z",
         "kind": "retailer_page",
         "text": "Sells Korean One Piece booster boxes, for example OPK-13 at $68.50.",
-        "text_he": "מוכרת קופסאות One Piece בקוריאנית, למשל OPK-13 ב-68.50 דולר.",
+        "text_he": "מוכרת בוקסים של One Piece בקוריאנית, למשל OPK-13 ב-68.50 דולר.",
         "quote": null
       },
       {
@@ -12460,7 +12460,7 @@
         "checked_at": "2026-12-22T21:36:00Z",
         "kind": "retailer_page",
         "text": "Sells Korean One Piece booster boxes.",
-        "text_he": "מוכרת קופסאות One Piece בקוריאנית.",
+        "text_he": "מוכרת בוקסים של One Piece בקוריאנית.",
         "quote": "One Piece Adventure on Kami's Island Booster Box OPK-15 Korean Ver."
       },
       {
@@ -12582,7 +12582,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Lists the NT-01 booster box at $139.99, sold out.",
-        "text_he": "מציגה את קופסת NT-01 ב-139.99 דולר, אזלה.",
+        "text_he": "מציגה את בוקס NT-01 ב-139.99 דולר, אזל.",
         "quote": null
       },
       {
@@ -12725,7 +12725,7 @@
         "checked_at": "2026-12-23T20:59:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 booster box at €139.90 as a pre-order, sold out.",
-        "text_he": "מציגה את קופסת NT-01 באנגלית ב-139.90 אירו כהזמנה מוקדמת, אזלה.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-139.90 אירו כהזמנה מוקדמת, אזל.",
         "quote": "Esgotado"
       },
       {
@@ -12853,7 +12853,7 @@
         "checked_at": "2026-12-23T12:23:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 booster display at €149 as a pre-order, not in stock.",
-        "text_he": "מציגה את קופסת NT-01 באנגלית ב-149 אירו כהזמנה מוקדמת, לא במלאי.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-149 אירו כהזמנה מוקדמת, לא במלאי.",
         "quote": null
       },
       {
@@ -12987,7 +12987,7 @@
         "checked_at": "2026-12-23T20:59:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 as a pre-order: SGD 180 for a box and SGD 2,160 for a carton of 12.",
-        "text_he": "מציגה את NT-01 באנגלית בהזמנה מוקדמת: 180 דולר סינגפורי לקופסה ו-2,160 לקייס של 12.",
+        "text_he": "מציגה את NT-01 באנגלית בהזמנה מוקדמת: 180 דולר סינגפורי לבוקס ו-2,160 לקייס של 12.",
         "quote": null
       },
       {
@@ -13152,7 +13152,7 @@
         "checked_at": "2026-12-23T20:59:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 box at €199.90 as a pre-order, one unit left.",
-        "text_he": "מציגה את קופסת NT-01 באנגלית ב-199.90 אירו בהזמנה מוקדמת, נותרה יחידה אחת.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-199.90 אירו בהזמנה מוקדמת, נותרה יחידה אחת.",
         "quote": null
       },
       {
@@ -13305,7 +13305,7 @@
         "checked_at": "2026-12-23T20:59:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 display as a pre-order at $234, down from $260.",
-        "text_he": "מציגה את קופסת NT-01 באנגלית בהזמנה מוקדמת ב-234 דולר, במקום 260.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית בהזמנה מוקדמת ב-234 דולר, במקום 260.",
         "quote": null
       },
       {
@@ -13475,7 +13475,7 @@
         "checked_at": "2026-12-23T20:59:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 box at €249.99. The page shows both sold out and a pre-order button.",
-        "text_he": "מציגה את קופסת NT-01 באנגלית ב-249.99 אירו. בדף מופיעים גם \"אזל\" וגם כפתור להזמנה מוקדמת.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-249.99 אירו. בדף מופיעים גם \"אזל\" וגם כפתור להזמנה מוקדמת.",
         "quote": null
       },
       {
@@ -13644,7 +13644,7 @@
         "checked_at": "2026-12-23T20:59:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 display as a pre-order at MXN 4,500, eight left, to ship in August 2027.",
-        "text_he": "מציגה את קופסת NT-01 באנגלית בהזמנה מוקדמת ב-4,500 פסו מקסיקני, נותרו שמונה, למשלוח באוגוסט 2027.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית בהזמנה מוקדמת ב-4,500 פסו מקסיקני, נותרו שמונה, למשלוח באוגוסט 2027.",
         "quote": null
       }
     ],
@@ -13795,7 +13795,7 @@
         "checked_at": "2026-12-23T20:59:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 box at €350. The page shows both 1,500 available and variant sold out or unavailable.",
-        "text_he": "מציגה את קופסת NT-01 באנגלית ב-350 אירו. בדף מופיע גם שיש 1,500 זמינות וגם שהמוצר אזל או לא זמין.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-350 אירו. בדף מופיע גם שיש 1,500 זמינים וגם שהמוצר אזל או לא זמין.",
         "quote": null
       },
       {
@@ -13965,7 +13965,7 @@
         "checked_at": "2026-12-23T20:59:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 box at €350, down from €520. The page does not state its stock.",
-        "text_he": "מציגה את קופסת NT-01 באנגלית ב-350 אירו, במקום 520. מצב המלאי לא מצוין בדף.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-350 אירו, במקום 520. מצב המלאי לא מצוין בדף.",
         "quote": null
       },
       {
@@ -14131,7 +14131,7 @@
         "checked_at": "2026-12-23T20:59:00Z",
         "kind": "retailer_page",
         "text": "Sells sealed One Piece, Digimon and Dragon Ball boxes and cases. Naruto did not appear on the first of three pages.",
-        "text_he": "מוכרת קופסאות וקייסים אטומים של One Piece, Digimon ו-Dragon Ball. נארוטו לא הופיע בעמוד הראשון מתוך שלושה.",
+        "text_he": "מוכרת בוקסים וקייסים אטומים של One Piece, Digimon ו-Dragon Ball. נארוטו לא הופיע בעמוד הראשון מתוך שלושה.",
         "quote": null
       },
       {
@@ -14261,7 +14261,7 @@
         "checked_at": "2026-12-23T02:57:00Z",
         "kind": "retailer_page",
         "text": "Lists the NT-01 booster box at CA$269.99, sold out.",
-        "text_he": "מציגה את קופסת NT-01 ב-CA$269.99, אזלה.",
+        "text_he": "מציגה את בוקס NT-01 ב-CA$269.99, אזל.",
         "quote": null
       },
       {
@@ -14269,7 +14269,7 @@
         "checked_at": "2026-12-23T02:57:00Z",
         "kind": "retailer_page",
         "text": "Says a case holds 12 boxes of 24 packs.",
-        "text_he": "מציינת שקייס מכיל 12 קופסאות של 24 חבילות.",
+        "text_he": "מציינת שקייס מכיל 12 בוקסים של 24 חבילות.",
         "quote": null
       },
       {
@@ -14469,7 +14469,7 @@
         "checked_at": "2026-12-23T21:12:00Z",
         "kind": "retailer_page",
         "text": "Lists the NT-01 booster box at $150, sold out.",
-        "text_he": "מציגה את קופסת NT-01 ב-$150, אזלה.",
+        "text_he": "מציגה את בוקס NT-01 ב-$150, אזל.",
         "quote": null
       },
       {
@@ -14638,7 +14638,7 @@
         "checked_at": "2026-12-23T21:12:00Z",
         "kind": "retailer_page",
         "text": "Lists the NT-01 booster box at $179.99, sold out.",
-        "text_he": "מציגה את קופסת NT-01 ב-$179.99, אזלה.",
+        "text_he": "מציגה את בוקס NT-01 ב-$179.99, אזל.",
         "quote": null
       },
       {
@@ -14817,7 +14817,7 @@
         "checked_at": "2026-12-23T21:12:00Z",
         "kind": "retailer_page",
         "text": "Lists the NT-01 booster box at $159.99, sold out.",
-        "text_he": "מציגה את קופסת NT-01 ב-$159.99, אזלה.",
+        "text_he": "מציגה את בוקס NT-01 ב-$159.99, אזל.",
         "quote": null
       },
       {
@@ -14825,7 +14825,7 @@
         "checked_at": "2026-12-23T21:12:00Z",
         "kind": "retailer_page",
         "text": "The shop removes the seal from every box before shipping, so no sealed box can be bought here.",
-        "text_he": "החנות מסירה את האטימה מכל קופסה לפני המשלוח, ולכן אי אפשר לקנות כאן קופסה אטומה.",
+        "text_he": "החנות מסירה את האטימה מכל בוקס לפני המשלוח, ולכן אי אפשר לקנות כאן בוקס אטום.",
         "quote": "ALL SEALS WILL BE REMOVED PRIOR TO SHIPPING OR AT PICKUP. NO EXCEPTIONS."
       }
     ],
@@ -14887,7 +14887,7 @@
         "checked_at": "2026-12-23T21:12:00Z",
         "kind": "retailer_page",
         "text": "The shop removes the seal from every box before shipping, so no sealed box can be bought here.",
-        "text_he": "החנות מסירה את האטימה מכל קופסה לפני המשלוח, ולכן אי אפשר לקנות כאן קופסה אטומה.",
+        "text_he": "החנות מסירה את האטימה מכל בוקס לפני המשלוח, ולכן אי אפשר לקנות כאן בוקס אטום.",
         "quote": "ALL SEALS WILL BE REMOVED PRIOR TO SHIPPING OR AT PICKUP. NO EXCEPTIONS."
       },
       "insurance": null,
@@ -14931,7 +14931,7 @@
         "checked_at": "2026-12-23T02:57:00Z",
         "kind": "retailer_page",
         "text": "Lists the NT-01 booster box at CA$259.99, sold out.",
-        "text_he": "מציגה את קופסת NT-01 ב-CA$259.99, אזלה.",
+        "text_he": "מציגה את בוקס NT-01 ב-CA$259.99, אזל.",
         "quote": null
       },
       {
@@ -15289,7 +15289,7 @@
         "checked_at": "2026-12-23T17:43:00Z",
         "kind": "retailer_page",
         "text": "Lists the NT-01 booster box at $99.99, sold out.",
-        "text_he": "מציגה את קופסת NT-01 ב-$99.99, אזלה.",
+        "text_he": "מציגה את בוקס NT-01 ב-$99.99, אזל.",
         "quote": null
       },
       {
@@ -15417,7 +15417,7 @@
         "checked_at": "2026-12-23T02:57:00Z",
         "kind": "retailer_page",
         "text": "Lists the NT-01 booster box, sold out. The page shows a placeholder price of CA$1.25.",
-        "text_he": "מציגה את קופסת NT-01, אזלה. המחיר בדף, CA$1.25, הוא זמני ולא אמיתי.",
+        "text_he": "מציגה את בוקס NT-01, אזל. המחיר בדף, CA$1.25, הוא זמני ולא אמיתי.",
         "quote": null
       },
       {
@@ -15590,7 +15590,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Lists the NT-01 booster at HK$408, sold out. The page does not state the edition or say plainly that the price is for a box.",
-        "text_he": "מציגה את NT-01 ב-HK$408, אזל. הדף לא מציין מהדורה ולא אומר במפורש שהמחיר הוא לקופסה.",
+        "text_he": "מציגה את NT-01 ב-HK$408, אזל. הדף לא מציין מהדורה ולא אומר במפורש שהמחיר הוא לבוקס.",
         "quote": "售罄"
       },
       {
@@ -15598,7 +15598,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Says a box holds 24 packs and a case holds 12 boxes. A case needs an extra shipping option at checkout.",
-        "text_he": "מציינת שקופסה מכילה 24 חבילות וקייס 12 קופסאות. לקייס צריך להוסיף אפשרות משלוח בקופה.",
+        "text_he": "מציינת שבוקס מכיל 24 חבילות וקייס 12 בוקסים. לקייס צריך להוסיף אפשרות משלוח בקופה.",
         "quote": null
       },
       {
@@ -15828,7 +15828,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Takes NT-01 pre-orders: HK$500 a box, HK$5,640 a case of 12. Supply is not guaranteed.",
-        "text_he": "מקבלת הזמנות מוקדמות ל-NT-01: ‏HK$500 לקופסה, HK$5,640 לקייס של 12. האספקה לא מובטחת.",
+        "text_he": "מקבלת הזמנות מוקדמות ל-NT-01: ‏HK$500 לבוקס, HK$5,640 לקייס של 12. האספקה לא מובטחת.",
         "quote": "不保單"
       },
       {
@@ -15946,7 +15946,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "NT-01 deposit: HK$200 a box or HK$2,000 a case. The balance is due one week before release.",
-        "text_he": "מקדמה ל-NT-01: ‏HK$200 לקופסה או HK$2,000 לקייס. היתרה משולמת שבוע לפני ההשקה.",
+        "text_he": "מקדמה ל-NT-01: ‏HK$200 לבוקס או HK$2,000 לקייס. היתרה משולמת שבוע לפני ההשקה.",
         "quote": "發售前一星期收款",
         "topic": "deposit"
       },
@@ -16002,7 +16002,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Takes pre-orders for the Japanese NT-01 at HK$400 a box and the three starter decks at HK$85 each, until 26 December, 20:00 Hong Kong time.",
-        "text_he": "מקבלת הזמנות מוקדמות ל-NT-01 ביפנית ב-HK$400 לקופסה ולשלוש חפיסות הפתיחה ב-HK$85 כל אחת, עד 26 בדצמבר, 20:00 שעון הונג קונג.",
+        "text_he": "מקבלת הזמנות מוקדמות ל-NT-01 ביפנית ב-HK$400 לבוקס ולשלוש חפיסות הפתיחה ב-HK$85 כל אחת, עד 26 בדצמבר, 20:00 שעון הונג קונג.",
         "quote": null
       },
       {
@@ -16067,7 +16067,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "NT-01 deposit: HK$150 a box. The balance is paid on arrival.",
-        "text_he": "מקדמה ל-NT-01: ‏HK$150 לקופסה. היתרה משולמת כשהמוצר מגיע.",
+        "text_he": "מקדמה ל-NT-01: ‏HK$150 לבוקס. היתרה משולמת כשהמוצר מגיע.",
         "quote": null,
         "topic": "deposit"
       }
@@ -16310,7 +16310,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Takes pre-orders for the Japanese NT-01 box at HK$480, one per customer, until 27 December, 12:00.",
-        "text_he": "מקבלת הזמנות מוקדמות לקופסת NT-01 ביפנית ב-HK$480, אחת ללקוח, עד 27 בדצמבר, 12:00.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 ביפנית ב-HK$480, אחד ללקוח, עד 27 בדצמבר, 12:00.",
         "quote": null
       },
       {
@@ -16835,7 +16835,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Sells Japanese One Piece boxes. Listed a sealed OP-12 case at A$1,999.99, now sold out.",
-        "text_he": "מוכרת קופסאות One Piece ביפנית. הציגה קייס אטום של OP-12 ב-A$1,999.99, אזל.",
+        "text_he": "מוכרת בוקסים של One Piece ביפנית. הציגה קייס אטום של OP-12 ב-A$1,999.99, אזל.",
         "quote": null
       },
       {
@@ -17157,7 +17157,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Lists a Japanese OP-18 case at RM3,799 and a box at RM339.",
-        "text_he": "מציגה קייס OP-18 ביפנית ב-RM3,799 וקופסה ב-RM339.",
+        "text_he": "מציגה קייס OP-18 ביפנית ב-RM3,799 ובוקס ב-RM339.",
         "quote": null
       },
       {
@@ -17322,7 +17322,7 @@
         "checked_at": "2026-12-23T23:25:00Z",
         "kind": "retailer_page",
         "text": "Search results show sealed One Piece boxes on its site. The site refuses automated reading, so prices, stock and shipping were not read.",
-        "text_he": "בתוצאות החיפוש מופיעות קופסאות One Piece אטומות באתר. האתר חוסם קריאה אוטומטית, ולכן מחירים, מלאי ומשלוח לא נקראו.",
+        "text_he": "בתוצאות החיפוש מופיעים בוקסים אטומים של One Piece באתר. האתר חוסם קריאה אוטומטית, ולכן מחירים, מלאי ומשלוח לא נקראו.",
         "quote": null
       },
       {
@@ -17805,7 +17805,7 @@
         "checked_at": "2026-12-23T23:25:00Z",
         "kind": "retailer_page",
         "text": "Lists One Piece and Gundam single cards. Sealed boxes were not seen.",
-        "text_he": "מציגה קלפים בודדים של One Piece ו-Gundam. קופסאות אטומות לא נראו.",
+        "text_he": "מציגה קלפים בודדים של One Piece ו-Gundam. בוקסים אטומים לא נראו.",
         "quote": null
       },
       {
@@ -18336,7 +18336,7 @@
         "checked_at": "2026-12-23T08:43:00Z",
         "kind": "retailer_page",
         "text": "Imports Japanese and French cards since 2022 and sells One Piece boxes.",
-        "text_he": "מייבאת קלפים ביפנית ובצרפתית מאז 2022 ומוכרת קופסאות One Piece.",
+        "text_he": "מייבאת קלפים ביפנית ובצרפתית מאז 2022 ומוכרת בוקסים של One Piece.",
         "quote": null
       },
       {
@@ -18736,7 +18736,7 @@
         "checked_at": "2026-12-24T04:30:02Z",
         "kind": "retailer_page",
         "text": "Takes pre-orders for the English NT-01 box at PLN 840, shipping in June 2027.",
-        "text_he": "מקבלת הזמנות מוקדמות לקופסת NT-01 באנגלית ב-840 זלוטי, למשלוח ביוני 2027.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 באנגלית ב-840 זלוטי, למשלוח ביוני 2027.",
         "quote": "Na zamówienie"
       },
       {
@@ -18914,7 +18914,7 @@
         "checked_at": "2026-12-23T06:55:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 box at €134.99, sold out.",
-        "text_he": "מציגה את קופסת NT-01 באנגלית ב-134.99 אירו, אזלה.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-134.99 אירו, אזל.",
         "quote": null
       },
       {
@@ -19286,7 +19286,7 @@
         "checked_at": "2026-12-24T06:33:00Z",
         "kind": "retailer_page",
         "text": "Lists 117 One Piece products, among them an OP-18 booster box at €200.",
-        "text_he": "מציגה 117 מוצרי One Piece, ביניהם קופסת OP-18 ב-200 אירו.",
+        "text_he": "מציגה 117 מוצרי One Piece, ביניהם בוקס OP-18 ב-200 אירו.",
         "quote": null
       },
       {
@@ -19658,7 +19658,7 @@
         "checked_at": "2026-12-24T06:33:00Z",
         "kind": "retailer_page",
         "text": "Sells One Piece cards and boxes and lists three addresses in Thessaloniki.",
-        "text_he": "מוכרת קלפים וקופסאות של One Piece ומציינת שלוש כתובות בסלוניקי.",
+        "text_he": "מוכרת קלפים ובוקסים של One Piece ומציינת שלוש כתובות בסלוניקי.",
         "quote": null
       },
       {
@@ -20359,7 +20359,7 @@
         "checked_at": "2026-12-24T08:54:00Z",
         "kind": "retailer_page",
         "text": "Lists the One Piece EB-05 booster box, sold out when read.",
-        "text_he": "מציגה קופסת One Piece EB-05, שאזלה בזמן הקריאה.",
+        "text_he": "מציגה בוקס One Piece EB-05, שאזל בזמן הקריאה.",
         "quote": null
       }
     ],
@@ -20559,7 +20559,7 @@
         "checked_at": "2026-12-24T10:28:00Z",
         "kind": "retailer_page",
         "text": "Lists One Piece, Dragon Ball and Gundam booster boxes. Bandai's Naruto Card Game does not appear.",
-        "text_he": "מציגה קופסאות One Piece, ‏Dragon Ball ו-Gundam. משחק הקלפים של Naruto מבית Bandai לא מופיע.",
+        "text_he": "מציגה בוקסים של One Piece, ‏Dragon Ball ו-Gundam. משחק הקלפים של Naruto מבית Bandai לא מופיע.",
         "quote": null
       }
     ],
@@ -21418,7 +21418,7 @@
         "checked_at": "2026-12-24T11:31:00Z",
         "kind": "retailer_page",
         "text": "Takes English NT-01 pre-orders: RM500 a box, RM5,800 a carton. Orders close on 26 December 2026.",
-        "text_he": "לוקחת הזמנות מוקדמות ל-NT-01 באנגלית: RM500 לקופסה, RM5,800 לקייס. ההזמנות נסגרות ב-26 בדצמבר 2026.",
+        "text_he": "לוקחת הזמנות מוקדמות ל-NT-01 באנגלית: RM500 לבוקס, RM5,800 לקייס. ההזמנות נסגרות ב-26 בדצמבר 2026.",
         "quote": null
       },
       {
@@ -21473,7 +21473,7 @@
         "checked_at": "2026-12-24T11:31:00Z",
         "kind": "retailer_page",
         "text": "The deposit is RM50 a box or RM300 a carton.",
-        "text_he": "המקדמה היא RM50 לקופסה או RM300 לקייס.",
+        "text_he": "המקדמה היא RM50 לבוקס או RM300 לקייס.",
         "quote": null,
         "topic": "deposit"
       },
@@ -21482,7 +21482,7 @@
         "checked_at": "2026-12-24T11:31:00Z",
         "kind": "retailer_page",
         "text": "Boosters are sold only to buyers of a Starter Deck. The post does not say how many or at what price.",
-        "text_he": "קופסאות נמכרות רק למי שקונה חפיסת Starter. בפוסט לא כתוב כמה ובאיזה מחיר.",
+        "text_he": "בוקסים נמכרים רק למי שקונה חפיסת Starter. בפוסט לא כתוב כמה ובאיזה מחיר.",
         "quote": null,
         "topic": "preorder"
       }
@@ -21510,7 +21510,7 @@
         "checked_at": "2026-12-24T11:35:32Z",
         "kind": "retailer_page",
         "text": "Lists 11 sealed One Piece boxes from OP-05 to OP-18. Only two pages say the edition, both Japanese.",
-        "text_he": "מציגה 11 קופסאות One Piece אטומות, מ-OP-05 עד OP-18. רק בשתיים כתובה המהדורה, ושתיהן ביפנית.",
+        "text_he": "מציגה 11 בוקסים אטומים של One Piece, מ-OP-05 עד OP-18. רק בשניים כתובה המהדורה, ושניהם ביפנית.",
         "quote": null
       },
       {
@@ -21518,7 +21518,7 @@
         "checked_at": "2026-12-24T11:34:40Z",
         "kind": "retailer_page",
         "text": "Lists an OP-18 box at ILS 399 with 33 in stock. The page does not say if it is Japanese or English.",
-        "text_he": "מציגה קופסת OP-18 ב-399 ש\"ח עם 33 במלאי. לא כתוב בעמוד אם היא ביפנית או באנגלית.",
+        "text_he": "מציגה בוקס OP-18 ב-399 ש\"ח עם 33 במלאי. לא כתוב בעמוד אם היא ביפנית או באנגלית.",
         "quote": "33 במלאי"
       }
     ],
@@ -21627,7 +21627,7 @@
         "checked_at": "2026-12-24T11:35:08Z",
         "kind": "retailer_page",
         "text": "Lists 24 One Piece booster boxes, English editions according to the pages read. Six show a price.",
-        "text_he": "מציגה 24 קופסאות בוסטרים של One Piece, באנגלית לפי העמודים שנקראו. בשש מהן מופיע מחיר.",
+        "text_he": "מציגה 24 בוקסים של בוסטרים של One Piece, באנגלית לפי העמודים שנקראו. בשישה מהם מופיע מחיר.",
         "quote": null
       },
       {
@@ -21744,7 +21744,7 @@
         "checked_at": "2026-12-24T11:34:40Z",
         "kind": "retailer_page",
         "text": "Sells sealed One Piece boxes in Japanese and English, among them OP-18 in Japanese at ILS 350.",
-        "text_he": "מוכרת קופסאות One Piece אטומות ביפנית ובאנגלית, ביניהן OP-18 ביפנית ב-350 ש\"ח.",
+        "text_he": "מוכרת בוקסים אטומים של One Piece ביפנית ובאנגלית, ביניהם OP-18 ביפנית ב-350 ש\"ח.",
         "quote": null
       },
       {
@@ -21904,7 +21904,7 @@
         "checked_at": "2026-12-24T11:34:00Z",
         "kind": "retailer_page",
         "text": "Lists EB-03 One Piece boxes in English and in Japanese.",
-        "text_he": "מציגה קופסאות One Piece של EB-03 באנגלית וביפנית.",
+        "text_he": "מציגה בוקסים של One Piece של EB-03 באנגלית וביפנית.",
         "quote": null
       },
       {
@@ -22042,7 +22042,7 @@
         "checked_at": "2026-12-24T11:34:40Z",
         "kind": "retailer_page",
         "text": "Lists an OP-10 One Piece booster box at ILS 1,000, in stock. The page does not say the edition.",
-        "text_he": "מציגה קופסת One Piece OP-10 ב-1,000 ש\"ח, במלאי. בעמוד לא כתובה המהדורה.",
+        "text_he": "מציגה בוקס One Piece OP-10 ב-1,000 ש\"ח, במלאי. בעמוד לא כתובה המהדורה.",
         "quote": null
       },
       {
@@ -22050,7 +22050,7 @@
         "checked_at": "2026-12-24T11:32:00Z",
         "kind": "retailer_page",
         "text": "Sells Digimon booster boxes, such as BT-23 in English at ILS 450.",
-        "text_he": "מוכרת קופסאות Digimon, למשל BT-23 באנגלית ב-450 ש\"ח.",
+        "text_he": "מוכרת בוקסים של Digimon, למשל BT-23 באנגלית ב-450 ש\"ח.",
         "quote": null
       },
       {
@@ -22177,7 +22177,7 @@
         "checked_at": "2026-12-24T11:32:00Z",
         "kind": "retailer_page",
         "text": "Sells single One Piece packs, such as OP-17 at ILS 80 in English and ILS 25 in Japanese. No boxes were listed.",
-        "text_he": "מוכרת חבילות One Piece בודדות, למשל OP-17 ב-80 ש\"ח באנגלית וב-25 ש\"ח ביפנית. לא הופיעו קופסאות.",
+        "text_he": "מוכרת חבילות One Piece בודדות, למשל OP-17 ב-80 ש\"ח באנגלית וב-25 ש\"ח ביפנית. לא הופיעו בוקסים.",
         "quote": null
       },
       {
@@ -22493,7 +22493,7 @@
         "checked_at": "2026-12-24T12:57:00Z",
         "kind": "retailer_page",
         "text": "Lists an OP-18 One Piece booster box at CAD 269.95. The pre-order was sold out. The page does not say the edition.",
-        "text_he": "מציגה קופסת One Piece OP-18 ב-269.95 דולר קנדי. ההזמנה המוקדמת אזלה. בעמוד לא כתובה המהדורה.",
+        "text_he": "מציגה בוקס One Piece OP-18 ב-269.95 דולר קנדי. ההזמנה המוקדמת אזלה. בעמוד לא כתובה המהדורה.",
         "quote": null
       },
       {
@@ -22865,7 +22865,7 @@
         "checked_at": "2026-12-24T12:55:10Z",
         "kind": "retailer_page",
         "text": "One of six catalogue pages was read. Of the sealed products on it, Best Selection Vol. 3 was in stock at ILS 550. The OP-05 and EB-02 boxes were sold out.",
-        "text_he": "נקרא עמוד אחד מתוך שישה בקטלוג. מהמוצרים האטומים שבו, Best Selection Vol. 3 היה במלאי ב-550 ש\"ח. הקופסאות של OP-05 ו-EB-02 אזלו.",
+        "text_he": "נקרא עמוד אחד מתוך שישה בקטלוג. מהמוצרים האטומים שבו, Best Selection Vol. 3 היה במלאי ב-550 ש\"ח. הבוקסים של OP-05 ו-EB-02 אזלו.",
         "quote": null
       }
     ],
@@ -23049,7 +23049,7 @@
         "checked_at": "2026-12-24T12:59:20Z",
         "kind": "retailer_page",
         "text": "Listed an OP-18 One Piece box at USD 139.99, in stock. The page does not say the edition.",
-        "text_he": "הציגה קופסת One Piece OP-18 ב-139.99 דולר, במלאי. בעמוד לא כתובה המהדורה.",
+        "text_he": "הציגה בוקס One Piece OP-18 ב-139.99 דולר, במלאי. בעמוד לא כתובה המהדורה.",
         "quote": null
       }
     ],
@@ -23880,7 +23880,7 @@
         "checked_at": "2026-12-24T13:26:30Z",
         "kind": "retailer_page",
         "text": "Lists 66 One Piece items, among them an OP-18 box at JPY 7,060. No Naruto was seen.",
-        "text_he": "מציגה 66 מוצרי One Piece, ביניהם קופסת OP-18 ב-7,060 ין. לא נראה שם נארוטו.",
+        "text_he": "מציגה 66 מוצרי One Piece, ביניהם בוקס OP-18 ב-7,060 ין. לא נראה שם נארוטו.",
         "quote": null
       }
     ],
@@ -23952,7 +23952,7 @@
         "checked_at": "2026-12-24T13:26:30Z",
         "kind": "retailer_page",
         "text": "5 boxes.",
-        "text_he": "5 קופסאות.",
+        "text_he": "5 בוקסים.",
         "quote": null
       },
       "restrictions": null,
@@ -24002,7 +24002,7 @@
         "checked_at": "2026-12-24T13:26:30Z",
         "kind": "retailer_page",
         "text": "Orders start at 5 boxes and allow up to 50 of one item.",
-        "text_he": "הזמנה מתחילה ב-5 קופסאות, ועד 50 ממוצר אחד.",
+        "text_he": "הזמנה מתחילה ב-5 בוקסים, ועד 50 ממוצר אחד.",
         "quote": null,
         "topic": "minimum_quantity"
       },
@@ -24066,7 +24066,7 @@
         "checked_at": "2026-12-24T14:01:00Z",
         "kind": "retailer_page",
         "text": "Lists Bandai's Naruto box NT-01 in English at EUR 160 and the three starter decks at EUR 25 each. All four are marked unavailable.",
-        "text_he": "מציגה את קופסת הנארוטו NT-01 של Bandai באנגלית ב-160 אירו, ואת שלוש חפיסות ההתחלה ב-25 אירו כל אחת. כל הארבע מסומנות כלא זמינות.",
+        "text_he": "מציגה את בוקס הנארוטו NT-01 של Bandai באנגלית ב-160 אירו, ואת שלוש חפיסות ההתחלה ב-25 אירו כל אחת. כל הארבע מסומנות כלא זמינות.",
         "quote": null
       },
       {
@@ -24207,7 +24207,7 @@
         "checked_at": "2026-12-24T14:00:20Z",
         "kind": "retailer_page",
         "text": "Lists an OP-18 One Piece box at EUR 140, available now. The page does not say the edition.",
-        "text_he": "מציגה קופסת One Piece OP-18 ב-140 אירו, זמינה מיד. בעמוד לא כתובה המהדורה.",
+        "text_he": "מציגה בוקס One Piece OP-18 ב-140 אירו, זמין מיד. בעמוד לא כתובה המהדורה.",
         "quote": null
       },
       {
@@ -24351,7 +24351,7 @@
         "checked_at": "2026-12-24T14:00:35Z",
         "kind": "retailer_page",
         "text": "For high-demand items it does not sell full boxes or cases.",
-        "text_he": "במוצרים מבוקשים היא לא מוכרת קופסאות או קייסים שלמים.",
+        "text_he": "במוצרים מבוקשים היא לא מוכרת בוקסים או קייסים שלמים.",
         "quote": null,
         "topic": "allocation"
       }
@@ -24397,7 +24397,7 @@
         "checked_at": "2026-12-24T13:59:45Z",
         "kind": "retailer_page",
         "text": "Lists an OP-18 One Piece case of 12 boxes at USD 2,159.88 and a box at USD 179.99. The pages do not say the edition or whether they are in stock.",
-        "text_he": "מציגה קייס OP-18 של One Piece עם 12 קופסאות ב-2,159.88 דולר, וקופסה ב-179.99 דולר. בעמודים לא כתוב מה המהדורה ואם הם במלאי.",
+        "text_he": "מציגה קייס OP-18 של One Piece עם 12 בוקסים ב-2,159.88 דולר, ובוקס ב-179.99 דולר. בעמודים לא כתוב מה המהדורה ואם הם במלאי.",
         "quote": null
       }
     ],
@@ -24586,7 +24586,7 @@
         "checked_at": "2026-12-24T14:00:20Z",
         "kind": "retailer_page",
         "text": "Sells One Piece card sets. The sets on the page were out of stock, and it showed no booster boxes.",
-        "text_he": "מוכרת סטים של קלפי One Piece. הסטים שבעמוד אזלו, ולא הופיעו בו קופסאות בוסטרים.",
+        "text_he": "מוכרת סטים של קלפי One Piece. הסטים שבעמוד אזלו, ולא הופיעו בו בוקסים של בוסטרים.",
         "quote": null
       }
     ],
@@ -24731,7 +24731,7 @@
         "checked_at": "2026-12-24T13:59:10Z",
         "kind": "retailer_page",
         "text": "Lists English One Piece boxes marked available, among them OP-18 at EUR 138.",
-        "text_he": "מציגה קופסאות One Piece באנגלית שמסומנות כזמינות, ביניהן OP-18 ב-138 אירו.",
+        "text_he": "מציגה בוקסים של One Piece באנגלית שמסומנים כזמינים, ביניהם OP-18 ב-138 אירו.",
         "quote": null
       },
       {

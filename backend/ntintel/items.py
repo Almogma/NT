@@ -86,7 +86,7 @@ class Item(BaseModel):
 
 UNITS = {
     "booster_pack": Text(en="booster pack", he="חבילת בוסטר"),
-    "booster_box": Text(en="booster box", he="קופסת בוסטרים"),
+    "booster_box": Text(en="booster box", he="בוקס בוסטרים"),
     "booster_case": Text(en="sealed case", he="קייס סגור"),
     "starter_deck": Text(en="starter deck", he="חפיסת התחלה"),
     "starter_display": Text(en="starter deck display", he="מארז חפיסות התחלה"),

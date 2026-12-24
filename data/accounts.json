@@ -53,7 +53,7 @@
         "checked_at": "2026-12-23T21:55:00Z",
         "kind": "supplier_document",
         "text": "The Naruto box is sold by invitation. Asking for one needs a free account.",
-        "text_he": "קופסת נארוטו נמכרת בהזמנה אישית. כדי לבקש הזמנה צריך חשבון חינמי.",
+        "text_he": "בוקס נארוטו נמכר בהזמנה אישית. כדי לבקש הזמנה צריך חשבון חינמי.",
         "quote": null
       }
     ],
@@ -252,7 +252,7 @@
         "checked_at": "2026-12-23T21:55:00Z",
         "kind": "supplier_document",
         "text": "Booster boxes are sold from one case, or in fives when products are mixed.",
-        "text_he": "קופסאות נמכרות מקייס אחד ומעלה, או בחמישיות כשמערבבים מוצרים.",
+        "text_he": "בוקסים נמכרים מקייס אחד ומעלה, או בחמישיות כשמערבבים מוצרים.",
         "quote": "1 case for standard booster boxes"
       },
       {
@@ -356,7 +356,7 @@
           "checked_at": "2026-12-23T21:55:00Z",
           "kind": "supplier_document",
           "text": "Quotes for businesses, from one box.",
-          "text_he": "הצעות מחיר לעסקים, החל מקופסה אחת.",
+          "text_he": "הצעות מחיר לעסקים, החל מבוקס אחד.",
           "quote": "No fixed minimum"
         }
       }
@@ -629,7 +629,7 @@
           "checked_at": "2026-12-23T12:23:00Z",
           "kind": "retailer_page",
           "text": "The box earns 149 points.",
-          "text_he": "הקופסה מזכה ב-149 נקודות.",
+          "text_he": "הבוקס מזכה ב-149 נקודות.",
           "quote": "You can get 149 points when purchasing"
         }
       }

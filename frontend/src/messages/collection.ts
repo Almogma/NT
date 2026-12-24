@@ -21,7 +21,7 @@ export const collection = {
   "col.condition": ["Condition", "מצב"],
   "condition.factory_sealed": ["Factory sealed", "סגור מהמפעל"],
   "condition.seal_damaged": ["Seal damaged", "האטימה פגומה"],
-  "condition.box_damaged": ["Box damaged", "הקופסה פגומה"],
+  "condition.box_damaged": ["Box damaged", "הבוקס פגום"],
   "condition.opened": ["Opened", "פתוח"],
   "condition.near_mint": ["Near mint", "כמו חדש"],
   "condition.lightly_played": ["Lightly played", "שחיקה קלה"],

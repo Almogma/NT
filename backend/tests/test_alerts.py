@@ -24,7 +24,7 @@ def item(**changes) -> Item:
     values = {
         "id": "a",
         "kind": "restock",
-        "title": Text(en="Box is back", he="הקופסה חזרה"),
+        "title": Text(en="Box is back", he="הבוקס חזר"),
         "url": "https://example.com/box",
         "source": "shop",
         "status": "unverified",

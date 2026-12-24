@@ -75,7 +75,7 @@ export const routes = {
   "routes.atleast": ["At least {amount}", "לפחות {amount}"],
   "routes.known": ["The part that is known", "החלק הידוע"],
   "routes.total": ["Total", "סך הכול"],
-  "routes.perbox": ["For each box", "לכל קופסה"],
+  "routes.perbox": ["For each box", "לכל בוקס"],
   "routes.percase": ["For each case", "לכל קייס"],
   "routes.shipments": ["Shipments", "משלוחים"],
   "routes.cheapest": ["Lowest total", "הסכום הנמוך ביותר"],

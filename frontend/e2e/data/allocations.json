@@ -9,7 +9,7 @@
     "checked_at": "2026-12-23T22:26:00Z",
     "kind": "retailer_page",
     "text": "Takes NT-01 pre-orders: HK$500 a box, HK$5,640 a case of 12. Supply is not guaranteed.",
-    "text_he": "מקבלת הזמנות מוקדמות ל-NT-01: ‏HK$500 לקופסה, HK$5,640 לקייס של 12. האספקה לא מובטחת.",
+    "text_he": "מקבלת הזמנות מוקדמות ל-NT-01: ‏HK$500 לבוקס, HK$5,640 לקייס של 12. האספקה לא מובטחת.",
     "quote": "不保單"
    }
   },
@@ -20,7 +20,7 @@
     "checked_at": "2026-12-23T22:26:00Z",
     "kind": "retailer_page",
     "text": "Takes NT-01 pre-orders: HK$500 a box, HK$5,640 a case of 12. Supply is not guaranteed.",
-    "text_he": "מקבלת הזמנות מוקדמות ל-NT-01: ‏HK$500 לקופסה, HK$5,640 לקייס של 12. האספקה לא מובטחת.",
+    "text_he": "מקבלת הזמנות מוקדמות ל-NT-01: ‏HK$500 לבוקס, HK$5,640 לקייס של 12. האספקה לא מובטחת.",
     "quote": "不保單"
    }
   },
@@ -319,7 +319,7 @@
     "checked_at": "2026-12-23T08:56:00Z",
     "kind": "retailer_page",
     "text": "Pre-orders start only after an allocation is received. 12 displays make a sealed case.",
-    "text_he": "הזמנות מוקדמות נפתחות רק אחרי קבלת הקצאה. 12 קופסאות תצוגה הן קייס אטום.",
+    "text_he": "הזמנות מוקדמות נפתחות רק אחרי קבלת הקצאה. 12 בוקסים הם קייס אטום.",
     "quote": null
    }
   },
@@ -509,7 +509,7 @@
     "checked_at": "2026-12-23T17:43:00Z",
     "kind": "retailer_page",
     "text": "Lists a sealed case of 12 boxes. Says allocations are not confirmed by the distributor.",
-    "text_he": "מוצע קייס אטום של 12 קופסאות. בחנות מציינים שהמפיץ עדיין לא אישר הקצאות.",
+    "text_he": "מוצע קייס אטום של 12 בוקסים. בחנות מציינים שהמפיץ עדיין לא אישר הקצאות.",
     "quote": null
    }
   },
@@ -951,7 +951,7 @@
     "checked_at": "2026-12-23T17:43:00Z",
     "kind": "retailer_page",
     "text": "The distributor may deliver fewer boxes than ordered.",
-    "text_he": "המפיץ עשוי לספק פחות קופסאות ממה שהוזמן.",
+    "text_he": "המפיץ עשוי לספק פחות בוקסים ממה שהוזמן.",
     "quote": null
    }
   },
@@ -963,7 +963,7 @@
     "checked_at": "2026-12-23T17:43:00Z",
     "kind": "retailer_page",
     "text": "The distributor may deliver fewer boxes than ordered.",
-    "text_he": "המפיץ עשוי לספק פחות קופסאות ממה שהוזמן.",
+    "text_he": "המפיץ עשוי לספק פחות בוקסים ממה שהוזמן.",
     "quote": null
    }
   },

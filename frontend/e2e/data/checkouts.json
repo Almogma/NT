@@ -48,7 +48,7 @@
           "checked_at": "2026-12-24T06:43:00Z",
           "kind": "retailer_page",
           "text": "One sealed case of 12 boxes per customer at most.",
-          "text_he": "לכל היותר קייס סגור אחד של 12 קופסאות ללקוח.",
+          "text_he": "לכל היותר קייס סגור אחד של 12 בוקסים ללקוח.",
           "quote": "MAX 1 CASE POR CLIENTE"
         }
       },
@@ -64,7 +64,7 @@
           "checked_at": "2026-12-24T06:43:00Z",
           "kind": "retailer_page",
           "text": "An order of 12 boxes is sent as a sealed case.",
-          "text_he": "הזמנה של 12 קופסאות נשלחת כקייס סגור.",
+          "text_he": "הזמנה של 12 בוקסים נשלחת כקייס סגור.",
           "quote": "COMPRANDO 12 UNIDADES SE SIRVE CASE SELLADA"
         }
       },

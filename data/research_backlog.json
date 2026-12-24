@@ -137,7 +137,7 @@
     "country": "US",
     "website": "https://www.collectorscache.com/",
     "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. The shop itself was not checked yet. Bandai names it in its shop list for the Gundam trial event.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה. Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam.",
+    "reason_he": "אתר מעריצים (hokagetcg.com) מציג בוקס NT-01 בחנות הזו. החנות עצמה עוד לא נבדקה. Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam.",
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T18:59:30Z"
@@ -148,7 +148,7 @@
     "country": null,
     "website": "https://dungeonmarvels.com/",
     "reason": "A comparison page links to its NT-01 box. The shop page could not be read.",
-    "reason_he": "אתר השוואה מקשר לקופסת NT-01 שלה. דף החנות לא נקרא.",
+    "reason_he": "אתר השוואה מקשר לבוקס NT-01 שלה. דף החנות לא נקרא.",
     "next_step": "Try again, then check stock, shipping and company details.",
     "next_step_he": "לנסות שוב, ואז לבדוק מלאי, משלוחים ופרטי חברה.",
     "found_at": "2026-12-24T04:30:02Z"
@@ -324,7 +324,7 @@
     "country": "BG",
     "website": "https://hobbygamesbg.com/",
     "reason": "Search results show One Piece booster boxes on pre-order. The page did not open. Bandai names it in its shop list for the Gundam trial event.",
-    "reason_he": "בתוצאות החיפוש מופיעות קופסאות One Piece בהזמנה מוקדמת. הדף לא נפתח. Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam.",
+    "reason_he": "בתוצאות החיפוש מופיעים בוקסים של One Piece בהזמנה מוקדמת. הדף לא נפתח. Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam.",
     "next_step": "Read its shipping page and its Bandai products.",
     "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
     "found_at": "2026-12-24T06:33:00Z"
@@ -357,7 +357,7 @@
     "country": "US",
     "website": "https://isleofgamesaz.com/",
     "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. Its checkout ships only within the US.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. הקופה שלה שולחת רק בתוך ארה\"ב.",
+    "reason_he": "אתר מעריצים (hokagetcg.com) מציג בוקס NT-01 בחנות הזו. הקופה שלה שולחת רק בתוך ארה\"ב.",
     "next_step": "Low priority. Add it only for use with a US forwarder.",
     "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מארה\"ב.",
     "found_at": "2026-12-23T19:00:00Z"
@@ -698,7 +698,7 @@
     "country": "RO",
     "website": "https://www.tcg-shop.ro/",
     "reason": "A Romanian shop with sealed One Piece boxes. It mentions delivery only within Romania.",
-    "reason_he": "חנות רומנית עם קופסאות One Piece אטומות. היא מזכירה משלוח רק בתוך רומניה.",
+    "reason_he": "חנות רומנית עם בוקסים אטומים של One Piece. היא מזכירה משלוח רק בתוך רומניה.",
     "next_step": "Low priority. Add it only for use with a local forwarder.",
     "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
     "found_at": "2026-12-24T06:33:00Z"
@@ -775,7 +775,7 @@
     "country": "US",
     "website": "https://victoryroadcollections.com/",
     "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. Its checkout ships only within the US.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג קופסת NT-01 בחנות הזו. הקופה שלה שולחת רק בתוך ארה\"ב.",
+    "reason_he": "אתר מעריצים (hokagetcg.com) מציג בוקס NT-01 בחנות הזו. הקופה שלה שולחת רק בתוך ארה\"ב.",
     "next_step": "Low priority. Add it only for use with a US forwarder.",
     "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מארה\"ב.",
     "found_at": "2026-12-23T19:00:00Z"
@@ -918,7 +918,7 @@
     "country": "IL",
     "website": "https://pokepopshop.net/",
     "reason": "A shop in Ramat Gan that lists a Japanese OP-02 box in web search. Its terms bar using any information from the site without permission.",
-    "reason_he": "חנות ברמת גן שמציגה קופסת OP-02 ביפנית לפי חיפוש ברשת. התקנון שלה אוסר להשתמש במידע מהאתר בלי אישור.",
+    "reason_he": "חנות ברמת גן שמציגה בוקס OP-02 ביפנית לפי חיפוש ברשת. התקנון שלה אוסר להשתמש במידע מהאתר בלי אישור.",
     "next_step": "Check it by hand only.",
     "next_step_he": "לבדוק ידנית בלבד.",
     "found_at": "2026-12-24T11:36:38Z"
@@ -940,7 +940,7 @@
     "country": "IL",
     "website": "https://ksp.co.il/",
     "reason": "Lists English One Piece boxes, such as OP-11 and PRB-02, in web search. Its product page did not open.",
-    "reason_he": "מציגה קופסאות One Piece באנגלית, כמו OP-11 ו-PRB-02, לפי חיפוש ברשת. עמוד המוצר לא נפתח.",
+    "reason_he": "מציגה בוקסים של One Piece באנגלית, כמו OP-11 ו-PRB-02, לפי חיפוש ברשת. עמוד המוצר לא נפתח.",
     "next_step": "Read the terms, then the One Piece prices and stock.",
     "next_step_he": "לקרוא את התקנון, ואז את המחירים והמלאי של One Piece.",
     "found_at": "2026-12-24T11:36:38Z"
@@ -1006,7 +1006,7 @@
     "country": "PT",
     "website": "https://www.weatherlightgames.pt/",
     "reason": "Bandai names it in its shop list for the Gundam trial event. It lists an English OP-14 One Piece box at EUR 179.90. Its delivery policy covers only mainland Portugal and does not mention Israel.",
-    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מציגה קופסת One Piece OP-14 באנגלית ב-179.90 אירו. מדיניות המשלוחים שלה עוסקת רק בפורטוגל היבשתית ולא מזכירה את ישראל.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מציגה בוקס One Piece OP-14 באנגלית ב-179.90 אירו. מדיניות המשלוחים שלה עוסקת רק בפורטוגל היבשתית ולא מזכירה את ישראל.",
     "next_step": "Read its terms, shipping page and Bandai products.",
     "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
     "found_at": "2026-12-24T12:57:25Z"
@@ -1094,7 +1094,7 @@
     "country": "GB",
     "website": "https://tokyotoys.com/",
     "reason": "Bandai names it in its shop list for the Gundam trial event. It sells One Piece boxes. Its checkout lists the US, not Israel by name.",
-    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מוכרת קופסאות One Piece. בקופה שלה מופיעה ארה\"ב, וישראל לא מופיעה בשמה.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מוכרת בוקסים של One Piece. בקופה שלה מופיעה ארה\"ב, וישראל לא מופיעה בשמה.",
     "next_step": "Read its terms, shipping page and Bandai products.",
     "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
     "found_at": "2026-12-24T14:01:20Z"

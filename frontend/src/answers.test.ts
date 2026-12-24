@@ -12,6 +12,7 @@ it("understands its own examples in both languages", () => {
 it("reads the edition, the unit, the code and the country", () => {
   expect(scopeOf("cheapest nt-01 english case", "cheapest")).toEqual({ language: "en", unit: "booster_case", product: "NT-01", country: null });
   expect(scopeOf("כמה עולה קופסה ביפנית", "cheapest")).toMatchObject({ language: "ja", unit: "booster_box", country: null });
+  expect(scopeOf("כמה עולה בוקס ביפנית", "cheapest").unit).toBe("booster_box");
   expect(scopeOf("which japanese distributors should i contact", "distributors")).toMatchObject({ language: null, country: "JP" });
   expect(scopeOf("לאילו מפיצים ביפן כדאי לפנות", "distributors")).toMatchObject({ country: "JP" });
 });
