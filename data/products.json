@@ -134,11 +134,16 @@
         "kind": "starter_display",
         "contains": "starter_deck",
         "quantity": 6,
-        "status": "unverified",
+        "status": "corroborated",
         "sources": [
           {
             "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
             "checked_at": "2026-12-22T22:07:00Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+            "checked_at": "2026-12-24T04:34:00Z",
             "kind": "retailer_page"
           }
         ]

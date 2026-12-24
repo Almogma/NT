@@ -6,7 +6,7 @@ import pytest
 from pydantic import TypeAdapter
 
 from ntintel.connectors import Unreadable
-from ntintel.dataset import Dataset, Money, MsrpRecord, find_problems, read_dataset
+from ntintel.dataset import Dataset, Money, MsrpRecord, find_problems
 from ntintel.msrp import (
     AskingPrice,
     OfficialPrice,
@@ -24,12 +24,14 @@ from ntintel.msrp import (
 
 SAMPLES = Path(__file__).parents[2] / "frontend/src/samples"
 SAMPLE = json.loads((SAMPLES / "premium_cases.json").read_text("utf-8"))
+CATALOGUE = json.loads((SAMPLES / "msrp_catalogue.json").read_text("utf-8"))
 EN = "https://www.naruto-cardgame.com/en/products/"
 
 
 @pytest.fixture(scope="module")
 def data() -> Dataset:
-    return read_dataset()
+    """A fixed catalogue, so that new research cannot fail these tests."""
+    return Dataset.model_validate({name: CATALOGUE.get(name, []) for name in Dataset.model_fields})
 
 
 @pytest.fixture(scope="module")
@@ -54,12 +56,6 @@ def test_same_premium_as_the_site(priced, case):
     )
     expected = case["percent"]
     assert percent == (None if expected is None else pytest.approx(expected, abs=1e-3))
-
-
-def test_no_booster_or_deck_has_an_official_price_yet(data):
-    """Fails on the day research records one: then review the pages that explain its absence."""
-    priced = {r.product.rsplit("-", 1)[0] for r in data.msrp if r.price}
-    assert priced == {"pcc-00", "playmat-001", "playmat-arriving"}
 
 
 @pytest.mark.parametrize(

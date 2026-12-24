@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import sample from "./samples/premium_cases.json";
 import { productById } from "./data";
 import type { Rates } from "./money";
@@ -6,6 +6,11 @@ import {
   applyOfficialReadings, badge, BANDS, estimate, estimatedPremium, byPremium, classify, equivalents, market, msrpRecords, msrpSteps, premium, premiumByLanguage, premiumHistory,
   reference, validBands, withinPremium, type MsrpRecord, type OfferLike, type OfficialReading, type Premium, type SellerOffer,
 } from "./msrp";
+
+// A fixed catalogue, so that new research cannot fail these tests.
+vi.mock("../../data/products.json", async () => ({ default: (await import("./samples/msrp_catalogue.json")).default.products }));
+vi.mock("../../data/msrp.json", async () => ({ default: (await import("./samples/msrp_catalogue.json")).default.msrp }));
+vi.mock("../../data/estimates.json", async () => ({ default: (await import("./samples/msrp_catalogue.json")).default.estimates }));
 
 const rates: Rates = {
   ilsPer: { ILS: 1, ...Object.fromEntries(Object.entries(sample.rates).map(([code, per]) => [code, 1 / per])) },
