@@ -43,3 +43,13 @@ test("a store with no answer about the USA says so, and can be filtered by it", 
   await page.locator("#main [name=sort]").selectOption("status");
   await expect(page.locator(".group-title").first()).toContainText("Confirmed by Bandai");
 });
+
+test("a store that ships to the USA says yes, with the page that says so", async ({ page }) => {
+  await page.goto("./#/suppliers?usa=1&israel=1&trust=credible");
+  await expect(page.locator(".pick[aria-current]")).toHaveCount(4);
+  const card = page.locator("#main .supplier").first();
+  await expect(card.locator(".reach-yes")).toHaveCount(2);
+  await card.locator(".proof-box summary").click();
+  const usa = card.locator(".proof-box h3", { hasText: "Shipping to the USA" }).locator("+ ul a.source");
+  await expect(usa.first()).toHaveAttribute("href", /^https:/);
+});
