@@ -2,11 +2,11 @@ import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { TelegramError, body, caller, type Call } from "./api";
 import { CATEGORY_IDS, MODES } from "./categories";
-import { deliver, type Sender } from "./deliver";
+import { deliver, roundDue, type Sender } from "./deliver";
 import { exampleCard, exampleEvent } from "./examples";
 import { PICTURES } from "./pictures";
 import { hash, picture, renderBundle, renderCard, renderEvent, web } from "./render";
-import { COMMANDS, briefing, offerList, open, press, prices, settingsPage, type World } from "./screens";
+import { COMMANDS, briefing, offerList, open, press, prices, roundup, settingsPage, type World } from "./screens";
 import { DEFAULTS, decide, decode, encode, modeOf, nextHour, type Marks, type Settings } from "./settings";
 import { Store } from "./store";
 import type { Card, Cards, Event } from "./types";
@@ -62,6 +62,7 @@ beforeEach(async () => {
   store = new Store(env.DB);
   to = { call, chat: OWNER, store };
   await store.put("owner", String(OWNER));
+  await store.put("round", `2026-12-24 17 ${NOW}`);
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
     const name = /\/(\w+)\.json$/.exec(url)?.[1] ?? "";
     return files[name] ? Response.json(files[name], { headers: { etag: '"1"' } }) : new Response(null, { status: 404 });
@@ -111,7 +112,7 @@ test("a shop's name cannot add markup, and a bad address gets no button", () => 
 
 test("prices are shown as asked and in the owner's currency, against a named reference", () => {
   const { text } = renderEvent(news("x", "super_hot"), settings({ language: "en" }), { rates: data.rates });
-  expect(text).toContain("$109 USD (≈ ₪327)");
+  expect(text).toContain("<b>₪327</b> · $109 USD");
   expect(text).toContain("6% below our estimate");
   expect(text).toContain("Bandai has published no price yet");
   expect(renderEvent(news("x", "super_hot"), settings({ language: "en", currency: "USD" }), { rates: data.rates }).text).not.toContain("≈");
@@ -377,7 +378,7 @@ test("a forwarded post is judged, and nothing of it is kept", async () => {
   expect(text).toContain("65% מתחת לאומדן שלנו");
   await write("hello there");
   expect(calls.at(-1)!.body.text).toContain("לא מצאתי");
-  expect((await env.DB.prepare("SELECT value FROM meta").all<{ value: string }>()).results).toEqual([{ value: String(OWNER) }]);
+  expect((await env.DB.prepare("SELECT value FROM meta").all<{ value: string }>()).results).toEqual([{ value: String(OWNER) }, { value: `2026-12-24 17 ${NOW}` }]);
 });
 
 test("changes as the monitoring writes them", () => {
@@ -398,20 +399,63 @@ test("the two editions of one release are told apart", () => {
   expect(open(world(), "releases")!.text).not.toMatch(/🇬🇧|🇯🇵/);
 });
 
-test("reliable shops lead a list, and the others are counted apart with a warning", () => {
-  const seller = (id: string, credibility: number | null, tier: string): Card => { const c = offer(id, { tier }); return { ...c, product: { ...c.product, unit: "booster_case" }, supplier: { ...c.supplier!, id, name: id, credibility } }; };
-  const w = world({ data: { ...data, cards: [seller("Market", null, "needs_verification"), seller("Low", 52, "standard"), seller("Good", 89, "interesting"), seller("Doubt", 80, "needs_verification")] } });
-  const first = open(w, "cases")!;
-  expect(first.text).toContain("Good");
-  expect(first.text).toContain("1 מתוך 1");
-  expect(first.text).toContain("▰▰▰▰▰▰▰▰▰▱");
-  expect(first.text).not.toContain("⚠️");
-  expect(first.photo).toContain("booster_case");
-  const rest = [1, 2, 3].map((at) => open(w, "cases", at)!.text);
-  expect(rest.every((x) => x.includes("⚠️") && x.includes("מתוך 3"))).toBe(true);
-  expect(rest.find((x) => x.includes("Market"))).toContain("אין ציון אמינות");
-  expect(rest.find((x) => x.includes("Low"))).toContain("נמוך");
-  expect(open(w, "cases", 99)!.text).toContain("3 מתוך 3");
+const seller = (id: string, credibility: number | null, more: Partial<Card> = {}): Card => { const c = offer(id, { tier: "standard" }); return { ...c, product: { ...c.product, unit: "booster_case" }, supplier: { ...c.supplier!, id, name: id, credibility }, ...more }; };
+
+test("neither a list nor a push shows a shop without a score of 70", () => {
+  const cards = [seller("Market", null), seller("Low", 69), seller("Good", 70), seller("Doubt", 80, { tier: "needs_verification" })];
+  const suppliers = cards.map((c) => ({ ...data.suppliers[0]!, ...c.supplier!, id: c.id }));
+  const w = world({ data: { ...data, cards, suppliers }, recent: cards.map((card) => news(card.id, "sealed_case", { card })) });
+  const pages = [...COMMANDS.flatMap((c) => [0, 1, 2, 3].map((at) => open(w, c, at)!.text)), roundup(w, 0).text].join();
+  expect(pages).toContain("Good");
+  expect(pages).toContain("Doubt");
+  expect(pages).not.toMatch(/Market|Low/);
+  expect(open(w, "cases")!.text).toContain("1 מתוך 2");
+  expect(open(w, "cases")!.photo).toContain("booster_case");
+  expect(open(w, "cases", 99)!.text).toContain("דורשת אימות");
+  for (const [card, send] of cards.map((c, i) => [c, i > 1 ? "now" : "no"] as const)) expect(decide(news("x", "sealed_case", { card, tags: ["push"] }), DEFAULTS, { ...none, followed: new Set([card.product.id]) }, NOW).send, card.id).toBe(send);
+  expect(decide(news("x", "new_supplier", { card: null, supplier: suppliers[0]! }), DEFAULTS, none, NOW).send).toBe("no");
+  expect(decide(news("x", "deadline", { card: null, tags: ["push"] }), DEFAULTS, none, NOW).send).toBe("no");
+});
+
+test("of One Piece only blisters come, with their own switch and the pages of that game", () => {
+  const blister = seller("Sea", 85, { game: "one-piece", product: { id: "op-18-blister-fr", name: "Blister", code: "OP-18", language: "fr", unit: "blister" } });
+  const box = { ...blister, id: "Box", product: { ...blister.product, unit: "booster_box" } };
+  const w = world({ data: { ...data, cards: [blister, box] } });
+  expect(open(w, "onepiece")!.text).toContain("1 מתוך 1");
+  expect(open(w, "onepiece")!.photo).toMatch(/op-18-blister-fr/);
+  expect(open(w, "latest")!.text + open(w, "prices")!.text).not.toContain("OP-18");
+  const at = (card: Card, s = DEFAULTS, tags = ["push"]) => decide(news("x", "restock", { game: "one-piece", card, tags }), s, none, NOW).send;
+  expect([at(blister), at(box), at(blister, DEFAULTS, []), at(blister, settings({ categories: ["restock"] }))]).toEqual(["now", "no", "no", "no"]);
+  const m = renderEvent(news("x", "restock", { game: "one-piece", card: blister }), settings());
+  expect(m.text).toContain("One Piece");
+  expect(JSON.stringify(m.buttons)).toContain("/NT/one-piece/#/opportunities");
+});
+
+test("other news of the same shop stands under the message", () => {
+  const { text } = renderEvent(news("x", "restock", { also: [{ title: { en: "A <deck> too", he: "גם <חפיסה>" }, url: "https://shop.example/d" }] }), settings());
+  wellFormed(text);
+  expect(text).toContain('<a href="https://shop.example/d">גם &lt;חפיסה&gt;</a>');
+});
+
+test("a round-up comes every three hours by day, once, and with a sound only when something is new", async () => {
+  const at = (clock: string) => roundDue(DEFAULTS, `2026-12-24 17 ${NOW}`, Date.parse(clock));
+  expect(at("2026-12-24T17:58:00Z")).toBeNull();
+  expect(at("2026-12-24T18:00:00Z")).toBe("2026-12-24 20");
+  expect(at("2026-12-24T22:30:00Z")).toBeNull();
+  expect(at("2026-12-25T06:00:00Z")).toBe("2026-12-25 8");
+  expect(roundDue(settings({ categories: [] }), undefined, NOW)).toBeNull();
+  const hours = 3 * 3_600_000;
+  await tick(env, env.ADDRESS, NOW + hours, call);
+  await tick(env, env.ADDRESS, NOW + hours + 120_000, call);
+  const sent = () => calls.filter((c) => c.method === "sendMessage");
+  expect(sent()).toHaveLength(1);
+  expect(sent()[0]!.body.disable_notification).toBe(true);
+  wellFormed(sent()[0]!.body.text);
+  await store.add([news("n", "price_drop", { at: new Date(NOW + hours + 60_000).toISOString() })], "2026");
+  await tick(env, env.ADDRESS, NOW + 2 * hours, call);
+  const last = sent().at(-1)!.body;
+  expect(last.text).toContain("חדשות n");
+  expect(last.disable_notification).toBeUndefined();
 });
 
 test("what the monitoring marks for a push comes by itself, and the rest of its kind does not", () => {

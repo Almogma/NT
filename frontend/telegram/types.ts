@@ -35,6 +35,8 @@ export interface Shipping {
 }
 export interface Card {
   id: string;
+  /** Missing means Naruto. */
+  game?: string | null;
   tier: string;
   active: boolean;
   url: string;
@@ -87,11 +89,15 @@ export interface Event {
   key: string;
   at: string;
   category: string;
+  /** Missing means Naruto. */
+  game?: string | null;
+  /** Other news of the same shop from the same pass, told under this one. */
+  also?: { title: Words; url?: string | null }[] | null;
   /** 1 is the most urgent, 3 the least. */
   priority: number;
   /** May come in quiet hours, when the owner allows it. */
   critical?: boolean;
-  /** What else it is about: push, trusted, sealed_case, wholesale, shipmycards, estimate, test. */
+  /** What else it is about: push, trusted, unverified, sealed_case, wholesale, shipmycards, estimate, test. */
   tags?: string[];
   ref?: string | null;
   previous?: string | null;

@@ -1,4 +1,5 @@
 /** What the bot can write about. The order is part of the settings code that the site makes: add at the end only. */
+import { ONE_PIECE, isBlister } from "./trust";
 import type { Event } from "./types";
 
 export const CATEGORIES = {
@@ -23,30 +24,40 @@ export const CATEGORIES = {
   sold_out: ["⛔", "Sold out", "אזל"],
   social: ["💬", "Social media post", "פוסט ברשתות"],
   update: ["📰", "Other update", "עדכון אחר"],
-  // A box or a case at a shop with a good score, a bargain or not.
+  // A bargain or not.
   trusted_offer: ["🛡", "Box or case at a reliable shop", "בוקס או קייס בחנות אמינה"],
+  news: ["🗞", "Naruto news", "חדשות נארוטו"],
+  one_piece: ["🏴‍☠️", "One Piece, blisters only", "וואן פיס, רק בליסטרים"],
+  roundup: ["🧭", "Round-up every 3 hours", "סיכום כל 3 שעות"],
 } as const satisfies Record<string, readonly [string, string, string]>;
 
 export type Category = keyof typeof CATEGORIES;
 export const CATEGORY_IDS = Object.keys(CATEGORIES) as Category[];
 export const isCategory = (id: string): id is Category => Object.hasOwn(CATEGORIES, id);
 
+const NEWS = new Set(["update", "social"]);
 /**
  * Everything that a piece of news is about: its own category, and what its tags add. The monitoring puts the tag "push" on what
- * the owner should hear of without asking: a box or a case at a reliable shop that can be bought, and official news that matters.
+ * the owner should hear of without asking.
  */
-export function about({ category, tags = [] }: Pick<Event, "category" | "tags">): string[] {
-  const more = tags.includes("push") ? [category === "official" || category === "new_product" ? "official" : "trusted_offer"] : [];
-  return [category, ...tags, ...more];
+export function about(event: Pick<Event, "category" | "tags" | "card" | "game">): string[] {
+  const { category, tags = [] } = event;
+  // Another game has one switch for all, and only what the owner asked of it passes.
+  if ((event.game ?? event.card?.game) === ONE_PIECE) return tags.includes("push") && event.card && isBlister(event.card) ? ["one_piece"] : [];
+  const all = [category, ...tags];
+  if (!tags.includes("push")) return all;
+  if (category === "official" || (category === "new_product" && !event.card)) return [...all, "official"];
+  if (NEWS.has(category)) return [...all, "news"];
+  return ABOUT_OFFERS.has(category) || event.card ? [...all, "trusted_offer"] : all;
 }
 
 /** Sorted by what a message says of the offer: the filters for price, score and shipping apply to these. */
-export const ABOUT_OFFERS = new Set<string>(["super_hot", "hot_deal", "good_price", "shipmycards_deal", "new_preorder", "restock", "price_drop", "sealed_case", "wholesale", "needs_verification", "price_rise", "sold_out", "trusted_offer"]);
+export const ABOUT_OFFERS = new Set<string>(["super_hot", "hot_deal", "good_price", "shipmycards_deal", "new_preorder", "restock", "price_drop", "sealed_case", "wholesale", "needs_verification", "price_rise", "sold_out", "trusted_offer", "one_piece"]);
 
 export const MODES = {
-  deals: ["super_hot", "hot_deal", "good_price", "shipmycards_deal", "official", "health", "trusted_offer"],
+  deals: ["super_hot", "hot_deal", "good_price", "shipmycards_deal", "official", "deadline", "new_supplier", "shipping_update", "health", "trusted_offer", "news", "one_piece", "roundup"],
   // Everything that was verified enough. The rest can be added one by one.
-  all: ["super_hot", "hot_deal", "good_price", "shipmycards_deal", "new_product", "new_preorder", "restock", "price_drop", "sealed_case", "wholesale", "new_supplier", "shipping_update", "official", "deadline", "risk", "health", "trusted_offer"],
+  all: ["super_hot", "hot_deal", "good_price", "shipmycards_deal", "new_product", "new_preorder", "restock", "price_drop", "sealed_case", "wholesale", "new_supplier", "shipping_update", "official", "deadline", "risk", "health", "trusted_offer", "news", "one_piece", "roundup"],
   official: ["new_product", "official", "deadline", "health"],
 } as const satisfies Record<string, readonly Category[]>;
 export type Mode = keyof typeof MODES;

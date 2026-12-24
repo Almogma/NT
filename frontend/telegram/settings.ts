@@ -1,6 +1,7 @@
 /** What the owner asked of the bot. The site packs it into a link, and the bot keeps the only true copy. */
 import { ABOUT_OFFERS, CATEGORY_IDS, MODES, about, isCategory, type Category, type Mode } from "./categories";
 import { ships } from "./shipping";
+import { vouched } from "./trust";
 import type { Event } from "./types";
 
 export const LANGUAGES = ["he", "en"] as const;
@@ -29,9 +30,9 @@ export interface Settings {
   digest: number | null;
 }
 
-/** On 24 December 2026 the owner asked for good prices at reliable shops, then to be told without asking of boxes and cases at reliable shops, and of official news. */
+/** On 24 December 2026 the owner asked for pushes without asking, found that good deals alone were too few, and got everything that helps to buy. */
 export const DEFAULTS: Settings = {
-  language: "he", currency: "ILS", detail: "normal", images: true, categories: [...MODES.deals], frequency: "instant",
+  language: "he", currency: "ILS", detail: "normal", images: true, categories: CATEGORY_IDS.filter((c) => (MODES.deals as readonly string[]).includes(c)), frequency: "instant",
   quiet: null, urgent: false, minScore: null, maxPremium: null, destinations: "any", digest: null,
 };
 
@@ -122,6 +123,8 @@ export function decide(event: Event, settings: Settings, marks: Marks, now: numb
   const shop = card?.supplier?.id ?? event.supplier?.id;
   // A warning about a shop matters also when its offers are muted.
   if (shop && marks.muted.has(shop) && event.category !== "risk") return no("muted");
+  // A shop without a good score is never told of, not even when its product is followed.
+  if (!vouched(event) && event.category !== "risk") return no("credibility");
   const wanted = card && (marks.followed.has(card.product.id) || marks.saved.has(card.id));
   if (!wanted) {
     // A price drop of a sealed case is news for whoever asked for sealed cases only.
@@ -141,7 +144,7 @@ export function decide(event: Event, settings: Settings, marks: Marks, now: numb
   return { send: "later", at: settings.frequency === "hourly" ? nextHour(now, (hourIn(now) + 1) % HOURS) : nextHour(now, settings.digest ?? 8) };
 }
 
-const covers = ({ from, to }: { from: number; to: number }, hour: number): boolean => (from <= to ? from <= hour && hour < to : hour >= from || hour < to);
+export const covers = ({ from, to }: { from: number; to: number }, hour: number): boolean => (from <= to ? from <= hour && hour < to : hour >= from || hour < to);
 const clock = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" });
 const part = (now: number, type: string): string => clock.formatToParts(now).find((p) => p.type === type)!.value;
 export const hourIn = (now: number): number => Number(part(now, "hour"));
