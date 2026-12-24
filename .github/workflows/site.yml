@@ -46,6 +46,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
       - run: node ../account-desk/check.mjs
+      - run: node ../share/check.mjs
       # The private page. It is checked here and published only by hand, never to Pages.
       - run: NT_DATA=fixed npm run build:desk && node desk/check.mjs
       - uses: actions/upload-pages-artifact@v5

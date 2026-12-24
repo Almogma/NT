@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Links to the site that end after a week, through a free Cloudflare Worker ([how](SHARING.md))
 - The home page of each game now answers five questions: how the market of boxes and cases stands today and which way it moved, what reliable stores ask against the reference price, which sets come next, which reliable stores sell them, and what is new. Everything that stood there before can be added again under "Customise this page", and has its own page
 - Prices in zloty, crowns, francs and Mexican pesos are converted too, so those stores are compared like the others
 - A price in Mexican pesos, New Taiwan dollars or Scandinavian crowns names its currency, so "$4,500" is not read as US dollars
