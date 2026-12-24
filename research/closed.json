@@ -87,5 +87,7 @@
   {"host": "cardboardcollectible.com", "reason": "Its terms bar robots or scraping."},
   {"host": "stompinggroundstcg.com", "reason": "Its terms bar robots or scraping."},
   {"host": "gtgames.ca", "reason": "Its terms bar robots or scraping."},
-  {"host": "masterofgames.es", "reason": "Its terms make a user answer for damage from robots and crawlers. Treated as closed to be safe."}
+  {"host": "masterofgames.es", "reason": "Its terms make a user answer for damage from robots and crawlers. Treated as closed to be safe."},
+  {"host": "titantoyz.com", "reason": "Its terms bar robots or scraping."},
+  {"host": "carddynasty.ca", "reason": "Its terms bar robots or scraping."}
 ]
