@@ -274,7 +274,7 @@
       "cards": true,
       "latest": "2026-06",
       "text": "Two buyers report paid orders that never came, one a One Piece box. The store says it found no matching order.",
-      "text_he": "שני קונים מדווחים על הזמנות ששולמו ולא הגיעו, אחת מהן קופסת One Piece. החנות אומרת שלא מצאה הזמנה מתאימה."
+      "text_he": "שני קונים מדווחים על הזמנות ששולמו ולא הגיעו, אחת מהן בוקס One Piece. החנות אומרת שלא מצאה הזמנה מתאימה."
      },
      {
       "topic": "cancellation",
@@ -2826,7 +2826,7 @@
       "direction": "negative",
       "reports": "several",
       "text": "Three buyers wrote in February and March 2025 that paid pre-orders never shipped, One Piece boxes among them, and that messages went unanswered.",
-      "text_he": "שלושה קונים כתבו בפברואר ובמרץ 2025 שהזמנות מוקדמות ששולמו לא נשלחו, גם של קופסאות One Piece, ושהודעות נשארו בלי מענה.",
+      "text_he": "שלושה קונים כתבו בפברואר ובמרץ 2025 שהזמנות מוקדמות ששולמו לא נשלחו, גם של בוקסים של One Piece, ושהודעות נשארו בלי מענה.",
       "latest": "2025-03",
       "cards": true
      },
@@ -3205,7 +3205,7 @@
       "reports": "one",
       "latest": "2026-11",
       "text": "Sealed boxes arrived damaged.",
-      "text_he": "קופסאות סגורות הגיעו פגומות."
+      "text_he": "בוקסים סגורים הגיעו פגומים."
      },
      {
       "topic": "delivery",
@@ -3463,7 +3463,7 @@
       "reports": "one",
       "latest": "2026-10",
       "text": "One box arrived damaged.",
-      "text_he": "קופסה אחת הגיעה פגומה."
+      "text_he": "בוקס אחד הגיע פגום."
      },
      {
       "topic": "international",
@@ -3743,7 +3743,7 @@
       "reports": "one",
       "latest": "2026-09",
       "text": "A damaged outer box with cut seals.",
-      "text_he": "קופסה חיצונית פגומה עם מדבקות חתוכות."
+      "text_he": "אריזה חיצונית פגומה עם מדבקות חתוכות."
      },
      {
       "topic": "international",
@@ -4209,7 +4209,7 @@
       "reports": "one",
       "latest": "2026-11",
       "text": "A pre-ordered box arrived on launch day.",
-      "text_he": "קופסה בהזמנה מוקדמת הגיעה ביום היציאה."
+      "text_he": "בוקס בהזמנה מוקדמת הגיע ביום היציאה."
      },
      {
       "topic": "delivery",
@@ -4234,7 +4234,7 @@
       "cards": true,
       "latest": "2026-08",
       "text": "A One Piece box arrived slightly damaged.",
-      "text_he": "קופסת One Piece הגיעה עם נזק קל."
+      "text_he": "בוקס One Piece הגיע עם נזק קל."
      },
      {
       "topic": "price",
@@ -4403,7 +4403,7 @@
       "direction": "negative",
       "reports": "several",
       "text": "Pre-orders, Pokémon boxes among them, came late or were cancelled after months.",
-      "text_he": "הזמנות מוקדמות, גם של קופסאות פוקימון, איחרו או בוטלו אחרי חודשים.",
+      "text_he": "הזמנות מוקדמות, גם של בוקסים של פוקימון, איחרו או בוטלו אחרי חודשים.",
       "latest": "2026-09",
       "cards": true
      },
@@ -4678,7 +4678,7 @@
       "cards": true,
       "latest": "2025-10",
       "text": "A buyer of two boxes, €204 in all, says one held cards that were not official.",
-      "text_he": "קונה של שתי קופסאות, 204 אירו בסך הכול, טוען שבאחת היו קלפים לא רשמיים."
+      "text_he": "קונה של שני בוקסים, 204 אירו בסך הכול, טוען שבאחד היו קלפים לא רשמיים."
      },
      {
       "topic": "refund",
@@ -4686,7 +4686,7 @@
       "reports": "one",
       "latest": "2025-10",
       "text": "Support asked for a video from sealed to open before a refund.",
-      "text_he": "התמיכה דרשה סרטון מקופסה סגורה ועד הפתיחה לפני החזר."
+      "text_he": "התמיכה דרשה סרטון מבוקס סגור ועד הפתיחה לפני החזר."
      }
     ],
     "caution": {
@@ -4783,7 +4783,7 @@
     "checked_at": "2026-12-23T20:59:00Z",
     "kind": "third_party_report",
     "text": "One public complaint from September 2026 claims that three paid One Piece pre-orders, 24 boxes in all, did not arrive on time. It is marked as resolved. The page does not say how.",
-    "text_he": "תלונה פומבית אחת מספטמבר 2026 טוענת ששלוש הזמנות מוקדמות ששולמו של One Piece, 24 קופסאות בסך הכול, לא הגיעו בזמן. היא מסומנת כפתורה. הדף לא מציין איך.",
+    "text_he": "תלונה פומבית אחת מספטמבר 2026 טוענת ששלוש הזמנות מוקדמות ששולמו של One Piece, 24 בוקסים בסך הכול, לא הגיעו בזמן. היא מסומנת כפתורה. הדף לא מציין איך.",
     "quote": null,
     "topic": "fulfilment",
     "direction": "against"
@@ -5595,7 +5595,7 @@
       "reports": "one",
       "latest": "2026-03",
       "text": "Cards were missing from sealed boxes, and little was replaced.",
-      "text_he": "קלפים היו חסרים בקופסאות סגורות, ורק מעט הוחלף.",
+      "text_he": "קלפים היו חסרים בבוקסים סגורים, ורק מעט הוחלף.",
       "cards": true
      },
      {
@@ -5604,7 +5604,7 @@
       "reports": "one",
       "latest": "2026-01",
       "text": "A booster box arrived with a damaged wrap.",
-      "text_he": "קופסת בוסטרים הגיעה באריזה פגומה.",
+      "text_he": "בוקס בוסטרים הגיע באריזה פגומה.",
       "cards": true
      },
      {
@@ -6401,7 +6401,7 @@
       "direction": "negative",
       "reports": "several",
       "text": "Boxes with small marks, or items missing from a collection.",
-      "text_he": "קופסאות עם פגמים קטנים, או פריטים חסרים ממארז."
+      "text_he": "בוקסים עם פגמים קטנים, או פריטים חסרים ממארז."
      }
     ],
     "caution": {
@@ -7655,7 +7655,7 @@
       "direction": "positive",
       "reports": "one",
       "text": "A display opened on the way was made good with other products of the same value.",
-      "text_he": "קופסה שנפתחה בדרך פוצתה במוצרים אחרים באותו ערך.",
+      "text_he": "בוקס שנפתח בדרך פוצה במוצרים אחרים באותו ערך.",
       "latest": "2026-10",
       "cards": true
      }
@@ -8452,7 +8452,7 @@
       "direction": "negative",
       "reports": "several",
       "text": "Damaged boxes.",
-      "text_he": "קופסאות פגומות.",
+      "text_he": "בוקסים פגומים.",
       "latest": "2026-12"
      },
      {
@@ -8664,7 +8664,7 @@
       "direction": "negative",
       "reports": "one",
       "text": "A buyer says three paid booster boxes were cancelled without a refund.",
-      "text_he": "קונה טוען ששלוש קופסאות ששולמו בוטלו בלי החזר.",
+      "text_he": "קונה טוען ששלושה בוקסים ששולמו בוטלו בלי החזר.",
       "latest": "2025-07"
      }
     ],

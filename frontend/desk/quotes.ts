@@ -39,7 +39,7 @@ const files = import.meta.glob<Rules>(["../../data/recognition.json", "../../gam
 const RULES = Object.fromEntries(ready.map((g) => [g.id, files[`../../${g.data}/recognition.json`]]));
 
 const UNITS: [RegExp, string][] = [
-  [/\b(case|carton)s?\b|קייס|קרטון|カートン|原箱/i, "case"], [/\b(box|boxes|display|displays)\b|קופס|דיספליי|ボックス|\bBOX\b|盒/i, "box"], [/\bdecks?\b|חפיס|デッキ/i, "deck"], [/\bpacks?\b|\bboosters?\b|חביל|パック/i, "pack"],
+  [/\b(case|carton)s?\b|קייס|קרטון|カートン|原箱/i, "case"], [/\b(box|boxes|display|displays)\b|קופס|בוקס|דיספליי|ボックス|\bBOX\b|盒/i, "box"], [/\bdecks?\b|חפיס|デッキ/i, "deck"], [/\bpacks?\b|\bboosters?\b|חביל|パック/i, "pack"],
 ];
 export const toUnit = (text: string): string | null => UNITS.find(([word]) => word.test(text))?.[1] ?? null;
 export function toLanguage(text: string): "en" | "ja" | null {
@@ -100,7 +100,7 @@ export function tidy(field: QuoteField, value: string): string | null {
 
 const HEADS: [QuoteField, RegExp][] = [
   ["casePrice", /(price|cost|מחיר).*(case|carton|קייס|קרטון)|(case|carton).*(price|cost)|per (case|carton)|カートン.*価格/i],
-  ["boxPrice", /(price|cost|מחיר).*(box|display|קופס)|(box|display).*(price|cost)|per box/i],
+  ["boxPrice", /(price|cost|מחיר).*(box|display|קופס|בוקס)|(box|display).*(price|cost)|per box/i],
   ["code", /^(code|sku|item( ?(no|number|code)\.?)?|product code|קוד.*|מק"?ט|品番|型番)$/i], ["product", /product|item|name|description|title|מוצר|שם|תיאור|商品/i], ["language", /lang|edition|שפה|מהדורה|言語/i],
   ["quantity", /qty|quantity|stock|avail|units|כמות|מלאי|数量|在庫/i], ["currency", /currency|מטבע|通貨/i], ["deposit", /deposit|מקדמה|内金/i], ["payBy", /(pay|payment).*(due|by|deadline|date)|due date|תשלום עד|支払/i],
   ["expires", /expir|valid (until|till|to)|תוקף|有効/i], ["shipping", /ship|freight|delivery|משלוח|送料/i], ["allocation", /alloc|הקצאה/i], ["unit", /unit|pack(ag|ing)|יחידה|אריזה|単位/i], ["supplier", /supplier|vendor|ספק/i],
@@ -174,7 +174,7 @@ export function fromText(source: string): QuoteLine[] {
         line.unit ??= read(unit, row);
       }
     }
-    const count = /(\d[\d,]*)\s*(?:x\s*)?(cases?|cartons?|box(?:es)?|displays?|קייסים|קרטונים|קופסאות)\b/i.exec(row) ?? /(\d[\d,]*)\s*(קייסים|קרטונים|קופסאות)/.exec(row);
+    const count = /(\d[\d,]*)\s*(?:x\s*)?(cases?|cartons?|box(?:es)?|displays?|קייסים|קרטונים|קופסאות|בוקסים)\b/i.exec(row) ?? /(\d[\d,]*)\s*(קייסים|קרטונים|קופסאות|בוקסים)/.exec(row);
     if (count && toUnit(count[2]!) === line.unit?.value) line.quantity = read(toNumber(count[1]!), count[0]);
     const kept = clean(line);
     if (kept.boxPrice || kept.casePrice) lines.push(kept);

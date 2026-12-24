@@ -61,7 +61,7 @@
         "checked_at": "2026-12-23T20:38:00Z",
         "kind": "retailer_page",
         "text": "Advises tracked shipping for sealed booster boxes, and insurance for cards worth $100 or more.",
-        "text_he": "ממליצה על משלוח עם מעקב לקופסאות אטומות, ועל ביטוח לקלפים בשווי 100 דולר ומעלה.",
+        "text_he": "ממליצה על משלוח עם מעקב לבוקסים אטומים, ועל ביטוח לקלפים בשווי 100 דולר ומעלה.",
         "quote": "For cards worth $100 or more, shipping insurance is worth it."
       }
     ],
@@ -593,7 +593,7 @@
         "checked_at": "2026-12-23T20:04:00Z",
         "kind": "retailer_page",
         "text": "Accepts sealed packs, boxes and cases.",
-        "text_he": "מקבלת חבילות, קופסאות וקייסים אטומים.",
+        "text_he": "מקבלת חבילות, בוקסים וקייסים אטומים.",
         "quote": "sealed packs, boxes and cases"
       }
     ],
@@ -694,7 +694,7 @@
         "checked_at": "2026-12-24T06:42:00Z",
         "kind": "retailer_page",
         "text": "Arizona: $5 for a box of cards. The page does not say whether a sealed booster box counts as one.",
-        "text_he": "אריזונה: ‏5 דולר לקופסת קלפים. הדף לא אומר אם קופסת בוסטרים אטומה נחשבת כזאת.",
+        "text_he": "אריזונה: ‏5 דולר לבוקס קלפים. הדף לא אומר אם בוקס בוסטרים אטום נחשב כזה.",
         "quote": null,
         "kind_of_fee": "incoming",
         "basis": "booster_box",
@@ -751,7 +751,7 @@
         "checked_at": "2026-12-24T06:42:00Z",
         "kind": "retailer_page",
         "text": "Oregon: $10 for a box of cards. The page does not say whether a sealed booster box counts as one. It may vary with size and the cost of forwarding to Arizona.",
-        "text_he": "אורגון: ‏10 דולר לקופסת קלפים. הדף לא אומר אם קופסת בוסטרים אטומה נחשבת כזאת. הסכום עשוי להשתנות לפי הגודל ועלות ההעברה לאריזונה.",
+        "text_he": "אורגון: ‏10 דולר לבוקס קלפים. הדף לא אומר אם בוקס בוסטרים אטום נחשב כזה. הסכום עשוי להשתנות לפי הגודל ועלות ההעברה לאריזונה.",
         "quote": null,
         "kind_of_fee": "incoming",
         "basis": "booster_box",

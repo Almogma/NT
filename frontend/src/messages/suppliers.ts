@@ -22,7 +22,7 @@ export const suppliers = {
   "suppliers.sort.status": ["Trust status", "רמת אמון"],
   "suppliers.sort.country": ["Country", "מדינה"],
   "suppliers.sort.name": ["Name", "שם"],
-  "suppliers.sort.price": ["Cheapest box", "הקופסה הזולה"],
+  "suppliers.sort.price": ["Cheapest box", "הבוקס הזול"],
   "suppliers.group.confirmed": ["Confirmed by Bandai", "אושרו על ידי בנדאי"],
   "suppliers.group.listing": ["Already list {game}", "כבר מציגים {game}"],
   "suppliers.group.potential": ["Potential suppliers", "ספקים פוטנציאליים"],

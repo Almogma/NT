@@ -36,7 +36,7 @@ def change(field: str, before, after, at, ref=OFFER, **more) -> Change:
         field=field,
         before=before,
         after=after,
-        title=Text(en="A box", he="קופסה"),
+        title=Text(en="A box", he="בוקס"),
         url="https://shop.test/box",
         method="monitoring",
         **more,

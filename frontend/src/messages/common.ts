@@ -133,7 +133,7 @@ export const common = {
   "country.none": ["Country not confirmed", "המדינה לא אומתה"],
 
   "kind.booster_pack": ["Booster pack", "חבילת בוסטר"],
-  "kind.booster_box": ["Booster box", "קופסת בוסטרים"],
+  "kind.booster_box": ["Booster box", "בוקס בוסטרים"],
   "kind.booster_case": ["Booster case", "קייס בוסטרים"],
   "kind.starter_deck": ["Starter deck", "חפיסת התחלה"],
   "kind.starter_display": ["Starter deck display", "דיספליי חפיסות התחלה"],
@@ -154,9 +154,9 @@ export const common = {
   "count.booster_pack.one": ["{n} booster pack", "חבילת בוסטר אחת"],
   "count.booster_pack.two": ["{n} booster packs", "שתי חבילות בוסטר"],
   "count.booster_pack.other": ["{n} booster packs", "{n} חבילות בוסטר"],
-  "count.booster_box.one": ["{n} booster box", "קופסת בוסטרים אחת"],
-  "count.booster_box.two": ["{n} booster boxes", "שתי קופסאות בוסטרים"],
-  "count.booster_box.other": ["{n} booster boxes", "{n} קופסאות בוסטרים"],
+  "count.booster_box.one": ["{n} booster box", "בוקס בוסטרים אחד"],
+  "count.booster_box.two": ["{n} booster boxes", "שני בוקסים של בוסטרים"],
+  "count.booster_box.other": ["{n} booster boxes", "{n} בוקסים של בוסטרים"],
   "count.starter_deck.one": ["{n} starter deck", "חפיסת התחלה אחת"],
   "count.starter_deck.two": ["{n} starter decks", "שתי חפיסות התחלה"],
   "count.starter_deck.other": ["{n} starter decks", "{n} חפיסות התחלה"],
@@ -194,7 +194,7 @@ export const common = {
 
   "price.none": ["No price shown", "לא מוצג מחיר"],
   "price.about": ["about {price}", "בערך {price}"],
-  "price.perbox": ["{price} per box", "{price} לקופסה"],
+  "price.perbox": ["{price} per box", "{price} לבוקס"],
   "price.norates": ["Exchange rates are not loaded", "שערי החליפין לא נטענו"],
 
   "art.note": ["Our illustration, not Bandai's artwork", "איור שלנו, לא של בנדאי"],
