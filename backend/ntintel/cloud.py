@@ -13,6 +13,7 @@ import os
 import re
 import sys
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
@@ -73,6 +74,11 @@ from ntintel.sites import Sites
 
 EARLY = timedelta(minutes=10)  # a pass may come a little early; do not skip a whole turn for it
 MAX_BACKOFF = timedelta(hours=24)
+# A short pass between two whole ones reads only a few pages, so it asks no shop for much.
+QUICK_PAGES = 10
+QUICK_OF_A_SHOP = 2
+QUICK_EARLY = timedelta(minutes=2)
+QUICK_LASTS = timedelta(hours=1)  # without a short pass for so long, none is counted on
 FEED_SIZE = 300
 HISTORY_POINTS = 500
 KNOWN_LINES = 3000
@@ -248,6 +254,8 @@ class State(Model):
     pace: dict[str, float] = {}  # by watch: how much longer or shorter than usual it waits
     told: dict[str, Told] = {}  # by opportunity: the last message about it
     round: Round | None = None
+    quick: list[str] = []  # the watches of the short passes, the most awaited first
+    quick_at: AwareDatetime | None = None
     shown: dict[str, Shown] = {}  # by offer: the last message that it opened or got cheaper
     good: dict[str, GoodPrice] = {}  # by opportunity still open: the price that was told
     etags: dict[str, str] = {}  # by address, so that an unchanged page is not sent again
@@ -294,7 +302,9 @@ class Pass:
         shop_pages: int | None = None,
         patience: int = SLOW_DOWN_AFTER,
         intervals: Intervals | None = None,
+        quick: bool = False,
     ) -> None:
+        self.quick = quick
         self.intervals = intervals or Intervals()
         self.data = data
         self.shop_pages = shop_pages  # how many a pass may read; the others wait for the next
@@ -304,7 +314,10 @@ class Pass:
         self.rates = rates
         self.now = now
         self.live = live.model_copy(deep=True) if live else Live(ran_at=now)
-        self.live.ran_at = now
+        if quick:
+            state.quick_at = now
+        else:  # Only whole passes show that the monitoring works.
+            self.live.ran_at = now
         self.live.every_minutes = EVERY_MINUTES
         self._take_back_editions()
         self.found: list[Item] = []
@@ -342,7 +355,7 @@ class Pass:
         ]
 
     def run(self) -> None:
-        for watch in self._due():
+        for watch in self._due_quickly() if self.quick else self._due():
             if not (_shares_a_limit(watch) and self.told_to_slow_down()):
                 self._check(watch, self.state.sources[watch.id])
         self._lay_shipping()
@@ -352,6 +365,26 @@ class Pass:
         self._remind()
         self._publish()
         self._measure()
+
+    def _due_quickly(self) -> list[Watch]:
+        """A few pages, the most awaited first, and of those the ones that waited longest."""
+        watches = {w.id: w for w in self.watched}
+        rank = {name: n // QUICK_PAGES for n, name in enumerate(self.state.quick)}
+        first = datetime.min.replace(tzinfo=UTC)
+        due, taken = [], Counter()
+        for name in sorted(
+            (n for n in rank if n in watches and n in self.state.sources),
+            key=lambda n: (rank[n], self.state.sources[n].last_attempt_at or first),
+        ):
+            source, watch = self.state.sources[name], watches[name]
+            if source.next_run_at and source.next_run_at > self.now + QUICK_EARLY:
+                continue
+            if any(watch.url == w.url for w in due) or taken[watch.url.host] >= QUICK_OF_A_SHOP:
+                continue
+            taken[watch.url.host] += 1
+            due.append(watch)
+        chosen = _alternate(due[:QUICK_PAGES])
+        return [*{w.id: w for first in chosen for w in self._on_page(first)}.values()]
 
     def _due(self) -> list[Watch]:
         """What this pass reads. Of the shops' pages, those that waited longest.
@@ -450,6 +483,9 @@ class Pass:
             # It counts every visitor from GitHub's addresses together, so this says nothing
             # of the page. It is asked half as often, not ever less.
             wait = 2 * every
+            if self._is_quick(watch):  # Less and less, down to half of what it was asked before.
+                usual = timedelta(minutes=self.minutes(watch, quick=False))
+                wait = min(every * 2 ** min(source.failures, 10), 2 * usual)
         source.next_run_at = self.now + max(wait, timedelta(seconds=min(retry_after, 7 * 86_400)))
 
     def _page(self, url: str) -> str:
@@ -464,8 +500,14 @@ class Pass:
             raise page
         return page
 
-    def minutes(self, watch: Watch) -> int:
+    def _is_quick(self, watch: Watch) -> bool:
+        lately = self.state.quick_at and self.now - self.state.quick_at < QUICK_LASTS
+        return bool(lately) and watch.kind == "retailer" and watch.id in self.state.quick
+
+    def minutes(self, watch: Watch, quick: bool = True) -> int:
         """How often a page should be read, by how much depends on it now. See `Intervals`."""
+        if quick and self._is_quick(watch):
+            return min(self.intervals.quick, self.minutes(watch, quick=False))
         usual, pace, want = watch.every_minutes, self._pace(watch), self.intervals
         if watch.kind not in ("official_site", "retailer"):
             return usual
@@ -1661,6 +1703,7 @@ def main() -> int:
     live, state = load(directory)
     settings, files, env = read_settings(), daily.Files.load(directory), dict(os.environ)
     # The stores are the same in every game, so only Naruto's pass checks their websites.
+    quick = env.get("QUICK") == "true"
     checks_stores = GAME.id == "naruto"
     if not checks_stores:
         files.sites = daily.Files.load(directory.parent).sites
@@ -1690,8 +1733,9 @@ def main() -> int:
             datetime.now(UTC),
             _rates_once(client),
             shop_pages=SHOP_PAGES,
-            patience=1 if resting else SLOW_DOWN_AFTER,
+            patience=1 if resting or quick else SLOW_DOWN_AFTER,
             intervals=settings.intervals,
+            quick=quick,
         )
         _read_discord(run, client, env, problems)
         run.run()
@@ -1703,13 +1747,14 @@ def main() -> int:
         record = review(run, files, settings, ratings, report_now=now, run_id=me["id"])
         try:
             outside = sites.Outside(client)
-            if checks_stores:
+            if checks_stores and not quick:
                 files.sites = sites.update(files.sites, data, files.trust, outside, run.now)
         except Exception:  # the pages were read already, and that must not be lost
             log.exception("the store websites were not checked")
             problems.append("The store websites were not checked in this pass.")
-        files.runs.add(record.model_copy(update=me))
-        files.runs.describe(settings, datetime.now(UTC))
+        if not quick:  # The record is of whole passes, and says that these come on time.
+            files.runs.add(record.model_copy(update=me))
+            files.runs.describe(settings, datetime.now(UTC))
         test = os.environ.get("TEST_NOTIFICATION") == "true"
         worker = settings.alerts.telegram == "worker"
         env = alerts.environment()
