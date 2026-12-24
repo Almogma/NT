@@ -50,11 +50,13 @@ function destinations(params: URLSearchParams): Html {
 function stockBar(params: URLSearchParams): Html {
   const [chosen, set, counts] = [answers(params).get("stock") ?? [], askedSet(params), tally(params, "stock", [...STOCKS])];
   const credible = (answers(params).get("trust") ?? []).includes("credible");
+  const local = (answers(params).get("country") ?? []).includes("IL");
   const total = [...counts.values()].reduce((n, x) => n + x, 0);
   const tab = (value: string, label: string, n: number, on: boolean) => html`<a href="${link("suppliers", params, { stock: value })}" data-stock="${value || "all"}" ${on && html`aria-current="true"`}><span>${label}</span><b>${formatNumber(n)}</b></a>`;
   return html`<div class="stock-bar"><label>${t("stock.set")} <select form="explorer" name="set">${options([["", t("stock.set.all")], ...[...SETS].toReversed().map(([id, p]): [string, string] => [id, p.code ? `${p.code} ${p.name}` : p.name])], set ?? "")}</select></label>
     <nav class="to-nav" aria-label="${t("stock.label")}">${tab("", t("filter.all"), total, !chosen.length)}${STOCKS.filter((s) => counts.get(s) || chosen.includes(s)).map((s) => tab(s, t(`stock.${s}`), counts.get(s)!, chosen.includes(s)))}</nav>
-    <a class="button small" data-credible href="${link("suppliers", params, { trust: credible ? "" : "credible" })}" ${credible && html`aria-current="true"`}>${icon(credible ? "check" : "shield")}${t("stock.credible")} <b>${formatNumber(tally(params, "trust", ["credible"]).get("credible")!)}</b></a></div>
+    <a class="button small" data-credible href="${link("suppliers", params, { trust: credible ? "" : "credible" })}" ${credible && html`aria-current="true"`}>${icon(credible ? "check" : "shield")}${t("stock.credible")} <b>${formatNumber(tally(params, "trust", ["credible"]).get("credible")!)}</b></a>
+    <a class="button small" data-local href="${link("suppliers", params, { country: local ? "" : "IL" })}" ${local && html`aria-current="true"`}>${flag("IL")}${t("stock.local")} <b>${formatNumber(tally(params, "country", ["IL"]).get("IL")!)}</b></a></div>
     <p class="fine">${t("stock.help")}</p>`;
 }
 

@@ -137,6 +137,7 @@ export const hunterView: View = {
         ${select(t("filter.checked"), "checked", checkedOptions(), params)}
         ${select(t("co.filter"), "stage", [all, ...STAGES.slice(1).map((s): [string, string] => [s, t("co.filter.from", { stage: t(`co.stage.${s}`) })])], params)}
         ${select(t("allocation.confidence"), "sure", [all, ...(["high", "medium", "low", "unknown"] as const).map((l): [string, string] => [l, t(`allocation.level.${l}`)])], params)}
+        ${countries.includes("IL") && html`<a class="button" data-local href="${link("hunter", params, { country: params.get("country") === "IL" ? "" : "IL" })}" ${params.get("country") === "IL" && html`aria-current="true"`}>${flag("IL")}${t("stock.local")}</a>`}
         <label class="toggle"><input type="checkbox" name="paypal" value="1" ${params.has("paypal") && "checked"} /><span>${icon("card")}${t("filter.paypal")}</span></label>
         <label class="toggle"><input type="checkbox" name="mine" value="1" ${params.has("mine") && "checked"} /><span>${icon("star")}${t("hunter.mine")}</span></label>
         <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>

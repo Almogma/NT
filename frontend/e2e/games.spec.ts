@@ -55,6 +55,15 @@ test("a game that is only planned is named and cannot be opened", async ({ page 
   await expect(page.locator(".games a", { hasText: "Pokémon" })).toHaveCount(0);
 });
 
+test("stores in Israel are one press away, with prices in shekels", async ({ page }) => {
+  await page.goto("one-piece/#/suppliers");
+  await page.locator("[data-local]").click();
+  await expect(page).toHaveURL(/country=IL/);
+  await expect(page.locator("[data-local]")).toHaveAttribute("aria-current", "true");
+  await page.goto("one-piece/#/hunter?state=all&country=IL&unit=booster_box");
+  await expect(page.locator(".card-price strong").first()).toContainText("₪");
+});
+
 test("the look is shared between the games, and what you follow is not", async ({ page }) => {
   await page.goto("#/command");
   await page.evaluate(() => {
