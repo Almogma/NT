@@ -820,8 +820,10 @@ class Review:
         self.state.pace = pace
         if self.live.health:
             urgent = [
-                self.state.sources[name].next_run_at for name, wait in pace.items() if wait < 1
-            ]
+                source.next_run_at
+                for name, wait in pace.items()
+                if wait < 1 and not (source := self.state.sources[name]).failures
+            ]  # A page that can't be read is no reason to start a pass early.
             self.live.health.due_at = min(filter(None, urgent), default=None)
 
     def _language(self, watch: Watch) -> str:
