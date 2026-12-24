@@ -20,7 +20,7 @@ The public site and the page never talk to each other. The site cannot send anyt
 - **Planning.** Targets against what was requested, confirmed, paid and received; the budget; payments by month until the last release.
 - **Scenarios.** One supplier or several, direct or through a forwarder, only confirmed allocations. They never touch the orders or the sums of real commitments.
 - **Exposure.** Money paid for goods that have not arrived, by supplier and country. Alerts for concentration, late goods, missed dates, a falling credibility score and changed terms, each with the evidence behind it. An alert is a reason to check, never proof of fraud.
-- **Backup.** Every change is kept and can be undone. A copy is made on the first visit of each day. Export to Excel, CSV and a full backup file, which a password can encrypt.
+- **Backup.** Every change is kept and can be undone. A copy is made on the first visit of each day. Export to Excel, CSV and a full backup file, which a password can encrypt. The backup also holds what stores answered by email. Restoring brings back a missing answer but never replaces one, and "delete everything" leaves the answers, because they are proof.
 
 A sum never hides what is unknown: it says how many amounts are missing.
 
