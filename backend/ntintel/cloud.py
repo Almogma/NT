@@ -324,7 +324,12 @@ class Pass:
         self.quotes: dict[str, str] = {}  # private: goes into messages, never into a file
         self.products = {p.id: p for p in data.products}
         self.suppliers = {s.id: s for s in data.suppliers}
-        self.watched = [w for w in data.watch if w.allowed and w.publish]
+        # A page that was just added has no state yet. It waits for a whole pass to read it first.
+        self.watched = [
+            w
+            for w in data.watch
+            if w.allowed and w.publish and (not quick or w.id in state.sources)
+        ]
         self.shipping_differs: list[str] = []
         self.read: list[Watch] = []  # tried in this pass
         self.pages: dict[str, str | Exception] = {}  # by address, for this pass only
