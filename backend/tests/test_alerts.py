@@ -164,6 +164,53 @@ def test_discord_cannot_be_made_to_ping_everyone():
     assert calls[0][1]["allowed_mentions"] == {"parse": []}
 
 
+CARD = {
+    "url": "https://shop.test/box(1)",
+    "product": {"id": "nt-01-en", "unit": "booster_box"},
+    "supplier": {"name": "Good [shop]", "credibility": 84},
+    "price": {
+        "minor": 14000,
+        "currency": "EUR",
+        "kind": "full",
+        "ils": 495,
+        "reference": {"kind": "estimate"},
+        "premium": 12.4,
+    },
+    "shipping": {"israel": "confirmed", "usa": None},
+    "purchase": {"state": "preorder", "deadline": "2027-01-20"},
+    "verification": {"verified_at": "2027-01-05T09:30:00Z"},
+}
+
+
+def test_discord_shows_an_offer_as_a_card():
+    offer = item(kind="box_offer", ref="offer:x", url="https://almogma.github.io/NT/#/x")
+    calls: list = []
+    env = {"DISCORD_WEBHOOK_URL": "https://discord.com/api/webhooks/1/x"}
+    send = alerts.configured(env, client_answering(204, calls))["discord"]
+    send(compose([offer, item(id="b", kind="official_update")], "he", {}, {"offer:x": CARD}))
+    body = calls[0][1]
+    card, plain = body["embeds"]
+    assert body["content"].startswith("**2 עדכונים**")
+    assert card["url"] == CARD["url"]
+    assert card["thumbnail"]["url"].endswith("/bot/nt-01-en-booster_box.jpg")
+    said = {f["name"]: f["value"] for f in card["fields"]}
+    assert "₪495" in said["מחיר"] and "EUR 140.00" in said["מחיר"]
+    assert "+12%" in said["מול ההערכה שלנו"]
+    assert said["חנות"] == "Good shop\nציון 84/100"
+    assert said["משלוח"] == "ישראל ✅\nארה״ב ❔"
+    assert "עד 20.01" in said["מצב"]
+    assert "https://shop.test/box%281%29" in said["קישורים"]
+    assert "fields" not in plain and plain["title"] == "הבוקס חזר"
+
+
+def test_a_long_list_stays_within_what_discord_takes():
+    many = [item(id=str(n), ref="offer:x", kind="box_offer") for n in range(14)]
+    embeds = compose(many, "he", {}, {"offer:x": CARD}).embeds
+    texts = [v for e in embeds for f in e["fields"] for v in (f["name"], f["value"])]
+    assert len(embeds) == 10
+    assert sum(map(len, texts)) + sum(len(e["title"]) + 6 for e in embeds) < 6000
+
+
 def test_discord_refuses_any_other_address():
     calls: list = []
     env = {"DISCORD_WEBHOOK_URL": "https://example.com/x"}
