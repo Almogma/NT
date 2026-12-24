@@ -18,6 +18,9 @@ import { reasonNote } from "./against";
 import { reachesIsrael, shippingStatus, takesPaypal } from "../stores";
 import { checkedOptions, passesChecked } from "../freshness";
 import { credibilityOf } from "../credibility";
+import { STAGES, checkoutOf } from "../checkout";
+import { allocationFor, allocationTag } from "./allocation";
+import { purchaseLine } from "./purchase";
 import { bandOptions, passesBand } from "./report";
 
 const TABS = {
@@ -58,6 +61,8 @@ function compareTable(leads: Lead[], params: URLSearchParams): Html {
         ${row(t("msrp.against"), (l) => premiumBadge(offerPremium(l.offer)))}
         <tr><th scope="row">${t("hunter.landed")}</th>${landed.map((c) => html`<td>${c ? formatAbout(c.total, "ILS") : "–"}</td>`)}</tr>
         ${row(t("hunter.state"), (l) => state(l.offer.state))}
+        ${row(t("co.title"), (l) => purchaseLine(l.offer))}
+        ${row(t("allocation.confidence"), (l) => allocationTag(allocationFor(l.offer)))}
         ${row(t("hunter.quantity"), (l) => (l.offer.quantity === null ? t("unknown") : formatNumber(l.offer.quantity)))}
         ${row(t("hunter.limit"), (l) => (l.offer.max_per_customer === null ? t("unknown") : formatNumber(l.offer.max_per_customer)))}
         ${row(t("supplier.israel"), (l) => t(`ship.${shippingStatus(l.supplier)}`))}
@@ -75,7 +80,7 @@ const tabOf = (params: URLSearchParams): Tab => ((params.get("state") ?? "open")
 
 /** Every filter except the tab, so each tab can say how many it holds. */
 function wantedOffers(params: URLSearchParams): Lead[] {
-  const [product, unit, language, country, limit, trust, status, checked] = ["product", "unit", "language", "country", "premium", "trust", "status", "checked"].map((k) => params.get(k) ?? "");
+  const [product, unit, language, country, limit, trust, status, checked, stage, sure] = ["product", "unit", "language", "country", "premium", "trust", "status", "checked", "stage", "sure"].map((k) => params.get(k) ?? "");
   const max = Number(params.get("max"));
   return offers
       .map((o) => toLead(o))
@@ -90,6 +95,8 @@ function wantedOffers(params: URLSearchParams): Lead[] {
           (!trust || passesBand(credibilityOf(l.supplier.id), trust)) &&
           (!status || l.offer.status === status) &&
           (!checked || passesChecked(l.offer.checked_at, checked)) &&
+          (!stage || STAGES.indexOf(checkoutOf(l.offer).stage) >= STAGES.findIndex((s) => s === stage)) &&
+          (!sure || allocationFor(l.offer).level === sure) &&
           (!params.has("paypal") || takesPaypal(l.supplier) === true) &&
           (!params.has("mine") || followsOffer(l.offer, l.supplier.country)) &&
           (!params.has("israel") || reachesIsrael(l.supplier)),
@@ -128,6 +135,8 @@ export const hunterView: View = {
         ${select(t("cred.title"), "trust", bandOptions(), params)}
         ${select(t("filter.seal"), "status", [all, ...(["verified", "corroborated", "unverified"] as const).map((s): [string, string] => [s, t(`seal.${s}`)])], params)}
         ${select(t("filter.checked"), "checked", checkedOptions(), params)}
+        ${select(t("co.filter"), "stage", [all, ...STAGES.slice(1).map((s): [string, string] => [s, t("co.filter.from", { stage: t(`co.stage.${s}`) })])], params)}
+        ${select(t("allocation.confidence"), "sure", [all, ...(["high", "medium", "low", "unknown"] as const).map((l): [string, string] => [l, t(`allocation.level.${l}`)])], params)}
         <label class="toggle"><input type="checkbox" name="paypal" value="1" ${params.has("paypal") && "checked"} /><span>${icon("card")}${t("filter.paypal")}</span></label>
         <label class="toggle"><input type="checkbox" name="mine" value="1" ${params.has("mine") && "checked"} /><span>${icon("star")}${t("hunter.mine")}</span></label>
         <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>

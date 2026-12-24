@@ -17,7 +17,7 @@ function label(field: Field): string {
  * one button that clears them all, and on a phone a button that folds the form away.
  */
 export function dressFilters(root: HTMLElement): void {
-  const form = root.querySelector<HTMLFormElement>("form[data-filters]");
+  const form = root.querySelector<HTMLFormElement>("form[data-filters]:not([data-plain])");
   if (!form) return;
   const fields = [...form.querySelectorAll<Field>("select[name],input[name]:not([type=hidden])")];
   const used = fields.filter((f) => (f instanceof HTMLInputElement && f.type === "checkbox" ? f.checked : f.value !== "" && f.name !== "sort"));

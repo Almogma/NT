@@ -21,8 +21,10 @@ import { state as pushState } from "../push";
 import { research } from "../research";
 import { ring } from "../signs";
 import { download, empty, header, kept, link, outside, params as current, rerender, section, sourceLink, tabs, type View } from "../view";
+import { allocationFor, allocationTag } from "./allocation";
 import { newsRow } from "./news";
 import { isHot, opportunityCard, passedCount } from "./oppcard";
+import { purchaseLine } from "./purchase";
 
 /** Asked once per visit: the browser answers only after a moment. */
 let push = false;
@@ -83,7 +85,7 @@ function storeCard({ supplier: s, offers }: Entry): Html {
       <div class="card-store"><div><h3 class="card-title"><a href="#/suppliers?id=${s.id}">${s.name}</a></h3><p class="muted">${flag(s.country)} ${place(s)}</p></div>${trustLink(s)}</div>
       <p class="tags">${supplierStatus(s.status)}${zone && html`<span class="tag">${icon("clock")}<span data-clock="${zone}">${t("launch.clock", { time: clockIn(zone) })}</span></span>`}${account && account.to_buy !== "unknown" && html`<span class="tag">${icon("card")}${t(account.to_buy === "optional" ? "launch.guest" : "accounts.buy.required")}</span>`}</p>
       <ul class="entrant-offers">${offers.map((o) => html`<li>${outside(o.url, offerTitle(productById.get(o.product)!, o.unit), "lead-name")}<b>${o.price ? formatPrice(o.price) : t("price.none")}</b>
-        <span class="tags">${state(o.state)}<span class="tag">${o.max_per_customer === null ? t("launch.limit.none") : t("offer.max", { n: o.max_per_customer })}</span></span></li>`)}</ul>
+        <span class="tags">${state(o.state)}<span class="tag">${o.max_per_customer === null ? t("launch.limit.none") : t("offer.max", { n: o.max_per_customer })}</span>${allocationTag(allocationFor(o))}</span>${purchaseLine(o)}</li>`)}</ul>
       ${promise && html`<p class="fine">${own(promise)} ${sourceLink(promise)}</p>`}
       ${s.risks[0] && html`<p class="warn clamp">${icon("question")}<span>${own(s.risks[0])}</span></p>`}
       <div class="card-foot"><button type="button" class="small" data-prepare="${s.id}" aria-pressed="${String(isChosen(s.id))}">${icon(isChosen(s.id) ? "check" : "plus")}${t(isChosen(s.id) ? "launch.prepared" : "launch.prepare")}</button>

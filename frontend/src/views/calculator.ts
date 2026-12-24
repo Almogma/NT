@@ -11,7 +11,8 @@ import { convert, CURRENCIES, formatMoney, formatPrice, overrides, rates, refres
 import { offerKey } from "../offers";
 import { measure, asOfferLike, premiumBadge, premiumDetails } from "../premiums";
 import { load, save } from "../store";
-import { download, header, kept, options, outside, params as current, rerender, toast, toCsv, type View } from "../view";
+import { download, header, kept, link, options, outside, params as current, rerender, tabs, toast, toCsv, type View } from "../view";
+import { mountRoutes, routesPage } from "./routes";
 
 const scenarios = (): Record<string, Partial<Draft>> => load("scenarios", {});
 const units = (d: Pick<Draft, "lines">): number => d.lines.reduce((sum, l) => sum + l.quantity, 0);
@@ -142,10 +143,14 @@ function saved(): Html | null {
 }
 
 export const calculatorView: View = {
-  render() {
+  render(params) {
     const listed = offers.filter((o) => o.price);
+    const routes = params.get("view") === "routes";
+    const top = html`${header(t("calc.title"), t("calc.lead"))}
+      ${tabs(t("calc.view"), [{ text: t("calc.view.order"), hash: "#/calculator", on: !routes }, { text: t("calc.view.routes"), hash: "#/calculator?view=routes", on: routes }])}`;
+    if (routes) return html`${top}${routesPage()}`;
     return html`
-      ${header(t("calc.title"), t("calc.lead"))}
+      ${top}
       <div class="calculator">
         <div>
           <section class="block">
@@ -207,6 +212,17 @@ export const calculatorView: View = {
     `;
   },
   mount(root) {
+    const routes = current().get("view") === "routes";
+    // Links from before listings had keys name a position in the list.
+    const wanted = current().get("add");
+    const added = wanted !== null && lineFromOffer(offers.find((o) => offerKey(o) === wanted) ?? offers[Number(wanted)]);
+    if (added) {
+      history.replaceState(null, "", link("calculator", current(), { add: "" }));
+      draft.lines.push(added);
+      kept(setDraft(draft));
+      return rerender();
+    }
+    if (routes) return mountRoutes(root);
     const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
     const update = (withRows = false) => {
       kept(setDraft(draft));
@@ -224,14 +240,6 @@ export const calculatorView: View = {
       draft.lines.push(line);
       update(true);
     };
-
-    // Links from before listings had keys name a position in the list.
-    const wanted = current().get("add");
-    const added = wanted !== null && lineFromOffer(offers.find((o) => offerKey(o) === wanted) ?? offers[Number(wanted)]);
-    if (added) {
-      history.replaceState(null, "", "#/calculator");
-      addLine(added);
-    }
 
     const edit = (price: Money, field: HTMLInputElement, number: number | null): Money =>
       field.name === "amount" ? { ...price, amount: number ?? 0 } : field.name === "currency" ? { ...price, currency: field.value } : price;

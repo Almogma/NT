@@ -1,1 +1,847 @@
-[{"id":"forward2me","name":"Forward2me","website":"https://www.forward2me.com/","warehouses":["GB","US","DE","JP","TR"],"ships_to_israel":null,"evidence":[{"url":"https://www.forward2me.com/","checked_at":"2026-12-23T11:24:00Z","kind":"retailer_page","text":"Says it ships worldwide. Israel is not named on its home page.","text_he":"מציינת שהיא שולחת לכל העולם. ישראל לא מוזכרת בדף הבית.","quote":"Shop in the UK, US, Germany, Japan, or Turkey then ship worldwide."}],"fees":[],"restrictions":[],"verified_at":"2026-12-23T11:24:00Z"},{"id":"forwardme","name":"ForwardMe","website":"https://forwardme.com/","warehouses":["US","TR"],"ships_to_israel":true,"evidence":[{"url":"https://forwardme.com/shipping/us-to-israel","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Ships directly to Israel with DHL, FedEx and UPS.","text_he":"שולחת ישירות לישראל עם DHL, ‏FedEx ו-UPS.","quote":"ship directly to Israel with DHL, FedEx, and UPS"}],"fees":[{"url":"https://forwardme.com/shipping/us-to-israel","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Express starts at $24.99 and economy at $9.99.","text_he":"משלוח מהיר מתחיל ב-24.99 דולר, וחסכוני ב-9.99 דולר.","quote":null}],"restrictions":[{"url":"https://www.forwardme.com/blog/ship-trading-cards-internationally","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Advises tracked shipping for sealed booster boxes, and insurance for cards worth $100 or more.","text_he":"ממליצה על משלוח עם מעקב לקופסאות אטומות, ועל ביטוח לקלפים בשווי 100 דולר ומעלה.","quote":"For cards worth $100 or more, shipping insurance is worth it."}],"verified_at":"2026-12-23T20:38:00Z"},{"id":"globalshopaholics","name":"Global Shopaholics","website":"https://globalshopaholics.com/","warehouses":["US"],"ships_to_israel":true,"evidence":[{"url":"https://globalshopaholics.com/il/","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Forwards parcels to Israel from a warehouse in Delaware, where there is no sales tax. Delivery takes 3 to 15 days.","text_he":"מעבירה חבילות לישראל ממחסן בדלאוור, שאין בה מס מכירה. המשלוח לוקח 3 עד 15 ימים.","quote":"במחסן שלנו במדינת דלאוור"}],"fees":[{"url":"https://globalshopaholics.com/il/","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Sign-up is free. Insurance costs up to 2% of the declared value, at least $10.","text_he":"ההרשמה חינם. ביטוח עולה עד 2% מהערך המוצהר, ולפחות 10 דולר.","quote":null}],"restrictions":[],"verified_at":"2026-12-23T20:38:00Z"},{"id":"meest-shopping","name":"Meest Shopping","website":"https://meest.shopping/il/","warehouses":[],"ships_to_israel":true,"evidence":[{"url":"https://meest.shopping/il/catalog/view/amazon-il","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Delivers purchases from foreign online stores to Israel. The page read does not list its warehouses.","text_he":"מביאה לישראל קניות מחנויות מקוונות בחו\"ל. הדף שנקרא לא מפרט איפה המחסנים.","quote":"Meest Shopping delivers your package to Israel."}],"fees":[],"restrictions":[],"verified_at":"2026-12-23T20:38:00Z"},{"id":"meest-us","name":"Meest USA","website":"https://us.meest.com/","warehouses":["US"],"ships_to_israel":true,"evidence":[{"url":"https://us.meest.com/delivery-to-israel-from-usa","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Ships parcels from the US to Israel with tracking.","text_he":"שולחת חבילות מארה\"ב לישראל עם מעקב.","quote":null}],"fees":[{"url":"https://us.meest.com/delivery-to-israel-from-usa","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Expedited delivery starts at $76.09.","text_he":"משלוח מהיר מתחיל ב-76.09 דולר.","quote":"from $76.09"}],"restrictions":[{"url":"https://us.meest.com/delivery-to-israel-from-usa","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Up to 44 lb (20 kg) and 48×24×24 inches a parcel, and up to $1,000 declared value per item.","text_he":"עד 20 ק\"ג ו-48×24×24 אינץ' לחבילה, ועד 1,000 דולר ערך מוצהר לפריט.","quote":null}],"verified_at":"2026-12-23T20:38:00Z"},{"id":"myus","name":"MyUS","website":"https://www.myus.com/","warehouses":["US"],"ships_to_israel":true,"evidence":[{"url":"https://www.myus.com/where-we-ship/israel/","checked_at":"2026-12-23T19:00:00Z","kind":"retailer_page","text":"MyUS says it ships to any city within Israel.","text_he":"לפי MyUS, היא שולחת לכל עיר בישראל.","quote":"can ship to any city within Israel"}],"fees":[{"url":"https://www.myus.com/where-we-ship/israel/","checked_at":"2026-12-23T19:00:00Z","kind":"retailer_page","text":"Free sign-up and up to 30 days of free package storage.","text_he":"הרשמה חינם ואחסון חבילות חינם עד 30 יום.","quote":"Get up to 30 days of free package storage"}],"restrictions":[{"url":"https://www.myus.com/where-we-ship/israel/","checked_at":"2026-12-23T19:00:00Z","kind":"retailer_page","text":"Some items cannot legally be exported to Israel; the page does not mention trading cards or value limits.","text_he":"יש פריטים שאסור לייצא לישראל; העמוד לא מזכיר קלפי אספנות או מגבלות ערך.","quote":"MyUS cannot legally export some items to Israel due to customs laws"}],"verified_at":"2026-12-23T19:00:00Z"},{"id":"planet-express","name":"Planet Express","website":"https://planetexpress.com/","warehouses":["US","GB"],"ships_to_israel":true,"evidence":[{"url":"https://planetexpress.com/?p=14792","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Delivers to all parts of Israel by USPS, FedEx and DHL.","text_he":"מגיעה לכל חלקי ישראל עם USPS, ‏FedEx ו-DHL.","quote":"We cover almost 100 % of the cities in Israel."}],"fees":[{"url":"https://planetexpress.com/?p=14792","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Slower methods cost about $10 to $30. The price examples on the page date from 2020.","text_he":"השיטות האיטיות עולות בערך 10 עד 30 דולר. דוגמאות המחיר בדף הן משנת 2020.","quote":"Cheaper methods costs between $10 to $30."}],"restrictions":[{"url":"https://planetexpress.com/?p=14792","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"The list of goods it cannot send to Israel does not include trading cards.","text_he":"קלפי משחק לא מופיעים ברשימת הפריטים שהיא לא יכולה לשלוח לישראל.","quote":null}],"verified_at":"2026-12-23T20:38:00Z"},{"id":"remambo","name":"Remambo","website":"https://www.remambo.jp/","warehouses":["JP"],"ships_to_israel":true,"evidence":[{"url":"https://www.remambo.jp/news?set_lang=en","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Buys from Japanese shops for you and ships abroad. FedEx shipping to Israel resumed in April 2026.","text_he":"קונה עבורך מחנויות יפניות ושולחת לחו\"ל. המשלוח לישראל ב-FedEx חודש באפריל 2026.","quote":"resumed to Israel, Qatar, Kuwait, UAE"}],"fees":[],"restrictions":[{"url":"https://www.remambo.jp/news?set_lang=en","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"On that notice, Japan Post, DHL and UPS were still affected. Check before ordering.","text_he":"באותה הודעה, Japan Post, ‏DHL ו-UPS עדיין היו מושפעות. כדאי לבדוק לפני הזמנה.","quote":null}],"verified_at":"2026-12-23T20:38:00Z"},{"id":"shipito","name":"Shipito","website":"https://www.shipito.com/","warehouses":["US"],"ships_to_israel":true,"evidence":[{"url":"https://www.shipito.com/en/ship-from-us","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"Israel is a destination in its shipping estimate form.","text_he":"ישראל מופיעה כיעד בטופס הערכת עלות המשלוח.","quote":"Israel"}],"fees":[{"url":"https://www.shipito.com/en/ship-from-us","checked_at":"2026-12-23T20:38:00Z","kind":"retailer_page","text":"No sign-up or setup fee for the US address.","text_he":"אין דמי הרשמה או הקמה עבור הכתובת האמריקאית.","quote":"No signup or setup fees"}],"restrictions":[],"verified_at":"2026-12-23T20:38:00Z"},{"id":"shipmycards","name":"ShipMyCards","website":"https://www.shipmycards.com/","warehouses":["US"],"ships_to_israel":null,"evidence":[{"url":"https://www.shipmycards.com/services/shipping-addresses-instructions/","checked_at":"2026-12-23T19:10:35Z","kind":"retailer_page","text":"Gives US receiving addresses in Litchfield Park, Arizona and Lafayette, Oregon; the page read does not say which countries it ships to.","text_he":"נותנת כתובות קבלה בארה\"ב, ב-Litchfield Park באריזונה וב-Lafayette באורגון; העמוד שנקרא לא מציין לאילו מדינות היא שולחת.","quote":"591 E Plaza Cir, Unit 2294, Litchfield Park, AZ 85340, United States"},{"url":"https://www.shipmycards.com/faq/","checked_at":"2026-12-23T20:04:00Z","kind":"retailer_page","text":"Ships abroad by FedEx, ePost and ePacket to eligible destinations. The page names no countries, so ask about yours.","text_he":"שולחת לחו\"ל ב-FedEx, ‏ePost ו-ePacket ליעדים מתאימים. הדף לא מציין מדינות, ולכן צריך לשאול על ישראל.","quote":"eligible destinations"},{"url":"https://www.shipmycards.com/faq/","checked_at":"2026-12-23T20:04:00Z","kind":"retailer_page","text":"Accepts sealed packs, boxes and cases.","text_he":"מקבלת חבילות, קופסאות וקרטונים אטומים.","quote":"sealed packs, boxes and cases"}],"fees":[{"url":"https://www.shipmycards.com/faq/","checked_at":"2026-12-23T20:04:00Z","kind":"retailer_page","text":"Outgoing shipments carry a $3 processing fee plus postage.","text_he":"על כל משלוח יוצא יש דמי טיפול של 3 דולר, ומעליהם דמי המשלוח.","quote":null},{"url":"https://www.shipmycards.com/faq/","checked_at":"2026-12-23T20:04:00Z","kind":"retailer_page","text":"Insurance costs $1.50 per $100 of coverage. FedEx cover is limited to $5,000 on the standard plan.","text_he":"ביטוח עולה 1.50 דולר לכל 100 דולר כיסוי. ב-FedEx הכיסוי מוגבל ל-5,000 דולר בתוכנית הרגילה.","quote":"$1.50 per $100 of coverage"}],"restrictions":[{"url":"https://www.shipmycards.com/services/shipping-addresses-instructions/","checked_at":"2026-12-23T19:10:35Z","kind":"retailer_page","text":"Tracking devices such as AirTags are not permitted in incoming shipments.","text_he":"אסור לכלול במשלוחים נכנסים מכשירי מעקב כמו AirTag.","quote":"Tracking devices such as Apple AirTags are not permitted in incoming shipments."},{"url":"https://www.shipmycards.com/services/shipping-addresses-instructions/","checked_at":"2026-12-23T19:10:35Z","kind":"retailer_page","text":"Contact ShipMyCards before sending unusual, oversized or heavy items.","text_he":"יש לפנות ל-ShipMyCards לפני שליחת פריטים חריגים, גדולים או כבדים.","quote":null}],"verified_at":"2026-12-23T20:04:00Z"},{"id":"tenso","name":"Tenso","website":"https://www.tenso.com/","warehouses":["JP"],"ships_to_israel":null,"evidence":[{"url":"https://www.tenso.com/en/static/notice","checked_at":"2026-12-23T10:53:00Z","kind":"retailer_page","text":"Suspended DHL and Japan Post shipping to Israel on 4 March 2026. No later notice about Israel was found on the first page of its notices.","text_he":"השעתה ב-4 במרץ 2026 את המשלוחים לישראל ב-DHL וב-Japan Post. בעמוד הראשון של ההודעות לא נמצאה הודעה מאוחרת יותר על ישראל.","quote":"DHL: United Arab Emirates (UAE), Israel, Pakistan, Qatar, Saudi Arabia"}],"fees":[],"restrictions":[],"verified_at":"2026-12-23T10:53:00Z"}]
+[
+  {
+    "id": "forward2me",
+    "name": "Forward2me",
+    "website": "https://www.forward2me.com/",
+    "warehouses": [
+      "GB",
+      "US",
+      "DE",
+      "JP",
+      "TR"
+    ],
+    "ships_to_israel": null,
+    "evidence": [
+      {
+        "url": "https://www.forward2me.com/",
+        "checked_at": "2026-12-23T11:24:00Z",
+        "kind": "retailer_page",
+        "text": "Says it ships worldwide. Israel is not named on its home page.",
+        "text_he": "מציינת שהיא שולחת לכל העולם. ישראל לא מוזכרת בדף הבית.",
+        "quote": "Shop in the UK, US, Germany, Japan, or Turkey then ship worldwide."
+      }
+    ],
+    "fees": [],
+    "restrictions": [],
+    "verified_at": "2026-12-23T11:24:00Z",
+    "tariff": []
+  },
+  {
+    "id": "forwardme",
+    "name": "ForwardMe",
+    "website": "https://forwardme.com/",
+    "warehouses": [
+      "US",
+      "TR"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://forwardme.com/shipping/us-to-israel",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Ships directly to Israel with DHL, FedEx and UPS.",
+        "text_he": "שולחת ישירות לישראל עם DHL, ‏FedEx ו-UPS.",
+        "quote": "ship directly to Israel with DHL, FedEx, and UPS"
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://forwardme.com/shipping/us-to-israel",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Express starts at $24.99 and economy at $9.99.",
+        "text_he": "משלוח מהיר מתחיל ב-24.99 דולר, וחסכוני ב-9.99 דולר.",
+        "quote": null
+      }
+    ],
+    "restrictions": [
+      {
+        "url": "https://www.forwardme.com/blog/ship-trading-cards-internationally",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Advises tracked shipping for sealed booster boxes, and insurance for cards worth $100 or more.",
+        "text_he": "ממליצה על משלוח עם מעקב לקופסאות אטומות, ועל ביטוח לקלפים בשווי 100 דולר ומעלה.",
+        "quote": "For cards worth $100 or more, shipping insurance is worth it."
+      }
+    ],
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": []
+  },
+  {
+    "id": "globalshopaholics",
+    "name": "Global Shopaholics",
+    "website": "https://globalshopaholics.com/",
+    "warehouses": [
+      "US"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://globalshopaholics.com/il/",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Forwards parcels to Israel from a warehouse in Delaware, where there is no sales tax. Delivery takes 3 to 15 days.",
+        "text_he": "מעבירה חבילות לישראל ממחסן בדלאוור, שאין בה מס מכירה. המשלוח לוקח 3 עד 15 ימים.",
+        "quote": "במחסן שלנו במדינת דלאוור"
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://globalshopaholics.com/il/",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Sign-up is free. Insurance costs up to 2% of the declared value, at least $10.",
+        "text_he": "ההרשמה חינם. ביטוח עולה עד 2% מהערך המוצהר, ולפחות 10 דולר.",
+        "quote": null
+      }
+    ],
+    "restrictions": [],
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": []
+  },
+  {
+    "id": "meest-shopping",
+    "name": "Meest Shopping",
+    "website": "https://meest.shopping/il/",
+    "warehouses": [],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://meest.shopping/il/catalog/view/amazon-il",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Delivers purchases from foreign online stores to Israel. The page read does not list its warehouses.",
+        "text_he": "מביאה לישראל קניות מחנויות מקוונות בחו\"ל. הדף שנקרא לא מפרט איפה המחסנים.",
+        "quote": "Meest Shopping delivers your package to Israel."
+      }
+    ],
+    "fees": [],
+    "restrictions": [],
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": []
+  },
+  {
+    "id": "meest-us",
+    "name": "Meest USA",
+    "website": "https://us.meest.com/",
+    "warehouses": [
+      "US"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://us.meest.com/delivery-to-israel-from-usa",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Ships parcels from the US to Israel with tracking.",
+        "text_he": "שולחת חבילות מארה\"ב לישראל עם מעקב.",
+        "quote": null
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://us.meest.com/delivery-to-israel-from-usa",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Expedited delivery starts at $76.09.",
+        "text_he": "משלוח מהיר מתחיל ב-76.09 דולר.",
+        "quote": "from $76.09"
+      }
+    ],
+    "restrictions": [
+      {
+        "url": "https://us.meest.com/delivery-to-israel-from-usa",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Up to 44 lb (20 kg) and 48×24×24 inches a parcel, and up to $1,000 declared value per item.",
+        "text_he": "עד 20 ק\"ג ו-48×24×24 אינץ' לחבילה, ועד 1,000 דולר ערך מוצהר לפריט.",
+        "quote": null
+      }
+    ],
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": []
+  },
+  {
+    "id": "myus",
+    "name": "MyUS",
+    "website": "https://www.myus.com/",
+    "warehouses": [
+      "US"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://www.myus.com/where-we-ship/israel/",
+        "checked_at": "2026-12-23T19:00:00Z",
+        "kind": "retailer_page",
+        "text": "MyUS says it ships to any city within Israel.",
+        "text_he": "לפי MyUS, היא שולחת לכל עיר בישראל.",
+        "quote": "can ship to any city within Israel"
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://www.myus.com/where-we-ship/israel/",
+        "checked_at": "2026-12-23T19:00:00Z",
+        "kind": "retailer_page",
+        "text": "Free sign-up and up to 30 days of free package storage.",
+        "text_he": "הרשמה חינם ואחסון חבילות חינם עד 30 יום.",
+        "quote": "Get up to 30 days of free package storage"
+      }
+    ],
+    "restrictions": [
+      {
+        "url": "https://www.myus.com/where-we-ship/israel/",
+        "checked_at": "2026-12-23T19:00:00Z",
+        "kind": "retailer_page",
+        "text": "Some items cannot legally be exported to Israel; the page does not mention trading cards or value limits.",
+        "text_he": "יש פריטים שאסור לייצא לישראל; העמוד לא מזכיר קלפי אספנות או מגבלות ערך.",
+        "quote": "MyUS cannot legally export some items to Israel due to customs laws"
+      }
+    ],
+    "verified_at": "2026-12-23T19:00:00Z",
+    "tariff": [
+      {
+        "url": "https://www.myus.com/faq/shipping-consolidation/myus-service-costs/",
+        "checked_at": "2026-12-23T11:37:00Z",
+        "kind": "retailer_page",
+        "text": "$3.50 of protection for each $100 of declared value.",
+        "text_he": "3.50 דולר הגנה לכל 100 דולר של ערך מוצהר.",
+        "quote": null,
+        "kind_of_fee": "insurance",
+        "basis": "per_100_usd",
+        "amount": {
+          "amount": 3.5,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.myus.com/faq/shipping-consolidation/myus-service-costs/",
+        "checked_at": "2026-12-23T11:37:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: 30 days of free storage, then $1.25 a day, or $2 for oversized packages.",
+        "text_he": "מנוי Premium: אחסון חינם ל-30 יום, ואחר כך 1.25 דולר ליום, או 2 דולר לחבילה גדולה.",
+        "quote": null,
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": 30,
+        "up_to": null,
+        "unclear": false
+      }
+    ]
+  },
+  {
+    "id": "planet-express",
+    "name": "Planet Express",
+    "website": "https://planetexpress.com/",
+    "warehouses": [
+      "US",
+      "GB"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://planetexpress.com/?p=14792",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Delivers to all parts of Israel by USPS, FedEx and DHL.",
+        "text_he": "מגיעה לכל חלקי ישראל עם USPS, ‏FedEx ו-DHL.",
+        "quote": "We cover almost 100 % of the cities in Israel."
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://planetexpress.com/?p=14792",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Slower methods cost about $10 to $30. The price examples on the page date from 2020.",
+        "text_he": "השיטות האיטיות עולות בערך 10 עד 30 דולר. דוגמאות המחיר בדף הן משנת 2020.",
+        "quote": "Cheaper methods costs between $10 to $30."
+      }
+    ],
+    "restrictions": [
+      {
+        "url": "https://planetexpress.com/?p=14792",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "The list of goods it cannot send to Israel does not include trading cards.",
+        "text_he": "קלפי משחק לא מופיעים ברשימת הפריטים שהיא לא יכולה לשלוח לישראל.",
+        "quote": null
+      }
+    ],
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": [
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "$2 for each package sent out.",
+        "text_he": "2 דולר לכל חבילה יוצאת.",
+        "quote": null,
+        "kind_of_fee": "outgoing",
+        "basis": "parcel",
+        "amount": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: $5 for each combined shipment.",
+        "text_he": "מנוי Premium: ‏5 דולר לכל משלוח מאוחד.",
+        "quote": null,
+        "kind_of_fee": "consolidation",
+        "basis": "shipment",
+        "amount": {
+          "amount": 5,
+          "currency": "USD"
+        },
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: $2 more for each package in it.",
+        "text_he": "מנוי Premium: עוד 2 דולר לכל חבילה שבו.",
+        "quote": null,
+        "kind_of_fee": "consolidation",
+        "basis": "parcel",
+        "amount": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: $10 a month, or $50 a year.",
+        "text_he": "מנוי Premium: ‏10 דולר לחודש, או 50 דולר לשנה.",
+        "quote": null,
+        "kind_of_fee": "membership",
+        "basis": "month",
+        "amount": {
+          "amount": 10,
+          "currency": "USD"
+        },
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "Free mailbox: 10 days of free storage, then $0.01 a pound a day.",
+        "text_he": "תיבה חינם: אחסון חינם ל-10 ימים, ואחר כך 0.01 דולר לליברה ליום.",
+        "quote": null,
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": "free",
+        "warehouse": null,
+        "free_days": 10,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: 60 days of free storage, then $0.01 a pound a day.",
+        "text_he": "מנוי Premium: אחסון חינם ל-60 ימים, ואחר כך 0.01 דולר לליברה ליום.",
+        "quote": null,
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": 60,
+        "up_to": null,
+        "unclear": false
+      }
+    ]
+  },
+  {
+    "id": "remambo",
+    "name": "Remambo",
+    "website": "https://www.remambo.jp/",
+    "warehouses": [
+      "JP"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://www.remambo.jp/news?set_lang=en",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Buys from Japanese shops for you and ships abroad. FedEx shipping to Israel resumed in April 2026.",
+        "text_he": "קונה עבורך מחנויות יפניות ושולחת לחו\"ל. המשלוח לישראל ב-FedEx חודש באפריל 2026.",
+        "quote": "resumed to Israel, Qatar, Kuwait, UAE"
+      }
+    ],
+    "fees": [],
+    "restrictions": [
+      {
+        "url": "https://www.remambo.jp/news?set_lang=en",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "On that notice, Japan Post, DHL and UPS were still affected. Check before ordering.",
+        "text_he": "באותה הודעה, Japan Post, ‏DHL ו-UPS עדיין היו מושפעות. כדאי לבדוק לפני הזמנה.",
+        "quote": null
+      }
+    ],
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": []
+  },
+  {
+    "id": "shipito",
+    "name": "Shipito",
+    "website": "https://www.shipito.com/",
+    "warehouses": [
+      "US"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://www.shipito.com/en/ship-from-us",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "Israel is a destination in its shipping estimate form.",
+        "text_he": "ישראל מופיעה כיעד בטופס הערכת עלות המשלוח.",
+        "quote": "Israel"
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://www.shipito.com/en/ship-from-us",
+        "checked_at": "2026-12-23T20:38:00Z",
+        "kind": "retailer_page",
+        "text": "No sign-up or setup fee for the US address.",
+        "text_he": "אין דמי הרשמה או הקמה עבור הכתובת האמריקאית.",
+        "quote": "No signup or setup fees"
+      }
+    ],
+    "restrictions": [],
+    "verified_at": "2026-12-24T06:42:00Z",
+    "tariff": [
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Free account: $3.25 for each incoming package.",
+        "text_he": "חשבון חינם: ‏3.25 דולר לכל חבילה נכנסת.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "parcel",
+        "amount": {
+          "amount": 3.25,
+          "currency": "USD"
+        },
+        "plan": "free",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Free account: $5.50 for each package that is combined.",
+        "text_he": "חשבון חינם: ‏5.50 דולר לכל חבילה שמאחדים.",
+        "quote": null,
+        "kind_of_fee": "consolidation",
+        "basis": "parcel",
+        "amount": {
+          "amount": 5.5,
+          "currency": "USD"
+        },
+        "plan": "free",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Free account: 7 days of free storage. The daily fee after that is not on the page.",
+        "text_he": "חשבון חינם: אחסון חינם ל-7 ימים. התעריף היומי אחרי זה לא מופיע בדף.",
+        "quote": null,
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": "free",
+        "warehouse": null,
+        "free_days": 7,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: $2.25 for each incoming package.",
+        "text_he": "מנוי Premium: ‏2.25 דולר לכל חבילה נכנסת.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "parcel",
+        "amount": {
+          "amount": 2.25,
+          "currency": "USD"
+        },
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: $3.25 for each package that is combined.",
+        "text_he": "מנוי Premium: ‏3.25 דולר לכל חבילה שמאחדים.",
+        "quote": null,
+        "kind_of_fee": "consolidation",
+        "basis": "parcel",
+        "amount": {
+          "amount": 3.25,
+          "currency": "USD"
+        },
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: 45 days of free storage. The daily fee after that is not on the page.",
+        "text_he": "מנוי Premium: אחסון חינם ל-45 ימים. התעריף היומי אחרי זה לא מופיע בדף.",
+        "quote": null,
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": 45,
+        "up_to": null,
+        "unclear": false
+      }
+    ]
+  },
+  {
+    "id": "shipmycards",
+    "name": "ShipMyCards",
+    "website": "https://www.shipmycards.com/",
+    "warehouses": [
+      "US"
+    ],
+    "ships_to_israel": null,
+    "evidence": [
+      {
+        "url": "https://www.shipmycards.com/services/shipping-addresses-instructions/",
+        "checked_at": "2026-12-23T19:10:35Z",
+        "kind": "retailer_page",
+        "text": "Gives US receiving addresses in Litchfield Park, Arizona and Lafayette, Oregon; the page read does not say which countries it ships to.",
+        "text_he": "נותנת כתובות קבלה בארה\"ב, ב-Litchfield Park באריזונה וב-Lafayette באורגון; העמוד שנקרא לא מציין לאילו מדינות היא שולחת.",
+        "quote": "591 E Plaza Cir, Unit 2294, Litchfield Park, AZ 85340, United States"
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-23T20:04:00Z",
+        "kind": "retailer_page",
+        "text": "Ships abroad by FedEx, ePost and ePacket to eligible destinations. The page names no countries, so ask about yours.",
+        "text_he": "שולחת לחו\"ל ב-FedEx, ‏ePost ו-ePacket ליעדים מתאימים. הדף לא מציין מדינות, ולכן צריך לשאול על ישראל.",
+        "quote": "eligible destinations"
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-23T20:04:00Z",
+        "kind": "retailer_page",
+        "text": "Accepts sealed packs, boxes and cases.",
+        "text_he": "מקבלת חבילות, קופסאות וקרטונים אטומים.",
+        "quote": "sealed packs, boxes and cases"
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-23T20:04:00Z",
+        "kind": "retailer_page",
+        "text": "Outgoing shipments carry a $3 processing fee plus postage.",
+        "text_he": "על כל משלוח יוצא יש דמי טיפול של 3 דולר, ומעליהם דמי המשלוח.",
+        "quote": null
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-23T20:04:00Z",
+        "kind": "retailer_page",
+        "text": "Insurance costs $1.50 per $100 of coverage. FedEx cover is limited to $5,000 on the standard plan.",
+        "text_he": "ביטוח עולה 1.50 דולר לכל 100 דולר כיסוי. ב-FedEx הכיסוי מוגבל ל-5,000 דולר בתוכנית הרגילה.",
+        "quote": "$1.50 per $100 of coverage"
+      }
+    ],
+    "restrictions": [
+      {
+        "url": "https://www.shipmycards.com/services/shipping-addresses-instructions/",
+        "checked_at": "2026-12-23T19:10:35Z",
+        "kind": "retailer_page",
+        "text": "Tracking devices such as AirTags are not permitted in incoming shipments.",
+        "text_he": "אסור לכלול במשלוחים נכנסים מכשירי מעקב כמו AirTag.",
+        "quote": "Tracking devices such as Apple AirTags are not permitted in incoming shipments."
+      },
+      {
+        "url": "https://www.shipmycards.com/services/shipping-addresses-instructions/",
+        "checked_at": "2026-12-23T19:10:35Z",
+        "kind": "retailer_page",
+        "text": "Contact ShipMyCards before sending unusual, oversized or heavy items.",
+        "text_he": "יש לפנות ל-ShipMyCards לפני שליחת פריטים חריגים, גדולים או כבדים.",
+        "quote": null
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "ePost takes up to 20 lb and ePacket up to 4 lb and $400 of customs value.",
+        "text_he": "ב-ePost אפשר לשלוח עד 20 ליברות, וב-ePacket עד 4 ליברות ועד 400 דולר ערך מוצהר למכס.",
+        "quote": null
+      },
+      {
+        "url": "https://www.shipmycards.com/services/shipping-addresses-instructions/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Suggests its Oregon address only when the saved sales tax is worth more than the higher fees, and advises against sending large or heavy items there.",
+        "text_he": "ממליצה על הכתובת באורגון רק כשהחיסכון במס המכירה גדול מהעמלות הגבוהות יותר, ולא לשלוח לשם פריטים גדולים או כבדים.",
+        "quote": null
+      }
+    ],
+    "verified_at": "2026-12-24T06:42:00Z",
+    "tariff": [
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Arizona: $2 for each incoming package.",
+        "text_he": "אריזונה: ‏2 דולר לכל חבילה נכנסת.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "parcel",
+        "amount": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "AZ",
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Arizona: $20 for a sealed case.",
+        "text_he": "אריזונה: ‏20 דולר לקרטון אטום.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "booster_case",
+        "amount": {
+          "amount": 20,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "AZ",
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Arizona: $5 for a box of cards. The page does not say whether a sealed booster box counts as one.",
+        "text_he": "אריזונה: ‏5 דולר לקופסת קלפים. הדף לא אומר אם קופסת בוסטרים אטומה נחשבת כזאת.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "booster_box",
+        "amount": {
+          "amount": 5,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "AZ",
+        "free_days": null,
+        "up_to": null,
+        "unclear": true
+      },
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Oregon: $5 for each incoming package.",
+        "text_he": "אורגון: ‏5 דולר לכל חבילה נכנסת.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "parcel",
+        "amount": {
+          "amount": 5,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "OR",
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Oregon: $45 for a sealed case. It may vary with size and the cost of forwarding to Arizona.",
+        "text_he": "אורגון: ‏45 דולר לקרטון אטום. הסכום עשוי להשתנות לפי הגודל ועלות ההעברה לאריזונה.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "booster_case",
+        "amount": {
+          "amount": 45,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "OR",
+        "free_days": null,
+        "up_to": null,
+        "unclear": true
+      },
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Oregon: $10 for a box of cards. The page does not say whether a sealed booster box counts as one. It may vary with size and the cost of forwarding to Arizona.",
+        "text_he": "אורגון: ‏10 דולר לקופסת קלפים. הדף לא אומר אם קופסת בוסטרים אטומה נחשבת כזאת. הסכום עשוי להשתנות לפי הגודל ועלות ההעברה לאריזונה.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "booster_box",
+        "amount": {
+          "amount": 10,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "OR",
+        "free_days": null,
+        "up_to": null,
+        "unclear": true
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "$3 processing for each outgoing shipment, plus postage.",
+        "text_he": "3 דולר טיפול לכל משלוח יוצא, ומעליהם דמי המשלוח.",
+        "quote": "Outgoing shipments have a standard $3 processing fee, plus postage and any optional services.",
+        "kind_of_fee": "outgoing",
+        "basis": "shipment",
+        "amount": {
+          "amount": 3,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "$1.50 for each $100 of cover. FedEx cover stops at $5,000 on the standard plan.",
+        "text_he": "1.50 דולר לכל 100 דולר כיסוי. ב-FedEx הכיסוי מוגבל ל-5,000 דולר בתוכנית הרגילה.",
+        "quote": "The published rate is $1.50 per $100 of coverage.",
+        "kind_of_fee": "insurance",
+        "basis": "per_100_usd",
+        "amount": {
+          "amount": 1.5,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": null,
+        "free_days": null,
+        "up_to": 5000,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Large items must ship within 90 days. After that, the incoming fee is charged again every 90 days.",
+        "text_he": "פריטים גדולים צריכים לצאת תוך 90 יום. אחרי זה דמי הקליטה נגבים שוב כל 90 יום.",
+        "quote": "Large items must be shipped within 90 days.",
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": null,
+        "warehouse": null,
+        "free_days": 90,
+        "up_to": null,
+        "unclear": false
+      }
+    ]
+  },
+  {
+    "id": "tenso",
+    "name": "Tenso",
+    "website": "https://www.tenso.com/",
+    "warehouses": [
+      "JP"
+    ],
+    "ships_to_israel": null,
+    "evidence": [
+      {
+        "url": "https://www.tenso.com/en/static/notice",
+        "checked_at": "2026-12-23T10:53:00Z",
+        "kind": "retailer_page",
+        "text": "Suspended DHL and Japan Post shipping to Israel on 4 March 2026. No later notice about Israel was found on the first page of its notices.",
+        "text_he": "השעתה ב-4 במרץ 2026 את המשלוחים לישראל ב-DHL וב-Japan Post. בעמוד הראשון של ההודעות לא נמצאה הודעה מאוחרת יותר על ישראל.",
+        "quote": "DHL: United Arab Emirates (UAE), Israel, Pakistan, Qatar, Saudi Arabia"
+      }
+    ],
+    "fees": [],
+    "restrictions": [],
+    "verified_at": "2026-12-23T10:53:00Z",
+    "tariff": []
+  }
+]

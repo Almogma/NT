@@ -133,6 +133,8 @@ function shape(product: Product, unit: string): Html {
   const lang = product.language;
   switch (unit) {
     case "booster_case":
+    case "starter_case":
+    case "double_case":
       return at("translate(50 36)", cartonShape(theme, code));
     case "booster_box":
     case "display":

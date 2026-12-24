@@ -85,6 +85,7 @@ export const routes = {
   "routes.mine": ["Your amounts, in shekels", "הסכומים שלך, בשקלים"],
   "routes.mine.hint": ["An amount here covers the whole route and replaces the calculated one, which stays visible.", "סכום כאן הוא לכל המסלול ומחליף את הסכום המחושב, שנשאר גלוי."],
   "routes.was": ["calculated: {amount}", "חושב: {amount}"],
+  "routes.norate": ["A currency in your list has no exchange rate yet.", "למטבע אחד ברשימה עוד אין שער המרה."],
   "routes.private": ["Your quotes stay in this browser.", "ההצעות שקיבלת נשמרות בדפדפן הזה בלבד."],
   "routes.rules": ["The import rules behind the taxes", "כללי היבוא שמאחורי המסים"],
   "routes.forwarders.all": ["All forwarders", "כל חברות השילוח"],

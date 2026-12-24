@@ -1,5 +1,7 @@
 import { offerTitle } from "../cards";
 import { offers, productById, products, supplierById, suppliers, unitsOf as unitsIn } from "../data";
+import { allocationFor, allocationTag } from "./allocation";
+import { evidenceBox } from "./evidence";
 import { formatDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, t } from "../i18n";
@@ -111,6 +113,8 @@ function edit(deal: Deal, isNew: boolean): void {
       <label>${t("crm.tracking")}<input name="tracking" value="${deal.tracking}" dir="ltr" /></label>
       <label>${t("crm.arrives")}<input type="date" name="arrivesOn" value="${deal.arrivesOn}" /></label>
     </div>
+    ${deal.supplier && !isNew && html`<h3>${t("allocation.confidence")}</h3><p class="tags">${allocationTag(allocationFor({ supplier: deal.supplier, product: deal.product, state: offers.find((o) => o.supplier === deal.supplier && o.product === deal.product)?.state ?? "unknown" }))}<a href="#/suppliers?id=${deal.supplier}">${t("allocation.why")}</a></p>
+      ${evidenceBox({ supplier: deal.supplier, product: deal.product, unit: deal.unit })}`}
     <h3>${t("crm.section.log")}</h3>
     <label>${t("crm.log.add")}<textarea name="log" rows="2" dir="auto"></textarea></label>
     <button type="button" data-log>${icon("plus")}${t("crm.log.save")}</button>

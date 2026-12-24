@@ -68,5 +68,5 @@ export const launch = {
   "launch.targets.none": ["No target price and no order for this release yet.", "עוד אין מחיר יעד או הזמנה להשקה הזאת."],
   "launch.targets.deals": ["My orders", "ההזמנות שלי"],
   "launch.monitoring": ["Monitoring", "ניטור"],
-  "launch.monitoring.note": ["The checks run at the same pace on a launch day. Near an opening, keep the store's own page open.", "קצב הבדיקות לא עולה ביום ההשקה. סמוך לפתיחה כדאי להחזיק את דף החנות עצמו פתוח."],
+  "launch.monitoring.note": ["From two days before a verified opening to two days after it, pages that take orders are read more often. A pass still runs about every half hour, so near an opening keep the store's own page open.", "מיומיים לפני פתיחה מאומתת ועד יומיים אחריה, עמודים שמקבלים הזמנות נקראים בתדירות גבוהה יותר. סבב עדיין רץ בערך כל חצי שעה, ולכן סמוך לפתיחה כדאי להחזיק את דף החנות עצמו פתוח."],
 } as const satisfies Record<string, readonly [string, string]>;

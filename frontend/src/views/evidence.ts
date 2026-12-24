@@ -1,5 +1,5 @@
 /** What each value rests on, and how it changed. Read only when somebody opens it. */
-import { evidenceFile, evidenceOf, evidenceRefs, fetchEvidence, fetchEvidenceIndex, type EvidenceIndex, type EvidenceRecord, type FactEvidence, type Reading, type Step } from "../evidence";
+import { EVIDENCE_KINDS, evidenceFile, evidenceOf, evidenceRefs, fetchEvidence, fetchEvidenceIndex, type EvidenceIndex, type EvidenceRecord, type FactEvidence, type Reading, type Step } from "../evidence";
 import type { Change } from "../agent";
 import type { AllocationClass } from "../allocation";
 import { productById } from "../data";
@@ -9,7 +9,7 @@ import { formatNumber, lang, pick, t, term, tn, type Key } from "../i18n";
 import { icon } from "../icons";
 import { kindName } from "../labels";
 import { formatMoney } from "../money";
-import { empty, outside, waiting } from "../view";
+import { empty, outside, select, waiting } from "../view";
 import { value } from "./changes";
 
 type About = Parameters<typeof evidenceRefs>[0] & { field?: string };
@@ -98,7 +98,12 @@ export function vault(params: URLSearchParams): Html {
   const shown = index.records
     .filter((r) => (!kind || r.record === kind) && (!params.has("changed") || r.changed > 0) && words.every((w) => `${r.title.en} ${r.title.he}`.toLowerCase().includes(w)))
     .toSorted((a, b) => b.changed - a.changed || b.updated_at.localeCompare(a.updated_at));
-  return html`<p class="muted"><output>${t("filter.count", { n: formatNumber(shown.length), total: formatNumber(index.records.length) })}</output></p>
+  return html`<p class="muted">${t("evidence.vault.lead")}</p>
+    <form class="filters" data-filters><input type="hidden" name="tab" value="evidence" />
+      <label class="wide">${t("evidence.search")}<input type="search" name="q" value="${params.get("q")}" /></label>
+      ${select(t("evidence.kind"), "record", [["", t("filter.all")], ...EVIDENCE_KINDS.map((k): [string, string] => [k, t(`evidence.kind.${k}`)])], params)}
+      <label class="toggle"><input type="checkbox" name="changed" value="1" ${params.has("changed") && "checked"} /><span>${icon("clock")}${t("evidence.only.changed")}</span></label></form>
+    <p class="muted"><output>${t("filter.count", { n: formatNumber(shown.length), total: formatNumber(index.records.length) })}</output></p>
     ${shown.length ? html`<ul class="vault">${shown.slice(0, SHOWN).map((r) => html`<li id="${evidenceFile(r)}"><div class="fresh-head"><div><h3>${pick(r.title)}</h3><p class="muted">${t(`evidence.kind.${r.record}`)}, ${tn("evidence.facts", r.facts)}, ${tn("evidence.readings", r.readings)}</p></div>${r.changed > 0 && html`<span class="tag strong">${tn("evidence.changed", r.changed)}</span>`}</div>${evidenceBox({ record: r.record, ref: r.ref })}</li>`)}</ul>${shown.length > SHOWN && html`<p class="fine">${t("evidence.more", { n: formatNumber(shown.length - SHOWN) })}</p>`}` : empty(t("evidence.nomatch"), { text: t("do.clear.filters"), hash: "#/sources?tab=evidence" })}`;
 }
 export async function loadVault(done: () => void): Promise<void> {

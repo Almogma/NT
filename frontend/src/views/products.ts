@@ -9,6 +9,8 @@ import { live } from "../live";
 import { needFreshness, recordsOf } from "../lifecycle";
 import { freshSection } from "./fresh";
 import { historyOf } from "./history";
+import { evidenceBox } from "./evidence";
+import { identifier, recognition } from "./identify";
 import { historySection } from "./news";
 import { countOf, countryName, flag, kindName, language, languageName, seal } from "../labels";
 import { formatAbout } from "../money";
@@ -94,6 +96,7 @@ function detail(p: Product, params: URLSearchParams): Html {
         ${p.contents.length > 0 && html`<h2>${t("product.contents")}</h2><ul class="claims">${p.contents.map((c) => html`<li>${tr(c.text)} ${seal(c.status)} ${sourceLink(c.source)}</li>`)}</ul>`}
       </div>
     </article>
+    ${recognition(p)}
     ${section(t("msrp.official.title"), officialTable([p]), { text: t("msrp.tab"), hash: `#/prices?tab=msrp&product=${p.id}` })}
     ${estimateTable([p])}
     ${section(t("product.listings.title"), leads.length ? html`<ul class="leads">${leads.map((l) => leadCard(l))}</ul>` : html`<p class="quiet">${t("product.nolistings")}</p>`, leads.length ? { text: t("nav.prices"), hash: `#/prices?product=${p.id}` } : null)}
@@ -103,7 +106,7 @@ function detail(p: Product, params: URLSearchParams): Html {
     ${section(t("product.editions"), html`${!other && html`<p class="quiet">${t("product.edition.none", { language: languageName(missing) })}</p>`}${compareTable([edition(p, "en"), edition(p, "ja")])}`)}
     ${about.length > 0 && section(t("product.posts"), html`<ul class="claims">${about.map((post) => html`<li>${pick(post.summary)} ${post.url && sourceLink(post)}</li>`)}</ul>`)}
     ${dates.length > 0 && section(t("product.dates"), html`<ul class="claims">${dates.map((e) => html`<li>${tr(e.title)}, ${formatRange(e.start, e.end)} ${sourceLink(e.source)}</li>`)}</ul>`)}
-    ${section(t("product.sources"), html`<ul class="claims">${p.sources.map((s) => html`<li>${sourceLink(s)}</li>`)}</ul>`)}
+    ${section(t("product.sources"), html`<ul class="claims">${p.sources.map((s) => html`<li>${sourceLink(s)}</li>`)}</ul>${evidenceBox({ record: "product", ref: p.id })}`)}
   `;
 }
 
@@ -151,7 +154,8 @@ export const productsView: View = {
     const tab = (value: string, text: string) => ({ text, hash: link("products", params, { view: value }), on: mode === value });
     return html`
       ${header(t("nav.products"), t("products.lead"))}
-      ${tabs(t("products.view"), [tab("", t("products.gallery")), tab("upcoming", t("products.upcoming")), tab("timeline", t("products.timeline")), tab("compare", t("products.compare"))])}
+      ${tabs(t("products.view"), [tab("", t("products.gallery")), tab("upcoming", t("products.upcoming")), tab("timeline", t("products.timeline")), tab("compare", t("products.compare")), tab("identify", t("identity.tab"))])}
+      ${mode === "identify" ? identifier(params) : html`
       <form class="filters" data-filters>
         <input type="hidden" name="view" value="${mode}" />
         ${mode !== "compare" && select(t("filter.language"), "language", [["", t("filter.all")], ["en", t("lang.en")], ["ja", t("lang.ja")]], params)}
@@ -173,7 +177,7 @@ export const productsView: View = {
           : mode === "timeline"
             ? timeline(shown)
             : layoutOf("products") === "table" ? table(ordered) : html`<div class="products">${ordered.map(productCard)}</div>`}
-      <p class="fine">${t("art.note")}.</p>
+      <p class="fine">${t("art.note")}.</p>`}
     `;
   },
   mount(root) {

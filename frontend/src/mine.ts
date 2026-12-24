@@ -115,3 +115,12 @@ export function restore(text: string): void {
   if (file.app !== "nt-command-center" || typeof file.data !== "object" || file.data === null) throw new Error("Not a backup file");
   for (const [key, value] of Object.entries(file.data)) save(key, value);
 }
+
+/** What a store gave you of what you asked for, in the orders it has answered. Null without any. */
+export function ownRecord(supplier: string | null): { orders: number; asked: number; allocated: number | null; delivered: number | null } | null {
+  const settled = deals.filter((d) => supplier !== null && d.supplier === supplier && d.quantity !== null && d.allocated !== null);
+  if (!settled.length) return null;
+  const sum = (all: Deal[]) => all.reduce((n, d) => n + d.allocated!, 0);
+  const done = settled.every((d) => d.stage === "delivered");
+  return { orders: settled.length, asked: settled.reduce((n, d) => n + d.quantity!, 0), allocated: sum(settled), delivered: done ? sum(settled) : null };
+}

@@ -1,15 +1,17 @@
 import type { Change } from "../agent";
 import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
-import { lang, pick, t, term } from "../i18n";
+import { lang, pick, t, term, tn } from "../i18n";
 import { outside } from "../view";
 
 const GROUP: Partial<Record<Change["field"], string>> = { israel: "ship", status: "vendor", state: "state", tier: "opp.tier", stage: "opp.stage", health: "log.health", flag: "log.flag" };
 
 /** A value as the site calls it elsewhere. Prices and scores come written out. */
 export function value(field: Change["field"], raw: string | null): string {
-  if (raw === null || raw === "") return t("unknown");
+  if (raw === null || raw === "") return t(field === "risks" ? "risks.open.none" : "unknown");
   if (field === "paypal" || field === "tax") return t(["true", "yes"].includes(raw.toLowerCase()) ? "yes" : "no");
+  // The rules behind risk signs have no names. How many are open says what changed.
+  if (field === "risks") return tn("risks.open", raw.split(",").length);
   if (field === "payments") return raw.split(/,\s*/).map((p) => term("pay", p)).join(", ");
   const group = GROUP[field];
   return group ? term(group, raw) : raw;

@@ -4,6 +4,7 @@ import { previousVisit } from "../activity";
 import { events, offers, productById, supplierById } from "../data";
 import { ago, formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
+import { EVIDENCE_FIELDS } from "../evidence";
 import { formatNumber, pick, t, term, tn, tr } from "../i18n";
 import { icon } from "../icons";
 import { formatMoney } from "../money";
@@ -12,6 +13,7 @@ import { offerKey } from "../offers";
 import { seal } from "../labels";
 import { link, outside, section } from "../view";
 import { changeText, sides } from "./changes";
+import { evidenceBox } from "./evidence";
 
 const badges = (n: News): Html => html`<span class="tags">${(n.importance === "critical" || n.importance === "high") && html`<span class="level level-${n.importance}">${t(`news.level.${n.importance}`)}</span>`}${n.mine && html`<span class="tag strong">${icon("star")}${t("news.mine")}</span>`}</span>`;
 
@@ -65,6 +67,9 @@ const premiums = (n: News): Html | false => {
 };
 const named = (f: Facts): Html | string => (f.hash ? html`<a href="${f.hash}">${f.title}</a>` : f.title);
 
+/** Changes that are not about one stored fact, such as a new listing, open the whole record. */
+const fieldIn = (field: string): string | undefined => (field === "paypal" || EVIDENCE_FIELDS.some((f) => f === field) ? field : undefined);
+
 export function newsCard(n: News): Html | null {
   const f = factsOf(n);
   return f && html`<li class="news-card card level-edge-${n.importance}">
@@ -73,6 +78,7 @@ export function newsCard(n: News): Html | null {
       <h3 class="card-title">${named(f)}</h3>
       <div><p class="news-what">${f.text}</p>${versus(f)}${premiums(n)}</div>
       <p class="tags">${n.mine && html`<span class="tag strong">${icon("star")}${t("news.mine")}</span>`}${n.published?.evidence && seal(n.published.evidence)}</p>
+      ${n.published && n.published.field !== "removed" && html`<div>${evidenceBox({ ...n.published, field: fieldIn(n.published.field) })}</div>`}
       <div class="card-foot">${f.url && outside(f.url, html`${icon("link")}${t("news.source")}`, "button small")}<span class="card-checked">${n.published ? n.published.method && t(`news.method.${n.published.method}`) : t("news.method.browser")}</span></div>
     </div>
   </li>`;
