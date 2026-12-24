@@ -5,19 +5,20 @@ is in the file. So a sender that was down finds what it missed, and one that not
 never sends an event twice. An event also stays on the site, whatever becomes of its message.
 """
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import datetime, timedelta
 from typing import Any, Literal, get_args
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
-from ntintel.alerts import OFFICIAL
 from ntintel.connectors import OPEN
+from ntintel.games import GAME, HOME
 from ntintel.history import Change, digest
-from ntintel.hot import CREDIBLE_SHOP
+from ntintel.hot import CREDIBLE_SHOP, FAR_BELOW, UNITS, premium_of
 from ntintel.items import Item, Text
 from ntintel.opportunities import Opportunity
 
+SITE = f"{HOME}{GAME.path}"
 KEPT = timedelta(days=7)
 MOST = 400
 UNSEEN = 15  # changes that are no news of their own, in one pass. More is a batch of research
@@ -86,6 +87,20 @@ KINDS: dict[str, Category] = {
 OPENINGS = ("new_preorder", "restock", "new_product", "price_drop")
 CLOSINGS = ("restock", "sold_out", "new_preorder")
 RISKS = ("flag", "status", "risks")  # of a supplier
+OFFICIAL = ("official_update", "new_product", "msrp_published", "msrp_changed")
+
+# What the owner is told of without asking, by their messages of 24 December 2026.
+BLISTERS = ("blister", "blister_case")
+WANTED = BLISTERS if GAME.id == "one-piece" else UNITS
+ALWAYS = ("super_hot", "hot_deal", "shipmycards_deal", "good_price", "health")
+AT_SHOPS = ("case_offer", "box_offer")
+MOVES = ("new_listing", "preorder_open", "restock", "price_down", "social_post", *AT_SHOPS)
+ARRIVES = ("ships_israel_new", "shipmycards_confirmed")
+LEAST_DROP = 0.99  # a smaller one is a shop rounding its price
+DANGERS = {"supplier_high_risk", "preorders_broken"}
+MOST_AT_ONCE = 6  # messages of one pass. What is left becomes one list
+# The bot sends these three whatever their tags are.
+LOUD = ("deadline", "new_supplier", "shipping_update")
 
 
 class Model(BaseModel):
@@ -96,6 +111,11 @@ class Moved(Model):
     field: str
     before: str | None
     after: str | None
+
+
+class Also(Model):
+    title: Text
+    url: str
 
 
 class Event(Model):
@@ -114,6 +134,8 @@ class Event(Model):
     card: dict[str, Any] | None = None
     supplier: dict[str, Any] | None = None
     counts: dict[str, int] | None = None  # of a digest
+    also: list[Also] = []  # other news of the same shop in the same pass
+    game: str = "naruto"
 
 
 class Outbox(Model):
@@ -125,13 +147,11 @@ class Outbox(Model):
         """Append what is new. Returns how many were left out as repetitions."""
         self.generated_at = now
         self.events = [e for e in self.events if now - e.at < KEPT]
-        ids, repeated = {e.id for e in self.events}, 0
-        for event in found:
-            if event.id in ids or self._said(event, cooldown):
-                repeated += 1
-                continue
-            self.events.append(event)
-        self.events = self.events[-MOST:]
+        ids, asked = {e.id for e in self.events}, [*found]
+        # What was said lately leaves first, or it could take other news of its shop with it.
+        fresh = [e for e in asked if e.id not in ids and not self._said(e, cooldown)]
+        repeated = len(asked) - len(fresh)
+        self.events = [*self.events, *_gather(fresh, now)][-MOST:]
         return repeated
 
     def _said(self, event: Event, cooldown: timedelta) -> bool:
@@ -177,18 +197,52 @@ def category_of(item: Item) -> Category:
 
 def trusted(offer: Opportunity) -> bool:
     """The shop is credible enough for a message about its offers."""
-    return (offer.credibility or 0) >= CREDIBLE_SHOP and "supplier_high_risk" not in offer.gates
+    return (offer.credibility or 0) >= CREDIBLE_SHOP and not DANGERS & {*offer.gates}
 
 
-def pushed(item: Item) -> bool:
-    """Whether the owner asked to hear of this without opening the bot."""
-    if item.kind in OFFICIAL:
-        return item.priority == 1
-    return item.kind in ("case_offer", "box_offer")
+def wanted(
+    category: str, about: list[Item], offer: Opportunity | None, shops: Mapping[str, dict]
+) -> bool:
+    """Whether the owner asked to hear of this without opening the bot. What a shop sells or says
+    counts only when the shop is credible, whatever else is good about it."""
+    first = about[0]
+    if GAME.id == "one-piece" and (offer.unit if offer else first.unit) not in WANTED:
+        return False
+    if category in ALWAYS:
+        return category == "health" or (offer is not None and trusted(offer))
+    if offer:
+        return trusted(offer) and _wanted_offer(about, offer)
+    if first.supplier:
+        if (shops.get(first.supplier, {}).get("credibility") or 0) < CREDIBLE_SHOP:
+            return False
+        if first.kind == "new_supplier":
+            return first.priority < 3  # it sells this game
+        return first.kind in ARRIVES or (first.kind == "new_listing" and first.unit in WANTED)
+    if first.kind == "deadline":
+        return first.status == "verified" and first.unit in (None, *WANTED)
+    if first.kind == "social_post":  # the news sites tell only of articles about buying
+        return first.source.startswith("feed-")
+    return first.kind in OFFICIAL and first.priority == 1
+
+
+def _wanted_offer(about: list[Item], offer: Opportunity) -> bool:
+    if offer.unit not in WANTED or offer.state == "unknown":
+        return False
+    if about[0].kind == "deadline":
+        return offer.state != "sold_out" and offer.route != "none"
+    kinds = {i.kind for i in about if i.kind != "price_down" or _real_drop(i)} & {*MOVES}
+    above, gap = premium_of(offer), offer.market_gap
+    cheap = (above is not None and above <= 0) or (gap is not None and gap <= FAR_BELOW)
+    return bool(kinds) and (offer.route != "none" or cheap or bool(kinds & {*AT_SHOPS}))
+
+
+def _real_drop(item: Item) -> bool:
+    before, after = item.previous_price_minor, item.price_minor
+    return not before or not after or after <= before * LEAST_DROP
 
 
 def _tags(event: Event, offer: Opportunity | None, item: Item | None) -> list[str]:
-    tags = ["push"] if item and pushed(item) else []
+    tags = []
     unit = offer.unit if offer else item.unit if item else None
     if unit and unit.endswith("_case"):
         tags.append("sealed_case")
@@ -243,6 +297,16 @@ def build(
             about = item.source.removeprefix("health:")
         news.setdefault(ref or f"{category_of(item)}:{about}:{item.id}", []).append(item)
 
+    risky = {o.supplier for o in items.values() if DANGERS & {*o.gates}}
+    credible = {id: shop for id, shop in shops.items() if id not in risky}
+    rises = {
+        c.ref: int(c.after or 0)
+        for c in changes
+        if c.record == "supplier" and c.field == "credibility" and c.ref in credible
+        if int(c.before or 0) < CREDIBLE_SHOP <= int(c.after or 0)
+        if any(o.supplier == c.ref and can_wait(o) for o in items.values())
+    }
+    at_url = {o.url: o for o in items.values()}
     events = []
     for key, about in news.items():
         offer = items.get(key)
@@ -269,9 +333,42 @@ def build(
             card=card(offer) if offer else None,
             supplier=None if offer else shops.get(first.supplier or ""),
             counts=counts if first.kind == "daily_report" else None,
+            game=GAME.id,
         )
-        event.tags = _tags(event, offer, first)
+        # A deadline names its page and not its offer.
+        near = offer or at_url.get(first.url)
+        if first.kind == "deadline" and near:
+            event.card = card(near)
+        event.tags = _tags(event, near, first)
+        rise = rises.get(first.supplier or "") if first.kind == "record_changed" else None
+        if rise and not offer:
+            continue  # told below, as what it means
+        if wanted(event.category, about, near, credible):
+            event.tags.insert(0, "push")
+        elif event.category in LOUD:
+            event.category = "update"
         events.append(event)
+
+    for shop, score in rises.items():
+        name = shops[shop].get("name", "")
+        events.append(
+            Event(
+                id=digest("credible", shop, now),
+                key=f"credible:{shop}",
+                at=now,
+                category="new_supplier",
+                tags=["push", "trusted"],
+                priority=2,
+                ref=shop,
+                title=Text(
+                    en=f"A shop found credible: {name}, {score}/100",
+                    he=f"חנות שנמצאה אמינה: {name}, {score}/100",
+                ),
+                url=f"{SITE}#/suppliers?id={shop}",
+                supplier=shops[shop],
+                game=GAME.id,
+            )
+        )
 
     # What moved without being news: a quantity, a deposit, a smaller step of the price.
     quiet = [(items[ref], about) for ref, about in moved.items() if ref in items]
@@ -287,6 +384,7 @@ def build(
             url=page(offer),
             changes=[Moved(field=c.field, before=c.before, after=c.after) for c in about],
             card=card(offer),
+            game=GAME.id,
         )
         event.tags = _tags(event, offer, None)
         events.append(event)
@@ -305,6 +403,7 @@ def build(
                 title=label(offer),
                 url=page(offer),
                 card=card(offer),
+                game=GAME.id,
             )
             event.tags = _tags(event, offer, None)
             events.append(event)
@@ -319,6 +418,52 @@ def build(
             event.category in ("health", "risk") and event.priority == 1
         )
     return events
+
+
+def can_wait(offer: Opportunity) -> bool:
+    """It can be ordered, or its shop takes names for it, and it may reach the owner."""
+    open_ = offer.state in (*OPEN, "interest_list")
+    return open_ and offer.unit in WANTED and offer.route != "none"
+
+
+def _gather(events: list[Event], now: datetime) -> list[Event]:
+    """One message for all news of a shop, and one list for what is too much at once."""
+    pushed = [e for e in events if "push" in e.tags]
+    pushed.sort(key=lambda e: (ORDER.index(e.category), e.priority))
+    leaders: dict[str, Event] = {}
+    for event in pushed:
+        shop = (event.card or {}).get("supplier") or event.supplier or {}
+        name = shop.get("id") or event.id
+        leader = leaders.setdefault(name, event)
+        if leader is not event and event.category not in ALWAYS:
+            _join(leader, event)
+    left = [e for e in pushed if "push" in e.tags and e.category not in ALWAYS][MOST_AT_ONCE:]
+    if len(left) > 1:
+        rest = Event(
+            id=digest("rest", left[0].id, now),
+            key="rest",
+            at=now,
+            category="update",
+            tags=["push"],
+            priority=2,
+            title=Text(en="", he=""),
+            url=SITE,
+            game=GAME.id,
+        )
+        for event in left:
+            _join(rest, event)
+        count = len(rest.also)
+        rest.title = Text(en=f"{count} more updates", he=f"עוד {count} עדכונים")
+        events = [*events, rest]
+    return events
+
+
+def _join(leader: Event, event: Event) -> None:
+    leader.also += [Also(title=event.title, url=event.url), *event.also]
+    event.also = []
+    event.tags.remove("push")
+    if event.category in LOUD:
+        event.category = "update"
 
 
 def _of_change(changes: list[Change]) -> Category:

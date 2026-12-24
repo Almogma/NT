@@ -1,7 +1,8 @@
 """What reaches the owner's bot: one event for one thing, kept until it is sent, never twice."""
 
 import json
-from datetime import timedelta
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 
 import httpx
 import pytest
@@ -10,14 +11,15 @@ from test_alerts import MESSAGE
 from test_cloud import DISCORD
 from test_daily import NOW, OFFER, Days, edit_offer, make_settings
 
-from ntintel import alerts, health
+from ntintel import alerts, cloud, daily, discord, health, outbox
 from ntintel.alerts import AlertError
 from ntintel.cards import Cards
 from ntintel.dataset import Money, read_dataset
+from ntintel.games import GAME
 from ntintel.history import Change
 from ntintel.items import Item, Text
 from ntintel.opportunities import Rating
-from ntintel.outbox import Event, Outbox, build
+from ntintel.outbox import MOST_AT_ONCE, Event, Outbox, build
 from ntintel.review import Review
 
 HOUR = timedelta(hours=1)
@@ -131,6 +133,11 @@ def sell(data, shop, amount, state="preorder", **fields):
     return data.model_copy(update={"offers": offers, "watch": []})
 
 
+def pushes(days, shop) -> list[Event]:
+    about = [(e, (e.card or {}).get("supplier") or e.supplier) for e in days.files.outbox.events]
+    return [e for e, of in about if "push" in e.tags and of and of["id"] == shop]
+
+
 def shop_news(days, hours=1, ratings=GOOD) -> list[str]:
     run = days.check(hours=hours, ratings=ratings)
     return [i.title.en.split(":")[0] for i in run.found if i.kind in ("case_offer", "box_offer")]
@@ -150,7 +157,7 @@ def test_a_box_or_case_at_a_credible_shop_is_told(days, data, shop, opened, chea
     assert shop_news(days) == []
     days.data = sell(data, shop, 3900)
     assert shop_news(days) == ["Got cheaper"]
-    pushed = [e for e in days.files.outbox.events if "push" in e.tags]
+    pushed = pushes(days, shop)
     assert [e.category for e in pushed] == [opened, cheaper]
     assert all(e.card and "trusted" in e.tags for e in pushed)
     # Stock that comes and goes is told again only after some hours, unless it is cheaper.
@@ -170,19 +177,23 @@ def test_an_unrated_shop_is_told_of_only_once_it_is_credible(days, data, shop):
     days.check(hours=1)
     days.data = sell(data, shop, 4000)
     assert shop_news(days, ratings={}) == []
-    assert all("push" not in e.tags for e in days.files.outbox.events)
+    assert pushes(days, shop) == []
     assert "At a shop now found credible" in shop_news(days)
 
 
-def test_many_boxes_at_once_become_five_messages_and_a_line(days, data):
+def test_what_is_too_much_at_once_becomes_one_list(days, data):
     days.data = data.model_copy(update={"watch": []})
     days.check(hours=1)
     shops = {o.supplier for o in days.files.opportunities.items if o.unit == "booster_box"}
     everyone = {s: Rating(90, "excellent", identity=1.0, researched=True) for s in shops if s}
-    run = days.check(hours=1, ratings=everyone)
-    boxes = [i for i in run.found if i.kind == "box_offer"]
-    assert len(boxes) == 6
-    assert boxes[-1].title.en.endswith("more boxes at credible shops")
+    days.check(hours=1, ratings=everyone)
+    events = days.files.outbox.events
+    told = [e for e in events if e.at == events[-1].at and "push" in e.tags]
+    assert len(told) == MOST_AT_ONCE + 1
+    [rest] = [e for e in told if e.key == "rest"]
+    assert rest.title.en == f"{len(rest.also)} more updates"
+    senders = [e.card["supplier"]["id"] for e in told if e.card]
+    assert len(senders) == len({*senders})  # one message for each shop
     assert shop_news(days, ratings=everyone) == []
 
 
@@ -260,6 +271,120 @@ def test_only_an_urgent_page_that_can_be_read_asks_for_an_early_pass(days, data)
     source.failures = 1
     review._set_pace(ranked)
     assert run.live.health.due_at is None
+
+
+@pytest.mark.parametrize(("score", "waits"), [(74, None), (75, 0.75)])
+def test_what_is_sold_out_at_a_good_shop_is_read_in_every_pass(days, data, score, waits):
+    run = days.check(hours=1)
+    watch = next(w for w in data.watch if w.offer and w.offer.supplier == "nosolomerch")
+    ranked = days.files.opportunities
+    for offer in ranked.items:
+        offer.credibility = None
+    box = next(o for o in ranked.items if o.id == OFFER)
+    box.state, box.credibility, box.gates, box.tier = "sold_out", score, [], "not_attractive"
+    source = run.state.sources[watch.id]
+    source.failures, source.next_run_at = 0, NOW + timedelta(minutes=5)
+    Review(run, days.files, make_settings(), {})._set_pace(ranked)
+    assert run.state.pace.get(watch.id) == waits
+    assert run.live.health.due_at is None  # it needs no pass of its own
+
+
+# ---------- Every channel ----------
+
+
+def push(id="a", **about) -> Event:
+    return event(id=id, key=id, tags=["push"], card=None, category="official", **about)
+
+
+def test_what_is_marked_is_sent_once_and_waits_when_the_channel_is_down(days):
+    run, calls, status = days.check(), [], [500]
+
+    def answer(request):
+        calls.append(json.loads(request.content))
+        return httpx.Response(status[0])
+
+    client = httpx.Client(transport=httpx.MockTransport(answer))
+    queue = [push(also=[{"title": WORDS, "url": "https://shop.test/2"}]), event(id="b")]
+
+    def send(queue):
+        problems = []
+        cloud.notify(run, DISCORD, client, test=False, problems=problems, queue=queue)
+        return problems
+
+    run.now = NOW
+    assert send(queue) == ["discord: the service answered 500"]
+    run.now, status[0], calls[:] = NOW + HOUR, 204, []
+    assert send(queue) == [] and send(queue) == []
+    [body] = calls
+    [embed] = body["embeds"]
+    assert "הבוקס חזר" in embed["title"] and "https://shop.test/2" in json.dumps(embed)
+
+
+@pytest.mark.parametrize(
+    ("hour", "last", "due"),
+    [
+        (5, None, False),
+        (6, None, True),  # 08:00 in Israel
+        (8, 6, False),
+        (9, 6, True),
+        (21, 18, True),
+        (23, 18, False),  # 01:00 in Israel
+    ],
+)
+def test_the_round_up_comes_every_three_hours_by_day(hour, last, due):
+    day = datetime(2026, 12, 24, tzinfo=UTC)
+    sent = day.replace(hour=last, minute=20) if last else None
+    assert cloud.round_due(day.replace(hour=hour), sent) == due
+
+
+def test_the_round_up_tells_what_changed_what_is_open_and_what_is_awaited(days, data):
+    days.data = sell(data, "skyfox", 4000, "sold_out", checked_at=NOW)
+    days.check(hours=1, ratings=GOOD)
+    days.data = sell(data, "skyfox", 4000, checked_at=NOW)
+    run, bodies = days.check(hours=1, ratings=GOOD), []
+
+    def answer(request):
+        bodies.append(json.loads(request.content))
+        return httpx.Response(204)
+
+    client = httpx.Client(transport=httpx.MockTransport(answer))
+    assert not cloud.send_roundup(run, days.files, GOOD, {}, client)  # no channel
+    run.now = NOW.replace(hour=12)
+    run.state.round = cloud.Round(sent_at=NOW - HOUR, read=5)
+    assert cloud.send_roundup(run, days.files, GOOD, DISCORD, client)
+    assert not cloud.send_roundup(run, days.files, GOOD, DISCORD, client)
+    [text] = [b["embeds"][0]["description"] for b in bodies]
+    assert "🆕 מה חדש" in text and "🟢 פתוח עכשיו" in text and "Skyfox" in text
+    assert "One Piece" in text and "אין כרגע בליסטר" in text
+    quiet = discord.Roundup(NOW, NOW, 9, 2, [], [], [], [], 0)
+    said = discord.roundup(quiet, "en")["description"]
+    assert "9 pages" in said and "Nothing new" in said
+
+
+def test_another_game_adds_only_what_was_asked_for(days, tmp_path, monkeypatch):
+    days.check()
+    other = daily.Files.load(tmp_path / "one-piece")
+    other.outbox = Outbox(generated_at=NOW, events=[push("p", game="one-piece"), event(id="q")])
+    main = days.files.cards
+    cards = [
+        {
+            "id": str(n),
+            "game": "one-piece",
+            "product": {"unit": unit},
+            "supplier": {"credibility": c},
+        }
+        for n, (unit, c) in enumerate([("blister", 70), ("blister", 69), ("booster_box", 99)])
+    ]
+    other.cards = main.model_copy(update={"cards": cards})
+    monkeypatch.setattr(cloud, "GAME", replace(GAME, id="one-piece"))
+    monkeypatch.setattr(outbox, "WANTED", outbox.BLISTERS)
+    for _ in range(2):
+        cloud.share_with_bot(other, days.directory, NOW)
+        both = daily.Files.load(days.directory)
+        assert [c["id"] for c in both.cards.cards if c["game"] == "one-piece"] == ["0"]
+        assert len(both.cards.cards) == len(main.cards) + 1
+        [told] = [e for e in both.outbox.events if e.game == "one-piece"]
+        assert told.id == "p" and {*told.tags} == {"push", "one_piece"}
 
 
 def test_nothing_is_said_of_what_was_not_measured():

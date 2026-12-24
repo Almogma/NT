@@ -81,6 +81,7 @@ jobs:
         env:
           PLANNED: ${{ inputs.planned }}
           SHOPS_BUSY: ${{ runner.temp }}/shops-busy
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           failed=0
           while read -r game folder; do

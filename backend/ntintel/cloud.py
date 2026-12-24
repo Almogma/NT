@@ -13,7 +13,7 @@ import os
 import re
 import sys
 import time
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from functools import cache
@@ -24,7 +24,7 @@ from zoneinfo import ZoneInfo
 import httpx
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
-from ntintel import alerts, daily, discord, shipping, social
+from ntintel import alerts, cards, daily, discord, outbox, shipping, social
 from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import Intervals, read_settings
@@ -53,6 +53,7 @@ from ntintel.dataset import (
 from ntintel.fetch import ANY_GAP, Fetcher, FetchError, Unchanged
 from ntintel.games import GAME, data_file
 from ntintel.history import Facts
+from ntintel.hot import CREDIBLE_SHOP, premium_of, refused
 from ntintel.identity import identify
 from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
 from ntintel.monitor import describe_change, settle
@@ -65,7 +66,7 @@ from ntintel.msrp import (
     premium,
     read_official_prices,
 )
-from ntintel.opportunities import Rating
+from ntintel.opportunities import Opportunity, Rating
 from ntintel.runs import EVERY_MINUTES
 from ntintel.shipping import Laid
 from ntintel.sites import Sites
@@ -229,6 +230,14 @@ class Shown(Model):
     at: AwareDatetime
 
 
+class Round(Model):
+    """The last round-up, and what was read since."""
+
+    sent_at: AwareDatetime | None = None
+    read: int = 0
+    failed: int = 0
+
+
 class State(Model):
     version: Literal[1] = 1
     sources: dict[str, SourceState] = {}
@@ -238,6 +247,7 @@ class State(Model):
     facts: Facts | None = None  # as the last pass knew them; None before they were followed
     pace: dict[str, float] = {}  # by watch: how much longer or shorter than usual it waits
     told: dict[str, Told] = {}  # by opportunity: the last message about it
+    round: Round | None = None
     shown: dict[str, Shown] = {}  # by offer: the last message that it opened or got cheaper
     good: dict[str, GoodPrice] = {}  # by opportunity still open: the price that was told
     etags: dict[str, str] = {}  # by address, so that an unchanged page is not sent again
@@ -1308,33 +1318,155 @@ def _fingerprint(line: str) -> str:
 # ---------- Notifications ----------
 
 
+REACH = ("direct", "us_forwarding")
+ROUNDS = (8, 11, 14, 17, 20, 23)  # hours in Israel
+MISSED = timedelta(hours=6)  # how far back the first round-up looks
+SHOWN = 3  # open offers in one
+NEWS = (  # what a round-up names, if it is about a credible shop or about none
+    *("super_hot", "hot_deal", "shipmycards_deal", "good_price", "sealed_case", "new_preorder"),
+    *("restock", "price_drop", "new_product", "official", "deadline", "new_supplier"),
+    *("shipping_update", "social"),
+)
+
+
+def _at_credible_shops(
+    files: daily.Files, units: Iterable[str], now: datetime
+) -> tuple[list[Opportunity], list[Opportunity]]:
+    """What can be ordered, best first, and what is sold out and watched."""
+    listed = [
+        o
+        for o in (files.opportunities.items if files.opportunities else [])
+        if o.origin == "offer" and o.unit in units and outbox.trusted(o) and o.route != "none"
+        if now - o.verified_at <= SEEN_LATELY
+    ]
+    listed.sort(key=lambda o: (o.route not in REACH, o.route != "direct", premium_of(o) or 0))
+    offers = [o for o in listed if o.state in OPEN and not refused(o, now)]
+    return offers, [o for o in listed if o.state == "sold_out" and o.monitored]
+
+
 def send_open_now(
     run: Pass, files: daily.Files, ratings: Mapping[str, Rating], env: dict[str, str], client
 ) -> int:
     """What can be ordered now, to Discord, when the owner asks for it. Returns how many offers."""
-    from ntintel import cards, outbox
-    from ntintel.hot import SEALED, premium_of, refused
-
     deck = cards.Deck(run.data, ratings, run.state.rates, run.now, _hebrew())
-    listed = [
-        o
-        for o in (files.opportunities.items if files.opportunities else [])
-        if o.origin == "offer"
-        and o.unit in SEALED
-        and outbox.trusted(o)
-        and o.route != "none"
-        and run.now - o.verified_at <= SEEN_LATELY
-    ]
-    reach = ("direct", "us_forwarding")
-    listed.sort(key=lambda o: (o.route not in reach, o.route != "direct", premium_of(o) or 0))
-    offers = [o for o in listed if o.state in OPEN and not refused(o, run.now)]
-    waiting = [o for o in listed if o.state == "sold_out" and o.monitored and o.route in reach]
-    language = alerts.read_settings(env).language
+    offers, waiting = _at_credible_shops(files, outbox.WANTED, run.now)
     embeds = discord.open_now(
-        [deck.card(o) for o in offers[:BULK]], [deck.card(o) for o in waiting], language, run.now
+        [deck.card(o) for o in offers[:BULK]],
+        [deck.card(o) for o in waiting],
+        alerts.read_settings(env).language,
+        run.now,
     )
     alerts.post_discord(client, env, embeds)
     return len(offers[:BULK])
+
+
+def round_due(now: datetime, last: datetime | None) -> bool:
+    """By day only: the one of 23:00 is not sent after midnight."""
+    clock = now.astimezone(ISRAEL)
+    hour = max((h for h in ROUNDS if h <= clock.hour), default=None)
+    if hour is None:
+        return False
+    slot = clock.replace(hour=hour, minute=0, second=0, microsecond=0)
+    return last is None or last < slot
+
+
+def send_roundup(
+    run: Pass, files: daily.Files, ratings: Mapping[str, Rating], env: dict[str, str], client
+) -> bool:
+    """To Discord every three hours by day. The bot makes its own for Telegram, from cards.json."""
+    counted = run.state.round = run.state.round or Round()
+    counted.read += len(run.read)
+    counted.failed += sum(bool(run.state.sources[w.id].last_error) for w in run.read)
+    if not env.get("DISCORD_WEBHOOK_URL", "").strip() or not round_due(run.now, counted.sent_at):
+        return False
+    deck = cards.Deck(run.data, ratings, run.state.rates, run.now, _hebrew())
+    offers, waiting = _at_credible_shops(files, outbox.WANTED, run.now)
+    pirates = daily.Files.load(files.directory / "one-piece")
+    blisters, awaited = _at_credible_shops(pirates, outbox.BLISTERS, run.now)
+    known = {c["id"]: c for c in (pirates.cards.cards if pirates.cards else [])}
+    since = counted.sent_at or run.now - MISSED
+    told = discord.Roundup(
+        at=run.now,
+        since=since,
+        read=counted.read,
+        failed=counted.failed,
+        news=_news_since(files, since),
+        open=[deck.card(o) for o in offers[:SHOWN]],
+        waiting=[deck.card(o) for o in waiting],
+        blisters=[known[o.id] for o in blisters if o.id in known][:SHOWN],
+        blisters_waiting=len(awaited),
+        first=counted.sent_at is None,
+    )
+    alerts.post_discord(client, env, [discord.roundup(told, alerts.read_settings(env).language)])
+    run.state.round = Round(sent_at=run.now)
+    return True
+
+
+def _news_since(files: daily.Files, since: datetime) -> list[outbox.Event]:
+    """What happened at credible shops and can still be used, and news that is about no shop."""
+    offers = {o.id: o for o in (files.opportunities.items if files.opportunities else [])}
+    scores = {o.supplier: o.credibility or 0 for o in offers.values() if o.supplier}
+    risky = {o.supplier for o in offers.values() if outbox.DANGERS & {*o.gates}}
+    selling = {o.supplier for o in offers.values() if outbox.can_wait(o)}
+    found: dict[str, outbox.Event] = {}
+    for event in files.outbox.events if files.outbox else []:
+        if event.at <= since or event.category not in NEWS:
+            continue
+        if event.game == GAME.id and event.card:
+            offer = offers.get(event.card["id"])
+            if offer is None or offer.state in ("sold_out", "unknown") or offer.route == "none":
+                continue
+            if not outbox.trusted(offer) or offer.unit not in outbox.WANTED:
+                continue
+        elif event.supplier:
+            score = max(event.supplier.get("credibility") or 0, scores.get(event.ref, 0))
+            if score < CREDIBLE_SHOP or event.ref in risky:
+                continue
+            if event.category == "new_supplier" and event.ref not in selling:
+                continue
+        elif "push" not in event.tags:
+            continue
+        found[event.key] = event
+    # What a new shop sells says that it is new.
+    sold = {e.card["supplier"]["id"] for e in found.values() if e.card}
+    told = [e for e in found.values() if e.category != "new_supplier" or e.ref not in sold]
+    return sorted(told, key=lambda e: e.at, reverse=True)
+
+
+def share_with_bot(files: daily.Files, parent: Path, now: datetime) -> None:
+    """The bot reads one queue and one file of cards. Another game adds what the owner asked for."""
+    main = daily.Files.load(parent)
+    if not (main.outbox and main.cards and files.outbox and files.cards):
+        return
+    fresh = [e for e in files.outbox.events if e.at == now and "push" in e.tags]
+    tag = GAME.id.replace("-", "_")
+    main.outbox.add(
+        [e.model_copy(update={"tags": [*e.tags, tag]}) for e in fresh], timedelta(hours=24), now
+    )
+    main.cards.cards = [c for c in main.cards.cards if c.get("game") != GAME.id]
+    main.cards.cards += [
+        c
+        for c in files.cards.cards
+        if c["product"]["unit"] in outbox.WANTED
+        and (c["supplier"]["credibility"] or 0) >= CREDIBLE_SHOP
+    ]
+    run_log.write(parent / "outbox.json", main.outbox)
+    run_log.write(parent / "cards.json", main.cards, indent=None)
+
+
+def send_events(
+    run: Pass, name: str, send: alerts.Sender, queue: list[outbox.Event], language: str
+) -> alerts.Outcome:
+    """What the queue marks for the owner, and what waits from an earlier pass."""
+    waiting = {*run.state.pending.get(name, [])}
+    due = [e for e in queue if e.id in waiting or (e.at == run.now and "push" in e.tags)]
+    if not due:
+        return alerts.Outcome()
+    try:
+        send(alerts.of_events(due, language))
+    except alerts.AlertError as error:
+        return alerts.Outcome(pending=[e.id for e in due], error=str(error))
+    return alerts.Outcome(sent=len(due))
 
 
 def notify(
@@ -1346,11 +1478,13 @@ def notify(
     problems: list[str],
     worker_sends: bool = False,
     cards: Mapping[str, dict] | None = None,
+    queue: list[outbox.Event] | None = None,
 ) -> None:
     """Send to each channel that has its secrets, and record honestly what happened.
 
     With `worker_sends` the bot's own Worker sends to Telegram, from outbox.json. The other channels
-    stay here. `cards` are the offers that the queue describes, by their ids."""
+    stay here. `cards` are the offers that the queue describes, by their ids. Without rules
+    of the owner's own, what the queue marks with "push" is sent."""
     senders = alerts.configured(env, client)
     earlier = {c.channel: c for c in run.live.channels}
     channels = {
@@ -1393,6 +1527,10 @@ def notify(
                 channel.last_error = str(error)
                 problems.append(f"{name}: {error}")
                 continue
+        if queue is not None and not env.get("NOTIFY_RULES", "").strip():
+            outcome = send_events(run, name, send, queue, settings.language)
+            _record(run, channel, outcome, problems)
+            continue
         waiting = [*run.state.pending.get(name, []), *(item.id for item in run.found)]
         items = [
             by_id[i] for i in waiting if i in by_id and run.now - by_id[i].found_at < PENDING_FOR
@@ -1401,15 +1539,20 @@ def notify(
         if lost:
             _note(run, name, "dead", lost)
         outcome = alerts.deliver(name, send, items, settings, run.quotes, rates, run.now, cards)
-        run.state.pending[name] = outcome.pending
-        if outcome.error or outcome.sent:
-            _note(run, name, "failed" if outcome.error else "sent", outcome.sent or 1)
-        if outcome.error:
-            channel.last_error = outcome.error
-            problems.append(f"{name}: {outcome.error}")
-        elif outcome.sent:
-            channel.last_error, channel.last_sent_at = None, run.now
-            log.info("%s: sent", name)
+        _record(run, channel, outcome, problems)
+
+
+def _record(run: Pass, channel: Channel, outcome: alerts.Outcome, problems: list[str]) -> None:
+    name = channel.channel
+    run.state.pending[name] = outcome.pending
+    if outcome.error or outcome.sent:
+        _note(run, name, "failed" if outcome.error else "sent", outcome.sent or 1)
+    if outcome.error:
+        channel.last_error = outcome.error
+        problems.append(f"{name}: {outcome.error}")
+    elif outcome.sent:
+        channel.last_error, channel.last_sent_at = None, run.now
+        log.info("%s: sent", name)
 
 
 def _note(run: Pass, channel: str, result: str, items: int) -> None:
@@ -1570,9 +1713,23 @@ def main() -> int:
         test = os.environ.get("TEST_NOTIFICATION") == "true"
         worker = settings.alerts.telegram == "worker"
         env = alerts.environment()
-        cards = {e.ref: e.card for e in files.outbox.events if e.ref and e.card}
-        notify(run, env, client, test=test, problems=problems, worker_sends=worker, cards=cards)
+        notify(
+            run,
+            env,
+            client,
+            test=test,
+            problems=problems,
+            worker_sends=worker,
+            cards={e.ref: e.card for e in files.outbox.events if e.ref and e.card},
+            queue=files.outbox.events,
+        )
         measure_delivery(run, files)
+        if checks_stores:
+            try:
+                if send_roundup(run, files, ratings, env, client):
+                    log.info("discord: round-up sent")
+            except alerts.AlertError as error:
+                problems.append(f"discord: {error}")
         if os.environ.get("OPEN_NOW") == "true" and checks_stores:
             try:
                 count = send_open_now(run, files, ratings, env, client)
@@ -1583,6 +1740,8 @@ def main() -> int:
     if not checks_stores:
         files.sites = None  # it stays in the one place where the site reads it
     files.store()
+    if not checks_stores:
+        share_with_bot(files, directory.parent, run.now)
     ok = sum(s.health == "ok" for s in run.live.sources)
     log.info("%d of %d pages read, %d new", ok, len(run.live.sources), len(run.found))
     for problem in problems:
