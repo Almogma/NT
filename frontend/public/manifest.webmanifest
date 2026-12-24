@@ -1,7 +1,7 @@
 {
-  "name": "NT Command Center",
-  "short_name": "NT Command",
-  "description": "Naruto Card Game releases, suppliers and pre-order prices, each with its source.",
+  "name": "NT",
+  "short_name": "NT",
+  "description": "Unofficial fan site. Naruto Card Game releases, suppliers and pre-order prices, each with its source.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

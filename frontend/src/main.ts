@@ -8,6 +8,8 @@ import { previousVisit, record } from "./activity";
 import { dressFilters } from "./filters";
 import { finds } from "./finds";
 import { html } from "./html";
+import { logo } from "./logo";
+import { openProof } from "./views/glance";
 import { applyLang, LANGS, pick, t } from "./i18n";
 import { icon } from "./icons";
 import { connect } from "./live";
@@ -24,10 +26,11 @@ function shell(): void {
   const item = (p: (typeof pages)[number]) =>
     html`<a class="nav" href="#/${p.path}" data-path="${p.path}" title="${t(p.title)}">${icon(p.icon)}<span>${t(p.title)}</span></a>`;
   const slim = load("railSlim", false);
+  const mark = logo ? html`<img class="logo" src="${logo.src}" alt="Naruto Card Game" width="${logo.width}" height="${logo.height}" />` : html`<img src="./icon.svg" alt="" width="36" height="36" />`;
   document.querySelector("#app")!.innerHTML = String(html`
     <button type="button" class="skip" data-skip>${t("app.skip")}</button>
     <nav class="rail" aria-label="${t("nav.main")}">
-      <div class="rail-head"><a class="brand" href="#/command" aria-label="${t("app.short")}"><img src="./icon.svg" alt="" width="36" height="36" /><span>${t("app.short")}</span></a>
+      <div class="rail-head"><a class="brand" href="#/command">${mark}<span>${t("app.short")}</span></a>
         <button type="button" class="icon-only fold" data-fold aria-expanded="${String(!slim)}" aria-label="${t(slim ? "nav.unfold" : "nav.fold")}" title="${t(slim ? "nav.unfold" : "nav.fold")}">${icon("sidebar")}</button></div>
       ${groups.map(
         (group) => html`<div class="nav-group">
@@ -38,7 +41,7 @@ function shell(): void {
     </nav>
     <div class="page">
       <header class="topbar">
-        <a class="brand small" href="#/command"><img src="./icon.svg" alt="" width="30" height="30" /><span class="sr">${t("app.name")}</span></a>
+        <a class="brand small" href="#/command">${mark}<span>${t("app.short")}</span></a>
         <button type="button" class="search-open" data-search aria-label="${t("bar.search")}">${icon("search")}<span>${t("bar.search")}</span><kbd>/</kbd></button>
         <label class="currency"><span class="sr">${t("bar.currency")}</span><select id="currency">${options(CURRENCIES.map((c): [string, string] => [c, c]), displayCurrency())}</select></label>
         <button type="button" id="language" lang="${otherLang()}">${LANGS[otherLang()]}</button>
@@ -103,6 +106,7 @@ document.addEventListener("click", async (event) => {
 document.addEventListener("toggle", async (event) => {
   const box = event.target as HTMLDetailsElement;
   if (box.open && "evidence" in box.dataset) await (await import("./views/evidence")).openEvidence(box);
+  if (box.open && "proof" in box.dataset) openProof(box);
 }, true);
 
 /** Counts what is new since the last visit about anything followed, and anything critical. */

@@ -228,7 +228,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.phdgames.com/",
+            "checked_at": "2026-12-24T07:41:00Z",
+            "kind": "retailer_page",
+            "text": "A wholesaler that ships to most of the United States in two days.",
+            "text_he": "סיטונאית ששולחת לרוב חלקי ארה״ב תוך יומיים.",
+            "quote": "we're a two-day ship to most of the U.S."
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [
@@ -346,7 +359,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.southernhobby.com/",
+            "checked_at": "2026-12-24T07:41:00Z",
+            "kind": "retailer_page",
+            "text": "A wholesaler with four centres that reach 95% of the continental United States within two days.",
+            "text_he": "סיטונאית עם ארבעה מרכזי הפצה, שמגיעים ל-95% מארה״ב היבשתית תוך יומיים.",
+            "quote": "Four Distribution Centers Servicing 95% of the Continental U.S. in Two Days or Less!"
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [
@@ -1645,7 +1671,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "Ships only within Spain.",
+            "text_he": "שולחת רק בתוך ספרד.",
+            "quote": "Los envíos se realizarán únicamente a territorio español (excluidas Canarias, Baleares y Ceuta y Melilla)."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -1796,7 +1835,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://tcghaven.nl/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [
@@ -2132,7 +2184,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.universetcg.com/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -2267,7 +2332,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://teostore.it/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -2645,6 +2723,19 @@
         "text": "Delivery to Israel is tracked.",
         "text_he": "המשלוח לישראל כולל מעקב.",
         "quote": null
+      },
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The shipping page has a price table for the United States.",
+            "text_he": "בדף המשלוחים יש טבלת מחירים לארה״ב.",
+            "quote": "Shipping Costs to the United States"
+          }
+        ]
       }
     },
     "payments": [
@@ -2804,7 +2895,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://fantasiacards.de/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -2991,7 +3095,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://arcanecafe.com/shipping-refund-and-returns-information/",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers in the United States within 3 to 10 business days after processing.",
+            "text_he": "מספקת בארה״ב תוך 3 עד 10 ימי עסקים אחרי הטיפול בהזמנה.",
+            "quote": "United States: 3-10 business days after processing"
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [
@@ -3110,7 +3227,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://skyfoxgames.com/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -3214,7 +3344,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://store.401games.ca/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -3292,7 +3435,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://bananagames.ca/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -3413,6 +3569,19 @@
         "text": "Parcels to the rest of the world are fully tracked.",
         "text_he": "חבילות לשאר העולם נשלחות עם מעקב מלא.",
         "quote": null
+      },
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.gameology.com.au/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
       }
     },
     "payments": [],
@@ -3489,7 +3658,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.ebay.com/itm/801059201802",
+            "checked_at": "2026-12-21T01:57:00Z",
+            "kind": "retailer_page",
+            "text": "The listing gave a delivery estimate to an address in the United States.",
+            "text_he": "המודעה הציגה מועד הגעה משוער לכתובת בארה״ב.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [
@@ -3637,6 +3819,19 @@
         "text": "Parcels are sent tracked by EMS or Air Packet.",
         "text_he": "החבילות נשלחות עם מעקב ב-EMS או ב-Air Packet.",
         "quote": "EMS or Air Packet, both tracked, every parcel double-boxed."
+      },
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://jctstore.jp/en",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The United States is in the shop's list of destinations.",
+            "text_he": "ארה״ב מופיעה ברשימת היעדים של החנות.",
+            "quote": null
+          }
+        ]
       }
     },
     "payments": [
@@ -3794,7 +3989,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://japantcgdirect.com/",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to the United States and pays the import duties itself.",
+            "text_he": "שולחת לארה״ב ומשלמת בעצמה את מסי היבוא.",
+            "quote": "U.S. orders have all import duties covered by us"
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -4064,7 +4272,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.sc-collection.sg/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -4184,7 +4405,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://hobbytown.com.my/meta.json",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -4425,7 +4659,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://www.kira-cards.com/en",
+            "checked_at": "2026-12-23T11:05:00Z",
+            "kind": "retailer_page",
+            "text": "Ships only within Thailand.",
+            "text_he": "שולחת רק בתוך תאילנד.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -4513,7 +4760,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://ktcg.kr/",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The United States is in the shop's country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [
@@ -4965,7 +5225,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "Prices for the United States already include duties and taxes at checkout.",
+            "text_he": "לארה״ב המסים כבר כלולים במחיר בקופה.",
+            "quote": "United States (and US territories): duties and taxes are already included at checkout."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -5138,7 +5411,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://cardotaku.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -5309,7 +5595,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://jumpichiban.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -5472,7 +5771,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://japan-figure.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -5628,7 +5940,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.nin-nin-game.com/en/content/12-Shipping-Options",
+            "checked_at": "2026-12-24T04:48:00Z",
+            "kind": "retailer_page",
+            "text": "Has shipping methods for the United States only, with duties paid in advance.",
+            "text_he": "יש שיטות משלוח לארה״ב בלבד, עם מסים ששולמו מראש.",
+            "quote": "United States only, subject to eligibility."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -5760,7 +6085,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://zenpan-japan.com/pages/wholesale-trading-cardsb2b",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "The United States is in the shop's country selector, and the page says shipping is available to all countries.",
+            "text_he": "ארה״ב מופיעה בבורר המדינות של החנות, ובדף כתוב שהמשלוח זמין לכל המדינות.",
+            "quote": "Available for all countries."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -5875,7 +6213,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://tcg-akiba.com/",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers to the United States by DHL Express, usually in 2 to 5 business days.",
+            "text_he": "מספקת לארה״ב ב-DHL Express, בדרך כלל תוך 2 עד 5 ימי עסקים.",
+            "quote": "For the United States and Canada, typical delivery is 2-5 business days via DHL Express."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -5997,6 +6348,19 @@
         "text": "Every shipment has a tracking number.",
         "text_he": "לכל משלוח יש מספר מעקב.",
         "quote": null
+      },
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.ganeshacards.com/",
+            "checked_at": "2026-12-23T23:23:00Z",
+            "kind": "retailer_page",
+            "text": "Says it has delivered to buyers in the United States.",
+            "text_he": "כותבת שכבר סיפקה הזמנות לקונים בארה״ב.",
+            "quote": "including the United States, United Kingdom, across Europe, and throughout Asia."
+          }
+        ]
       }
     },
     "payments": [
@@ -6274,7 +6638,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://solarisjapan.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -6388,7 +6765,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://game-academia.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [
@@ -6703,7 +7093,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://ecommerce.datablitz.com.ph/meta.json",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -6765,7 +7168,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://acecards.com/meta.json",
+            "checked_at": "2026-12-23T19:28:20Z",
+            "kind": "retailer_page",
+            "text": "Ships only within Malaysia.",
+            "text_he": "שולחת רק בתוך מלזיה.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -6893,7 +7309,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.tcghobby.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -7056,7 +7485,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://tcg-corner.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -7173,7 +7615,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://tcg-korea.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -7330,7 +7785,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://brickznmore.myshopify.com/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -7468,7 +7936,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://s-games.at/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -7623,7 +8104,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://chococards.be/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -7763,7 +8257,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://alphaspel.se/international-orders/",
+            "checked_at": "2026-12-24T01:45:00Z",
+            "kind": "retailer_page",
+            "text": "Ships only within the EU and to Norway.",
+            "text_he": "שולחת רק בתוך האיחוד האירופי ולנורווגיה.",
+            "quote": "We currently only ship within the EU with the exception of Norway."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -7875,7 +8382,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://aquitaz.se/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -8008,7 +8528,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://dracoon.nl/klantenservice/",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to a limited number of countries. The five it names are all in Europe.",
+            "text_he": "שולחת למספר מוגבל של מדינות. חמש המדינות שהיא מציינת כולן באירופה.",
+            "quote": "Momenteel bieden wij voor een beperkt aantal landen de optie om naartoe te verzenden."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -8231,7 +8764,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://baruzcard.it/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -8324,7 +8870,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://metamorphcenter.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -8386,7 +8945,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://plugstarsath.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -8537,7 +9109,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://lorenzone.fr/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -8707,7 +9292,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.onytcg.it/en/spedizioni",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to the United States for €33.90, plus €4.90 per kg.",
+            "text_he": "שולחת לארה״ב ב-33.90 אירו, ועוד 4.90 אירו לכל ק״ג.",
+            "quote": "We ship to the United States and Canada."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -8823,7 +9421,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.mypops.ca/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -8945,7 +9556,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://newrealmgames.com/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -9170,7 +9794,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://anime-market.co.il/meta.json",
+            "checked_at": "2026-10-19T07:28:00Z",
+            "kind": "retailer_page",
+            "text": "Ships only within Israel.",
+            "text_he": "שולחת רק בתוך ישראל.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [
@@ -9451,7 +10088,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://www.pokezone.co.il/contract",
+            "checked_at": "2026-12-23T19:00:00Z",
+            "kind": "retailer_page",
+            "text": "Ships only within Israel.",
+            "text_he": "שולחת רק בתוך ישראל.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -9715,7 +10365,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://www.queenscards.com/page/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F",
+            "checked_at": "2026-12-23T22:26:00Z",
+            "kind": "retailer_page",
+            "text": "Ships only within Israel.",
+            "text_he": "שולחת רק בתוך ישראל.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -9931,7 +10594,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://thecardvault.co.uk/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -10076,7 +10752,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://japanesetcgsupply.co.uk/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -10222,7 +10911,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://pixel-hub.co.uk/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -10329,6 +11031,14 @@
           "text": "Delivers to more than 200 countries. The page does not name Israel.",
           "text_he": "שולחת ליותר מ-200 מדינות. הדף לא מזכיר את ישראל.",
           "quote": null
+        },
+        {
+          "url": "https://www.chaoscards.co.uk/worldwide-shipping",
+          "checked_at": "2026-12-24T07:41:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the list of countries that may receive Magic: The Gathering products. Bandai products are not mentioned there.",
+          "text_he": "ישראל מופיעה ברשימת המדינות שאפשר לשלוח אליהן מוצרי Magic: The Gathering. מוצרי Bandai לא מוזכרים שם.",
+          "quote": "Magic: the Gathering products can only be shipped to the following countries:"
         }
       ],
       "carriers": [],
@@ -10447,7 +11157,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://ccorea.com/pages/shipping-countries-rates",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The United States is in the shop's list of shipping countries.",
+            "text_he": "ארה״ב מופיעה ברשימת מדינות המשלוח של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -10582,6 +11305,19 @@
         "text": "A tracking number is emailed after dispatch.",
         "text_he": "מספר מעקב נשלח במייל אחרי השליחה.",
         "quote": null
+      },
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://kimstcgstore.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
       }
     },
     "payments": [
@@ -10702,7 +11438,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://pokioh.shop/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -10831,7 +11580,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://bluemistcollectibles.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -11012,7 +11774,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://www.stalozaidimai.eu/en/delivery",
+            "checked_at": "2026-12-24T00:43:00Z",
+            "kind": "retailer_page",
+            "text": "Lists 25 European countries and ships to no others.",
+            "text_he": "מפרטת 25 מדינות באירופה ולא שולחת לאחרות.",
+            "quote": "We do not ship to other countries."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -11122,7 +11897,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://brintsco.com/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -11261,7 +12049,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://tcgeurope.it/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -11437,6 +12238,19 @@
         "text": "Tracking details are sent by email.",
         "text_he": "פרטי מעקב נשלחים במייל.",
         "quote": null
+      },
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.theonepiecevault.com/meta.json",
+            "checked_at": "2026-12-24T07:21:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
       }
     },
     "payments": [],
@@ -11706,7 +12520,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://decksymazos.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -11843,7 +12670,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://agingros.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -11983,7 +12823,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://opssmarket.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -12144,7 +12997,20 @@
         "quote": null
       },
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://help.dacardworld.com/en/articles/880704",
+            "checked_at": "2026-12-24T07:41:00Z",
+            "kind": "retailer_page",
+            "text": "Ships by UPS within the contiguous United States: free over $199, and $9.95 to $12.95 below that.",
+            "text_he": "שולחת ב-UPS בתוך ארה״ב היבשתית: חינם מעל 199 דולר, ובין 9.95 ל-12.95 דולר מתחת לזה.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -12272,7 +13138,20 @@
         "quote": null
       },
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://trinityhobby.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -12429,7 +13308,20 @@
         "quote": null
       },
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://dragoneyegaming.net/policies/shipping-policy",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The shipping policy names the United States among its destinations.",
+            "text_he": "מדיניות המשלוחים מציינת את ארה״ב בין היעדים.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -12576,7 +13468,20 @@
         "quote": "We will not guarantee delivery for any order where economy shipping is selected"
       },
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://punkouter.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -12743,7 +13648,20 @@
         "quote": "ALL SEALS WILL BE REMOVED PRIOR TO SHIPPING OR AT PICKUP. NO EXCEPTIONS."
       },
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.avacynstcg.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -12851,7 +13769,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://thesixtcgsmarkham.ca/policies/shipping-policy",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to Canada and the United States, though only products it marks as eligible.",
+            "text_he": "שולחת לקנדה ולארה״ב, אבל רק מוצרים שהיא מאשרת למשלוח.",
+            "quote": "shipping across Canada and the United States for eligible products."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -12982,7 +13913,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.prexhobby.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -13160,7 +14104,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://manyrealms.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [
@@ -13268,7 +14225,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://hopeclubshop.ca/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -13463,6 +14433,19 @@
         "text": "The couriers it uses include tracking.",
         "text_he": "השליחים שהיא עובדת איתם כוללים מעקב.",
         "quote": null
+      },
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://zh.up-next.com.hk/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
       }
     },
     "payments": [
@@ -13928,7 +14911,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://dreamtradingcard.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -14085,7 +15081,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://shumiya.com.hk/pages/shipping",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers only within Hong Kong.",
+            "text_he": "שולחת רק בתוך הונג קונג.",
+            "quote": "Shumiya 趣味家網上商店只提供本地送貨服務，不設海外運送。"
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [
@@ -14398,7 +15407,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.cherrycollectables.com.au/meta.json",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -14549,7 +15571,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.ozziecollectables.com/meta.json",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -14698,7 +15733,28 @@
         "quote": null
       },
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://hypevault.co/meta.json",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          },
+          {
+            "url": "https://hypevault.co/policies/shipping-policy",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "The shipping policy gives 7 to 10 working days to the USA.",
+            "text_he": "לפי מדיניות המשלוחים, ההגעה לארה״ב לוקחת 7 עד 10 ימי עסקים.",
+            "quote": "USA, UK, Europe and rest of the world:"
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -15139,7 +16195,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://mythicvault.co.uk/meta.json",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -15298,7 +16367,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://krystalkollectz.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -15411,7 +16493,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://retrogamingofdenver.com/meta.json",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -15924,7 +17019,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://hikarudistribution.com/meta.json",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "The US is not in the shop's checkout country list.",
+            "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -16462,7 +17570,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://ajogar.es/en/policies/shipping-policy",
+            "checked_at": "2026-12-24T07:22:00Z",
+            "kind": "retailer_page",
+            "text": "Sells only to mainland Portugal and Spain.",
+            "text_he": "מוכרת רק לפורטוגל ולספרד היבשתיות.",
+            "quote": "Ajogar.com sells to mainland Portugal and mainland Spain."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -16661,7 +17782,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://player1.co.il/shipping/",
+            "checked_at": "2026-12-07T16:33:00Z",
+            "kind": "retailer_page",
+            "text": "Ships only within Israel.",
+            "text_he": "שולחת רק בתוך ישראל.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -17017,6 +18151,19 @@
         "text": "Tracking is included on all orders.",
         "text_he": "כל המשלוחים כוללים מעקב.",
         "quote": null
+      },
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.tcgisland.com/shipping",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "Gives 8 to 15 business days for delivery to the USA.",
+            "text_he": "זמן ההגעה לארה״ב לפי הדף: 8 עד 15 ימי עסקים.",
+            "quote": "USA/Canada: 8-15 business days."
+          }
+        ]
       }
     },
     "payments": [],
@@ -17436,7 +18583,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://magicomens.com/pages/faq",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "Does not ship outside the EU.",
+            "text_he": "לא שולחת מחוץ לאיחוד האירופי.",
+            "quote": "Currently we don't offer shipping outside the EU"
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -17602,7 +18762,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.olli-baba.de/meta.json",
+            "checked_at": "2026-12-24T07:23:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {

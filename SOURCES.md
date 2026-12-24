@@ -34,7 +34,7 @@ Bandai pages and shops are connected. The rest are not. Details and terms links 
 | Discord | A bot an admin adds, or followed announcement channels | Automating a personal account is banned |
 | Telegram | A bot an admin adds, or forwarded posts | Its terms bar using content to deploy AI, so rules only |
 | Reddit | Approval first | Commercial use needs written approval |
-| eBay | Partner approval first | The site bars robots and AI agents, so its pages are never opened. Its API license bars comparing eBay with other shops |
+| eBay | Built, waits for the owner's keys ([steps](EBAY.md)) | The site bars robots and AI agents, so its pages are never opened. Its API license bars comparing eBay with other shops |
 | X | Paid, $0.005 per post read | |
 | Instagram, Facebook pages | Meta review | No keyword search |
 | Facebook groups, trade portals | By hand | No permitted automatic access |
