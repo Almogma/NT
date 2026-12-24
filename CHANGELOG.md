@@ -14,6 +14,7 @@
 - One Piece: blisters are a kind of product of their own, never compared with a box or a single pack. 15 French blisters, with 33 listings of 7 stores in France and Belgium
 - Every released One Piece set shows its official picture, chosen by the owner, and a short text about what it focuses on, when it came out and how many cards and Leaders it has
 - One press shows only stores in Israel, among the stores and among the pre-orders. One Piece has 24 booster boxes of five Israeli stores, priced in shekels
+- Links to the site that end after a week, through a free Cloudflare Worker ([how](SHARING.md))
 - One Piece: the owner's logo in the header and as the app icon
 - Letters to suppliers name the game they are about
 - The platform is called TCG MA. In Hebrew a case is "קייס"
