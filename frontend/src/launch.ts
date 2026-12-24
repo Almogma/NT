@@ -151,7 +151,7 @@ export function reminder(e: CalendarEvent, title: string, note: string, now = Da
   const safe = (s: string) => s.replace(/[\\;,]/g, "\\$&").replaceAll("\n", "\\n");
   const alarm = (before: string) => ["BEGIN:VALARM", "ACTION:DISPLAY", `TRIGGER:-${before}`, `DESCRIPTION:${safe(title)}`, "END:VALARM"];
   return [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NT Command Center//EN", "BEGIN:VEVENT",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TCG MA//EN", "BEGIN:VEVENT",
     `UID:${e.id}-${next.next ?? "day"}@nt-command-center`, `DTSTAMP:${compact(new Date(now).toISOString())}`,
     ...(next.at
       ? [`DTSTART:${compact(next.at)}`, `DTEND:${compact(new Date(Date.parse(next.at) + 1_800_000).toISOString())}`]

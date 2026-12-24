@@ -81,7 +81,7 @@ def database(engine: Annotated[Engine, Depends(get_engine)]):
 
 Database = Annotated[Connection, Depends(database)]
 
-app = FastAPI(title="NT Command Center", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="TCG MA", version="0.2.0", lifespan=lifespan)
 # Stops other websites from reaching the API through a name that points at this computer.
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
 

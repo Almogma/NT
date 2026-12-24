@@ -53,7 +53,7 @@ const RELEASE = "https://api.github.com/repos/Almogma/NT/releases/tags/ebay-list
  * live-data branch, because old commits can still be opened and eBay's listings may not be kept.
  */
 export async function fetchEbay(address = RELEASE): Promise<Ebay | null> {
-  if (game.live === null) return null; // The connector searches for monitored games only.
+  if (game.id !== "naruto") return null; // The connector searches for Naruto only.
   const response = await fetch(address, { headers: { accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(10_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`eBay listings answered ${response.status}`);

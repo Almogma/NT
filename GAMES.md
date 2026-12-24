@@ -5,7 +5,7 @@ The same code serves several games. Each game has its own data and is built into
 | Game | Data | Address | State |
 |---|---|---|---|
 | Naruto | `data/` | `/NT/`, as before | Live and monitored |
-| One Piece | `games/one-piece/data/` | `/NT/one-piece/` | Researched by hand on 24 December 2026, not monitored |
+| One Piece | `games/one-piece/data/` | `/NT/one-piece/` | Its pages are monitored. No web research yet |
 | Pokémon | none yet | none yet | Named in the switch as "soon" |
 
 `games/games.json` lists the games. `VITE_GAME` chooses one for the website and `NT_GAME` for the backend. Without them it is Naruto.
@@ -41,12 +41,10 @@ cd backend && NT_GAME=one-piece uv run python -m ntintel.dataset
 
 Two things need code first. A publisher other than Bandai has its own regions and words: the texts say "Bandai" in many places. And `bandai_game`, which finds a game's stores in `suppliers.json`, knows only Bandai's games.
 
-## Turn on monitoring for a game
+## Monitoring
 
-It is prepared and off. `games/one-piece/data/watch.json` holds the pages to read, all from sites whose terms were reviewed, and `agent.json` has both `paused` switches on. To turn it on:
+`.github/workflows/monitor.yml` reads Naruto's pages and then One Piece's, in the same pass. One Piece's results go to the folder `one-piece/` of the `live-data` branch, which `live` in `games/games.json` names. A failure there does not hold back Naruto. Only Naruto's pass checks the stores' own websites, because stores are shared.
 
-1. Set `monitor.paused` to `false` in the game's `agent.json`.
-2. In `.github/workflows/monitor.yml`, add a step after "Check the pages" that runs the same command with `NT_GAME=one-piece` on `"$RUNNER_TEMP/live/one-piece"`. In `.github/scripts/live-data.sh`, add that folder to the files that `save` keeps.
-3. Set `live` to `"one-piece/"` in `games/games.json`. The note about missing monitoring then goes away by itself.
+To monitor another game: list its pages in `watch.json`, only from sites whose terms were reviewed, add a step like One Piece's to the workflow, and set `live`. Until then the site says that the game is not monitored. `monitor.paused` in the game's `agent.json` stops the readings.
 
-Web research is a separate choice, because every run uses the owner's Claude plan. The research task needs `NT_GAME=one-piece` and a run of its own.
+Web research of One Piece is off, because every run uses the owner's Claude plan. It needs the owner's yes, `NT_GAME=one-piece` and a run of its own.

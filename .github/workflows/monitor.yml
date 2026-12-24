@@ -64,6 +64,15 @@ jobs:
           EMAIL_SMTP_HOST: ${{ secrets.EMAIL_SMTP_HOST }}
           WEB_PUSH: ${{ secrets.WEB_PUSH }}
         run: uv run --no-sync python -m ntintel.cloud "$RUNNER_TEMP/live"
+      # Another game's trouble must not hold back Naruto's pass. Its site shows how old its data is.
+      - name: Check the pages of One Piece
+        continue-on-error: true
+        timeout-minutes: 5
+        working-directory: backend
+        env:
+          NT_GAME: one-piece
+          PLANNED: ${{ inputs.planned }}
+        run: uv run --no-sync python -m ntintel.cloud "$RUNNER_TEMP/live/one-piece"
       - name: Publish this pass
         env:
           GITHUB_TOKEN: ${{ github.token }}

@@ -23,7 +23,7 @@
     "official_name": "One Piece Card Game",
     "data": "games/one-piece/data",
     "path": "one-piece/",
-    "live": null,
+    "live": "one-piece/",
     "topic": "one_piece",
     "bandai_game": "one_piece",
     "main_product": null,

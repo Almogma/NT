@@ -12,7 +12,7 @@ export const ask = {
   "ask.unknown.search": ["Search all the records", "חיפוש בכל הרשומות"],
   "ask.store": ["This is what is known about {name}.", "זה מה שידוע על {name}."],
   "ask.fromto": ["From {before} to {after}", "מ־{before} ל־{after}"],
-  "ask.q.cheapest": ["What is the cheapest {code} English case?", "מהו קרטון {code} באנגלית הכי זול?"],
+  "ask.q.cheapest": ["What is the cheapest {code} English case?", "מהו קייס {code} באנגלית הכי זול?"],
   "ask.q.paypal": ["Which suppliers accept PayPal?", "אילו ספקים מקבלים PayPal?"],
   "ask.q.distributors": ["Which Japanese distributors should I contact?", "לאילו מפיצים ביפן כדאי לפנות?"],
   "ask.q.new": ["What was found today?", "מה התגלה היום?"],

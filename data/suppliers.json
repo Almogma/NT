@@ -12182,7 +12182,7 @@
         "checked_at": "2026-12-23T20:59:00Z",
         "kind": "retailer_page",
         "text": "Lists the English NT-01 as a pre-order: SGD 180 for a box and SGD 2,160 for a carton of 12.",
-        "text_he": "מציגה את NT-01 באנגלית בהזמנה מוקדמת: 180 דולר סינגפורי לקופסה ו-2,160 לקרטון של 12.",
+        "text_he": "מציגה את NT-01 באנגלית בהזמנה מוקדמת: 180 דולר סינגפורי לקופסה ו-2,160 לקייס של 12.",
         "quote": null
       },
       {
@@ -13274,7 +13274,7 @@
         "checked_at": "2026-12-23T20:59:00Z",
         "kind": "retailer_page",
         "text": "Sells sealed One Piece, Digimon and Dragon Ball boxes and cases. Naruto did not appear on the first of three pages.",
-        "text_he": "מוכרת קופסאות וקרטונים אטומים של One Piece, Digimon ו-Dragon Ball. נארוטו לא הופיע בעמוד הראשון מתוך שלושה.",
+        "text_he": "מוכרת קופסאות וקייסים אטומים של One Piece, Digimon ו-Dragon Ball. נארוטו לא הופיע בעמוד הראשון מתוך שלושה.",
         "quote": null
       },
       {
@@ -13412,7 +13412,7 @@
         "checked_at": "2026-12-23T02:57:00Z",
         "kind": "retailer_page",
         "text": "Says a case holds 12 boxes of 24 packs.",
-        "text_he": "מציינת שקרטון מכיל 12 קופסאות של 24 חבילות.",
+        "text_he": "מציינת שקייס מכיל 12 קופסאות של 24 חבילות.",
         "quote": null
       },
       {
@@ -14707,7 +14707,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Says a box holds 24 packs and a case holds 12 boxes. A case needs an extra shipping option at checkout.",
-        "text_he": "מציינת שקופסה מכילה 24 חבילות וקרטון 12 קופסאות. לקרטון צריך להוסיף אפשרות משלוח בקופה.",
+        "text_he": "מציינת שקופסה מכילה 24 חבילות וקייס 12 קופסאות. לקייס צריך להוסיף אפשרות משלוח בקופה.",
         "quote": null
       },
       {
@@ -14788,7 +14788,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "International delivery costs HK$500, or HK$1,000 for large or heavy items such as a case.",
-        "text_he": "משלוח בינלאומי עולה HK$500, או HK$1,000 לפריט גדול או כבד כמו קרטון.",
+        "text_he": "משלוח בינלאומי עולה HK$500, או HK$1,000 לפריט גדול או כבד כמו קייס.",
         "quote": "國際運輸送貨 (大件、過重產品)"
       },
       "israel_rate": null,
@@ -14937,7 +14937,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Takes NT-01 pre-orders: HK$500 a box, HK$5,640 a case of 12. Supply is not guaranteed.",
-        "text_he": "מקבלת הזמנות מוקדמות ל-NT-01: ‏HK$500 לקופסה, HK$5,640 לקרטון של 12. האספקה לא מובטחת.",
+        "text_he": "מקבלת הזמנות מוקדמות ל-NT-01: ‏HK$500 לקופסה, HK$5,640 לקייס של 12. האספקה לא מובטחת.",
         "quote": "不保單"
       },
       {
@@ -14945,7 +14945,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Takes ST-01 pre-orders: HK$100 a deck, HK$4,800 a case of 48.",
-        "text_he": "מקבלת הזמנות מוקדמות ל-ST-01: ‏HK$100 לחפיסה, HK$4,800 לקרטון של 48.",
+        "text_he": "מקבלת הזמנות מוקדמות ל-ST-01: ‏HK$100 לחפיסה, HK$4,800 לקייס של 48.",
         "quote": null
       },
       {
@@ -15055,7 +15055,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "NT-01 deposit: HK$200 a box or HK$2,000 a case. The balance is due one week before release.",
-        "text_he": "מקדמה ל-NT-01: ‏HK$200 לקופסה או HK$2,000 לקרטון. היתרה משולמת שבוע לפני ההשקה.",
+        "text_he": "מקדמה ל-NT-01: ‏HK$200 לקופסה או HK$2,000 לקייס. היתרה משולמת שבוע לפני ההשקה.",
         "quote": "發售前一星期收款",
         "topic": "deposit"
       },
@@ -15907,7 +15907,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Sells Japanese One Piece boxes. Listed a sealed OP-12 case at A$1,999.99, now sold out.",
-        "text_he": "מוכרת קופסאות One Piece ביפנית. הציגה קרטון אטום של OP-12 ב-A$1,999.99, אזל.",
+        "text_he": "מוכרת קופסאות One Piece ביפנית. הציגה קייס אטום של OP-12 ב-A$1,999.99, אזל.",
         "quote": null
       },
       {
@@ -16229,7 +16229,7 @@
         "checked_at": "2026-12-23T22:26:00Z",
         "kind": "retailer_page",
         "text": "Lists a Japanese OP-18 case at RM3,799 and a box at RM339.",
-        "text_he": "מציגה קרטון OP-18 ביפנית ב-RM3,799 וקופסה ב-RM339.",
+        "text_he": "מציגה קייס OP-18 ביפנית ב-RM3,799 וקופסה ב-RM339.",
         "quote": null
       },
       {
@@ -16404,7 +16404,7 @@
         "checked_at": "2026-12-23T23:25:00Z",
         "kind": "third_party_report",
         "text": "One reviewer says the shop cancelled a booster case pre-order, placed six months early, a week before release. No reply is shown.",
-        "text_he": "מבקר אחד כתב שהחנות ביטלה הזמנה מוקדמת של קרטון, שנעשתה חצי שנה מראש, שבוע לפני ההשקה. לא מוצגת תגובה של החנות.",
+        "text_he": "מבקר אחד כתב שהחנות ביטלה הזמנה מוקדמת של קייס, שנעשתה חצי שנה מראש, שבוע לפני ההשקה. לא מוצגת תגובה של החנות.",
         "quote": null,
         "rule": "cancelled_preorder",
         "severity": 3

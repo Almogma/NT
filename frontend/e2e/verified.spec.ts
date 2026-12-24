@@ -31,11 +31,11 @@ test("the cover is whole, credited and said to be unofficial", async ({ page }) 
   await expect(page.locator(".cover-credit")).toContainText("not an official Bandai site");
 });
 
-test("the logo stands beside the name NT, and every page says the site is unofficial", async ({ page }) => {
+test("the logo stands beside the name TCG MA, and every page says the site is unofficial", async ({ page }) => {
   await page.goto("#/suppliers");
   const brand = page.locator(".brand:visible");
-  await expect(brand).toContainText("NT");
+  await expect(brand).toContainText("TCG MA");
   expect(await brand.locator("img").evaluate((x: HTMLImageElement) => x.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator("footer")).toContainText("unofficial fan site");
-  await expect(page).toHaveTitle("Stores and suppliers · NT");
+  await expect(page).toHaveTitle("Stores and suppliers · TCG MA");
 });

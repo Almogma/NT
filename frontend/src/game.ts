@@ -7,6 +7,8 @@ export interface Game {
   status: "ready" | "planned";
   name: { en: string; he: string };
   official_name: string;
+  /** Where its files are in the repository. */
+  data: string;
   /** Its folder beside Naruto's page, which is at the root. */
   path: string;
   /** Its folder on the live-data branch. Null while nothing monitors it, and then nothing is asked for. */

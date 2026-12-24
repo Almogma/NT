@@ -583,7 +583,8 @@ export async function fetchFile<T extends { version: 1 }>(name: string, base: st
   const response = await fetch(base + name, { cache: "no-cache", signal: AbortSignal.timeout(10_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`${name} answered ${response.status}`);
-  const file = (await response.json()) as T;
+  // The history was written before the owner chose the Hebrew word for a case.
+  const file = JSON.parse((await response.text()).replaceAll("קרטונים", "קייסים").replaceAll("קרטון", "קייס")) as T;
   if (file.version !== 1) throw new Error(`${name} has a newer format than this page`);
   return file;
 }
@@ -711,7 +712,7 @@ export const MONITOR_URL = `https://github.com/${REPOSITORY}/actions/workflows/m
 /** Where the owner runs, pauses or reschedules the daily research. */
 export const RESEARCH_URL = "https://claude.ai/code/scheduled";
 /** Where the owner pastes the text of `settingsText`. */
-export const SETTINGS_EDIT_URL = `https://github.com/${REPOSITORY}/edit/claude/project-thread-d43y0l/data/agent.json`;
+export const SETTINGS_EDIT_URL = `https://github.com/${REPOSITORY}/edit/claude/project-thread-d43y0l/${game.data}/agent.json`;
 
 export const settingsText = (settings: AgentSettings) => `${JSON.stringify(settings, null, 2)}\n`;
 

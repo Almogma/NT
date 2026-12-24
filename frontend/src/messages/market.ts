@@ -39,7 +39,7 @@ export const market = {
   "post.also": ["Also posted at", "פורסם גם ב"],
   "post.original": ["Original wording", "הנוסח המקורי"],
 
-  "prices.lead": ["What each store asked when it was checked. Boxes and cases are brought to the price of one box, only where the case size is documented.", "מה כל חנות ביקשה בזמן הבדיקה. קופסאות וקרטונים מוצגים לפי מחיר לקופסה אחת, רק כשגודל הקרטון מתועד."],
+  "prices.lead": ["What each store asked when it was checked. Boxes and cases are brought to the price of one box, only where the case size is documented.", "מה כל חנות ביקשה בזמן הבדיקה. קופסאות וקייסים מוצגים לפי מחיר לקופסה אחת, רק כשגודל הקייס מתועד."],
   "prices.tabs": ["Price views", "תצוגות מחיר"],
   "prices.tab.all": ["All listings", "כל המודעות"],
   "prices.tab.countries": ["By country", "לפי מדינה"],

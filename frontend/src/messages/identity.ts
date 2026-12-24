@@ -23,7 +23,7 @@ export const identity = {
   "identity.language_both": ["The text names both the English and the Japanese edition.", "הטקסט מזכיר גם את המהדורה האנגלית וגם את היפנית."],
   "identity.edition_untracked": ["This edition is not followed here: {value}.", "אין כאן מעקב אחרי המהדורה הזאת: {value}."],
   "identity.edition_unknown": ["This product is not known in this edition: {value}.", "המוצר הזה לא מוכר במהדורה הזאת: {value}."],
-  "identity.unit_unstated": ["The text does not say whether this is a pack, a box or a case.", "הטקסט לא אומר אם זו חבילה, קופסה או קרטון."],
+  "identity.unit_unstated": ["The text does not say whether this is a pack, a box or a case.", "הטקסט לא אומר אם זו חבילה, קופסה או קייס."],
   "identity.unit_unclear": ["\"Box\" may mean one starter deck or a whole display.", "\"Box\" יכול להיות חפיסת התחלה אחת או מארז שלם."],
   "identity.unit_mixed": ["Several package sizes are named beside one price.", "כמה גדלי אריזה מופיעים ליד מחיר אחד."],
   "identity.unit_mismatch": ["The text describes another package: {value}.", "הטקסט מתאר אריזה אחרת: {value}."],
@@ -43,8 +43,8 @@ export const identity = {
   "identity.confidence.possible": ["Possible match, to be checked", "התאמה אפשרית, צריך לבדוק"],
   "identity.confidence.none": ["Not identified", "לא זוהה"],
 
-  "kind.starter_case": ["Starter deck case", "קרטון חפיסות התחלה"],
-  "kind.double_case": ["Double pack case", "קרטון חבילות כפולות"],
+  "kind.starter_case": ["Starter deck case", "קייס חפיסות התחלה"],
+  "kind.double_case": ["Double pack case", "קייס חבילות כפולות"],
 
   "identity.tab": ["Check a listing", "בדיקת מודעה"],
   "identity.lead": ["Paste the title of a listing to see which product, edition and package it really is, and what does not fit.", "מדביקים את הכותרת של מודעה, ורואים איזה מוצר, מהדורה ואריזה זה באמת ומה לא מסתדר."],

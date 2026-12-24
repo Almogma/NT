@@ -1,7 +1,7 @@
 {
   "version": 1,
   "monitor": {
-    "paused": true
+    "paused": false
   },
   "research": {
     "paused": true,

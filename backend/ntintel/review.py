@@ -30,7 +30,7 @@ WHY = {
     "near_estimate": T(en="{n}% above our estimated price", he="{n}% מעל המחיר המשוער"),
     "price_drop": T(en="the price fell by {n}%", he="המחיר ירד ב-{n}%"),
     "good_reviews": T(en="rated {n} of 5 by buyers", he="דירוג {n} מתוך 5 אצל קונים"),
-    "sealed_case": T(en="sealed case", he="קרטון סגור"),
+    "sealed_case": T(en="sealed case", he="קייס סגור"),
     "allocation_confirmed": T(en="allocation confirmed", he="ההקצאה מאושרת"),
     "in_stock": T(en="in stock", he="במלאי"),
     "shipping_verified": T(en="tried up to the shipping step", he="נבדקה עד לשלב המשלוח"),

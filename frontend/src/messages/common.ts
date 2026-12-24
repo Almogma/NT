@@ -1,6 +1,6 @@
 export const common = {
-  "app.name": ["NT", "NT"],
-  "app.short": ["NT", "NT"],
+  "app.name": ["TCG MA", "TCG MA"],
+  "app.short": ["TCG MA", "TCG MA"],
   "app.skip": ["Skip to content", "דילוג לתוכן"],
   "app.footer": [
     "This is an unofficial fan site. It is not run by Bandai or connected to it. The logo and the poster belong to their rights holders. Product pictures are our own illustrations. What you save stays in this browser.",
@@ -129,7 +129,7 @@ export const common = {
 
   "kind.booster_pack": ["Booster pack", "חבילת בוסטר"],
   "kind.booster_box": ["Booster box", "קופסת בוסטרים"],
-  "kind.booster_case": ["Booster case", "קרטון בוסטרים"],
+  "kind.booster_case": ["Booster case", "קייס בוסטרים"],
   "kind.starter_deck": ["Starter deck", "חפיסת התחלה"],
   "kind.starter_display": ["Starter deck display", "דיספליי חפיסות התחלה"],
   "kind.starter_set": ["Starter set", "ערכת התחלה"],

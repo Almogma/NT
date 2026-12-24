@@ -60,7 +60,7 @@ jobs:
       - name: Check the site and the API
         run: |
           curl -fsS --retry 10 --retry-delay 2 --retry-all-errors http://localhost:8000/api/status
-          curl -fsS http://localhost:8000/ | grep -q "<title>NT</title>"
+          curl -fsS http://localhost:8000/ | grep -q "<title>TCG MA</title>"
       - run: docker compose run --rm worker python -c "import ntintel.worker"
       - if: failure()
         run: docker compose logs
@@ -82,7 +82,7 @@ jobs:
           SITE: ${{ steps.deploy.outputs.page_url }}
         run: |
           page=$(curl -fsS --retry 6 --retry-delay 5 --retry-all-errors "$SITE")
-          grep -q "<title>NT</title>" <<< "$page"
+          grep -q "<title>TCG MA</title>" <<< "$page"
           script=$(grep -oE 'assets/[^"]+\.js' <<< "$page" | head -1)
           for path in "$script" manifest.webmanifest sw.js icon-192.png one-piece/ one-piece/sw.js; do
             curl -fsS --retry 6 --retry-delay 5 --retry-all-errors -o /dev/null "$SITE$path"

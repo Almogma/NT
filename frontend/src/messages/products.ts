@@ -15,7 +15,7 @@ export const products = {
   "product.msrp.none": ["Not announced", "לא הוכרז"],
   "product.contents": ["What is inside", "מה בפנים"],
   "product.packaging": ["Packaging", "אריזה"],
-  "product.packaging.none": ["No source has published how this edition is packed, so nothing is assumed and case prices are not calculated.", "אף מקור לא פרסם איך המהדורה הזאת נארזת, ולכן לא מניחים דבר ולא מחשבים מחירי קרטון."],
+  "product.packaging.none": ["No source has published how this edition is packed, so nothing is assumed and case prices are not calculated.", "אף מקור לא פרסם איך המהדורה הזאת נארזת, ולכן לא מניחים דבר ולא מחשבים מחירי קייס."],
   "product.gallery": ["Illustrations", "איורים"],
   "product.editions": ["English and Japanese editions", "המהדורה האנגלית והיפנית"],
   "product.edition.none": ["No {language} edition has been announced.", "לא הוכרזה מהדורה ב{language}."],

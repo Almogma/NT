@@ -19,7 +19,7 @@ export const checkout = {
   "co.fact.add_to_cart": ["Can be added to the cart", "אפשר להוסיף לעגלה"],
   "co.fact.preorder_open": ["Orders are open", "ההזמנות פתוחות"],
   "co.fact.max_quantity": ["Limit per customer", "הגבלה ללקוח"],
-  "co.fact.sealed_case": ["Sealed case available", "אפשר לקבל קרטון סגור"],
+  "co.fact.sealed_case": ["Sealed case available", "אפשר לקבל קייס סגור"],
   "co.fact.login_required": ["Account required", "חייבים חשבון"],
   "co.fact.ships_to_israel": ["Ships to Israel", "משלוח לישראל"],
   "co.fact.ships_to_us": ["Ships to a US warehouse", "משלוח למחסן בארה״ב"],

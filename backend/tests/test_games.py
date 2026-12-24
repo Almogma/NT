@@ -38,9 +38,9 @@ def test_shared_files_are_kept_once(game):
     assert data_path("offers", GAMES[game]) == f"{GAMES[game].data}/offers.json"
 
 
-def test_monitoring_and_research_of_one_piece_wait_for_the_owner():
+def test_research_of_one_piece_waits_for_the_owner():
     settings = json.loads((ROOT / GAMES["one-piece"].data / "agent.json").read_text("utf-8"))
-    assert settings["monitor"]["paused"] and settings["research"]["paused"]
+    assert settings["research"]["paused"]
 
 
 def test_a_planned_game_cannot_run():

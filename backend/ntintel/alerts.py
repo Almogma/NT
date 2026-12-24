@@ -234,7 +234,7 @@ def _premium(item: Item, language: str) -> str | None:
 
 
 def test_message(language: str) -> Message:
-    return Message(f"NT: {WORDS[language]['test']}", getattr(TEST_BODY, language), SITE)
+    return Message(f"TCG MA: {WORDS[language]['test']}", getattr(TEST_BODY, language), SITE)
 
 
 Sender = Callable[[Message], None]

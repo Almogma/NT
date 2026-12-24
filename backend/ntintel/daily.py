@@ -388,7 +388,7 @@ def report_text(report: Report) -> Text:
     names = {
         "new_suppliers": ("new suppliers", "ספקים חדשים"),
         "preorders": ("pre-orders", "הזמנות מוקדמות"),
-        "cases": ("sealed cases", "קרטונים סגורים"),
+        "cases": ("sealed cases", "קייסים סגורים"),
         "price_drops": ("price drops", "ירידות מחיר"),
         "price_rises": ("price rises", "עליות מחיר"),
         "restocks": ("restocks", "חזרו למלאי"),
