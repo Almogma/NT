@@ -146,7 +146,7 @@ def recent(
             continue
         if kind := kind_of(change, said):
             seen.add((change.ref, change.field))
-            said = Said(id=kind, url=change.url)
-            if said not in [s for _, s in found.get(change.ref, [])]:
-                found.setdefault(change.ref, []).append((kind in WARNINGS, said))
+            line = Said(id=kind, url=change.url)
+            if line not in [s for _, s in found.get(change.ref, [])]:
+                found.setdefault(change.ref, []).append((kind in WARNINGS, line))
     return found
