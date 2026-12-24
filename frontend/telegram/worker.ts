@@ -4,7 +4,7 @@
  */
 import { body, caller, type Call } from "./api";
 import { CATEGORY_IDS, isCategory } from "./categories";
-import { briefingDue, daily, deliver, edit, newsSince, watch, type Sender } from "./deliver";
+import { briefingDue, daily, deliver, edit, newsSince, round, roundDue, watch, type Sender } from "./deliver";
 import { exampleDay, exampleEvent } from "./examples";
 import { hash, links, renderEvent, type Button, type Message } from "./render";
 import { COMMANDS, briefing, card, categoriesPage, menu, open, postAnswer, press, prices, proposal, say, settingsPage, shop, type World } from "./screens";
@@ -219,13 +219,16 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   const to: Sender = { call, chat, store };
   // Most runs have nothing to say, and then the large file stays closed.
   const digest = briefingDue(memory.settings, memory.meta.get("digest_day"), now);
-  const world = digest || (await store.due(now)) ? await worldOf(env, store, memory, now, { news: digest, health: true }) : { ...blank(memory, now), health: await published<Health>(env, "health") };
+  const slot = roundDue(memory.settings, memory.meta.get("round"), now);
+  const world = digest || slot || (await store.due(now)) ? await worldOf(env, store, memory, now, { news: digest || slot !== null, health: true }) : { ...blank(memory, now), health: await published<Health>(env, "health") };
   const problems: unknown[] = [];
   // One that fails must not hold back the others.
   for (const step of [
     async () => restart(env, store, memory.meta, await watch(to, memory.settings, world.health, memory.meta, now), world.health, now),
     () => deliver(to, world),
     async () => { if (digest) await daily(to, world); },
+    // Without the data it waits for the next run.
+    async () => { if (slot && world.data.generated_at) await round(to, world, slot, memory.meta.get("round")); },
   ]) await step().catch((error: unknown) => problems.push(error));
   await store.put("ticked_at", String(now));
   for (const p of problems) console.error(p instanceof Error ? p.message : "error");

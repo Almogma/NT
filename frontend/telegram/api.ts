@@ -24,6 +24,7 @@ export const caller = (token: string, send: typeof fetch = fetch): Call => async
 export const body = (message: Message): object => ({
   text: message.text.length > 4000 ? cut(message.text) : message.text,
   parse_mode: "HTML",
+  ...(message.silent && { disable_notification: true }),
   link_preview_options: message.photo ? { url: message.photo, prefer_large_media: true, show_above_text: true } : { is_disabled: true },
   reply_markup: { inline_keyboard: message.buttons },
 });

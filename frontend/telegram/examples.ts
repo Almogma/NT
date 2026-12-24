@@ -37,6 +37,9 @@ const SHAPES: Partial<Record<Category, (card: Card) => Shape>> = {
   restock: (c) => ({ title: { en: "", he: "" }, changes: [{ field: "state", before: "sold_out", after: "in_stock" }], card: { purchase: { ...c.purchase, state: "in_stock" } } }),
   sealed_case: (c) => ({ title: { en: "", he: "" }, card: { product: { ...c.product, unit: "booster_case" }, price: { ...c.price, minor: 129900, reference: { ...c.price.reference!, minor: 138773 }, premium: -6.4 }, purchase: { ...c.purchase, quantity: 3, max_per_customer: 1 } } }),
   trusted_offer: (c) => ({ title: { en: "", he: "" }, card: { tier: "interesting", product: { ...c.product, unit: "booster_case" }, price: { ...c.price, minor: 149900, reference: { ...c.price.reference!, minor: 138773 }, premium: 8 }, purchase: { ...c.purchase, quantity: 3, max_per_customer: 1 }, verification: { ...c.verification, score: 74, why: [{ id: "credible", value: 92 }, { id: "ships_to_israel" }] } } }),
+  one_piece: (c) => ({ title: { en: "", he: "" }, card: { game: "one-piece", tier: "standard", product: { id: "op-18-blister-en", name: "Booster Pack OP-18", code: "OP-18", language: "en", unit: "blister_case" }, price: { ...c.price, minor: 21900, reference: null, premium: null }, verification: { ...c.verification, why: [{ id: "credible", value: 92 }], but: [] } } }),
+  news: () => ({ title: { en: "A new article about the Naruto game (made up)", he: "כתבה חדשה על המשחק של נארוטו (מומצא)" } }),
+  roundup: () => ({ title: { en: "What was new in the last three hours", he: "מה התחדש בשלוש השעות האחרונות" } }),
   new_product: () => ({ title: { en: "NT-02, the second booster set, was announced (made up)", he: "הוכרז NT-02, סט הבוסטרים השני (מומצא)" } }),
   official: () => ({ title: { en: "Bandai published the official price of a booster box (made up)", he: "Bandai פרסמה את המחיר הרשמי של בוקס בוסטרים (מומצא)" } }),
   deadline: () => ({ title: { en: "Pre-orders at Example Shop close tomorrow, 18:00", he: "ההזמנות המוקדמות ב-Example Shop נסגרות מחר, 18:00" } }),
@@ -47,7 +50,7 @@ const SHAPES: Partial<Record<Category, (card: Card) => Shape>> = {
   social: () => ({ title: { en: "A post offers a booster box, not verified yet", he: "פוסט מציע בוקס בוסטרים, עוד לא אומת" } }),
   update: () => ({ title: { en: "Example Shop changed its refund policy", he: "Example Shop שינתה את מדיניות ההחזרים" } }),
 };
-const WITHOUT_OFFER = new Set<Category>(["new_product", "official", "deadline", "new_supplier", "shipping_update", "risk", "health", "social", "update"]);
+const WITHOUT_OFFER = new Set<Category>(["new_product", "official", "deadline", "new_supplier", "shipping_update", "risk", "health", "social", "update", "news", "roundup"]);
 
 export function exampleEvent(category: Category, now = new Date()): Event {
   const card = exampleCard(now);
