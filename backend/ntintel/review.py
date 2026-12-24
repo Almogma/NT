@@ -42,6 +42,9 @@ LOST = {
     "not_attractive": T(en="the price rose", he="המחיר עלה"),
     "no_price": T(en="the price is no longer shown", he="המחיר כבר לא מוצג"),
     "no_msrp": T(en="there is no reference price", he="אין מחיר ייחוס"),
+    "not_comparable": T(
+        en="the price may be for something else", he="ייתכן שהמחיר הוא של משהו אחר"
+    ),
     "preorders_broken": T(
         en="buyers report pre-orders that never came",
         he="קונים מדווחים על הזמנות מוקדמות שלא הגיעו",

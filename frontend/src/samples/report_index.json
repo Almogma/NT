@@ -4,7 +4,7 @@
   {
    "date": "2026-12-24",
    "since": "2026-12-23T06:47:47.008679Z",
-   "generated_at": "2026-12-24T06:52:18.504568Z",
+   "generated_at": "2026-12-24T06:54:09.238708Z",
    "counts": {
     "top": 1,
     "new_suppliers": 90,
@@ -21,7 +21,7 @@
     "credibility": 51,
     "israel": 23,
     "policies": 88,
-    "official": 5,
+    "official": 10,
     "deadlines": 2,
     "issues": 0
    }

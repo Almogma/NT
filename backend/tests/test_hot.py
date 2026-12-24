@@ -417,3 +417,42 @@ def test_what_a_store_says_of_its_allocation_is_kept_as_evidence(days, data):
     days.check(hours=1)
     facts = days.files.evidence.records["supplier", "nosolomerch"].facts
     assert facts["allocation_terms/basis"][0].url == "https://nosolomerch.com/terms"
+
+
+# ---------- Whether the price is that of the product ----------
+
+TITLE = "Naruto Card Game Booster Box NT-01 English"
+
+
+def test_a_deposit_is_never_measured_as_a_price(data):
+    item, _ = rank(edit_offer(data, price_kind="deposit", price=Money(amount=9, currency="EUR")))
+    assert item.gates == ["not_comparable"]
+    assert item.tier not in opportunities.HOT
+    assert (item.premium, item.prices.msrp, item.prices.landed) == (None, None, None)
+    assert "price_is_deposit" in ids(item.limits)
+    assert not {"below_msrp", "lowest_credible"} & ids(item.reasons)
+
+
+def test_a_title_of_another_package_is_not_compared(data):
+    fits, _ = rank(edit_offer(data, title=TITLE))
+    assert (fits.tier, fits.identity.comparable) == ("super_hot", True)
+    other, _ = rank(edit_offer(data, title="Naruto Card Game Booster Case NT-01 English"))
+    assert other.gates == ["not_comparable"]
+    assert "unit_mismatch" in ids(other.identity.warnings)
+    assert "listing_mismatch" in ids(other.limits)
+
+
+def test_a_price_far_too_low_is_doubted_aloud(data):
+    item, _ = rank(edit_offer(data, title=TITLE, price=Money(amount=20, currency="EUR")))
+    assert "price_low" in ids(item.identity.warnings)
+    assert "listing_unclear" in ids(item.limits)
+
+
+def test_other_sellers_are_not_compared_with_a_deposit(data):
+    shops = [o for o in data.offers if (o.product, o.unit) == ("nt-01-en", "booster_box")]
+    paid = [o for o in shops if o.price and o.supplier != "nosolomerch"]
+    before, _ = rank(data)
+    cheap = {"price": Money(amount=1, currency="EUR"), "price_kind": "deposit"}
+    changed, _ = rank(edit(data, "offers", lambda o: o in paid, **cheap))
+    assert before.market_gap is not None
+    assert changed.market_gap is None

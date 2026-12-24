@@ -52,6 +52,8 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 - **The price** is measured against Bandai's. Until Bandai publishes one, the owner's estimate stands in: One Piece launch prices plus 15% (`data/estimates.json`). It has its own fields and words, and `estimate_allows` sets the best class it can lead to. Other sellers' prices are shown beside it but earn nothing: cheaper than an inflated price is not cheap.
 - **An unknown cost** of shipping is listed as a limitation, never guessed.
 - **The cart** (`checkout.py`) never lowers an offer that nobody tried; the offer says so. One that was tried up to the cart or the shipping step comes first in its class. A cart that refused it after the listing was last read counts as closed orders.
+- **The allocation** (`allocation.py`) is a confidence of its own, never mixed with the seller's credibility. A number on a page counts for the quantity only when the goods exist or were allocated. An unconfirmed allocation is said and bars nothing; several recent reports of pre-orders that never came keep an offer from being hot. Within a class, a surer allocation comes first.
+- **What is sold** (`identity.py`): a deposit, or a title that names another product or package, is not measured against any price, and other sellers are not compared with it. Where no title was recorded nothing changes.
 - **A lost check** takes the class away on the next pass. `tier_changed` and the change log keep what caused it, and an offer the owner was alerted about gets a second message.
 - **Alerts** come once for an offer and class within `alerts.cooldown_hours`, and sooner only when the class rises.
 - **A hot offer's page** is due every 30 minutes instead of every 3 hours, where the shop's terms allow monitoring. The daily research verifies the other hot offers first.
@@ -161,6 +163,16 @@ The owner asked for a stand-in until Bandai publishes a price: what Bandai asked
 - An estimate has its own types and functions (`estimate`, `estimatedPremium`, `estimated_price`, `estimated_premium`). `premium()` never uses one, and it is never stored in `msrp.json`.
 - It ends by itself when Bandai publishes any price for the product.
 - A box or case is worked out from the pack, with Naruto packaging that two sources state. The markup is applied before rounding.
+
+## Product identity
+
+A price means something only when it is known what it buys. `products.json` holds each product's codes, editions, barcodes, packages, other names and the countries its edition is sold in, each with its source. `backend/ntintel/identity.py` and `frontend/src/identity.ts` read a title against it, by the same rules (`data/recognition.json`) and the same test cases.
+
+- The title decides, and the page address answers only what the title leaves open. Some shops keep an old product's address.
+- An edition that is not stated is read from the seller's country, and the result says so. Without either, the match is only possible and its price is not compared.
+- A barcode names the product, not the package: shops print a display's barcode on a single deck.
+- `comparable` is false for a deposit, a waiting list, another package size, several units, or signs that the product is not original. Such a price is never measured against MSRP or the estimate.
+- A package size needs two websites before a price is calculated from it. A size that nobody states stays unknown.
 
 ## Hosting the backend
 

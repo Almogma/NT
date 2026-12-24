@@ -23,7 +23,9 @@ from ntintel.hot import (
     WAREHOUSE,
     Check,
     Comparable,
+    Doubt,
     Landed,
+    Listed,
     Official,
     Previous,
     Prices,
@@ -32,6 +34,7 @@ from ntintel.hot import (
     Said,
     TierChange,
     classify,
+    comparable,
     explain,
     holds,
     is_promising,
@@ -41,6 +44,7 @@ from ntintel.hot import (
     run_checks,
     tier_change,
 )
+from ntintel.identity import check_offer
 from ntintel.items import money
 from ntintel.msrp import estimated_premium, estimated_price, official_price, premium
 
@@ -109,6 +113,7 @@ class Opportunity(Model):
     state: str
     price_minor: int | None
     currency: str | None
+    price_kind: Literal["full", "deposit"] = "full"  # what the price buys
     quantity: int | None
     max_per_customer: int | None = None
     deposit_minor: int | None
@@ -131,6 +136,7 @@ class Opportunity(Model):
     purchase: Purchase | None = None  # how far buying it was seen to work. None for a post
     # How sure it is that the goods will come. Apart from the seller's credibility.
     allocation: Allocation | None = None
+    identity: Listed | None = None  # None where the shop's title was not recorded
     prices: Prices = Prices()
     score: int
     coverage: int
@@ -268,6 +274,7 @@ class Ranking:
         self.suppliers = {s.id: s for s in data.suppliers}
         self.channels = {c.id: c for c in data.channels}
         self.reviews = {c.supplier: read_reviews(c) for c in data.credibility}
+        self.offers = {(o.supplier, o.product, o.unit): o for o in data.offers}
         self.checkouts = {(c.supplier, c.product, c.unit): c for c in data.checkouts}
         self.duplicates = 0
 
@@ -277,12 +284,13 @@ class Ranking:
         market = [
             (o.product, o.unit, o.supplier or o.id, price)
             for o in found
-            if (price := shekels(o.price_minor, o.currency, self.rates))
+            if comparable(o) and (price := shekels(o.price_minor, o.currency, self.rates))
         ]
         credible = {
             o.supplier or o.id
             for o in found
-            if o.credibility is not None
+            if comparable(o)
+            and o.credibility is not None
             and o.credibility >= self.settings.thresholds.min_credibility
             and o.state in OPEN
         }
@@ -329,6 +337,14 @@ class Ranking:
             "reviews": self.reviews.get(supplier.id) if supplier else None,
         }
 
+    def _identity(self, offer: Offer, percent: float | None = None) -> Listed | None:
+        found = check_offer(self.data, offer, percent)
+        return found and Listed(
+            confidence=found.confidence,
+            comparable=found.comparable,
+            warnings=[Doubt(id=w.id, value=w.value) for w in found.warnings],
+        )
+
     def _from_offer(self, offer: Offer) -> Opportunity:
         supplier, product = self.suppliers[offer.supplier], self.products[offer.product]
         key = (offer.supplier, offer.product, offer.unit)
@@ -354,6 +370,8 @@ class Ranking:
             state=state,
             price_minor=price,
             currency=currency,
+            price_kind=offer.price_kind,
+            identity=self._identity(offer),
             quantity=offer.quantity if not now or now.checked_at <= offer.checked_at else None,
             max_per_customer=offer.max_per_customer,
             monitored=now is not None,
@@ -428,6 +446,10 @@ class Ranking:
             ):
                 others[seller] = min(amount, others.get(seller, amount))
         self._compare(item, others, credible)
+        above = premium_of(item)
+        if item.identity and above is not None:  # A price far too low is a doubt of its own.
+            offer = self.offers[item.supplier, item.product, item.unit]
+            item.identity = self._identity(offer, above)
         if item.supplier:
             item.allocation = allocation_of(
                 self.data, item.supplier, item.product, item.state, self.today
@@ -475,6 +497,9 @@ class Ranking:
     def _compare(self, item: Opportunity, others: dict[str, float], credible: set[str]) -> None:
         """The price beside Bandai's, beside other sellers', and beside what it was before."""
         prices = item.prices = Prices()
+        if not comparable(item):
+            self._remember(item)
+            return
         found = official_price(self.data, item.product, item.unit, item.country)
         if found:
             prices.msrp = Official(

@@ -1,0 +1,2469 @@
+{
+ "about": "What each text must be read as, in Python and in TypeScript. The catalogue is fixed, so that new research cannot fail these tests.",
+ "products": [
+  {
+   "id": "nt-01-en",
+   "code": "NT-01",
+   "language": "en",
+   "kind": "booster_pack",
+   "name": "Booster Pack ENTER: Naruto Uzumaki",
+   "name_ja": null,
+   "release_date": "2027-06-25",
+   "msrp": null,
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
+   "contents": [
+    {
+     "text": "12 cards per pack",
+     "status": "corroborated",
+     "source": {
+      "url": "https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)",
+      "checked_at": "2026-12-23T07:11:00Z",
+      "kind": "supplier_document"
+     }
+    }
+   ],
+   "units": [
+    {
+     "kind": "booster_box",
+     "contains": "booster_pack",
+     "quantity": 24,
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)",
+       "checked_at": "2026-12-23T07:11:00Z",
+       "kind": "supplier_document"
+      },
+      {
+       "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+       "checked_at": "2026-12-22T22:07:00Z",
+       "kind": "retailer_page"
+      }
+     ]
+    },
+    {
+     "kind": "booster_case",
+     "contains": "booster_box",
+     "quantity": 12,
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)",
+       "checked_at": "2026-12-23T07:11:00Z",
+       "kind": "supplier_document"
+      },
+      {
+       "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+       "checked_at": "2026-12-23T17:43:00Z",
+       "kind": "retailer_page"
+      }
+     ]
+    }
+   ],
+   "note": "Bandai has not published a price or the pack count. Box and case sizes come from an official distributor and from shops.",
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/en/products/",
+     "checked_at": "2026-12-23T11:00:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "barcodes": [
+    {
+     "value": "810233920491",
+     "type": "upc",
+     "unit": "booster_box",
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)",
+       "checked_at": "2026-12-23T07:11:00Z",
+       "kind": "supplier_document"
+      },
+      {
+       "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+       "checked_at": "2026-12-23T12:24:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    },
+    {
+     "value": "810233920484",
+     "type": "upc",
+     "unit": "booster_pack",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+       "checked_at": "2026-12-23T12:24:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    }
+   ],
+   "aliases": [
+    {
+     "text": "Booster Box Display Naruto Uzumaki",
+     "source": {
+      "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+      "checked_at": "2026-12-23T12:24:00Z",
+      "kind": "supplier_document"
+     }
+    }
+   ],
+   "sold_in": [
+    {
+     "region": "global",
+     "countries": [],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/",
+      "checked_at": "2026-12-23T11:00:00Z",
+      "kind": "official_statement"
+     }
+    },
+    {
+     "region": "asia",
+     "countries": [
+      "SG",
+      "TH",
+      "MY",
+      "ID",
+      "PH"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+      "checked_at": "2026-12-24T01:12:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nt-01-ja",
+   "code": "NT-01",
+   "language": "ja",
+   "kind": "booster_pack",
+   "name": "Booster Pack Enter: Naruto Uzumaki!",
+   "name_ja": "ブースターパック 参上！うずまきナルト！",
+   "release_date": "2027-06-26",
+   "msrp": null,
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/jp/products/boosters/nt01.php",
+   "contents": [],
+   "units": [
+    {
+     "kind": "booster_box",
+     "contains": "booster_pack",
+     "quantity": 24,
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+       "checked_at": "2026-12-23T22:24:00Z",
+       "kind": "retailer_page"
+      },
+      {
+       "url": "https://www.pochacards.com/shop/box-nt-01",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "retailer_page"
+      },
+      {
+       "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "retailer_page"
+      }
+     ]
+    },
+    {
+     "kind": "booster_case",
+     "contains": "booster_box",
+     "quantity": 12,
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+       "checked_at": "2026-12-23T22:24:00Z",
+       "kind": "retailer_page"
+      },
+      {
+       "url": "https://www.pochacards.com/shop/box-nt-01",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "retailer_page"
+      },
+      {
+       "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "retailer_page"
+      }
+     ]
+    }
+   ],
+   "note": "Box and case sizes come from Hong Kong shops. Bandai has not published them.",
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/jp/products/",
+     "checked_at": "2026-12-22T21:09:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "barcodes": [
+    {
+     "value": "4582770182514",
+     "type": "jan",
+     "unit": "booster_box",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "retailer_page"
+      }
+     ]
+    }
+   ],
+   "aliases": [
+    {
+     "text": "補充包 第一彈 參上！漩渦鳴人",
+     "source": {
+      "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+      "checked_at": "2026-12-24T06:43:00Z",
+      "kind": "retailer_page"
+     }
+    },
+    {
+     "text": "補充包 第一彈 漩渦鳴人登場",
+     "source": {
+      "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+      "checked_at": "2026-12-24T06:43:00Z",
+      "kind": "retailer_page"
+     }
+    }
+   ],
+   "sold_in": [
+    {
+     "region": "japan",
+     "countries": [
+      "JP"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/jp/products/",
+      "checked_at": "2026-12-22T21:09:00Z",
+      "kind": "official_statement"
+     }
+    },
+    {
+     "region": "asia",
+     "countries": [
+      "TW",
+      "HK",
+      "KR"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+      "checked_at": "2026-12-24T01:12:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-01-en",
+   "code": "ST-01",
+   "language": "en",
+   "kind": "starter_deck",
+   "name": "Starter Deck Naruto Uzumaki",
+   "name_ja": null,
+   "release_date": "2027-06-25",
+   "msrp": null,
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/en/products/decks/st01.php",
+   "contents": [],
+   "units": [
+    {
+     "kind": "starter_display",
+     "contains": "starter_deck",
+     "quantity": 6,
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+       "checked_at": "2026-12-22T22:07:00Z",
+       "kind": "retailer_page"
+      },
+      {
+       "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+       "checked_at": "2026-12-24T04:34:00Z",
+       "kind": "retailer_page"
+      },
+      {
+       "url": "https://www.gametrade.it/Product/149356/Display_6x_Naruto_Card_Game_Beginners_Deck_Naruto_Uzumaki_ST-01_ENG_(Max_3x_Store)",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      },
+      {
+       "url": "https://tcgfactory.com/es/distribucion/beginners-deck-naruto-uzumaki-6-mazos-ingles-naruto-card-game.html",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    },
+    {
+     "kind": "starter_case",
+     "contains": "starter_display",
+     "quantity": 8,
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://www.gametrade.it/Product/149356/Display_6x_Naruto_Card_Game_Beginners_Deck_Naruto_Uzumaki_ST-01_ENG_(Max_3x_Store)",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    }
+   ],
+   "note": "Some shops call this product a \"Beginners Deck\".",
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/en/products/",
+     "checked_at": "2026-12-23T11:00:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "barcodes": [
+    {
+     "value": "810233920408",
+     "type": "upc",
+     "unit": "starter_display",
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.gametrade.it/Product/149356/Display_6x_Naruto_Card_Game_Beginners_Deck_Naruto_Uzumaki_ST-01_ENG_(Max_3x_Store)",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      },
+      {
+       "url": "https://tcgfactory.com/es/distribucion/beginners-deck-naruto-uzumaki-6-mazos-ingles-naruto-card-game.html",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    },
+    {
+     "value": "810233920392",
+     "type": "upc",
+     "unit": "starter_deck",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://tcgfactory.com/es/distribucion/beginners-deck-naruto-uzumaki-6-mazos-ingles-naruto-card-game.html",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    }
+   ],
+   "aliases": [
+    {
+     "text": "Beginners Deck Naruto Uzumaki",
+     "source": {
+      "url": "https://www.gametrade.it/Product/149356/Display_6x_Naruto_Card_Game_Beginners_Deck_Naruto_Uzumaki_ST-01_ENG_(Max_3x_Store)",
+      "checked_at": "2026-12-24T06:43:00Z",
+      "kind": "supplier_document"
+     }
+    }
+   ],
+   "sold_in": [
+    {
+     "region": "global",
+     "countries": [],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/",
+      "checked_at": "2026-12-23T11:00:00Z",
+      "kind": "official_statement"
+     }
+    },
+    {
+     "region": "asia",
+     "countries": [
+      "SG",
+      "TH",
+      "MY",
+      "ID",
+      "PH"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+      "checked_at": "2026-12-24T01:12:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-01-ja",
+   "code": "ST-01",
+   "language": "ja",
+   "kind": "starter_deck",
+   "name": "Starter Deck Naruto Uzumaki",
+   "name_ja": "スタートデッキ うずまきナルト",
+   "release_date": "2027-06-26",
+   "msrp": null,
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/jp/products/decks/st01.php",
+   "contents": [],
+   "units": [
+    {
+     "kind": "starter_display",
+     "contains": "starter_deck",
+     "quantity": 6,
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "retailer_page"
+      }
+     ]
+    },
+    {
+     "kind": "starter_case",
+     "contains": "starter_display",
+     "quantity": 8,
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "retailer_page"
+      }
+     ]
+    }
+   ],
+   "note": "The display and case sizes come from one Hong Kong shop that does not name the edition, read here as Japanese.",
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/jp/products/",
+     "checked_at": "2026-12-22T21:09:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "barcodes": [
+    {
+     "value": "4582770182484",
+     "type": "jan",
+     "unit": "starter_deck",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "retailer_page"
+      }
+     ]
+    }
+   ],
+   "aliases": [
+    {
+     "text": "起始卡組 漩渦鳴人",
+     "source": {
+      "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
+      "checked_at": "2026-12-24T06:43:00Z",
+      "kind": "retailer_page"
+     }
+    }
+   ],
+   "sold_in": [
+    {
+     "region": "japan",
+     "countries": [
+      "JP"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/jp/products/",
+      "checked_at": "2026-12-22T21:09:00Z",
+      "kind": "official_statement"
+     }
+    },
+    {
+     "region": "asia",
+     "countries": [
+      "TW",
+      "HK",
+      "KR"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+      "checked_at": "2026-12-24T01:12:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-02-en",
+   "code": "ST-02",
+   "language": "en",
+   "kind": "starter_deck",
+   "name": "Starter Deck Sasuke Uchiha",
+   "name_ja": null,
+   "release_date": "2027-06-25",
+   "msrp": null,
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/en/products/decks/st02.php",
+   "contents": [],
+   "units": [
+    {
+     "kind": "starter_display",
+     "contains": "starter_deck",
+     "quantity": 6,
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+       "checked_at": "2026-12-22T22:07:00Z",
+       "kind": "retailer_page"
+      },
+      {
+       "url": "https://www.gametrade.it/Product/149357/Display_6x_Naruto_Card_Game_Beginners_Deck_Sasuke_Uchiha_ST-02_ENG_(Max_3x_Store)",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      },
+      {
+       "url": "https://tcgfactory.com/es/distribucion/beginners-deck-sasuke-uchiha-6-mazos-ingles-naruto-card-game.html",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    },
+    {
+     "kind": "starter_case",
+     "contains": "starter_display",
+     "quantity": 8,
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://www.gametrade.it/Product/149357/Display_6x_Naruto_Card_Game_Beginners_Deck_Sasuke_Uchiha_ST-02_ENG_(Max_3x_Store)",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    }
+   ],
+   "note": "Some shops call this product a \"Beginners Deck\".",
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/en/products/",
+     "checked_at": "2026-12-23T11:00:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "barcodes": [
+    {
+     "value": "810233920439",
+     "type": "upc",
+     "unit": "starter_display",
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.gametrade.it/Product/149357/Display_6x_Naruto_Card_Game_Beginners_Deck_Sasuke_Uchiha_ST-02_ENG_(Max_3x_Store)",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      },
+      {
+       "url": "https://tcgfactory.com/es/distribucion/beginners-deck-sasuke-uchiha-6-mazos-ingles-naruto-card-game.html",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    },
+    {
+     "value": "810233920422",
+     "type": "upc",
+     "unit": "starter_deck",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://tcgfactory.com/es/distribucion/beginners-deck-sasuke-uchiha-6-mazos-ingles-naruto-card-game.html",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    }
+   ],
+   "aliases": [
+    {
+     "text": "Beginners Deck Sasuke Uchiha",
+     "source": {
+      "url": "https://www.gametrade.it/Product/149357/Display_6x_Naruto_Card_Game_Beginners_Deck_Sasuke_Uchiha_ST-02_ENG_(Max_3x_Store)",
+      "checked_at": "2026-12-24T06:43:00Z",
+      "kind": "supplier_document"
+     }
+    }
+   ],
+   "sold_in": [
+    {
+     "region": "global",
+     "countries": [],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/",
+      "checked_at": "2026-12-23T11:00:00Z",
+      "kind": "official_statement"
+     }
+    },
+    {
+     "region": "asia",
+     "countries": [
+      "SG",
+      "TH",
+      "MY",
+      "ID",
+      "PH"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+      "checked_at": "2026-12-24T01:12:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-02-ja",
+   "code": "ST-02",
+   "language": "ja",
+   "kind": "starter_deck",
+   "name": "Starter Deck Sasuke Uchiha",
+   "name_ja": "スタートデッキ うちはサスケ",
+   "release_date": "2027-06-26",
+   "msrp": null,
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/jp/products/decks/st02.php",
+   "contents": [],
+   "units": [],
+   "note": null,
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/jp/products/",
+     "checked_at": "2026-12-22T21:09:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "barcodes": [
+    {
+     "value": "4582770182491",
+     "type": "jan",
+     "unit": "starter_deck",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-02-hcd-18249",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "retailer_page"
+      }
+     ]
+    }
+   ],
+   "aliases": [
+    {
+     "text": "起始卡組 宇智波佐助",
+     "source": {
+      "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-02-hcd-18249",
+      "checked_at": "2026-12-24T06:43:00Z",
+      "kind": "retailer_page"
+     }
+    }
+   ],
+   "sold_in": [
+    {
+     "region": "japan",
+     "countries": [
+      "JP"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/jp/products/",
+      "checked_at": "2026-12-22T21:09:00Z",
+      "kind": "official_statement"
+     }
+    },
+    {
+     "region": "asia",
+     "countries": [
+      "TW",
+      "HK",
+      "KR"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+      "checked_at": "2026-12-24T01:12:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-03-en",
+   "code": "ST-03",
+   "language": "en",
+   "kind": "starter_deck",
+   "name": "Starter Deck Gaara",
+   "name_ja": null,
+   "release_date": "2027-06-25",
+   "msrp": null,
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/en/products/decks/st03.php",
+   "contents": [],
+   "units": [
+    {
+     "kind": "starter_display",
+     "contains": "starter_deck",
+     "quantity": 6,
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+       "checked_at": "2026-12-22T22:07:00Z",
+       "kind": "retailer_page"
+      },
+      {
+       "url": "https://www.gametrade.it/Product/149358/Display_6x_Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG_(Max_3x_Store)",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      },
+      {
+       "url": "https://tcgfactory.com/es/distribucion/beginners-deck-gaara-6-mazos-st-03-ingles-naruto-card-game.html",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    },
+    {
+     "kind": "starter_case",
+     "contains": "starter_display",
+     "quantity": 8,
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://www.gametrade.it/Product/149358/Display_6x_Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG_(Max_3x_Store)",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    }
+   ],
+   "note": "Some shops call this product a \"Beginners Deck\".",
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/en/products/",
+     "checked_at": "2026-12-23T11:00:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "barcodes": [
+    {
+     "value": "810233920460",
+     "type": "upc",
+     "unit": "starter_display",
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.gametrade.it/Product/149358/Display_6x_Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG_(Max_3x_Store)",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      },
+      {
+       "url": "https://tcgfactory.com/es/distribucion/beginners-deck-gaara-6-mazos-st-03-ingles-naruto-card-game.html",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    },
+    {
+     "value": "810233920453",
+     "type": "upc",
+     "unit": "starter_deck",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://tcgfactory.com/es/distribucion/beginners-deck-gaara-6-mazos-st-03-ingles-naruto-card-game.html",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    }
+   ],
+   "aliases": [
+    {
+     "text": "Beginners Deck Gaara",
+     "source": {
+      "url": "https://www.gametrade.it/Product/149358/Display_6x_Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG_(Max_3x_Store)",
+      "checked_at": "2026-12-24T06:43:00Z",
+      "kind": "supplier_document"
+     }
+    }
+   ],
+   "sold_in": [
+    {
+     "region": "global",
+     "countries": [],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/",
+      "checked_at": "2026-12-23T11:00:00Z",
+      "kind": "official_statement"
+     }
+    },
+    {
+     "region": "asia",
+     "countries": [
+      "SG",
+      "TH",
+      "MY",
+      "ID",
+      "PH"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+      "checked_at": "2026-12-24T01:12:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "st-03-ja",
+   "code": "ST-03",
+   "language": "ja",
+   "kind": "starter_deck",
+   "name": "Starter Deck Gaara",
+   "name_ja": "スタートデッキ 我愛羅",
+   "release_date": "2027-06-26",
+   "msrp": null,
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/jp/products/decks/st03.php",
+   "contents": [],
+   "units": [],
+   "note": null,
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/jp/products/",
+     "checked_at": "2026-12-22T21:09:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "barcodes": [
+    {
+     "value": "4582770182507",
+     "type": "jan",
+     "unit": "starter_deck",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-03-hcd-18250",
+       "checked_at": "2026-12-24T06:43:00Z",
+       "kind": "retailer_page"
+      }
+     ]
+    }
+   ],
+   "aliases": [
+    {
+     "text": "起始卡組 我愛羅",
+     "source": {
+      "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-03-hcd-18250",
+      "checked_at": "2026-12-24T06:43:00Z",
+      "kind": "retailer_page"
+     }
+    }
+   ],
+   "sold_in": [
+    {
+     "region": "japan",
+     "countries": [
+      "JP"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/jp/products/",
+      "checked_at": "2026-12-22T21:09:00Z",
+      "kind": "official_statement"
+     }
+    },
+    {
+     "region": "asia",
+     "countries": [
+      "TW",
+      "HK",
+      "KR"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+      "checked_at": "2026-12-24T01:12:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "limited-set-en",
+   "code": null,
+   "language": "en",
+   "kind": "starter_set",
+   "name": "Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha",
+   "name_ja": null,
+   "release_date": "2027-04-09",
+   "msrp": null,
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/en/products/decks/starter-set.php",
+   "contents": [
+    {
+     "text": "Both the Naruto and Sasuke starter decks, exclusive sleeves and a promo card pack",
+     "status": "verified",
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/news/jumpfesta-2027-report.php",
+      "checked_at": "2026-12-23T06:52:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ],
+   "units": [],
+   "note": "Sold before the main release. Selected stores hold a Super Pre-release Event for its buyers.",
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/en/products/",
+     "checked_at": "2026-12-23T11:00:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "aliases": [],
+   "barcodes": [],
+   "sold_in": [
+    {
+     "region": "global",
+     "countries": [],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/",
+      "checked_at": "2026-12-23T11:00:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "limited-set-ja",
+   "code": null,
+   "language": "ja",
+   "kind": "starter_set",
+   "name": "Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha",
+   "name_ja": "リミテッドスターターセット うずまきナルト&うちはサスケ",
+   "release_date": "2027-04-10",
+   "msrp": null,
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/jp/products/decks/starter-set.php",
+   "contents": [
+    {
+     "text": "Both the Naruto and Sasuke starter decks, exclusive sleeves and a promo card pack",
+     "status": "verified",
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/news/jumpfesta-2027-report.php",
+      "checked_at": "2026-12-23T06:52:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ],
+   "units": [],
+   "note": null,
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/jp/products/",
+     "checked_at": "2026-12-22T21:09:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "aliases": [],
+   "barcodes": [],
+   "sold_in": [
+    {
+     "region": "japan",
+     "countries": [
+      "JP"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/jp/products/",
+      "checked_at": "2026-12-22T21:09:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pcc-00-en",
+   "code": null,
+   "language": "en",
+   "kind": "premium",
+   "name": "Premium Card Collection vol.00 -CHAKRA set-",
+   "name_ja": null,
+   "release_date": null,
+   "msrp": {
+    "amount": 20,
+    "currency": "USD"
+   },
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/en/products/accessories/premium-card-collection.php",
+   "contents": [
+    {
+     "text": "5 Chakra Cards and 1 Summon Card",
+     "status": "verified",
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/accessories/premium-card-collection.php",
+      "checked_at": "2026-12-23T17:43:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ],
+   "units": [],
+   "note": "Event merchandise, sold at the Premier Demo Events.",
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/en/products/",
+     "checked_at": "2026-12-23T11:00:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "aliases": [],
+   "barcodes": [],
+   "sold_in": [
+    {
+     "region": "global",
+     "countries": [],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/",
+      "checked_at": "2026-12-23T11:00:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pcc-00-ja",
+   "code": null,
+   "language": "ja",
+   "kind": "premium",
+   "name": "Premium Card Collection vol.00 -CHAKRA set-",
+   "name_ja": "プレミアムカードコレクション vol.00 -チャクラセット-",
+   "release_date": null,
+   "msrp": {
+    "amount": 1650,
+    "currency": "JPY"
+   },
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/jp/products/accessories/premium-card-collection.php",
+   "contents": [
+    {
+     "text": "5 Chakra Cards and 1 Summon Card",
+     "status": "verified",
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/accessories/premium-card-collection.php",
+      "checked_at": "2026-12-23T17:43:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ],
+   "units": [],
+   "note": null,
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/jp/products/",
+     "checked_at": "2026-12-22T21:09:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "aliases": [],
+   "barcodes": [],
+   "sold_in": [
+    {
+     "region": "japan",
+     "countries": [
+      "JP"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/jp/products/",
+      "checked_at": "2026-12-22T21:09:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "playmat-001-en",
+   "code": null,
+   "language": "en",
+   "kind": "accessory",
+   "name": "Official Playmat -NARUTO vs. SASUKE-",
+   "name_ja": null,
+   "release_date": null,
+   "msrp": {
+    "amount": 40,
+    "currency": "USD"
+   },
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/en/products/accessories/playmat001.php",
+   "contents": [],
+   "units": [],
+   "note": null,
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/en/products/",
+     "checked_at": "2026-12-23T11:00:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "aliases": [],
+   "barcodes": [],
+   "sold_in": [
+    {
+     "region": "global",
+     "countries": [],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/products/",
+      "checked_at": "2026-12-23T11:00:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "playmat-001-ja",
+   "code": null,
+   "language": "ja",
+   "kind": "accessory",
+   "name": "Official Playmat -NARUTO vs. SASUKE-",
+   "name_ja": "オフィシャルプレイマット -ナルトvsサスケ-",
+   "release_date": null,
+   "msrp": {
+    "amount": 3850,
+    "currency": "JPY"
+   },
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/jp/products/accessories/playmat001.php",
+   "contents": [],
+   "units": [],
+   "note": null,
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/jp/products/",
+     "checked_at": "2026-12-22T21:09:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "aliases": [],
+   "barcodes": [],
+   "sold_in": [
+    {
+     "region": "japan",
+     "countries": [
+      "JP"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/jp/products/",
+      "checked_at": "2026-12-22T21:09:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "playmat-arriving-en",
+   "code": null,
+   "language": "en",
+   "kind": "accessory",
+   "name": "Official Playmat -Arriving in 2027-",
+   "name_ja": null,
+   "release_date": null,
+   "msrp": {
+    "amount": 35,
+    "currency": "USD"
+   },
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/en/news/nycc-2026.php",
+   "contents": [],
+   "units": [],
+   "note": "Event merchandise, sold in limited quantities at conventions.",
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/en/news/nycc-2026.php",
+     "checked_at": "2026-12-23T19:15:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "aliases": [],
+   "barcodes": [],
+   "sold_in": [
+    {
+     "region": "global",
+     "countries": [],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/en/news/nycc-2026.php",
+      "checked_at": "2026-12-23T19:15:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "playmat-arriving-ja",
+   "code": null,
+   "language": "ja",
+   "kind": "accessory",
+   "name": "Official Playmat -Arriving in 2027-",
+   "name_ja": "オフィシャルプレイマット -Arriving in 2027-",
+   "release_date": null,
+   "msrp": {
+    "amount": 3850,
+    "currency": "JPY"
+   },
+   "status": "verified",
+   "official_url": "https://www.naruto-cardgame.com/jp/news/jumpfesta-2027.php",
+   "contents": [],
+   "units": [],
+   "note": "Event merchandise, sold in limited quantities at conventions.",
+   "sources": [
+    {
+     "url": "https://www.naruto-cardgame.com/jp/news/jumpfesta-2027.php",
+     "checked_at": "2026-12-23T19:15:00Z",
+     "kind": "official_statement"
+    }
+   ],
+   "aliases": [],
+   "barcodes": [],
+   "sold_in": [
+    {
+     "region": "japan",
+     "countries": [
+      "JP"
+     ],
+     "source": {
+      "url": "https://www.naruto-cardgame.com/jp/news/jumpfesta-2027.php",
+      "checked_at": "2026-12-23T19:15:00Z",
+      "kind": "official_statement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dp-01-en",
+   "code": "DP-01",
+   "language": "en",
+   "kind": "double_pack",
+   "name": "Double Pack Set Vol.1",
+   "name_ja": null,
+   "release_date": "2027-08-20",
+   "msrp": null,
+   "status": "corroborated",
+   "official_url": null,
+   "contents": [
+    {
+     "text": "2 NT-01 booster packs and 1 promo card",
+     "status": "unverified",
+     "source": {
+      "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+      "checked_at": "2026-12-22T22:07:00Z",
+      "kind": "retailer_page"
+     }
+    }
+   ],
+   "units": [
+    {
+     "kind": "display",
+     "contains": "double_pack",
+     "quantity": 8,
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+       "checked_at": "2026-12-22T22:07:00Z",
+       "kind": "retailer_page"
+      },
+      {
+       "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+       "checked_at": "2026-12-24T04:30:02Z",
+       "kind": "retailer_page"
+      },
+      {
+       "url": "https://www.gametrade.it/Product/149359/Display_8x_Naruto_Card_Game_Double_Pack_Set_Vol_1_DP-01_ENG_(TCG_only)",
+       "checked_at": "2026-12-09T17:59:00Z",
+       "kind": "supplier_document"
+      },
+      {
+       "url": "https://tcgfactory.com/es/distribucion/double-pack-display-vol1-8-mazos-ingles-nt-01-naruto-card-game.html",
+       "checked_at": "2026-12-21T07:57:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    },
+    {
+     "kind": "double_case",
+     "contains": "display",
+     "quantity": 6,
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://www.gametrade.it/Product/149359/Display_8x_Naruto_Card_Game_Double_Pack_Set_Vol_1_DP-01_ENG_(TCG_only)",
+       "checked_at": "2026-12-09T17:59:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    }
+   ],
+   "note": "Listed by several shops but not on Bandai's product page yet.",
+   "sources": [
+    {
+     "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+     "checked_at": "2026-12-22T22:07:00Z",
+     "kind": "retailer_page"
+    },
+    {
+     "url": "https://bananagames.ca/en-us/collections/naruto-card-game",
+     "checked_at": "2026-12-23T02:52:00Z",
+     "kind": "retailer_page"
+    }
+   ],
+   "barcodes": [
+    {
+     "value": "810233920712",
+     "type": "upc",
+     "unit": "display",
+     "status": "corroborated",
+     "sources": [
+      {
+       "url": "https://www.gametrade.it/Product/149359/Display_8x_Naruto_Card_Game_Double_Pack_Set_Vol_1_DP-01_ENG_(TCG_only)",
+       "checked_at": "2026-12-09T17:59:00Z",
+       "kind": "supplier_document"
+      },
+      {
+       "url": "https://tcgfactory.com/es/distribucion/double-pack-display-vol1-8-mazos-ingles-nt-01-naruto-card-game.html",
+       "checked_at": "2026-12-21T07:57:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    },
+    {
+     "value": "810233920705",
+     "type": "upc",
+     "unit": "double_pack",
+     "status": "unverified",
+     "sources": [
+      {
+       "url": "https://tcgfactory.com/es/distribucion/double-pack-display-vol1-8-mazos-ingles-nt-01-naruto-card-game.html",
+       "checked_at": "2026-12-21T07:57:00Z",
+       "kind": "supplier_document"
+      }
+     ]
+    }
+   ],
+   "aliases": [
+    {
+     "text": "Double Pack Display vol.1",
+     "source": {
+      "url": "https://tcgfactory.com/es/distribucion/double-pack-display-vol1-8-mazos-ingles-nt-01-naruto-card-game.html",
+      "checked_at": "2026-12-21T07:57:00Z",
+      "kind": "supplier_document"
+     }
+    }
+   ],
+   "sold_in": [
+    {
+     "region": "global",
+     "countries": [],
+     "source": {
+      "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+      "checked_at": "2026-12-22T22:07:00Z",
+      "kind": "retailer_page"
+     }
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "name": "a full title names everything",
+   "listing": {
+    "title": "Naruto Card Game Enter: Naruto Uzumaki [NT-01] Booster Box (24 packs) ENG"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "a sealed case",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box Case English (12 boxes)"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_case",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_case"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "a case of another size is not the product we know",
+   "listing": {
+    "title": "Naruto NT-01 English sealed case, 10 boxes"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_case",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_case"
+    ],
+    "warnings": [
+     "packaging_mismatch:10/12"
+    ]
+   }
+  },
+  {
+   "name": "one pack",
+   "listing": {
+    "title": "Naruto Card Game Booster Pack NT-01 English"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_pack",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_pack"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "the word booster alone does not say how many",
+   "listing": {
+    "title": "NARUTO CG NT-01 ENTER: NARUTO UZUMAKI BOOSTER",
+    "country": "CA"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": null,
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "market:CA"
+    ],
+    "warnings": [
+     "unit_unstated"
+    ]
+   }
+  },
+  {
+   "name": "the edition comes from the seller's market",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box",
+    "country": "HK"
+   },
+   "expected": {
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "language": "ja",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "market:HK",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "no edition and no country",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "possible",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "language_unstated"
+    ]
+   }
+  },
+  {
+   "name": "mainland China has its own edition",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box",
+    "country": "CN"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "possible",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "language_unstated"
+    ]
+   }
+  },
+  {
+   "name": "Japanese title",
+   "listing": {
+    "title": "NARUTOカードゲーム ブースターパック 参上！うずまきナルト！ [NT-01] BOX"
+   },
+   "expected": {
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "language": "ja",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:ja",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "Hong Kong title",
+   "listing": {
+    "title": "集換式卡牌遊戲 火影忍者咭牌遊戲 補充包 第一彈 參上！漩渦鳴人【NT-01】（日版・一盒24包）"
+   },
+   "expected": {
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "language": "ja",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:ja",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "Hebrew text",
+   "listing": {
+    "title": "נארוטו NT-01 קרטון סגור באנגלית, מקדמה 200"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_case",
+    "language": "en",
+    "price_kind": "deposit",
+    "confidence": "certain",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_case"
+    ],
+    "warnings": [
+     "price_deposit"
+    ]
+   }
+  },
+  {
+   "name": "single deck",
+   "listing": {
+    "title": "Naruto Card Game Beginners Deck Gaara [ST-03] ENG"
+   },
+   "expected": {
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:ST-03",
+     "language:en",
+     "unit:starter_deck"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "display of six by its count",
+   "listing": {
+    "title": "Display 6x Naruto Card Game Beginners Deck Sasuke Uchiha [ST-02] ENG (Max 3x Store)"
+   },
+   "expected": {
+    "product": "st-02-en",
+    "unit": "starter_display",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:ST-02",
+     "language:en",
+     "unit:starter_display"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "display by the count at the end",
+   "listing": {
+    "title": "NARUTO TCG: ENTER: NARUTO UZUMAKI: NARUTO UZUMAKI (ST-01) STARTER DECK (6CT)",
+    "country": "US"
+   },
+   "expected": {
+    "product": "st-01-en",
+    "unit": "starter_display",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": true,
+    "reasons": [
+     "code:ST-01",
+     "market:US",
+     "unit:starter_display"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "six decks without the word display",
+   "listing": {
+    "title": "Beginners Deck Naruto Uzumaki (6 Mazos) Inglés - Naruto Card Game"
+   },
+   "expected": {
+    "product": "st-01-en",
+    "unit": "starter_display",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": true,
+    "reasons": [
+     "alias:Beginners Deck Naruto Uzumaki",
+     "language:en",
+     "unit:starter_display"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "a box of a starter deck may be one deck",
+   "listing": {
+    "title": "Naruto Card Game Starter Deck ST-01 box English"
+   },
+   "expected": {
+    "product": "st-01-en",
+    "unit": null,
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": false,
+    "reasons": [
+     "code:ST-01",
+     "language:en"
+    ],
+    "warnings": [
+     "unit_unclear"
+    ]
+   }
+  },
+  {
+   "name": "starter deck case",
+   "listing": {
+    "title": "Naruto Card Game Starter Deck ST-01 sealed case English"
+   },
+   "expected": {
+    "product": "st-01-en",
+    "unit": "starter_case",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:ST-01",
+     "language:en",
+     "unit:starter_case"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "the box barcode",
+   "listing": {
+    "title": "Naruto TCG preorder",
+    "barcode": "0810233920491"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "barcode:810233920491",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "a display's barcode on one deck",
+   "listing": {
+    "title": "Naruto Card Game Starter Deck 'Naruto Uzumaki' ST01 (Idioma Inglés)",
+    "barcode": "810233920408"
+   },
+   "expected": {
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "barcode:810233920408",
+     "unit:starter_deck"
+    ],
+    "warnings": [
+     "barcode_other_unit:starter_display"
+    ]
+   }
+  },
+  {
+   "name": "a barcode of another product",
+   "listing": {
+    "title": "Naruto Card Game ST-02 Starter Deck English",
+    "barcode": "810233920408"
+   },
+   "expected": {
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "possible",
+    "comparable": false,
+    "reasons": [
+     "barcode:810233920408",
+     "unit:starter_deck"
+    ],
+    "warnings": [
+     "barcode_conflict:ST-02",
+     "barcode_other_unit:starter_display"
+    ]
+   }
+  },
+  {
+   "name": "a wrong check digit",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box English",
+    "barcode": "810233920490"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "barcode_invalid:810233920490"
+    ]
+   }
+  },
+  {
+   "name": "double pack listed with the booster's code",
+   "listing": {
+    "title": "Double Pack Display vol.1 (8 Mazos) Inglés NT-01 - Naruto Card Game"
+   },
+   "expected": {
+    "product": "dp-01-en",
+    "unit": "display",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "possible",
+    "comparable": false,
+    "reasons": [
+     "alias:Double Pack Display vol.1",
+     "language:en",
+     "unit:display"
+    ],
+    "warnings": [
+     "code_and_name:NT-01"
+    ]
+   }
+  },
+  {
+   "name": "double pack",
+   "listing": {
+    "title": "Naruto Card Game - Double Pack Set Vol.1 [DP-01] ENG"
+   },
+   "expected": {
+    "product": "dp-01-en",
+    "unit": "double_pack",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:DP-01",
+     "language:en",
+     "unit:double_pack"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "limited set",
+   "listing": {
+    "title": "Naruto Card Game Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha Japanese"
+   },
+   "expected": {
+    "product": "limited-set-ja",
+    "unit": "starter_set",
+    "language": "ja",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": true,
+    "reasons": [
+     "name",
+     "language:ja",
+     "unit:starter_set"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "CHAKRA set",
+   "listing": {
+    "title": "NARUTO CARD GAME Premium Card Collection vol.00 -CHAKRA set- (Japanese Ver.)"
+   },
+   "expected": {
+    "product": "pcc-00-ja",
+    "unit": "premium",
+    "language": "ja",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": true,
+    "reasons": [
+     "name",
+     "language:ja",
+     "unit:premium"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "playmat",
+   "listing": {
+    "title": "NARUTO CARD GAME Official Playmat NARUTO vs. SASUKE English"
+   },
+   "expected": {
+    "product": "playmat-001-en",
+    "unit": "accessory",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": true,
+    "reasons": [
+     "name",
+     "language:en",
+     "unit:accessory"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "promo card",
+   "listing": {
+    "title": "Naruto Card Game promo card P-001 English"
+   },
+   "expected": {
+    "product": null,
+    "unit": null,
+    "language": null,
+    "price_kind": "unknown",
+    "confidence": "none",
+    "comparable": false,
+    "reasons": [],
+    "warnings": [
+     "promo"
+    ]
+   }
+  },
+  {
+   "name": "deposit",
+   "listing": {
+    "title": "[Deposit] Naruto Card Game NT-01 Booster Box Japanese ver."
+   },
+   "expected": {
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "language": "ja",
+    "price_kind": "deposit",
+    "confidence": "certain",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:ja",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "price_deposit"
+    ]
+   }
+  },
+  {
+   "name": "no deposit is not a deposit",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box Japanese, no deposit"
+   },
+   "expected": {
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "language": "ja",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:ja",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "registration of interest",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box English - waiting list"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "interest",
+    "confidence": "certain",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "price_interest"
+    ]
+   }
+  },
+  {
+   "name": "the source says it is a deposit",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box English",
+    "price_kind": "deposit"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "deposit",
+    "confidence": "certain",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "price_deposit"
+    ]
+   }
+  },
+  {
+   "name": "the unit stated apart differs from the title",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box English",
+    "unit": "booster_case"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_case",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_case"
+    ],
+    "warnings": [
+     "unit_mismatch:booster_box"
+    ]
+   }
+  },
+  {
+   "name": "several sizes under one price",
+   "listing": {
+    "title": "Naruto NT-01 Japanese Pack / Box / Carton"
+   },
+   "expected": {
+    "product": "nt-01-ja",
+    "unit": null,
+    "language": "ja",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:ja"
+    ],
+    "warnings": [
+     "unit_mixed"
+    ]
+   }
+  },
+  {
+   "name": "several boxes",
+   "listing": {
+    "title": "2x Naruto Card Game NT-01 Booster Box English, 3 boxes"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "several_units:3"
+    ]
+   }
+  },
+  {
+   "name": "a limit is not a quantity",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box ENG, max 3 boxes"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "several products",
+   "listing": {
+    "title": "Naruto Card Game ST-01 ST-02 ST-03 Starter Decks English"
+   },
+   "expected": {
+    "product": null,
+    "unit": null,
+    "language": null,
+    "price_kind": "unknown",
+    "confidence": "none",
+    "comparable": false,
+    "reasons": [],
+    "warnings": [
+     "several_products:ST-01, ST-02, ST-03"
+    ]
+   }
+  },
+  {
+   "name": "a code nobody recorded yet",
+   "listing": {
+    "title": "Naruto Card Game NT-02 Booster Box English"
+   },
+   "expected": {
+    "product": null,
+    "unit": "booster_box",
+    "language": null,
+    "price_kind": "unknown",
+    "confidence": "none",
+    "comparable": false,
+    "reasons": [],
+    "warnings": [
+     "code_unknown:NT-02"
+    ]
+   }
+  },
+  {
+   "name": "another Naruto game",
+   "listing": {
+    "title": "Naruto Mythos TCG Konoha Shido booster box"
+   },
+   "expected": {
+    "product": null,
+    "unit": null,
+    "language": null,
+    "price_kind": "unknown",
+    "confidence": "none",
+    "comparable": false,
+    "reasons": [],
+    "warnings": [
+     "other_game:mythos"
+    ]
+   }
+  },
+  {
+   "name": "another game with the same code",
+   "listing": {
+    "title": "One Piece Card Game Starter Deck ST-01 English"
+   },
+   "expected": {
+    "product": null,
+    "unit": null,
+    "language": null,
+    "price_kind": "unknown",
+    "confidence": "none",
+    "comparable": false,
+    "reasons": [],
+    "warnings": [
+     "not_this_game"
+    ]
+   }
+  },
+  {
+   "name": "a plain box is probably the booster",
+   "listing": {
+    "title": "Naruto Card Game Bandai Box ENG"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "possible",
+    "comparable": false,
+    "reasons": [
+     "name",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "the address fills in what the title leaves out",
+   "listing": {
+    "title": "Naruto Card Game pre-order",
+    "url": "https://shop.example/en/products/5383-naruto-card-game-booster-box-nt-01-english.html"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "the title wins over the address",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box Japanese",
+    "url": "https://shop.example/products/naruto-card-game-playmat-naruto-sasuke"
+   },
+   "expected": {
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "language": "ja",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:ja",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "both editions",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box English / Japanese"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "possible",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "language_both"
+    ]
+   }
+  },
+  {
+   "name": "seal removed",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box English, opened, no shrink"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "not_sealed:opened"
+    ]
+   }
+  },
+  {
+   "name": "proxies",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box English proxy cards"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "not_genuine:proxy"
+    ]
+   }
+  },
+  {
+   "name": "an empty box",
+   "listing": {
+    "title": "Naruto Card Game NT-01 empty booster box English"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "empty_box:empty booster box"
+    ]
+   }
+  },
+  {
+   "name": "far below the reference price",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box English",
+    "percent": -72.4
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "price_low:72"
+    ]
+   }
+  },
+  {
+   "name": "Chinese edition",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box Simplified Chinese"
+   },
+   "expected": {
+    "product": null,
+    "unit": null,
+    "language": null,
+    "price_kind": "unknown",
+    "confidence": "none",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01"
+    ],
+    "warnings": [
+     "edition_untracked:simplified chinese"
+    ]
+   }
+  },
+  {
+   "name": "the product's own name does not contradict a box",
+   "listing": {
+    "title": "火影忍者咭牌遊戲 補充包 第一彈 漩渦鳴人登場! [NT-01]",
+    "unit": "booster_box",
+    "language": "ja"
+   },
+   "expected": {
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "language": "ja",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:ja",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "unit_unstated"
+    ]
+   }
+  },
+  {
+   "name": "a page for two sizes, with the size of this price",
+   "listing": {
+    "title": "NT-01 火影忍者咭牌遊戲 補充包第一彈 漩渦鳴人登場！（日版原盒／原箱）",
+    "unit": "booster_box"
+   },
+   "expected": {
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "language": "ja",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:ja",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "two languages of the same words",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box",
+    "country": "DE",
+    "language": "en"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "a case of a product nobody recorded yet",
+   "listing": {
+    "title": "Naruto Card Game NT-02 sealed case English"
+   },
+   "expected": {
+    "product": null,
+    "unit": "booster_case",
+    "language": null,
+    "price_kind": "unknown",
+    "confidence": "none",
+    "comparable": false,
+    "reasons": [],
+    "warnings": [
+     "code_unknown:NT-02"
+    ]
+   }
+  }
+ ]
+}

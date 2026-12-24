@@ -52,6 +52,7 @@ from ntintel.dataset import (
 )
 from ntintel.fetch import Fetcher, FetchError, Unchanged
 from ntintel.history import Facts
+from ntintel.identity import identify
 from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
 from ntintel.monitor import describe_change, settle
 from ntintel.msrp import (
@@ -421,7 +422,8 @@ class Pass:
             if slug in known:
                 continue
             words = re.sub(r"^\d+ |-", " ", slug).strip()
-            case = re.search(r"\b(case|carton|cajon|karton|cartone)\b", words) is not None
+            found = identify(self.data, "", url=url, country=shop.country if shop else None)
+            case = found.unit is not None and found.unit.endswith("_case")
             name = shop.name if shop else watch.name
             self._add(
                 f"listing:{url}",
@@ -436,7 +438,9 @@ class Pass:
                 priority=1 if case else 2,
                 supplier=shop.id if shop else None,
                 country=shop.country if shop else None,
-                unit="booster_case" if case else None,
+                product=found.product if found.confidence in ("certain", "likely") else None,
+                unit=found.unit,
+                language=found.language if found.confidence in ("certain", "likely") else None,
                 codes=read_codes(words),
             )
 
@@ -509,8 +513,10 @@ class Pass:
         data = self.data.model_copy(update={"msrp": records})
         rates = self.rates()
 
-        def percent(product, unit, minor, currency, country) -> float | None:
-            return premium(data, product, unit, minor, currency, country, rates)
+        kinds = {(o.supplier, o.product, o.unit): o.price_kind for o in self.data.offers}
+
+        def percent(product, unit, minor, currency, country, kind="full") -> float | None:
+            return premium(data, product, unit, minor, currency, country, rates, price_kind=kind)
 
         for item in self.found:
             if item.product not in priced:
@@ -518,7 +524,8 @@ class Pass:
             if item.kind.startswith("msrp_"):
                 self._add_cheapest(item, percent)
             elif item.price_minor:
-                where = (item.currency, item.country)
+                kind = kinds.get((item.supplier, item.product, item.unit), "full")
+                where = (item.currency, item.country, kind)
                 item.premium = percent(item.product, item.unit, item.price_minor, *where)
                 item.previous_premium = percent(
                     item.product, item.unit, item.previous_price_minor, *where
@@ -536,7 +543,9 @@ class Pass:
             minor = current.price_minor if current else offer.price and offer.price.minor
             currency = current.currency if current else offer.price and offer.price.currency
             shop = self.suppliers[offer.supplier]
-            above = percent(offer.product, offer.unit, minor, currency, shop.country)
+            above = percent(
+                offer.product, offer.unit, minor, currency, shop.country, offer.price_kind
+            )
             if state in OPEN and above is not None and (best is None or above < best[0]):
                 best = (above, shop.name)
         if best:

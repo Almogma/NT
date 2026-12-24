@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-24T06:52:18.504568Z",
+ "generated_at": "2026-12-24T06:54:09.238708Z",
  "counts": {
   "interesting": 1,
   "standard": 2,
@@ -17,12 +17,12 @@
    "count": 46
   },
   {
-   "gate": "israel_unconfirmed",
-   "count": 37
+   "gate": "not_attractive",
+   "count": 41
   },
   {
-   "gate": "not_attractive",
-   "count": 36
+   "gate": "israel_unconfirmed",
+   "count": 37
   },
   {
    "gate": "identity_unverified",
@@ -30,7 +30,7 @@
   },
   {
    "gate": "low_coverage",
-   "count": 30
+   "count": 26
   },
   {
    "gate": "not_orderable",
@@ -43,10 +43,6 @@
   {
    "gate": "israel_no",
    "count": 20
-  },
-  {
-   "gate": "no_msrp",
-   "count": 14
   },
   {
    "gate": "few_reviews",
@@ -63,6 +59,10 @@
   {
    "gate": "risk_unchecked",
    "count": 10
+  },
+  {
+   "gate": "no_msrp",
+   "count": 8
   },
   {
    "gate": "state_unknown",
@@ -100,6 +100,7 @@
    "state": "announced",
    "price_minor": null,
    "currency": null,
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -151,6 +152,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -170,7 +172,7 @@
    "coverage": 60,
    "tier": "interesting",
    "tier_changed": {
-    "at": "2026-12-24T06:52:18.504568Z",
+    "at": "2026-12-24T06:54:09.238708Z",
     "before": "needs_verification",
     "after": "interesting",
     "because": [
@@ -357,6 +359,7 @@
    "state": "announced",
    "price_minor": null,
    "currency": null,
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -400,6 +403,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -419,7 +423,7 @@
    "coverage": 65,
    "tier": "standard",
    "tier_changed": {
-    "at": "2026-12-24T06:52:18.504568Z",
+    "at": "2026-12-24T06:54:09.238708Z",
     "before": "needs_verification",
     "after": "standard",
     "because": [
@@ -597,6 +601,7 @@
    "state": "announced",
    "price_minor": 2251,
    "currency": "USD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -646,6 +651,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": {
      "minor": 1650,
@@ -843,6 +849,7 @@
    "state": "preorder",
    "price_minor": 190000,
    "currency": "SGD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": 20000,
@@ -864,6 +871,7 @@
    "route": "unknown",
    "purchase": null,
    "allocation": null,
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -1067,6 +1075,7 @@
    "state": "preorder",
    "price_minor": 16500,
    "currency": "SGD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": 5000,
@@ -1088,6 +1097,7 @@
    "route": "unknown",
    "purchase": null,
    "allocation": null,
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -1286,6 +1296,7 @@
    "state": "unknown",
    "price_minor": 12000,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -1335,6 +1346,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -1539,6 +1551,7 @@
    "state": "preorder",
    "price_minor": 216000,
    "currency": "SGD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -1554,7 +1567,7 @@
    "verified_at": "2026-12-23T20:59:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:52:18.504568Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": null,
    "route": "none",
@@ -1579,6 +1592,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -1783,6 +1797,7 @@
    "state": "preorder",
    "price_minor": 10000,
    "currency": "HKD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -1798,7 +1813,7 @@
    "verified_at": "2026-12-23T22:26:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:52:18.504568Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": null,
    "route": "unknown",
@@ -1822,6 +1837,11 @@
       "checked_at": "2026-12-23T22:26:00Z"
      }
     ]
+   },
+   "identity": {
+    "confidence": "certain",
+    "comparable": true,
+    "warnings": []
    },
    "prices": {
     "msrp": null,
@@ -2024,6 +2044,7 @@
    "state": "announced",
    "price_minor": 3490,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -2039,7 +2060,7 @@
    "verified_at": "2026-12-23T20:59:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:52:18.504568Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": null,
    "route": "direct",
@@ -2070,6 +2091,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -2267,6 +2289,7 @@
    "state": "preorder",
    "price_minor": 1699,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -2300,6 +2323,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -2486,6 +2510,7 @@
    "state": "preorder",
    "price_minor": 1999,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -2519,6 +2544,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -2712,6 +2738,7 @@
    "state": "preorder",
    "price_minor": 57000,
    "currency": "PLN",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -2727,7 +2754,7 @@
    "verified_at": "2026-12-24T04:30:02Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:52:18.504568Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": null,
    "route": "unknown",
@@ -2751,6 +2778,11 @@
       "checked_at": null
      }
     ]
+   },
+   "identity": {
+    "confidence": "certain",
+    "comparable": true,
+    "warnings": []
    },
    "prices": {
     "msrp": null,
@@ -2945,6 +2977,7 @@
    "state": "preorder",
    "price_minor": null,
    "currency": null,
+   "price_kind": "full",
    "quantity": 10,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -2985,6 +3018,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -3169,6 +3203,7 @@
    "state": "interest_list",
    "price_minor": null,
    "currency": null,
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -3184,7 +3219,7 @@
    "verified_at": "2026-12-24T04:30:34.941206Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:52:18.504568Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": {
     "rating": 4.0,
@@ -3212,6 +3247,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": {
      "minor": 1650,
@@ -3402,6 +3438,7 @@
    "state": "announced",
    "price_minor": null,
    "currency": null,
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -3423,6 +3460,7 @@
    "route": "unknown",
    "purchase": null,
    "allocation": null,
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -3588,6 +3626,7 @@
    "state": "sold_out",
    "price_minor": 1625,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -3631,6 +3670,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -3814,6 +3854,7 @@
    "state": "sold_out",
    "price_minor": 9999,
    "currency": "USD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -3829,7 +3870,7 @@
    "verified_at": "2026-12-23T17:43:00Z",
    "closed_at": "2026-12-23T17:43:00Z",
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:52:18.504568Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": null,
    "route": "us_forwarding",
@@ -3852,6 +3893,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -4058,6 +4100,7 @@
    "state": "sold_out",
    "price_minor": 167988,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -4101,6 +4144,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -4300,6 +4344,7 @@
    "state": "sold_out",
    "price_minor": 2333,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -4343,6 +4388,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -4537,6 +4583,7 @@
    "state": "sold_out",
    "price_minor": 55200,
    "currency": "PLN",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -4552,7 +4599,7 @@
    "verified_at": "2026-12-24T04:30:02Z",
    "closed_at": "2026-12-24T04:30:02Z",
    "reopened_at": null,
-   "changed_at": "2026-12-24T06:52:18.504568Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": null,
    "route": "unknown",
@@ -4575,6 +4622,7 @@
      }
     ]
    },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": null,

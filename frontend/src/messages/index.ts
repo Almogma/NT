@@ -16,6 +16,7 @@ import { crm } from "./crm";
 import { evidence } from "./evidence";
 import { feed } from "./feed";
 import { hot } from "./hot";
+import { identity } from "./identity";
 import { market } from "./market";
 import { msrp } from "./msrp";
 import { personal } from "./personal";
@@ -28,7 +29,7 @@ import { trust } from "./trust";
 
 /** Every text of the interface, as [English, Hebrew], so neither can be added without the other. */
 export const messages = {
-  ...common, ...accounts, ...checkout, ...cards, ...command, ...products, ...suppliers, ...market, ...msrp, ...calculator, ...credibility, ...crm, ...evidence, ...alerts, ...feed, ...system, ...personal, ...agent, ...trust, ...lifecycle, ...hot, ...collection, ...analytics, ...verified, ...ask, ...sites, ...allocation,
+  ...common, ...accounts, ...checkout, ...cards, ...command, ...products, ...suppliers, ...market, ...msrp, ...calculator, ...credibility, ...crm, ...evidence, ...alerts, ...feed, ...system, ...personal, ...agent, ...trust, ...lifecycle, ...hot, ...collection, ...analytics, ...verified, ...ask, ...sites, ...allocation, ...identity,
 } as const;
 
 export type Key = keyof typeof messages;
