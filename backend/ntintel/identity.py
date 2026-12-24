@@ -427,7 +427,9 @@ def _stated_package(
             return box
         warnings.append(Finding("several_units", str(inside)))
         return single
-    return single if level or not booster else None
+    # "Naruto ST-01" alone, or with a barcode, says nothing about one deck or a whole display.
+    named = not booster and text.find(dict(rules["kinds"])[kind])
+    return single if level or named else None
 
 
 def _compare_size(known: int | None, said: int | None, warnings: list[Finding]) -> None:
