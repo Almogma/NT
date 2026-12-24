@@ -133,6 +133,7 @@ export const hunterView: View = {
         <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>
         ${saveListButton()}
       </form>
+      <h2 class="sr">${t("supplier.listings")}</h2>
       ${resultBar("hunter", shown.length, offers.length)}
       ${picked.length > 0 && compareTable(picked.map((o) => toLead(o)), params)}
       ${shown.length

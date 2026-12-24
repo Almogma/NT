@@ -14,7 +14,7 @@
 - [ ] Official prices for boosters and starter decks, still "coming soon"
 - [ ] Shipping to Israel and PayPal, for each shop where the site shows "not stated"
 - [ ] That Gametrade's order deadline "1/5/2027" means 5 January. Ask them
-- [ ] Shops whose pages could not be read: Blackfire, OnyTCG, Mythic Vault
+- [ ] Shops whose pages could not be read: Blackfire, OnyTCG
 
 ## To build
 

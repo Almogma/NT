@@ -902,7 +902,7 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
   .price-table td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 0.82rem; }
   .bars li { grid-template-columns: 1fr; gap: 2px; padding-bottom: 6px; }
   .days li { min-height: 62px; padding: 3px; }
-  .days .chip { font-size: 0; min-height: 9px; padding: 0; border: 0; background: var(--k); }
+  .days .chip { font-size: 0; min-height: 24px; padding: 0; border: 0; background: var(--k); }
   .weekdays li { padding: 8px 2px; text-align: center; font-size: 0.78rem; }
   .month-nav h2 { flex: 1; }
   .lanes > li { grid-template-columns: 1fr; gap: 6px; }
@@ -1076,3 +1076,7 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 fieldset.stack { min-width: 0; margin: 0; padding: 0; border: 0; }
 fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+/* The footer starts below the first screen, so it does not jump when a page is drawn. */
+#main { min-height: 100vh; }
+/* Long lists draw what is near the screen first. */
+.suppliers:not(.row-scroll) > .card, .leads > .card, .posts > li { content-visibility: auto; contain-intrinsic-size: auto 460px; }

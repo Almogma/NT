@@ -9,14 +9,18 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 | Area | State |
 |---|---|
 | Command Center with a countdown, the next step, and what changed since your last visit | Working |
-| Products, timeline, calendar with export, world map | Working |
+| Products, timeline, calendar with export, world map with filters | Working |
 | Suppliers and prices, with filters, comparison, search and CSV export | Working, from a dataset checked by hand in December 2026 |
 | Supplier verification reports and credibility scores ([method](CREDIBILITY.md)) | Working. Most stores have too little independent evidence for a score yet |
 | What a customer account opens at each store ([method](ACCOUNTS.md)) | Working for the stores checked so far. The rest are listed as not checked |
 | Asking prices measured against Bandai's official price | Working where Bandai has published one. Boosters and starter decks are still "coming soon" |
 | Social posts and channels | Working from research. Channels are not read automatically without a key |
 | Landed-cost calculator with VAT, card fee and PayPal window warning | Working |
-| Watchlist, deals and allocations, private notes, inquiry drafts, backup | Working, stored only in your browser |
+| Verified stores: only shops that sell to regular customers and pass every condition, a phishing and fraud check of the site among them | Working. Sites are checked in turns, and a shop that was not checked is not listed |
+| Questions in Hebrew or English, answered from the records with their sources | Working. No model writes the answers |
+| Analytics of stores, prices, availability and your own deals | Working. Trends need more days of data |
+| Letters to suppliers in six languages, with your own templates | Working. The site never sends them |
+| Watchlist, deals and allocations, collection, private notes, blocked stores, backup | Working, stored only in your browser |
 | Install as an app, open offline | Working |
 | Scheduled monitoring of Bandai's pages in four regions and four shops | Built. Runs on GitHub with no server, about every 30 minutes once the [timer](#the-timer) is set |
 | Alerts by Telegram, Discord, email and browser push, with rules and quiet hours | Built. Each needs a key from you: [setup, in Hebrew](ALERTS.md) |

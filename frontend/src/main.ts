@@ -37,14 +37,14 @@ function shell(): void {
       )}
     </nav>
     <div class="page">
-      <div class="topbar">
+      <header class="topbar">
         <a class="brand small" href="#/command"><img src="./icon.svg" alt="" width="30" height="30" /><span class="sr">${t("app.name")}</span></a>
-        <button type="button" class="search-open" data-search>${icon("search")}<span>${t("bar.search")}</span><kbd>/</kbd></button>
+        <button type="button" class="search-open" data-search aria-label="${t("bar.search")}">${icon("search")}<span>${t("bar.search")}</span><kbd>/</kbd></button>
         <label class="currency"><span class="sr">${t("bar.currency")}</span><select id="currency">${options(CURRENCIES.map((c): [string, string] => [c, c]), displayCurrency())}</select></label>
         <button type="button" id="language" lang="${otherLang()}">${LANGS[otherLang()]}</button>
         <button type="button" id="theme" class="icon-only" aria-label="${t("bar.theme")}" title="${t("bar.theme")}">${icon("sun")}${icon("moon")}</button>
         <a class="button icon-only bell" href="#/alerts?tab=history" aria-label="${t("nav.alerts")}" title="${t("nav.alerts")}">${icon("bell")}</a>
-      </div>
+      </header>
       <main id="main"></main>
       <footer>${t("app.footer")}</footer>
     </div>
@@ -125,6 +125,8 @@ async function render(): Promise<void> {
     root.innerHTML = String(view.render(params()));
     dressFilters(root);
     main.replaceChildren(root);
+    // A table wider than the screen has to scroll from the keyboard too.
+    for (const box of root.querySelectorAll<HTMLElement>(".table-wrap:not([tabindex])")) if (box.scrollWidth > box.clientWidth) box.tabIndex = 0;
     view.mount?.(root);
     void ring();
     const opened = params();

@@ -6,8 +6,8 @@
 | **2. Intelligence** | API and worker, monitoring of Bandai pages and shops, live feed, source health, sign-in | Monitoring, feed and source health built. Runs on GitHub and locally |
 | **3. Integrations** | Discord, Telegram, push and email alerts, notification rules, marketplace APIs | Scheduled monitoring, alerts and rules built. Reading channels and marketplaces needs accounts and tokens |
 | **4. Management** | Supplier CRM, pre-orders, allocations, orders, deposits, watchlists | Built, kept in the browser with a backup file. Syncing between devices needs sign-in |
-| **5. Advanced** | AI extraction and translation, ranking, chat, supplier map, analytics, inventory | Map and price analytics built |
-| **6. Production quality** | Security review, performance, accessibility, final visual review | |
+| **5. Advanced** | AI extraction and translation, ranking, chat, supplier map, analytics, inventory | Ranking, map, analytics, collection and answers from the records built. Extraction and translation are done by the scheduled research |
+| **6. Production quality** | Security review, performance, accessibility, final visual review | First round done, 24 December 2026. Every page is tested against the WCAG 2.2 AA rules a machine can check |
 
 ## Phase 2, in order
 
@@ -15,6 +15,6 @@
 2. ~~Watch the shops already in the dataset, after checking each one's terms.~~ Built for five; six rule it out.
 3. ~~Show the live feed and the health of each source.~~ Built.
 4. Supplier discovery through marketplace APIs. Needs the keys listed in [TODO.md](TODO.md).
-5. A server, sign-in and backups, so monitoring runs around the clock.
+5. ~~Monitoring around the clock.~~ Runs on GitHub, about every 30 minutes. A server and sign-in are only needed to sync private data between devices.
 
 **Timing:** the Limited Starter Set is due on 9 April 2027 and the full launch on 25 June 2027. Phase 2 matters most before April.
