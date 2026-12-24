@@ -1,6 +1,6 @@
 import settingsFile from "../../../data/agent.json";
 import {
-  AGENTS, FACTORS, WORKERS, MONITOR_URL, RESEARCH_URL, SETTINGS_EDIT_URL, SOURCE_KINDS, TOPICS, agentHealth, settingsProblems, settingsText, total,
+  AGENTS, FACTORS, INTERVALS, WORKERS, MONITOR_URL, RESEARCH_URL, SETTINGS_EDIT_URL, SOURCE_KINDS, TOPICS, agentHealth, settingsProblems, settingsText, total,
   type AgentId, type AgentInfo, type AgentRun, type AgentSettings, type FactorId,
 } from "../agent";
 import { copy } from "../actions";
@@ -127,7 +127,7 @@ function preview(now: AgentSettings): Html {
 }
 
 const NAMES: Record<string, () => string> = {
-  weights: () => t("agent.weights"), thresholds: () => t("agent.thresholds"), alerts: () => t("agent.cooldown"), freshness: () => t("agent.freshness"), countries: () => t("agent.countries"), languages: () => t("agent.languages"),
+  weights: () => t("agent.weights"), thresholds: () => t("agent.thresholds"), alerts: () => t("agent.cooldown"), intervals: () => t("agent.intervals"), freshness: () => t("agent.freshness"), countries: () => t("agent.countries"), languages: () => t("agent.languages"),
   keywords: () => t("agent.keywords"), sources: () => t("agent.kinds"), research: () => t("agent.research.time"), report: () => t("agent.report.time"),
 };
 
@@ -157,6 +157,7 @@ function settings(): Html {
     ${section(t("agent.thresholds"), html`<div class="fields">${(Object.keys(LIMITS) as Limit[]).map((k) => number(`threshold.${k}`, t(`agent.threshold.${k}`), now.thresholds[k], LIMITS[k]))}
       <label>${t("agent.threshold.estimate_allows")}<select name="threshold.estimate_allows">${CEILINGS.map((k) => html`<option value="${k}" ${now.thresholds.estimate_allows === k && "selected"}>${t(`opp.tier.${k}`)}</option>`)}</select></label>
       ${number("alerts.cooldown_hours", t("agent.cooldown"), now.alerts.cooldown_hours, 720)}</div>`)}
+    ${section(t("agent.intervals"), html`<p class="muted">${t("agent.intervals.help")}</p><div class="fields">${INTERVALS.map((k) => number(`interval.${k}`, t(`agent.interval.${k}`), now.intervals[k], 1440))}</div>`)}
     ${section(t("agent.freshness"), html`<p class="muted">${t("agent.freshness.help")}</p><div class="fields">${TOPICS.map((k) => number(`freshness.${k}`, t(`topic.${k}`), now.freshness[k], 8760))}</div>`)}
     ${section(t("agent.search"), html`
       <label>${t("agent.keywords")}<textarea name="keywords" rows="8" dir="auto">${now.keywords.join("\n")}</textarea></label>
@@ -183,7 +184,8 @@ function read(form: HTMLFormElement): AgentSettings {
       ...(Object.fromEntries((Object.keys(LIMITS) as Limit[]).map((k) => [k, number(`threshold.${k}`)])) as Record<Limit, number>),
       estimate_allows: text("threshold.estimate_allows") as AgentSettings["thresholds"]["estimate_allows"],
     },
-    alerts: { cooldown_hours: number("alerts.cooldown_hours") },
+    alerts: { cooldown_hours: number("alerts.cooldown_hours"), telegram: saved.alerts.telegram },
+    intervals: Object.fromEntries(INTERVALS.map((k) => [k, number(`interval.${k}`)])) as AgentSettings["intervals"],
     freshness: Object.fromEntries(TOPICS.map((k) => [k, number(`freshness.${k}`)])) as AgentSettings["freshness"],
     countries: codes(text("countries").toUpperCase()),
     languages: codes(text("languages").toLowerCase()),

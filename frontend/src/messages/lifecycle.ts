@@ -88,6 +88,7 @@ export const lifecycle = {
   "cover.verified": ["Confirmed", "אושרו"],
   "cover.failed": ["Failed", "נכשלו"],
   "cover.pending": ["Waiting", "מחכות"],
+  "cover.unauthorized": ["Not allowed to programs", "אסורות לתוכנות"],
   "cover.manual": ["By hand only", "רק ידנית"],
   "cover.updated": ["Written {when}.", "נכתב {when}."],
 

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The monitoring keeps a queue of events with the full card of each offer, so a Telegram bot can send every one once, also after it was down. A message that fails is tried again
+- The monitoring records its own health: when it ran, when it is due, how old its readings are, what failed and when it worked again. Its stops and returns are told in Telegram
+- How often pages are read depends on how much hangs on them, and can be set under Agents
+- Super Hot is only for boxes, displays and cases of stores whose cancellation or refund terms were read. What is good only through ShipMyCards is a class of its own
+- The daily coverage also counts what programs may not read
 - In Hebrew a box is "בוקס", in the plural "בוקסים"
 - A form that opens from its address no longer closes at once when live data redraws the page in the same moment
 - Simpler orders and stores pages, in every game. Orders open on what can be ordered now, from the highest reliability score down, one line for each offer with the rest behind it. Stores say at the top how many stand in Israel, ship to Israel or can be reached through ShipMyCards, and one press shows them. All other filters, numbers and layouts are still there, behind one button

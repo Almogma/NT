@@ -72,6 +72,24 @@ class AlertSettings(Model):
     """Before the same thing is told again about one offer."""
 
     cooldown_hours: int = Field(default=24, ge=1, le=720)
+    # Who sends to Telegram: this job, or the bot's own Worker (telegram/). Never both.
+    telegram: Literal["github", "worker"] = "github"
+
+
+Minutes = Annotated[int, Field(ge=5, le=1440)]
+
+
+class Intervals(Model):
+    """How often a page should be read, in minutes, by how much depends on it now.
+
+    These are targets: a pass comes about every half an hour, and a shop that asks for fewer
+    requests gets fewer."""
+
+    critical: Minutes = 5  # an open hot offer
+    high: Minutes = 15  # a good offer, a near deadline, or the days around a release
+    preorder: Minutes = 30  # orders are open
+    standard: Minutes = 60
+    official: Minutes = 30
 
 
 # Hours a record of each kind stays fresh, unless data/agent.json says otherwise.
@@ -96,6 +114,7 @@ class AgentSettings(Model):
     weights: dict[Factor, Percent]
     thresholds: Thresholds
     alerts: AlertSettings = AlertSettings()
+    intervals: Intervals = Intervals()
     freshness: dict[Topic, Annotated[int, Field(ge=1, le=8760)]] = FRESH_FOR
     countries: list[Annotated[str, Field(pattern=r"^[A-Z]{2}$")]]
     languages: list[Annotated[str, Field(pattern=r"^[a-z]{2}$")]]

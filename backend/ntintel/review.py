@@ -4,7 +4,19 @@ import time
 from datetime import UTC, date, datetime, timedelta
 from urllib.parse import quote
 
-from ntintel import alerts, daily, evidence, freshness, history, market, shipnews, trust
+from ntintel import (
+    alerts,
+    cards,
+    daily,
+    evidence,
+    freshness,
+    history,
+    market,
+    outbox,
+    shipnews,
+    trust,
+)
+from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
 from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, GoodPrice, Pass, Told, _hebrew
@@ -20,7 +32,7 @@ T = Text
 TIERS = {
     "super_hot": T(en="Super hot", he="חמה במיוחד"),
     "hot": T(en="Hot", he="חמה"),
-    "hot_forwarding": T(en="Hot through a US warehouse", he="חמה דרך מחסן בארה״ב"),
+    "hot_forwarding": T(en="Good through ShipMyCards", he="משתלמת דרך ShipMyCards"),
 }
 WHY = {
     "below_msrp": T(en="{n}% below the official price", he="{n}% מתחת למחיר הרשמי"),
@@ -142,6 +154,7 @@ class Review:
             if s.shipping.shipmycards
         }
         self.workers: list[run_log.Worker] = []
+        self.repeated = 0  # events that would have told the same thing again
 
     def run(self, report_now: bool) -> run_log.Run:
         told = len(self.pass_.found)
@@ -162,10 +175,12 @@ class Review:
         if followed:
             self._tell(earlier, ranked)
         self._miss_research()
+        self._follow_health()
         self._measure(ranked)
         self._set_pace(ranked)
         started = time.monotonic()
         written = self._report(ranked, report_now) if followed else 0
+        self._fill_outbox(earlier, ranked)
         self.live.feed = [*reversed(self.pass_.found[told:]), *self.live.feed][:FEED_SIZE]
         self._count(earlier, ranked, ranking, written, time.monotonic() - started)
         return self._record(earlier, ranked)
@@ -583,7 +598,8 @@ class Review:
         self.pass_._add(
             f"{fields['kind']}:{item.id}",
             **fields,
-            url=f"{alerts.SITE}#/opportunities?id={quote(item.id, safe='')}",
+            url=_page(item),
+            ref=item.id,
             source="dataset",
             status=item.status,
             product=item.product,
@@ -668,6 +684,90 @@ class Review:
                 priority=2,
             )
 
+    def _follow_health(self) -> None:
+        """Say once when a part of the system fails, and once when it works again."""
+        before = self.files.health
+        record = system.begin(before, self.now)
+        self.live.health = self.files.health = record
+        if gap := system.note_gap(record, before, self.now):
+            hours = f"{(self.now - gap.at).total_seconds() / 3600:.1f}"
+            words = system.WORDS["monitoring"][1]
+            title = Text(en=f"{words.en}, after {hours} hours", he=f"{words.he}, אחרי {hours} שעות")
+            self._add_health("monitoring", title)
+        for incident, over in system.follow(record, self._down(), self.now):
+            self._add_health(incident.part, system.WORDS[incident.part][over])
+
+        sources = [(w, self.state.sources[w.id]) for w in self.pass_.watched]
+        news = [s.last_checked_at for w, s in sources if w.offer or w.kind == "official_site"]
+        record.latency_minutes = system.latency(news, self.now)
+        failing = sum(s.failures > 0 for _, s in sources)
+        waiting = sum(not s.failures and s.last_checked_at is None for _, s in sources)
+        ranked = self.files.opportunities
+        record.counts = system.Counts(
+            stores=len({w.url.host for w, _ in sources if w.kind == "retailer"}),
+            products=len({w.offer.product for w, _ in sources if w.offer}),
+            sources_ok=len(sources) - failing - waiting,
+            sources_failing=failing,
+            sources_waiting=waiting,
+            pending_verification=ranked.counts.get("needs_verification", 0) if ranked else 0,
+        )
+
+    def _down(self) -> dict[system.Part, bool]:
+        """Every part whose state this pass can tell."""
+        down: dict[system.Part, bool] = {}
+        sources = self.state.sources
+        official = [sources[w.id] for w in self.pass_.watched if w.kind == "official_site"]
+        if official:
+            down["official"] = all(s.failures >= system.OFFICIAL_FAILURES for s in official)
+        shops = [sources[w.id] for w in self.pass_.watched if w.offer]
+        tried = [s for s in shops if s.last_attempt_at]
+        if len(tried) >= 5:
+            down["shops"] = sum(s.failures > 0 for s in tried) > system.MOST_SHOPS * len(tried)
+        last = self.files.runs.latest("research")
+        if last and not self.settings.research.paused:
+            wait = timedelta(hours=self.settings.research.every_hours) + run_log.RESEARCH_GRACE
+            down["research"] = self.now - last.started_at > wait
+        telegram = next((c for c in self.live.channels if c.channel == "telegram"), None)
+        if telegram and telegram.configured:  # as the pass before this one left it
+            down["telegram"] = telegram.last_error is not None
+        return down
+
+    def _add_health(self, part: system.Part, title: Text) -> None:
+        self.pass_._add(
+            f"health:{part}",
+            kind="health",
+            title=title,
+            url=f"{alerts.SITE}#/agents?tab=health",
+            source=f"health:{part}",
+            status="verified",
+            priority=1 if part in ("monitoring", "telegram") else 2,
+        )
+
+    def _fill_outbox(self, earlier: Opportunities | None, ranked: Opportunities) -> None:
+        """Before anything is sent, so that a sender that was down finds what it missed."""
+        files, rates = self.files, self.state.rates
+        deck = cards.Deck(self.data, self.ratings, rates, self.now, _hebrew())
+        files.outbox = files.outbox or outbox.Outbox(generated_at=self.now)
+        events = outbox.build(
+            self.pass_.found,
+            self.changes,
+            ranked.items,
+            history.opportunities(earlier) if earlier else None,
+            card=deck.card,
+            shops=deck.known,
+            label=lambda item: history.label(item, self.data),
+            page=_page,
+            now=self.now,
+            counts={k: len(v) for k, v in files.report.sections.items()} if files.report else None,
+        )
+        cooldown = timedelta(hours=self.settings.alerts.cooldown_hours)
+        self.repeated = files.outbox.add(events, cooldown, self.now)
+        recent = [
+            e.model_dump(mode="json", exclude={"card", "supplier", "details", "counts"})
+            for e in reversed(files.outbox.events)
+        ]
+        files.cards = deck.deal(ranked.items, recent)
+
     # ---------- Freshness and pace ----------
 
     def _measure(self, ranked: Opportunities) -> None:
@@ -718,6 +818,11 @@ class Review:
             elif key in points and self.now - points[key] > QUIET:
                 pace.setdefault(watch.id, SLOWER)
         self.state.pace = pace
+        if self.live.health:
+            urgent = [
+                self.state.sources[name].next_run_at for name, wait in pace.items() if wait < 1
+            ]
+            self.live.health.due_at = min(filter(None, urgent), default=None)
 
     def _language(self, watch: Watch) -> str:
         """Of what a shop's page sells. Its list of products is followed for the English edition."""
@@ -868,7 +973,8 @@ class Review:
             records_updated=len({(c.record, c.ref) for c in self.changes if c.field != "added"}),
             duplicates_prevented=sum(
                 max(0, len(o.also_at) - len(old[o.id].also_at)) for o in ranked.items if o.id in old
-            ),
+            )
+            + self.repeated,
             workers=self.workers,
             errors=[
                 run_log.Failure(
@@ -879,6 +985,10 @@ class Review:
                 for w in failed[: run_log.ERRORS]
             ],
         )
+
+
+def _page(item: Opportunity) -> str:
+    return f"{alerts.SITE}#/opportunities?id={quote(item.id, safe='')}"
 
 
 def _openings(data: Dataset, today: date) -> set[str]:

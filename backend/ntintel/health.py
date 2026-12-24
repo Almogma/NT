@@ -1,0 +1,199 @@
+"""Whether the monitoring itself works: health.json, and the same record in live.json.
+
+A program that stopped cannot say so. Every pass writes when it ran and when the next is due, and
+whoever reads the file, the site or the bot's Worker, sees that the next one did not come. The parts
+of a pass that fail while it goes on are told by the pass itself, once when it starts and once when
+it ends. Only what was measured is here.
+"""
+
+from collections.abc import Iterable
+from datetime import datetime, timedelta
+from statistics import median, quantiles
+from typing import Literal
+
+from pydantic import AwareDatetime, BaseModel, ConfigDict
+
+from ntintel.items import Text
+from ntintel.runs import EVERY_MINUTES, Runs
+
+STOPPED_AFTER = timedelta(minutes=75)  # two passes and a slow start
+INCIDENTS = 20
+DAY = timedelta(hours=24)
+KEEP_DELIVERIES = timedelta(days=7)
+OFFICIAL_FAILURES = 3  # in a row, of every page of Bandai's
+MOST_SHOPS = 0.9  # of the shops' pages failing at once
+
+Part = Literal["monitoring", "official", "shops", "research", "telegram"]
+WORDS: dict[Part, tuple[Text, Text]] = {
+    "monitoring": (
+        Text(en="The monitoring stopped", he="המעקב הפסיק לפעול"),
+        Text(en="The monitoring works again", he="המעקב חזר לפעול"),
+    ),
+    "official": (
+        Text(en="Bandai's pages can't be read", he="אי אפשר לקרוא את הדפים של Bandai"),
+        Text(en="Bandai's pages are read again", he="הדפים של Bandai נקראים שוב"),
+    ),
+    "shops": (
+        Text(en="Almost no shop page can be read", he="כמעט אף דף חנות לא נקרא"),
+        Text(en="The shops' pages are read again", he="דפי החנויות נקראים שוב"),
+    ),
+    "research": (
+        Text(en="The web research did not run on time", he="החיפוש ברשת לא רץ בזמן"),
+        Text(en="The web research runs again", he="החיפוש ברשת חזר לרוץ"),
+    ),
+    "telegram": (
+        Text(en="Telegram messages fail", he="ההודעות בטלגרם נכשלות"),
+        Text(en="Telegram messages arrive again", he="ההודעות בטלגרם שוב מגיעות"),
+    ),
+}
+
+
+class Model(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+
+class Delivery(Model):
+    """One attempt to send, or items that were given up."""
+
+    channel: str
+    at: AwareDatetime
+    result: Literal["sent", "failed", "dead"]
+    items: int = 1
+
+
+class Worker(Model):
+    # As of this pass, so always "ok". A reader compares last_ok_at with its own clock.
+    status: Literal["ok", "late", "stopped"] = "ok"
+    last_ok_at: AwareDatetime
+    next_at: AwareDatetime
+    down_since: AwareDatetime | None = None
+
+
+class Queue(Model):
+    waiting: int
+    retrying: int
+    dead: int  # given up in the last seven days
+    oldest_at: AwareDatetime | None
+
+
+class Channel(Model):
+    channel: str
+    sent_24h: int
+    failed_24h: int
+    last_error: str | None
+
+
+class Latency(Model):
+    """How old the last good reading of a watched page is, over all of them."""
+
+    median: int
+    p90: int
+
+
+class Usage(Model):
+    name: str
+    used: int
+    limit: int | None
+    period: Literal["day", "pass"]
+
+
+class Incident(Model):
+    part: Part
+    at: AwareDatetime
+    ended_at: AwareDatetime | None = None
+    what: Text
+
+
+class Counts(Model):
+    stores: int
+    products: int
+    sources_ok: int
+    sources_failing: int
+    sources_waiting: int
+    pending_verification: int
+
+
+class Health(Model):
+    version: Literal[1] = 1
+    worker: Worker
+    stopped_after_minutes: int = int(STOPPED_AFTER.total_seconds() // 60)
+    due_at: AwareDatetime | None = None  # when a page that is urgent now should be read again
+    queue: Queue | None = None
+    delivery: list[Channel] = []
+    latency_minutes: Latency | None = None
+    usage: list[Usage] = []
+    counts: Counts | None = None
+    incidents: list[Incident] = []  # newest first
+
+
+def begin(before: Health | None, now: datetime) -> Health:
+    after = now + timedelta(minutes=EVERY_MINUTES)
+    return Health(
+        worker=Worker(last_ok_at=now, next_at=after),
+        incidents=before.incidents if before else [],
+    )
+
+
+def follow(health: Health, down: dict[Part, bool], now: datetime) -> list[tuple[Incident, bool]]:
+    """Open and close incidents by what this pass saw. Returns each that did, and if it is over."""
+    turned = []
+    running = {i.part: i for i in health.incidents if i.ended_at is None}
+    for part, bad in down.items():
+        if bad and part not in running:
+            incident = Incident(part=part, at=now, what=WORDS[part][0])
+            health.incidents.insert(0, incident)
+            turned.append((incident, False))
+        elif not bad and part in running:
+            running[part].ended_at = now
+            turned.append((running[part], True))
+    del health.incidents[INCIDENTS:]
+    return turned
+
+
+def note_gap(health: Health, before: Health | None, now: datetime) -> Incident | None:
+    """The time in which no pass came, seen by the first one after it."""
+    if before is None or now - before.worker.last_ok_at <= STOPPED_AFTER:
+        return None
+    gap = Incident(
+        part="monitoring", at=before.worker.next_at, ended_at=now, what=WORDS["monitoring"][0]
+    )
+    health.incidents.insert(0, gap)
+    return gap
+
+
+def latency(readings: Iterable[datetime | None], now: datetime) -> Latency | None:
+    ages = [int((now - at).total_seconds() // 60) for at in readings if at]
+    if len(ages) < 2:
+        return None
+    return Latency(median=int(median(ages)), p90=int(quantiles(ages, n=10, method="inclusive")[-1]))
+
+
+def deliveries(sent: list[Delivery], errors: dict[str, str | None], now: datetime) -> list[Channel]:
+    def count(channel: str, result: str) -> int:
+        return sum(
+            d.items if result == "sent" else 1
+            for d in sent
+            if d.channel == channel and d.result == result and now - d.at <= DAY
+        )
+
+    return [
+        Channel(
+            channel=name,
+            sent_24h=count(name, "sent"),
+            failed_24h=count(name, "failed"),
+            last_error=error,
+        )
+        for name, error in errors.items()
+    ]
+
+
+def usage(runs: Runs, now: datetime) -> list[Usage]:
+    """GitHub runs a public repository's jobs without charge or a quota of minutes, so no limit."""
+    day = [r for r in runs.runs if r.agent == "monitor" and now - r.started_at <= DAY]
+    seconds = sum((r.finished_at - r.started_at).total_seconds() for r in day)
+    used = {
+        "passes": len(day),
+        "pages_read": sum(r.sources_checked for r in day),
+        "monitor_minutes": round(seconds / 60),
+    }
+    return [Usage(name=n, used=u, limit=None, period="day") for n, u in used.items()]

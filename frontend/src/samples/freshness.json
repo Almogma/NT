@@ -468,7 +468,8 @@
     "verified": 24,
     "failed": 3,
     "pending": 3,
-    "manual": 5
+    "manual": 5,
+    "unauthorized": 0
    },
    "shipping": {
     "total": 142,
@@ -476,7 +477,8 @@
     "verified": 33,
     "failed": 0,
     "pending": 26,
-    "manual": 8
+    "manual": 8,
+    "unauthorized": 0
    },
    "payments": {
     "total": 142,
@@ -484,7 +486,8 @@
     "verified": 22,
     "failed": 2,
     "pending": 55,
-    "manual": 8
+    "manual": 8,
+    "unauthorized": 0
    },
    "reviews": {
     "total": 142,
@@ -492,7 +495,8 @@
     "verified": 48,
     "failed": 5,
     "pending": 8,
-    "manual": 8
+    "manual": 8,
+    "unauthorized": 0
    },
    "contact": {
     "total": 142,
@@ -500,7 +504,8 @@
     "verified": 28,
     "failed": 0,
     "pending": 36,
-    "manual": 8
+    "manual": 8,
+    "unauthorized": 0
    },
    "product": {
     "total": 17,
@@ -508,7 +513,8 @@
     "verified": 17,
     "failed": 0,
     "pending": 0,
-    "manual": 0
+    "manual": 0,
+    "unauthorized": 0
    },
    "msrp": {
     "total": 23,
@@ -516,7 +522,8 @@
     "verified": 21,
     "failed": 0,
     "pending": 0,
-    "manual": 0
+    "manual": 0,
+    "unauthorized": 0
    },
    "event": {
     "total": 13,
@@ -524,7 +531,8 @@
     "verified": 0,
     "failed": 0,
     "pending": 0,
-    "manual": 0
+    "manual": 0,
+    "unauthorized": 0
    },
    "channel": {
     "total": 148,
@@ -532,7 +540,8 @@
     "verified": 0,
     "failed": 0,
     "pending": 0,
-    "manual": 22
+    "manual": 22,
+    "unauthorized": 0
    }
   }
  },
