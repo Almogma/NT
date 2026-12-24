@@ -26,6 +26,7 @@ from ntintel.dataset import Language
 from ntintel.games import GAME
 from ntintel.items import Item, Kind, Text, premium_text
 from ntintel.msrp import within_premium
+from ntintel.outbox import Event
 
 CHANNELS = ("telegram", "discord", "email", "web_push")
 SITE = f"https://almogma.github.io/NT/{GAME.path}"
@@ -252,6 +253,22 @@ def compose(
     if len(items) > MAX_LISTED:
         lines.append(WORDS[language]["more"].format(n=len(items) - MAX_LISTED))
     return Message(WORDS[language]["many"].format(n=len(items)), "\n".join(lines), SITE, shown)
+
+
+def of_events(events: list[Event], language: str) -> Message:
+    """The same for what the queue marks for the owner."""
+    large = len(events) <= discord.LARGE
+    embeds = tuple(discord.event(e, language, large) for e in events)
+    lines = []
+    for event in events:
+        lines += [f"• {getattr(event.title, language)}", event.url]
+        lines += [f"  {getattr(a.title, language)}" for a in event.also]
+    [first, *others] = events
+    if others or first.also:
+        title = WORDS[language]["many"].format(n=len(events) + sum(len(e.also) for e in events))
+        return Message(title, "\n".join(lines), SITE, embeds)
+    body = getattr(first.details, language) if first.details else ""
+    return Message(getattr(first.title, language), body, first.url, embeds)
 
 
 def _more(item: Item, language: str, quotes: Mapping[str, str]) -> list[str]:

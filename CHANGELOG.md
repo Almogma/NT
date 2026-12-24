@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- More is told without asking, and only from stores scored 70 or more: new listings, openings, returns and cheaper prices of sealed boxes and cases, order deadlines, new stores, new shipping to Israel, and Naruto news. One Piece is told of too, blisters only. News of one store in one pass is one message
+- A round-up in Discord every three hours by day, also when nothing changed: how many pages were read, what is new, what is open and what is sold out and watched
+- What is sold out at stores scored 75 or more is read again in every pass
 - Discord shows each offer as a card under the app's own name, with a large picture, the price in shekels, a colour by how good it is, a meter of the store's score, shipping and links. A pass started by hand can send what is open now. It goes on when the bot sends to Telegram by itself
 - Every sealed box and case at a store scored 70 or more is told when it opens for orders, comes back or gets cheaper, also when it is no bargain. So is what Bandai says about products, dates, prices and orders. Where a box and its case share one page, both are now read
 - The monitoring keeps a queue of events with the full card of each offer, so a Telegram bot can send every one once, also after it was down. A message that fails is tried again

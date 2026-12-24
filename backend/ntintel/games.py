@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).parents[2]
+HOME = "https://almogma.github.io/NT/"
 # Keep in step with SHARED in frontend/game-data.ts.
 SHARED = {
     "suppliers",

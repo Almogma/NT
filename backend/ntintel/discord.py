@@ -3,16 +3,17 @@
 The words, icons and pictures are the Telegram bot's (frontend/telegram), so both look alike."""
 
 from collections.abc import Callable, Iterable, Mapping
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
-from ntintel.games import ROOT
+from ntintel.games import HOME, ROOT
 from ntintel.items import UNITS, Item, money
+from ntintel.outbox import SITE, Event
 
-SITE = "https://almogma.github.io/NT/"
-NAME, ICON = "TCG MA", f"{SITE}icon-512.png"
+NAME, ICON = "TCG MA", f"{HOME}icon-512.png"
 PICTURES = ROOT / "frontend" / "public" / "bot"  # drawn for the bot, and published with the site
 ISRAEL = ZoneInfo("Asia/Jerusalem")
 MOST = 10  # embeds, by Discord's own limit
@@ -20,6 +21,7 @@ LARGE = 3  # with more cards than this in one message the pictures become small
 LONGEST = 5800  # characters of all embeds in one message. Discord allows 6,000
 TEXT = 1000
 WAITING = 6
+ALSO = 8
 GREEN, AMBER, ORANGE, BLUE = 0x2ECC71, 0xF1C40F, 0xE67E22, 0x3498DB
 GOLD, RED, GREY = 0xC9A227, 0xE74C3C, 0x95A5A6
 STYLES = {  # an icon, and a colour for what has no price
@@ -39,6 +41,7 @@ STYLES = {  # an icon, and a colour for what has no price
 WORDS = {
     "en": {
         "ja": "Japanese",
+        "fr": "French",
         "en": "English",
         "none": "No price shown yet",
         "deposit": "deposit only",
@@ -58,6 +61,9 @@ WORDS = {
         "preorder": "Pre-order open",
         "in_stock": "In stock",
         "sold_out": "Sold out",
+        "interest_list": "Waiting list open",
+        "announced": "Announced, not open yet",
+        "also": "More",
         "until": "until {day}",
         "checked": "Checked {when}",
         "unsure": "⚠️ Shipping to Israel is not confirmed",
@@ -72,11 +78,24 @@ WORDS = {
         " there is not confirmed.",
         "now_none": "Right now no reliable store that ships to Israel or the USA has a box or a"
         " case open.",
+        "round": "🕐 Round-up, {at}",
+        "round_read": "{n} pages were read since {since}, and {failed} did not answer.",
+        "round_read_first": "{n} pages were read in this pass, and {failed} did not answer.",
+        "round_quiet": "Nothing new at stores scored 70 and above.",
+        "round_news": "🆕 What is new",
+        "round_missed": "🆕 Not sent before, and still of use",
+        "round_more": "and {n} more",
+        "round_open": "🟢 Open now",
+        "round_blisters": "🏴‍☠️ One Piece, blisters only",
+        "round_blisters_none": "None is open at a reliable store that may ship to you."
+        " {n} are watched.",
+        "round_blisters_waiting": "{n} more are sold out and watched.",
         "waiting": "⏳ Sold out, and watched",
         "waiting_text": "A message comes here when one of them opens again:",
     },
     "he": {
         "ja": "יפנית",
+        "fr": "צרפתית",
         "en": "אנגלית",
         "none": "עוד לא מוצג מחיר",
         "deposit": "מקדמה בלבד",
@@ -96,6 +115,9 @@ WORDS = {
         "preorder": "הזמנה מוקדמת פתוחה",
         "in_stock": "במלאי",
         "sold_out": "אזל",
+        "interest_list": "רשימת המתנה פתוחה",
+        "announced": "הוכרז, עוד לא נפתח",
+        "also": "עוד עדכונים",
         "until": "עד {day}",
         "checked": "נבדק {when}",
         "unsure": "⚠️ המשלוח לישראל לא מאומת",
@@ -108,11 +130,40 @@ WORDS = {
         "now_text": "מה שהיה פתוח להזמנה בבדיקה האחרונה, והשעה רשומה בכל כרטיס. לא חדשות."
         " רק חנויות עם ציון אמינות 70 ומעלה. ❔ פירושו שהמשלוח ליעד הזה לא אומת.",
         "now_none": "כרגע אין בוקס או קייס פתוח בחנות אמינה ששולחת לישראל או לארה״ב.",
+        "round": "🕐 סיכום {at}",
+        "round_read": "נקראו {n} עמודים מאז {since}, ו-{failed} לא נענו.",
+        "round_read_first": "נקראו {n} עמודים בסבב הזה, ו-{failed} לא נענו.",
+        "round_quiet": "אין שום דבר חדש בחנויות עם ציון 70 ומעלה.",
+        "round_news": "🆕 מה חדש",
+        "round_missed": "🆕 עוד לא נשלח, ועדיין רלוונטי",
+        "round_more": "ועוד {n}",
+        "round_open": "🟢 פתוח עכשיו",
+        "round_blisters": "🏴‍☠️ One Piece, רק בליסטרים",
+        "round_blisters_none": "אין כרגע בליסטר פתוח בחנות אמינה שאולי שולחת אליך."
+        " {n} נמצאים במעקב.",
+        "round_blisters_waiting": "עוד {n} אזלו ונמצאים במעקב.",
         "waiting": "⏳ אזלו, ונמצאים במעקב",
         "waiting_text": "תגיע לכאן הודעה כשאחד מהם ייפתח שוב:",
     },
 }
 SHIPS = {"confirmed": "✅", "yes": "✅", "no": "❌"}  # any other answer: nobody knows yet
+CATEGORIES = {
+    "super_hot": ("🔥", GREEN),
+    "hot_deal": ("⚡", GREEN),
+    "shipmycards_deal": ("📮", GREEN),
+    "good_price": ("💎", GREEN),
+    "sealed_case": ("📦", BLUE),
+    "new_preorder": ("📝", BLUE),
+    "restock": ("🔄", BLUE),
+    "price_drop": ("📉", BLUE),
+    "new_product": ("🆕", BLUE),
+    "official": ("🏛", GOLD),
+    "deadline": ("⏰", AMBER),
+    "new_supplier": ("🏪", BLUE),
+    "shipping_update": ("🚚", BLUE),
+    "social": ("📰", GOLD),
+    "health": ("🩺", RED),
+}
 Card = Mapping[str, Any]
 Embed = dict[str, Any]
 
@@ -169,6 +220,41 @@ def embed(
     }
 
 
+def event(news: Event, language: str, large: bool = True) -> Embed:
+    """One thing of the queue, as the bot sends it to Telegram."""
+    icon, colour = CATEGORIES.get(news.category, ("🔔", GREY))
+    title = getattr(news.title, language)
+    words = WORDS[language]
+    if news.card:
+        said, _, rest = title.partition(": ")
+        head = f"{icon} {said}" if rest else icon
+        if news.game == "one-piece":
+            head += " · One Piece"
+        before = next((c.before for c in news.changes if c.field == "price"), None)
+        currency = news.card["price"]["currency"]
+        was = money(int(before), currency) if before and before.isdigit() else before
+        shown = offer(news.card, language, head, was, large)
+    else:
+        shown = {
+            "title": _side(f"{icon} {title}", language)[:250],
+            "url": news.url,
+            "color": colour,
+            "description": getattr(news.details, language)[:TEXT] if news.details else "",
+            "footer": {"text": NAME, "icon_url": ICON},
+        }
+        if news.supplier:
+            fields = _shop(news.supplier, news.supplier, WORDS[language])
+            shown["fields"] = _shown(fields, language)
+    if news.also:
+        more = [
+            f"• [{plain(getattr(a.title, language))}]({_escaped(a.url, whole=True)})"
+            for a in news.also[:ALSO]
+        ]
+        text = "\n".join([f"**{words['also']}**", *more])
+        shown["description"] = f"{shown['description']}\n\n{_sides(text, language)}".strip()
+    return shown | {"timestamp": news.at.isoformat()}
+
+
 def offer(
     card: Card, language: str, head: str, was: str | None = None, large: bool = True
 ) -> Embed:
@@ -190,10 +276,7 @@ def offer(
         "url": card["url"],
         "color": _quality(card["price"]),
         "description": _sides("\n".join([*lines, "", _links(card, words)]), language),
-        "fields": [
-            {"name": name, "value": _sides(value, language), "inline": True}
-            for name, value in _fields(card, shop, words)
-        ],
+        "fields": _shown(_fields(card, shop, words), language),
         "footer": {"text": NAME, "icon_url": ICON},
     }
     if picture := _picture(product):
@@ -219,20 +302,27 @@ def _price(price: Card, words: Mapping[str, str], was: str | None) -> list[str]:
 
 
 def _fields(card: Card, shop: Card, words: Mapping[str, str]) -> list[tuple[str, str]]:
-    bought, score = card["purchase"], shop["credibility"]
-    flag = _flag(shop["country"])
-    ships = [f"{SHIPS.get(card['shipping'][to], '❔')} {words[to]}" for to in ("israel", "usa")]
+    bought = card["purchase"]
     state = words.get(bought["state"], words["unknown"])
     if bought["deadline"]:
         day = f"{datetime.fromisoformat(bought['deadline']):%d.%m}"
         state += f"\n⏰ {words['until'].format(day=day)}"
+    return [*_shop(shop, card["shipping"], words), (words["state"], state)]
+
+
+def _shop(shop: Card, shipping: Card, words: Mapping[str, str]) -> list[tuple[str, str]]:
+    score = shop["credibility"]
     rated = words["unrated"] if score is None else f"{meter(score)}\n**{_ltr(f'{score}/100')}**"
+    ships = [f"{SHIPS.get(shipping[to], '❔')} {words[to]}" for to in ("israel", "usa")]
     return [
-        (words["shop"], f"**{plain(shop['name'])}** {flag}".strip()),
+        (words["shop"], f"**{plain(shop['name'])}** {_flag(shop['country'])}".strip()),
         (words["credibility"], rated),
         (words["ships"], "\n".join(ships)),
-        (words["state"], state),
     ]
+
+
+def _shown(fields: list[tuple[str, str]], language: str) -> list[dict[str, Any]]:
+    return [{"name": n, "value": _sides(v, language), "inline": True} for n, v in fields]
 
 
 def _links(card: Card, words: Mapping[str, str]) -> str:
@@ -269,13 +359,7 @@ def open_now(offers: list[Card], waiting: list[Card], language: str, now: dateti
     shown = [offer(c, language, words["now"], None, len(offers) <= LARGE) for c in offers]
     if not waiting:
         return [head, *shown]
-    lines = [words["waiting_text"]]
-    for card in waiting[:WAITING]:
-        price, unit = card["price"], UNITS.get(card["product"]["unit"] or "")
-        cost = _ltr(f"₪{price['ils']:,}") if price["ils"] is not None else words["none"]
-        name = f"[{plain(card['supplier']['name'])}]({_escaped(card['url'], whole=True)})"
-        kind = getattr(unit, language) if unit else ""
-        lines.append(f"• {kind} · {name} · **{cost}** · 🛡 {card['supplier']['credibility']}")
+    lines = [words["waiting_text"], *(_line(card, language) for card in waiting[:WAITING])]
     return [
         head,
         *shown,
@@ -287,6 +371,79 @@ def open_now(offers: list[Card], waiting: list[Card], language: str, now: dateti
     ]
 
 
+def _line(card: Card, language: str, ships: bool = False) -> str:
+    price, unit = card["price"], UNITS.get(card["product"]["unit"] or "")
+    cost = _ltr(f"₪{price['ils']:,}") if price["ils"] is not None else WORDS[language]["none"]
+    shop = f"[{plain(card['supplier']['name'])}]({_escaped(card['url'], whole=True)})"
+    kind = f"{getattr(unit, language) if unit else ''} {card['product']['code'] or ''}".strip()
+    parts = [f"• {kind}", shop, f"**{cost}**", f"🛡 {card['supplier']['credibility']}"]
+    if ships:
+        to = card["shipping"]["israel"]
+        parts.append(f"🚚 {WORDS[language]['israel']} {SHIPS.get(to, '❔')}")
+        parts.append(WORDS[language]["checked"].format(when=_clock(_read(card))))
+    # Without the marks the names and prices, which are Latin, would run in the wrong order.
+    return ("\u200f · \u200f" if language == "he" else " · ").join(parts)
+
+
+def _read(card: Card) -> str:
+    return card["verification"]["verified_at"]
+
+
+@dataclass(frozen=True)
+class Roundup:
+    """What the channel hears every three hours, so that silence is never a riddle."""
+
+    at: datetime
+    since: datetime
+    read: int
+    failed: int
+    news: list[Event]
+    open: list[Card]
+    waiting: list[Card]
+    blisters: list[Card]  # One Piece, open
+    blisters_waiting: int
+    first: bool = False  # it also tells what came before pushes were widened
+
+
+def roundup(told: Roundup, language: str) -> Embed:
+    words = WORDS[language]
+    since = f"{told.since.astimezone(ISRAEL):%H:%M}"
+    read = words["round_read_first" if told.first else "round_read"]
+    parts = [[read.format(n=told.read, failed=told.failed, since=since)]]
+    if told.news:
+        parts.append([f"**{words['round_missed' if told.first else 'round_news']}**"])
+        for news in told.news[:ALSO]:
+            title = plain(getattr(news.title, language))
+            when = f"{news.at.astimezone(ISRAEL):%H:%M}"
+            parts[-1].append(f"• {when} [{title}]({_escaped(news.url, whole=True)})")
+        if (left := len(told.news) - ALSO) > 0:
+            parts[-1].append(words["round_more"].format(n=left))
+    else:
+        parts[0].append(words["round_quiet"])
+    if told.open:
+        parts.append([f"**{words['round_open']}**"])
+        parts[-1] += [_line(c, language, ships=True) for c in told.open]
+    else:
+        parts.append([words["now_none"]])
+    if told.waiting:
+        parts.append([f"**{words['waiting']}**"])
+        parts[-1] += [_line(c, language) for c in told.waiting[:WAITING]]
+        if (left := len(told.waiting) - WAITING) > 0:
+            parts[-1].append(words["round_more"].format(n=left))
+    parts.append([f"**{words['round_blisters']}**"])
+    parts[-1] += [_line(c, language, ships=True) for c in told.blisters]
+    said = "round_blisters_waiting" if told.blisters else "round_blisters_none"
+    parts[-1].append(words[said].format(n=told.blisters_waiting))
+    return {
+        "title": _side(words["round"].format(at=f"{told.at.astimezone(ISRAEL):%H:%M}"), language),
+        "url": HOME,
+        "color": GREEN if told.news else GREY,
+        "description": _sides("\n\n".join("\n".join(p) for p in parts), language),
+        "footer": {"text": NAME, "icon_url": ICON},
+        "timestamp": told.at.isoformat(),
+    }
+
+
 def meter(score: int) -> str:
     """Ten steps, as the bot draws them."""
     full = (score + 5) // 10
@@ -296,7 +453,7 @@ def meter(score: int) -> str:
 def _picture(product: Card) -> str | None:
     for name in (f"{product['id']}-{product['unit']}", product["id"]):
         if (PICTURES / f"{name}.jpg").is_file():
-            return f"{SITE}bot/{name}.jpg"
+            return f"{HOME}bot/{name}.jpg"
     return None
 
 

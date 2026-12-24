@@ -11,6 +11,7 @@ from typing import Any
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.dataset import Dataset, Supplier
+from ntintel.games import GAME
 from ntintel.hot import Reviews, boosts, premium_of, read_reviews
 from ntintel.items import Text
 from ntintel.opportunities import Opportunity, Rating, shekels
@@ -85,6 +86,7 @@ class Deck:
         shipping = supplier.shipping if supplier else None
         return {
             "id": item.id,
+            "game": GAME.id,
             "tier": item.tier,
             "active": item.stage in ("pending", "active"),
             "url": item.url,
