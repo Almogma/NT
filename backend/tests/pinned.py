@@ -1,0 +1,32 @@
+"""The real dataset with the few facts that tests count on held still.
+
+Research changes the data several times a day and publishes only when every test passes. So a true
+new fact, such as another price or Bandai's first official one, must never fail a test.
+"""
+
+import json
+from pathlib import Path
+
+from ntintel.dataset import Dataset, Money
+
+SAMPLES = Path(__file__).parents[2] / "frontend/src/samples"
+OFFER = ("nosolomerch", "nt-01-en", "booster_box")
+
+
+def pinned(data: Dataset) -> Dataset:
+    """The catalogue of the MSRP tests, where boosters have no official price, and a known offer."""
+    catalogue = json.loads((SAMPLES / "msrp_catalogue.json").read_text("utf-8"))
+    fixed = Dataset.model_validate({n: catalogue.get(n, []) for n in Dataset.model_fields})
+    known = {p.id for p in fixed.products}
+    offer = {"price": Money(amount=140, currency="EUR"), "state": "preorder"}
+    return data.model_copy(
+        update={
+            "products": [*fixed.products, *(p for p in data.products if p.id not in known)],
+            "msrp": [*fixed.msrp, *(r for r in data.msrp if r.product not in known)],
+            "estimates": fixed.estimates,
+            "offers": [
+                o.model_copy(update=offer) if (o.supplier, o.product, o.unit) == OFFER else o
+                for o in data.offers
+            ],
+        }
+    )

@@ -2,6 +2,7 @@ import json
 
 import pytest
 from fastapi.testclient import TestClient
+from pinned import pinned
 from sqlalchemy import text
 
 from ntintel.api import app, get_engine
@@ -37,7 +38,7 @@ class Pages:
 @pytest.fixture
 def site(engine):
     """A loaded database, emptied afterwards, and a way to run every check at once."""
-    data = read_dataset()
+    data = pinned(read_dataset())
     with engine.begin() as db:
         sync_sources(db, data)
 

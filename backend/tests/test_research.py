@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from ntintel import research
 from ntintel.agent import read_settings
 from ntintel.dataset import read_dataset
 from ntintel.research import MOST_ADDED, addresses, compare, count, due, files_refused, settle
@@ -44,6 +45,20 @@ def test_the_daily_list_gives_every_keyword_and_backlog_entry_a_turn(data):
     everything = "\n".join(days)
     assert all(word in everything for word in settings.keywords)
     assert all(f"- {entry.id} (" in everything for entry in data.research_backlog)
+
+
+@pytest.mark.parametrize("answer", ["ok", "barred"])
+def test_the_command_notes_one_look_at_a_record(data, tmp_path, monkeypatch, answer):
+    for file in research.DATA_DIR.glob("*.json"):
+        shutil.copy(file, tmp_path)
+    (tmp_path / "checks.json").write_text("[]")
+    monkeypatch.setattr(research, "DATA_DIR", tmp_path)
+    shop = data.suppliers[0].id
+    monkeypatch.setattr("sys.argv", ["research", "note", "shipping", shop, answer])
+    assert research.main() == 0
+    [check] = json.loads((tmp_path / "checks.json").read_text())
+    assert (check["ref"], check["topic"]) == (shop, "shipping")
+    assert (check["failures"], check["reason"]) == ((0, None) if answer == "ok" else (1, "barred"))
 
 
 def test_addresses_are_recognised_however_they_are_written(data):
