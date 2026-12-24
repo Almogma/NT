@@ -3582,7 +3582,20 @@
             "quote": null
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "country": "AU",
+          "city": "Clayton South",
+          "scope": null,
+          "url": "https://www.gameology.com.au/policies/shipping-policy",
+          "checked_at": "2026-12-24T07:51:00Z",
+          "kind": "retailer_page",
+          "text": "Ships from its own warehouse in Clayton South, Australia.",
+          "text_he": "שולחת מהמחסן שלה בקלייטון סאות׳, אוסטרליה.",
+          "quote": "shipping directly from our warehouse each day at: 12 Eileen Rd, Clayton South VIC 3169, AU"
+        }
+      ]
     },
     "payments": [],
     "terms": [
@@ -3832,7 +3845,20 @@
             "quote": null
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "country": "JP",
+          "city": "Osaka",
+          "scope": null,
+          "url": "https://jctstore.jp/en/ship-to-usa",
+          "checked_at": "2026-12-24T07:51:00Z",
+          "kind": "retailer_page",
+          "text": "Ships every order directly from Osaka.",
+          "text_he": "שולחת כל הזמנה ישירות מאוסקה.",
+          "quote": "Every order ships direct from Osaka with a tracking number."
+        }
+      ]
     },
     "payments": [
       {
@@ -9298,7 +9324,7 @@
         "evidence": [
           {
             "url": "https://www.onytcg.it/en/spedizioni",
-            "checked_at": "2026-12-24T07:21:00Z",
+            "checked_at": "2026-10-21T19:25:00Z",
             "kind": "retailer_page",
             "text": "Ships to the United States for €33.90, plus €4.90 per kg.",
             "text_he": "שולחת לארה״ב ב-33.90 אירו, ועוד 4.90 אירו לכל ק״ג.",
@@ -11593,6 +11619,19 @@
             "quote": null
           }
         ]
+      },
+      "shipmycards": {
+        "status": "unsupported",
+        "evidence": [
+          {
+            "url": "https://bluemistcollectibles.com/policies/shipping-policy",
+            "checked_at": "2026-12-24T07:51:00Z",
+            "kind": "retailer_page",
+            "text": "Does not ship to forwarding companies, and ShipMyCards is one.",
+            "text_he": "לא שולחת לחברות שילוח שמעבירות חבילות הלאה, ו-ShipMyCards היא חברה כזאת.",
+            "quote": "We will not be shipping to third-party address forwarding companies at this time."
+          }
+        ]
       }
     },
     "payments": [],
@@ -13007,6 +13046,19 @@
             "kind": "retailer_page",
             "text": "Ships by UPS within the contiguous United States: free over $199, and $9.95 to $12.95 below that.",
             "text_he": "שולחת ב-UPS בתוך ארה״ב היבשתית: חינם מעל 199 דולר, ובין 9.95 ל-12.95 דולר מתחת לזה.",
+            "quote": null
+          }
+        ]
+      },
+      "arizona": {
+        "status": "policy",
+        "evidence": [
+          {
+            "url": "https://help.dacardworld.com/en/articles/880704",
+            "checked_at": "2026-12-24T07:41:00Z",
+            "kind": "retailer_page",
+            "text": "Ships by UPS within the contiguous United States, which includes Arizona.",
+            "text_he": "שולחת ב-UPS בתוך ארה״ב היבשתית, שכוללת את אריזונה.",
             "quote": null
           }
         ]
