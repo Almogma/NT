@@ -18,6 +18,7 @@ import { sign, stage, stars, toneOf, trustRing } from "./signs";
 import { mainReview, outOfFive, shippingStatus, shippingTone, storeChecked, takesPaypal } from "./stores";
 import { followButton, outside } from "./view";
 import { allocationFor, allocationTag } from "./views/allocation";
+import { proofBox, reachTiles, verdict } from "./views/glance";
 import { titleWarning } from "./views/identify";
 import { purchaseLine } from "./views/purchase";
 
@@ -46,9 +47,8 @@ export function moveBadge(o: Offer): Html | null {
 export const trustLink = (s: Supplier): Html => html`<a class="ring-link" href="#/suppliers?report=${s.id}">${trustRing(credibilityOf(s.id))}<span class="sr">${t("cred.report")}, ${s.name}</span></a>`;
 
 export const storeSigns = (s: Supplier): Html => {
-  const [ship, paypal] = [shippingStatus(s), takesPaypal(s)];
-  return html`<ul class="signs">
-    ${sign("plane", t("card.israel"), shippingTone(ship), t(`ship.${ship}`))}
+  const paypal = takesPaypal(s);
+  return html`<ul class="signs signs-three">
     ${sign("card", t("card.paypal"), toneOf(paypal), `${t("supplier.paypal")}: ${yesNo(paypal)}`)}
     ${sign("layers", t("card.wholesale"), toneOf(s.wholesale), `${t("supplier.wholesale")}: ${yesNo(s.wholesale)}`)}
     ${sign("box", t("card.cases"), toneOf(s.sells_cases), `${t("supplier.cases")}: ${yesNo(s.sells_cases)}`)}
@@ -145,9 +145,9 @@ export function productCard(p: Product): Html {
   </article>`;
 }
 
-export const supplierHead = (s: Supplier, level: "h1" | "h2" = "h2"): Html => {
+export const supplierHead = (s: Supplier, level: "h1" | "h2" = "h2", ring = true): Html => {
   const name = level === "h1" ? html`<h1 tabindex="-1">${s.name}</h1>` : html`<h2><a href="#/suppliers?id=${s.id}">${s.name}</a></h2>`;
-  return html`<div class="supplier-id">${monogram(s.name)}<div>${name}<p class="muted">${flag(s.country)} ${kindName(s.kind)}, ${place(s)}</p></div>${trustLink(s)}</div>`;
+  return html`<div class="supplier-id">${monogram(s.name)}<div>${name}<p class="muted">${flag(s.country)} ${kindName(s.kind)}, ${place(s)}</p></div>${ring && trustLink(s)}</div>`;
 };
 
 /** Reviews from outside the store's own website, or a plain statement that none were read. */
@@ -166,9 +166,12 @@ export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null):
   const pays = s.payments.map((p) => term("pay", p.method));
   return html`<li class="supplier card status-edge-${s.status}">
     <div class="card-body">
-      ${supplierHead(s)}
-      <p class="tags">${!note && supplierStatus(s.status)}<a class="cred-link" href="#/suppliers?report=${s.id}">${credibilityBand(a)}</a>${s.naruto_languages.map((l) => language(l))}</p>
+      ${supplierHead(s, "h2", false)}
+      ${verdict(s)}
+      ${reachTiles(s)}
+      ${proofBox(s)}
       ${note}
+      ${((!note && s.status !== "needs_verification") || s.naruto_languages.length > 0) && html`<p class="tags">${!note && s.status !== "needs_verification" && supplierStatus(s.status)}${s.naruto_languages.map((l) => language(l))}</p>`}
       ${reviewLine(s)}
       ${storeSigns(s)}
       ${first
@@ -177,7 +180,7 @@ export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null):
       <details class="card-details"><summary>${t("card.more")}</summary>
         <dl class="facts">
           <div><dt>${t("cred.coverage")}</dt><dd>${t("cred.coverage.value", { n: a.coverage })}</dd></div>
-          <div><dt>${t("supplier.israel")}</dt><dd>${t(`ship.${shippingStatus(s)}`)}</dd></div>
+          <div><dt>${t("csv.status")}</dt><dd>${supplierStatus(s.status)}</dd></div>
           <div><dt>${t("supplier.payment")}</dt><dd>${pays.length ? list(pays) : t("unknown")}</dd></div>
           <div><dt>${t("supplier.listings")}</dt><dd>${mine.length ? html`<a href="#/suppliers?id=${s.id}">${tn("product.listings", mine.length)}</a>` : t("card.stores.none")}</dd></div>
         </dl>
