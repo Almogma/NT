@@ -33,7 +33,7 @@ const SECRETS: Record<ChannelName, string[]> = {
 };
 const LEAST = ["min_credibility", "min_reviews", "min_rating", "min_quantity"] as const;
 const MOST = { min_credibility: 100, min_reviews: null, min_rating: 5, min_quantity: null } as const;
-const ruleName = (r: Rule): string => r.name || t("alerts.rule.name.default");
+const ruleName = (r: Rule): string => r.name || t(r.id === "official" ? "alerts.rule.name.official" : "alerts.rule.name.default");
 
 function describe(r: Rule): Html {
   const parts = [

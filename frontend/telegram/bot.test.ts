@@ -94,7 +94,8 @@ test("every message in both languages is valid for Telegram", () => {
       expect(m.text.length).toBeLessThan(4096);
       for (const b of m.buttons.flat()) {
         expect(b.text).toBeTruthy();
-        expect(Boolean(b.url) !== Boolean(b.callback_data)).toBe(true);
+        expect([b.url, b.callback_data, b.web_app].filter(Boolean)).toHaveLength(1);
+        if (b.web_app) expect(b.web_app.url).toMatch(/^https:\/\/almogma\.github\.io\/NT\/tg\/\?/);
         if (b.callback_data) expect(new TextEncoder().encode(b.callback_data).length).toBeLessThanOrEqual(64);
         if (b.url) expect(web(b.url)).toBe(b.url);
       }
@@ -143,10 +144,10 @@ test("settings survive the trip through a link", () => {
   for (const bad of ["", "short", "________________", `${encode(all)}!`]) expect(decode(bad)).toBeNull();
 });
 
-test("only good deals are sent until the owner chooses more", () => {
+test("only what is worth buying is sent until the owner chooses more", () => {
   expect(modeOf(DEFAULTS)).toBe("deals");
   expect(decide(news("x", "good_price"), DEFAULTS, none, NOW).send).toBe("now");
-  expect(decide(news("x", "price_drop"), DEFAULTS, none, NOW).send).toBe("no");
+  expect(decide(news("x", "price_rise"), DEFAULTS, none, NOW).send).toBe("no");
   expect(decide(news("x", "price_drop"), settings({ categories: ["sealed_case"] }), none, NOW).send).toBe("no");
   expect(decide(news("x", "price_drop", { tags: ["sealed_case"] }), settings({ categories: ["sealed_case"] }), none, NOW).send).toBe("now");
 });
@@ -386,4 +387,52 @@ test("changes as the monitoring writes them", () => {
   expect(text).toContain("Price: $1,390 USD → <b>$109 USD</b>");
   expect(text).toContain("Shipping to ShipMyCards: not confirmed → <b>confirmed</b>");
   expect(text).toContain("Shipping to the USA: confirmed → <b>no</b>");
+});
+
+test("the two editions of one release are told apart", () => {
+  const title = { en: "NT-01 release", he: "השקת NT-01" };
+  const both = { ...data, releases: ["en", "jp"].map((site, i) => ({ title, date: `2027-06-2${i + 5}`, url: `https://www.naruto-cardgame.com/${site}/products/` })) };
+  const text = open(world({ data: both }), "releases")!.text;
+  expect(text).toContain("השקת NT-01 🇬🇧");
+  expect(text).toContain("השקת NT-01 🇯🇵");
+  expect(open(world(), "releases")!.text).not.toMatch(/🇬🇧|🇯🇵/);
+});
+
+test("reliable shops lead a list, and the others are counted apart with a warning", () => {
+  const seller = (id: string, credibility: number | null, tier: string): Card => { const c = offer(id, { tier }); return { ...c, product: { ...c.product, unit: "booster_case" }, supplier: { ...c.supplier!, id, name: id, credibility } }; };
+  const w = world({ data: { ...data, cards: [seller("Market", null, "needs_verification"), seller("Low", 52, "standard"), seller("Good", 89, "interesting"), seller("Doubt", 80, "needs_verification")] } });
+  const first = open(w, "cases")!;
+  expect(first.text).toContain("Good");
+  expect(first.text).toContain("1 מתוך 1");
+  expect(first.text).toContain("▰▰▰▰▰▰▰▰▰▱");
+  expect(first.text).not.toContain("⚠️");
+  expect(first.photo).toContain("booster_case");
+  const rest = [1, 2, 3].map((at) => open(w, "cases", at)!.text);
+  expect(rest.every((x) => x.includes("⚠️") && x.includes("מתוך 3"))).toBe(true);
+  expect(rest.find((x) => x.includes("Market"))).toContain("אין ציון אמינות");
+  expect(rest.find((x) => x.includes("Low"))).toContain("נמוך");
+  expect(open(w, "cases", 99)!.text).toContain("3 מתוך 3");
+});
+
+test("what the monitoring marks for a push comes by itself, and the rest of its kind does not", () => {
+  const at = (category: string, tags: string[], s = DEFAULTS, card: Card | null = offer("offer:x")) => decide(news("x", category, { tags, card }), s, none, NOW).send;
+  for (const c of ["new_preorder", "restock", "price_drop", "sealed_case"]) {
+    expect(at(c, ["push"]), c).toBe("now");
+    expect(at(c, ["trusted"]), c).toBe("no");
+    expect(at(c, ["push"], settings({ categories: ["super_hot"] })), c).toBe("no");
+  }
+  expect(at("new_preorder", ["push"], DEFAULTS, null)).toBe("now");
+  expect(at("new_product", ["push"], DEFAULTS, null)).toBe("now");
+  expect(at("new_product", [])).toBe("no");
+  expect(renderEvent(news("x", "sealed_case", { tags: ["push"] }), settings()).text).toContain("בחנות אמינה");
+  expect(renderEvent(news("x", "sealed_case", { tags: ["test"] }), settings()).text).toContain("הודעת בדיקה");
+});
+
+test("a run with nothing to send leaves the large file closed", async () => {
+  await tick(env, env.ADDRESS, NOW, call);
+  const read = () => vi.mocked(fetch).mock.calls.map(([url]) => String(url)).filter((u) => u.includes("cards")).length;
+  expect(read()).toBe(0);
+  files.outbox = { version: 1, events: [news("new", "good_price", { at: "2026-12-24T15:01:00Z" })] };
+  await tick(env, env.ADDRESS, NOW + 120_000, call);
+  expect(read()).toBe(1);
 });

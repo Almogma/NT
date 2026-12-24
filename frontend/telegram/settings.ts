@@ -1,5 +1,5 @@
 /** What the owner asked of the bot. The site packs it into a link, and the bot keeps the only true copy. */
-import { ABOUT_OFFERS, CATEGORY_IDS, MODES, isCategory, type Category, type Mode } from "./categories";
+import { ABOUT_OFFERS, CATEGORY_IDS, MODES, about, isCategory, type Category, type Mode } from "./categories";
 import { ships } from "./shipping";
 import type { Event } from "./types";
 
@@ -29,7 +29,7 @@ export interface Settings {
   digest: number | null;
 }
 
-/** On 24 December 2026 the owner asked for good prices at reliable shops, and nothing else until told otherwise. */
+/** On 24 December 2026 the owner asked for good prices at reliable shops, then to be told without asking of boxes and cases at reliable shops, and of official news. */
 export const DEFAULTS: Settings = {
   language: "he", currency: "ILS", detail: "normal", images: true, categories: [...MODES.deals], frequency: "instant",
   quiet: null, urgent: false, minScore: null, maxPremium: null, destinations: "any", digest: null,
@@ -125,7 +125,7 @@ export function decide(event: Event, settings: Settings, marks: Marks, now: numb
   const wanted = card && (marks.followed.has(card.product.id) || marks.saved.has(card.id));
   if (!wanted) {
     // A price drop of a sealed case is news for whoever asked for sealed cases only.
-    if (![event.category, ...(event.tags ?? [])].some((c) => isCategory(c) && settings.categories.includes(c))) return no("category");
+    if (!about(event).some((c) => isCategory(c) && settings.categories.includes(c))) return no("category");
     if (card && ABOUT_OFFERS.has(event.category)) {
       // What is not known does not pass.
       if (settings.minScore !== null && (card.verification.score ?? -1) < settings.minScore) return no("score");

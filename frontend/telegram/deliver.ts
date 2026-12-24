@@ -114,13 +114,14 @@ function failed(row: Row, error: unknown, now: number, counts = true): Parameter
 }
 
 /** Once a day, at the owner's hour or in the hours after it if the bot was down. */
-export async function daily(to: Sender, world: World, last: string | undefined): Promise<void> {
-  const { digest } = world.settings;
-  const today = dayIn(world.now);
-  const hour = hourIn(world.now);
-  if (digest === null || last === today || hour < digest || hour > digest + 5) return;
+export function briefingDue({ digest }: Settings, last: string | undefined, now: number): boolean {
+  if (digest === null || last === dayIn(now)) return false;
+  const hour = hourIn(now);
+  return hour >= digest && hour <= digest + 5;
+}
+export async function daily(to: Sender, world: World): Promise<void> {
   await send(to, briefing(world));
-  await to.store.put("digest_day", today);
+  await to.store.put("digest_day", dayIn(world.now));
 }
 
 /** Says once that the monitoring stopped, and once that it is back. */
