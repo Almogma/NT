@@ -191,7 +191,18 @@ def test_history_must_be_in_order(data):
 
 
 def test_who_is_due(data):
+    # Real readings are days apart, so every page counts as read at one moment here.
     checked = max(c.checked_at for c in data.credibility)
+    records = [
+        c.model_copy(
+            update={
+                "checked_at": checked,
+                "reviews": [r.model_copy(update={"checked_at": checked}) for r in c.reviews],
+            }
+        )
+        for c in data.credibility
+    ]
+    data = data.model_copy(update={"credibility": records})
     fresh = due(data, checked + timedelta(hours=1))
     assert {d.reason for d in fresh} == {"background never checked"}
     week = due(data, checked + timedelta(days=8))

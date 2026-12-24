@@ -4375,20 +4375,14 @@
  },
  {
   "supplier": "toywiz",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T19:50:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/toywiz.com",
-    "rating": 3.3,
     "scale": 5,
-    "count": 1471,
-    "recent_count": 47,
-    "one_star_percent": 23,
     "invited": true,
     "replies_percent": 0,
-    "as_of": "2026-12-23T20:32:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "preorder",
@@ -4402,7 +4396,7 @@
       "topic": "delivery",
       "direction": "negative",
       "reports": "several",
-      "latest": "2025-10",
+      "latest": "2026-11",
       "text": "Items never received, or received almost a year after release.",
       "text_he": "פריטים שלא התקבלו, או שהתקבלו כמעט שנה אחרי היציאה."
      },
@@ -4422,7 +4416,28 @@
       "text": "Others report quick delivery and careful packing.",
       "text_he": "אחרים מדווחים על משלוח מהיר ואריזה קפדנית."
      }
-    ]
+    ],
+    "as_of": "2026-12-24T19:51:54Z",
+    "checked_at": "2026-12-24T19:51:54Z",
+    "rating": 3.3,
+    "count": 1471,
+    "recent_count": 47,
+    "one_star_percent": 23
+   },
+   {
+    "platform": "other",
+    "url": "https://cardshophub.com/states/ny/nanuet/toywiz/",
+    "rating": 3.9,
+    "scale": 5,
+    "count": 687,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-24T19:50:00Z",
+    "as_of": "2026-12-24T19:50:00Z",
+    "caution": {
+     "en": "Rating shown by a shop directory, which does not name its source. It is about the physical store.",
+     "he": "דירוג שמציג מדריך חנויות, בלי לציין את מקורו. הוא על החנות הפיזית."
+    }
    }
   ],
   "findings": [
@@ -4435,12 +4450,40 @@
     "topic": "domain",
     "direction": "supports",
     "since": "1999-02-20"
+   },
+   {
+    "url": "https://www.bbb.org/us/ny/suffern/profile/online-retailer/toywizcom-0121-71217",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau, a US consumer body, gives it its top grade, A+, and dates the business to February 1999. It is not an accredited member.",
+    "text_he": "ארגון הצרכנים האמריקאי BBB נותן לה את הציון הגבוה ביותר, A+, ומתארך את העסק לפברואר 1999. היא אינה חברה מוסמכת בו.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1999-02-23"
+   },
+   {
+    "url": "https://www.bbb.org/us/ny/suffern/profile/online-retailer/toywizcom-0121-71217",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists its store at 347 W Route 59, Nanuet, and a second site in Suffern, New York.",
+    "text_he": "BBB רושם את החנות שלה ב-347 W Route 59, Nanuet, ואתר נוסף ב-Suffern, ניו יורק.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/us/ny/suffern/profile/online-retailer/toywizcom-0121-71217/complaints",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "Two complaints to the Better Business Bureau in three years. Both ended in a refund.",
+    "text_he": "שתי תלונות ל-BBB בשלוש שנים. שתיהן הסתיימו בהחזר כספי.",
+    "topic": "fulfilment",
+    "direction": "supports"
    }
   ],
   "risks": [
    {
     "url": "https://www.trustpilot.com/review/toywiz.com",
-    "checked_at": "2026-12-23T20:32:00Z",
+    "checked_at": "2026-12-24T19:50:00Z",
     "kind": "third_party_report",
     "text": "Several 2025 and 2026 reviews say pre-orders were cancelled after months or never shipped, and the store answers none of them.",
     "text_he": "כמה ביקורות מ-2025 ומ-2026 אומרות שהזמנות מוקדמות בוטלו אחרי חודשים או לא נשלחו, והחנות לא עונה לאף אחת.",
@@ -9719,5 +9762,250 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "awesome-card-shop",
+  "checked_at": "2026-12-24T19:50:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thecardshopfinder.com/nv/las-vegas/the-awesome-card-shop/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 192,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-24T19:50:00Z",
+    "as_of": "2026-12-24T19:50:00Z",
+    "caution": {
+     "en": "Google rating as quoted by a shop directory. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שמדריך חנויות מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/theawesomecardshop.com",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address theawesomecardshop.com was registered on 2021-01-16.",
+    "text_he": "הכתובת theawesomecardshop.com נרשמה בתאריך 2021-01-16.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-01-16"
+   },
+   {
+    "url": "https://www.bbb.org/us/nv/las-vegas/profile/collectibles/the-awesome-card-shop-1086-90093800",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau, a US consumer body, lists it as The Awesome Card Shop LLC, started on 26 January 2021.",
+    "text_he": "ארגון הצרכנים האמריקאי BBB רושם אותה כ-The Awesome Card Shop LLC, שהחלה לפעול ב-26 בינואר 2021.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-01-26"
+   },
+   {
+    "url": "https://www.bbb.org/us/nv/las-vegas/profile/collectibles/the-awesome-card-shop-1086-90093800",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau gives it a B-, because one complaint in the last three years was not answered.",
+    "text_he": "BBB נותן לה ציון B-, כי תלונה אחת בשלוש השנים האחרונות נשארה בלי מענה.",
+    "topic": "fulfilment",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://upperdeck.com/the-best-shops-to-visit-in-sin-city-for-vegas-golden-knights-nhl-trading-cards-and-collectibles/",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The card maker Upper Deck recommended the shop in 2021 and gave its address, 8125 W Sahara Ave, Suite 160, Las Vegas.",
+    "text_he": "יצרנית הקלפים Upper Deck המליצה על החנות ב-2021 ומסרה את כתובתה, 8125 W Sahara Ave, Suite 160, לאס וגאס.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T19:50:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "pullnbangrz",
+  "checked_at": "2026-12-24T19:50:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/pullnbangrz.com",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address pullnbangrz.com was registered on 2022-08-29.",
+    "text_he": "הכתובת pullnbangrz.com נרשמה בתאריך 2022-08-29.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-08-29"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.pullnbangrz.com/policies/contact-information",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "retailer_page",
+    "text": "The site gives no company name and no address.",
+    "text_he": "באתר אין שם חברה ואין כתובת.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T19:50:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "god-pack-games",
+  "checked_at": "2026-12-24T19:50:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/godpackgames.ca",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address godpackgames.ca was registered on 2026-03-26.",
+    "text_he": "הכתובת godpackgames.ca נרשמה בתאריך 2026-03-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-03-26"
+   },
+   {
+    "url": "https://chasestation.ca/policies/refund-policy",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "retailer_page",
+    "text": "Its policies read almost the same as those of Chase Station. The domain register names a different holder for each, so a link between the two shops was not shown.",
+    "text_he": "המדיניות שלה כתובה כמעט באותן מילים כמו של Chase Station. במרשם הכתובות רשום בעלים אחר לכל אחת, ולכן לא הוכח קשר בין החנויות.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/godpackgames.ca",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address is less than a year old, and no independent reviews were found.",
+    "text_he": "הכתובת קיימת פחות משנה, ולא נמצאו ביקורות עצמאיות.",
+    "rule": "new_domain",
+    "severity": 2
+   },
+   {
+    "url": "https://godpackgames.ca/policies/terms-of-service",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "retailer_page",
+    "text": "The site gives no company name and no address.",
+    "text_he": "באתר אין שם חברה ואין כתובת.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T19:50:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "chase-station",
+  "checked_at": "2026-12-24T19:50:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/chasestation.ca",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address chasestation.ca was registered on 2026-07-03.",
+    "text_he": "הכתובת chasestation.ca נרשמה בתאריך 2026-07-03.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-07-03"
+   },
+   {
+    "url": "https://godpackgames.ca/policies/refund-policy",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "retailer_page",
+    "text": "Its policies read almost the same as those of God Pack Games. The domain register names a different holder for each, so a link between the two shops was not shown.",
+    "text_he": "המדיניות שלה כתובה כמעט באותן מילים כמו של God Pack Games. במרשם הכתובות רשום בעלים אחר לכל אחת, ולכן לא הוכח קשר בין החנויות.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/chasestation.ca",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address is less than a year old, and no independent reviews were found.",
+    "text_he": "הכתובת קיימת פחות משנה, ולא נמצאו ביקורות עצמאיות.",
+    "rule": "new_domain",
+    "severity": 2
+   },
+   {
+    "url": "https://chasestation.ca/policies/terms-of-service",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "retailer_page",
+    "text": "The site gives no company name and no address. Only the domain register names a company, Chase Station Inc.",
+    "text_he": "באתר אין שם חברה ואין כתובת. רק מרשם הכתובות נוקב בשם חברה, Chase Station Inc.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T19:50:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "kebabjabs-card-cave",
+  "checked_at": "2026-12-24T19:50:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kebabjabscardcave.com",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "third_party_report",
+    "text": "The address kebabjabscardcave.com was registered on 2025-03-14.",
+    "text_he": "הכתובת kebabjabscardcave.com נרשמה בתאריך 2025-03-14.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-03-14"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+    "checked_at": "2026-12-24T19:50:00Z",
+    "kind": "retailer_page",
+    "text": "The page gives no company name, no Australian business number, no address and no terms of sale.",
+    "text_he": "בעמוד אין שם חברה, אין מספר עסק אוסטרלי, אין כתובת ואין תנאי מכירה.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T19:50:00Z"
+   }
+  ]
  }
 ]
