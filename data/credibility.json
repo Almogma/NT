@@ -1,7 +1,7 @@
 [
  {
   "supplier": "401-games",
-  "checked_at": "2026-12-24T12:55:00Z",
+  "checked_at": "2026-12-24T13:20:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -67,6 +67,20 @@
      "en": "A small sample for a large store, and nobody was invited to review. Unhappy buyers write more often.",
      "he": "מדגם קטן לחנות גדולה, ואיש לא הוזמן לכתוב. קונים לא מרוצים כותבים יותר."
     }
+   },
+   {
+    "platform": "google",
+    "url": "https://sportscardsnearme.ca/ontario/toronto/",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 3998,
+    "themes": [],
+    "as_of": "2026-12-07T06:00:00Z",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "caution": {
+     "en": "Google reviews as quoted by a shop directory, without their text or dates. Most are about the shop itself.",
+     "he": "ביקורות גוגל כפי שצוטטו במדריך חנויות, בלי הטקסט ובלי תאריכים. רובן על החנות הפיזית."
+    }
    }
   ],
   "findings": [
@@ -79,6 +93,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2004-06-17"
+   },
+   {
+    "url": "https://sportscardsnearme.ca/ontario/toronto/",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "A Canadian card shop directory lists the shop at 431 Yonge St, Toronto.",
+    "text_he": "מדריך קנדי לחנויות קלפים מציג את החנות ב-431 Yonge St, טורונטו.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [
@@ -424,9 +447,44 @@
  },
  {
   "supplier": "banana-games",
-  "checked_at": "2026-12-23T20:32:00Z",
-  "reviews": [],
-  "findings": [],
+  "checked_at": "2026-12-24T13:20:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://sportscardsnearme.ca/ontario/toronto/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 1069,
+    "themes": [],
+    "as_of": "2026-12-07T06:00:00Z",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "caution": {
+     "en": "Google reviews as quoted by a shop directory, without their text or dates. Most are about the shop itself.",
+     "he": "ביקורות גוגל כפי שצוטטו במדריך חנויות, בלי הטקסט ובלי תאריכים. רובן על החנות הפיזית."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://sportscardsnearme.ca/ontario/toronto/",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "A Canadian card shop directory lists the shop at 530 Yonge St, Toronto.",
+    "text_he": "מדריך קנדי לחנויות קלפים מציג את החנות ב-530 Yonge St, טורונטו.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/bananagames.ca",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "The address bananagames.ca was registered on 2022-08-22.",
+    "text_he": "הכתובת bananagames.ca נרשמה בתאריך 2022-08-22.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-08-22"
+   }
+  ],
   "risks": [],
   "searched": [
    {
@@ -1565,7 +1623,7 @@
  },
  {
   "supplier": "ganesha-cards",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T13:20:00Z",
   "reviews": [],
   "findings": [
    {
@@ -1586,6 +1644,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2026-07-18"
+   },
+   {
+    "url": "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=9140001125484",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "official_statement",
+    "text": "Japan's official business database lists the company number the shop gives, for Ganesha Co., Ltd. in Amagasaki, Hyogo.",
+    "text_he": "מאגר העסקים הרשמי של יפן מציג את מספר החברה שהחנות מציינת, על שם Ganesha Co., Ltd. באמאגסאקי, היוגו.",
+    "topic": "registration",
+    "direction": "supports"
    }
   ],
   "risks": [
@@ -1970,7 +2037,7 @@
  },
  {
   "supplier": "jumanji",
-  "checked_at": "2026-12-24T12:55:00Z",
+  "checked_at": "2026-12-24T13:20:00Z",
   "reviews": [],
   "findings": [
    {
@@ -1984,12 +2051,21 @@
    },
    {
     "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/02966860427",
-    "checked_at": "2026-12-24T12:55:00Z",
+    "checked_at": "2026-12-24T13:20:00Z",
     "kind": "official_statement",
-    "text": "The EU VAT register shows the shop's number as active, but for Moschini Farmaceutici S.R.L. in Ancona, the shop's town. The shop's site does not mention that name, so this does not confirm who runs it.",
-    "text_he": "מרשם המע\"מ של האיחוד האירופי מראה שהמספר של החנות פעיל, אבל על שם Moschini Farmaceutici S.R.L. באנקונה, העיר של החנות. האתר לא מזכיר את השם הזה, ולכן זה לא מאמת מי מפעיל אותה.",
+    "text": "The EU VAT register confirms the shop's number as active, for Moschini Farmaceutici S.R.L. in Ancona. The shop's about page names the same company as its operator.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר של החנות פעיל, על שם Moschini Farmaceutici S.R.L. באנקונה. עמוד האודות של החנות מציין את אותה חברה כמפעילה.",
     "topic": "registration",
-    "direction": "neutral"
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.jumanjigames.it/page/chi-siamo",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "supplier_document",
+    "text": "The shop says Jumanji Games is a trade name of Moschini Farmaceutici S.R.L., Ancona.",
+    "text_he": "החנות מציינת ש-Jumanji Games הוא שם מסחרי של Moschini Farmaceutici S.R.L., אנקונה.",
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -2404,8 +2480,23 @@
  },
  {
   "supplier": "new-realm-games",
-  "checked_at": "2026-12-23T20:32:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T13:20:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://sportscardsnearme.ca/store/new-realm-games-vaughan/",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 212,
+    "themes": [],
+    "checked_at": "2026-12-24T13:20:00Z",
+    "as_of": "2026-12-24T13:20:00Z",
+    "caution": {
+     "en": "Google reviews as quoted by a shop directory, without their text or dates. Most are about the shop itself.",
+     "he": "ביקורות גוגל כפי שצוטטו במדריך חנויות, בלי הטקסט ובלי תאריכים. רובן על החנות הפיזית."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/com/v1/domain/newrealmgames.com",
@@ -2416,6 +2507,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2020-04-19"
+   },
+   {
+    "url": "https://sportscardsnearme.ca/store/new-realm-games-vaughan/",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "A Canadian card shop directory lists the shop at 30 Famous Ave, Woodbridge.",
+    "text_he": "מדריך קנדי לחנויות קלפים מציג את החנות ב-30 Famous Ave, Woodbridge.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -3155,7 +3255,7 @@
  },
  {
   "supplier": "sakuraplay-sg",
-  "checked_at": "2026-12-24T12:55:00Z",
+  "checked_at": "2026-12-24T13:20:00Z",
   "reviews": [],
   "findings": [
    {
@@ -3167,6 +3267,25 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2025-07-31"
+   },
+   {
+    "url": "https://www.companies.sg/business/53465791E/SAKURA-PLAY",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "A site that copies the Singapore register lists Sakura Play, 53465791E, as live and selling card games, with the postcode the shop gives.",
+    "text_he": "אתר שמעתיק את מרשם העסקים של סינגפור מציג את Sakura Play, 53465791E, כפעילה ומוכרת משחקי קלפים, עם המיקוד שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.companies.sg/business/53465791E/SAKURA-PLAY",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "The business was registered on 2023-04-11.",
+    "text_he": "העסק נרשם בתאריך 2023-04-11.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-04-11"
    }
   ],
   "risks": [],
@@ -3647,7 +3766,7 @@
  },
  {
   "supplier": "tcg-pro-japan",
-  "checked_at": "2026-12-24T12:55:00Z",
+  "checked_at": "2026-12-24T13:24:00Z",
   "reviews": [],
   "findings": [
    {
@@ -3657,7 +3776,7 @@
     "text": "The store names Treka Pro Co., Ltd. in Shimbashi, Tokyo.",
     "text_he": "החנות מציינת את Treka Pro Co., Ltd. בשימבאשי, טוקיו.",
     "topic": "legal_notice",
-    "direction": "supports"
+    "direction": "neutral"
    },
    {
     "url": "https://rdap.verisign.com/com/v1/domain/tcgprojp.com",
@@ -3668,6 +3787,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2026-11-27"
+   },
+   {
+    "url": "https://prtimes.jp/main/html/rd/p/000000010.000183006.html",
+    "checked_at": "2026-12-24T13:24:00Z",
+    "kind": "official_statement",
+    "topic": "registration",
+    "direction": "against",
+    "text": "In August 2026 トレカプロ株式会社 said that sites using its name, other than those it listed, are not its own. It listed only addresses on tcgpro.co.jp. tcgprojp.com did not exist yet.",
+    "text_he": "באוגוסט 2026 הודיעה トレカプロ株式会社 שאתרים שמשתמשים בשם שלה, חוץ מאלה שפירטה, אינם שלה. היא פירטה רק כתובות ב-tcgpro.co.jp. האתר tcgprojp.com עוד לא היה קיים."
    }
   ],
   "risks": [
@@ -4342,7 +4470,7 @@
  },
  {
   "supplier": "zenpan-japan",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-24T13:20:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -4397,6 +4525,25 @@
     "text_he": "החנות מציינת את המפעילה, Zenpan Co., Ltd. בקובה.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=4140001118889",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "official_statement",
+    "text": "Japan's official business database lists Zenpan Co., Ltd., 4140001118889, in Kobe.",
+    "text_he": "מאגר העסקים הרשמי של יפן מציג את Zenpan Co., Ltd., 4140001118889, בקובה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://houjin.jp/c/4140001118889",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "The company was registered on 2020-09-30.",
+    "text_he": "החברה נרשמה בתאריך 2020-09-30.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2020-09-30"
    }
   ],
   "risks": [],
@@ -4845,7 +4992,7 @@
  },
  {
   "supplier": "trinity-hobby",
-  "checked_at": "2026-12-24T12:55:00Z",
+  "checked_at": "2026-12-24T13:20:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -4872,6 +5019,20 @@
      "en": "A single review. It cannot show a pattern.",
      "he": "ביקורת אחת בלבד. היא לא יכולה להראות דפוס."
     }
+   },
+   {
+    "platform": "google",
+    "url": "https://sportscardsnearme.ca/store/trinity-hobby-ottawa/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 363,
+    "themes": [],
+    "checked_at": "2026-12-24T13:20:00Z",
+    "as_of": "2026-12-24T13:20:00Z",
+    "caution": {
+     "en": "Google reviews as quoted by a shop directory, without their text or dates. Most are about the shop itself.",
+     "he": "ביקורות גוגל כפי שצוטטו במדריך חנויות, בלי הטקסט ובלי תאריכים. רובן על החנות הפיזית."
+    }
    }
   ],
   "findings": [
@@ -4884,6 +5045,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2020-07-15"
+   },
+   {
+    "url": "https://sportscardsnearme.ca/store/trinity-hobby-ottawa/",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "A Canadian card shop directory lists the shop at 1320 Carling Ave, Ottawa.",
+    "text_he": "מדריך קנדי לחנויות קלפים מציג את החנות ב-1320 Carling Ave, אוטווה.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -5347,8 +5517,23 @@
  },
  {
   "supplier": "brints",
-  "checked_at": "2026-12-24T12:55:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T13:20:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://carousell.sg/u/brints.co/reviews",
+    "rating": 4.96,
+    "scale": 5,
+    "count": 385,
+    "themes": [],
+    "checked_at": "2026-12-24T13:20:00Z",
+    "as_of": "2026-12-24T13:20:00Z",
+    "caution": {
+     "en": "Reviews of its account on the Carousell marketplace, open for more than 5 years. They are not about orders on its own site.",
+     "he": "ביקורות על החשבון שלה בזירת המסחר Carousell, שפתוח יותר מ-5 שנים. הן לא על הזמנות באתר שלה."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
@@ -5368,6 +5553,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2023-07-26"
+   },
+   {
+    "url": "https://www.companies.sg/business/202646182Z/BRINTS-PTE-LTD",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "A site that copies the Singapore register lists BRINTS Pte. Ltd., 202646182Z, as live, at the address the shop gives. It was registered on 2026-10-06.",
+    "text_he": "אתר שמעתיק את מרשם החברות של סינגפור מציג את BRINTS Pte. Ltd., 202646182Z, כפעילה, בכתובת שהחנות מציינת. היא נרשמה בתאריך 2026-10-06.",
+    "topic": "registration",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -5823,7 +6017,7 @@
  },
  {
   "supplier": "athens-collectibles",
-  "checked_at": "2026-12-24T12:55:00Z",
+  "checked_at": "2026-12-24T13:20:00Z",
   "reviews": [],
   "findings": [
    {
@@ -5843,6 +6037,16 @@
     "text_he": "בנדאי מציגה אותה כמארגנת של טורניר One Piece אזורי רשמי באתונה, ספטמבר 2026.",
     "topic": "bandai_history",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.top100ofgreece.eu/company/1451939/athens-collectibles",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "A Greek business ranking listed the shop among toy stores in 2023 and 2024. It shows a Google rating of 4.9.",
+    "text_he": "דירוג עסקים יווני הציג את החנות בין חנויות הצעצועים ב-2023 וב-2024. מופיע בו דירוג גוגל של 4.9.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-12-31"
    }
   ],
   "risks": [],
@@ -6850,8 +7054,23 @@
  },
  {
   "supplier": "hope-club",
-  "checked_at": "2026-12-24T12:55:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-24T13:20:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://sportscardsnearme.ca/ontario/toronto/",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 577,
+    "themes": [],
+    "as_of": "2026-12-07T06:00:00Z",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "caution": {
+     "en": "Google reviews as quoted by a shop directory, without their text or dates. Most are about the shop itself.",
+     "he": "ביקורות גוגל כפי שצוטטו במדריך חנויות, בלי הטקסט ובלי תאריכים. רובן על החנות הפיזית."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.ca.fury.ca/rdap/domain/hopeclubshop.ca",
@@ -6862,6 +7081,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2023-05-29"
+   },
+   {
+    "url": "https://sportscardsnearme.ca/ontario/toronto/",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "A Canadian card shop directory lists the shop at 1530 Albion Rd, Etobicoke.",
+    "text_he": "מדריך קנדי לחנויות קלפים מציג את החנות ב-1530 Albion Rd, Etobicoke.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -7676,7 +7904,7 @@
  },
  {
   "supplier": "kaboom-il",
-  "checked_at": "2026-12-24T11:41:00Z",
+  "checked_at": "2026-12-24T13:20:00Z",
   "reviews": [],
   "findings": [
    {
@@ -7687,6 +7915,16 @@
     "text_he": "אתר שמעתיק את רשם החברות מציג את י.מ אספנות בע\"מ, 517140497, פתח תקווה, כפעילה ורשומה מאז 2025-03-24. השם והמספר תואמים לתקנון של החנות.",
     "topic": "registration",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.israel.com/companies/517140497",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "The company was founded on 2025-03-24.",
+    "text_he": "החברה נוסדה בתאריך 2025-03-24.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-03-24"
    }
   ],
   "risks": [],
@@ -7700,7 +7938,7 @@
  },
  {
   "supplier": "popiece-il",
-  "checked_at": "2026-12-24T11:41:00Z",
+  "checked_at": "2026-12-24T13:20:00Z",
   "reviews": [],
   "findings": [
    {
@@ -7720,6 +7958,16 @@
     "text_he": "מדריך ישראלי לאספני קלפים מציג 13 מכונות מכירה של החנות בקניונים, בין היתר בעזריאלי תל אביב.",
     "topic": "premises",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.kycisrael.com/companies/516877479/popiece-toys-ltd/",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "third_party_report",
+    "text": "The company was founded on 2023-10-08.",
+    "text_he": "החברה נוסדה בתאריך 2023-10-08.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-10-08"
    }
   ],
   "risks": [],
@@ -7839,7 +8087,7 @@
  },
  {
   "supplier": "game-nerdz",
-  "checked_at": "2026-12-24T12:40:00Z",
+  "checked_at": "2026-12-24T13:20:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -7872,7 +8120,315 @@
     "caution": null
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://www.gamenerdz.com/contact-us",
+    "checked_at": "2026-12-24T13:20:00Z",
+    "kind": "supplier_document",
+    "text": "The shop gives an address at 3110 Shiloh Road, Richardson, Texas.",
+    "text_he": "החנות מציינת כתובת ב-3110 Shiloh Road, ריצ'רדסון, טקסס.",
+    "topic": "address",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "hobbiesville",
+  "checked_at": "2026-12-24T13:03:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/hobbiesville.com",
+    "rating": 3.7,
+    "scale": 5,
+    "count": 710,
+    "recent_count": 74,
+    "one_star_percent": 14,
+    "replies_percent": 33,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several buyers praise fast shipping.",
+      "text_he": "כמה קונים משבחים משלוח מהיר.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good packaging.",
+      "text_he": "אריזה טובה.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Slow shipping even when express was paid, and a missing parcel whose claim was not looked into.",
+      "text_he": "משלוח איטי גם כששולם משלוח מהיר, וחבילה שנעלמה והתלונה עליה לא נבדקה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Refunds were partial or refused.",
+      "text_he": "החזרים ניתנו חלקית או נדחו.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Orders were cancelled by the shop, once after a fraud alert.",
+      "text_he": "החנות ביטלה הזמנות, פעם אחת אחרי התרעת הונאה.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Damaged boxes.",
+      "text_he": "קופסאות פגומות.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Emails went unanswered.",
+      "text_he": "מיילים נשארו בלי מענה.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-24T13:03:00Z",
+    "as_of": "2026-12-24T13:03:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/hobbiesville.com",
+    "checked_at": "2026-12-24T13:03:00Z",
+    "kind": "third_party_report",
+    "text": "The address hobbiesville.com was registered on 2020-06-28.",
+    "text_he": "הכתובת hobbiesville.com נרשמה בתאריך 2020-06-28.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-06-28"
+   },
+   {
+    "url": "https://www.hobbiesville.com/pages/assistance-page/return-cancellation-policy",
+    "checked_at": "2026-12-24T13:03:00Z",
+    "kind": "supplier_document",
+    "text": "The shop lists four branches, two in Ottawa, one in Toronto and one in Picton. It names no legal company.",
+    "text_he": "החנות מציגה ארבעה סניפים, שניים באוטווה, אחד בטורונטו ואחד בפיקטון. היא לא מציינת שם של חברה.",
+    "topic": "address",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "hfx-games",
+  "checked_at": "2026-12-24T13:03:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://reviews.birdeye.com/hfx-games-collectibles-167540402074710",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 287,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Knowledgeable staff and quick replies.",
+      "text_he": "צוות שמבין בתחום ועונה מהר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "An online order shipped quickly.",
+      "text_he": "הזמנה מהאתר נשלחה מהר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "one",
+      "text": "It was packed with care.",
+      "text_he": "היא נארזה בקפידה.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-24T13:03:00Z",
+    "as_of": "2026-12-24T13:03:00Z",
+    "caution": {
+     "en": "Google reviews as quoted by another site. Most are about the shop itself.",
+     "he": "ביקורות גוגל כפי שצוטטו באתר אחר. רובן על החנות הפיזית."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/hfxgames.com",
+    "checked_at": "2026-12-24T13:03:00Z",
+    "kind": "third_party_report",
+    "text": "The address hfxgames.com was registered on 2017-08-20.",
+    "text_he": "הכתובת hfxgames.com נרשמה בתאריך 2017-08-20.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2017-08-20"
+   },
+   {
+    "url": "https://hfxgames.com/policies/refund-policy",
+    "checked_at": "2026-12-24T13:03:00Z",
+    "kind": "supplier_document",
+    "text": "The shop names HFX Games Ltd., 380 Pleasant St., Dartmouth, Nova Scotia, without a company number.",
+    "text_he": "החנות מציינת את HFX Games Ltd., 380 Pleasant St., Dartmouth, נובה סקוטיה, בלי מספר חברה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://reviews.birdeye.com/hfx-games-collectibles-167540402074710",
+    "checked_at": "2026-12-24T13:03:00Z",
+    "kind": "third_party_report",
+    "text": "A review site lists the shop at the same address, open every day.",
+    "text_he": "אתר ביקורות מציג את החנות באותה כתובת, פתוחה בכל יום.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "gumgum-cards-il",
+  "checked_at": "2026-12-24T13:03:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/gumgumcards.com",
+    "checked_at": "2026-12-24T13:03:00Z",
+    "kind": "third_party_report",
+    "text": "The address gumgumcards.com was registered on 2025-02-12.",
+    "text_he": "הכתובת gumgumcards.com נרשמה בתאריך 2025-02-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-02-12"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T13:03:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "the-booster-box-us",
+  "checked_at": "2026-12-24T13:03:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thecardshopfinder.com/va/virginia-beach/the-booster-box/",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 30,
+    "themes": [],
+    "checked_at": "2026-12-24T13:03:00Z",
+    "as_of": "2026-12-24T13:03:00Z",
+    "caution": {
+     "en": "Google reviews as quoted by a shop directory, without their text or dates.",
+     "he": "ביקורות גוגל כפי שצוטטו במדריך חנויות, בלי הטקסט ובלי תאריכים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/theboosterbox.com",
+    "checked_at": "2026-12-24T13:03:00Z",
+    "kind": "third_party_report",
+    "text": "The address theboosterbox.com was registered on 2022-08-26.",
+    "text_he": "הכתובת theboosterbox.com נרשמה בתאריך 2022-08-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-08-26"
+   },
+   {
+    "url": "https://thecardshopfinder.com/va/virginia-beach/the-booster-box/",
+    "checked_at": "2026-12-24T13:03:00Z",
+    "kind": "third_party_report",
+    "text": "A US card shop directory lists the shop at 3877 Holland Road, Virginia Beach, with daily tournaments.",
+    "text_he": "מדריך אמריקאי לחנויות קלפים מציג את החנות ב-3877 Holland Road, וירג'יניה ביץ', עם טורנירים יומיים.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tak-games-au",
+  "checked_at": "2026-12-24T13:03:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.tak-games.com.au",
+    "rating": 3.1,
+    "scale": 5,
+    "count": 2,
+    "recent_count": 0,
+    "one_star_percent": 50,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "An order did not arrive and messages went unanswered.",
+      "text_he": "הזמנה לא הגיעה והודעות נשארו בלי מענה.",
+      "latest": "2025-06"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer says three paid booster boxes were cancelled without a refund.",
+      "text_he": "קונה טוען ששלוש קופסאות ששולמו בוטלו בלי החזר.",
+      "latest": "2025-07"
+     }
+    ],
+    "checked_at": "2026-12-24T13:03:00Z",
+    "as_of": "2026-12-24T13:03:00Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://store.tak-games.com.au/pages/terms-and-conditions",
+    "checked_at": "2026-12-24T13:03:00Z",
+    "kind": "supplier_document",
+    "text": "The shop names TAK Games Pty Ltd, company number ACN 601 950 136. The number was not checked in the register.",
+    "text_he": "החנות מציינת את TAK Games Pty Ltd, מספר חברה ACN 601 950 136. המספר לא נבדק במרשם.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
   "risks": [],
   "searched": []
  }
