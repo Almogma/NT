@@ -221,7 +221,7 @@ class Delivery(Model):
 
 
 class Destination(Model):
-    """What a shop says about one narrower destination. Never worked out from a wider one."""
+    """What a shop itself says about one narrower destination."""
 
     status: Literal["verified", "policy", "unsupported", "restricted", "inquiry", "login"]
     evidence: Annotated[list[Claim], Field(min_length=1)]
@@ -1046,7 +1046,7 @@ def _supplier_conflicts(supplier: Supplier) -> list[str]:
         if expected is not None and not any(map(_names_israel, supplier.shipping.evidence)):
             problems.append(f"{label}: the evidence never mentions Israel")
 
-    # General delivery in the USA is not evidence for either of these.
+    # These hold the shop's own words. The site itself works out the rest from the USA answer.
     for name, words in (("arizona", ("arizona",)), ("shipmycards", ("forward", "shipmycards"))):
         place = getattr(supplier.shipping, name)
         if place and not any(w in c.text.lower() for c in place.evidence for w in words):
