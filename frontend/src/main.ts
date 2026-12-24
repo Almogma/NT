@@ -140,6 +140,8 @@ async function ring(): Promise<void> {
 }
 
 let shown = "";
+/** The address whose proof was already brought into view, so that a redraw does not pull the reader back to it. */
+let led = "";
 let turn = 0;
 /** Pages that would look broken rather than empty in a game that no monitoring reads yet. */
 const NEEDS_MONITORING = new Set(["command", "changes", "opportunities", "reports", "agents", "alerts"]);
@@ -165,6 +167,9 @@ async function render(): Promise<void> {
     // A table wider than the screen has to scroll from the keyboard too.
     for (const box of root.querySelectorAll<HTMLElement>(".table-wrap:not([tabindex])")) if (box.scrollWidth > box.clientWidth) box.tabIndex = 0;
     view.mount?.(root);
+    // A link from a message can lead straight to the proof.
+    const proof = params().get("open") === "evidence" && root.querySelector<HTMLDetailsElement>("details[data-evidence]");
+    if (proof) proof.open = true;
     void ring();
     const opened = params();
     if (load("lists", []).length) void import("./lists").then((m) => m.markSeen(page.path, opened));
@@ -185,6 +190,10 @@ async function render(): Promise<void> {
     root.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
     scrollTo(0, 0);
   }
+  const wanted = params().get("open") === "evidence" ? location.hash : "";
+  const evidence = wanted && wanted !== led && root.querySelector("details[data-evidence]");
+  if (evidence) evidence.scrollIntoView();
+  if (evidence || !wanted) led = wanted;
   shown = place;
 }
 

@@ -529,6 +529,8 @@ export interface CheckCount {
   pending: number;
   /** Only a person can read these. */
   manual: number;
+  /** The site does not allow a program to read them. Missing in older files. */
+  unauthorized?: number;
 }
 export interface FreshRecord {
   record: "opportunity" | "supplier" | "product" | "msrp" | "event" | "channel";

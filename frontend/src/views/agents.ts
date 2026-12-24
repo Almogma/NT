@@ -11,6 +11,7 @@ import { icon } from "../icons";
 import { countryName, languageName } from "../labels";
 import { changeLog } from "./changes";
 import { coverage } from "./coverage";
+import { healthTab } from "./health";
 import { opportunityName } from "./oppcard";
 import { needFreshness } from "../lifecycle";
 import { research } from "../research";
@@ -199,12 +200,12 @@ export const agentsView: View = {
     const nothing = (): Html => !research.loaded ? waiting(t("agent.loading"), 4) : empty(t(research.failed ? "agent.failed" : "agent.none"), { text: t("agent.control"), hash: MONITOR_URL });
     return html`
       ${header(t("nav.agents"), t("agent.lead"))}
-      ${tabs(t("agent.tabs"), [view("", t("agent.tab.overview")), view("coverage", t("cover.title")), view("history", t("agent.tab.history")), view("changes", t("agent.tab.changes")), view("settings", t("agent.tab.settings"))])}
-      ${tab === "coverage" ? coverage(params) : tab === "settings" ? settings() : tab === "changes" ? changeTab() : !research.runs ? nothing() : tab === "history" ? history(params) : overview()}
+      ${tabs(t("agent.tabs"), [view("", t("agent.tab.overview")), view("health", t("health.title")), view("coverage", t("cover.title")), view("history", t("agent.tab.history")), view("changes", t("agent.tab.changes")), view("settings", t("agent.tab.settings"))])}
+      ${tab === "health" ? healthTab() : tab === "coverage" ? coverage(params) : tab === "settings" ? settings() : tab === "changes" ? changeTab() : !research.runs ? nothing() : tab === "history" ? history(params) : overview()}
     `;
   },
   mount(root) {
-    if (current().get("tab") === "coverage") needFreshness(root);
+    if (["coverage", "health"].includes(current().get("tab") ?? "")) needFreshness(root);
     const form = root.querySelector<HTMLFormElement>(".agent-settings");
     if (!form) return;
     form.addEventListener("input", () => {

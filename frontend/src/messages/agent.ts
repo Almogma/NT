@@ -19,6 +19,7 @@ export const agent = {
   "opp.tier.expired": ["Expired", "הסתיימה"],
   "opp.check.lead": ["These are leads, not confirmed offers. Each one says what is missing before it can be recommended.", "אלה ממצאים ראשוניים, לא הצעות מאומתות. ליד כל אחד כתוב מה חסר לפני שאפשר להמליץ עליו."],
   "opp.none": ["No opportunity matches.", "אין הזדמנות מתאימה."],
+  "opp.gone.about": ["What is known about it now", "מה ידוע עליה עכשיו"],
   "opp.gone": ["That offer has left the ranking. Its last change is in the agents' change log.", "ההצעה הזאת כבר לא בדירוג. השינוי האחרון שלה מופיע ביומן השינויים של הסוכנים."],
   "opp.none.verified": ["No open offer is verified well enough yet. The leads are waiting under another tab.", "עדיין אין הצעה פתוחה שמאומתת מספיק. הממצאים הראשוניים מחכים בלשונית אחרת."],
   "opp.none.yet": ["The agent has not published a ranking yet.", "הסוכן עוד לא פרסם דירוג."],
