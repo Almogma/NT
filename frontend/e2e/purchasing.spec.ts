@@ -55,6 +55,7 @@ test("the evidence behind a value is read when its panel is opened", async ({ pa
   await page.locator(".evidence-fact summary").first().click();
   await expect(page.locator(".proofs").first()).toContainText("Fingerprint");
   expect(asked).toBe(1);
+  if (await page.getByRole("button", { name: "Filters", exact: true }).isVisible()) await page.getByRole("button", { name: "Filters", exact: true }).click();
   await page.getByLabel("Search the vault").fill("nothing like this");
   await expect(page.getByText("Nothing in the vault fits.")).toBeVisible();
 });
@@ -74,7 +75,7 @@ test("offers are filtered by how far buying them was checked", async ({ page }) 
   await page.goto("./#/hunter");
   const all = await page.locator(".lead").count();
   await page.goto("./#/hunter?stage=checkout");
-  expect(await page.locator(".lead").count()).toBeLessThan(all);
+  await expect.poll(() => page.locator(".lead").count()).toBeLessThan(all);
   await page.goto("./#/hunter?compare=nosolomerch~nt-01-en~booster_box,tcghaven~nt-01-en~booster_box");
   await expect(page.locator(".versus")).toContainText("Can it be bought?");
   await expect(page.locator(".versus")).toContainText("Allocation confidence");

@@ -10,7 +10,7 @@ import { flag, kindName, language, languageName } from "../labels";
 import { balance, deals, newDeal, putDeal, removeDeal, STAGES, type Deal, type Stage } from "../mine";
 import { CURRENCIES, formatMoney } from "../money";
 import { openSheet } from "../sheet";
-import { download, empty, header, kept, link, options, params as current, rerender, tabs, toast, toCsv, type View } from "../view";
+import { download, empty, header, kept, link, options, outside, params as current, rerender, tabs, toast, toCsv, type View } from "../view";
 
 const productOf = (d: Deal) => productById.get(d.product) ?? products[0]!;
 const amount = (value: number | null, d: Deal): string => (value === null ? "–" : formatMoney(value, d.currency));
@@ -196,6 +196,7 @@ export const crmView: View = {
     const view = params.get("view") ?? "";
     return html`
       ${header(t("nav.crm"), t("crm.lead"), html`<a class="button primary" href="${link("crm", params, { new: "1" })}">${icon("plus")}${t("crm.new")}</a>`)}
+      <p class="fine">${t("crm.private")} ${outside("https://claude.ai/artifact/XLsLF5VCAaJdeH5b8UhBVF", t("crm.private.open"))}</p>
       ${deals.length
         ? html`${sums()}
           ${tabs(t("crm.tabs"), [

@@ -18,6 +18,18 @@ The plan for the specification of 24 December 2026: from finding an offer to rec
 | **10. Private sync** | Backup file, export, a private Claude page for store accounts | | Sign-in, storage, conflicts, versions, automatic backups |
 | **11. Integration** | One dataset feeds every page | Opportunities do not know identity, checkout or allocation confidence, because these did not exist | Those three in ranking, on cards and in alerts |
 
+## What was built
+
+| Part | Logic and data | Where it is seen |
+|---|---|---|
+| 1 | `identity.ts`, `identity.py`, `recognition.json` | Products, "Check a listing"; the recognition block of a product; warnings on offers |
+| 2 | `checkout.ts`, `checkout.py`, `checkouts.json` | A line on every offer, "Can it be bought?" on an opportunity, a filter and a comparison row in the Pre-order Hunter |
+| 3 | `allocation.ts`, `allocation.py`, `allocations.json` | A tag on every offer, a section on opportunities and stores, orders, both comparisons and the launch center |
+| 4, 6, 7, 10 | `frontend/desk/` | The owner's private page ([PRIVATE.md](PRIVATE.md)), linked from Deals and allocations |
+| 5 | `routes.ts`, `forwarders.json`, `import_rules.json` | Calculator, "Compare routes" |
+| 8 | `evidence.py`, `evidence.ts`, files on the `live-data` branch | Sources, "Evidence vault"; a panel on stores, products, opportunities, changes and orders |
+| 9 | `launch.ts`, `events.json` | Launch center |
+
 ## Rules for this work
 
 - Branch: `claude/purchasing-center`. Each part is built on its own branch from it and merged there after its tests pass. The default branch deploys, so only finished parts reach it.

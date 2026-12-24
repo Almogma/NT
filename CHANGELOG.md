@@ -2,8 +2,11 @@
 
 ## Unreleased
 
+- Launch center: one page for each release with its opening hours in Israel and at the seller, stores, limits, a checklist kept in the browser, and calendar reminders
+- Screens for all of this: a check of any listing's title or barcode, shipping routes side by side in the calculator, an evidence vault, and buying checks and allocation confidence on offers, stores, comparisons and the launch center
 - Evidence for every fact about a supplier, offer, product, official price and event: link, time, method, run, confidence, short excerpt and fingerprint, with the earlier readings beside it
 - Pages are read more often around a verified sale or release date
+- A private page for buying: targets, orders, deposits, a quote inbox that reads mail, PDF, pictures and Excel, scenarios, money at risk by supplier, history and backups. Its records are never part of this repository or the site ([how](PRIVATE.md))
 - Whether an offer can really be bought: levels from a listing that exists to a shipping step that was seen, each with its source, time and method, and the reason where something could not be checked. Carts are checked by a person and recorded on the private page ([how](ACCOUNTS.md#checking-a-cart-by-hand))
 - How sure each store's allocation is, apart from its credibility, with what it says about refunds, cancelling, deposits and cut orders ([method](CREDIBILITY.md#allocation-confidence))
 - Product identity: barcodes, other names, countries of sale and case sizes for each product, with sources. One reader (`identity.py`, `identity.ts`) tells the product, edition, package and kind of price from a title, and warns about descriptions that do not fit. Deposits and waiting lists are never measured against MSRP. The Japanese box and case, and every English starter deck display, now have an estimate.

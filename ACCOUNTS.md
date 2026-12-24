@@ -11,7 +11,7 @@ Some stores sell, or show their best prices, only to registered customers. This 
 | Passwords | The owner's password manager. The page keeps only the entry's name | The owner |
 | Sign-in cookies | The browser in which the owner signed in | The owner |
 
-`account-desk/index.html` is the code of the private page. It holds no data, so it can be public. The page's rules let only its owner read or write.
+`account-desk/index.html` is the code of the private page. The purchasing screens beside it are described in [PRIVATE.md](PRIVATE.md). It holds no data, so it can be public. The page's rules let only its owner read or write.
 
 Data flows one way: `python -m ntintel.accounts` turns the public facts into records for the private page. Nothing reads the private page to build the site.
 

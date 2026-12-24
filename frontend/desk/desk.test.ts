@@ -1,0 +1,285 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { products, supplierById, suppliers, type Offer } from "../src/data";
+import type { Rates } from "../src/money";
+import { alerts, baselineOf, confirmedUnits, exposure, money, progress, ratio, timeline, unscheduled } from "./calc";
+import { LIMITS, newOrder, NO_PLAN, type Order } from "./model";
+import { earlier, fingerprint, fromClaude, fromTable, fromText, priceOf, problems, productOf, toCurrency, toDate, tidy, toLanguage, toNumber, toOrder, unitOf } from "./quotes";
+import { blankScenario, fill, lineFrom, outcome } from "./scenario";
+import { fromCsv, fromMail, fromXlsx, toXlsx, unzip, zip } from "./sheets";
+import { checkBackup, Clash, joinSettings, lock, merge, split, unlock, Vault, type Data, type Db } from "./vault";
+
+const rates: Rates = { ilsPer: { ILS: 1, USD: 4, EUR: 5, JPY: 0.025 }, date: "2026-12-24", source: "test" };
+// Packaging is set here, so that research cannot change what the sums should be.
+const nt = products.find((p) => p.id === "nt-01-en")!;
+const units = nt.units;
+beforeEach(() => {
+  nt.units = [
+    { kind: "booster_box", contains: "booster_pack", quantity: 24, status: "corroborated", sources: [] },
+    { kind: "booster_case", contains: "booster_box", quantity: 12, status: "corroborated", sources: [] },
+  ];
+});
+afterEach(() => {
+  nt.units = units;
+  vi.useRealTimers();
+});
+const shop = suppliers.find((s) => s.country === "ES")!;
+const other = suppliers.find((s) => s.country === "JP")!;
+const order = (over: Partial<Order>): Order => newOrder({ supplier: shop.id, supplierName: shop.name, product: "nt-01-en", unit: "booster_box", currency: "USD", ...over });
+
+describe("targets", () => {
+  const target = { id: "t", product: "nt-01-en", unit: "booster_case", quantity: 10 };
+  it("counts boxes toward a target in cases", () => {
+    expect(ratio("nt-01-en", "booster_box", "booster_case")).toEqual({ times: 1 / 12, sure: true });
+    const p = progress(target, [
+      order({ stage: "allocation_requested", quantity: 24 }),
+      order({ unit: "booster_case", stage: "fully_paid", quantity: 4, allocated: 3 }),
+      order({ unit: "booster_case", stage: "contacted", quantity: 50 }),
+      order({ unit: "booster_case", stage: "fully_paid", quantity: 50, cancelled: true }),
+    ]);
+    expect([p.requested, p.confirmed, p.bought, p.received, p.missing]).toEqual([6, 3, 3, 0, 7]);
+  });
+  it("does not guess the size of a case nobody described", () => {
+    nt.units = [];
+    const p = progress(target, [order({ stage: "deposit_paid", quantity: 24 })]);
+    expect(p.requested).toBe(0);
+    expect(p.uncounted).toHaveLength(1);
+  });
+  it("does not take a paid order as a confirmed allocation when the supplier's own allocation is open", () => {
+    expect(confirmedUnits(order({ stage: "deposit_paid", quantity: 5, allocation: "depends" }))).toBe(0);
+    expect(confirmedUnits(order({ stage: "deposit_paid", quantity: 5, allocation: "retailer_confirmed" }))).toBe(5);
+    expect(confirmedUnits(order({ stage: "shipped", quantity: 5, allocation: "depends" }))).toBe(5);
+  });
+});
+
+describe("money", () => {
+  const paid = order({ stage: "deposit_paid", quantity: 10, unitPrice: 100, deposit: 200, payments: [{ id: "a", due: "2027-02-10", amount: 300, paid: false }] });
+  it("keeps talks apart from commitments and names what is unknown", () => {
+    const b = money([paid, order({ stage: "negotiating", quantity: 10, unitPrice: 50 }), order({ stage: "allocation_confirmed", quantity: 1, unitPrice: null })], [{ id: "i", supplier: null, supplierName: "X", due: "2027-03-01", amount: 100, currency: "EUR", paid: false }], { ...NO_PLAN, budget: { amount: 10_000, currency: "ILS" } }, rates);
+    expect(b.orders).toEqual({ known: 4000, unknown: 1 });
+    expect(b.possible.known).toBe(2000);
+    expect([b.paid.known, b.deposits.known, b.due.known, b.planned.known]).toEqual([800, 800, 3200, 500]);
+    expect(b.shipping).toEqual({ known: 0, unknown: 2 });
+    expect(b.left).toBe(5500);
+  });
+  it("never adds a currency without a rate as zero", () => {
+    expect(money([order({ ...paid, currency: "HKD" })], [], NO_PLAN, rates).orders).toEqual({ known: 0, unknown: 1 });
+    expect(money([paid], [], NO_PLAN, null).orders.unknown).toBe(1);
+  });
+  it("lays the payments out by month, empty months too", () => {
+    const months = timeline([paid], [], "2026-12-24", "2027-06-25", rates);
+    expect(months.map((m) => m.month)).toEqual(["2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06"]);
+    expect(months[2]!.open.known).toBe(1200);
+    expect(unscheduled(paid)).toBe(500);
+  });
+});
+
+describe("exposure", () => {
+  const a = order({ stage: "deposit_paid", quantity: 10, unitPrice: 100, deposit: 750, refundable: false });
+  const b = order({ supplier: other.id, supplierName: other.name, stage: "fully_paid", quantity: 1, unitPrice: 250, paid: 250, allocation: "physical" });
+  it("adds up what each supplier holds", () => {
+    const [first, second] = exposure([a, b, order({ stage: "delivered", quantity: 9, unitPrice: 9, paid: 81 }), order({ stage: "negotiating", quantity: 9, unitPrice: 9 })], rates);
+    expect([first!.name, first!.atRisk.known, first!.due.known, first!.nonRefundable.known, first!.share, first!.prepaid]).toEqual([shop.name, 3000, 1000, 3000, 75, 0]);
+    expect([second!.refundUnknown.known, second!.nonRefundable.known, second!.share, second!.prepaid, second!.soft]).toEqual([1000, 0, 25, 1, 0]);
+    expect(exposure([a, b], rates, "country").map((e) => e.key)).toEqual(["ES", "JP"]);
+  });
+  const scores = () => ({ score: 70, risks: [] });
+  const kinds = (o: Order[], s: Parameters<typeof alerts>[2] = scores) => alerts(o, LIMITS, s, rates, "2027-01-10").map((x) => x.kind);
+  it("is quiet when nothing changed", () => {
+    const calm = [a, order({ ...b, id: "b2", unitPrice: 750, paid: 750 })].map((o) => ({ ...o, baseline: baselineOf(o.supplier!, scores, "2026-12-24") }));
+    expect(alerts(calm, { ...LIMITS, share: 60 }, scores, rates, "2027-01-10")).toEqual([]);
+  });
+  it("points at a falling score, a changed policy and a new risk, with before and now", () => {
+    const o = { ...a, baseline: { ...baselineOf(shop.id, scores, "2026-12-24")!, terms: { refund: [{ text: "Deposits are refunded", url: "https://shop.example/a" }] } } };
+    const found = alerts([o], { ...LIMITS, share: 101 }, () => ({ score: 55, risks: [{ text: "Orders were cancelled" }] }), rates, "2027-01-10");
+    expect(found.map((x) => x.kind)).toEqual(expect.arrayContaining(["score_drop", "new_risk", "policy_changed"]));
+    expect(found.find((x) => x.kind === "policy_changed" && x.facts.topic === "refund")!.before[0]!.text).toBe("Deposits are refunded");
+    expect(new Set(found.map((x) => x.id)).size).toBe(found.length);
+  });
+  it("does not call a score that became unknown a drop", () => {
+    expect(kinds([{ ...a, baseline: baselineOf(shop.id, scores, "2026-12-24") }], () => ({ score: null, risks: [] }))).not.toContain("score_drop");
+  });
+  it("tells of late goods, short allocations, missed promises and payments", () => {
+    const o = order({ ...a, quantity: 10, allocated: 6, arrivesOn: "2027-01-01", payments: [{ id: "p", due: "2027-01-05", amount: 5, paid: false }, { id: "q", due: "2027-01-05", amount: 5, paid: true }] });
+    expect(kinds([o])).toEqual(expect.arrayContaining(["late", "short", "payment_overdue", "share_supplier"]));
+    expect(kinds([o]).filter((k) => k === "payment_overdue")).toHaveLength(1);
+    expect(kinds([order({ stage: "allocation_requested", confirmBy: "2027-01-02", quantity: 1 })])).toEqual(["confirm_missed"]);
+    expect(kinds([{ ...o, cancelled: true }])).toEqual([]);
+  });
+});
+
+describe("scenarios", () => {
+  const offer = (supplier: string, amount: number, over: Partial<Offer> = {}): Offer => ({ supplier, product: "nt-01-en", unit: "booster_box", price: { amount, currency: "USD" }, state: "preorder", quantity: null, max_per_customer: null, note: null, url: "https://shop.example", checked_at: "2026-12-24T00:00:00Z", status: "unverified", ...over });
+  const target = { id: "t", product: "nt-01-en", unit: "booster_case", quantity: 2 };
+  it("adds a whole route up, and says what it leaves out", () => {
+    const s = { ...blankScenario("a", [{ ...lineFrom(offer(shop.id, 100), 24), shipping: { amount: 50, currency: "USD" }, allocation: "physical", depositPercent: 50 }]), vatPercent: 18, paymentFeePercent: 0, conversionFeePercent: 0, dutyPercent: 0 };
+    const o = outcome(s, rates, { budget: 90_000, left: 20_000 });
+    expect([o.goods, o.shipping, o.missing, o.boxes, o.depositNow, o.firmShare]).toEqual([9600, 200, [], 24, 4800, 100]);
+    expect(o.total).toBeCloseTo(9800 * 1.18);
+    expect(o.perBox).toBeCloseTo((9800 * 1.18) / 24);
+    expect(o.perCase).toBeCloseTo((9800 * 1.18) / 2);
+    expect(o.left).toBeCloseTo(20_000 - 9800 * 1.18);
+    // The orders themselves are weighed against the whole budget. What is left excludes them already.
+    expect(outcome({ ...s, own: true }, rates, { budget: 90_000, left: 20_000 }).left! - o.left!).toBeCloseTo(70_000);
+    expect(outcome({ ...s, lines: [{ ...s.lines[0]!, quantity: 0 }] }, rates, { budget: null, left: null }).missing).toContain("quantity");
+    const open = outcome({ ...s, vatPercent: null, lines: [...s.lines, { ...s.lines[0]!, id: "2", price: null, shipping: null, route: "forwarder" }] }, rates, { budget: null, left: null });
+    expect(open.missing.toSorted()).toEqual(["forwarding", "price", "shipping", "vat"]);
+    expect([open.perBox, open.depositNow]).toEqual([null, null]);
+  });
+  it("fills a target within each shop's limits and admits what is short", () => {
+    const all = [offer(shop.id, 100, { max_per_customer: 6 }), offer(other.id, 120)];
+    expect(fill([target], rates, 1, all).lines.map((l) => [l.supplier, l.quantity])).toEqual([[other.id, 24]]);
+    expect(fill([target], rates, 2, all).lines.map((l) => [l.supplier, l.quantity])).toEqual([[shop.id, 6], [other.id, 12]]);
+    expect(fill([target], rates, 2, all).short[0]!.by).toBeCloseTo(0.5);
+    expect(fill([target], rates, 2, [offer(shop.id, 1, { state: "sold_out" })]).lines).toEqual([]);
+  });
+});
+
+describe("reading a quote", () => {
+  it.each([["1,234.50", 1234.5], ["1.234,50 €", 1234.5], ["¥9,900", 9900], ["€140", 140], ["12.5", 12.5], ["1 600", 1600], ["0,125", 0.125], ["about", null], ["1.234.567", 1234567]])("reads %s", (text, n) => expect(toNumber(text)).toBe(n));
+  it("asks instead of guessing", () => {
+    expect(toCurrency("$140")).toBeNull();
+    expect(toCurrency("US$140")).toBe("USD");
+    expect(toLanguage("English and Japanese")).toBeNull();
+    expect([toDate("03/04/2027"), toDate("25/06/2027"), toDate("2027-02-30"), toDate("5 March 2027"), toDate("March 5, 2027")]).toEqual([null, "2027-06-25", null, "2027-03-05", "2027-03-05"]);
+    expect(tidy("quantity", "-4")).toBeNull();
+  });
+  const mail = `Hello,
+NT-01 English
+€140 per box, €1,600 per case, 10 cases available
+30% deposit: €480 per case
+Shipping to Israel €90
+Valid until 15 January 2027`;
+  it("reads prices from a message, and does not take the deposit for one", () => {
+    const [line, ...more] = fromText(mail);
+    expect(more).toEqual([]);
+    expect(Object.fromEntries(Object.entries(line!).map(([k, v]) => [k, v!.value]))).toMatchObject({ code: "NT-01", language: "en", boxPrice: "140", casePrice: "1600", currency: "EUR", expires: "2027-01-15" });
+    expect(productOf(line!)).toBe("nt-01-en");
+  });
+  it("reads a price list", () => {
+    const lines = fromTable(fromCsv('Price list;;;\nItem;Edition;Packaging;Price;Qty\nNT-01 booster;English;Case;"1.600,00 €";4\nNT-01 booster;Japanese;Box;12.000 ¥;\nTotal;;;;\n'));
+    expect(lines.map((l) => [productOf(l), l.unit?.value, priceOf(l), l.currency?.value, l.quantity?.value])).toEqual([["nt-01-en", "case", 1600, "EUR", "4"], ["nt-01-ja", "box", 12000, "JPY", undefined]]);
+  });
+  it("marks what Claude says that the message does not", () => {
+    const [line] = fromClaude({ lines: [{ casePrice: { value: 1600, said: "€1,600 per case" }, quantity: { value: "99", said: "99 cases ready" }, currency: { value: "XYZ", said: "x" }, evil: { value: "1", said: "" } }] }, mail);
+    expect(line).toEqual({ casePrice: { value: "1600", said: "€1,600 per case", found: true }, quantity: { value: "99", said: "99 cases ready", found: false } });
+    expect(fromClaude("no", mail)).toEqual([]);
+  });
+  it("becomes an order only when complete, and is no commitment", () => {
+    const [line] = fromText(mail);
+    expect(problems(line!, productOf(line!))).toEqual(["supplier"]);
+    const full = { ...line!, unit: { value: "case", said: "", found: true }, supplier: { value: shop.name, said: "", found: true } };
+    const o = toOrder({ id: "q", at: "" }, full, "nt-01-en", "note");
+    expect([o.supplier, o.unit, o.unitPrice, o.currency, o.stage, o.quantity, o.quote]).toEqual([shop.id, "booster_case", 1600, "EUR", "negotiating", null, "q"]);
+    expect(unitOf("st-02-ja", "box")).toBeNull();
+    expect(earlier(full, [{ id: "1", at: "2026-12-01", lines: [{ ...full, casePrice: { value: "1500", said: "", found: true } }] } as never])?.price).toBe(1500);
+  });
+  it("knows the same message again", async () => expect(await fingerprint(mail)).toBe(await fingerprint(mail.replaceAll("\n", "\r\n  "))));
+});
+
+describe("files", () => {
+  it("writes an Excel file it can read back", async () => {
+    const rows = [["שם", "Price"], ["=1+1 <&>\"", 12.5], [null, "ש\"ח"]];
+    const bytes = toXlsx([{ name: "a/b", rows }, { name: "", rows: [["x"]] }], true);
+    expect(await fromXlsx(bytes)).toEqual([["שם", "Price"], ["=1+1 <&>\"", "12.5"], ["", "ש\"ח"], ["x"]]);
+    expect(await (await unzip(bytes)).get("xl/worksheets/sheet1.xml")!()).not.toContain("<f>");
+    await expect(unzip(new Uint8Array(30))).rejects.toThrow();
+    expect(await (await unzip(zip([["_chat.txt", "שלום"]]))).get("_chat.txt")!()).toBe("שלום");
+  });
+  it("reads a saved mail", () => {
+    const b64 = (x: string) => btoa(String.fromCharCode(...new TextEncoder().encode(x)));
+    const body = b64("<p>מחיר&nbsp;140</p><script>x()</script>");
+    const mail = fromMail(new TextEncoder().encode(`From: =?utf-8?B?${b64("חנות")}?= <a@shop.example>\r\nSubject: =?utf-8?Q?Caf=C3=A9_offer?=\r\nContent-Type: multipart/mixed; boundary="b"\r\n\r\n--b\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${body}\r\n--b\r\nContent-Type: application/pdf\r\n\r\nxxx\r\n--b--\r\n`));
+    expect(mail).toMatchObject({ from: "חנות <a@shop.example>", subject: "Café offer", text: "מחיר 140" });
+  });
+});
+
+/** A database in memory, with the refusals of the real one. */
+function memory() {
+  const docs = new Map<string, Data>();
+  const db: Db = {
+    doc: (path) => ({
+      get: async () => ({ exists: docs.has(path), data: () => docs.get(path) }),
+      set: async (d) => {
+        if (new TextEncoder().encode(JSON.stringify(d)).length > 262_144) throw new Error("too large");
+        docs.set(path, structuredClone(d));
+      },
+      delete: async () => void docs.delete(path),
+    }),
+    collection: (name) => ({ onSnapshot: () => () => undefined, get: async () => ({ docs: [...docs].filter(([p]) => p.startsWith(`${name}/`)).map(([p, d]) => ({ id: p.slice(name.length + 1), data: () => d })) }) }),
+  };
+  return { docs, vault: new Vault(db) };
+}
+
+describe("the vault", () => {
+  it("joins changes from two devices, and asks when both changed the same field", async () => {
+    const { vault, docs } = memory();
+    const base = await vault.save("orders", "a", { price: 1, note: "x" }, null);
+    await vault.save("orders", "a", { ...base, note: "phone" }, base);
+    const joined = await vault.save("orders", "a", { ...base, price: 2 }, base);
+    expect(joined).toMatchObject({ price: 2, note: "phone", rev: 3 });
+    const clash = await vault.save("orders", "a", { ...base, note: "computer" }, base).catch((e: unknown) => e);
+    expect(clash).toBeInstanceOf(Clash);
+    expect((clash as Clash).fields).toEqual(["note"]);
+    expect(docs.get("orders/a")).toMatchObject({ note: "phone" });
+    await vault.remove("orders", "a");
+    await expect(vault.save("orders", "a", { price: 3 }, joined)).rejects.toBeInstanceOf(Clash);
+  });
+  it("keeps both of two saves made at the same moment", async () => {
+    const { vault, docs } = memory();
+    const base = await vault.save("orders", "a", { a: 1, b: 1 }, null);
+    await Promise.all([vault.save("orders", "a", { ...base, a: 2 }, base), vault.save("orders", "a", { ...base, b: 2 }, base)]);
+    expect(docs.get("orders/a")).toMatchObject({ a: 2, b: 2 });
+  });
+  it("keeps every version it replaces", async () => {
+    const { vault, docs } = memory();
+    const base = await vault.save("orders", "a", { a: 1 }, null);
+    await vault.save("orders", "a", { ...base, a: 2 }, base);
+    await vault.remove("orders", "a");
+    expect([...docs].filter(([p]) => p.startsWith("history/")).map(([, d]) => (d.before as Data | null)?.a)).toEqual([undefined, 1, 2]);
+  });
+  it("merges a removed field", () => expect(merge({ a: 1, b: 1 }, { b: 1 }, { a: 1, b: 2 })).toEqual({ merged: { b: 2 }, clashes: [] }));
+  it("backs up, restores and wipes", async () => {
+    const { vault, docs } = memory();
+    await vault.save("orders", "a", { text: "שלום\"\\".repeat(15_000) }, null);
+    await vault.save("targets", "t", { quantity: 3 }, null);
+    expect(await vault.daily("2026-12-24", [])).toBe(true);
+    expect(await vault.daily("2026-12-24", ["2026-12-24_000"])).toBe(false);
+    await vault.remove("orders", "a");
+    await vault.save("orders", "later", { a: 1 }, null);
+    const backup = await vault.readBackup("2026-12-24");
+    expect(await vault.restore(backup)).toBe(1);
+    expect([...docs.keys()].filter((k) => k.startsWith("orders/")).toSorted()).toEqual(["orders/a", "orders/later"]);
+    expect(await vault.restore(backup, true)).toBe(1);
+    expect(docs.has("orders/later")).toBe(false);
+    docs.delete("backups/2026-12-24_001");
+    await expect(vault.readBackup("2026-12-24")).rejects.toThrow();
+    await vault.wipe();
+    expect(docs.size).toBe(0);
+  });
+  it("refuses a backup that is not one", () => {
+    expect(() => checkBackup({ app: "nt-private-desk", version: 1, data: { orders: { "../accounts/x": {} } } })).toThrow();
+    expect(() => checkBackup({ app: "other" })).toThrow();
+    expect(() => checkBackup(null)).toThrow();
+  });
+  it("drops old days but keeps the first of each month", () => {
+    const ids = Array.from({ length: 28 }, (_, i) => [`2026-11-${String(i + 1).padStart(2, "0")}_000`, `2026-12-${String(i + 1).padStart(2, "0")}_000`]).flat();
+    const kept = ids.filter((id) => !Vault.old(ids).includes(id)).toSorted();
+    expect([kept[0], kept[1], kept.length]).toEqual(["2026-11-01_000", "2026-12-01_000", 23]);
+  });
+  it("cuts without losing a letter", () => expect(split("אב\"ג😀".repeat(9), 10).join("")).toBe("אב\"ג😀".repeat(9)));
+  it("locks a file with a password", async () => {
+    const file = JSON.parse(await lock("סוד", "right"));
+    expect(JSON.stringify(file)).not.toContain("סוד");
+    expect(await unlock(file, "right")).toBe("סוד");
+    await expect(unlock(file, "wrong")).rejects.toThrow();
+  });
+  it("joins the settings of two browsers", () => {
+    const old = { exported_at: "2026-12-20", data: { bookmarks: ["a"], language: "he", notes: { x: "1", y: "old" }, lists: [{ id: "1", n: 1 }], only: 1 } };
+    const next = { exported_at: "2026-12-24", data: { bookmarks: ["b"], language: "en", notes: { y: "new" }, lists: [{ id: "1", n: 2 }, { id: "2" }] } };
+    const both = { bookmarks: ["a", "b"], language: "en", notes: { x: "1", y: "new" }, lists: [{ id: "1", n: 2 }, { id: "2" }], only: 1 };
+    expect(joinSettings(old, next).data).toEqual(both);
+    expect(joinSettings(next, old).data).toEqual({ ...both, bookmarks: ["a", "b"] });
+  });
+});
+
+it("still finds the suppliers these tests use", () => expect(supplierById.has(shop.id) && supplierById.has(other.id)).toBe(true));
