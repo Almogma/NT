@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A private page for buying: targets, orders, deposits, a quote inbox that reads mail, PDF, pictures and Excel, scenarios, money at risk by supplier, history and backups. Its records are never part of this repository or the site ([how](PRIVATE.md))
 - Whether an offer can really be bought: levels from a listing that exists to a shipping step that was seen, each with its source, time and method, and the reason where something could not be checked. Carts are checked by a person and recorded on the private page ([how](ACCOUNTS.md#checking-a-cart-by-hand))
 - Store accounts: where an account is needed, what it opens, who may register and what the terms say about automated reading. The owner's own accounts are kept on a private page outside this repository ([how](ACCOUNTS.md))
 - 50 more stores, with evidence for shipping to Israel, payment and wholesale terms; parcel forwarders; and a list of stores still to check

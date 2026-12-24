@@ -121,6 +121,8 @@ Every interface text is a pair of English and Hebrew in `src/messages/`, and the
 
 Personal data lives in local storage under `nt.`. `src/activity.ts` compares the data with a snapshot from the last visit to say what changed.
 
+The private purchasing page (`desk/`) reuses the site's modules for prices, landed cost and credibility, and is built apart from the site into `dist-desk`. [PRIVATE.md](PRIVATE.md) explains it.
+
 Visual identity: warm charcoal and orange, Dela Gothic One headings, and a kanji for each section. The red seal marks Bandai statements and nothing else. Product pictures are our own drawings. The poster on the home page is Bandai's, chosen by the owner; `frontend/src/cover.ts` swaps or removes it.
 
 The PWA patterns (relative paths, network-first page, safe-area spacing, touch sizes) are reused from an earlier project by the same owner.

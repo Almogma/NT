@@ -11,13 +11,17 @@ export type Allocation = (typeof ALLOCATIONS)[number];
 export const isFirm = (a: Allocation | null): boolean => a === "physical" || a === "distributor_confirmed" || a === "retailer_confirmed";
 
 /** What was known about the supplier when the order was made, to see later what changed. */
+export interface Said {
+  text: string;
+  text_he?: string | null;
+}
 export interface Baseline {
   at: string;
   score: number | null;
   status: string;
-  risks: string[];
+  risks: Said[];
   /** Policy wording by topic, with where it was read. */
-  terms: Record<string, { text: string; url: string }[]>;
+  terms: Record<string, (Said & { url: string })[]>;
 }
 
 /** The site's own order, so its backup file opens here, and what planning needs on top. Fields the site does not know pass through it untouched. */
@@ -94,6 +98,8 @@ export interface ScenarioLine {
 export interface SavedScenario {
   id: string;
   name: string;
+  /** Built from the orders themselves, so it is weighed against the whole budget: what is left already excludes them. */
+  own?: boolean;
   lines: ScenarioLine[];
   /** Forwarding, warehouse and consolidation fees together. */
   forwarding: Money | null;

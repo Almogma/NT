@@ -13,5 +13,6 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "desk"]
+  "include": ["src", "desk"],
+  "exclude": ["desk/vite.config.ts"]
 }

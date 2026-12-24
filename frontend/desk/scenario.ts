@@ -17,7 +17,7 @@ export interface Outcome {
   vat: number | null;
   total: number | null;
   /** Costs the total leaves out. */
-  missing: (Part | "price" | "forwarding")[];
+  missing: (Part | "price" | "quantity" | "forwarding")[];
   /** Total over the boxes or cases bought, when every line can be counted in that unit. */
   perBox: number | null;
   perCase: number | null;
@@ -29,11 +29,13 @@ export interface Outcome {
   left: number | null;
 }
 
-export function outcome(s: SavedScenario, rates: Rates | null, budgetLeft: number | null): Outcome {
+export function outcome(s: SavedScenario, rates: Rates | null, budget: { budget: number | null; left: number | null }): Outcome {
+  const available = s.own ? budget.budget : budget.left;
   const priced = s.lines.filter((l) => l.price !== null && convert({ amount: 1, currency: l.currency }, "ILS", rates) !== null);
   const worth = (l: ScenarioLine) => convert({ amount: l.price! * l.quantity, currency: l.currency }, "ILS", rates)!;
   const missing = new Set<Outcome["missing"][number]>();
   if (priced.length < s.lines.length) missing.add("price");
+  if (s.lines.some((l) => !l.quantity)) missing.add("quantity");
   let shipping = 0;
   for (const l of s.lines) {
     const cost = l.shipping && convert(l.shipping, "ILS", rates);
@@ -73,7 +75,7 @@ export function outcome(s: SavedScenario, rates: Rates | null, budgetLeft: numbe
     depositNow: priced.length && priced.length === s.lines.length && s.lines.every((l) => l.depositPercent !== null) ? priced.reduce((sum, l) => sum + (worth(l) * l.depositPercent!) / 100, 0) : null,
     firmShare: goods ? (100 * priced.filter((l) => isFirm(l.allocation)).reduce((sum, l) => sum + worth(l), 0)) / goods : null,
     biggest: top && goods ? { name: top[0], share: (100 * top[1]) / goods } : null,
-    left: budgetLeft !== null && cost ? budgetLeft - cost.total : null,
+    left: available !== null && cost ? available - cost.total : null,
   };
 }
 

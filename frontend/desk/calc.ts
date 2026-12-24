@@ -4,7 +4,7 @@ import { addDays, daysBetween } from "../src/dates";
 import { balance } from "../src/mine";
 import { convert, type Rates } from "../src/money";
 import { sizeOf } from "../src/msrp";
-import { isFirm, reached, type Allocation, type Baseline, type Instalment, type Limits, type Order, type Plan, type Target } from "./model";
+import { isFirm, reached, type Allocation, type Baseline, type Instalment, type Limits, type Order, type Plan, type Said, type Target } from "./model";
 
 export interface Sum {
   /** Shekels. */
@@ -213,13 +213,13 @@ export function exposure(orders: Order[], rates: Rates | null, by: "supplier" | 
 
 /** Policies that decide whether the money comes back or the goods arrive. */
 export const WATCHED_TERMS = ["deposit", "cancellation", "refund", "allocation", "preorder"] as const;
-export type Scores = (supplier: string) => { score: number | null; risks: string[] };
+export type Scores = (supplier: string) => { score: number | null; risks: Said[] };
 
 export function baselineOf(supplierId: string, scores: Scores, at: string): Baseline | null {
   const s = supplierById.get(supplierId);
   if (!s) return null;
   const terms: Baseline["terms"] = {};
-  for (const term of s.terms) if ((WATCHED_TERMS as readonly string[]).includes(term.topic)) (terms[term.topic] ??= []).push({ text: term.text, url: term.url });
+  for (const term of s.terms) if ((WATCHED_TERMS as readonly string[]).includes(term.topic)) (terms[term.topic] ??= []).push({ text: term.text, text_he: term.text_he ?? null, url: term.url });
   return { at, status: s.status, terms, ...scores(supplierId) };
 }
 
@@ -234,8 +234,8 @@ export interface Alert {
   /** Numbers and dates for the sentence. */
   facts: Record<string, string | number>;
   /** Before and now, in the source's words. */
-  before: string[];
-  now: string[];
+  before: Said[];
+  now: Said[];
   links: string[];
 }
 const BAD = ["high_risk", "blacklisted"];
@@ -265,12 +265,12 @@ export function alerts(orders: Order[], limits: Limits, scores: Scores, rates: R
     const is = baselineOf(supplier.id, scores, today)!;
     if (was.score !== null && is.score !== null && was.score - is.score >= limits.scoreDrop) push(o, "score_drop", "act", { facts: { before: was.score, now: is.score, on: was.at.slice(0, 10) } });
     if (BAD.includes(is.status) && !BAD.includes(was.status)) push(o, "status_worse", "act", { facts: { status: is.status } });
-    const fresh = is.risks.filter((r) => !was.risks.includes(r));
+    const fresh = is.risks.filter((r) => !was.risks.some((x) => x.text === r.text));
     if (fresh.length) push(o, "new_risk", "act", { now: fresh });
     for (const topic of new Set([...Object.keys(was.terms), ...Object.keys(is.terms)])) {
       const [before, now] = [was.terms[topic] ?? [], is.terms[topic] ?? []];
       const words = (t: typeof before) => t.map((x) => x.text).toSorted().join("\n");
-      if (words(before) !== words(now)) push(o, "policy_changed", "act", { id: `${o.id}:${topic}`, facts: { topic }, before: before.map((x) => x.text), now: now.map((x) => x.text), links: [...new Set([...now, ...before].map((x) => x.url))] });
+      if (words(before) !== words(now)) push(o, "policy_changed", "act", { id: `${o.id}:${topic}`, facts: { topic }, before, now, links: [...new Set([...now, ...before].map((x) => x.url))] });
     }
   }
   for (const by of ["supplier", "country"] as const) {

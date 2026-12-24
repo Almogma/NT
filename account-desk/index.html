@@ -2,8 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>חשבונות ספקים</title>
-<meta name="claude:search" content="A private desk for customer accounts at trading card stores. It holds a registration queue with store cards and statuses, delivery addresses to copy into forms, member prices next to guest prices, a comparison of two shipping routes, and a log. Hebrew and English, charcoal and orange. Also: supplier accounts, account manager, registration tracker.">
+<title>מרכז הרכישות הפרטי</title>
+<meta name="claude:search" content="A private purchasing desk for trading cards. It holds purchase targets, orders and deposits, a payment timeline, a supplier quote inbox, scenario comparison, money at risk by supplier, backups and history, and customer accounts at stores with delivery addresses. Hebrew and English, charcoal and orange. Also: purchase planner, order tracker, supplier accounts.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700;800&display=swap">
 <style>
@@ -48,14 +48,18 @@ form{display:grid;gap:12px}.pair{display:grid;grid-template-columns:repeat(auto-
 #say{position:fixed;inset-inline:16px;bottom:16px;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 18px;z-index:9}#say:empty{display:none}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="desk.css">
 </head>
 <body>
+<script>document.documentElement.classList.add("desk-wait");setTimeout(()=>document.documentElement.classList.remove("desk-wait"),8000)</script>
+<nav id="desk-nav"></nav><main id="desk"></main>
+<div id="accounts">
 <header class="band top"><div class="in">
   <div class="row between"><h1 id="title"></h1><button id="lang" type="button"></button></div>
   <p id="lead"></p>
   <div class="counts" id="counts"></div>
 </div></header>
-<main>
+<div role="main">
   <section class="band"><div class="in">
     <div class="row between"><h2 id="h-stores"></h2><input id="find" type="search" style="max-width:320px"></div>
     <p id="wait" role="status" class="note warn"></p>
@@ -66,7 +70,9 @@ form{display:grid;gap:12px}.pair{display:grid;grid-template-columns:repeat(auto-
   <section class="band"><div class="in"><div class="row between"><h2 id="h-prices"></h2><button id="add-price" type="button"></button></div><p class="muted" id="prices-lead"></p><div id="prices"></div></div></section>
   <section class="band"><div class="in"><div class="row between"><h2 id="h-carts"></h2><button id="add-cart" type="button"></button></div><p class="muted" id="carts-lead"></p><div id="carts"></div></div></section>
   <section class="band"><div class="in"><h2 id="h-log"></h2><div id="log"></div></div></section>
-</main>
+</div>
+</div>
+<dialog id="k-box"></dialog><dialog id="k-ask"></dialog><div id="k-say" role="status"></div>
 <dialog id="box"></dialog><div id="say" role="status"></div>
 <script>
 {
@@ -224,10 +230,12 @@ async function listen(){
 }
 const start=s=>{if(s?.view in F)view=s.view;if(s?.q)q=$("find").value=s.q;draw();if(s?.cmp)for(const[k,v]of Object.entries(s.cmp))$("c-"+k).value=v;compare();listen();
   if(s?.dlg)setTimeout(()=>show(s.dlg.kind,s.dlg.id,s.values),1200)};
-const h=window.claude?.hot;h?.snapshot?.(()=>({view,q,cmp:Object.fromEntries(["goods","direct","domestic","onward","boxes","cases"].map(k=>[k,$("c-"+k)?.value??""])),dlg,values:dlg&&dlg.kind!=="address"?values():null}));
+const h=window.claude?.hot;h?.snapshot?.(()=>({desk:window.privateDesk?.snapshot(),view,q,cmp:Object.fromEntries(["goods","direct","domestic","onward","boxes","cases"].map(k=>[k,$("c-"+k)?.value??""])),dlg,values:dlg&&dlg.kind!=="address"?values():null}));
 h?.ready?h.ready(start):start(h?.data??{});
+window.addEventListener("load",()=>{const d=h?.data?.desk;if(d)window.privateDesk?.restore(d)});
 window.desk={routes,tiers,password};
 }
 </script>
+<script type="module" src="desk.js" onerror="document.documentElement.classList.remove('desk-wait')"></script>
 </body>
 </html>

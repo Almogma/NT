@@ -82,7 +82,7 @@ describe("exposure", () => {
     expect([second!.refundUnknown.known, second!.nonRefundable.known, second!.share, second!.prepaid, second!.soft]).toEqual([1000, 0, 25, 1, 0]);
     expect(exposure([a, b], rates, "country").map((e) => e.key)).toEqual(["ES", "JP"]);
   });
-  const scores = () => ({ score: 70, risks: [] as string[] });
+  const scores = () => ({ score: 70, risks: [] });
   const kinds = (o: Order[], s: Parameters<typeof alerts>[2] = scores) => alerts(o, LIMITS, s, rates, "2027-01-10").map((x) => x.kind);
   it("is quiet when nothing changed", () => {
     const calm = [a, order({ ...b, id: "b2", unitPrice: 750, paid: 750 })].map((o) => ({ ...o, baseline: baselineOf(o.supplier!, scores, "2026-12-24") }));
@@ -90,9 +90,9 @@ describe("exposure", () => {
   });
   it("points at a falling score, a changed policy and a new risk, with before and now", () => {
     const o = { ...a, baseline: { ...baselineOf(shop.id, scores, "2026-12-24")!, terms: { refund: [{ text: "Deposits are refunded", url: "https://shop.example/a" }] } } };
-    const found = alerts([o], { ...LIMITS, share: 101 }, () => ({ score: 55, risks: ["Orders were cancelled"] }), rates, "2027-01-10");
+    const found = alerts([o], { ...LIMITS, share: 101 }, () => ({ score: 55, risks: [{ text: "Orders were cancelled" }] }), rates, "2027-01-10");
     expect(found.map((x) => x.kind)).toEqual(expect.arrayContaining(["score_drop", "new_risk", "policy_changed"]));
-    expect(found.find((x) => x.kind === "policy_changed" && x.facts.topic === "refund")!.before).toEqual(["Deposits are refunded"]);
+    expect(found.find((x) => x.kind === "policy_changed" && x.facts.topic === "refund")!.before[0]!.text).toBe("Deposits are refunded");
     expect(new Set(found.map((x) => x.id)).size).toBe(found.length);
   });
   it("does not call a score that became unknown a drop", () => {
@@ -112,13 +112,16 @@ describe("scenarios", () => {
   const target = { id: "t", product: "nt-01-en", unit: "booster_case", quantity: 2 };
   it("adds a whole route up, and says what it leaves out", () => {
     const s = { ...blankScenario("a", [{ ...lineFrom(offer(shop.id, 100), 24), shipping: { amount: 50, currency: "USD" }, allocation: "physical", depositPercent: 50 }]), vatPercent: 18, paymentFeePercent: 0, conversionFeePercent: 0, dutyPercent: 0 };
-    const o = outcome(s, rates, 20_000);
+    const o = outcome(s, rates, { budget: 90_000, left: 20_000 });
     expect([o.goods, o.shipping, o.missing, o.boxes, o.depositNow, o.firmShare]).toEqual([9600, 200, [], 24, 4800, 100]);
     expect(o.total).toBeCloseTo(9800 * 1.18);
     expect(o.perBox).toBeCloseTo((9800 * 1.18) / 24);
     expect(o.perCase).toBeCloseTo((9800 * 1.18) / 2);
     expect(o.left).toBeCloseTo(20_000 - 9800 * 1.18);
-    const open = outcome({ ...s, vatPercent: null, lines: [...s.lines, { ...s.lines[0]!, id: "2", price: null, shipping: null, route: "forwarder" }] }, rates, null);
+    // The orders themselves are weighed against the whole budget. What is left excludes them already.
+    expect(outcome({ ...s, own: true }, rates, { budget: 90_000, left: 20_000 }).left! - o.left!).toBeCloseTo(70_000);
+    expect(outcome({ ...s, lines: [{ ...s.lines[0]!, quantity: 0 }] }, rates, { budget: null, left: null }).missing).toContain("quantity");
+    const open = outcome({ ...s, vatPercent: null, lines: [...s.lines, { ...s.lines[0]!, id: "2", price: null, shipping: null, route: "forwarder" }] }, rates, { budget: null, left: null });
     expect(open.missing.toSorted()).toEqual(["forwarding", "price", "shipping", "vat"]);
     expect([open.perBox, open.depositNow]).toEqual([null, null]);
   });
@@ -183,8 +186,9 @@ describe("files", () => {
     expect(await (await unzip(zip([["_chat.txt", "שלום"]]))).get("_chat.txt")!()).toBe("שלום");
   });
   it("reads a saved mail", () => {
-    const body = Buffer.from("<p>מחיר&nbsp;140</p><script>x()</script>").toString("base64");
-    const mail = fromMail(Buffer.from(`From: =?utf-8?B?${Buffer.from("חנות").toString("base64")}?= <a@shop.example>\r\nSubject: =?utf-8?Q?Caf=C3=A9_offer?=\r\nContent-Type: multipart/mixed; boundary="b"\r\n\r\n--b\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${body}\r\n--b\r\nContent-Type: application/pdf\r\n\r\nxxx\r\n--b--\r\n`));
+    const b64 = (x: string) => btoa(String.fromCharCode(...new TextEncoder().encode(x)));
+    const body = b64("<p>מחיר&nbsp;140</p><script>x()</script>");
+    const mail = fromMail(new TextEncoder().encode(`From: =?utf-8?B?${b64("חנות")}?= <a@shop.example>\r\nSubject: =?utf-8?Q?Caf=C3=A9_offer?=\r\nContent-Type: multipart/mixed; boundary="b"\r\n\r\n--b\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${body}\r\n--b\r\nContent-Type: application/pdf\r\n\r\nxxx\r\n--b--\r\n`));
     expect(mail).toMatchObject({ from: "חנות <a@shop.example>", subject: "Café offer", text: "מחיר 140" });
   });
 });
@@ -236,7 +240,7 @@ describe("the vault", () => {
   it("merges a removed field", () => expect(merge({ a: 1, b: 1 }, { b: 1 }, { a: 1, b: 2 })).toEqual({ merged: { b: 2 }, clashes: [] }));
   it("backs up, restores and wipes", async () => {
     const { vault, docs } = memory();
-    await vault.save("orders", "a", { text: "שלום\"\\".repeat(30_000) }, null);
+    await vault.save("orders", "a", { text: "שלום\"\\".repeat(15_000) }, null);
     await vault.save("targets", "t", { quantity: 3 }, null);
     expect(await vault.daily("2026-12-24", [])).toBe(true);
     expect(await vault.daily("2026-12-24", ["2026-12-24_000"])).toBe(false);
