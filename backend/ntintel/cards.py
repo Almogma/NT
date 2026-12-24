@@ -144,6 +144,7 @@ class Deck:
                 "paypal": item.paypal,
             },
             "verification": {
+                "found_at": _clock(item.discovered_at),
                 "verified_at": _clock(item.verified_at),
                 "status": item.status,
                 "sources": [item.url, *item.also_at][:4],
