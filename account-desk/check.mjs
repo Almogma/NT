@@ -1,12 +1,12 @@
 // Opens the page against a stand-in for the private database: `node account-desk/check.mjs [stores.json] [pictures/]`
-// Without a file it uses two made-up records with the ids the steps below need.
+// Without a file it uses two made-up records.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 const { chromium } = createRequire(new URL("../frontend/package.json", import.meta.url))("@playwright/test");
 const sample = (id) => ({
   id, name: `Sample ${id}`, country: "ES", website: "https://shop.example/", lists_naruto: true, score: null, advice: "register", route: "ask", to_buy: "required",
-  audience: null, sign_in: "password", register_url: "https://shop.example/account", automation: "not_stated", paid: null, limits: [], offers: [],
+  audience: null, sign_in: "password", register_url: "https://shop.example/account", automation: "not_stated", paid: null, limits: [], offers: [{ product: "nt-01-en", unit: "booster_box" }],
   evidence: [{ en: "Sample", he: "דוגמה", url: "https://shop.example/terms" }], benefits: [{ kind: "buying", free: true, en: "Sample", he: "דוגמה", url: "https://shop.example/terms" }],
 });
 const [file, pictures] = process.argv.slice(2);
@@ -17,7 +17,7 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 await page.addInitScript((rows) => {
-  const data = { stores: Object.fromEntries(rows.map((r) => [r.id, r])), accounts: {}, addresses: {}, readings: {}, log: {} };
+  const data = { stores: Object.fromEntries(rows.map((r) => [r.id, r])), accounts: {}, addresses: {}, readings: {}, carts: {}, log: {} };
   const heard = {};
   const tell = (name) => heard[name]?.({ docs: Object.entries(data[name]).map(([id, d]) => ({ id, data: () => structuredClone(d) })) });
   window.saved = data;
@@ -34,29 +34,46 @@ assert.equal(await page.locator("article.card").count(), stores.length);
 assert.doesNotMatch(await page.locator("body").innerText(), /\b(undefined|NaN|\[object)/);
 
 // A reviewed batch: choosing does nothing until it is approved.
-await page.locator("[data-pick=nosolomerch]").check();
-await page.locator("[data-pick=gameology]").check();
+const [one, two] = await page.locator("[data-pick]").evaluateAll((boxes) => boxes.map((b) => b.dataset.pick));
+await page.locator(`[data-pick=${one}]`).check();
+await page.locator(`[data-pick=${two}]`).check();
 assert.deepEqual((await saved()).accounts, {});
 await page.locator("[data-batch]").click();
 await page.waitForFunction(() => Object.keys(window.saved.accounts).length === 2);
-assert.equal((await saved()).accounts.gameology.status, "available", "approval is not a created account");
+assert.equal((await saved()).accounts[two].status, "available", "approval is not a created account");
 
 // The status changes only when it was saved.
-await page.locator("[data-edit=nosolomerch]").click();
+await page.locator(`[data-edit=${one}]`).click();
 await page.locator("#d-status").selectOption("active");
 await page.evaluate(() => (window.refuse = true));
 await page.locator("#form .go").click();
 await page.waitForFunction(() => document.querySelector("#say").textContent);
-assert.equal((await saved()).accounts.nosolomerch.status, "available");
+assert.equal((await saved()).accounts[one].status, "available");
 assert.ok(await page.locator("#box").isVisible(), "a failed save keeps the form open");
 await page.evaluate(() => (window.refuse = false));
 await page.locator("#form .go").click();
-await page.waitForFunction(() => window.saved.accounts.nosolomerch.status === "active");
+await page.waitForFunction((id) => window.saved.accounts[id].status === "active", one);
 
 // What someone saved is shown as text, never run.
 await page.evaluate(() => { window.claude.use().then((db) => db.doc("addresses/israel").set({ name: "<img src=x onerror=window.hit=1>", city: "Sample City" })); });
 await page.waitForFunction(() => document.querySelector("#addresses bdi"));
 assert.equal(await page.evaluate(() => window.hit), undefined);
+
+// A cart check keeps only what was seen. An empty one is not saved.
+await page.locator("#add-cart").click();
+await page.locator("#form .go").click();
+await page.waitForFunction(() => document.querySelector("#say").textContent);
+assert.deepEqual((await saved()).carts, {});
+const listing = await page.locator("#d-listing").inputValue();
+await page.locator("#d-add_to_cart").selectOption("yes");
+await page.locator("#d-ships_to_israel").selectOption("no");
+await page.locator("#d-shipping_cost").fill("0");
+await fits();
+await page.locator("#form .go").click();
+await page.waitForFunction(() => Object.keys(window.saved.carts).length === 1);
+const [cart] = Object.values((await saved()).carts);
+assert.deepEqual([cart.listing, cart.member, cart.add_to_cart, cart.ships_to_israel, cart.ships_to_us, cart.shipping_cost, cart.total], [listing, false, true, false, null, 0, null]);
+assert.equal(await page.locator("#carts article").count(), 1);
 
 const { routes, tiers, strong } = await page.evaluate(() => ({
   routes: [window.desk.routes({ goods: 100, direct: 60, domestic: 10, onward: 30, boxes: 2, cases: null }), window.desk.routes({ goods: 100, direct: null, domestic: 10, onward: 30, boxes: 1, cases: 0 })],

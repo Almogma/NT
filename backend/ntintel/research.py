@@ -53,6 +53,7 @@ MAY_CHANGE = {
         "credibility",
         "checks",
         "accounts",
+        "checkouts",
         "he",
     )
 }
@@ -69,6 +70,7 @@ KEPT = (
     "credibility",
     "checks",
     "accounts",
+    "checkouts",
 )
 MOST_ADDED = 60  # of one kind in one run; more than this means something went wrong
 MOST_CHANGED = 150
@@ -90,7 +92,7 @@ SUPPLIER_TOPICS = ("shipping", "payments", "contact")
 
 
 def key(name: str, record) -> str:
-    if name == "offers":
+    if name in ("offers", "checkouts"):
         return f"{record.supplier}/{record.product}/{record.unit}"
     if name == "msrp":
         return f"{record.product}/{record.region}/{record.unit}"
@@ -278,7 +280,28 @@ def compare(before: Dataset, now: Dataset) -> Comparison:
         for s in now.suppliers
         if s.status == "verified_supplier" and s.id not in trusted
     ]
+    result.refusals += _carts_claimed(before, now)
     return result
+
+
+def _carts_claimed(before: Dataset, now: Dataset) -> list[str]:
+    """Only a person sees a cart or gets an answer from a shop, so the research cannot add either,
+    nor lose one."""
+
+    def by_people(data: Dataset) -> dict[tuple[str, str], object]:
+        return {
+            (key("checkouts", record), fact.fact): fact
+            for record in data.checkouts
+            for fact in record.facts
+            if fact.method in ("cart", "store_reply")
+        }
+
+    was, are = by_people(before), by_people(now)
+    return [
+        f"checkouts: {where} {fact} was read by a person, and only a person may change it"
+        for where, fact in sorted(was.keys() | are.keys())
+        if was.get((where, fact)) != are.get((where, fact))
+    ]
 
 
 def git(*arguments: str) -> str:
