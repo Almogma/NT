@@ -68,7 +68,8 @@ WORDS = {
         "unknown": "not stated",
         "now": "🟢 Open now at reliable stores",
         "now_text": "Open for orders when last read, at the time on each card. Not news."
-        " Stores with a credibility score of 70 and above. ❔ means that shipping there is not confirmed.",
+        " Stores with a credibility score of 70 and above. ❔ means that shipping"
+        " there is not confirmed.",
         "now_none": "Right now no reliable store that ships to Israel or the USA has a box or a"
         " case open.",
         "waiting": "⏳ Sold out, and watched",
