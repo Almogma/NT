@@ -1005,8 +1005,8 @@
     "name": "Weatherlight Games",
     "country": "PT",
     "website": "https://www.weatherlightgames.pt/",
-    "reason": "Bandai names it in its shop list for the Gundam trial event. It lists an English OP-14 One Piece box at EUR 179.90. Its delivery policy has not been read.",
-    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מציגה קופסת One Piece OP-14 באנגלית ב-179.90 אירו. מדיניות המשלוחים שלה עוד לא נקראה.",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. It lists an English OP-14 One Piece box at EUR 179.90. Its delivery policy covers only mainland Portugal and does not mention Israel.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מציגה קופסת One Piece OP-14 באנגלית ב-179.90 אירו. מדיניות המשלוחים שלה עוסקת רק בפורטוגל היבשתית ולא מזכירה את ישראל.",
     "next_step": "Read its terms, shipping page and Bandai products.",
     "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
     "found_at": "2026-12-24T12:57:25Z"
@@ -1020,17 +1020,6 @@
     "reason_he": "Bandai מציינת אותה כמארגנת אירועים רשמיים. עמוד המשלוחים שלה עוסק רק באירלנד ובצפון אירלנד.",
     "next_step": "Read its terms, shipping page and Bandai products.",
     "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
-    "found_at": "2026-12-24T12:57:25Z"
-  },
-  {
-    "id": "isengard-cy",
-    "name": "Isengard Fantasy Shop",
-    "country": "CY",
-    "website": null,
-    "reason": "Bandai names it in its shop list for the Gundam trial event. It is the only shop in Cyprus on that list.",
-    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא החנות היחידה בקפריסין ברשימה.",
-    "next_step": "Find its website.",
-    "next_step_he": "למצוא את האתר שלה.",
     "found_at": "2026-12-24T12:57:25Z"
   },
   {
@@ -1098,5 +1087,27 @@
     "next_step": "Read its terms, shipping page and Bandai products.",
     "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
     "found_at": "2026-12-24T12:57:25Z"
+  },
+  {
+    "id": "tokyotoys-uk",
+    "name": "TokyoToys",
+    "country": "GB",
+    "website": "https://tokyotoys.com/",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. It sells One Piece boxes. Its checkout lists the US, not Israel by name.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מוכרת קופסאות One Piece. בקופה שלה מופיעה ארה\"ב, וישראל לא מופיעה בשמה.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T14:01:20Z"
+  },
+  {
+    "id": "tolarie-cz",
+    "name": "Tolarie",
+    "country": "CZ",
+    "website": "https://tolarie.store/en",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. It sells One Piece. Its shipping countries were not found.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מוכרת One Piece. לא נמצאו מדינות המשלוח שלה.",
+    "next_step": "Read its terms, shipping page and Bandai products.",
+    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "found_at": "2026-12-24T14:01:20Z"
   }
 ]

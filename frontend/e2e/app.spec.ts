@@ -431,6 +431,31 @@ test("the back button closes an open form", async ({ page }) => {
   await expect(page.locator("#sheet [name=url]")).toBeVisible();
 });
 
+test("a form that was drawn before its address event came stays open", async ({ page }) => {
+  // Live data can redraw the page in between, so the late event finds the form open already.
+  await page.addInitScript(() => {
+    let held = false;
+    addEventListener("hashchange", (event) => {
+      if (held || !event.newURL.endsWith("#/feed?add=1")) return;
+      held = true;
+      event.stopImmediatePropagation();
+      const { oldURL, newURL } = event;
+      dispatchEvent(new Event("nt:language"));
+      setTimeout(() => {
+        dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL }));
+        document.documentElement.dataset.late = "";
+      }, 500);
+    }, true);
+  });
+  await page.goto("#/feed");
+  await expect(page.locator(".view-feed")).toBeVisible();
+  await page.goto("#/feed?add=1");
+  await expect(page.locator("html")).toHaveAttribute("data-late", "");
+  await page.waitForTimeout(300);
+  await expect(page.locator("#sheet [name=url]")).toBeVisible();
+  expect(page.url()).toContain("add=1");
+});
+
 test("a form stays open when the address changes twice in a row", async ({ page }) => {
   // On a busy computer the event of the second change arrives late, after the page was drawn for the first.
   await page.addInitScript(() => {

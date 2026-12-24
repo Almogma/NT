@@ -220,7 +220,13 @@ window.addEventListener("hashchange", (event) => {
   // and closing the first of the two would take the address back.
   if (event.newURL && event.newURL !== location.href) return;
   // The back button closes a form that is open over the page. A redraw of the same page has no old address.
-  if (event.oldURL) document.querySelector<HTMLDialogElement>("#sheet[open]")?.close();
+  // Its listeners go with it: they take the address back when a reader closes the form, and here it has already changed.
+  const sheet = event.oldURL && document.querySelector<HTMLDialogElement>("#sheet[open]");
+  if (sheet) {
+    const empty = sheet.cloneNode(false) as HTMLDialogElement;
+    empty.removeAttribute("open");
+    sheet.replaceWith(empty);
+  }
   void render();
 });
 window.addEventListener("nt:language", () => {
