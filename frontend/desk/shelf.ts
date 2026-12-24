@@ -4,7 +4,7 @@ import { RULES } from "../src/credibility";
 import { offers, suppliers, type Supplier } from "../src/data";
 import { isOpen } from "../src/offers";
 import type { Rates } from "../src/money";
-import { delivers } from "../src/stores";
+import { accepts, destinationsOf } from "../src/destinations";
 import { committed, type Scores } from "./calc";
 import type { Order } from "./model";
 import { above } from "./scenario";
@@ -121,9 +121,13 @@ export interface Shelf {
   saved: string[];
   relation(id: string): Relation;
 }
+/** By the site's own rule: a store that ships to the USA counts as shipping to ShipMyCards unless it refuses forwarders, and an old answer is not a yes. */
+export function publicly(s: Supplier, to: "israel" | "shipmycards"): "yes" | "no" | "unknown" | "reverify" {
+  const a = destinationsOf(s)[to];
+  return accepts(a) ? "yes" : a.status === "unsupported" || a.status === "restricted" ? "no" : a.status === "reverify" ? "reverify" : "unknown";
+}
 /** An answer the store gave the owner counts here, and only here. */
-export const reaches = (s: Supplier, to: "israel" | "usa", r: Relation): "yes" | "no" | "unknown" =>
-  to === "israel" && r.answered !== null ? (r.answered ? "yes" : "no") : delivers(s, to);
+export const reaches = (s: Supplier, to: "israel" | "shipmycards", r: Relation): ReturnType<typeof publicly> => (to === "israel" && r.answered !== null ? (r.answered ? "yes" : "no") : publicly(s, to));
 
 export function find(shelf: Shelf, { by, to, q }: Pick<SavedView, "by" | "to" | "q">, words: (s: Supplier) => string): Supplier[] {
   const inside = by.startsWith("col.") ? new Set(shelf.collections.find((c) => c.id === by.slice(4) && !c.deleted)?.stores) : null;
@@ -137,11 +141,11 @@ export function find(shelf: Shelf, { by, to, q }: Pick<SavedView, "by" | "to" | 
     if (by === "bought" && !r.bought) return false;
     if (by === "talking" && !r.talking) return false;
     if (by === "note" && !note) return false;
-    const [israel, usa] = [reaches(s, "israel", r), reaches(s, "usa", r)];
+    const [israel, usa] = [reaches(s, "israel", r), reaches(s, "shipmycards", r)];
     if (to === "israel" && israel !== "yes") return false;
     if (to === "usa" && usa !== "yes") return false;
     if (to === "both" && (israel !== "yes" || usa !== "yes")) return false;
-    if (to === "ask" && israel !== "unknown") return false;
+    if (to === "ask" && (israel === "yes" || israel === "no")) return false;
     const text = `${words(s)} ${note}`.toLowerCase();
     return parts.every((p) => text.includes(p));
   }).toSorted((a, b) => a.name.localeCompare(b.name));
@@ -162,7 +166,7 @@ export function storesFor(idea: Idea, shelf: Shelf, scores: Scores, rates: Rates
   }).map((o) => o.supplier));
   const fits: Record<Exclude<Idea, "contact">, (s: Supplier) => boolean> = {
     israel: (s) => reaches(s, "israel", shelf.relation(s.id)) === "yes" && (scores(s.id).score ?? 0) >= RULES.bands.credible,
-    usa: (s) => delivers(s, "usa") === "yes",
+    usa: (s) => publicly(s, "shipmycards") === "yes",
     japan: (s) => s.country === "JP" && wholesale(s),
     malaysia: (s) => s.country === "MY",
     cases: (s) => s.sells_cases === true && (s.naruto_languages.includes("en") || offers.some((o) => o.supplier === s.id && o.product.endsWith("-en"))),
