@@ -3456,7 +3456,20 @@
             "quote": null
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "country": "CA",
+          "city": "Toronto",
+          "scope": null,
+          "url": "https://bananagames.ca/en-us/collections/naruto-card-game",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page",
+          "text": "Ships orders to the US from Toronto.",
+          "text_he": "הזמנות לארה״ב יוצאות מטורונטו.",
+          "quote": "Ships from Toronto to the US. Duties and taxes are added at checkout."
+        }
+      ]
     },
     "payments": [],
     "terms": [],
@@ -4036,7 +4049,20 @@
             "quote": "U.S. orders have all import duties covered by us"
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "country": "JP",
+          "city": "Saitama",
+          "scope": null,
+          "url": "https://japantcgdirect.com/",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page",
+          "text": "Ships from its base in Saitama.",
+          "text_he": "שולחת מהמשרד שלה בסאיטמה.",
+          "quote": "direct from our Saitama HQ"
+        }
+      ]
     },
     "payments": [
       {
@@ -6294,7 +6320,20 @@
           "text_he": "מספקת לארה״ב ב-DHL Express, בדרך כלל תוך 2 עד 5 ימי עסקים.",
           "quote": "For the United States and Canada, typical delivery is 2-5 business days via DHL Express."
         }
-      }
+      },
+      "origins": [
+        {
+          "country": "JP",
+          "city": "Tokyo",
+          "scope": null,
+          "url": "https://tcg-akiba.com/",
+          "checked_at": "2026-12-24T06:39:00Z",
+          "kind": "retailer_page",
+          "text": "Ships from Tokyo.",
+          "text_he": "שולחת מטוקיו.",
+          "quote": "Full visibility from Tokyo to your door."
+        }
+      ]
     },
     "payments": [
       {
@@ -6429,7 +6468,20 @@
             "quote": "including the United States, United Kingdom, across Europe, and throughout Asia."
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "country": "JP",
+          "city": null,
+          "scope": null,
+          "url": "https://www.ganeshacards.com/",
+          "checked_at": "2026-12-23T23:23:00Z",
+          "kind": "retailer_page",
+          "text": "Exports its products from Japan.",
+          "text_he": "מייצאת את המוצרים מיפן.",
+          "quote": "We export authentic sealed Japanese trading card products from Japan."
+        }
+      ]
     },
     "payments": [
       {
@@ -7695,7 +7747,23 @@
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
           }
-        ]
+        ],
+        "cost": {
+          "url": "https://tcg-korea.com/policies/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page",
+          "text": "$20 by FedEx, or free from $150. The page gives one price for every destination.",
+          "text_he": "20 דולר ב-FedEx, או חינם מ-150 דולר. הדף נותן מחיר אחד לכל היעדים.",
+          "quote": null
+        },
+        "delivery_time": {
+          "url": "https://tcg-korea.com/policies/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page",
+          "text": "2 to 6 business days, to every destination.",
+          "text_he": "2 עד 6 ימי עסקים, לכל היעדים.",
+          "quote": "2 – 6 Business days (Monday to Friday)."
+        }
       }
     },
     "payments": [
@@ -8462,7 +8530,15 @@
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
           }
-        ]
+        ],
+        "delivery_time": {
+          "url": "https://aquitaz.se/policies/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page",
+          "text": "5 to 20 business days for deliveries abroad.",
+          "text_he": "5 עד 20 ימי עסקים למשלוחים לחו״ל.",
+          "quote": "5-20 business days after dispatch"
+        }
       }
     },
     "payments": [
@@ -8499,7 +8575,20 @@
       }
     ],
     "discovered_at": "2026-12-23T19:00:00Z",
-    "verified_at": "2026-12-23T19:00:00Z"
+    "verified_at": "2026-12-23T19:00:00Z",
+    "premises": [
+      {
+        "use": "store",
+        "country": "SE",
+        "city": "Värnamo",
+        "url": "https://aquitaz.se/policies/shipping-policy",
+        "checked_at": "2026-12-24T08:22:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Värnamo.",
+        "text_he": "יש לה חנות בוורנמו.",
+        "quote": null
+      }
+    ]
   },
   {
     "id": "dracoon",
@@ -8881,7 +8970,31 @@
       }
     ],
     "discovered_at": "2026-12-23T18:59:56Z",
-    "verified_at": "2026-12-23T21:12:00Z"
+    "verified_at": "2026-12-23T21:12:00Z",
+    "premises": [
+      {
+        "use": "store",
+        "country": "IT",
+        "city": "Arcola",
+        "url": "https://baruzcard.it/policies/shipping-policy",
+        "checked_at": "2026-12-24T08:22:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Arcola, in the province of La Spezia.",
+        "text_he": "יש לה חנות בארקולה, במחוז לה ספציה.",
+        "quote": null
+      },
+      {
+        "use": "registered",
+        "country": "IT",
+        "city": "Luni",
+        "url": "https://baruzcard.it/policies/shipping-policy",
+        "checked_at": "2026-12-24T08:22:00Z",
+        "kind": "retailer_page",
+        "text": "Its registered seat is in Luni, in the province of La Spezia.",
+        "text_he": "הכתובת הרשומה שלה היא בלוני, במחוז לה ספציה.",
+        "quote": null
+      }
+    ]
   },
   {
     "id": "metamorph-center",
@@ -8939,19 +9052,19 @@
       "restrictions": null,
       "insurance": null,
       "tracking": null,
-      "usa": {
-        "answer": "yes",
-        "evidence": [
-          {
-            "url": "https://metamorphcenter.com/meta.json",
-            "checked_at": "2026-12-24T07:22:00Z",
-            "kind": "retailer_page",
-            "text": "The US is in the shop's checkout country list.",
-            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
-            "quote": null
-          }
-        ]
-      }
+      "origins": [
+        {
+          "country": "ES",
+          "city": "Barcelona",
+          "scope": null,
+          "url": "https://metamorphcenter.com/policies/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page",
+          "text": "Ships from Barcelona.",
+          "text_he": "שולחת מברצלונה.",
+          "quote": "envío 24-72 h desde Barcelona."
+        }
+      ]
     },
     "payments": [],
     "terms": [],
@@ -9430,7 +9543,7 @@
     "website": "https://www.mypops.ca/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -9480,7 +9593,7 @@
     "sells_cases": null,
     "links": [],
     "shipping": {
-      "status": "international_unconfirmed",
+      "status": "no",
       "evidence": [
         {
           "url": "https://www.mypops.ca/meta.json",
@@ -9489,6 +9602,14 @@
           "text": "The checkout country list has a catch-all entry but does not name Israel.",
           "text_he": "ברשימת המדינות בקופה יש אפשרות כללית לשאר העולם, אבל ישראל לא מוזכרת בה.",
           "quote": null
+        },
+        {
+          "url": "https://www.mypops.ca/policies/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy says it ships to Canada and the United States only, so not to Israel.",
+          "text_he": "לפי מדיניות המשלוחים היא שולחת רק לקנדה ולארה״ב, ולכן לא לישראל.",
+          "quote": "we ship to Canada and United States only."
         }
       ],
       "carriers": [],
@@ -9508,9 +9629,41 @@
             "text": "The US is in the shop's checkout country list.",
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
+          },
+          {
+            "url": "https://www.mypops.ca/policies/shipping-policy",
+            "checked_at": "2026-12-24T08:22:00Z",
+            "kind": "retailer_page",
+            "text": "The shipping policy names the United States.",
+            "text_he": "מדיניות המשלוחים מציינת את ארה״ב.",
+            "quote": "we ship to Canada and United States only."
           }
         ]
-      }
+      },
+      "origins": [
+        {
+          "country": "US",
+          "city": null,
+          "scope": "US orders",
+          "url": "https://www.mypops.ca/policies/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page",
+          "text": "Ships US orders from its warehouse in the United States.",
+          "text_he": "הזמנות לארה״ב יוצאות מהמחסן שלה בארה״ב.",
+          "quote": "US orders will be shipped from our US warehouse."
+        },
+        {
+          "country": "CA",
+          "city": null,
+          "scope": "Canadian orders",
+          "url": "https://www.mypops.ca/policies/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page",
+          "text": "Ships Canadian orders from its warehouse in Canada.",
+          "text_he": "הזמנות לקנדה יוצאות מהמחסן שלה בקנדה.",
+          "quote": "Canada orders will be shipped from our Canada warehouse."
+        }
+      ]
     },
     "payments": [
       {
@@ -11435,7 +11588,23 @@
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
           }
-        ]
+        ],
+        "cost": {
+          "url": "https://kimstcgstore.com/pages/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page",
+          "text": "Free from 300 US dollars. For the United States it pays the duties and taxes itself.",
+          "text_he": "חינם מ-300 דולר. לארה״ב היא משלמת בעצמה את המכס והמסים.",
+          "quote": "Import duties and taxes are covered by us. There is nothing extra to pay on delivery."
+        },
+        "delivery_time": {
+          "url": "https://kimstcgstore.com/pages/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page",
+          "text": "Usually 3 to 7 business days after dispatch.",
+          "text_he": "בדרך כלל 3 עד 7 ימי עסקים אחרי היציאה.",
+          "quote": "typically takes 3-7 business days, depending on destination and customs clearance."
+        }
       }
     },
     "payments": [
