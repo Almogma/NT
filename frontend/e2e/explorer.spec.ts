@@ -144,6 +144,7 @@ test("a collection is made from a card, filters the list, and stays after a relo
 test("every part of a store's page opens at its own address", async ({ page }) => {
   await cloud(page);
   await page.goto("./#/suppliers?id=nosolomerch");
+  await page.locator("#main .tabs a").first().waitFor();
   const parts = await page.locator("#main .tabs a").evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
   expect(parts).toHaveLength(10);
   for (const hash of parts) {
@@ -228,15 +229,4 @@ test("on a narrow phone nothing in the top bar covers the name", async ({ page }
     // A bar that is too wide makes a phone draw the whole page wider than its screen.
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   }
-});
-
-test("stores that stand in Israel are one press away, apart from those that ship there", async ({ page }) => {
-  await page.goto("./one-piece/#/suppliers");
-  const local = page.locator(".quick [data-local]");
-  const promised = Number(await local.locator("b").innerText());
-  await expect(page.locator('.quick [data-destination="israel"]:not([data-local])')).toBeVisible();
-  await local.click();
-  await expect(local).toHaveAttribute("aria-current", "true");
-  await expect(page).toHaveURL(/country=IL/);
-  await expect(page.locator("#main .supplier")).toHaveCount(promised);
 });

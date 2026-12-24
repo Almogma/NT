@@ -14,7 +14,7 @@ test("the proof opens on the card, with links to the pages", async ({ page }) =>
 test("the stores open in groups from the most reliable down, and can be ordered otherwise", async ({ page }) => {
   await page.goto("./#/suppliers");
   await expect(page.locator(".group-title").first()).toContainText("Reliable stores");
-  const scores = (await page.locator("#main .orders").first().locator(".ring b").allInnerTexts()).map(Number);
+  const scores = (await page.locator("#main .orders").first().locator("summary .ring b").allInnerTexts()).map(Number);
   expect(scores.length).toBeGreaterThan(1);
   expect(scores).toEqual(scores.toSorted((a, b) => b - a));
   await openFilters(page);

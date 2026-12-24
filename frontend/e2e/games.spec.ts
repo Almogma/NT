@@ -99,3 +99,14 @@ test("One Piece has the same dashboard with its own sets", async ({ page }) => {
   await expect(page.locator(".market-table").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test("stores that stand in Israel are one press away, apart from those that ship there", async ({ page }) => {
+  await page.goto("one-piece/#/suppliers");
+  const local = page.locator(".quick [data-local]");
+  const promised = Number(await local.locator("b").innerText());
+  await expect(page.locator('.quick [data-destination="israel"]:not([data-local])')).toBeVisible();
+  await local.click();
+  await expect(local).toHaveAttribute("aria-current", "true");
+  await expect(page).toHaveURL(/country=IL/);
+  await expect(page.locator("#main .supplier")).toHaveCount(promised);
+});
