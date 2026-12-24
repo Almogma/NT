@@ -88,6 +88,14 @@
   {"host": "stompinggroundstcg.com", "reason": "Its terms bar robots or scraping."},
   {"host": "gtgames.ca", "reason": "Its terms bar robots or scraping."},
   {"host": "masterofgames.es", "reason": "Its terms make a user answer for damage from robots and crawlers. Treated as closed to be safe."},
-  {"host": "titantoyz.com", "reason": "Its terms bar robots or scraping."},
-  {"host": "carddynasty.ca", "reason": "Its terms bar robots or scraping."}
+  {"host": "ninpostore.com", "reason": "Its terms bar automated reading."},
+  {"host": "carddynasty.ca", "reason": "Its terms bar automated reading."},
+  {"host": "titantoyz.com", "reason": "Its terms bar automated reading."},
+  {"host": "nexus-entertainment.com", "reason": "Its terms bar automated reading."},
+  {"host": "jandjgamingfactory.com", "reason": "Its terms bar automated reading."},
+  {"host": "uturitrading.com", "reason": "Its terms bar automated reading."},
+  {"host": "herotcg.eu", "reason": "Its terms bar automated reading."},
+  {"host": "collectorscache.com", "reason": "Its robots.txt or its protection keeps programs out."},
+  {"host": "wargenwargames.com", "reason": "Its robots.txt or its protection keeps programs out."},
+  {"host": "blowoutcards.com", "reason": "Its robots.txt or its protection keeps programs out."}
 ]
