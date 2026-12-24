@@ -1051,7 +1051,11 @@
       "Jewelry Bonney"
     ],
     "counted_in": "ja",
-    "picture": null,
+    "picture": {
+      "file": "eb-04.webp",
+      "source": "https://www.onepiece-cardgame.com/renewal/images/products/boosters/eb04/sp/mv.webp",
+      "cut_out": false
+    },
     "source": {
       "url": "https://www.onepiece-cardgame.com/products/boosters/eb04.php",
       "checked_at": "2026-12-24T13:15:00Z",
