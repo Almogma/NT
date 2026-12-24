@@ -1,5 +1,6 @@
 /** Offers and posts the user found and added by hand, for the groups and chats no program may read. Kept in this browser. */
-import { offers, products, type Money } from "./data";
+import { offers, type Money } from "./data";
+import { identify } from "./identity";
 import { posts, type Post, type PostKind } from "./social";
 import { load, save } from "./store";
 
@@ -99,14 +100,15 @@ export function readText(text: string): Partial<Find> {
     const currency = SIGNS.find(([sign]) => sign.test(priced[1] ?? priced[4]!))?.[1];
     if (currency) found.price = { amount: toNumber(priced[2] ?? priced[3]!), currency };
   }
-  const japanese = /japan|\bJP\b|日本|יפני/i.test(body) || languageOf(body) === "ja";
-  const codes = [...new Set((body.match(/\bNT[A-Z]{0,2}[-\s]?\d{2}\b/gi) ?? []).map((c) => c.toUpperCase().replace(/[-\s]/g, "")))];
-  const named = products.filter((p) => p.code && codes.includes(p.code.toUpperCase().replace(/[-\s]/g, "")) && p.language === (japanese ? "ja" : "en"));
-  if (named.length) found.products = named.map((p) => p.id);
-  if (/\bcases?\b|carton|קרטון|カートン|箱入/i.test(body)) found.unit = "booster_case";
-  else if (/\bbox(es)?\b|display|קופס|ボックス|BOX/i.test(body)) found.unit = "booster_box";
+  const read = identify({ title: body });
+  if (read.product) found.products = [read.product];
+  if (read.unit) found.unit = read.unit;
+  if (read.price_kind === "deposit" && found.price) {
+    found.deposit = found.price;
+    delete found.price;
+  }
   if (/restock|back in stock|חזר למלאי|再入荷/i.test(body)) found.kind = "restock";
   else if (/allocation|הקצא/i.test(body)) found.kind = "allocation";
-  else if (/waiting list|waitlist|interest|רשימת המתנה/i.test(body)) found.kind = "interest_list";
+  else if (/interest/i.test(body) || read.price_kind === "interest") found.kind = "interest_list";
   return found;
 }

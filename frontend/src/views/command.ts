@@ -167,7 +167,7 @@ export const command: View = {
           <div class="hero-head"><p class="eyebrow">${t("command.eyebrow")}</p>
           <h1 tabindex="-1">${t("command.headline")}</h1></div>
           <div class="hero-body"><div class="counts">${count(now, launch)}${count(now, launchJa)}</div>
-          <p class="hero-actions"><a class="button primary" href="#/products?id=${main.id}">${icon("cards")}${t("home.view")}</a><a class="button" href="#/alerts?product=${main.id}">${icon("bell")}${t("home.alert")}</a></p></div>
+          <p class="hero-actions"><a class="button primary" href="#/products?id=${main.id}">${icon("cards")}${t("home.view")}</a><a class="button" href="#/launch">${icon("rocket")}${t("nav.launch")}</a><a class="button" href="#/alerts?product=${main.id}">${icon("bell")}${t("home.alert")}</a></p></div>
         </div>
         ${cover
           ? html`<img class="cover" src="${cover.src}" width="${cover.width}" height="${cover.height}" alt="${t("home.cover.alt")}" fetchpriority="high" />`

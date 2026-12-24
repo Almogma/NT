@@ -1,0 +1,706 @@
+{
+ "today": "2026-12-24",
+ "cases": [
+  {
+   "name": "nothing is known",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": null,
+   "status": "needs_verification",
+   "risks": [],
+   "record": null,
+   "expected": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown"
+   },
+   "reasons": [
+    "not_stated"
+   ]
+  },
+  {
+   "name": "released and in stock",
+   "state": "in_stock",
+   "released_on": "2026-10-01",
+   "terms": null,
+   "status": "needs_verification",
+   "risks": [],
+   "record": null,
+   "expected": {
+    "kind": "in_hand",
+    "confidence": 95,
+    "level": "high"
+   },
+   "reasons": [
+    "in_hand"
+   ]
+  },
+  {
+   "name": "in stock before the release proves nothing",
+   "state": "in_stock",
+   "released_on": "2027-06-25",
+   "terms": null,
+   "status": "needs_verification",
+   "risks": [],
+   "record": null,
+   "expected": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown"
+   },
+   "reasons": [
+    "not_stated",
+    "stock_before_release"
+   ]
+  },
+  {
+   "name": "in stock without a release date proves nothing",
+   "state": "in_stock",
+   "released_on": null,
+   "terms": null,
+   "status": "needs_verification",
+   "risks": [],
+   "record": null,
+   "expected": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown"
+   },
+   "reasons": [
+    "not_stated",
+    "stock_before_release"
+   ]
+  },
+  {
+   "name": "an interest list beats what the store says of pre-orders",
+   "state": "interest_list",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "retailer_confirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [],
+   "record": null,
+   "expected": {
+    "kind": "interest_list",
+    "confidence": 10,
+    "level": "low"
+   },
+   "reasons": [
+    "interest_list"
+   ]
+  },
+  {
+   "name": "the store confirms",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "retailer_confirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [],
+   "record": null,
+   "expected": {
+    "kind": "retailer_confirmed",
+    "confidence": 65,
+    "level": "medium"
+   },
+   "reasons": [
+    "retailer_confirmed"
+   ]
+  },
+  {
+   "name": "the store confirms and earlier pre-orders arrived",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "retailer_confirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [],
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-20T12:00:00Z",
+    "findings": [],
+    "risks": [],
+    "searched": [],
+    "reviews": [
+     {
+      "platform": "trustpilot",
+      "url": "https://www.trustpilot.com/review/shop.example",
+      "rating": 4,
+      "scale": 5,
+      "count": 50,
+      "as_of": "2026-12-20T12:00:00Z",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "themes": [
+       {
+        "topic": "preorder",
+        "direction": "positive",
+        "reports": "several",
+        "latest": "2026-10",
+        "cards": true,
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "kind": "retailer_confirmed",
+    "confidence": 80,
+    "level": "high"
+   },
+   "reasons": [
+    "retailer_confirmed",
+    "past_kept"
+   ]
+  },
+  {
+   "name": "the distributor confirms, never above the limit",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "distributor_confirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [],
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-20T12:00:00Z",
+    "findings": [],
+    "risks": [],
+    "searched": [],
+    "reviews": [
+     {
+      "platform": "trustpilot",
+      "url": "https://www.trustpilot.com/review/shop.example",
+      "rating": 4,
+      "scale": 5,
+      "count": 50,
+      "as_of": "2026-12-20T12:00:00Z",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "themes": [
+       {
+        "topic": "allocation",
+        "direction": "positive",
+        "reports": "several",
+        "latest": "2026-10",
+        "cards": null,
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "kind": "distributor_confirmed",
+    "confidence": 95,
+    "level": "high"
+   },
+   "reasons": [
+    "distributor_confirmed",
+    "past_kept"
+   ]
+  },
+  {
+   "name": "it may be cut and buyers report trouble",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "depends_on_distributor",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": {
+     "value": "yes",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [],
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-20T12:00:00Z",
+    "findings": [],
+    "risks": [],
+    "searched": [],
+    "reviews": [
+     {
+      "platform": "trustpilot",
+      "url": "https://www.trustpilot.com/review/shop.example",
+      "rating": 4,
+      "scale": 5,
+      "count": 50,
+      "as_of": "2026-12-20T12:00:00Z",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "themes": [
+       {
+        "topic": "preorder",
+        "direction": "negative",
+        "reports": "several",
+        "latest": "2026-10",
+        "cards": null,
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "kind": "depends_on_distributor",
+    "confidence": 10,
+    "level": "low"
+   },
+   "reasons": [
+    "depends_on_distributor",
+    "reducible",
+    "past_broken"
+   ]
+  },
+  {
+   "name": "old reports count half",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "unconfirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [],
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-20T12:00:00Z",
+    "findings": [],
+    "risks": [],
+    "searched": [],
+    "reviews": [
+     {
+      "platform": "trustpilot",
+      "url": "https://www.trustpilot.com/review/shop.example",
+      "rating": 4,
+      "scale": 5,
+      "count": 50,
+      "as_of": "2026-12-20T12:00:00Z",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "themes": [
+       {
+        "topic": "preorder",
+        "direction": "positive",
+        "reports": "several",
+        "latest": "2024-10",
+        "cards": null,
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "kind": "unconfirmed",
+    "confidence": 32,
+    "level": "low"
+   },
+   "reasons": [
+    "unconfirmed",
+    "past_kept"
+   ]
+  },
+  {
+   "name": "reports of other goods do not count",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "unconfirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [],
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-20T12:00:00Z",
+    "findings": [],
+    "risks": [],
+    "searched": [],
+    "reviews": [
+     {
+      "platform": "trustpilot",
+      "url": "https://www.trustpilot.com/review/shop.example",
+      "rating": 4,
+      "scale": 5,
+      "count": 50,
+      "as_of": "2026-12-20T12:00:00Z",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "themes": [
+       {
+        "topic": "preorder",
+        "direction": "negative",
+        "reports": "several",
+        "latest": "2026-10",
+        "cards": false,
+        "text": "Invented",
+        "text_he": "מומצא"
+       },
+       {
+        "topic": "delivery",
+        "direction": "positive",
+        "reports": "several",
+        "latest": "2026-10",
+        "cards": null,
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "kind": "unconfirmed",
+    "confidence": 25,
+    "level": "low"
+   },
+   "reasons": [
+    "unconfirmed"
+   ]
+  },
+  {
+   "name": "experience alone gives a value",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": null,
+   "status": "needs_verification",
+   "risks": [],
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-20T12:00:00Z",
+    "findings": [],
+    "risks": [],
+    "searched": [],
+    "reviews": [
+     {
+      "platform": "trustpilot",
+      "url": "https://www.trustpilot.com/review/shop.example",
+      "rating": 4,
+      "scale": 5,
+      "count": 50,
+      "as_of": "2026-12-20T12:00:00Z",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "themes": [
+       {
+        "topic": "preorder",
+        "direction": "positive",
+        "reports": "several",
+        "latest": "2026-10",
+        "cards": null,
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "kind": "unconfirmed",
+    "confidence": 40,
+    "level": "low"
+   },
+   "reasons": [
+    "not_stated",
+    "past_kept"
+   ]
+  },
+  {
+   "name": "the strongest report counts once",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": null,
+   "status": "needs_verification",
+   "risks": [],
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-20T12:00:00Z",
+    "findings": [],
+    "risks": [],
+    "searched": [],
+    "reviews": [
+     {
+      "platform": "trustpilot",
+      "url": "https://www.trustpilot.com/review/shop.example",
+      "rating": 4,
+      "scale": 5,
+      "count": 50,
+      "as_of": "2026-12-20T12:00:00Z",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "themes": [
+       {
+        "topic": "preorder",
+        "direction": "negative",
+        "reports": "one",
+        "latest": "2026-10",
+        "cards": null,
+        "text": "Invented",
+        "text_he": "מומצא"
+       },
+       {
+        "topic": "allocation",
+        "direction": "negative",
+        "reports": "one",
+        "latest": "2023-10",
+        "cards": null,
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "kind": "unconfirmed",
+    "confidence": 18,
+    "level": "low"
+   },
+   "reasons": [
+    "not_stated",
+    "past_broken"
+   ]
+  },
+  {
+   "name": "without a confirmation it stays under the limit",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "expected",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [],
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-20T12:00:00Z",
+    "findings": [],
+    "risks": [],
+    "searched": [],
+    "reviews": [
+     {
+      "platform": "trustpilot",
+      "url": "https://www.trustpilot.com/review/shop.example",
+      "rating": 4,
+      "scale": 5,
+      "count": 50,
+      "as_of": "2026-12-20T12:00:00Z",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "themes": [
+       {
+        "topic": "preorder",
+        "direction": "positive",
+        "reports": "several",
+        "latest": "2026-10",
+        "cards": null,
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "kind": "expected",
+    "confidence": 60,
+    "level": "medium"
+   },
+   "reasons": [
+    "expected",
+    "past_kept"
+   ]
+  },
+  {
+   "name": "a high risk store stays low",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "retailer_confirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "high_risk",
+   "risks": [
+    {
+     "url": "https://news.example/shop",
+     "checked_at": "2026-12-20T12:00:00Z",
+     "kind": "third_party_report",
+     "text": "Invented",
+     "text_he": "מומצא",
+     "quote": null,
+     "rule": "refund_not_paid",
+     "severity": 4
+    }
+   ],
+   "record": null,
+   "expected": {
+    "kind": "retailer_confirmed",
+    "confidence": 15,
+    "level": "low"
+   },
+   "reasons": [
+    "retailer_confirmed",
+    "past_broken",
+    "high_risk"
+   ]
+  }
+ ]
+}

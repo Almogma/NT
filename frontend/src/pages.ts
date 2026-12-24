@@ -19,6 +19,7 @@ export const pages: Page[] = [
   { path: "changes", icon: "clock", title: "nav.changes", group: "nav.group.intel", load: () => import("./views/changespage").then((m) => m.changesView) },
   { path: "opportunities", icon: "flame", title: "nav.opportunities", group: "nav.group.intel", load: () => import("./views/opportunities").then((m) => m.opportunitiesView) },
   { path: "hunter", icon: "target", title: "nav.hunter", short: "nav.hunter.short", group: "nav.group.intel", load: () => import("./views/hunter").then((m) => m.hunterView) },
+  { path: "launch", icon: "rocket", title: "nav.launch", group: "nav.group.intel", load: () => import("./views/launch").then((m) => m.launchView) },
   { path: "reports", icon: "report", title: "nav.reports", group: "nav.group.intel", load: () => import("./views/reports").then((m) => m.reportsView) },
   { path: "products", icon: "cards", title: "nav.products", group: "nav.group.market", load: () => import("./views/products").then((m) => m.productsView) },
   { path: "calendar", icon: "calendar", title: "nav.calendar", group: "nav.group.market", load: () => import("./views/calendar").then((m) => m.calendarView) },

@@ -58,4 +58,6 @@ export const crm = {
   "watch.changes": ["New about what you follow", "חדש במה שבמעקב"],
   "watch.changes.none": ["Nothing has changed since you started following.", "שום דבר לא השתנה מאז תחילת המעקב."],
   "watch.notes": ["Stores you wrote notes about", "חנויות שכתבת עליהן הערות"],
+  "crm.private": ["Quotes, targets, payment plans and purchase scenarios are kept on a private page that only its owner can open.", "הצעות מחיר, יעדים, תוכניות תשלום ותרחישי רכישה נשמרים בעמוד פרטי שרק הבעלים יכול לפתוח."],
+  "crm.private.open": ["Open the private page", "לעמוד הפרטי"],
 } as const satisfies Record<string, readonly [string, string]>;

@@ -32,6 +32,7 @@ from ntintel.closed import why_closed
 from ntintel.cloud import Live
 from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_dataset
 from ntintel.freshness import Freshness, Record, note, overdue
+from ntintel.identity import check_offer
 from ntintel.opportunities import HOT, Opportunities
 from ntintel.runs import Failure, Run, identity, write
 
@@ -51,8 +52,10 @@ MAY_CHANGE = {
         "forwarders",
         "research_backlog",
         "credibility",
+        "allocations",
         "checks",
         "accounts",
+        "checkouts",
         "he",
     )
 }
@@ -67,8 +70,10 @@ KEPT = (
     "forwarders",
     "msrp",
     "credibility",
+    "allocations",
     "checks",
     "accounts",
+    "checkouts",
 )
 MOST_ADDED = 60  # of one kind in one run; more than this means something went wrong
 MOST_CHANGED = 150
@@ -90,12 +95,14 @@ SUPPLIER_TOPICS = ("shipping", "payments", "contact")
 
 
 def key(name: str, record) -> str:
-    if name == "offers":
+    if name in ("offers", "checkouts"):
         return f"{record.supplier}/{record.product}/{record.unit}"
     if name == "msrp":
         return f"{record.product}/{record.region}/{record.unit}"
     if name in ("credibility", "accounts"):
         return record.supplier
+    if name == "allocations":
+        return "/".join([record.supplier, *(record.products or [])])
     if name == "checks":
         return f"{record.topic}:{record.ref}"
     return record.id
@@ -149,6 +156,14 @@ def due(
     section(
         "Hot offers, to verify in full: price, stock, deadline, shipping to Israel, reviews",
         [f"{o.id} (score {o.score}) {o.url}" for o in items if o.id in hot],
+    )
+    section(
+        "Listings whose title does not fit their record",
+        [
+            f"{key('offers', o)} ({', '.join(w.id for w in found.warnings)}) {o.url}"
+            for o in data.offers
+            if (found := check_offer(data, o)) and not found.comparable
+        ],
     )
     section(f"Listings to read again ({len(open_)} are due)", map(_line, _pages(open_)[:LISTINGS]))
     suppliers: dict[str, list[Record]] = {}
@@ -278,7 +293,28 @@ def compare(before: Dataset, now: Dataset) -> Comparison:
         for s in now.suppliers
         if s.status == "verified_supplier" and s.id not in trusted
     ]
+    result.refusals += _carts_claimed(before, now)
     return result
+
+
+def _carts_claimed(before: Dataset, now: Dataset) -> list[str]:
+    """Only a person sees a cart or gets an answer from a shop, so the research cannot add either,
+    nor lose one."""
+
+    def by_people(data: Dataset) -> dict[tuple[str, str], object]:
+        return {
+            (key("checkouts", record), fact.fact): fact
+            for record in data.checkouts
+            for fact in record.facts
+            if fact.method in ("cart", "store_reply")
+        }
+
+    was, are = by_people(before), by_people(now)
+    return [
+        f"checkouts: {where} {fact} was read by a person, and only a person may change it"
+        for where, fact in sorted(was.keys() | are.keys())
+        if was.get((where, fact)) != are.get((where, fact))
+    ]
 
 
 def git(*arguments: str) -> str:

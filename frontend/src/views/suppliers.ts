@@ -4,6 +4,8 @@ import { forwarders, offers, supplierById, suppliers, type Claim, type Supplier 
 import { credibilityOf } from "../credibility";
 import { ago, formatDate, formatStamp } from "../dates";
 import { needFreshness, recordsOf } from "../lifecycle";
+import { allocationTags, supplierAllocation } from "./allocation";
+import { evidenceBox } from "./evidence";
 import { freshSection } from "./fresh";
 import { accountSection } from "./accounts";
 import { historySection } from "./news";
@@ -170,6 +172,7 @@ function profile(s: Supplier): Html {
     ${credibilitySummary(s)}
     ${s.risks.length > 0 && section(t("supplier.risks"), html`<ul class="claims risks">${s.risks.map((r) => html`<li>${own(r)} ${sourceLink(r)}</li>`)}</ul>`)}
     ${relation(s)}
+    ${supplierAllocation(s)}
     ${leads.length > 0 && section(t("supplier.listings"), html`<ul class="leads">${leads.map((l) => leadCard(l))}</ul>`)}
     ${live.history.some((h) => h.supplier === s.id) && section(t("supplier.history"), historyOf((h) => h.supplier === s.id))}
     ${historySection({ supplier: s.id })}
@@ -202,6 +205,7 @@ function profile(s: Supplier): Html {
               : html`<p class="quiet">${t("supplier.evidence.none")}</p>`}
             ${s.links.length + own_channels.length > 0 && html`<p class="link-row">${s.links.map((l) => outside(l.url, html`${platformIcon(l.kind)}${term("site", l.kind)}`, "button small"))}${own_channels.filter((c) => !s.links.some((l) => l.url === c.url)).map((c) => outside(c.url, html`${platformIcon(c.platform)}${c.name}`, "button small"))}</p>`}`,
         )}
+        ${section(t("evidence.title"), html`<p class="muted">${t("evidence.vault.lead")}</p>${evidenceBox({ record: "supplier", ref: s.id })}`, { text: t("evidence.vault"), hash: "#/sources?tab=evidence" })}
         ${section(t("supplier.notes"), html`<textarea data-note="${s.id}" rows="4" aria-label="${t("supplier.notes")}" placeholder="${t("supplier.notes.hint")}">${load<Record<string, string>>("notes", {})[s.id]}</textarea>`)}
       </div>
     </div>
@@ -225,6 +229,7 @@ function compareTable(picked: Supplier[], params: URLSearchParams): Html {
         ${row(t("ship.cost"), (s) => (s.shipping.cost ? own(s.shipping.cost) : t("unknown")))}
         ${row(t("supplier.payment"), (s) => paymentNames(s).join(", ") || t("unknown"))}
         ${row(t("accounts.title"), (s) => t(`accounts.buy.${accountOf(s.id)?.to_buy ?? "unknown"}`))}
+        ${row(t("allocation.confidence"), (s) => allocationTags(s))}
         ${row(t("supplier.wholesale"), (s) => yesNo(s.wholesale))}
         ${row(t("supplier.cases"), (s) => yesNo(s.sells_cases))}
         ${row(t("supplier.listings"), (s) => html`${offers.filter((o) => o.supplier === s.id).map((o) => { const l = toLead(o); return html`<span class="block">${l.product.code ?? l.product.name} ${kindName(o.unit)}: ${o.price ? formatPrice(o.price) : t("price.none")} ${o.price && premiumBadge(offerPremium(o))}</span>`; })}`)}

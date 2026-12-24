@@ -1,51 +1,51 @@
 {
  "version": 1,
- "generated_at": "2026-12-23T23:07:49.104559Z",
+ "generated_at": "2026-12-24T06:54:09.238708Z",
  "counts": {
   "interesting": 1,
   "standard": 2,
-  "needs_verification": 11,
-  "expired": 4
+  "needs_verification": 12,
+  "expired": 5
  },
  "blockers": [
   {
    "gate": "supplier_unrated",
-   "count": 46
+   "count": 49
   },
   {
    "gate": "no_reviews",
-   "count": 45
+   "count": 46
+  },
+  {
+   "gate": "not_attractive",
+   "count": 41
+  },
+  {
+   "gate": "israel_unconfirmed",
+   "count": 37
   },
   {
    "gate": "identity_unverified",
    "count": 35
   },
   {
-   "gate": "not_attractive",
-   "count": 34
-  },
-  {
-   "gate": "israel_unconfirmed",
-   "count": 33
-  },
-  {
    "gate": "low_coverage",
-   "count": 29
+   "count": 26
   },
   {
    "gate": "not_orderable",
-   "count": 21
+   "count": 23
+  },
+  {
+   "gate": "no_price",
+   "count": 20
   },
   {
    "gate": "israel_no",
    "count": 20
   },
   {
-   "gate": "no_price",
-   "count": 18
-  },
-  {
-   "gate": "no_msrp",
+   "gate": "few_reviews",
    "count": 13
   },
   {
@@ -53,20 +53,24 @@
    "count": 11
   },
   {
-   "gate": "risk_unchecked",
-   "count": 11
-  },
-  {
    "gate": "listing_unconfirmed",
    "count": 10
   },
   {
-   "gate": "few_reviews",
+   "gate": "risk_unchecked",
    "count": 10
+  },
+  {
+   "gate": "no_msrp",
+   "count": 8
   },
   {
    "gate": "state_unknown",
    "count": 7
+  },
+  {
+   "gate": "preorders_broken",
+   "count": 2
   },
   {
    "gate": "weak_reviews",
@@ -96,6 +100,7 @@
    "state": "announced",
    "price_minor": null,
    "currency": null,
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -120,6 +125,34 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "direct",
+   "purchase": {
+    "stage": "listed",
+    "marks": [
+     "cost_unknown"
+    ],
+    "shipping": "stated",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 5,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     },
+     {
+      "id": "past_broken",
+      "effect": -20,
+      "url": "https://www.trustpilot.com/review/gameology.com.au",
+      "checked_at": "2026-12-23T20:32:00Z"
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -139,7 +172,7 @@
    "coverage": 60,
    "tier": "interesting",
    "tier_changed": {
-    "at": "2026-12-23T23:07:49.104559Z",
+    "at": "2026-12-24T06:54:09.238708Z",
     "before": "needs_verification",
     "after": "interesting",
     "because": [
@@ -259,7 +292,8 @@
     "identity_unverified",
     "not_orderable",
     "no_price",
-    "msrp_estimated"
+    "msrp_estimated",
+    "preorders_broken"
    ],
    "reasons": [
     {
@@ -285,9 +319,14 @@
      "url": null
     },
     {
-     "id": "allocation_unknown",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 5.0,
      "url": null
+    },
+    {
+     "id": "preorders_broken",
+     "value": null,
+     "url": "https://www.trustpilot.com/review/gameology.com.au"
     },
     {
      "id": "cancellation_terms",
@@ -307,43 +346,64 @@
    ]
   },
   {
-   "id": "offer:dracoon/nt-01-en/booster_box",
+   "id": "offer:fantasiacards/nt-01-en/booster_box",
    "origin": "offer",
-   "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
+   "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
    "also_at": [],
-   "supplier": "dracoon",
-   "supplier_name": "Dracoon",
-   "country": "NL",
+   "supplier": "fantasiacards",
+   "supplier_name": "FantasiaCards",
+   "country": "DE",
    "product": "nt-01-en",
    "language": "en",
    "unit": "booster_box",
    "state": "announced",
    "price_minor": null,
    "currency": null,
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
    "deposit_currency": null,
    "premium": null,
    "market_gap": null,
-   "credibility": 79,
+   "credibility": 84,
    "ships_to_israel": "no",
    "paypal": true,
    "deadline": null,
    "status": "unverified",
-   "discovered_at": "2026-12-23T19:00:00Z",
-   "verified_at": "2026-12-23T19:00:00Z",
+   "discovered_at": "2026-12-23T08:56:00Z",
+   "verified_at": "2026-12-23T23:06:28.561630Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-23T21:06:37.521420Z",
-   "monitored": false,
+   "changed_at": null,
+   "monitored": true,
    "reviews": {
-    "rating": 4.1,
-    "count": 133,
-    "url": "https://uk.trustpilot.com/review/dracoon.nl",
+    "rating": 4.5,
+    "count": 305,
+    "url": "https://www.trustpilot.com/review/fantasiacards.de",
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "none",
+   "purchase": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "no",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "retailer_confirmed",
+    "confidence": 65,
+    "level": "medium",
+    "reasons": [
+     {
+      "id": "retailer_confirmed",
+      "effect": 65,
+      "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+      "checked_at": "2026-12-23T08:56:00Z"
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -359,14 +419,21 @@
     "comparable": null,
     "landed": null
    },
-   "score": 51,
+   "score": 56,
    "coverage": 65,
    "tier": "standard",
-   "tier_changed": null,
+   "tier_changed": {
+    "at": "2026-12-24T06:54:09.238708Z",
+    "before": "needs_verification",
+    "after": "standard",
+    "because": [
+     "msrp_estimated"
+    ]
+   },
    "promising": false,
    "stage": "active",
    "flags": [
-    "updated"
+    "unreachable"
    ],
    "conflicts": [],
    "factors": [
@@ -378,7 +445,7 @@
     {
      "id": "credibility",
      "weight": 25,
-     "earned": 19.75
+     "earned": 21.0
     },
     {
      "id": "shipping",
@@ -388,7 +455,7 @@
     {
      "id": "reviews",
      "weight": 10,
-     "earned": 6.11
+     "earned": 8.33
     },
     {
      "id": "availability",
@@ -409,8 +476,8 @@
    "checks": [
     {
      "id": "supplier",
-     "passed": null,
-     "url": "https://dracoon.nl/",
+     "passed": true,
+     "url": "https://fantasiacards.de/",
      "at": null
     },
     {
@@ -422,26 +489,26 @@
     {
      "id": "reviews",
      "passed": true,
-     "url": "https://uk.trustpilot.com/review/dracoon.nl",
+     "url": "https://www.trustpilot.com/review/fantasiacards.de",
      "at": "2026-12-23T20:32:00Z"
     },
     {
      "id": "listing",
      "passed": true,
-     "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
-     "at": "2026-12-23T19:00:00Z"
+     "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+     "at": "2026-12-23T23:06:28.561630Z"
     },
     {
      "id": "availability",
      "passed": false,
-     "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
-     "at": "2026-12-23T19:00:00Z"
+     "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+     "at": "2026-12-23T23:06:28.561630Z"
     },
     {
      "id": "price",
      "passed": null,
-     "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
-     "at": "2026-12-23T19:00:00Z"
+     "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+     "at": "2026-12-23T23:06:28.561630Z"
     },
     {
      "id": "msrp",
@@ -458,8 +525,8 @@
     {
      "id": "israel",
      "passed": false,
-     "url": "https://dracoon.nl/klantenservice/",
-     "at": "2026-12-23T19:00:00Z"
+     "url": "https://fantasiacards.de/meta.json",
+     "at": "2026-12-23T19:31:40Z"
     },
     {
      "id": "risk",
@@ -470,12 +537,11 @@
     {
      "id": "recent",
      "passed": true,
-     "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
-     "at": "2026-12-23T19:00:00Z"
+     "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+     "at": "2026-12-23T23:06:28.561630Z"
     }
    ],
    "gates": [
-    "identity_unverified",
     "not_orderable",
     "no_price",
     "msrp_estimated",
@@ -484,13 +550,18 @@
    "reasons": [
     {
      "id": "credible",
-     "value": 79.0,
+     "value": 84.0,
      "url": null
     },
     {
      "id": "good_reviews",
-     "value": 4.1,
-     "url": "https://uk.trustpilot.com/review/dracoon.nl"
+     "value": 4.5,
+     "url": "https://www.trustpilot.com/review/fantasiacards.de"
+    },
+    {
+     "id": "allocation_confirmed",
+     "value": null,
+     "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027"
     },
     {
      "id": "paypal",
@@ -505,14 +576,14 @@
      "url": null
     },
     {
-     "id": "allocation_unknown",
+     "id": "refund_unknown",
      "value": null,
      "url": null
     },
     {
-     "id": "refund_unknown",
+     "id": "unreachable",
      "value": null,
-     "url": null
+     "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027"
     }
    ]
   },
@@ -530,13 +601,14 @@
    "state": "announced",
    "price_minor": 2251,
    "currency": "USD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
    "deposit_currency": null,
    "premium": 120.7,
    "market_gap": null,
-   "credibility": 91,
+   "credibility": 88,
    "ships_to_israel": "international_unconfirmed",
    "paypal": true,
    "deadline": null,
@@ -554,6 +626,32 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "unknown",
+   "purchase": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "unknown",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 32,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     },
+     {
+      "id": "past_kept",
+      "effect": 7,
+      "url": "https://www.trustpilot.com/review/nin-nin-game.com",
+      "checked_at": "2026-12-23T20:32:00Z"
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": {
      "minor": 1650,
@@ -568,7 +666,7 @@
     "lowest_minor": 2251,
     "comparable": null,
     "landed": {
-     "goods_ils": 74.82,
+     "goods_ils": 74.78,
      "shipping_ils": null,
      "unknown": [
       "shipping",
@@ -577,7 +675,7 @@
      ]
     }
    },
-   "score": 46,
+   "score": 45,
    "coverage": 95,
    "tier": "standard",
    "tier_changed": null,
@@ -596,7 +694,7 @@
     {
      "id": "credibility",
      "weight": 25,
-     "earned": 22.75
+     "earned": 22.0
     },
     {
      "id": "shipping",
@@ -700,7 +798,7 @@
    "reasons": [
     {
      "id": "credible",
-     "value": 91.0,
+     "value": 88.0,
      "url": null
     },
     {
@@ -726,8 +824,8 @@
      "url": null
     },
     {
-     "id": "allocation_unknown",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 32.0,
      "url": null
     },
     {
@@ -751,6 +849,7 @@
    "state": "preorder",
    "price_minor": 190000,
    "currency": "SGD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": 20000,
@@ -770,6 +869,9 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "purchase": null,
+   "allocation": null,
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -778,13 +880,13 @@
      "kind": "estimate",
      "url": "https://en.onepiece-cardgame.com/products/boosters/op01.php"
     },
-    "estimate_premium": 5.2,
+    "estimate_premium": 5.3,
     "multiplier": null,
     "previous": null,
     "lowest_minor": 190000,
     "comparable": null,
     "landed": {
-     "goods_ils": 4854.0,
+     "goods_ils": 4852.14,
      "shipping_ils": null,
      "unknown": [
       "shipping",
@@ -805,7 +907,7 @@
     {
      "id": "price",
      "weight": 30,
-     "earned": 20.68
+     "earned": 20.63
     },
     {
      "id": "credibility",
@@ -917,7 +1019,7 @@
    "reasons": [
     {
      "id": "near_estimate",
-     "value": 5.2,
+     "value": 5.3,
      "url": "https://en.onepiece-cardgame.com/products/boosters/op01.php"
     },
     {
@@ -973,12 +1075,13 @@
    "state": "preorder",
    "price_minor": 16500,
    "currency": "SGD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": 5000,
    "deposit_currency": "SGD",
    "premium": null,
-   "market_gap": -20.6,
+   "market_gap": -20.5,
    "credibility": null,
    "ships_to_israel": "not_investigated",
    "paypal": null,
@@ -992,6 +1095,9 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "purchase": null,
+   "allocation": null,
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -1006,7 +1112,7 @@
     "lowest_minor": 16500,
     "comparable": null,
     "landed": {
-     "goods_ils": 421.53,
+     "goods_ils": 421.37,
      "shipping_ils": null,
      "unknown": [
       "shipping",
@@ -1190,6 +1296,7 @@
    "state": "unknown",
    "price_minor": 12000,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -1202,7 +1309,7 @@
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T17:43:00Z",
-   "verified_at": "2026-12-23T19:16:33.414563Z",
+   "verified_at": "2026-12-24T05:16:22.898425Z",
    "closed_at": null,
    "reopened_at": null,
    "changed_at": null,
@@ -1214,6 +1321,32 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "unknown",
+   "purchase": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "unknown",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 5,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     },
+     {
+      "id": "past_broken",
+      "effect": -20,
+      "url": "https://www.trustpilot.com/review/turolgames.com",
+      "checked_at": "2026-12-23T20:32:00Z"
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -1222,13 +1355,13 @@
      "kind": "estimate",
      "url": "https://en.onepiece-cardgame.com/products/boosters/op01.php"
     },
-    "estimate_premium": 11.0,
+    "estimate_premium": 10.9,
     "multiplier": null,
     "previous": null,
     "lowest_minor": 12000,
     "comparable": null,
     "landed": {
-     "goods_ils": 426.45,
+     "goods_ils": 426.12,
      "shipping_ils": null,
      "unknown": [
       "shipping",
@@ -1249,7 +1382,7 @@
     {
      "id": "price",
      "weight": 30,
-     "earned": 18.0
+     "earned": 18.05
     },
     {
      "id": "credibility",
@@ -1305,19 +1438,19 @@
      "id": "listing",
      "passed": true,
      "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
-     "at": "2026-12-23T19:16:33.414563Z"
+     "at": "2026-12-24T05:16:22.898425Z"
     },
     {
      "id": "availability",
      "passed": null,
      "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
-     "at": "2026-12-23T19:16:33.414563Z"
+     "at": "2026-12-24T05:16:22.898425Z"
     },
     {
      "id": "price",
      "passed": true,
      "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
-     "at": "2026-12-23T19:16:33.414563Z"
+     "at": "2026-12-24T05:16:22.898425Z"
     },
     {
      "id": "msrp",
@@ -1347,7 +1480,7 @@
      "id": "recent",
      "passed": true,
      "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
-     "at": "2026-12-23T19:16:33.414563Z"
+     "at": "2026-12-24T05:16:22.898425Z"
     }
    ],
    "gates": [
@@ -1356,7 +1489,8 @@
     "state_unknown",
     "msrp_estimated",
     "not_attractive",
-    "israel_unconfirmed"
+    "israel_unconfirmed",
+    "preorders_broken"
    ],
    "reasons": [
     {
@@ -1368,7 +1502,7 @@
    "limits": [
     {
      "id": "above_estimate",
-     "value": 11.0,
+     "value": 10.9,
      "url": "https://en.onepiece-cardgame.com/products/boosters/op01.php"
     },
     {
@@ -1380,6 +1514,16 @@
      "id": "shipping_cost_unknown",
      "value": null,
      "url": null
+    },
+    {
+     "id": "allocation_unconfirmed",
+     "value": 5.0,
+     "url": null
+    },
+    {
+     "id": "preorders_broken",
+     "value": null,
+     "url": "https://www.trustpilot.com/review/turolgames.com"
     },
     {
      "id": "refund_unknown",
@@ -1407,6 +1551,7 @@
    "state": "preorder",
    "price_minor": 216000,
    "currency": "SGD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -1422,10 +1567,32 @@
    "verified_at": "2026-12-23T20:59:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-23T23:07:49.104559Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": null,
    "route": "none",
+   "purchase": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "no",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 25,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+      "checked_at": "2026-12-23T20:59:00Z"
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -1434,13 +1601,13 @@
      "kind": "estimate",
      "url": "https://en.onepiece-cardgame.com/products/boosters/op01.php"
     },
-    "estimate_premium": 19.6,
+    "estimate_premium": 19.7,
     "multiplier": null,
     "previous": null,
     "lowest_minor": 216000,
     "comparable": null,
     "landed": {
-     "goods_ils": 5518.23,
+     "goods_ils": 5516.11,
      "shipping_ils": null,
      "unknown": [
       "shipping",
@@ -1463,7 +1630,7 @@
     {
      "id": "price",
      "weight": 30,
-     "earned": 14.03
+     "earned": 13.98
     },
     {
      "id": "credibility",
@@ -1586,7 +1753,7 @@
    "limits": [
     {
      "id": "above_estimate",
-     "value": 19.6,
+     "value": 19.7,
      "url": "https://en.onepiece-cardgame.com/products/boosters/op01.php"
     },
     {
@@ -1595,13 +1762,18 @@
      "url": null
     },
     {
+     "id": "checkout_unverified",
+     "value": null,
+     "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng"
+    },
+    {
      "id": "shipping_cost_unknown",
      "value": null,
      "url": null
     },
     {
-     "id": "allocation_terms",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 25.0,
      "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng"
     },
     {
@@ -1625,6 +1797,7 @@
    "state": "preorder",
    "price_minor": 10000,
    "currency": "HKD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -1640,10 +1813,36 @@
    "verified_at": "2026-12-23T22:26:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-23T23:07:49.104559Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "purchase": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 25,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+      "checked_at": "2026-12-23T22:26:00Z"
+     }
+    ]
+   },
+   "identity": {
+    "confidence": "certain",
+    "comparable": true,
+    "warnings": []
+   },
    "prices": {
     "msrp": null,
     "estimate": {
@@ -1652,13 +1851,13 @@
      "kind": "estimate",
      "url": "https://sec.carddass.com/club/products/detail/4549660824022"
     },
-    "estimate_premium": 81.1,
+    "estimate_premium": 81.2,
     "multiplier": null,
     "previous": null,
     "lowest_minor": 10000,
     "comparable": null,
     "landed": {
-     "goods_ils": 42.39,
+     "goods_ils": 42.37,
      "shipping_ils": null,
      "unknown": [
       "shipping",
@@ -1801,7 +2000,7 @@
    "limits": [
     {
      "id": "above_estimate",
-     "value": 81.1,
+     "value": 81.2,
      "url": "https://sec.carddass.com/club/products/detail/4549660824022"
     },
     {
@@ -1810,13 +2009,18 @@
      "url": null
     },
     {
+     "id": "checkout_unverified",
+     "value": null,
+     "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai"
+    },
+    {
      "id": "shipping_cost_unknown",
      "value": null,
      "url": null
     },
     {
-     "id": "allocation_terms",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 25.0,
      "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai"
     },
     {
@@ -1840,6 +2044,7 @@
    "state": "announced",
    "price_minor": 3490,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -1855,10 +2060,38 @@
    "verified_at": "2026-12-23T20:59:00Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": "2026-12-23T23:07:49.104559Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": null,
    "route": "direct",
+   "purchase": {
+    "stage": "listed",
+    "marks": [
+     "cost_unknown"
+    ],
+    "shipping": "stated",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 20,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://www.universetcg.com/policies/refund-policy",
+      "checked_at": "2026-12-24T06:44:00Z"
+     },
+     {
+      "id": "reducible",
+      "effect": -5,
+      "url": "https://www.universetcg.com/policies/refund-policy",
+      "checked_at": "2026-12-24T06:44:00Z"
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -1868,7 +2101,7 @@
     "lowest_minor": 3490,
     "comparable": null,
     "landed": {
-     "goods_ils": 124.03,
+     "goods_ils": 123.93,
      "shipping_ils": null,
      "unknown": [
       "shipping",
@@ -2024,6 +2257,11 @@
      "url": null
     },
     {
+     "id": "allocation_unconfirmed",
+     "value": 20.0,
+     "url": "https://www.universetcg.com/policies/refund-policy"
+    },
+    {
      "id": "allocation_terms",
      "value": null,
      "url": "https://www.universetcg.com/policies/refund-policy"
@@ -2051,6 +2289,7 @@
    "state": "preorder",
    "price_minor": 1699,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -2070,6 +2309,21 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "purchase": null,
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -2079,7 +2333,7 @@
     "lowest_minor": 1699,
     "comparable": null,
     "landed": {
-     "goods_ils": 60.38,
+     "goods_ils": 60.33,
      "shipping_ils": null,
      "unknown": [
       "shipping",
@@ -2228,9 +2482,9 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
+     "id": "allocation_unknown",
      "value": null,
-     "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng"
+     "url": null
     },
     {
      "id": "refund_unknown",
@@ -2256,6 +2510,7 @@
    "state": "preorder",
    "price_minor": 1999,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -2275,6 +2530,21 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "purchase": null,
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -2289,7 +2559,7 @@
     "lowest_minor": 1999,
     "comparable": null,
     "landed": {
-     "goods_ils": 71.04,
+     "goods_ils": 70.98,
      "shipping_ils": null,
      "unknown": [
       "shipping",
@@ -2443,12 +2713,251 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
+     "id": "allocation_unknown",
      "value": null,
-     "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng"
+     "url": null
     },
     {
      "id": "refund_unknown",
+     "value": null,
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "offer:rgfk/st-01-en/starter_display",
+   "origin": "offer",
+   "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+   "also_at": [],
+   "supplier": "rgfk",
+   "supplier_name": "RGFK",
+   "country": "PL",
+   "product": "st-01-en",
+   "language": "en",
+   "unit": "starter_display",
+   "state": "preorder",
+   "price_minor": 57000,
+   "currency": "PLN",
+   "price_kind": "full",
+   "quantity": null,
+   "max_per_customer": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "international_unconfirmed",
+   "paypal": null,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-24T04:30:02Z",
+   "verified_at": "2026-12-24T04:30:02Z",
+   "closed_at": null,
+   "reopened_at": null,
+   "changed_at": "2026-12-24T06:54:09.238708Z",
+   "monitored": false,
+   "reviews": null,
+   "route": "unknown",
+   "purchase": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
+   },
+   "identity": {
+    "confidence": "certain",
+    "comparable": true,
+    "warnings": []
+   },
+   "prices": {
+    "msrp": null,
+    "estimate": {
+     "minor": 8273,
+     "currency": "USD",
+     "kind": "estimate",
+     "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php"
+    },
+    "estimate_premium": 66.1,
+    "multiplier": null,
+    "previous": null,
+    "lowest_minor": 57000,
+    "comparable": null,
+    "landed": {
+     "goods_ils": 456.37,
+     "shipping_ils": null,
+     "unknown": [
+      "shipping",
+      "payment_fee",
+      "taxes"
+     ]
+    }
+   },
+   "score": 25,
+   "coverage": 55,
+   "tier": "needs_verification",
+   "tier_changed": null,
+   "promising": false,
+   "stage": "pending",
+   "flags": [
+    "updated"
+   ],
+   "conflicts": [],
+   "factors": [
+    {
+     "id": "price",
+     "weight": 30,
+     "earned": 0.0
+    },
+    {
+     "id": "credibility",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "shipping",
+     "weight": 15,
+     "earned": 4.5
+    },
+    {
+     "id": "reviews",
+     "weight": 10,
+     "earned": null
+    },
+    {
+     "id": "availability",
+     "weight": 10,
+     "earned": 9.0
+    },
+    {
+     "id": "payment",
+     "weight": 5,
+     "earned": null
+    },
+    {
+     "id": "quantity",
+     "weight": 5,
+     "earned": null
+    }
+   ],
+   "checks": [
+    {
+     "id": "supplier",
+     "passed": true,
+     "url": "https://rgfk.pl/",
+     "at": null
+    },
+    {
+     "id": "credibility",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "reviews",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "listing",
+     "passed": true,
+     "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+     "at": "2026-12-24T04:30:02Z"
+    },
+    {
+     "id": "availability",
+     "passed": true,
+     "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+     "at": "2026-12-24T04:30:02Z"
+    },
+    {
+     "id": "price",
+     "passed": true,
+     "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+     "at": "2026-12-24T04:30:02Z"
+    },
+    {
+     "id": "msrp",
+     "passed": true,
+     "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php",
+     "at": null
+    },
+    {
+     "id": "attractive",
+     "passed": false,
+     "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php",
+     "at": null
+    },
+    {
+     "id": "israel",
+     "passed": null,
+     "url": "https://rgfk.pl/content/3-regulamin",
+     "at": "2026-12-24T04:30:02Z"
+    },
+    {
+     "id": "risk",
+     "passed": true,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "recent",
+     "passed": true,
+     "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+     "at": "2026-12-24T04:30:02Z"
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "no_reviews",
+    "msrp_estimated",
+    "not_attractive",
+    "israel_unconfirmed"
+   ],
+   "reasons": [],
+   "limits": [
+    {
+     "id": "above_estimate",
+     "value": 66.1,
+     "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php"
+    },
+    {
+     "id": "msrp_estimated",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "checkout_unverified",
+     "value": null,
+     "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html"
+    },
+    {
+     "id": "shipping_cost_unknown",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "allocation_unknown",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "paypal_unknown",
      "value": null,
      "url": null
     }
@@ -2468,6 +2977,7 @@
    "state": "preorder",
    "price_minor": null,
    "currency": null,
+   "price_kind": "full",
    "quantity": 10,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -2487,6 +2997,28 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "purchase": {
+    "stage": "available",
+    "marks": [
+     "manual"
+    ],
+    "shipping": "unknown",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -2502,13 +3034,15 @@
     "comparable": null,
     "landed": null
    },
-   "score": 74,
-   "coverage": 15,
+   "score": 90,
+   "coverage": 10,
    "tier": "needs_verification",
    "tier_changed": null,
    "promising": false,
    "stage": "pending",
-   "flags": [],
+   "flags": [
+    "unreachable"
+   ],
    "conflicts": [],
    "factors": [
     {
@@ -2544,7 +3078,7 @@
     {
      "id": "quantity",
      "weight": 5,
-     "earned": 2.08
+     "earned": null
     }
    ],
    "checks": [
@@ -2626,14 +3160,13 @@
     "not_recent",
     "low_coverage"
    ],
-   "reasons": [
-    {
-     "id": "quantity",
-     "value": 10.0,
-     "url": "https://www.ebay.com/itm/801059201802"
-    }
-   ],
+   "reasons": [],
    "limits": [
+    {
+     "id": "checkout_unverified",
+     "value": null,
+     "url": "https://www.ebay.com/itm/801059201802"
+    },
     {
      "id": "shipping_cost_unknown",
      "value": null,
@@ -2648,13 +3181,18 @@
      "id": "paypal_unknown",
      "value": null,
      "url": null
+    },
+    {
+     "id": "unreachable",
+     "value": null,
+     "url": "https://www.ebay.com/itm/801059201802"
     }
    ]
   },
   {
    "id": "offer:jct/pcc-00-ja/premium",
    "origin": "offer",
-   "url": "https://jctstore.jp/en",
+   "url": "https://jctstore.jp/en/box/naruto-card-game-premium-card-collection-vol-00-chakra-set",
    "also_at": [],
    "supplier": "jct",
    "supplier_name": "JCT Store",
@@ -2662,9 +3200,10 @@
    "product": "pcc-00-ja",
    "language": "ja",
    "unit": "premium",
-   "state": "announced",
+   "state": "interest_list",
    "price_minor": null,
    "currency": null,
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -2677,10 +3216,10 @@
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T03:07:00Z",
-   "verified_at": "2026-12-23T03:07:00Z",
+   "verified_at": "2026-12-24T04:30:34.941206Z",
    "closed_at": null,
    "reopened_at": null,
-   "changed_at": null,
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": {
     "rating": 4.0,
@@ -2689,6 +3228,26 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "unknown",
+   "purchase": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "unknown",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "interest_list",
+    "confidence": 10,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "interest_list",
+      "effect": 10,
+      "url": null,
+      "checked_at": null
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": {
      "minor": 1650,
@@ -2710,7 +3269,9 @@
    "tier_changed": null,
    "promising": false,
    "stage": "pending",
-   "flags": [],
+   "flags": [
+    "updated"
+   ],
    "conflicts": [],
    "factors": [
     {
@@ -2771,20 +3332,20 @@
     {
      "id": "listing",
      "passed": true,
-     "url": "https://jctstore.jp/en",
-     "at": "2026-12-23T03:07:00Z"
+     "url": "https://jctstore.jp/en/box/naruto-card-game-premium-card-collection-vol-00-chakra-set",
+     "at": "2026-12-24T04:30:34.941206Z"
     },
     {
      "id": "availability",
      "passed": false,
-     "url": "https://jctstore.jp/en",
-     "at": "2026-12-23T03:07:00Z"
+     "url": "https://jctstore.jp/en/box/naruto-card-game-premium-card-collection-vol-00-chakra-set",
+     "at": "2026-12-24T04:30:34.941206Z"
     },
     {
      "id": "price",
      "passed": null,
-     "url": "https://jctstore.jp/en",
-     "at": "2026-12-23T03:07:00Z"
+     "url": "https://jctstore.jp/en/box/naruto-card-game-premium-card-collection-vol-00-chakra-set",
+     "at": "2026-12-24T04:30:34.941206Z"
     },
     {
      "id": "msrp",
@@ -2813,8 +3374,8 @@
     {
      "id": "recent",
      "passed": true,
-     "url": "https://jctstore.jp/en",
-     "at": "2026-12-23T03:07:00Z"
+     "url": "https://jctstore.jp/en/box/naruto-card-game-premium-card-collection-vol-00-chakra-set",
+     "at": "2026-12-24T04:30:34.941206Z"
     }
    ],
    "gates": [
@@ -2834,14 +3395,19 @@
      "url": null
     },
     {
-     "id": "allocation_unknown",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 10.0,
      "url": null
     },
     {
      "id": "deposit_terms",
      "value": null,
      "url": "https://jctstore.jp/wholesale"
+    },
+    {
+     "id": "cancellation_terms",
+     "value": null,
+     "url": "https://jctstore.jp/en/box/naruto-card-game-booster-nt-01-box"
     },
     {
      "id": "refund_unknown",
@@ -2872,6 +3438,7 @@
    "state": "announced",
    "price_minor": null,
    "currency": null,
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -2891,6 +3458,9 @@
    "monitored": false,
    "reviews": null,
    "route": "unknown",
+   "purchase": null,
+   "allocation": null,
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -3056,6 +3626,7 @@
    "state": "sold_out",
    "price_minor": 1625,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -3080,6 +3651,26 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "direct",
+   "purchase": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "stated",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 25,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://oupi.eu/en/566-naruto-card-game",
+      "checked_at": "2026-12-23T17:43:00Z"
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": null,
@@ -3089,8 +3680,8 @@
     "lowest_minor": 1625,
     "comparable": null,
     "landed": {
-     "goods_ils": 57.75,
-     "shipping_ils": 149.26,
+     "goods_ils": 57.7,
+     "shipping_ils": 149.14,
      "unknown": [
       "payment_fee",
       "taxes"
@@ -3243,8 +3834,8 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 25.0,
      "url": "https://oupi.eu/en/566-naruto-card-game"
     }
    ]
@@ -3263,6 +3854,7 @@
    "state": "sold_out",
    "price_minor": 9999,
    "currency": "USD",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -3278,10 +3870,30 @@
    "verified_at": "2026-12-23T17:43:00Z",
    "closed_at": "2026-12-23T17:43:00Z",
    "reopened_at": null,
-   "changed_at": "2026-12-23T23:07:49.104559Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "monitored": false,
    "reviews": null,
    "route": "us_forwarding",
+   "purchase": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "no",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -3296,7 +3908,7 @@
     "lowest_minor": 9999,
     "comparable": null,
     "landed": {
-     "goods_ils": 332.34,
+     "goods_ils": 332.17,
      "shipping_ils": null,
      "unknown": [
       "shipping",
@@ -3453,6 +4065,16 @@
      "url": null
     },
     {
+     "id": "allocation_unknown",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "cancellation_terms",
+     "value": null,
+     "url": "https://manyrealms.com/policies/refund-policy"
+    },
+    {
      "id": "refund_unknown",
      "value": null,
      "url": null
@@ -3478,12 +4100,13 @@
    "state": "sold_out",
    "price_minor": 167988,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
    "deposit_currency": null,
    "premium": null,
-   "market_gap": 8.2,
+   "market_gap": 8.1,
    "credibility": 89,
    "ships_to_israel": "confirmed",
    "paypal": true,
@@ -3502,6 +4125,26 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "direct",
+   "purchase": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "stated",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 25,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://oupi.eu/en/566-naruto-card-game",
+      "checked_at": "2026-12-23T17:43:00Z"
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -3516,8 +4159,8 @@
     "lowest_minor": 167988,
     "comparable": null,
     "landed": {
-     "goods_ils": 5969.93,
-     "shipping_ils": 149.26,
+     "goods_ils": 5965.27,
+     "shipping_ils": 149.14,
      "unknown": [
       "payment_fee",
       "taxes"
@@ -3681,8 +4324,8 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 25.0,
      "url": "https://oupi.eu/en/566-naruto-card-game"
     }
    ]
@@ -3701,6 +4344,7 @@
    "state": "sold_out",
    "price_minor": 2333,
    "currency": "EUR",
+   "price_kind": "full",
    "quantity": null,
    "max_per_customer": null,
    "deposit_minor": null,
@@ -3725,6 +4369,26 @@
     "at": "2026-12-23T20:32:00Z"
    },
    "route": "direct",
+   "purchase": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "stated",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": 25,
+    "level": "low",
+    "reasons": [
+     {
+      "id": "unconfirmed",
+      "effect": 25,
+      "url": "https://oupi.eu/en/566-naruto-card-game",
+      "checked_at": "2026-12-23T17:43:00Z"
+     }
+    ]
+   },
+   "identity": null,
    "prices": {
     "msrp": null,
     "estimate": {
@@ -3733,14 +4397,14 @@
      "kind": "estimate",
      "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php"
     },
-    "estimate_premium": 80.9,
+    "estimate_premium": 80.8,
     "multiplier": null,
     "previous": null,
     "lowest_minor": 2333,
     "comparable": null,
     "landed": {
-     "goods_ils": 82.91,
-     "shipping_ils": 149.26,
+     "goods_ils": 82.85,
+     "shipping_ils": 149.14,
      "unknown": [
       "payment_fee",
       "taxes"
@@ -3890,7 +4554,7 @@
    "limits": [
     {
      "id": "above_estimate",
-     "value": 80.9,
+     "value": 80.8,
      "url": "https://en.onepiece-cardgame.com/products/decks/st01-04.php"
     },
     {
@@ -3899,9 +4563,228 @@
      "url": null
     },
     {
-     "id": "allocation_terms",
-     "value": null,
+     "id": "allocation_unconfirmed",
+     "value": 25.0,
      "url": "https://oupi.eu/en/566-naruto-card-game"
+    }
+   ]
+  },
+  {
+   "id": "offer:rgfk/dp-01-en/display",
+   "origin": "offer",
+   "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+   "also_at": [],
+   "supplier": "rgfk",
+   "supplier_name": "RGFK",
+   "country": "PL",
+   "product": "dp-01-en",
+   "language": "en",
+   "unit": "display",
+   "state": "sold_out",
+   "price_minor": 55200,
+   "currency": "PLN",
+   "price_kind": "full",
+   "quantity": null,
+   "max_per_customer": null,
+   "deposit_minor": null,
+   "deposit_currency": null,
+   "premium": null,
+   "market_gap": null,
+   "credibility": null,
+   "ships_to_israel": "international_unconfirmed",
+   "paypal": null,
+   "deadline": null,
+   "status": "unverified",
+   "discovered_at": "2026-12-24T04:30:02Z",
+   "verified_at": "2026-12-24T04:30:02Z",
+   "closed_at": "2026-12-24T04:30:02Z",
+   "reopened_at": null,
+   "changed_at": "2026-12-24T06:54:09.238708Z",
+   "monitored": false,
+   "reviews": null,
+   "route": "unknown",
+   "purchase": {
+    "stage": "listed",
+    "marks": [],
+    "shipping": "unknown",
+    "read_at": null
+   },
+   "allocation": {
+    "kind": "unconfirmed",
+    "confidence": null,
+    "level": "unknown",
+    "reasons": [
+     {
+      "id": "not_stated",
+      "effect": 25,
+      "url": null,
+      "checked_at": null
+     }
+    ]
+   },
+   "identity": null,
+   "prices": {
+    "msrp": null,
+    "estimate": null,
+    "estimate_premium": null,
+    "multiplier": null,
+    "previous": null,
+    "lowest_minor": 55200,
+    "comparable": null,
+    "landed": {
+     "goods_ils": 441.95,
+     "shipping_ils": null,
+     "unknown": [
+      "shipping",
+      "payment_fee",
+      "taxes"
+     ]
+    }
+   },
+   "score": 30,
+   "coverage": 15,
+   "tier": "expired",
+   "tier_changed": null,
+   "promising": false,
+   "stage": "unavailable",
+   "flags": [
+    "updated"
+   ],
+   "conflicts": [],
+   "factors": [
+    {
+     "id": "price",
+     "weight": 30,
+     "earned": null
+    },
+    {
+     "id": "credibility",
+     "weight": 25,
+     "earned": null
+    },
+    {
+     "id": "shipping",
+     "weight": 15,
+     "earned": 4.5
+    },
+    {
+     "id": "reviews",
+     "weight": 10,
+     "earned": null
+    },
+    {
+     "id": "availability",
+     "weight": 10,
+     "earned": null
+    },
+    {
+     "id": "payment",
+     "weight": 5,
+     "earned": null
+    },
+    {
+     "id": "quantity",
+     "weight": 5,
+     "earned": null
+    }
+   ],
+   "checks": [
+    {
+     "id": "supplier",
+     "passed": true,
+     "url": "https://rgfk.pl/",
+     "at": null
+    },
+    {
+     "id": "credibility",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "reviews",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "listing",
+     "passed": true,
+     "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+     "at": "2026-12-24T04:30:02Z"
+    },
+    {
+     "id": "availability",
+     "passed": false,
+     "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+     "at": "2026-12-24T04:30:02Z"
+    },
+    {
+     "id": "price",
+     "passed": true,
+     "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+     "at": "2026-12-24T04:30:02Z"
+    },
+    {
+     "id": "msrp",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "attractive",
+     "passed": null,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "israel",
+     "passed": null,
+     "url": "https://rgfk.pl/content/3-regulamin",
+     "at": "2026-12-24T04:30:02Z"
+    },
+    {
+     "id": "risk",
+     "passed": true,
+     "url": null,
+     "at": null
+    },
+    {
+     "id": "recent",
+     "passed": true,
+     "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+     "at": "2026-12-24T04:30:02Z"
+    }
+   ],
+   "gates": [
+    "supplier_unrated",
+    "no_reviews",
+    "not_orderable",
+    "no_msrp",
+    "israel_unconfirmed",
+    "low_coverage"
+   ],
+   "reasons": [],
+   "limits": [
+    {
+     "id": "msrp_unknown",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "shipping_cost_unknown",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "allocation_unknown",
+     "value": null,
+     "url": null
+    },
+    {
+     "id": "paypal_unknown",
+     "value": null,
+     "url": null
     }
    ]
   }

@@ -99,6 +99,12 @@ document.addEventListener("click", async (event) => {
   } else (await import("./listform")).saveList(pageAt(path()).path, button.closest("form")!);
 });
 
+/** The evidence of a record is read only when its panel is opened. The event does not bubble, so it is caught on the way down. */
+document.addEventListener("toggle", async (event) => {
+  const box = event.target as HTMLDetailsElement;
+  if (box.open && "evidence" in box.dataset) await (await import("./views/evidence")).openEvidence(box);
+}, true);
+
 /** Counts what is new since the last visit about anything followed, and anything critical. */
 async function ring(): Promise<void> {
   const [{ newsSince }, { wanted }] = await Promise.all([import("./news"), import("./watches")]);

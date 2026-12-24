@@ -9,6 +9,7 @@
 ## To verify
 
 - [ ] Duty class and rate for trading cards, with an Israeli customs broker
+- [ ] Whether ShipMyCards ships to Israel, its postage for a box and a case, and its fee for combining parcels
 - [ ] Which distributor may supply Israel. Bandai's list names none for it
 - [ ] How to become a TCG+ store for this game. Bandai says details will follow
 - [ ] Official prices for boosters and starter decks, still "coming soon"

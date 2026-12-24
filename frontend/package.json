@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:desk": "vite build --config desk/vite.config.ts",
     "preview": "vite preview",
-    "test": "vitest run src",
+    "test": "vitest run src desk",
     "e2e": "playwright test"
   },
   "devDependencies": {
@@ -28,6 +29,7 @@
     "@fontsource/dela-gothic-one": "^5.3.1",
     "d3-geo": "^3.1.2",
     "flag-icons": "^7.9.0",
+    "pdfjs-dist": "6.5.438",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"
   }

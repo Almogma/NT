@@ -112,6 +112,17 @@ When it answers `DO NOT OPEN`, the site's owner does not want automated reading 
 all): use only what search results show. When the terms or robots.txt of another site say the same, stop reading it
 and write its address and the reason in the run's `errors`, so that it can be added.
 
+Before recording an offer or a post, ask what its title really describes:
+
+```sh
+uv run python -m ntintel.identity "the title as the shop prints it" URL
+```
+
+It names the product, edition and package, and warns about deposits, waiting lists, mixed sizes and wrong barcodes.
+Believe the page over it, but look again wherever it warns. In the offer, record the shop's `title`, and
+`"price_kind": "deposit"` when the only amount shown is a deposit. In `products.json`, a new barcode, alias or package
+size needs its source, and `corroborated` needs two different websites. A size nobody states stays out.
+
 Naruto Mythos, Kayou, Little Dino and older Naruto games are other products. Do not record them as
 Bandai's Naruto Card Game.
 
@@ -125,11 +136,21 @@ The shapes and their rules are in `backend/ntintel/dataset.py`; look at a neighb
   `channels.json`, a shop you could not check in `research_backlog.json`.
 - Every claim needs `url`, `checked_at` (now, in UTC) and `kind`. Every English sentence needs Hebrew:
   in the record's `_he` field, or in `he.json` for offer notes and event titles.
+- When a source gives the hour a sale opens or closes, write it in the event's `opens_at` and `closes_at` with the
+  offset of the shop's own time zone, and that zone in `time_zone` (`Asia/Tokyo`). Leave them out when no hour is given.
 - `shipping.israel_rate` only if the shop's own page states a price for sending to Israel.
 - `accounts.json`: what a store says about customer accounts, only from its own pages. `to_buy` is `required` only
   when the store says so. Never register or sign in, and never write anything about the owner's own accounts.
+- `checkouts.json`: what a product page or a policy page says about buying: an active or disabled order button, a limit,
+  sealed cases, whether orders are open. Methods `page` and `policy` only. Never open a cart or a checkout, and never
+  change a fact whose method is `cart` or `store_reply`: a person read those. A fact you could not learn has
+  `answer: null` and its `reason`.
 - A supplier that went bad (closed, new complaints from several independent sources) gets a `risks` entry
   with its source, and `status: high_risk` when the reason is stated there.
+- `allocations.json`: what a store itself says about its allocation of goods that are not out yet: whether it is
+  confirmed, guaranteed or may be cut, and what happens to the money. Only what it states, with its words in
+  `quote`; everything else stays `null`. A stock number on a page is not an allocation. `distributor_confirmed`
+  needs the distributor or Bandai as its source. Keep this file's one-space formatting.
 - What a review page shows now is filed with a command, never by hand, so that its earlier numbers stay:
 
   ```sh

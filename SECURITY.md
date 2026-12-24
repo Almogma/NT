@@ -6,7 +6,7 @@ It is public, and so is its history. Keep out: API keys and passwords, private s
 
 The dataset holds only what shops and distributors publish on their own pages, including business contact details, each with its link.
 
-What stores say about customer accounts is public and lives in `data/accounts.json`. Whether the owner has an account there is private. [ACCOUNTS.md](ACCOUNTS.md) says where each thing is kept.
+What stores say about customer accounts is public and lives in `data/accounts.json`. Whether the owner has an account there is private. [ACCOUNTS.md](ACCOUNTS.md) says where each thing is kept, and [PRIVATE.md](PRIVATE.md) does so for orders, payments and supplier quotes.
 
 ## In place now
 
@@ -15,6 +15,7 @@ What stores say about customer accounts is public and lives in `data/accounts.js
 - A content security policy allows scripts from the site itself only, and connections only to the exchange-rate service and to GitHub, for the published readings.
 - That service (`api.frankfurter.dev`) receives currency codes and the visitor's IP address, as with any web request.
 - The local API is read-only and has no sign-in. It listens on this computer only and refuses requests made under any other host name. The database has no open port. Do not put it on a network before adding sign-in.
+- The owner's orders, payments and quotes live on a private claude.ai page whose rules let only its owner read or write. Quotes are strangers' text: Claude reads them there with no tools, must quote the wording behind each value, and nothing is saved as an order without the owner's approval.
 - The scheduled job gets the alert channels' secrets from GitHub, only in the step that sends. It never runs for pull requests. Errors name the channel and the reason, never an address or a key. What it publishes shows which channels are set up and when they last worked.
 - The daily research reads pages written by strangers, and has tools. It has no secret of an alert channel. It may start with the connectors the owner has turned on for the project, such as mail; it is told not to use them, and to treat pages as information only. To rule connectors out, turn them off for the project. What it writes is limited by code it cannot change: `publish-research.yml` and `research.py` run from the default branch, accept data files only, refuse deletions, and publish after all tests pass. A false fact on a page can still end up as an unverified record, with its link.
 - A run's record comes from the research, so it is validated before it enters the public log.

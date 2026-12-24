@@ -6,8 +6,9 @@ import { formatNumber, lang, t, term, tr } from "../i18n";
 import { age, countryName, flag } from "../labels";
 import { live, liveSummary } from "../live";
 import { freshness, toLead, type Freshness } from "../offers";
-import { header, link, outside, section, sourceLink, tabs, type View } from "../view";
+import { header, link, outside, params, rerender, section, sourceLink, tabs, type View } from "../view";
 import { shippingStatus } from "../stores";
+import { loadVault, vault } from "./evidence";
 
 const GROUPS = ["ready", "permission", "paid", "manual"] as const;
 
@@ -76,8 +77,10 @@ export const sourcesView: View = {
     return html`
       ${header(t("nav.sources"), t("sources.lead"))}
       <p class="live-line ${live.trusted ? "live-ok" : "live-bad"}">${liveSummary()}</p>
-      ${tabs(t("sources.tabs"), [view("", t("sources.tab.health")), view("quality", t("sources.tab.quality")), view("backlog", t("sources.tab.backlog"), researchBacklog.length), view("methods", t("sources.tab.methods"))])}
-      ${tab === "quality"
+      ${tabs(t("sources.tabs"), [view("", t("sources.tab.health")), view("evidence", t("evidence.vault")), view("quality", t("sources.tab.quality")), view("backlog", t("sources.tab.backlog"), researchBacklog.length), view("methods", t("sources.tab.methods"))])}
+      ${tab === "evidence"
+        ? vault(params)
+        : tab === "quality"
         ? quality()
         : tab === "backlog"
           ? backlog()
@@ -86,5 +89,8 @@ export const sourcesView: View = {
             : html`${section(t("sources.pages"), html`<p>${t("sources.pages.lead")}</p><ul class="monitoring">${watch.filter((w) => w.allowed).map(watched)}</ul>`)}
                 ${section(t("sources.barred"), html`<p>${t("sources.barred.lead")}</p><ul class="monitoring">${watch.filter((w) => !w.allowed).map(watched)}</ul>`)}`}
     `;
+  },
+  mount() {
+    if (params().get("tab") === "evidence") void loadVault(rerender);
   },
 };

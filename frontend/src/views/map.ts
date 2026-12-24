@@ -118,7 +118,7 @@ function warehouses(params: URLSearchParams): Html {
   const claims = (title: string, list_: (typeof forwarders)[number]["fees"]) =>
     list_.length > 0 && html`<h3>${title}</h3><ul class="claims">${list_.map((c) => html`<li>${own(c)} ${sourceLink(c)}</li>`)}</ul>`;
   return html`${worldMap(counts, country, "tab=forwarders")}
-    <p class="muted">${t("ship.forwarders.lead")}</p>
+    <p class="muted">${t("ship.forwarders.lead")} <a href="#/calculator?view=routes">${t("calc.view.routes")}</a></p>
     <ul class="suppliers">${shown.map((f) => html`<li class="supplier">
       <h2>${outside(f.website, f.name)}</h2>
       <p class="flags">${t("ship.warehouses")} ${f.warehouses.map((code) => html`<span class="nowrap">${flag(code)} ${countryName(code)}</span>`)}</p>

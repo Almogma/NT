@@ -372,11 +372,19 @@ def test_every_file_survives_the_live_data_branch(tmp_path):
     remote = tmp_path / "remote.git"
     subprocess.run(["git", "init", "-q", "--bare", remote], check=True)
     first, second = tmp_path / "first", tmp_path / "second"
-    (first / "reports").mkdir(parents=True)
-    for name in ("live.json", "state.json", "runs.json", "reports/2026-12-24.json"):
+    names = {
+        "live.json",
+        "state.json",
+        "runs.json",
+        "reports/2026-12-24.json",
+        "evidence/index.json",
+        "evidence/opportunity/offer=a~b~c.json",
+    }
+    for name in names:
+        (first / name).parent.mkdir(parents=True, exist_ok=True)
         (first / name).write_text("{}")
     env = {"LIVE_DATA_REMOTE": str(remote), "PATH": "/usr/bin:/bin"}
     for action, directory in (("save", first), ("load", second), ("save", second)):
         subprocess.run([script, action, directory], check=True, env=env)
     left = {str(p.relative_to(second)) for p in second.rglob("*.json")}
-    assert left == {"live.json", "state.json", "runs.json", "reports/2026-12-24.json"}
+    assert left == names

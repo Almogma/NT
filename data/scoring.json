@@ -43,5 +43,27 @@
     "site_hours": 20,
     "sites_per_pass": 40,
     "seconds_per_pass": 150
+  },
+  "allocation": {
+    "base": {
+      "in_hand": 95,
+      "distributor_confirmed": 85,
+      "retailer_confirmed": 65,
+      "expected": 45,
+      "depends_on_distributor": 35,
+      "unconfirmed": 25,
+      "interest_list": 10
+    },
+    "reducible": -5,
+    "kept": { "several": 15, "one": 5 },
+    "broken": { "several": -20, "one": -7 },
+    "own": { "kept": 15, "cut": -10, "broken": -25 },
+    "own_kept_from": 0.95,
+    "own_cut_from": 0.5,
+    "unproven_cap": 60,
+    "high_risk_cap": 15,
+    "max": 95,
+    "broken_risks": ["cancelled_preorder", "preorders_cancelled", "refund_not_paid"],
+    "levels": { "high": 70, "medium": 45, "low": 0 }
   }
 }

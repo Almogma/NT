@@ -12,7 +12,10 @@
       "url": "https://www.bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
       "checked_at": "2026-12-23T09:54:00Z",
       "kind": "official_statement"
-    }
+    },
+    "opens_at": "2026-12-24T12:00:00+09:00",
+    "closes_at": "2027-01-06T23:00:00+09:00",
+    "time_zone": "Asia/Tokyo"
   },
   {
     "id": "gametrade-deadline",
@@ -42,7 +45,10 @@
       "url": "https://www.bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
       "checked_at": "2026-12-23T09:54:00Z",
       "kind": "official_statement"
-    }
+    },
+    "opens_at": "2027-01-08T19:00:00+09:00",
+    "closes_at": "2027-01-17T23:00:00+09:00",
+    "time_zone": "Asia/Tokyo"
   },
   {
     "id": "demo-1",
@@ -87,7 +93,10 @@
       "url": "https://www.bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
       "checked_at": "2026-12-23T09:54:00Z",
       "kind": "official_statement"
-    }
+    },
+    "opens_at": "2027-03-15T12:00:00+09:00",
+    "closes_at": "2027-04-04T23:00:00+09:00",
+    "time_zone": "Asia/Tokyo"
   },
   {
     "id": "limited-en",

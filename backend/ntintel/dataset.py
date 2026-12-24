@@ -5,9 +5,11 @@ one place. Run `python -m ntintel.dataset` to check them.
 """
 
 import json
+import re
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
+from zoneinfo import ZoneInfo, available_timezones
 
 from pydantic import (
     AwareDatetime,
@@ -67,6 +69,31 @@ class Unit(Model):
     sources: list[Source] = Field(min_length=1)
 
 
+class Barcode(Model):
+    """`unit` is what the source sells under it. Shops also print a display's code on one deck."""
+
+    value: str = Field(pattern=r"^\d{12,13}$")
+    type: Literal["upc", "ean", "jan"]
+    unit: str
+    status: Verification
+    sources: list[Source] = Field(min_length=1)
+
+
+class Alias(Model):
+    """Another name the product is sold under."""
+
+    text: str = Field(min_length=3, max_length=120)
+    source: Source
+
+
+class Market(Model):
+    """Where this edition is sold. No countries: the source does not list them."""
+
+    region: Literal["global", "japan", "asia"]
+    countries: list[Country]
+    source: Source
+
+
 class Product(Model):
     id: Slug
     code: str | None
@@ -82,6 +109,9 @@ class Product(Model):
     units: list[Unit]
     note: str | None
     sources: list[Source] = Field(min_length=1)
+    barcodes: list[Barcode] = []
+    aliases: list[Alias] = []
+    sold_in: list[Market] = []
 
 
 Region = Literal["global", "japan", "asia"]
@@ -265,6 +295,36 @@ class Supplier(Model):
     verified_at: AwareDatetime | None = None
 
 
+class ForwarderFee(Claim):
+    """A published charge of a forwarder, in a form that can be calculated with."""
+
+    kind_of_fee: Literal[
+        "incoming", "outgoing", "consolidation", "membership", "insurance", "storage"
+    ]
+    basis: Literal[
+        "parcel", "shipment", "booster_box", "booster_case", "month", "per_100_usd", "days"
+    ]
+    amount: Money | None  # None only for storage, where what counts is how long it is free
+    plan: str | None = None  # None when every plan pays it
+    warehouse: str | None = None  # None when every warehouse charges it
+    free_days: int | None = Field(default=None, gt=0)
+    up_to: float | None = Field(default=None, gt=0)  # the most that insurance covers, in dollars
+    unclear: bool = False  # the page does not say plainly that the fee applies, or that it is fixed
+
+
+class ImportRule(Claim):
+    """An Israeli import threshold, tax or clearance fee."""
+
+    id: Slug
+    topic: Literal["vat_exempt", "duty_exempt", "vat", "resale", "commercial", "clearance"]
+    percent: float | None = Field(ge=0)
+    fee: Money | None
+    over_usd: float | None = Field(ge=0)
+    up_to_usd: float | None = Field(gt=0)
+    measured_on: Literal["goods", "cif"]  # cif adds shipping and insurance
+    carrier: str | None
+
+
 class Forwarder(Model):
     """A service that receives parcels abroad and sends them on."""
 
@@ -275,6 +335,7 @@ class Forwarder(Model):
     ships_to_israel: bool | None
     evidence: list[Claim] = Field(min_length=1)
     fees: list[Claim] = []
+    tariff: list[ForwarderFee] = []
     restrictions: list[Claim] = []
     verified_at: AwareDatetime
 
@@ -305,6 +366,8 @@ class Offer(Model):
     url: HttpUrl
     checked_at: AwareDatetime
     status: Verification
+    title: str | None = Field(None, min_length=3, max_length=200)  # as the shop prints it
+    price_kind: Literal["full", "deposit"] = "full"  # what `price` buys
 
 
 class Event(Model):
@@ -317,6 +380,10 @@ class Event(Model):
     status: Verification
     note: str | None
     source: Source
+    # The hours, only where the source gives them, and the time zone it gives them in.
+    opens_at: AwareDatetime | None = None
+    closes_at: AwareDatetime | None = None
+    time_zone: str | None = None
 
 
 class MonitoringSource(Model):
@@ -605,6 +672,66 @@ class AccountAccess(Model):
     automation_evidence: Claim | None
 
 
+CheckoutFactName = Literal[
+    "add_to_cart",
+    "preorder_open",
+    "max_quantity",
+    "sealed_case",
+    "login_required",
+    "ships_to_israel",
+    "ships_to_us",
+    "shipping_options",
+    "shipping_cost",
+    "handling_fees",
+    "discounts",
+    "payment_options",
+    "total",
+]
+CheckoutMethod = Literal["page", "policy", "cart", "store_reply"]
+
+
+class CheckoutFact(Model):
+    """One thing a buyer must know before paying, and how it was learned.
+
+    `cart` means that a person looked at the cart or the shipping step in a browser. No program
+    opens either: robots.txt bars it at every shop checked so far, and see PURCHASING.md.
+    """
+
+    fact: CheckoutFactName
+    answer: Literal["yes", "no"] | None
+    quantity: int | None = Field(default=None, gt=0)
+    price: Money | None = None
+    method: CheckoutMethod | None
+    reason: Literal["barred", "sign_in", "by_hand", "unreachable", "not_shown"] | None = None
+    source: Claim
+
+    @model_validator(mode="after")
+    def _consistent(self) -> "CheckoutFact":
+        if (self.answer is None) != (self.reason is not None):
+            raise ValueError("an unknown fact needs a reason, and a known one has none")
+        if (self.answer is None) != (self.method is None):
+            raise ValueError("a known fact needs the way it was learned")
+        if self.quantity and self.fact != "max_quantity":
+            raise ValueError("only max_quantity has a quantity")
+        if self.fact == "max_quantity" and self.answer == "yes" and not self.quantity:
+            raise ValueError("a limit needs its quantity")
+        if self.price and self.fact not in ("shipping_cost", "handling_fees", "total"):
+            raise ValueError("this fact has no price")
+        if self.answer is None and (self.quantity or self.price):
+            raise ValueError("an unknown fact has no value")
+        return self
+
+
+class Checkout(Model):
+    """What a shop shows a guest between its listing and payment. Nothing seen while signed in or
+    with an address typed in belongs here: that is the owner's, and stays on the private page."""
+
+    supplier: Slug
+    product: Slug
+    unit: str
+    facts: list[CheckoutFact] = Field(min_length=1)
+
+
 Topic = Literal[
     "listing",
     "shipping",
@@ -637,6 +764,48 @@ class Check(Model):
         return self
 
 
+class AllocationAnswer[Value](Model):
+    value: Value
+    source: Claim
+
+
+class AllocationTerms(Model):
+    """What a store says about its allocation. None: it does not say, or nobody has read it."""
+
+    supplier: Slug
+    products: list[Slug] | None  # None: everything it sells ahead of release
+    basis: (
+        AllocationAnswer[
+            Literal[
+                "distributor_confirmed",  # by the distributor or Bandai, not by the store
+                "retailer_confirmed",
+                "expected",
+                "depends_on_distributor",
+                "unconfirmed",  # the store itself says that nothing is confirmed
+            ]
+        ]
+        | None
+    )
+    guaranteed: AllocationAnswer[Literal["yes", "no"]] | None
+    reducible: AllocationAnswer[Literal["yes", "no"]] | None  # may it cut what you asked for?
+    refund_if_cut: AllocationAnswer[Literal["full", "less_fees", "none"]] | None
+    cancellation: AllocationAnswer[Literal["free", "until_cutoff", "fee", "no"]] | None
+    # if_cut: returned only when the store cannot supply.
+    deposit: AllocationAnswer[Literal["refundable", "if_cut", "no"]] | None
+
+    @property
+    def answers(self) -> list[AllocationAnswer]:
+        found = (
+            self.basis,
+            self.guaranteed,
+            self.reducible,
+            self.refund_if_cut,
+            self.cancellation,
+            self.deposit,
+        )
+        return [answer for answer in found if answer]
+
+
 class Dataset(Model):
     products: list[Product]
     msrp: list[MsrpRecord]
@@ -651,8 +820,11 @@ class Dataset(Model):
     channels: list[Channel]
     posts: list[Post]
     credibility: list[Credibility] = []
+    allocations: list[AllocationTerms] = []
     checks: list[Check] = []
     accounts: list[AccountAccess] = []
+    checkouts: list[Checkout] = []
+    import_rules: list[ImportRule] = []
 
 
 def read_dataset(directory: Path = DATA_DIR) -> Dataset:
@@ -681,6 +853,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
         "research_backlog",
         "channels",
         "posts",
+        "import_rules",
     ):
         ids = [record.id for record in getattr(data, name)]
         problems += [
@@ -698,6 +871,13 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
                 problems.append(f"product {product.id}: {unit.kind} verified without evidence")
             if unit.status == "corroborated" and len({s.url.host for s in unit.sources}) < 2:
                 problems.append(f"product {product.id}: {unit.kind} needs two independent sources")
+        problems += _barcode_problems(product)
+    printed = [(b.value.zfill(13), p.id) for p in data.products for b in p.barcodes]
+    problems += [
+        f"barcode {value}: belongs to more than one product or unit"
+        for value in sorted({v for v, _ in printed})
+        if sum(v == value for v, _ in printed) > 1
+    ]
 
     for supplier in data.suppliers:
         if supplier.status == "verified_supplier" and not _has_primary(supplier.claims):
@@ -722,6 +902,19 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
         if f.ships_to_israel is not None and not any(_names_israel(c) for c in f.evidence)
     ]
 
+    for f in data.forwarders:
+        for fee in f.tariff:
+            if (fee.amount is None) != (fee.basis == "days") or (fee.basis == "days") != bool(
+                fee.free_days
+            ):
+                problems.append(f"forwarder {f.id}: {fee.kind_of_fee} fee is incomplete")
+    needed = {"vat": "percent", "vat_exempt": "up_to_usd", "duty_exempt": "up_to_usd"}
+    for rule in data.import_rules:
+        if rule.topic != "resale" and getattr(rule, needed.get(rule.topic, "over_usd")) is None:
+            problems.append(f"import rule {rule.id}: has no value")
+        if rule.topic == "clearance" and not (rule.fee and rule.carrier):
+            problems.append(f"import rule {rule.id}: has no fee or no carrier")
+
     for offer in data.offers:
         label = f"offer {offer.supplier}/{offer.product}/{offer.unit}"
         if offer.supplier not in supplier_ids:
@@ -735,6 +928,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     for event in data.events:
         if event.end and event.end < event.start:
             problems.append(f"event {event.id}: ends before it starts")
+        problems += [f"event {event.id}: {problem}" for problem in _hours(event)]
         if event.status == "verified" and event.source.kind != "official_statement":
             problems.append(f"event {event.id}: verified without an official source")
 
@@ -753,11 +947,28 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _estimate_problems(data)
     problems += _social_problems(data)
     problems += _credibility_problems(data, now)
+    problems += _allocation_problems(data)
     problems += _check_problems(data, now)
     problems += _account_problems(data)
+    problems += _checkout_problems(data)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
     ]
+    return problems
+
+
+def _hours(event: Event) -> list[str]:
+    """Hours fall on the days of their event, in the time zone they were published in."""
+    if event.opens_at is None and event.closes_at is None:
+        return [] if event.time_zone is None else ["a time zone without hours"]
+    if event.time_zone not in available_timezones():
+        return ["hours need a known time zone"]
+    zone = ZoneInfo(event.time_zone)
+    problems = []
+    if event.opens_at and event.opens_at.astimezone(zone).date() != event.start:
+        problems.append("opens on another day than it starts")
+    if event.closes_at and event.closes_at.astimezone(zone).date() != (event.end or event.start):
+        problems.append("closes on another day than it ends")
     return problems
 
 
@@ -852,6 +1063,35 @@ def _credibility_problems(data: Dataset, now: datetime) -> list[str]:
     return problems
 
 
+def _allocation_problems(data: Dataset) -> list[str]:
+    hosts = {s.id: _host(s.website) if s.website else None for s in data.suppliers}
+    products = {p.id for p in data.products}
+    problems: list[str] = []
+    seen: set[tuple[str, str | None]] = set()
+    for row in data.allocations:
+        label = f"allocation {row.supplier}"
+        if row.supplier not in hosts:
+            problems.append(f"{label}: unknown supplier")
+        for product in row.products or [None]:
+            if product is not None and product not in products:
+                problems.append(f"{label}: unknown product {product}")
+            if (row.supplier, product) in seen:
+                problems.append(f"{label}: listed twice")
+            seen.add((row.supplier, product))
+        if not row.answers:
+            problems.append(f"{label}: holds no answer")
+        if any(not answer.source.text_he for answer in row.answers):
+            problems.append(f"{label}: an answer has no Hebrew text")
+        if row.basis and row.basis.value == "distributor_confirmed":
+            source = row.basis.source
+            if source.kind not in INDEPENDENT or _host(source.url) == hosts.get(row.supplier):
+                problems.append(f"{label}: only the distributor or Bandai can confirm that")
+        if row.guaranteed and row.guaranteed.value == "yes" and row.basis:
+            if row.basis.value in ("unconfirmed", "depends_on_distributor"):
+                problems.append(f"{label}: guaranteed, yet nothing is confirmed")
+    return problems
+
+
 def _check_problems(data: Dataset, now: datetime) -> list[str]:
     known: dict[str, set[str]] = {
         "listing": {f"offer:{o.supplier}/{o.product}/{o.unit}" for o in data.offers}
@@ -895,6 +1135,30 @@ def _account_problems(data: Dataset) -> list[str]:
             problems.append(f"{label}: a paid benefit needs the price of the membership")
         if any(not c.text_he for c in _account_claims(record)):
             problems.append(f"{label}: a claim has no Hebrew text")
+    return problems
+
+
+def _checkout_problems(data: Dataset) -> list[str]:
+    problems: list[str] = []
+    offers = {(o.supplier, o.product, o.unit) for o in data.offers}
+    keys = [(c.supplier, c.product, c.unit) for c in data.checkouts]
+    problems += [
+        f"checkout {'/'.join(k)}: listed twice"
+        for k in sorted({k for k in keys if keys.count(k) > 1})
+    ]
+    for record, key in zip(data.checkouts, keys, strict=True):
+        label = f"checkout {'/'.join(key)}"
+        if key not in offers:
+            problems.append(f"{label}: no such offer")
+        names = [f.fact for f in record.facts]
+        if len(names) != len(set(names)):
+            problems.append(f"{label}: a fact is listed twice")
+        for fact in record.facts:
+            if not fact.source.text_he:
+                problems.append(f"{label}: {fact.fact} has no Hebrew text")
+            if fact.fact in ("ships_to_israel", "total") and fact.answer:
+                if not _names_israel(fact.source):
+                    problems.append(f"{label}: {fact.fact} never mentions Israel")
     return problems
 
 
@@ -957,6 +1221,30 @@ def _msrp_problems(data: Dataset) -> list[str]:
 
 
 COMPARED_SITES = {"en.onepiece-cardgame.com", "www.onepiece-cardgame.com", "sec.carddass.com"}
+
+
+def valid_barcode(value: str) -> bool:
+    """Whether the last digit fits the others, as in every UPC, EAN and JAN."""
+    if not re.fullmatch(r"\d{12,13}", value):
+        return False
+    digits = [int(c) for c in value.zfill(13)]
+    return sum(d * (3 if i % 2 else 1) for i, d in enumerate(digits)) % 10 == 0
+
+
+def _barcode_problems(product: Product) -> list[str]:
+    problems = []
+    units = {product.kind, *(u.kind for u in product.units)}
+    for code in product.barcodes:
+        label = f"product {product.id}: barcode {code.value}"
+        if not valid_barcode(code.value):
+            problems.append(f"{label} has a wrong check digit")
+        if code.unit not in units:
+            problems.append(f"{label} names an unknown unit")
+        if code.status == "verified" and not _has_primary(code.sources):
+            problems.append(f"{label} verified without evidence")
+        if code.status == "corroborated" and len({s.url.host for s in code.sources}) < 2:
+            problems.append(f"{label} needs two independent sources")
+    return problems
 
 
 def _estimate_problems(data: Dataset) -> list[str]:
@@ -1047,6 +1335,9 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
             *p.sources,
             *(f.source for f in p.contents),
             *(s for u in p.units for s in u.sources),
+            *(s for b in p.barcodes for s in b.sources),
+            *(a.source for a in p.aliases),
+            *(m.source for m in p.sold_in),
         ]
     for s in data.suppliers:
         shipping = s.shipping
@@ -1069,12 +1360,15 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
             *s.terms,
         ]
     for f in data.forwarders:
-        found += [*f.evidence, *f.fees, *f.restrictions]
+        found += [*f.evidence, *f.fees, *f.tariff, *f.restrictions]
     for c in data.credibility:
         found += [*c.findings, *c.risks]
+    found += [answer.source for row in data.allocations for answer in row.answers]
     for a in data.accounts:
         found += _account_claims(a)
+    found += [f.source for c in data.checkouts for f in c.facts]
     found += [e.source for e in data.events]
+    found += data.import_rules
     return found
 
 

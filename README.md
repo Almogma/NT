@@ -21,13 +21,14 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 | Analytics of stores, prices, availability and your own deals | Working. Trends need more days of data |
 | Letters to suppliers in six languages, with your own templates | Working. The site never sends them |
 | Watchlist, deals and allocations, collection, private notes, blocked stores, backup | Working, stored only in your browser |
+| Purchase planning, quote inbox, exposure to each supplier, scenarios and backups on a private page ([method](PRIVATE.md)) | Built. The records stay under the owner's Claude account |
 | Install as an app, open offline | Working |
 | Scheduled monitoring of Bandai's pages in four regions and four shops | Built. Runs on GitHub with no server, about every 30 minutes once the [timer](#the-timer) is set |
 | Alerts by Telegram, Discord, email and browser push, with rules and quiet hours | Built. Each needs a key from you: [setup, in Hebrew](ALERTS.md) |
 | Opportunity scores and life cycle, change history, freshness of every record, daily and weekly reports | Built |
 | Daily research on the web by Claude, published only after every check passes | Built. It starts from a scheduled task in the owner's Claude account and uses that plan's quota |
 | The same monitoring in a private database, plus one more shop | Working, on your computer |
-| Reading Discord and Telegram channels, syncing between devices | **Not built.** See [ROADMAP.md](ROADMAP.md) |
+| Reading Discord and Telegram channels, sending the site's own notes to other devices without a file | **Not built.** See [ROADMAP.md](ROADMAP.md) |
 
 Scheduled checks are not real time: shops are read every 3 hours, and GitHub can start a run late or skip one.
 
@@ -126,10 +127,10 @@ To roll back, revert the commit and push.
 ```
 data/       The researched dataset, one JSON file per subject
 frontend/   Website: Vite and TypeScript
-account-desk/  The private accounts page: its code only, never its data
+account-desk/  The private accounts page: its code only, never its data. The purchasing screens on it are in frontend/desk/
 backend/    PostgreSQL schema, dataset checks, worker and API: Python
 ```
 
-More: [architecture](ARCHITECTURE.md), [store accounts](ACCOUNTS.md), [research](RESEARCH.md), [sources](SOURCES.md), [security](SECURITY.md), [roadmap](ROADMAP.md), [open work](TODO.md), [changes](CHANGELOG.md).
+More: [architecture](ARCHITECTURE.md), [store accounts](ACCOUNTS.md), [private purchasing page](PRIVATE.md), [research](RESEARCH.md), [sources](SOURCES.md), [security](SECURITY.md), [roadmap](ROADMAP.md), [open work](TODO.md), [changes](CHANGELOG.md).
 
 This is an independent tool, not affiliated with Bandai, Shueisha or Masashi Kishimoto. The one official picture is the poster at the top of the Command Center, chosen by the owner and shown with its copyright line (`frontend/src/cover.ts`). Product pictures are our own drawings.

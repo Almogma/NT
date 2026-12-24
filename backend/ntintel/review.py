@@ -4,11 +4,12 @@ import time
 from datetime import UTC, date, datetime, timedelta
 from urllib.parse import quote
 
-from ntintel import alerts, daily, freshness, history, trust
+from ntintel import alerts, daily, evidence, freshness, history, trust
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
 from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, Pass, Told, _hebrew
 from ntintel.connectors import OPEN
+from ntintel.dataset import Dataset, Watch
 from ntintel.items import Text, listing_title, money
 from ntintel.msrp import merge_readings
 from ntintel.opportunities import HOT, Opportunities, Opportunity, Ranking, Rating
@@ -29,7 +30,10 @@ WHY = {
     "price_drop": T(en="the price fell by {n}%", he="המחיר ירד ב-{n}%"),
     "good_reviews": T(en="rated {n} of 5 by buyers", he="דירוג {n} מתוך 5 אצל קונים"),
     "sealed_case": T(en="sealed case", he="קרטון סגור"),
+    "allocation_confirmed": T(en="allocation confirmed", he="ההקצאה מאושרת"),
     "in_stock": T(en="in stock", he="במלאי"),
+    "shipping_verified": T(en="tried up to the shipping step", he="נבדקה עד לשלב המשלוח"),
+    "checkout_verified": T(en="tried up to the cart", he="נבדקה עד לעגלה"),
     "paypal": T(en="accepts PayPal", he="מקבל PayPal"),
 }
 LOST = {
@@ -38,6 +42,13 @@ LOST = {
     "not_attractive": T(en="the price rose", he="המחיר עלה"),
     "no_price": T(en="the price is no longer shown", he="המחיר כבר לא מוצג"),
     "no_msrp": T(en="there is no reference price", he="אין מחיר ייחוס"),
+    "not_comparable": T(
+        en="the price may be for something else", he="ייתכן שהמחיר הוא של משהו אחר"
+    ),
+    "preorders_broken": T(
+        en="buyers report pre-orders that never came",
+        he="קונים מדווחים על הזמנות מוקדמות שלא הגיעו",
+    ),
     "stale": T(en="it was not verified lately", he="לא אומתה לאחרונה"),
     "not_recent": T(en="it was not verified lately", he="לא אומתה לאחרונה"),
     "state_unknown": T(en="the stock is unclear", he="המלאי לא ברור"),
@@ -67,6 +78,7 @@ FIELDS = {
 }
 SHORT = 40  # a longer value is a sentence, and the message then says only that it changed
 SOON = timedelta(days=3)
+OPENING = timedelta(days=2)  # before and after an official date
 QUIET = timedelta(days=14)
 HOTTEST, FASTER, SLOWER = 0.0, 1 / 3, 2.0  # 0: as often as is polite
 
@@ -78,14 +90,21 @@ def review(
     ratings: dict[str, Rating],
     *,
     report_now: bool = False,
+    run_id: str | None = None,
 ) -> run_log.Run:
-    return Review(run, files, settings, ratings).run(report_now)
+    return Review(run, files, settings, ratings, run_id).run(report_now)
 
 
 class Review:
     def __init__(
-        self, run: Pass, files: daily.Files, settings: AgentSettings, ratings: dict[str, Rating]
+        self,
+        run: Pass,
+        files: daily.Files,
+        settings: AgentSettings,
+        ratings: dict[str, Rating],
+        run_id: str | None = None,
     ) -> None:
+        self.run_id = run_id
         self.pass_, self.files, self.settings, self.ratings = run, files, settings, ratings
         self.now, self.state, self.live = run.now, run.state, run.live
         self.data = run.data.model_copy(
@@ -101,6 +120,7 @@ class Review:
         earlier = self.files.opportunities
         ranked = self._rank(earlier)
         followed = self._compare(earlier, ranked)
+        self._keep_evidence(ranked)
         self._follow_trust()
         self.files.opportunities = ranked
         ranking = time.monotonic() - started
@@ -167,6 +187,14 @@ class Review:
                 if item.discovered_at < item.changed_at:
                     item.flags.append("updated")
         return True
+
+    def _keep_evidence(self, ranked: Opportunities) -> None:
+        points = {(h.supplier, h.product, h.unit): h.points for h in self.live.history}
+        found = evidence.Gather(self.data, ranked, _hebrew(), points, self.pass_.data).run()
+        self.files.evidence = self.files.evidence or evidence.Vault(self.files.directory)
+        self.files.evidence.update(
+            found, self.files.runs, self.run_id, self.now, evidence.barred_hosts(self.data)
+        )
 
     def _log(self, changes: list[history.Change]) -> None:
         log = self.files.changes
@@ -468,7 +496,10 @@ class Review:
         points = {(h.supplier, h.product, h.unit): h.points[-1].at for h in self.live.history}
         today = self.now.astimezone(ZONE).date()
         pace = {}
+        openings = _openings(self.data, today)
         for watch in self.pass_.watched:
+            if openings and (watch.kind == "official_site" or self._language(watch) in openings):
+                pace[watch.id] = FASTER
             if not watch.offer:
                 continue
             key = (watch.offer.supplier, watch.offer.product, watch.offer.unit)
@@ -479,8 +510,13 @@ class Review:
             elif item.tier == "interesting" or timedelta() <= left <= SOON:
                 pace[watch.id] = FASTER
             elif key in points and self.now - points[key] > QUIET:
-                pace[watch.id] = SLOWER
+                pace.setdefault(watch.id, SLOWER)
         self.state.pace = pace
+
+    def _language(self, watch: Watch) -> str:
+        """Of what a shop's page sells. Its list of products is followed for the English edition."""
+        product = watch.offer.product if watch.offer else None
+        return next((p.language for p in self.data.products if p.id == product), "en")
 
     # ---------- Reports ----------
 
@@ -624,6 +660,18 @@ class Review:
                 for w in failed
             ],
         )
+
+
+def _openings(data: Dataset, today: date) -> set[str]:
+    """The languages with an official opening or release about now. Rumours do not count."""
+    days = [
+        (day, event.language)
+        for event in data.events
+        if event.kind in ("release", "sale") and event.status == "verified"
+        for day in (event.start, event.end)
+    ]
+    days += [(p.release_date, p.language) for p in data.products if p.status == "verified"]
+    return {language for day, language in days if day and abs(day - today) <= OPENING}
 
 
 def _ranked(item: Opportunity) -> dict:

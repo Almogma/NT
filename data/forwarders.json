@@ -23,7 +23,8 @@
     ],
     "fees": [],
     "restrictions": [],
-    "verified_at": "2026-12-23T11:24:00Z"
+    "verified_at": "2026-12-23T11:24:00Z",
+    "tariff": []
   },
   {
     "id": "forwardme",
@@ -64,7 +65,8 @@
         "quote": "For cards worth $100 or more, shipping insurance is worth it."
       }
     ],
-    "verified_at": "2026-12-23T20:38:00Z"
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": []
   },
   {
     "id": "globalshopaholics",
@@ -95,7 +97,8 @@
       }
     ],
     "restrictions": [],
-    "verified_at": "2026-12-23T20:38:00Z"
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": []
   },
   {
     "id": "meest-shopping",
@@ -115,7 +118,8 @@
     ],
     "fees": [],
     "restrictions": [],
-    "verified_at": "2026-12-23T20:38:00Z"
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": []
   },
   {
     "id": "meest-us",
@@ -155,7 +159,8 @@
         "quote": null
       }
     ],
-    "verified_at": "2026-12-23T20:38:00Z"
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": []
   },
   {
     "id": "myus",
@@ -195,7 +200,44 @@
         "quote": "MyUS cannot legally export some items to Israel due to customs laws"
       }
     ],
-    "verified_at": "2026-12-23T19:00:00Z"
+    "verified_at": "2026-12-23T19:00:00Z",
+    "tariff": [
+      {
+        "url": "https://www.myus.com/faq/shipping-consolidation/myus-service-costs/",
+        "checked_at": "2026-12-23T11:37:00Z",
+        "kind": "retailer_page",
+        "text": "$3.50 of protection for each $100 of declared value.",
+        "text_he": "3.50 דולר הגנה לכל 100 דולר של ערך מוצהר.",
+        "quote": null,
+        "kind_of_fee": "insurance",
+        "basis": "per_100_usd",
+        "amount": {
+          "amount": 3.5,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.myus.com/faq/shipping-consolidation/myus-service-costs/",
+        "checked_at": "2026-12-23T11:37:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: 30 days of free storage, then $1.25 a day, or $2 for oversized packages.",
+        "text_he": "מנוי Premium: אחסון חינם ל-30 יום, ואחר כך 1.25 דולר ליום, או 2 דולר לחבילה גדולה.",
+        "quote": null,
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": 30,
+        "up_to": null,
+        "unclear": false
+      }
+    ]
   },
   {
     "id": "planet-express",
@@ -236,7 +278,117 @@
         "quote": null
       }
     ],
-    "verified_at": "2026-12-23T20:38:00Z"
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": [
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "$2 for each package sent out.",
+        "text_he": "2 דולר לכל חבילה יוצאת.",
+        "quote": null,
+        "kind_of_fee": "outgoing",
+        "basis": "parcel",
+        "amount": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: $5 for each combined shipment.",
+        "text_he": "מנוי Premium: ‏5 דולר לכל משלוח מאוחד.",
+        "quote": null,
+        "kind_of_fee": "consolidation",
+        "basis": "shipment",
+        "amount": {
+          "amount": 5,
+          "currency": "USD"
+        },
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: $2 more for each package in it.",
+        "text_he": "מנוי Premium: עוד 2 דולר לכל חבילה שבו.",
+        "quote": null,
+        "kind_of_fee": "consolidation",
+        "basis": "parcel",
+        "amount": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: $10 a month, or $50 a year.",
+        "text_he": "מנוי Premium: ‏10 דולר לחודש, או 50 דולר לשנה.",
+        "quote": null,
+        "kind_of_fee": "membership",
+        "basis": "month",
+        "amount": {
+          "amount": 10,
+          "currency": "USD"
+        },
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "Free mailbox: 10 days of free storage, then $0.01 a pound a day.",
+        "text_he": "תיבה חינם: אחסון חינם ל-10 ימים, ואחר כך 0.01 דולר לליברה ליום.",
+        "quote": null,
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": "free",
+        "warehouse": null,
+        "free_days": 10,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://planetexpress.com/pricing/",
+        "checked_at": "2026-12-23T11:39:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: 60 days of free storage, then $0.01 a pound a day.",
+        "text_he": "מנוי Premium: אחסון חינם ל-60 ימים, ואחר כך 0.01 דולר לליברה ליום.",
+        "quote": null,
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": 60,
+        "up_to": null,
+        "unclear": false
+      }
+    ]
   },
   {
     "id": "remambo",
@@ -267,7 +419,8 @@
         "quote": null
       }
     ],
-    "verified_at": "2026-12-23T20:38:00Z"
+    "verified_at": "2026-12-23T20:38:00Z",
+    "tariff": []
   },
   {
     "id": "shipito",
@@ -298,7 +451,117 @@
       }
     ],
     "restrictions": [],
-    "verified_at": "2026-12-23T20:38:00Z"
+    "verified_at": "2026-12-24T06:42:00Z",
+    "tariff": [
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Free account: $3.25 for each incoming package.",
+        "text_he": "חשבון חינם: ‏3.25 דולר לכל חבילה נכנסת.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "parcel",
+        "amount": {
+          "amount": 3.25,
+          "currency": "USD"
+        },
+        "plan": "free",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Free account: $5.50 for each package that is combined.",
+        "text_he": "חשבון חינם: ‏5.50 דולר לכל חבילה שמאחדים.",
+        "quote": null,
+        "kind_of_fee": "consolidation",
+        "basis": "parcel",
+        "amount": {
+          "amount": 5.5,
+          "currency": "USD"
+        },
+        "plan": "free",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Free account: 7 days of free storage. The daily fee after that is not on the page.",
+        "text_he": "חשבון חינם: אחסון חינם ל-7 ימים. התעריף היומי אחרי זה לא מופיע בדף.",
+        "quote": null,
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": "free",
+        "warehouse": null,
+        "free_days": 7,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: $2.25 for each incoming package.",
+        "text_he": "מנוי Premium: ‏2.25 דולר לכל חבילה נכנסת.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "parcel",
+        "amount": {
+          "amount": 2.25,
+          "currency": "USD"
+        },
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: $3.25 for each package that is combined.",
+        "text_he": "מנוי Premium: ‏3.25 דולר לכל חבילה שמאחדים.",
+        "quote": null,
+        "kind_of_fee": "consolidation",
+        "basis": "parcel",
+        "amount": {
+          "amount": 3.25,
+          "currency": "USD"
+        },
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipito.com/shop-pricing2",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Premium plan: 45 days of free storage. The daily fee after that is not on the page.",
+        "text_he": "מנוי Premium: אחסון חינם ל-45 ימים. התעריף היומי אחרי זה לא מופיע בדף.",
+        "quote": null,
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": "premium",
+        "warehouse": null,
+        "free_days": 45,
+        "up_to": null,
+        "unclear": false
+      }
+    ]
   },
   {
     "id": "shipmycards",
@@ -368,9 +631,195 @@
         "text": "Contact ShipMyCards before sending unusual, oversized or heavy items.",
         "text_he": "יש לפנות ל-ShipMyCards לפני שליחת פריטים חריגים, גדולים או כבדים.",
         "quote": null
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "ePost takes up to 20 lb and ePacket up to 4 lb and $400 of customs value.",
+        "text_he": "ב-ePost אפשר לשלוח עד 20 ליברות, וב-ePacket עד 4 ליברות ועד 400 דולר ערך מוצהר למכס.",
+        "quote": null
+      },
+      {
+        "url": "https://www.shipmycards.com/services/shipping-addresses-instructions/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Suggests its Oregon address only when the saved sales tax is worth more than the higher fees, and advises against sending large or heavy items there.",
+        "text_he": "ממליצה על הכתובת באורגון רק כשהחיסכון במס המכירה גדול מהעמלות הגבוהות יותר, ולא לשלוח לשם פריטים גדולים או כבדים.",
+        "quote": null
       }
     ],
-    "verified_at": "2026-12-23T20:04:00Z"
+    "verified_at": "2026-12-24T06:42:00Z",
+    "tariff": [
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Arizona: $2 for each incoming package.",
+        "text_he": "אריזונה: ‏2 דולר לכל חבילה נכנסת.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "parcel",
+        "amount": {
+          "amount": 2,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "AZ",
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Arizona: $20 for a sealed case.",
+        "text_he": "אריזונה: ‏20 דולר לקרטון אטום.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "booster_case",
+        "amount": {
+          "amount": 20,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "AZ",
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Arizona: $5 for a box of cards. The page does not say whether a sealed booster box counts as one.",
+        "text_he": "אריזונה: ‏5 דולר לקופסת קלפים. הדף לא אומר אם קופסת בוסטרים אטומה נחשבת כזאת.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "booster_box",
+        "amount": {
+          "amount": 5,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "AZ",
+        "free_days": null,
+        "up_to": null,
+        "unclear": true
+      },
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Oregon: $5 for each incoming package.",
+        "text_he": "אורגון: ‏5 דולר לכל חבילה נכנסת.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "parcel",
+        "amount": {
+          "amount": 5,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "OR",
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Oregon: $45 for a sealed case. It may vary with size and the cost of forwarding to Arizona.",
+        "text_he": "אורגון: ‏45 דולר לקרטון אטום. הסכום עשוי להשתנות לפי הגודל ועלות ההעברה לאריזונה.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "booster_case",
+        "amount": {
+          "amount": 45,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "OR",
+        "free_days": null,
+        "up_to": null,
+        "unclear": true
+      },
+      {
+        "url": "https://www.shipmycards.com/services/service-fees/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Oregon: $10 for a box of cards. The page does not say whether a sealed booster box counts as one. It may vary with size and the cost of forwarding to Arizona.",
+        "text_he": "אורגון: ‏10 דולר לקופסת קלפים. הדף לא אומר אם קופסת בוסטרים אטומה נחשבת כזאת. הסכום עשוי להשתנות לפי הגודל ועלות ההעברה לאריזונה.",
+        "quote": null,
+        "kind_of_fee": "incoming",
+        "basis": "booster_box",
+        "amount": {
+          "amount": 10,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": "OR",
+        "free_days": null,
+        "up_to": null,
+        "unclear": true
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "$3 processing for each outgoing shipment, plus postage.",
+        "text_he": "3 דולר טיפול לכל משלוח יוצא, ומעליהם דמי המשלוח.",
+        "quote": "Outgoing shipments have a standard $3 processing fee, plus postage and any optional services.",
+        "kind_of_fee": "outgoing",
+        "basis": "shipment",
+        "amount": {
+          "amount": 3,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "$1.50 for each $100 of cover. FedEx cover stops at $5,000 on the standard plan.",
+        "text_he": "1.50 דולר לכל 100 דולר כיסוי. ב-FedEx הכיסוי מוגבל ל-5,000 דולר בתוכנית הרגילה.",
+        "quote": "The published rate is $1.50 per $100 of coverage.",
+        "kind_of_fee": "insurance",
+        "basis": "per_100_usd",
+        "amount": {
+          "amount": 1.5,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": null,
+        "free_days": null,
+        "up_to": 5000,
+        "unclear": false
+      },
+      {
+        "url": "https://www.shipmycards.com/faq/",
+        "checked_at": "2026-12-24T06:42:00Z",
+        "kind": "retailer_page",
+        "text": "Large items must ship within 90 days. After that, the incoming fee is charged again every 90 days.",
+        "text_he": "פריטים גדולים צריכים לצאת תוך 90 יום. אחרי זה דמי הקליטה נגבים שוב כל 90 יום.",
+        "quote": "Large items must be shipped within 90 days.",
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": null,
+        "warehouse": null,
+        "free_days": 90,
+        "up_to": null,
+        "unclear": false
+      }
+    ]
   },
   {
     "id": "tenso",
@@ -392,6 +841,7 @@
     ],
     "fees": [],
     "restrictions": [],
-    "verified_at": "2026-12-23T10:53:00Z"
+    "verified_at": "2026-12-23T10:53:00Z",
+    "tariff": []
   }
 ]

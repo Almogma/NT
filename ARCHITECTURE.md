@@ -29,6 +29,7 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 | `live.json` | `cloud.py` | Current readings, news, source health, alert channels |
 | `opportunities.json` | `opportunities.py` | Every offer and post with its score, and why |
 | `changes.json` | `history.py` | Every changed field of a supplier, listing, product, official price, event or page: before, after, source, method, evidence, importance. The last 5,000 |
+| `evidence/` | `evidence.py` | One small file for each supplier, opportunity, product, official price and event, and an index: every fact with its readings |
 | `freshness.json` | `freshness.py` | For each record: last attempt, last good reading, next check, failures in a row, status. And what was checked, failed, waiting or manual on each day |
 | `trust.json` | `trust.py` | Each supplier's score over time, with the reasons |
 | `reports/` | `daily.py` | One report a day for a year, one a week for two years, and an index |
@@ -50,6 +51,9 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 
 - **The price** is measured against Bandai's. Until Bandai publishes one, the owner's estimate stands in: One Piece launch prices plus 15% (`data/estimates.json`). It has its own fields and words, and `estimate_allows` sets the best class it can lead to. Other sellers' prices are shown beside it but earn nothing: cheaper than an inflated price is not cheap.
 - **An unknown cost** of shipping is listed as a limitation, never guessed.
+- **The cart** (`checkout.py`) never lowers an offer that nobody tried; the offer says so. One that was tried up to the cart or the shipping step comes first in its class. A cart that refused it after the listing was last read counts as closed orders.
+- **The allocation** (`allocation.py`) is a confidence of its own, never mixed with the seller's credibility. A number on a page counts for the quantity only when the goods exist or were allocated. An unconfirmed allocation is said and bars nothing; several recent reports of pre-orders that never came keep an offer from being hot. Within a class, a surer allocation comes first.
+- **What is sold** (`identity.py`): a deposit, or a title that names another product or package, is not measured against any price, and other sellers are not compared with it. Where no title was recorded nothing changes.
 - **A lost check** takes the class away on the next pass. `tier_changed` and the change log keep what caused it, and an offer the owner was alerted about gets a second message.
 - **Alerts** come once for an offer and class within `alerts.cooldown_hours`, and sooner only when the class rises.
 - **A hot offer's page** is due every 30 minutes instead of every 3 hours, where the shop's terms allow monitoring. The daily research verifies the other hot offers first.
@@ -62,6 +66,19 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 - Where a shop's post and its listing disagree, both values are published with their links.
 - Important changes become messages; the rest stays in the log. What was filled in for the first time is not news.
 - Listings that are hot, good or about to close are read up to three times as often, and those that stood still for two weeks half as often. No page is read more than once an hour, or twice for Bandai's. A page is asked for with its ETag where the site gives one, and then not sent again if it did not change. None of the 16 pages followed on 23 December 2026 gave one.
+
+- Around a verified official sale or release, from two days before to two days after, Bandai's pages and the shops' pages of that edition are read up to three times as often, within the same limits. An unconfirmed date changes nothing.
+
+### The evidence vault
+
+The change log says what changed. `evidence.py` says how each value is known. A reading holds the value, its link, when it was first and last found, whether the monitoring or the research read it, which part of the monitoring, the run, a short excerpt, the confidence and a fingerprint.
+
+- The same value found again only moves the last date. Another value, or other wording behind it, is a new reading beside the old one. A value that is stated no longer is a reading too.
+- The fingerprint covers the value and the wording it was taken from, not the whole page, which changes with every visit.
+- The confidence is high for what a business says on its own page about its own rules, and for official sources; medium for an asking price that a program read in the shop itself, or that a second source repeats; low for one unconfirmed source or a third party's word.
+- A reading from before runs were logged has no run. It is left empty, not guessed.
+- Excerpts are at most 200 characters, and there are none from Bandai's sites or from shops whose terms bar publishing. Reviews are summed up in our words and never copied.
+- It is built only from the public dataset and the pages that may be read. Orders, quotes and accounts never reach it. The site finds the evidence for a personal order in the browser, from its supplier, product and unit.
 
 ### What starts a pass
 
@@ -121,6 +138,8 @@ Every interface text is a pair of English and Hebrew in `src/messages/`, and the
 
 Personal data lives in local storage under `nt.`. `src/activity.ts` compares the data with a snapshot from the last visit to say what changed.
 
+The private purchasing page (`desk/`) reuses the site's modules for prices, landed cost and credibility, and is built apart from the site into `dist-desk`. [PRIVATE.md](PRIVATE.md) explains it.
+
 Visual identity: warm charcoal and orange, Dela Gothic One headings, and a kanji for each section. The red seal marks Bandai statements and nothing else. Product pictures are our own drawings. The poster on the home page is Bandai's, chosen by the owner; `frontend/src/cover.ts` swaps or removes it.
 
 The PWA patterns (relative paths, network-first page, safe-area spacing, touch sizes) are reused from an earlier project by the same owner.
@@ -146,6 +165,16 @@ The owner asked for a stand-in until Bandai publishes a price: what Bandai asked
 - An estimate has its own types and functions (`estimate`, `estimatedPremium`, `estimated_price`, `estimated_premium`). `premium()` never uses one, and it is never stored in `msrp.json`.
 - It ends by itself when Bandai publishes any price for the product.
 - A box or case is worked out from the pack, with Naruto packaging that two sources state. The markup is applied before rounding.
+
+## Product identity
+
+A price means something only when it is known what it buys. `products.json` holds each product's codes, editions, barcodes, packages, other names and the countries its edition is sold in, each with its source. `backend/ntintel/identity.py` and `frontend/src/identity.ts` read a title against it, by the same rules (`data/recognition.json`) and the same test cases.
+
+- The title decides, and the page address answers only what the title leaves open. Some shops keep an old product's address.
+- An edition that is not stated is read from the seller's country, and the result says so. Without either, the match is only possible and its price is not compared.
+- A barcode names the product, not the package: shops print a display's barcode on a single deck.
+- `comparable` is false for a deposit, a waiting list, another package size, several units, or signs that the product is not original. Such a price is never measured against MSRP or the estimate.
+- A package size needs two websites before a price is calculated from it. A size that nobody states stays unknown.
 
 ## Hosting the backend
 

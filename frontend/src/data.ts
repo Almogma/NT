@@ -1,5 +1,6 @@
 import eventsJson from "../../data/events.json";
 import forwardersJson from "../../data/forwarders.json";
+import importRulesJson from "../../data/import_rules.json";
 import monitoringJson from "../../data/monitoring.json";
 import offersJson from "../../data/offers.json";
 import productsJson from "../../data/products.json";
@@ -41,6 +42,18 @@ export interface Product {
   contents: { text: string; status: Verification; source: Source }[];
   units: Unit[];
   note: string | null;
+  sources: Source[];
+  barcodes?: Barcode[];
+  aliases?: { text: string; source: Source }[];
+  /** Where this edition is sold. No countries: the source does not list them. */
+  sold_in?: { region: "global" | "japan" | "asia"; countries: string[]; source: Source }[];
+}
+/** `unit` is what the source sells under it. Shops also print a display's code on one deck. */
+export interface Barcode {
+  value: string;
+  type: "upc" | "ean" | "jan";
+  unit: string;
+  status: Verification;
   sources: Source[];
 }
 export interface Claim extends Source {
@@ -90,6 +103,8 @@ export interface Shipping {
   restrictions: Claim | null;
   insurance: Claim | null;
   tracking: Claim | null;
+  /** What the shop charges to send one order to Israel. */
+  israel_rate?: { price: Money; source: Source } | null;
 }
 export type PaymentMethod =
   | "paypal"
@@ -142,6 +157,33 @@ export interface Supplier {
   discovered_at: string | null;
   verified_at: string | null;
 }
+/** A published charge of a forwarder. */
+export interface ForwarderFee extends Claim {
+  kind_of_fee: "incoming" | "outgoing" | "consolidation" | "membership" | "insurance" | "storage";
+  basis: "parcel" | "shipment" | "booster_box" | "booster_case" | "month" | "per_100_usd" | "days";
+  /** Null for storage, where only the free days are given. */
+  amount: Money | null;
+  /** Null when every plan, or every warehouse, charges it. */
+  plan: string | null;
+  warehouse: string | null;
+  free_days: number | null;
+  /** The most that insurance covers, in dollars. */
+  up_to: number | null;
+  /** The page does not say plainly that the fee applies, or that it is fixed. */
+  unclear: boolean;
+}
+/** An Israeli import threshold, tax or clearance fee. */
+export interface ImportRule extends Claim {
+  id: string;
+  topic: "vat_exempt" | "duty_exempt" | "vat" | "resale" | "commercial" | "clearance";
+  percent: number | null;
+  fee: Money | null;
+  over_usd: number | null;
+  up_to_usd: number | null;
+  /** "cif" adds shipping and insurance to the goods. */
+  measured_on: "goods" | "cif";
+  carrier: string | null;
+}
 /** A service that receives parcels abroad and sends them on. */
 export interface Forwarder {
   id: string;
@@ -151,6 +193,7 @@ export interface Forwarder {
   ships_to_israel: boolean | null;
   evidence: Claim[];
   fees: Claim[];
+  tariff?: ForwarderFee[];
   restrictions: Claim[];
   verified_at: string;
 }
@@ -179,6 +222,10 @@ export interface Offer {
   url: string;
   checked_at: string;
   status: Verification;
+  /** As the shop prints it. */
+  title?: string | null;
+  /** What `price` buys. Left out for a full price. */
+  price_kind?: "full" | "deposit";
 }
 export interface CalendarEvent {
   id: string;
@@ -190,6 +237,10 @@ export interface CalendarEvent {
   status: Verification;
   note: string | null;
   source: Source;
+  /** The hours, only where the source gives them, and the time zone it gives them in. */
+  opens_at?: string | null;
+  closes_at?: string | null;
+  time_zone?: string | null;
 }
 export interface MonitoringSource {
   id: string;
@@ -222,6 +273,7 @@ export interface Watch {
 export const products = productsJson as Product[];
 export const suppliers = suppliersJson as Supplier[];
 export const forwarders = forwardersJson as Forwarder[];
+export const importRules = importRulesJson as ImportRule[];
 export const researchBacklog = researchBacklogJson as BacklogEntry[];
 export const offers = (offersJson as Offer[]).filter((o) => !blocked.has(o.supplier));
 export const events = (eventsJson as CalendarEvent[]).toSorted((a, b) => a.start.localeCompare(b.start));

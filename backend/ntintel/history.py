@@ -186,7 +186,7 @@ def _opportunity(item: Opportunity, data: Dataset) -> Entity:
     )
 
 
-def _msrp(record: MsrpRecord, data: Dataset) -> Entity:
+def official(record: MsrpRecord, data: Dataset) -> Entity:
     product = next(p for p in data.products if p.id == record.product)
     plain = record.unit.replace("_", " ")
     unit = UNITS.get(record.unit, Text(en=plain, he=plain))
@@ -236,7 +236,7 @@ def gather(
         "supplier": {s.id: _supplier(s, ratings.get(s.id), hebrew) for s in data.suppliers},
         "opportunity": {o.id: _opportunity(o, data) for o in ranked.items},
         "product": products,
-        "msrp": {f"{r.product}/{r.region}/{r.unit}": _msrp(r, data) for r in data.msrp},
+        "msrp": {f"{r.product}/{r.region}/{r.unit}": official(r, data) for r in data.msrp},
         "event": {
             e.id: Entity(
                 title=Text(en=e.title, he=hebrew.get(e.title, e.title)),

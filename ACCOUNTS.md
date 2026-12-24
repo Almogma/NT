@@ -11,7 +11,7 @@ Some stores sell, or show their best prices, only to registered customers. This 
 | Passwords | The owner's password manager. The page keeps only the entry's name | The owner |
 | Sign-in cookies | The browser in which the owner signed in | The owner |
 
-`account-desk/index.html` is the code of the private page. It holds no data, so it can be public. The page's rules let only its owner read or write.
+`account-desk/index.html` is the code of the private page. The purchasing screens beside it are described in [PRIVATE.md](PRIVATE.md). It holds no data, so it can be public. The page's rules let only its owner read or write.
 
 Data flows one way: `python -m ntintel.accounts` turns the public facts into records for the private page. Nothing reads the private page to build the site.
 
@@ -41,6 +41,16 @@ No store was found to state that it accepts forwarding addresses. Some terms bar
 - An active account with no check for 7 days is marked as due.
 
 Each reading of a price is kept with its kind: guest, registered, paid membership, wholesale or quantity. Savings are shown only against a guest price in the same currency.
+
+## Checking a cart by hand
+
+A listing does not prove that a purchase is possible. No program opens a cart: robots.txt bars it at every shop read so far, and a form filled by a program is not a guest's order. So the owner does it:
+
+1. Put the product in the cart, go on until shipping is shown, and stop before payment. Take the product out again.
+2. Record what was seen on the private page, under "Cart and shipping checks". What was not looked at stays "not checked".
+3. What any guest would see (the cart took it, a limit, whether Israel is offered, the price of sending there) may be added to `data/checkouts.json` with the method `cart`, once the owner agrees. What was seen signed in, or depends on the address, stays on the private page.
+
+`backend/ntintel/checkout.py` and `frontend/src/checkout.ts` turn the readings into levels: listing exists, available to purchase, checkout verified, shipping verified. A look at a page or a cart counts for 7 days and a policy for 30. The daily research may add what product and policy pages say, but never a `cart` reading or a shop's answer.
 
 ## Changing the facts
 

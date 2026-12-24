@@ -17,6 +17,9 @@ import { bestPremium, known, offerPremium, officialPrice, premiumBadge, premiumD
 import { sign, stage, stars, toneOf, trustRing } from "./signs";
 import { mainReview, outOfFive, shippingStatus, shippingTone, storeChecked, takesPaypal } from "./stores";
 import { followButton, outside } from "./view";
+import { allocationFor, allocationTag } from "./views/allocation";
+import { titleWarning } from "./views/identify";
+import { purchaseLine } from "./views/purchase";
 
 export const place = (s: Supplier): string =>
   s.country ? [s.city, countryName(s.country)].filter(Boolean).join(", ") : (s.region ?? t("country.none"));
@@ -68,9 +71,11 @@ export function leadCard({ offer: o, product, supplier, converted, perBox }: Lea
       <p class="tags">${o.price && premiumBadge(measured)}${moveBadge(o)}
         ${perBox !== null && o.unit === "booster_case" && html`<span class="tag">${t("price.perbox", { price: formatAbout(perBox, currency) })}</span>`}
         ${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}${accountOf(supplier.id)?.to_buy === "required" && html`<a class="tag" href="#/suppliers?id=${supplier.id}">${icon("card")}${t("accounts.buy.required")}</a>`}</p>
+      ${purchaseLine(o)}<p class="tags">${allocationTag(allocationFor(o))}</p>
       <ul class="signs">${sign("plane", t("card.israel"), shippingTone(ship), t(`ship.${ship}`))}${sign("card", t("card.paypal"), toneOf(paypal), `${t("supplier.paypal")}: ${yesNo(paypal)}`)}</ul>
       ${supplier.risks[0] && html`<p class="warn clamp">${icon("question")}<span>${own(supplier.risks[0])}</span></p>`}
-      ${(known(measured) || o.note) && html`<details class="card-details"><summary>${t("card.more")}</summary>${o.note && html`<p class="note">${tr(o.note)}</p>`}${known(measured) && premiumDetails(measured)}</details>`}
+      ${titleWarning(o)}
+      ${(known(measured) || o.note) && html`<details class="card-details"><summary>${t("card.more")}</summary>${o.note && html`<p class="note">${tr(o.note)}</p>`}${o.quantity !== null && html`<p class="fine">${t("allocation.stock_note")}</p>`}${known(measured) && premiumDetails(measured)}</details>`}
       <div class="card-foot">
         ${outside(o.url, html`${icon("link")}${t("card.open")}`, "button small primary")}
         ${o.price && html`<a class="button small icon-only" href="#/calculator?add=${offerKey(o)}" aria-label="${t("do.calculate")}" title="${t("do.calculate")}">${icon("calculator")}</a>`}

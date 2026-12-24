@@ -83,8 +83,11 @@ UNITS = {
     "booster_case": Text(en="sealed case", he="קרטון סגור"),
     "starter_deck": Text(en="starter deck", he="חפיסת התחלה"),
     "starter_display": Text(en="starter deck display", he="מארז חפיסות התחלה"),
+    "starter_case": Text(en="starter deck case", he="קרטון חפיסות התחלה"),
     "starter_set": Text(en="starter set", he="ערכת התחלה"),
     "double_pack": Text(en="double pack", he="חבילה כפולה"),
+    "display": Text(en="double pack display", he="מארז חבילות כפולות"),
+    "double_case": Text(en="double pack case", he="קרטון חבילות כפולות"),
 }
 
 CHANGES = {

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-23T23:07:49.104559Z",
+ "generated_at": "2026-12-24T06:54:09.238708Z",
  "records": [
   {
    "record": "opportunity",
@@ -17,45 +17,83 @@
    "changed_at": null,
    "next_check_at": "2026-12-24T05:19:00Z",
    "failures": 0,
+   "status": "stale",
+   "reason": null,
+   "by": "research"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/nt-01-en/booster_box",
+   "topic": "listing",
+   "title": {
+    "en": "NT-01 booster box at FantasiaCards",
+    "he": "NT-01 קופסת בוסטרים ב-FantasiaCards"
+   },
+   "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+   "discovered_at": "2026-12-23T08:56:00Z",
+   "attempted_at": "2026-12-24T02:05:09.834279Z",
+   "verified_at": "2026-12-23T23:06:28.561630Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-27T06:46:47.008679Z",
+   "failures": 1,
+   "status": "unreachable",
+   "reason": "the site answered 429",
+   "by": "monitor"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:dracoon/nt-01-en/booster_box",
+   "topic": "listing",
+   "title": {
+    "en": "NT-01 booster box at Dracoon",
+    "he": "NT-01 קופסת בוסטרים ב-Dracoon"
+   },
+   "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
+   "discovered_at": "2026-12-23T19:00:00Z",
+   "attempted_at": "2026-12-23T19:00:00Z",
+   "verified_at": "2026-12-23T19:00:00Z",
+   "changed_at": "2026-12-23T21:06:37.521420Z",
+   "next_check_at": "2026-12-24T19:00:00Z",
+   "failures": 0,
    "status": "fresh",
    "reason": null,
    "by": "research"
   },
   {
    "record": "opportunity",
-   "ref": "offer:p-rex-hobby/nt-01-en/booster_box",
+   "ref": "offer:arcane/nt-01-en/booster_box",
    "topic": "listing",
    "title": {
-    "en": "NT-01 booster box at P-Rex Hobby",
-    "he": "NT-01 קופסת בוסטרים ב-P-Rex Hobby"
+    "en": "NT-01 booster box at Arcane Maid Café",
+    "he": "NT-01 קופסת בוסטרים ב-Arcane Maid Café"
    },
-   "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
-   "discovered_at": "2026-12-23T02:54:00Z",
-   "attempted_at": "2026-12-23T02:54:00Z",
-   "verified_at": "2026-12-23T02:54:00Z",
-   "changed_at": "2026-12-23T23:07:49.104559Z",
-   "next_check_at": "2026-12-24T02:54:00Z",
+   "url": "https://arcanecafe.com/product/naruto-card-game-enter-naruto-uzumaki-nt01-nt-01-booster-box-english-24-packs/",
+   "discovered_at": "2026-12-23T03:03:00Z",
+   "attempted_at": "2026-12-24T04:30:34.941194Z",
+   "verified_at": "2026-12-24T04:30:34.941194Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-25T04:30:34.941194Z",
    "failures": 0,
-   "status": "expiring",
+   "status": "manual",
    "reason": null,
-   "by": "research"
+   "by": "manual"
   },
   {
    "record": "opportunity",
-   "ref": "offer:brodepot/nt-01-ja/booster_pack",
+   "ref": "offer:tcg-factory/nt-01-en/booster_box",
    "topic": "listing",
    "title": {
-    "en": "NT-01 booster pack at Brodepot Official Outlet (eBay)",
-    "he": "NT-01 חבילת בוסטר ב-Brodepot Official Outlet (eBay)"
+    "en": "NT-01 booster box at TCG Factory",
+    "he": "NT-01 קופסת בוסטרים ב-TCG Factory"
    },
-   "url": "https://www.ebay.com/itm/801059201802",
-   "discovered_at": "2026-12-21T01:57:00Z",
-   "attempted_at": "2026-12-21T01:57:00Z",
-   "verified_at": "2026-12-21T01:57:00Z",
-   "changed_at": null,
-   "next_check_at": "2026-12-22T01:57:00Z",
+   "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+   "discovered_at": "2026-12-23T12:24:00Z",
+   "attempted_at": "2026-12-23T12:24:00Z",
+   "verified_at": "2026-12-23T12:24:00Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
+   "next_check_at": "2026-12-24T12:24:00Z",
    "failures": 0,
-   "status": "stale",
+   "status": "expiring",
    "reason": null,
    "by": "research"
   },
@@ -72,7 +110,7 @@
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T23:07:49.104559Z",
+   "next_check_at": "2026-12-24T06:54:09.238708Z",
    "failures": 0,
    "status": "stale",
    "reason": null,
@@ -91,7 +129,7 @@
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T23:07:49.104559Z",
+   "next_check_at": "2026-12-24T06:54:09.238708Z",
    "failures": 0,
    "status": "stale",
    "reason": null,
@@ -129,7 +167,7 @@
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T23:07:49.104559Z",
+   "next_check_at": "2026-12-24T06:54:09.238708Z",
    "failures": 0,
    "status": "stale",
    "reason": null,
@@ -185,7 +223,7 @@
    "discovered_at": "2026-12-23T17:43:00Z",
    "attempted_at": "2026-12-23T22:26:00Z",
    "verified_at": "2026-12-23T22:26:00Z",
-   "changed_at": "2026-12-23T23:07:49.104559Z",
+   "changed_at": "2026-12-24T06:54:09.238708Z",
    "next_check_at": "2026-12-30T22:26:00Z",
    "failures": 0,
    "status": "fresh",
@@ -202,10 +240,124 @@
    },
    "url": "https://www.llibreriakritik.com/",
    "discovered_at": "2026-12-22T19:41:00Z",
+   "attempted_at": "2026-12-24T04:30:34.941315Z",
+   "verified_at": null,
+   "changed_at": null,
+   "next_check_at": "2026-12-24T10:30:34.941315Z",
+   "failures": 1,
+   "status": "unreachable",
+   "reason": "unclear",
+   "by": "research"
+  },
+  {
+   "record": "supplier",
+   "ref": "teostore",
+   "topic": "shipping",
+   "title": {
+    "en": "TeoStore",
+    "he": "TeoStore"
+   },
+   "url": "https://teostore.it/",
+   "discovered_at": "2026-12-23T17:43:00Z",
+   "attempted_at": "2026-12-23T19:31:40Z",
+   "verified_at": "2026-12-23T19:31:40Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-30T19:31:40Z",
+   "failures": 0,
+   "status": "manual",
+   "reason": null,
+   "by": "manual"
+  },
+  {
+   "record": "supplier",
+   "ref": "teostore",
+   "topic": "payments",
+   "title": {
+    "en": "TeoStore",
+    "he": "TeoStore"
+   },
+   "url": "https://teostore.it/",
+   "discovered_at": "2026-12-23T17:43:00Z",
+   "attempted_at": "2026-12-23T19:21:40Z",
+   "verified_at": "2026-12-23T19:21:40Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-30T19:21:40Z",
+   "failures": 0,
+   "status": "manual",
+   "reason": null,
+   "by": "manual"
+  },
+  {
+   "record": "supplier",
+   "ref": "teostore",
+   "topic": "reviews",
+   "title": {
+    "en": "TeoStore",
+    "he": "TeoStore"
+   },
+   "url": "https://teostore.it/",
+   "discovered_at": "2026-12-23T17:43:00Z",
+   "attempted_at": "2026-12-23T20:32:00Z",
+   "verified_at": "2026-12-23T20:32:00Z",
+   "changed_at": null,
+   "next_check_at": "2026-12-30T20:32:00Z",
+   "failures": 0,
+   "status": "manual",
+   "reason": null,
+   "by": "manual"
+  },
+  {
+   "record": "supplier",
+   "ref": "teostore",
+   "topic": "contact",
+   "title": {
+    "en": "TeoStore",
+    "he": "TeoStore"
+   },
+   "url": "https://teostore.it/",
+   "discovered_at": "2026-12-23T17:43:00Z",
    "attempted_at": null,
    "verified_at": null,
    "changed_at": null,
-   "next_check_at": "2026-12-23T23:07:49.104559Z",
+   "next_check_at": "2026-12-24T06:54:09.238708Z",
+   "failures": 0,
+   "status": "manual",
+   "reason": null,
+   "by": "manual"
+  },
+  {
+   "record": "supplier",
+   "ref": "gameology",
+   "topic": "payments",
+   "title": {
+    "en": "Gameology",
+    "he": "Gameology"
+   },
+   "url": "https://www.gameology.com.au/",
+   "discovered_at": "2026-12-23T05:19:00Z",
+   "attempted_at": "2026-12-24T04:30:34.941213Z",
+   "verified_at": null,
+   "changed_at": "2026-12-24T06:54:09.238708Z",
+   "next_check_at": "2026-12-24T10:30:34.941213Z",
+   "failures": 1,
+   "status": "unreachable",
+   "reason": "unclear",
+   "by": "research"
+  },
+  {
+   "record": "supplier",
+   "ref": "hobbytown-my",
+   "topic": "reviews",
+   "title": {
+    "en": "Hobby Town Malaysia",
+    "he": "Hobby Town Malaysia"
+   },
+   "url": "https://hobbytown.com.my/",
+   "discovered_at": "2026-12-23T17:43:00Z",
+   "attempted_at": null,
+   "verified_at": null,
+   "changed_at": null,
+   "next_check_at": "2026-12-24T06:54:09.238708Z",
    "failures": 0,
    "status": "stale",
    "reason": null,
@@ -221,10 +373,10 @@
    },
    "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
    "discovered_at": null,
-   "attempted_at": "2026-12-23T21:44:49.514205Z",
-   "verified_at": "2026-12-23T21:44:49.514205Z",
+   "attempted_at": "2026-12-24T06:46:47.008679Z",
+   "verified_at": "2026-12-24T06:46:47.008679Z",
    "changed_at": null,
-   "next_check_at": "2026-12-26T21:44:49.514205Z",
+   "next_check_at": "2026-12-27T06:46:47.008679Z",
    "failures": 0,
    "status": "fresh",
    "reason": null,
@@ -240,33 +392,14 @@
    },
    "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
    "discovered_at": null,
-   "attempted_at": "2026-12-23T21:44:49.514205Z",
-   "verified_at": "2026-12-23T21:44:49.514205Z",
+   "attempted_at": "2026-12-24T06:46:47.008679Z",
+   "verified_at": "2026-12-24T06:46:47.008679Z",
    "changed_at": null,
-   "next_check_at": "2026-12-26T21:44:49.514205Z",
+   "next_check_at": "2026-12-27T06:46:47.008679Z",
    "failures": 0,
    "status": "fresh",
    "reason": null,
    "by": "monitor"
-  },
-  {
-   "record": "product",
-   "ref": "dp-01-en",
-   "topic": "product",
-   "title": {
-    "en": "DP-01 Double Pack Set Vol.1",
-    "he": "DP-01 Double Pack Set Vol.1"
-   },
-   "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
-   "discovered_at": null,
-   "attempted_at": "2026-12-23T02:52:00Z",
-   "verified_at": "2026-12-23T02:52:00Z",
-   "changed_at": null,
-   "next_check_at": "2026-12-24T02:52:00Z",
-   "failures": 0,
-   "status": "expiring",
-   "reason": null,
-   "by": "research"
   },
   {
    "record": "event",
@@ -330,57 +463,57 @@
   "date": "2026-12-24",
   "topics": {
    "listing": {
-    "total": 87,
-    "checked": 10,
-    "verified": 10,
-    "failed": 0,
-    "pending": 6,
-    "manual": 0
+    "total": 93,
+    "checked": 26,
+    "verified": 24,
+    "failed": 3,
+    "pending": 3,
+    "manual": 5
    },
    "shipping": {
-    "total": 124,
-    "checked": 16,
-    "verified": 16,
+    "total": 142,
+    "checked": 33,
+    "verified": 33,
     "failed": 0,
-    "pending": 27,
-    "manual": 0
+    "pending": 26,
+    "manual": 8
    },
    "payments": {
-    "total": 124,
-    "checked": 10,
-    "verified": 10,
-    "failed": 0,
-    "pending": 57,
-    "manual": 0
+    "total": 142,
+    "checked": 24,
+    "verified": 22,
+    "failed": 2,
+    "pending": 55,
+    "manual": 8
    },
    "reviews": {
-    "total": 124,
-    "checked": 19,
-    "verified": 19,
-    "failed": 0,
-    "pending": 15,
-    "manual": 0
+    "total": 142,
+    "checked": 53,
+    "verified": 48,
+    "failed": 5,
+    "pending": 8,
+    "manual": 8
    },
    "contact": {
-    "total": 124,
-    "checked": 10,
-    "verified": 10,
+    "total": 142,
+    "checked": 28,
+    "verified": 28,
     "failed": 0,
-    "pending": 43,
-    "manual": 0
+    "pending": 36,
+    "manual": 8
    },
    "product": {
     "total": 17,
-    "checked": 0,
-    "verified": 0,
+    "checked": 17,
+    "verified": 17,
     "failed": 0,
-    "pending": 1,
+    "pending": 0,
     "manual": 0
    },
    "msrp": {
     "total": 23,
-    "checked": 0,
-    "verified": 0,
+    "checked": 21,
+    "verified": 21,
     "failed": 0,
     "pending": 0,
     "manual": 0
@@ -403,83 +536,5 @@
    }
   }
  },
- "days": [
-  {
-   "date": "2026-12-23",
-   "topics": {
-    "listing": {
-     "total": 54,
-     "checked": 49,
-     "verified": 49,
-     "failed": 0,
-     "pending": 4,
-     "manual": 0
-    },
-    "shipping": {
-     "total": 94,
-     "checked": 64,
-     "verified": 64,
-     "failed": 0,
-     "pending": 30,
-     "manual": 0
-    },
-    "payments": {
-     "total": 94,
-     "checked": 37,
-     "verified": 37,
-     "failed": 0,
-     "pending": 53,
-     "manual": 0
-    },
-    "reviews": {
-     "total": 94,
-     "checked": 89,
-     "verified": 89,
-     "failed": 0,
-     "pending": 5,
-     "manual": 0
-    },
-    "contact": {
-     "total": 94,
-     "checked": 52,
-     "verified": 52,
-     "failed": 0,
-     "pending": 39,
-     "manual": 0
-    },
-    "product": {
-     "total": 17,
-     "checked": 17,
-     "verified": 17,
-     "failed": 0,
-     "pending": 0,
-     "manual": 0
-    },
-    "msrp": {
-     "total": 23,
-     "checked": 23,
-     "verified": 23,
-     "failed": 0,
-     "pending": 0,
-     "manual": 0
-    },
-    "event": {
-     "total": 11,
-     "checked": 9,
-     "verified": 9,
-     "failed": 0,
-     "pending": 0,
-     "manual": 0
-    },
-    "channel": {
-     "total": 147,
-     "checked": 147,
-     "verified": 147,
-     "failed": 0,
-     "pending": 0,
-     "manual": 21
-    }
-   }
-  }
- ]
+ "days": []
 }

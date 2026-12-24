@@ -1,0 +1,261 @@
+[
+  {
+    "supplier": "nosolomerch",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "facts": [
+      {
+        "fact": "add_to_cart",
+        "answer": "yes",
+        "quantity": null,
+        "price": null,
+        "method": "page",
+        "reason": null,
+        "source": {
+          "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "The page shows an active button for adding it to the cart. Whether the cart takes it was not tried.",
+          "text_he": "בדף יש כפתור פעיל להוספה לעגלה. לא נוסה אם העגלה מקבלת את המוצר.",
+          "quote": "Añadir al carrito"
+        }
+      },
+      {
+        "fact": "preorder_open",
+        "answer": "yes",
+        "quantity": null,
+        "price": null,
+        "method": "page",
+        "reason": null,
+        "source": {
+          "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "The page is marked as a pre-order and in stock.",
+          "text_he": "הדף מסומן כהזמנה מוקדמת ובמלאי.",
+          "quote": "¡RESERVA!"
+        }
+      },
+      {
+        "fact": "max_quantity",
+        "answer": "yes",
+        "quantity": 12,
+        "price": null,
+        "method": "page",
+        "reason": null,
+        "source": {
+          "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "One sealed case of 12 boxes per customer at most.",
+          "text_he": "לכל היותר קרטון סגור אחד של 12 קופסאות ללקוח.",
+          "quote": "MAX 1 CASE POR CLIENTE"
+        }
+      },
+      {
+        "fact": "sealed_case",
+        "answer": "yes",
+        "quantity": null,
+        "price": null,
+        "method": "page",
+        "reason": null,
+        "source": {
+          "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "An order of 12 boxes is sent as a sealed case.",
+          "text_he": "הזמנה של 12 קופסאות נשלחת כקרטון סגור.",
+          "quote": "COMPRANDO 12 UNIDADES SE SIRVE CASE SELLADA"
+        }
+      },
+      {
+        "fact": "total",
+        "answer": null,
+        "quantity": null,
+        "price": null,
+        "method": null,
+        "reason": "barred",
+        "source": {
+          "url": "https://nosolomerch.com/robots.txt",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's robots.txt keeps programs out of the cart, so only a person can see the shipping step.",
+          "text_he": "קובץ robots.txt של החנות חוסם תוכנות מהעגלה, ולכן רק אדם יכול לראות את שלב המשלוח.",
+          "quote": null
+        }
+      }
+    ]
+  },
+  {
+    "supplier": "turol",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "facts": [
+      {
+        "fact": "add_to_cart",
+        "answer": "no",
+        "quantity": null,
+        "price": null,
+        "method": "page",
+        "reason": null,
+        "source": {
+          "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "The page says it waits for new stock, and its cart button is hidden.",
+          "text_he": "בדף כתוב שממתינים למלאי, וכפתור ההוספה לעגלה מוסתר.",
+          "quote": "PENDIENTE DE REPOSICIÓN"
+        }
+      },
+      {
+        "fact": "total",
+        "answer": null,
+        "quantity": null,
+        "price": null,
+        "method": null,
+        "reason": "barred",
+        "source": {
+          "url": "https://www.turolgames.com/robots.txt",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's robots.txt keeps programs out of the cart, so only a person can see the shipping step.",
+          "text_he": "קובץ robots.txt של החנות חוסם תוכנות מהעגלה, ולכן רק אדם יכול לראות את שלב המשלוח.",
+          "quote": null
+        }
+      }
+    ]
+  },
+  {
+    "supplier": "fantasiacards",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "facts": [
+      {
+        "fact": "add_to_cart",
+        "answer": "no",
+        "quantity": null,
+        "price": null,
+        "method": "page",
+        "reason": null,
+        "source": {
+          "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "The button is off and says sold out.",
+          "text_he": "הכפתור כבוי ומופיע בו שהמוצר אזל.",
+          "quote": "Sold Out"
+        }
+      },
+      {
+        "fact": "preorder_open",
+        "answer": "no",
+        "quantity": null,
+        "price": null,
+        "method": "page",
+        "reason": null,
+        "source": {
+          "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "Pre-orders open only once the shop has received an allocation.",
+          "text_he": "הזמנות מוקדמות ייפתחו רק אחרי שהחנות תקבל הקצאה.",
+          "quote": "PRE-ORDERS WILL ONLY START ONCE WE HAVE RECEIVED AN ALLOCATION"
+        }
+      },
+      {
+        "fact": "total",
+        "answer": null,
+        "quantity": null,
+        "price": null,
+        "method": null,
+        "reason": "barred",
+        "source": {
+          "url": "https://fantasiacards.de/robots.txt",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's robots.txt keeps programs out of the cart, so only a person can see the shipping step.",
+          "text_he": "קובץ robots.txt של החנות חוסם תוכנות מהעגלה, ולכן רק אדם יכול לראות את שלב המשלוח.",
+          "quote": null
+        }
+      }
+    ]
+  },
+  {
+    "supplier": "universe-tcg",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "facts": [
+      {
+        "fact": "add_to_cart",
+        "answer": "yes",
+        "quantity": null,
+        "price": null,
+        "method": "page",
+        "reason": null,
+        "source": {
+          "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "The page shows an active pre-order button. Whether the cart takes it was not tried.",
+          "text_he": "בדף יש כפתור פעיל להזמנה מוקדמת. לא נוסה אם העגלה מקבלת את המוצר.",
+          "quote": "Pre-Order Now"
+        }
+      },
+      {
+        "fact": "preorder_open",
+        "answer": "yes",
+        "quantity": null,
+        "price": null,
+        "method": "page",
+        "reason": null,
+        "source": {
+          "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "Pre-orders are open, and the page calls them final sales that a buyer cannot cancel.",
+          "text_he": "ההזמנה המוקדמת פתוחה, ולפי הדף זו מכירה סופית שהקונה לא יכול לבטל.",
+          "quote": "Final Sale (Locked Pre-orders)"
+        }
+      },
+      {
+        "fact": "total",
+        "answer": null,
+        "quantity": null,
+        "price": null,
+        "method": null,
+        "reason": "barred",
+        "source": {
+          "url": "https://www.universetcg.com/robots.txt",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's robots.txt keeps programs out of the cart, so only a person can see the shipping step.",
+          "text_he": "קובץ robots.txt של החנות חוסם תוכנות מהעגלה, ולכן רק אדם יכול לראות את שלב המשלוח.",
+          "quote": null
+        }
+      }
+    ]
+  },
+  {
+    "supplier": "gameology",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "facts": [
+      {
+        "fact": "total",
+        "answer": null,
+        "quantity": null,
+        "price": null,
+        "method": null,
+        "reason": "barred",
+        "source": {
+          "url": "https://www.gameology.com.au/robots.txt",
+          "checked_at": "2026-12-24T06:43:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's robots.txt keeps programs out of the cart, so only a person can see the shipping step.",
+          "text_he": "קובץ robots.txt של החנות חוסם תוכנות מהעגלה, ולכן רק אדם יכול לראות את שלב המשלוח.",
+          "quote": null
+        }
+      }
+    ]
+  }
+]

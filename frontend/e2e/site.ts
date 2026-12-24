@@ -2,10 +2,10 @@ import { readFileSync } from "node:fs";
 import { expect, test as base, type Page } from "@playwright/test";
 
 export const NOW = "2026-12-24T09:00:00Z";
-export const PAGES = ["command", "ask", "changes", "hunter", "opportunities", "feed", "reports", "calendar", "map", "products", "prices", "analytics", "calculator", "suppliers", "verified", "accounts", "crm", "collection", "watchlist", "alerts", "agents", "sources", "settings"];
+export const PAGES = ["command", "ask", "changes", "hunter", "opportunities", "feed", "launch", "reports", "calendar", "map", "products", "prices", "analytics", "calculator", "suppliers", "verified", "accounts", "crm", "collection", "watchlist", "alerts", "agents", "sources", "settings"];
 /** Pages one step further in. */
 export const INNER = [
-  "products?id=nt-01-en", "products?id=pcc-00-ja", "products?view=compare", "products?view=timeline", "suppliers?id=nosolomerch", "suppliers?report=jumpichiban", "suppliers?report=gts", "suppliers?sort=trust", "accounts?benefit=wholesale", "suppliers?compare=nosolomerch,tcghaven",
+  "launch?release=launch-ja", "launch?release=limited-en", "products?id=nt-01-en", "products?id=pcc-00-ja", "products?view=compare", "products?view=timeline", "products?view=identify&text=One+Piece+OP-01+booster+box", "products?view=identify&text=Naruto+Card+Game+NT-01+booster+box+English", "calculator?view=routes", "sources?tab=evidence", "hunter?stage=available&sure=low", "suppliers?id=nosolomerch", "suppliers?report=jumpichiban", "suppliers?report=gts", "suppliers?sort=trust", "accounts?benefit=wholesale", "suppliers?compare=nosolomerch,tcghaven",
   "prices?tab=countries", "prices?tab=editions", "prices?tab=msrp", "prices?tab=official", "prices?tab=history", "calendar?view=list", "calendar?view=timeline",
   "map?tab=forwarders", "map?country=ES", "feed?tab=channels", "feed?country=SG&when=30", "map?layer=israel", "hunter?mine=1", "alerts?tab=channels", "alerts?tab=history", "sources?tab=quality", "sources?tab=backlog", "sources?tab=platforms",
   "opportunities?view=check", "opportunities?view=rules", "opportunities?id=offer:turol/nt-01-en/booster_box", "opportunities?view=expired", "agents?tab=history", "agents?tab=coverage", "changes?since=30", "ask?q=cheapest+NT-01+English+case", "ask?q=who+accepts+paypal", "analytics?view=moves", "analytics?view=mine", "collection?view=value", "collection?view=sales", "reports?week=2026-W52", "agents?tab=changes", "agents?tab=settings",

@@ -9,7 +9,7 @@ from test_daily import NOW, OFFER, RATES, Days, edit_offer, make_settings
 from ntintel import alerts, opportunities
 from ntintel.agent import Thresholds
 from ntintel.cloud import credibility_ratings
-from ntintel.dataset import Money, read_dataset
+from ntintel.dataset import AllocationTerms, Checkout, Money, ReviewTheme, read_dataset
 from ntintel.hot import WAREHOUSE
 from ntintel.opportunities import Opportunities, Ranking, Rating
 from ntintel.sites import Sites
@@ -45,7 +45,9 @@ def official(data, amount: float | None, **update):
 
 def reviewed(data, rating: float = 4.8, count: int = 300):
     record = next(c for c in data.credibility if c.supplier == "nosolomerch")
-    page = record.reviews[0].model_copy(update={"rating": rating, "scale": 5, "count": count})
+    page = record.reviews[0].model_copy(
+        update={"rating": rating, "scale": 5, "count": count, "themes": []}
+    )
     return edit(data, "credibility", lambda c: c is record, reviews=[page])
 
 
@@ -274,3 +276,183 @@ def test_an_unsafe_website_keeps_its_offers_out_of_hot(data):
     assert (item.tier, item.gates) == ("needs_verification", ["supplier_high_risk"])
     # A young address calls for care and proves nothing against a shop.
     assert ratings("domain_age").severe is None
+
+
+# ---------- What a person saw in the cart ----------
+
+
+def cart(data, *facts: tuple[str, str], supplier: str = "nosolomerch", at=NOW):
+    seen = {
+        "url": "https://nosolomerch.com/cart",
+        "checked_at": at,
+        "kind": "retailer_page",
+        "text": "Seen in the cart.",
+        "text_he": "נראה בעגלה.",
+    }
+    record = Checkout.model_validate(
+        {
+            "supplier": supplier,
+            "product": "nt-01-en",
+            "unit": "booster_box",
+            "facts": [
+                {"fact": name, "answer": answer, "method": "cart", "source": seen}
+                for name, answer in facts
+            ],
+        }
+    )
+    return data.model_copy(update={"checkouts": [record]})
+
+
+def test_a_cart_nobody_tried_is_said_and_lowers_nothing(data):
+    item, _ = rank(data)
+    assert item.purchase.stage == "available"
+    assert "checkout_unverified" in ids(item.limits)
+    checked, _ = rank(cart(data, ("add_to_cart", "yes"), ("ships_to_israel", "yes")))
+    assert checked.purchase.stage == "shipping"
+    assert "shipping_verified" in ids(checked.reasons)
+    assert "checkout_unverified" not in ids(checked.limits)
+    assert (item.tier, item.score) == (checked.tier, checked.score) == ("super_hot", item.score)
+
+
+def test_a_cart_that_refuses_is_not_open_for_orders(data):
+    item, _ = rank(cart(data, ("add_to_cart", "no")))
+    assert "not_orderable" in item.gates
+    assert item.tier == "interesting"
+    assert "cart_refused" in ids(item.limits)
+
+
+def test_within_a_class_the_offer_that_was_tried_comes_first(data):
+    twins = {}
+    for name in ("suppliers", "offers", "credibility"):
+        field = "id" if name == "suppliers" else "supplier"
+        rows = getattr(data, name)
+        same = [r for r in rows if getattr(r, field) == "nosolomerch"]
+        twins[name] = [*rows, *(r.model_copy(update={field: "twin"}) for r in same)]
+    both = data.model_copy(update=twins)
+    ratings = SURE | {"twin": Rating(80, "good", identity=1.0, researched=True)}
+    twin = "offer:twin/nt-01-en/booster_box"
+
+    def order(data) -> list[str]:
+        _, found = rank(data, ratings=ratings)
+        return [o.id for o in found.items if o.id in (OFFER, twin)]
+
+    assert order(both) == [OFFER, twin]
+    assert order(cart(both, ("add_to_cart", "yes"), supplier="twin")) == [twin, OFFER]
+
+
+def test_what_the_cart_showed_is_kept_as_evidence(days, data):
+    days.data = cart(data, ("add_to_cart", "yes"))
+    days.check(hours=1)
+    facts = days.files.evidence.records["opportunity", OFFER].facts
+    [reading] = facts["checkout/add_to_cart"]
+    assert (reading.value, reading.seen_in, reading.method) == ("yes", "cart", "research")
+
+
+# ---------- Whether the goods will come ----------
+
+
+def allocated(data, basis: str, **answers: str):
+    source = {
+        "url": "https://nosolomerch.com/terms",
+        "checked_at": NOW,
+        "kind": "official_statement",
+        "text": "What the store says.",
+        "text_he": "מה שהחנות אומרת.",
+    }
+    said = {"basis": basis, **answers}
+    names = ("basis", "guaranteed", "reducible", "refund_if_cut", "cancellation", "deposit")
+    row = AllocationTerms.model_validate(
+        {"supplier": "nosolomerch", "products": None}
+        | {n: {"value": said[n], "source": source} if n in said else None for n in names}
+    )
+    return data.model_copy(update={"allocations": [row]})
+
+
+def complained(data, reports: str):
+    record = next(c for c in data.credibility if c.supplier == "nosolomerch")
+    theme = ReviewTheme(
+        topic="preorder",
+        direction="negative",
+        reports=reports,
+        cards=True,
+        latest=f"{NOW:%Y-%m}",
+        text="Orders were cancelled.",
+        text_he="הזמנות בוטלו.",
+    )
+    page = record.reviews[0].model_copy(update={"themes": [theme]})
+    return edit(data, "credibility", lambda c: c is record, reviews=[page])
+
+
+def test_an_advertised_number_is_not_an_allocation(data):
+    item, _ = rank(data)  # 24 "in stock", half a year before the release
+    parts = {f.id: f.earned for f in item.factors}
+    assert (item.quantity, parts["quantity"]) == (24, None)
+    assert "quantity" not in ids(item.reasons)
+    assert "stock_before_release" in ids(item.limits)
+
+    sure, _ = rank(allocated(edit_offer(data, state="preorder"), "retailer_confirmed"))
+    assert {f.id: f.earned for f in sure.factors}["quantity"] == 5
+    assert {"allocation_confirmed", "quantity"} <= ids(sure.reasons)
+    assert sure.credibility == item.credibility  # the two are never mixed
+
+
+def test_an_unconfirmed_allocation_is_said_and_bars_nothing(data):
+    item, _ = rank(allocated(data, "depends_on_distributor", reducible="yes"))
+    assert item.tier == "super_hot"
+    assert {"allocation_unconfirmed", "allocation_terms"} <= ids(item.limits)
+
+
+def test_only_several_broken_preorders_keep_an_offer_from_being_hot(data):
+    one, _ = rank(complained(data, "one"))
+    assert one.tier == "super_hot"
+    assert "preorders_broken" in ids(one.limits)
+    several, _ = rank(complained(data, "several"))
+    assert several.tier == "interesting"
+    assert several.gates == ["preorders_broken"]
+    assert ids(several.limits) >= {"preorders_broken"}
+
+
+def test_what_a_store_says_of_its_allocation_is_kept_as_evidence(days, data):
+    days.data = allocated(data, "expected")
+    days.check(hours=1)
+    facts = days.files.evidence.records["supplier", "nosolomerch"].facts
+    assert facts["allocation_terms/basis"][0].url == "https://nosolomerch.com/terms"
+
+
+# ---------- Whether the price is that of the product ----------
+
+TITLE = "Naruto Card Game Booster Box NT-01 English"
+
+
+def test_a_deposit_is_never_measured_as_a_price(data):
+    item, _ = rank(edit_offer(data, price_kind="deposit", price=Money(amount=9, currency="EUR")))
+    assert item.gates == ["not_comparable"]
+    assert item.tier not in opportunities.HOT
+    assert (item.premium, item.prices.msrp, item.prices.landed) == (None, None, None)
+    assert "price_is_deposit" in ids(item.limits)
+    assert not {"below_msrp", "lowest_credible"} & ids(item.reasons)
+
+
+def test_a_title_of_another_package_is_not_compared(data):
+    fits, _ = rank(edit_offer(data, title=TITLE))
+    assert (fits.tier, fits.identity.comparable) == ("super_hot", True)
+    other, _ = rank(edit_offer(data, title="Naruto Card Game Booster Case NT-01 English"))
+    assert other.gates == ["not_comparable"]
+    assert "unit_mismatch" in ids(other.identity.warnings)
+    assert "listing_mismatch" in ids(other.limits)
+
+
+def test_a_price_far_too_low_is_doubted_aloud(data):
+    item, _ = rank(edit_offer(data, title=TITLE, price=Money(amount=20, currency="EUR")))
+    assert "price_low" in ids(item.identity.warnings)
+    assert "listing_unclear" in ids(item.limits)
+
+
+def test_other_sellers_are_not_compared_with_a_deposit(data):
+    shops = [o for o in data.offers if (o.product, o.unit) == ("nt-01-en", "booster_box")]
+    paid = [o for o in shops if o.price and o.supplier != "nosolomerch"]
+    before, _ = rank(data)
+    cheap = {"price": Money(amount=1, currency="EUR"), "price_kind": "deposit"}
+    changed, _ = rank(edit(data, "offers", lambda o: o in paid, **cheap))
+    assert before.market_gap is not None
+    assert changed.market_gap is None

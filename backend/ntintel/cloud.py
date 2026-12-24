@@ -14,7 +14,7 @@ import re
 import sys
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from functools import cache
 from pathlib import Path
@@ -52,6 +52,7 @@ from ntintel.dataset import (
 )
 from ntintel.fetch import Fetcher, FetchError, Unchanged
 from ntintel.history import Facts
+from ntintel.identity import identify
 from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
 from ntintel.monitor import describe_change, settle
 from ntintel.msrp import (
@@ -78,6 +79,7 @@ HOT_EVERY = 30  # minutes, for the one page of a hot offer
 READ_WHOLE = timedelta(hours=24)
 PROBLEM_AFTER = 5  # failures in a row
 DEADLINE_DAYS = (14, 3, 1, 0)
+ISRAEL = ZoneInfo("Asia/Jerusalem")
 BULK = 5  # more new records of one kind than this become one line
 
 log = logging.getLogger("ntintel.cloud")
@@ -421,7 +423,8 @@ class Pass:
             if slug in known:
                 continue
             words = re.sub(r"^\d+ |-", " ", slug).strip()
-            case = re.search(r"\b(case|carton|cajon|karton|cartone)\b", words) is not None
+            found = identify(self.data, "", url=url, country=shop.country if shop else None)
+            case = found.unit is not None and found.unit.endswith("_case")
             name = shop.name if shop else watch.name
             self._add(
                 f"listing:{url}",
@@ -436,7 +439,9 @@ class Pass:
                 priority=1 if case else 2,
                 supplier=shop.id if shop else None,
                 country=shop.country if shop else None,
-                unit="booster_case" if case else None,
+                product=found.product if found.confidence in ("certain", "likely") else None,
+                unit=found.unit,
+                language=found.language if found.confidence in ("certain", "likely") else None,
                 codes=read_codes(words),
             )
 
@@ -509,8 +514,10 @@ class Pass:
         data = self.data.model_copy(update={"msrp": records})
         rates = self.rates()
 
-        def percent(product, unit, minor, currency, country) -> float | None:
-            return premium(data, product, unit, minor, currency, country, rates)
+        kinds = {(o.supplier, o.product, o.unit): o.price_kind for o in self.data.offers}
+
+        def percent(product, unit, minor, currency, country, kind="full") -> float | None:
+            return premium(data, product, unit, minor, currency, country, rates, price_kind=kind)
 
         for item in self.found:
             if item.product not in priced:
@@ -518,7 +525,8 @@ class Pass:
             if item.kind.startswith("msrp_"):
                 self._add_cheapest(item, percent)
             elif item.price_minor:
-                where = (item.currency, item.country)
+                kind = kinds.get((item.supplier, item.product, item.unit), "full")
+                where = (item.currency, item.country, kind)
                 item.premium = percent(item.product, item.unit, item.price_minor, *where)
                 item.previous_premium = percent(
                     item.product, item.unit, item.previous_price_minor, *where
@@ -536,7 +544,9 @@ class Pass:
             minor = current.price_minor if current else offer.price and offer.price.minor
             currency = current.currency if current else offer.price and offer.price.currency
             shop = self.suppliers[offer.supplier]
-            above = percent(offer.product, offer.unit, minor, currency, shop.country)
+            above = percent(
+                offer.product, offer.unit, minor, currency, shop.country, offer.price_kind
+            )
             if state in OPEN and above is not None and (best is None or above < best[0]):
                 best = (above, shop.name)
         if best:
@@ -783,7 +793,7 @@ class Pass:
         )
 
     def _remind(self) -> None:
-        today = self.now.astimezone(ZoneInfo("Asia/Jerusalem")).date()
+        today = self.now.astimezone(ISRAEL).date()
         keep: list[str] = []
         for dated in [*map(_from_event, self.data.events), *map(self._from_post, self.data.posts)]:
             for moment, day in dated.moments:
@@ -826,12 +836,14 @@ class Pass:
             "deadline": Text(en="deadline", he="מועד אחרון"),
             "release": Text(en="release", he="יציאה"),
         }[moment]
+        hour = dated.hours.get(moment)
+        at = f"{hour.astimezone(ISRAEL):%H:%M}" if hour else None
         self._add(
             f"event:{dated.id}:{moment}:{left}",
             kind="deadline",
             title=Text(
-                en=f"{dated.title.en}: {verb.en} {when.en}",
-                he=f"{dated.title.he}: {verb.he} {when.he}",
+                en=f"{dated.title.en}: {verb.en} {when.en}" + (f", {at} Israel time" if at else ""),
+                he=f"{dated.title.he}: {verb.he} {when.he}" + (f", {at} שעון ישראל" if at else ""),
             ),
             url=dated.url,
             source="dataset",
@@ -952,23 +964,31 @@ class Dated:
     status: str
     language: str | None
     moments: list[tuple[str, date]]
+    hours: dict[str, datetime] = field(default_factory=dict)
     product: str | None = None
     unit: str | None = None
 
 
 def _from_event(event: Event) -> Dated:
+    """Where the hour is known, the day is the one in Israel, even if it is another in Japan."""
     moments = []
     if event.kind == "sale":
         moments = [("opens", event.start), *([("closes", event.end)] if event.end else [])]
     elif event.kind in ("deadline", "release"):
         moments = [(event.kind, event.start)]
+    known = {"opens": event.opens_at, "closes": event.closes_at, "deadline": event.closes_at}
+    hours = {moment: at for moment, at in known.items() if at}
     return Dated(
         id=event.id,
         title=Text(en=event.title, he=_hebrew().get(event.title, event.title)),
         url=str(event.source.url),
         status=event.status,
         language=event.language,
-        moments=moments,
+        moments=[
+            (moment, hours[moment].astimezone(ISRAEL).date() if moment in hours else day)
+            for moment, day in moments
+        ],
+        hours=hours,
     )
 
 
@@ -1131,14 +1151,16 @@ def main() -> int:
         )
         run.run()
         ratings = credibility_ratings(data, run.now, files.sites)
-        record = review(run, files, settings, ratings, report_now=env.get("REPORT_NOW") == "true")
+        me = run_log.identity(env)
+        now = env.get("REPORT_NOW") == "true"
+        record = review(run, files, settings, ratings, report_now=now, run_id=me["id"])
         try:
             outside = sites.Outside(client)
             files.sites = sites.update(files.sites, data, files.trust, outside, run.now)
         except Exception:  # the pages were read already, and that must not be lost
             log.exception("the store websites were not checked")
             problems.append("The store websites were not checked in this pass.")
-        files.runs.add(record.model_copy(update=run_log.identity(env)))
+        files.runs.add(record.model_copy(update=me))
         files.runs.describe(settings, datetime.now(UTC))
         test = os.environ.get("TEST_NOTIFICATION") == "true"
         notify(run, alerts.environment(), client, test=test, problems=problems)

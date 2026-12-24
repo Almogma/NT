@@ -18,10 +18,14 @@ import { byPrice, displayCurrency, isOpen, offerKey, toLead } from "../offers";
 import { officialPrice, premiumDetails } from "../premiums";
 import { stage } from "../signs";
 import { followButton, link, outside, section, sourceLink } from "../view";
+import { allocationSection } from "./allocation";
+import { evidenceBox } from "./evidence";
 import { conflictBox, freshSection } from "./fresh";
 import { historyOf } from "./history";
+import { titleCheck } from "./identify";
 import { historySection } from "./news";
 import { deadlineTag, evidenceStrip, factorList, gateText, ils, measured, opportunityCard, opportunityName, pointList, priceBlock, reviewsLine, scoreRing, tierTag } from "./oppcard";
+import { purchaseSection } from "./purchase";
 import { review } from "./report";
 
 const host = (url: string): string => new URL(url).hostname.replace(/^www\./, "");
@@ -41,7 +45,7 @@ const GATE_OF: Record<GateId, CheckId | null> = {
   no_price: "price", no_msrp: "msrp", price_unmeasured: "attractive", not_attractive: "attractive", israel_no: "israel", israel_unconfirmed: "israel", israel_old_proof: "israel",
   supplier_high_risk: "risk", risk_unchecked: "risk", stale: "recent", not_recent: "recent",
   // These two are about the offer as a whole.
-  low_coverage: null, msrp_estimated: null,
+  preorders_broken: null, not_comparable: "price", low_coverage: null, msrp_estimated: null,
 };
 
 /** Every part of the cost, and in plain words the parts nobody knows. */
@@ -64,7 +68,7 @@ function costs(i: Opportunity): Html {
       <div class="sum"><dt>${t(missing.length ? "hot.cost.sofar" : "hot.cost.total")}</dt><dd><b>${ils(cost.total + (shipping ?? 0))}</b></dd></div></dl>
     ${missing.length > 0 && html`<p class="warn">${icon("question")}<span>${t("hot.cost.missing", { parts: list(missing.map((p) => t(`hot.cost.part.${p}`))) })}</span></p>`}
     <p class="fine">${t("hot.cost.note")} ${rates()?.date && t("msrp.converted", { date: formatDate(rates()!.date) })}</p>
-    ${listing && html`<p><a class="button small" href="#/calculator?add=${offerKey(listing)}">${icon("calculator")}${t("do.calculate")}</a></p>`}`;
+    ${listing && html`<p class="link-row"><a class="button small" href="#/calculator?add=${offerKey(listing)}">${icon("calculator")}${t("do.calculate")}</a><a class="button small" href="#/calculator?view=routes&add=${offerKey(listing)}">${icon("plane")}${t("calc.view.routes")}</a></p>`}`;
 }
 
 /** How the price stands next to every other price that can be compared. */
@@ -92,6 +96,8 @@ export function opportunityPage(i: Opportunity, all: Opportunity[]): Html {
   const title = opportunityName(i);
   const asked = priceOf(i);
   const limit = asked && convert(asked, displayCurrency());
+  const listing = offers.find((o) => o.supplier === i.supplier && o.product === i.product && o.unit === i.unit);
+  const title_check = listing && titleCheck(listing);
   const same = offers.filter((o) => o.product === i.product && o.unit === i.unit && o.supplier !== i.supplier && isOpen(o)).map((o) => toLead(o)).toSorted(byPrice);
   const ship = supplier?.shipping;
   const terms = (topics: string[]) => supplier?.terms.filter((x) => topics.includes(x.topic)) ?? [];
@@ -133,6 +139,7 @@ export function opportunityPage(i: Opportunity, all: Opportunity[]): Html {
     ${i.checks.length > 0 && section(t("hot.checks"), html`<p class="muted">${t("hot.checks.lead")}</p><ul class="check-list">${CHECKS.map((id) => checkRow(i, i.checks.find((c) => c.id === id), id))}</ul>
       ${i.gates.filter((g) => GATE_OF[g] === null).map((g) => html`<p class="notice">${gateText(g)}.</p>`)}
       ${changed && html`<p class="notice">${t("hot.changed", { when: formatStamp(changed.at), before: t(`opp.tier.${changed.before}`), after: t(`opp.tier.${changed.after}`) })} ${changed.because.map((x) => (x === "score" ? t("hot.changed.score") : `${gateText(x)}.`)).join(" ")}</p>`}`)}
+    ${listing && html`<div class="split even">${purchaseSection(listing)}${allocationSection(listing)}</div>`}
     <div class="split even">
       ${section(t("hot.cost"), costs(i))}
       ${section(t("hot.against"), against(i))}
@@ -160,8 +167,8 @@ export function opportunityPage(i: Opportunity, all: Opportunity[]): Html {
         <div><dt>${t("filter.code")}</dt><dd>${product.code ?? "–"}</dd></div><div><dt>${t("filter.language")}</dt><dd>${languageName(product.language)}</dd></div>
         <div><dt>${t("filter.type")}</dt><dd>${i.unit ? kindName(i.unit) : kindName(product.kind)}</dd></div>
         <div><dt>${t("event.release")}</dt><dd>${product.release_date ? formatDate(product.release_date) : t("date.none")}</dd></div>
-        <div><dt>${t("product.msrp")}</dt><dd>${officialPrice(product)}</dd></div></dl><p class="fine">${t("art.note")}.</p>`)}
-    ${section(t("hot.origin"), html`<ul class="plain">${[i.url, ...i.also_at].map((url) => html`<li>${outside(url, html`<bdi>${host(url)}</bdi>`, "source")}</li>`)}</ul>`)}
+        <div><dt>${t("product.msrp")}</dt><dd>${officialPrice(product)}</dd></div></dl><p class="fine">${t("art.note")}.</p>${title_check}`)}
+    ${section(t("hot.origin"), html`<ul class="plain">${[i.url, ...i.also_at].map((url) => html`<li>${outside(url, html`<bdi>${host(url)}</bdi>`, "source")}</li>`)}</ul>${evidenceBox({ record: "opportunity", ref: i.id })}`)}
     ${historySection({ ref: i.id })}
     ${freshSection(recordsOf("opportunity", i.id))}
     ${live.trusted ? "" : html`<p class="fine">${t("hot.live.off")}</p>`}

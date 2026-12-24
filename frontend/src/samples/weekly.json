@@ -1,22 +1,22 @@
 {
  "version": 1,
  "week": "2026-W52",
- "since": "2026-12-16T21:44:49.514205Z",
- "generated_at": "2026-12-23T23:07:49.180155Z",
+ "since": "2026-12-17T06:46:47.008679Z",
+ "generated_at": "2026-12-24T06:54:09.473296Z",
  "runs": {
-  "monitor": 6,
-  "research": 1,
+  "monitor": 27,
+  "research": 2,
   "failed": 0
  },
  "markets": {
   "en": {
-   "listings": 73,
-   "orderable": 22,
+   "listings": 77,
+   "orderable": 24,
    "average_premium": null,
    "measured": 0
   },
   "ja": {
-   "listings": 14,
+   "listings": 16,
    "orderable": 11,
    "average_premium": 120.7,
    "measured": 1
@@ -38,6 +38,10 @@
   [
    "IT",
    5
+  ],
+  [
+   "PL",
+   2
   ],
   [
    "CA",
@@ -427,6 +431,510 @@
   },
   {
    "title": {
+    "en": "Mythic Vault (Greece)",
+    "he": "Mythic Vault (Greece)"
+   },
+   "url": "https://mythicvault.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "mythic-vault-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Mythic Vault (UK)",
+    "he": "Mythic Vault (UK)"
+   },
+   "url": "https://mythicvault.co.uk/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "mythic-vault-uk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "KrystalKollectz",
+    "he": "KrystalKollectz"
+   },
+   "url": "https://krystalkollectz.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "krystalkollectz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Retro Gaming of Denver",
+    "he": "Retro Gaming of Denver"
+   },
+   "url": "https://retrogamingofdenver.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "retro-gaming-of-denver",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Athens Collectibles",
+    "he": "Athens Collectibles"
+   },
+   "url": "https://www.athenscollectibles.gr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "athens-collectibles",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Buzzer",
+    "he": "Buzzer"
+   },
+   "url": "https://buzzer.gr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "buzzer-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Hikaru Distribution",
+    "he": "Hikaru Distribution"
+   },
+   "url": "https://hikarudistribution.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "hikaru-distribution",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Le Coin des Barons",
+    "he": "Le Coin des Barons"
+   },
+   "url": "https://www.lecoindesbarons.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "le-coin-des-barons",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "DestockTCG",
+    "he": "DestockTCG"
+   },
+   "url": "https://www.destocktcg.fr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "destocktcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "RGFK",
+    "he": "RGFK"
+   },
+   "url": "https://rgfk.pl/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "rgfk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "A Jogar É Que A Gente Se Entende",
+    "he": "A Jogar É Que A Gente Se Entende"
+   },
+   "url": "https://ajogar.es/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "a-jogar",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Player1",
+    "he": "Player1"
+   },
+   "url": "https://player1.co.il/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "player1-il",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Magic Island",
+    "he": "Magic Island"
+   },
+   "url": "https://magicisland.store/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "magic-island-cy",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "TCG Island",
+    "he": "TCG Island"
+   },
+   "url": "https://www.tcgisland.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "tcg-island-cy",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Cards Hive",
+    "he": "Cards Hive"
+   },
+   "url": "https://www.cardshive.gr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "cards-hive-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "eFantasy",
+    "he": "eFantasy"
+   },
+   "url": "https://www.efantasy.gr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "efantasy-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Magic Omens",
+    "he": "Magic Omens"
+   },
+   "url": "https://magicomens.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "magic-omens",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Olli-Baba Sammelkarten",
+    "he": "Olli-Baba Sammelkarten"
+   },
+   "url": "https://www.olli-baba.de/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "olli-baba",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "RGFK",
+    "he": "RGFK"
+   },
+   "url": "https://rgfk.pl/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "rgfk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "A Jogar É Que A Gente Se Entende",
+    "he": "A Jogar É Que A Gente Se Entende"
+   },
+   "url": "https://ajogar.es/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "a-jogar",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Player1",
+    "he": "Player1"
+   },
+   "url": "https://player1.co.il/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "player1-il",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Mythic Vault (Greece)",
+    "he": "Mythic Vault (Greece)"
+   },
+   "url": "https://mythicvault.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "mythic-vault-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Mythic Vault (UK)",
+    "he": "Mythic Vault (UK)"
+   },
+   "url": "https://mythicvault.co.uk/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "mythic-vault-uk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "KrystalKollectz",
+    "he": "KrystalKollectz"
+   },
+   "url": "https://krystalkollectz.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "krystalkollectz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Retro Gaming of Denver",
+    "he": "Retro Gaming of Denver"
+   },
+   "url": "https://retrogamingofdenver.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "retro-gaming-of-denver",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Athens Collectibles",
+    "he": "Athens Collectibles"
+   },
+   "url": "https://www.athenscollectibles.gr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "athens-collectibles",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Buzzer",
+    "he": "Buzzer"
+   },
+   "url": "https://buzzer.gr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "buzzer-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Hikaru Distribution",
+    "he": "Hikaru Distribution"
+   },
+   "url": "https://hikarudistribution.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "hikaru-distribution",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Le Coin des Barons",
+    "he": "Le Coin des Barons"
+   },
+   "url": "https://www.lecoindesbarons.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "le-coin-des-barons",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "DestockTCG",
+    "he": "DestockTCG"
+   },
+   "url": "https://www.destocktcg.fr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "destocktcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Up Next",
+    "he": "Up Next"
+   },
+   "url": "https://zh.up-next.com.hk/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "up-next-hk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "ACardTCG",
+    "he": "ACardTCG"
+   },
+   "url": "https://www.acardtcg.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "acardtcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "PochaCards",
+    "he": "PochaCards"
+   },
+   "url": "https://www.pochacards.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "pochacards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dream Trading Card",
+    "he": "Dream Trading Card"
+   },
+   "url": "https://dreamtradingcard.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "dream-trading-card",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Shumiya",
+    "he": "Shumiya"
+   },
+   "url": "https://shumiya.com.hk/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "shumiya",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "General Card Shop",
+    "he": "General Card Shop"
+   },
+   "url": "https://www.generalcardshop.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "general-card-shop-hk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Battle City",
+    "he": "Battle City"
+   },
+   "url": "https://www.battlecity.com.tw/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "battle-city-tw",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Cherry Collectables",
+    "he": "Cherry Collectables"
+   },
+   "url": "https://www.cherrycollectables.com.au/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "cherry-collectables",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Ozzie Collectables",
+    "he": "Ozzie Collectables"
+   },
+   "url": "https://www.ozziecollectables.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "ozzie-collectables",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Hype Vault",
+    "he": "Hype Vault"
+   },
+   "url": "https://hypevault.co/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "hypevault",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Heavyarm",
+    "he": "Heavyarm"
+   },
+   "url": "https://heavyarm-asia.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "heavyarm-asia",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kitadex",
+    "he": "Kitadex"
+   },
+   "url": "https://kitadex.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kitadex-id",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
     "en": "The Card Vault",
     "he": "The Card Vault"
    },
@@ -664,6 +1172,25 @@
   },
   {
    "title": {
+    "en": "FantasiaCards",
+    "he": "FantasiaCards"
+   },
+   "url": "https://fantasiacards.de/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "84",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "fantasiacards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
     "en": "Gameology",
     "he": "Gameology"
    },
@@ -683,6 +1210,196 @@
   },
   {
    "title": {
+    "en": "CARDOTAKU",
+    "he": "CARDOTAKU"
+   },
+   "url": "https://cardotaku.com/",
+   "change": {
+    "field": "credibility",
+    "before": "90",
+    "after": "95",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "cardotaku",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "JumpIchiban",
+    "he": "JumpIchiban"
+   },
+   "url": "https://jumpichiban.com/",
+   "change": {
+    "field": "credibility",
+    "before": "84",
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "jumpichiban",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Nin-Nin-Game",
+    "he": "Nin-Nin-Game"
+   },
+   "url": "https://www.nin-nin-game.com/",
+   "change": {
+    "field": "credibility",
+    "before": "91",
+    "after": "88",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "nin-nin-game",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Alphaspel",
+    "he": "Alphaspel"
+   },
+   "url": "https://alphaspel.se/",
+   "change": {
+    "field": "credibility",
+    "before": "80",
+    "after": "84",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "alphaspel",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Aquitaz",
+    "he": "Aquitaz"
+   },
+   "url": "https://aquitaz.se/",
+   "change": {
+    "field": "credibility",
+    "before": "62",
+    "after": "69",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "aquitaz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dracoon",
+    "he": "Dracoon"
+   },
+   "url": "https://dracoon.nl/",
+   "change": {
+    "field": "credibility",
+    "before": "79",
+    "after": "83",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "dracoon",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "The Uncommon Shop",
+    "he": "The Uncommon Shop"
+   },
+   "url": "https://theuncommonshop.ch/",
+   "change": {
+    "field": "credibility",
+    "before": "77",
+    "after": "92",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "the-uncommon-shop",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "BaruZcard Tcg & Accessori",
+    "he": "BaruZcard Tcg & Accessori"
+   },
+   "url": "https://baruzcard.it/",
+   "change": {
+    "field": "credibility",
+    "before": "89",
+    "after": "94",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "baruzcard",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/",
+   "change": {
+    "field": "credibility",
+    "before": "89",
+    "after": null,
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "oupi",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "FantasiaCards",
+    "he": "FantasiaCards"
+   },
+   "url": "https://fantasiacards.de/",
+   "change": {
+    "field": "credibility",
+    "before": "89",
+    "after": null,
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "fantasiacards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
     "en": "Gameology",
     "he": "Gameology"
    },
@@ -697,6 +1414,405 @@
    },
    "importance": "medium",
    "supplier": "gameology",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "CARDOTAKU",
+    "he": "CARDOTAKU"
+   },
+   "url": "https://cardotaku.com/",
+   "change": {
+    "field": "credibility",
+    "before": "95",
+    "after": "90",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "cardotaku",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "JumpIchiban",
+    "he": "JumpIchiban"
+   },
+   "url": "https://jumpichiban.com/",
+   "change": {
+    "field": "credibility",
+    "before": "89",
+    "after": "84",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "jumpichiban",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Nin-Nin-Game",
+    "he": "Nin-Nin-Game"
+   },
+   "url": "https://www.nin-nin-game.com/",
+   "change": {
+    "field": "credibility",
+    "before": "88",
+    "after": "91",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "nin-nin-game",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Alphaspel",
+    "he": "Alphaspel"
+   },
+   "url": "https://alphaspel.se/",
+   "change": {
+    "field": "credibility",
+    "before": "84",
+    "after": "80",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "alphaspel",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Aquitaz",
+    "he": "Aquitaz"
+   },
+   "url": "https://aquitaz.se/",
+   "change": {
+    "field": "credibility",
+    "before": "69",
+    "after": "62",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "aquitaz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dracoon",
+    "he": "Dracoon"
+   },
+   "url": "https://dracoon.nl/",
+   "change": {
+    "field": "credibility",
+    "before": "83",
+    "after": "79",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "dracoon",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "The Uncommon Shop",
+    "he": "The Uncommon Shop"
+   },
+   "url": "https://theuncommonshop.ch/",
+   "change": {
+    "field": "credibility",
+    "before": "92",
+    "after": "77",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "the-uncommon-shop",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "BaruZcard Tcg & Accessori",
+    "he": "BaruZcard Tcg & Accessori"
+   },
+   "url": "https://baruzcard.it/",
+   "change": {
+    "field": "credibility",
+    "before": "94",
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "baruzcard",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "FantasiaCards",
+    "he": "FantasiaCards"
+   },
+   "url": "https://fantasiacards.de/",
+   "change": {
+    "field": "credibility",
+    "before": "84",
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "fantasiacards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Nin-Nin-Game",
+    "he": "Nin-Nin-Game"
+   },
+   "url": "https://www.nin-nin-game.com/",
+   "change": {
+    "field": "credibility",
+    "before": "91",
+    "after": "88",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "nin-nin-game",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "FantasiaCards",
+    "he": "FantasiaCards"
+   },
+   "url": "https://fantasiacards.de/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "84",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "fantasiacards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "CARDOTAKU",
+    "he": "CARDOTAKU"
+   },
+   "url": "https://cardotaku.com/",
+   "change": {
+    "field": "credibility",
+    "before": "90",
+    "after": "95",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "cardotaku",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "JumpIchiban",
+    "he": "JumpIchiban"
+   },
+   "url": "https://jumpichiban.com/",
+   "change": {
+    "field": "credibility",
+    "before": "84",
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "jumpichiban",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Alphaspel",
+    "he": "Alphaspel"
+   },
+   "url": "https://alphaspel.se/",
+   "change": {
+    "field": "credibility",
+    "before": "80",
+    "after": "84",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "alphaspel",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Aquitaz",
+    "he": "Aquitaz"
+   },
+   "url": "https://aquitaz.se/",
+   "change": {
+    "field": "credibility",
+    "before": "62",
+    "after": "69",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "aquitaz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dracoon",
+    "he": "Dracoon"
+   },
+   "url": "https://dracoon.nl/",
+   "change": {
+    "field": "credibility",
+    "before": "79",
+    "after": "83",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "dracoon",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "The Uncommon Shop",
+    "he": "The Uncommon Shop"
+   },
+   "url": "https://theuncommonshop.ch/",
+   "change": {
+    "field": "credibility",
+    "before": "77",
+    "after": "92",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "the-uncommon-shop",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "BaruZcard Tcg & Accessori",
+    "he": "BaruZcard Tcg & Accessori"
+   },
+   "url": "https://baruzcard.it/",
+   "change": {
+    "field": "credibility",
+    "before": "89",
+    "after": "94",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "baruzcard",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "PunkOuter Games",
+    "he": "PunkOuter Games"
+   },
+   "url": "https://punkouter.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "85",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "punkouter-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "url": "https://oupi.eu/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "oupi",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dave & Adam's Card World",
+    "he": "Dave & Adam's Card World"
+   },
+   "url": "https://www.dacardworld.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "52",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "da-card-world",
    "product": null,
    "opportunity": null
   },
@@ -1060,16 +2176,16 @@
    "product": "st-01-ja"
   }
  ],
- "days_measured": 1,
+ "days_measured": 0,
  "coverage": {
-  "listing": 92.5,
-  "shipping": 68.1,
-  "payments": 41.1,
-  "reviews": 94.7,
-  "contact": 57.1,
-  "product": 100.0,
-  "msrp": 100.0,
-  "event": 100.0,
-  "channel": 100.0
+  "listing": null,
+  "shipping": null,
+  "payments": null,
+  "reviews": null,
+  "contact": null,
+  "product": null,
+  "msrp": null,
+  "event": null,
+  "channel": null
  }
 }

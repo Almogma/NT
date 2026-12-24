@@ -15,13 +15,17 @@ from typing import Literal, get_args
 from pydantic import AwareDatetime, BaseModel, ConfigDict, model_validator
 
 from ntintel.agent import FACTORS, ZONE, AgentSettings, Factor
+from ntintel.allocation import Allocation, allocation_of
+from ntintel.checkout import Purchase, checkout_of
 from ntintel.connectors import OPEN, ZERO_DECIMAL
 from ntintel.dataset import Dataset, Money, Offer, Post, Supplier
 from ntintel.hot import (
     WAREHOUSE,
     Check,
     Comparable,
+    Doubt,
     Landed,
+    Listed,
     Official,
     Previous,
     Prices,
@@ -30,7 +34,9 @@ from ntintel.hot import (
     Said,
     TierChange,
     classify,
+    comparable,
     explain,
+    holds,
     is_promising,
     premium_of,
     read_reviews,
@@ -38,6 +44,7 @@ from ntintel.hot import (
     run_checks,
     tier_change,
 )
+from ntintel.identity import check_offer
 from ntintel.items import money
 from ntintel.msrp import estimated_premium, estimated_price, official_price, premium
 
@@ -106,6 +113,7 @@ class Opportunity(Model):
     state: str
     price_minor: int | None
     currency: str | None
+    price_kind: Literal["full", "deposit"] = "full"  # what the price buys
     quantity: int | None
     max_per_customer: int | None = None
     deposit_minor: int | None
@@ -125,6 +133,10 @@ class Opportunity(Model):
     monitored: bool = False  # its page is read by the scheduled job
     reviews: Reviews | None = None
     route: Route = "unknown"
+    purchase: Purchase | None = None  # how far buying it was seen to work. None for a post
+    # How sure it is that the goods will come. Apart from the seller's credibility.
+    allocation: Allocation | None = None
+    identity: Listed | None = None  # None where the shop's title was not recorded
     prices: Prices = Prices()
     score: int
     coverage: int
@@ -230,6 +242,16 @@ def _firmness(item: Opportunity) -> float:
     return item.score * item.coverage / 100 + (100 if item.promising else 0)
 
 
+def _proof(item: Opportunity) -> tuple[int, bool]:
+    """Within a class, first what was seen to work up to the shipping step or the cart, and then
+    what the store is likely to get. What is not known counts as neither good nor bad."""
+    if item.tier in ("needs_verification", "expired"):
+        return 0, False
+    tried = {"shipping": -2, "checkout": -1}.get(item.purchase.stage, 0) if item.purchase else 0
+    sure = item.allocation is not None and item.allocation.level in ("high", "medium")
+    return tried, not sure
+
+
 class Ranking:
     def __init__(
         self,
@@ -252,6 +274,8 @@ class Ranking:
         self.suppliers = {s.id: s for s in data.suppliers}
         self.channels = {c.id: c for c in data.channels}
         self.reviews = {c.supplier: read_reviews(c) for c in data.credibility}
+        self.offers = {(o.supplier, o.product, o.unit): o for o in data.offers}
+        self.checkouts = {(c.supplier, c.product, c.unit): c for c in data.checkouts}
         self.duplicates = 0
 
     def rank(self) -> Opportunities:
@@ -260,18 +284,19 @@ class Ranking:
         market = [
             (o.product, o.unit, o.supplier or o.id, price)
             for o in found
-            if (price := shekels(o.price_minor, o.currency, self.rates))
+            if comparable(o) and (price := shekels(o.price_minor, o.currency, self.rates))
         ]
         credible = {
             o.supplier or o.id
             for o in found
-            if o.credibility is not None
+            if comparable(o)
+            and o.credibility is not None
             and o.credibility >= self.settings.thresholds.min_credibility
             and o.state in OPEN
         }
         for item in found:
             self._score(item, market, credible)
-        found.sort(key=lambda o: (TIERS.index(o.tier), -_firmness(o), o.id))
+        found.sort(key=lambda o: (TIERS.index(o.tier), _proof(o), -_firmness(o), o.id))
         blocked = Counter(g for o in found if o.tier not in (*HOT, "expired") for g in o.gates)
         if self.settings.thresholds.estimate_allows != "interesting":
             del blocked["msrp_estimated"]  # it only keeps an offer from being super hot
@@ -312,6 +337,14 @@ class Ranking:
             "reviews": self.reviews.get(supplier.id) if supplier else None,
         }
 
+    def _identity(self, offer: Offer, percent: float | None = None) -> Listed | None:
+        found = check_offer(self.data, offer, percent)
+        return found and Listed(
+            confidence=found.confidence,
+            comparable=found.comparable,
+            warnings=[Doubt(id=w.id, value=w.value) for w in found.warnings],
+        )
+
     def _from_offer(self, offer: Offer) -> Opportunity:
         supplier, product = self.suppliers[offer.supplier], self.products[offer.product]
         key = (offer.supplier, offer.product, offer.unit)
@@ -337,6 +370,8 @@ class Ranking:
             state=state,
             price_minor=price,
             currency=currency,
+            price_kind=offer.price_kind,
+            identity=self._identity(offer),
             quantity=offer.quantity if not now or now.checked_at <= offer.checked_at else None,
             max_per_customer=offer.max_per_customer,
             monitored=now is not None,
@@ -411,6 +446,14 @@ class Ranking:
             ):
                 others[seller] = min(amount, others.get(seller, amount))
         self._compare(item, others, credible)
+        above = premium_of(item)
+        if item.identity and above is not None:  # A price far too low is a doubt of its own.
+            offer = self.offers[item.supplier, item.product, item.unit]
+            item.identity = self._identity(offer, above)
+        if item.supplier:
+            item.allocation = allocation_of(
+                self.data, item.supplier, item.product, item.state, self.today
+            )
         parts, weights = self._parts(item), self.settings.weights
         item.factors = [
             FactorScore(
@@ -423,6 +466,15 @@ class Ranking:
         item.score, item.coverage = total(item.factors, weights)
         supplier, limits = self.suppliers.get(item.supplier or ""), self.settings.thresholds
         item.route = route(item)
+        if item.origin == "offer":
+            item.purchase = checkout_of(
+                supplier,
+                self.checkouts.get((item.supplier, item.product, item.unit)),
+                state=item.state,
+                seen_at=item.verified_at,
+                limit=item.max_per_customer,
+                now=self.now,
+            )
         rating = self.ratings.get(item.supplier or "")
         item.checks, item.gates = run_checks(item, supplier, rating, limits, self.now)
         closed = item.deadline is not None and item.deadline < self.today
@@ -445,6 +497,9 @@ class Ranking:
     def _compare(self, item: Opportunity, others: dict[str, float], credible: set[str]) -> None:
         """The price beside Bandai's, beside other sellers', and beside what it was before."""
         prices = item.prices = Prices()
+        if not comparable(item):
+            self._remember(item)
+            return
         found = official_price(self.data, item.product, item.unit, item.country)
         if found:
             prices.msrp = Official(
@@ -541,7 +596,8 @@ class Ranking:
         if available and item.origin == "post":
             available *= 0.6
         boxes = CASE_BOXES if item.unit == "booster_case" else 1
-        many = None if item.quantity is None else min(1.0, item.quantity * boxes / 24)
+        # A number that is only advertised does not say how many will come.
+        many = min(1.0, item.quantity * boxes / 24) if item.quantity and holds(item) else None
         if item.unit == "booster_case":
             many = 1.0
         return {

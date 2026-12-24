@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import he from "../../data/he.json";
-import { events, forwarders, monitoring, offers, products, suppliers, watch, type Claim } from "./data";
+import { events, forwarders, importRules, monitoring, offers, products, suppliers, watch, type Claim } from "./data";
 
 /** Names that stay as they are in both languages. */
 const isName = (text: string) => !/[a-z]{3,} [a-z]{3,}/.test(text) || text.split(" ").length <= 4;
@@ -24,7 +24,8 @@ test("every claim about a store has a Hebrew version", () => {
       const single = [cost, delivery_time, minimum_order, restrictions, insurance, tracking].filter((c) => c !== null);
       return [...s.claims, ...s.risks, ...s.terms, ...evidence, ...single, ...s.payments.map((p) => p.evidence)];
     }),
-    ...forwarders.flatMap((f) => [...f.evidence, ...f.fees, ...f.restrictions]),
+    ...forwarders.flatMap((f) => [...f.evidence, ...f.fees, ...(f.tariff ?? []), ...f.restrictions]),
+    ...importRules,
   ];
   expect(missing(claims.filter((c) => !c.text_he).map((c) => c.text))).toEqual([]);
 });
