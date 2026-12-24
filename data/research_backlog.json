@@ -517,17 +517,6 @@
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
-    "id": "otakura-it",
-    "name": "Otakura",
-    "country": "IT",
-    "website": "https://otakura.com/",
-    "reason": "Search results show One Piece cards at this shop. Its checkout country list has 35 countries, without Israel.",
-    "reason_he": "בתוצאות החיפוש מופיעים קלפי One Piece בחנות. רשימת המדינות בקופה כוללת 35 מדינות, בלי ישראל.",
-    "next_step": "Low priority. Add it only for use with a local forwarder.",
-    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מקומי.",
-    "found_at": "2026-12-23T22:26:00Z"
-  },
-  {
     "id": "packratt",
     "name": "Packratt",
     "country": "GB",
@@ -1406,5 +1395,16 @@
     "next_step": "Read its terms, then its Naruto page and shipping.",
     "next_step_he": "לקרוא את התקנון, ואז את עמוד נארוטו והמשלוחים.",
     "found_at": "2026-12-24T22:28:00Z"
+  },
+  {
+    "id": "chobanov-games",
+    "name": "Chobanov Games",
+    "country": "BG",
+    "website": "https://chobanovgamesltd.com/",
+    "reason": "Lists sealed English One Piece cases, with shops in Sofia and Varna. Tripadvisor shows 2.3 from 6 reviews, two of which claim fake cards. Its product page did not open to programs.",
+    "reason_he": "מציגה קייסים אטומים של One Piece באנגלית, עם חנויות בסופיה ובוורנה. ב-Tripadvisor יש לה 2.3 לפי 6 ביקורות, ושתיים מהן טוענות לקלפים מזויפים. עמוד המוצר לא נפתח לתוכנות.",
+    "next_step": "Do not order before the claims are checked.",
+    "next_step_he": "לא להזמין לפני שהטענות נבדקות.",
+    "found_at": "2026-12-24T23:43:00Z"
   }
 ]

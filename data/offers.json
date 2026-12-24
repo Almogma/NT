@@ -1607,5 +1607,39 @@
     "checked_at": "2026-12-24T22:28:00Z",
     "status": "unverified",
     "title": "Double Pack - Set Vol.1 - Naruto CG - DP-01 - EN"
+  },
+  {
+    "supplier": "kantgame21",
+    "product": "nt-01-ja",
+    "unit": "booster_case",
+    "price": {
+      "amount": 987,
+      "currency": "USD"
+    },
+    "state": "preorder",
+    "quantity": 97,
+    "max_per_customer": null,
+    "note": "The page names no set code, read here as NT-01. The contents of the case may still change.",
+    "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/",
+    "checked_at": "2026-12-24T23:42:00Z",
+    "status": "unverified",
+    "title": "NARUTO CARD GAME – SEALED CASE – PRE-ORDER (jap)"
+  },
+  {
+    "supplier": "kantgame21",
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 93,
+      "currency": "USD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page names no set code, read here as NT-01.",
+    "url": "https://www.kantgame21.com/prodotto/naruto-card-game/",
+    "checked_at": "2026-12-24T23:43:00Z",
+    "status": "unverified",
+    "title": "NARUTO CARD GAME – PRE-ORDER (jap)"
   }
 ]
