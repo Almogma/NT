@@ -21322,7 +21322,7 @@
     "website": "https://www.figurines-goodies.com/",
     "status": "needs_verification",
     "naruto_listed": false,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -21375,23 +21375,67 @@
       {
         "kind": "products",
         "url": "https://www.figurines-goodies.com/12413-case-de-24-blisters-one-piece-op-18-la-domination-de-dieu-carte-vf.html"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.figurines-goodies.com/content/1-livraison"
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
-      "carriers": [],
-      "cost": null,
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.figurines-goodies.com/content/1-livraison",
+          "checked_at": "2026-12-24T19:42:20Z",
+          "kind": "retailer_page",
+          "text": "The delivery page lists only mainland France, Belgium and Luxembourg. Israel is not named.",
+          "text_he": "עמוד המשלוחים מציג רק את צרפת היבשתית, בלגיה ולוקסמבורג. ישראל לא מוזכרת.",
+          "quote": null
+        },
+        {
+          "url": "https://www.figurines-goodies.com/12413-case-de-24-blisters-one-piece-op-18-la-domination-de-dieu-carte-vf.html",
+          "checked_at": "2026-12-24T19:57:17Z",
+          "kind": "retailer_page",
+          "text": "The site refuses visitors from Israel: a browser there got a 403 Forbidden page.",
+          "text_he": "האתר חוסם גולשים מישראל: דפדפן בארץ קיבל עמוד 403 Forbidden.",
+          "quote": "403 Forbidden"
+        }
+      ],
+      "carriers": [
+        "Colissimo",
+        "Mondial Relay"
+      ],
+      "cost": {
+        "url": "https://www.figurines-goodies.com/content/1-livraison",
+        "checked_at": "2026-12-24T19:42:20Z",
+        "kind": "retailer_page",
+        "text": "EUR 5.90 to a pickup point and EUR 7.90 to a home in France. Pickup points are free from EUR 79.",
+        "text_he": "5.90 אירו לנקודת איסוף ו-7.90 אירו עד הבית בצרפת. לנקודת איסוף חינם מ-79 אירו.",
+        "quote": null
+      },
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://www.figurines-goodies.com/content/1-livraison",
+            "checked_at": "2026-12-24T19:42:20Z",
+            "kind": "retailer_page",
+            "text": "The delivery page lists only mainland France, Belgium and Luxembourg.",
+            "text_he": "עמוד המשלוחים מציג רק את צרפת היבשתית, בלגיה ולוקסמבורג.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
     "discovered_at": "2026-12-24T11:13:00Z",
-    "verified_at": "2026-12-24T11:13:00Z"
+    "verified_at": "2026-12-24T19:57:17Z"
   },
   {
     "id": "fantasy-sphere",
