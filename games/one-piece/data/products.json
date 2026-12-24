@@ -1964,6 +1964,19 @@
             "kind": "retailer_page"
           }
         ]
+      },
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://www.jedcards.com/product/the-azure-seas-seven-booster-box-op14/",
+            "checked_at": "2026-11-08T06:50:00Z",
+            "kind": "retailer_page"
+          }
+        ]
       }
     ],
     "note": null,
@@ -2050,7 +2063,21 @@
         }
       }
     ],
-    "units": [],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://tcgisrael.co.il/products/op-14-the-azure-seas-seven-booster-box-japanese",
+            "checked_at": "2026-12-24T11:36:05Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
     "note": null,
     "sources": [
       {
@@ -2159,7 +2186,21 @@
     "status": "verified",
     "official_url": "https://en.onepiece-cardgame.com/products/boosters/prb02.php",
     "contents": [],
-    "units": [],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 20,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/%D7%A7%D7%9C%D7%A4%D7%99-%D7%90%D7%A1%D7%A4%D7%A0%D7%95%D7%AA-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-english-one-piece-tcg-the-best-booster-box-prb02-%D7%9E%D7%90%D7%A8%D7%96-20-%D7%97%D7%A4%D7%99%D7%A1%D7%95%D7%AA-10-%D7%A7%D7%9C%D7%A4%D7%99%D7%9D-%D7%91%D7%97%D7%A4%D7%99%D7%A1%D7%94",
+            "checked_at": "2026-12-24T11:34:40Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
     "note": null,
     "sources": [
       {
@@ -2194,7 +2235,21 @@
         }
       }
     ],
-    "units": [],
+    "units": [
+      {
+        "kind": "booster_box",
+        "contains": "booster_pack",
+        "quantity": 24,
+        "status": "unverified",
+        "sources": [
+          {
+            "url": "https://tcgisrael.co.il/products/op-13-carrying-on-his-will-booster-box-japanese",
+            "checked_at": "2026-12-24T11:36:05Z",
+            "kind": "retailer_page"
+          }
+        ]
+      }
+    ],
     "note": null,
     "sources": [
       {

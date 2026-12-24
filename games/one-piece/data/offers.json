@@ -2773,5 +2773,413 @@
     "checked_at": "2026-12-21T06:42:00Z",
     "status": "unverified",
     "title": "Cartes à collectionner One Piece OP18 Booster Blister"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "op-18-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 249.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-op-18-the-dominance-of-god-booster-box-japanese",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "The Dominance of God בוסטר בוקס"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "eb-05-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 430.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-eb-05-heroines-edition-vol-2-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%9E%D7%94%D7%93%D7%95%D7%A8%D7%AA-%D7%94%D7%92%D7%99%D7%91%D7%95%D7%A8%D7%95%D7%AA-%D7%9B%D7%A8%D7%9A-2-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "Heroines Edition vol.2 בוסטר בוקס"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "op-17-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 319.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-op-17-the-worlds-strongest-warriors-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%94%D7%9C%D7%95%D7%97%D7%9E%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A7%D7%99%D7%9D-%D7%91%D7%A2%D7%95%D7%9C%D7%9D-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "The World's Strongest Warriors בוסטר בוקס"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "op-16-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 279.0,
+      "currency": "ILS"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Not on the shelf, but the shop takes orders and says it arrives within 10 business days.",
+    "url": "https://tcgisrael.co.il/products/op-16-the-time-of-battle-booster-box-japanese",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "The Time of Battle בוסטר בוקס"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "op-15-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 299.0,
+      "currency": "ILS"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Not on the shelf, but the shop takes orders and says it arrives within 10 business days.",
+    "url": "https://tcgisrael.co.il/products/op-15-adventure-on-kamis-island-booster-box-japanese",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "Adventure on Kami's Island בוסטר בוקס"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "eb-04-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 459.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-eb-04-egghead-crisis-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%9E%D7%A9%D7%91%D7%A8-%D7%90%D7%92%D7%94%D7%93-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "Egghead Crisis בוסטר בוקס"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "op-14-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 299.0,
+      "currency": "ILS"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Not on the shelf, but the shop takes orders and says it arrives within 10 business days.",
+    "url": "https://tcgisrael.co.il/products/op-14-the-azure-seas-seven-booster-box-japanese",
+    "checked_at": "2026-12-24T11:36:05Z",
+    "status": "unverified",
+    "title": "בוסטר בוקס וואן פיס יפני OP-14 The Azure Sea's Seven"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "eb-03-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 409.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-eb-03-heroines-edition-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%9E%D7%94%D7%93%D7%95%D7%A8%D7%AA-%D7%94%D7%92%D7%99%D7%91%D7%95%D7%A8%D7%95%D7%AA-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "Heroines Edition בוסטר בוקס"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "op-13-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 579.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": 3,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://tcgisrael.co.il/products/op-13-carrying-on-his-will-booster-box-japanese",
+    "checked_at": "2026-12-24T11:36:05Z",
+    "status": "unverified",
+    "title": "בוסטר בוקס וואן פיס יפני OP-13 – Carrying On His Will"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "prb-02-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 359.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": 2,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://tcgisrael.co.il/products/prb-02-one-piece-card-the-best-vol2-booster-box-japanese",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "The Best Vol.2 בוסטר בוקס"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "op-12-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 469.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-op-12-legacy-of-the-master-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%9E%D7%95%D7%A8%D7%A9%D7%AA-%D7%94%D7%9E%D7%90%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "Legacy of the Master בוסטר בוקס"
+  },
+  {
+    "supplier": "tcgisrael",
+    "product": "op-02-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 749.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": 2,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-op-02-paramount-war-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%9E%D7%9C%D7%97%D7%9E%D7%AA-%D7%94%D7%A9%D7%99%D7%90-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "checked_at": "2026-12-24T11:35:08Z",
+    "status": "unverified",
+    "title": "Paramount War בוסטר בוקס"
+  },
+  {
+    "supplier": "popimon-il",
+    "product": "op-18-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 350.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/one-piece-op-18-the-dominance-of-god-booster-box-%D7%99%D7%A4%D7%A0%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-op18",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "One Piece OP-18 The Dominance of God – Booster Box יפני | וואן פיס OP18"
+  },
+  {
+    "supplier": "popimon-il",
+    "product": "prb-02-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 1099.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/%D7%A7%D7%9C%D7%A4%D7%99-%D7%90%D7%A1%D7%A4%D7%A0%D7%95%D7%AA-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-english-one-piece-tcg-the-best-booster-box-prb02-%D7%9E%D7%90%D7%A8%D7%96-20-%D7%97%D7%A4%D7%99%D7%A1%D7%95%D7%AA-10-%D7%A7%D7%9C%D7%A4%D7%99%D7%9D-%D7%91%D7%97%D7%A4%D7%99%D7%A1%D7%94",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "קלפי אספנות וואן פיס (English) One Piece TCG: The Best Booster Box PRB02 - מארז 20 חפיסות (10 קלפים בחפיסה)"
+  },
+  {
+    "supplier": "popimon-il",
+    "product": "op-17-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 1299.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page does not name the edition. It says 12 cards per pack, as in the English edition.",
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%91%D7%95%D7%A7%D7%A1-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-op-17-the-worlds-strongest-warriors-booster-box-the-worlds-strongest",
+    "checked_at": "2026-12-24T11:35:08Z",
+    "status": "unverified",
+    "title": "קלפי וואן פיס בוסטר בוקס וואן פיס OP-17 The World's Strongest Warriors Booster Box - The World's Strongest"
+  },
+  {
+    "supplier": "popimon-il",
+    "product": "op-14-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 500.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/one-piece-card-game-op-14-japanese-booster-box-seven-warlords-%D7%91%D7%95%D7%A7%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-op-14-%D7%A9%D7%91%D7%A2%D7%AA-%D7%A9%D7%9C%D7%99%D7%98%D7%99-%D7%94%D7%99%D7%9D",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "One Piece Card Game – OP-14 Japanese Booster Box – Seven Warlords בוקס בוסטר יפני וואן פיס OP-14 – שבעת שליטי הים"
+  },
+  {
+    "supplier": "popimon-il",
+    "product": "op-15-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 500.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/one-piece-adventure-on-kamis-island-op-15-japanese-booster-box",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "ONE PIECE ADVENTURE ON KAMI'S ISLAND OP-15 JAPANESE BOOSTER box"
+  },
+  {
+    "supplier": "jed-cards",
+    "product": "op-17-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 1399.9,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.jedcards.com/product/the-worlds-strongest-warriors-booster-box-op17/",
+    "checked_at": "2026-12-24T11:35:08Z",
+    "status": "unverified",
+    "title": "The World's Strongest Warriors Booster Box OP17"
+  },
+  {
+    "supplier": "jed-cards",
+    "product": "eb-05-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 1199.9,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.jedcards.com/product/one-piece-heroines-edition-vol2-booster-box-eb05/",
+    "checked_at": "2026-12-24T11:35:32Z",
+    "status": "unverified",
+    "title": "Extra Booster: One Piece Heroines Edition Vol.2 Booster Box (EB05)"
+  },
+  {
+    "supplier": "jed-cards",
+    "product": "op-14-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 849.9,
+      "currency": "ILS"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's list shows a price and an order button, but also a line about being out of stock.",
+    "url": "https://www.jedcards.com/product/the-azure-seas-seven-booster-box-op14/",
+    "checked_at": "2026-12-24T11:35:08Z",
+    "status": "unverified",
+    "title": "The Azure Sea's Seven Booster Box (OP14)"
+  },
+  {
+    "supplier": "jed-cards",
+    "product": "op-16-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 849.9,
+      "currency": "ILS"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop's list shows a price and an order button, but also a line about being out of stock.",
+    "url": "https://www.jedcards.com/product/the-time-of-battle-booster-box-op16/",
+    "checked_at": "2026-12-24T11:35:08Z",
+    "status": "unverified",
+    "title": "The Time of Battle Booster Box (OP16)"
+  },
+  {
+    "supplier": "kaboom-il",
+    "product": "eb-03-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 550.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.kaboom.co.il/product-page/one-piece-extra-booster-heroines-edition-eb-03-japanese-%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99",
+    "checked_at": "2026-12-24T11:34:40Z",
+    "status": "unverified",
+    "title": "One Piece Extra Booster Heroines Edition EB-03 Japanese - ואן פיס בוסטר יפני"
+  },
+  {
+    "supplier": "pizzacards-il",
+    "product": "prb-02-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 450.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": 10,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://pizzacards.co.il/product/one-piece-tcg-prb-02-jp/",
+    "checked_at": "2026-12-24T11:36:38Z",
+    "status": "unverified",
+    "title": "One Piece TCG : PRB-02 JP"
+  },
+  {
+    "supplier": "pizzacards-il",
+    "product": "op-13-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 750.0,
+      "currency": "ILS"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://pizzacards.co.il/product/one-piece-tcg-op13-jp/",
+    "checked_at": "2026-12-24T11:35:32Z",
+    "status": "unverified",
+    "title": "One Piece TCG: OP13 JP"
   }
 ]
