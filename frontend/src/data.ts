@@ -1,12 +1,14 @@
 import eventsJson from "../../data/events.json";
 import forwardersJson from "../../data/forwarders.json";
 import importRulesJson from "../../data/import_rules.json";
+import listingsJson from "../../data/listings.json";
 import monitoringJson from "../../data/monitoring.json";
 import offersJson from "../../data/offers.json";
 import productsJson from "../../data/products.json";
 import researchBacklogJson from "../../data/research_backlog.json";
 import suppliersJson from "../../data/suppliers.json";
 import watchJson from "../../data/watch.json";
+import { game } from "./game";
 import { blocked } from "./store";
 
 export type Verification = "unverified" | "corroborated" | "verified";
@@ -165,6 +167,7 @@ export interface Supplier {
   kind: "distributor" | "wholesaler" | "retailer" | "marketplace_seller";
   website: string | null;
   status: SupplierStatus;
+  /** Sells the game this site is showing. Its name in the files is from when Naruto was the only one. */
   naruto_listed: boolean;
   ships_to_israel: boolean | null;
   accepts_paypal: boolean | null;
@@ -176,6 +179,7 @@ export interface Supplier {
   city: string | null;
   premises?: Premises[];
   bandai_games: BandaiGame[];
+  /** Editions of the game this site is showing. */
   naruto_languages: Language[];
   sells_cases: boolean | null;
   links: { kind: LinkKind; url: string }[];
@@ -299,17 +303,48 @@ export interface Watch {
 
 // The backend validates these files in CI (`python -m ntintel.dataset`).
 export const products = productsJson as Product[];
-export const suppliers = suppliersJson as Supplier[];
+export const productById = new Map(products.map((p) => [p.id, p]));
+/** What a store says about one game other than Naruto, whose own facts are in suppliers.json. */
+export interface Listing {
+  supplier: string;
+  /** Bandai names it as a distributor of this game. */
+  distributor: boolean;
+  languages: Language[];
+  claims: Claim[];
+}
+const NARUTO_ONLY = /naruto|ナルト|火影|\bnt-?\d/i;
+/** The same store as seen from another game: what it says about Naruto alone gives way to what it says about this game. */
+export function forGame(s: Supplier, bandaiGame: string | null, listing: Listing | undefined, sold: Offer[]): Supplier {
+  const about = <T extends Claim>(claims: T[]): T[] => claims.filter((c) => !NARUTO_ONLY.test(c.text));
+  return {
+    ...s,
+    naruto_listed: listing !== undefined || sold.length > 0 || (s.bandai_games as string[]).includes(bandaiGame ?? ""),
+    naruto_languages: [...new Set([...(listing?.languages ?? []), ...sold.map((o) => productById.get(o.product)!.language)])],
+    // Bandai confirms a distributor for one game at a time.
+    status: s.status === "verified_supplier" && !listing?.distributor ? "trusted_candidate" : s.status,
+    claims: [...(listing?.claims ?? []), ...about(s.claims)],
+    risks: about(s.risks),
+    terms: about(s.terms),
+  };
+}
 export const forwarders = forwardersJson as Forwarder[];
 export const importRules = importRulesJson as ImportRule[];
 export const researchBacklog = researchBacklogJson as BacklogEntry[];
-export const offers = (offersJson as Offer[]).filter((o) => !blocked.has(o.supplier));
+const allOffers = offersJson as Offer[];
+const listings = new Map((listingsJson as Listing[]).map((l) => [l.supplier, l]));
+export const suppliers = (suppliersJson as Supplier[]).map((s) => (game.id !== "naruto" ? forGame(s, game.bandai_game, listings.get(s.id), allOffers.filter((o) => o.supplier === s.id)) : s));
+export const offers = allOffers.filter((o) => !blocked.has(o.supplier));
 export const events = (eventsJson as CalendarEvent[]).toSorted((a, b) => a.start.localeCompare(b.start));
 export const monitoring = monitoringJson as MonitoringSource[];
 
 export const watch = watchJson as Watch[];
 
-export const productById = new Map(products.map((p) => [p.id, p]));
+/** The product that forms, links and texts start with: the one named for the game, or the next booster set to come. */
+export function nextSet(all: Product[], now = new Date().toISOString().slice(0, 10)): string {
+  const sets = all.filter((p) => p.kind === "booster_pack" && p.release_date !== null).toSorted((a, b) => a.release_date!.localeCompare(b.release_date!) || a.language.localeCompare(b.language));
+  return (sets.find((p) => p.language === "en" && p.release_date! >= now) ?? sets.findLast((p) => p.language === "en") ?? all[0]!).id;
+}
+export const mainProduct: string = game.main_product ?? nextSet(products);
 /** Every store except those the user blocked. A blocked one still has its own page. */
 export const shownSuppliers = suppliers.filter((s) => !blocked.has(s.id));
 export const supplierById = new Map(suppliers.map((s) => [s.id, s]));

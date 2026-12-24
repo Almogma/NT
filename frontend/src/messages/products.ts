@@ -1,5 +1,6 @@
 export const products = {
   "products.lead": ["Every product announced so far, English and Japanese kept apart. Bandai has published dates, but no booster or deck prices.", "כל המוצרים שהוכרזו עד כה, אנגלית ויפנית בנפרד. בנדאי פרסמה תאריכים, אבל לא מחירים לבוסטרים ולחפיסות."],
+  "products.lead.priced": ["Every product announced so far, English and Japanese kept apart, with Bandai's own prices where it has published them.", "כל המוצרים שהוכרזו עד כה, אנגלית ויפנית בנפרד, עם המחירים הרשמיים שבנדאי פרסמה."],
   "products.view": ["Product views", "תצוגות מוצרים"],
   "products.gallery": ["Gallery", "גלריה"],
   "products.upcoming": ["Upcoming", "בקרוב"],
@@ -14,7 +15,7 @@ export const products = {
   "product.msrp.none": ["Not announced", "לא הוכרז"],
   "product.contents": ["What is inside", "מה בפנים"],
   "product.packaging": ["Packaging", "אריזה"],
-  "product.packaging.none": ["No source has published how this edition is packed, so nothing is assumed and case prices are not calculated.", "אף מקור לא פרסם איך המהדורה הזאת נארזת, ולכן לא מניחים דבר ולא מחשבים מחירי קרטון."],
+  "product.packaging.none": ["No source has published how this edition is packed, so nothing is assumed and case prices are not calculated.", "אף מקור לא פרסם איך המהדורה הזאת נארזת, ולכן לא מניחים דבר ולא מחשבים מחירי קייס."],
   "product.gallery": ["Illustrations", "איורים"],
   "product.editions": ["English and Japanese editions", "המהדורה האנגלית והיפנית"],
   "product.edition.none": ["No {language} edition has been announced.", "לא הוכרזה מהדורה ב{language}."],

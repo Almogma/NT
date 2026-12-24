@@ -290,7 +290,7 @@ def test_a_test_message_is_recorded(site):
     notify(run, DISCORD, service.client, test=True, problems=[])
     channel = next(c for c in run.live.channels if c.channel == "discord")
     assert channel.last_test_at == run.now
-    assert service.titles == ["NT: הודעת בדיקה"]
+    assert service.titles == ["TCG MA: הודעת בדיקה"]
 
 
 def test_broken_settings_do_not_silence_the_alerts(site):

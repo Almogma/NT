@@ -76,7 +76,7 @@ export const routes = {
   "routes.known": ["The part that is known", "החלק הידוע"],
   "routes.total": ["Total", "סך הכול"],
   "routes.perbox": ["For each box", "לכל קופסה"],
-  "routes.percase": ["For each case", "לכל קרטון"],
+  "routes.percase": ["For each case", "לכל קייס"],
   "routes.shipments": ["Shipments", "משלוחים"],
   "routes.cheapest": ["Lowest total", "הסכום הנמוך ביותר"],
   "routes.cheapest.none": ["No route has every part yet, so none is called the cheapest. Fill in what is missing below.", "לאף מסלול אין עדיין את כל החלקים, ולכן אף אחד לא מסומן כזול ביותר. אפשר להשלים למטה את מה שחסר."],

@@ -4,7 +4,7 @@
  * The same rules as backend/ntintel/identity.py, from the same data/recognition.json, tested on the same
  * cases. A price is compared with MSRP only when `comparable` is true.
  */
-import rules from "../../data/recognition.json";
+import ownRules from "../../data/recognition.json";
 import { products, type Language, type Offer, type Product, type Unit } from "./data";
 import { t, type Key } from "./i18n";
 import { kindName, languageName } from "./labels";
@@ -110,7 +110,10 @@ export function packaging(product: Product): { kind: string; packed: Unit | null
 const base = (product: Product): string => product.id.replace(new RegExp(`-${product.language}$`), "");
 type Held = { product: Product; unit: string; value: string } | null;
 
-export function identify(listing: ListingText, catalogue: Product[] = products): Identity {
+export type Rules = typeof ownRules;
+
+/** Another game is recognised by its own rules among its own products. Without them, the game of this site is meant. */
+export function identify(listing: ListingText, catalogue: Product[] = products, rules: Rules = ownRules): Identity {
   const text = new Text(listing.title, listing.url);
   const result: Identity = { product: null, unit: null, language: null, price_kind: "unknown", confidence: "none", reasons: [], warnings: [], comparable: false };
   const { reasons, warnings } = result;
@@ -190,7 +193,7 @@ export function identify(listing: ListingText, catalogue: Product[] = products):
     const kinds = rules.kinds as [string, string][];
     let kind = places.map((place) => kinds.find(([, source]) => search(source, place))?.[0]).find(Boolean) ?? null;
 
-    if (!text.find(rules.game) && !held && !codes.some((c) => c.startsWith("NT"))) {
+    if (!text.find(rules.game) && !held && !codes.some((c) => c.startsWith(`${rules.own_code}-`))) {
       warn("not_this_game");
       return null;
     }
@@ -230,7 +233,7 @@ export function identify(listing: ListingText, catalogue: Product[] = products):
     if (kind === null && (text.find(rules.levels.box) || text.find(rules.levels.case))) kind = "booster_pack"; // what shops mean by a plain "Naruto card game box"
     const bases = [...new Set(catalogue.filter((p) => p.kind === kind).map(base))];
     let match = (rules.names as [string, string][]).filter(([id, source]) => bases.includes(id) && text.find(source)).map(([id]) => id);
-    if (match.length > 1) match = match.filter((id) => id !== "st-01"); // the hero's name is also the name of the game
+    if (match.length > 1) match = match.filter((id) => id !== rules.game_name); // the hero's name is also the name of the game
     if (match.length > 1) {
       warn("several_products", match.map((id) => id.toUpperCase()).join(", "));
       return null;
@@ -354,7 +357,7 @@ export function identify(listing: ListingText, catalogue: Product[] = products):
 export function checkOffer(offer: Offer, percent: number | null = null): Identity | null {
   if (!offer.title) return null;
   const title = plain(offer.title);
-  const says = Object.values(rules.language).some((source) => search(source, title));
+  const says = Object.values(ownRules.language).some((source) => search(source, title));
   // A shop may leave the edition out of its title: the record says how it was read.
   const language = says ? null : (products.find((p) => p.id === offer.product)?.language ?? null);
   const found = identify({ title: offer.title, unit: offer.unit, language, price_kind: offer.price_kind ?? "full", percent });

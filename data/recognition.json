@@ -1,6 +1,8 @@
 {
   "about": "Rules for reading what a listing sells. backend/ntintel/identity.py and frontend/src/identity.ts both read them. Patterns run on lower-case, NFKC text, and must mean the same in Python and JavaScript.",
   "game": "naruto|ナルト|火影|漩渦鳴人|나루토|נארוטו",
+  "own_code": "NT",
+  "game_name": "st-01",
   "other_games": "mythos|kayou|卡游|little ?dino|ninja council|doujin|boruto card game|collectible card game",
   "codes": "(?<![a-z0-9])(nt|st|dp|eb|prb)[\\s_-]?(\\d{2})(?!\\d)",
   "code_kinds": {"NT": "booster_pack", "EB": "booster_pack", "PRB": "booster_pack", "ST": "starter_deck", "DP": "double_pack"},
@@ -28,7 +30,7 @@
   "other_editions": "simplified chinese|chinese (version|edition)|简体|簡體|korean (version|edition)|한글판",
   "kana": "[\\u3041-\\u309f\\u30a1-\\u30fa]",
   "levels": {
-    "case": "(?<!card )(?<!deck )(?<!acrylic )(?<!storage )(?<!per )(?<![a-z])cases?(?![a-z])|(?<!per )cart[oó]n(s|e|i|es)?(?![a-z])|kart[oö]ng?s?(?![a-z])|カートン|原箱|一箱|קרטון",
+    "case": "(?<!card )(?<!deck )(?<!acrylic )(?<!storage )(?<!per )(?<![a-z])cases?(?![a-z])|(?<!per )cart[oó]n(s|e|i|es)?(?![a-z])|kart[oö]ng?s?(?![a-z])|カートン|原箱|一箱|קרטון|קייס",
     "box": "(?<![a-z])box(es)?(?![a-z])|displays?(?![a-z])|bo[iî]tes?(?![a-z])|(?<![a-z])cajas?(?![a-z])|ボックス|原盒|一盒|擴充盒|קופס|מארז",
     "single": "(?<!double )(?<![a-z])packs?(?![a-z])|(?<![a-z])sobres?(?![a-z])|bust(a|e|ina|ine)(?![a-z])|パック|補充包|一包|חבילת|(?<![a-z])decks?(?![a-z])|(?<![a-z])mazos?(?![a-z])|デッキ|卡組|牌組|חפיסת"
   },

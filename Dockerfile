@@ -3,6 +3,7 @@ WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY data ../data
+COPY games ../games
 COPY frontend ./
 RUN npm run build
 
@@ -14,6 +15,7 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY backend ./
 RUN uv sync --locked --no-dev
 COPY data ../data
+COPY games ../games
 COPY --from=site /app/frontend/dist ../frontend/dist
 ENV PATH="/app/backend/.venv/bin:$PATH" PYTHONUNBUFFERED=1
 USER nobody

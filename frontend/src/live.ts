@@ -1,5 +1,6 @@
 import { fetchLive, pulse, type CloudChannel, type CloudHistory, type CloudOffer, type CloudProblem, type Ranked } from "./cloud";
 import { offers, type Money, type OfferState } from "./data";
+import { game } from "./game";
 import { applyShipping } from "./shippinglive";
 import { ago } from "./dates";
 import { t, tn } from "./i18n";
@@ -168,6 +169,6 @@ export function connect(onChange: (news: FeedItem[]) => void): void {
     setInterval(update, CLOUD_EVERY);
     document.addEventListener("visibilitychange", update);
   }
-  if (location.hostname.endsWith(".github.io")) return followCloud();
+  if (location.hostname.endsWith(".github.io") || game.live === null) return followCloud();
   refreshLocal().then((news) => { onChange(news); followLocal(); }, followCloud);
 }

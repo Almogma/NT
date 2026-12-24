@@ -1,5 +1,5 @@
 /** What you own, what it cost, what it may be worth and what you sold. Kept in this browser only, like deals. */
-import { offers, productById, type Language, type Money } from "./data";
+import { mainProduct, offers, productById, type Language, type Money } from "./data";
 import { today } from "./dates";
 import type { Deal } from "./mine";
 import { convert } from "./money";
@@ -71,7 +71,7 @@ export interface Holding {
 
 export const holdings = load<Holding[]>("collection", []);
 export const newHolding = (over: Partial<Holding> = {}): Holding => ({
-  id: crypto.randomUUID(), form: "sealed", product: "nt-01-en", unit: "booster_box", card: "", number: "", language: "en", promo: false,
+  id: crypto.randomUUID(), form: "sealed", product: mainProduct, unit: "booster_box", card: "", number: "", language: "en", promo: false,
   condition: "factory_sealed", grader: "PSA", grade: "", cert: "", quantity: 1, cost: null, currency: "ILS", boughtOn: "", supplier: null, supplierName: "",
   deal: null, location: "", note: "", values: [], sales: [], createdAt: new Date().toISOString(), ...over,
 });

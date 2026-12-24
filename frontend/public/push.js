@@ -7,7 +7,7 @@ self.addEventListener("push", (event) => {
     // Browsers require a visible notification for every push, even an unreadable one.
   }
   event.waitUntil(
-    self.registration.showNotification(message.title || "NT", {
+    self.registration.showNotification(message.title || "TCG MA", {
       body: message.body || "",
       icon: "./icon-192.png",
       dir: "auto",

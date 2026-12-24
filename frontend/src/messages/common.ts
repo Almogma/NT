@@ -1,11 +1,18 @@
 export const common = {
-  "app.name": ["NT", "NT"],
-  "app.short": ["NT", "NT"],
+  "app.name": ["TCG MA", "TCG MA"],
+  "app.short": ["TCG MA", "TCG MA"],
   "app.skip": ["Skip to content", "דילוג לתוכן"],
   "app.footer": [
     "This is an unofficial fan site. It is not run by Bandai or connected to it. The logo and the poster belong to their rights holders. Product pictures are our own illustrations. What you save stays in this browser.",
     "זה אתר מעריצים לא רשמי. בנדאי לא מפעילה אותו ואין לו קשר אליה. הלוגו והפוסטר שייכים לבעלי הזכויות. תמונות המוצרים הן איורים שלנו. מה ששמרת נשאר בדפדפן הזה.",
   ],
+  "app.footer.drawn": [
+    "This is an unofficial fan site. It is not run by Bandai or connected to it. All pictures are our own illustrations. What you save stays in this browser.",
+    "זה אתר מעריצים לא רשמי. בנדאי לא מפעילה אותו ואין לו קשר אליה. כל התמונות הן איורים שלנו. מה ששמרת נשאר בדפדפן הזה.",
+  ],
+  "game.switch": ["Card game", "משחק קלפים"],
+  "game.soon": ["Coming later", "בהמשך"],
+  "game.unwatched": ["{game} is not monitored automatically yet. What you see comes from research, with the date of each check.", "עדיין אין ניטור אוטומטי ל{game}. מה שמוצג כאן מגיע ממחקר, עם תאריך לכל בדיקה."],
   "app.loading": ["Loading the page", "העמוד נטען"],
   "app.failed": ["This page could not be shown", "לא ניתן להציג את העמוד"],
   "app.failed.help": ["Your saved data was not touched. Reload to try again.", "הנתונים השמורים שלך לא נפגעו. אפשר לטעון מחדש ולנסות שוב."],
@@ -122,7 +129,7 @@ export const common = {
 
   "kind.booster_pack": ["Booster pack", "חבילת בוסטר"],
   "kind.booster_box": ["Booster box", "קופסת בוסטרים"],
-  "kind.booster_case": ["Booster case", "קרטון בוסטרים"],
+  "kind.booster_case": ["Booster case", "קייס בוסטרים"],
   "kind.starter_deck": ["Starter deck", "חפיסת התחלה"],
   "kind.starter_display": ["Starter deck display", "דיספליי חפיסות התחלה"],
   "kind.starter_set": ["Starter set", "ערכת התחלה"],

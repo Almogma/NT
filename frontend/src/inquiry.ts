@@ -1,4 +1,4 @@
-import { productById, products, unitsOf, type Supplier } from "./data";
+import { mainProduct, productById, products, unitsOf, type Supplier } from "./data";
 import { html } from "./html";
 import { t } from "./i18n";
 import { icon } from "./icons";
@@ -17,7 +17,7 @@ interface Template {
 const templates = (): Template[] => load<Template[]>("letters", []);
 const LANGUAGE_NAMES: Record<LetterLang, string> = { en: "English", ja: "日本語", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano" };
 
-export function openInquiry(supplier: Supplier | null, productId = "nt-01-en"): void {
+export function openInquiry(supplier: Supplier | null, productId = mainProduct): void {
   const email = supplier?.contacts.find((c) => c.channel === "email")?.value ?? null;
   const first = productById.get(productId) ?? products[0]!;
   const units = (id: string) => unitsOf(productById.get(id)!);

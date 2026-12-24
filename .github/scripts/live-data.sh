@@ -26,9 +26,13 @@ case $action in
   save)
     cd "$directory"
     git init --quiet --initial-branch "$branch"
-    git add -- *.json
-    if [ -d reports ]; then git add -- reports/*.json; fi
-    if [ -d evidence ]; then git add -- evidence; fi
+    # Naruto's files are at the top, and every other game has a folder with files of the same names.
+    for game in . */; do
+      compgen -G "$game/*.json" > /dev/null || continue
+      git add -- "$game"/*.json
+      if [ -d "$game/reports" ]; then git add -- "$game"/reports/*.json; fi
+      if [ -d "$game/evidence" ]; then git add -- "$game/evidence"; fi
+    done
     git -c user.name="github-actions[bot]" \
       -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
       commit --quiet --message "Monitoring pass, $(date -u +%FT%RZ)"

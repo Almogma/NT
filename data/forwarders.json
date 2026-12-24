@@ -593,7 +593,7 @@
         "checked_at": "2026-12-23T20:04:00Z",
         "kind": "retailer_page",
         "text": "Accepts sealed packs, boxes and cases.",
-        "text_he": "מקבלת חבילות, קופסאות וקרטונים אטומים.",
+        "text_he": "מקבלת חבילות, קופסאות וקייסים אטומים.",
         "quote": "sealed packs, boxes and cases"
       }
     ],
@@ -675,7 +675,7 @@
         "checked_at": "2026-12-24T06:42:00Z",
         "kind": "retailer_page",
         "text": "Arizona: $20 for a sealed case.",
-        "text_he": "אריזונה: ‏20 דולר לקרטון אטום.",
+        "text_he": "אריזונה: ‏20 דולר לקייס אטום.",
         "quote": null,
         "kind_of_fee": "incoming",
         "basis": "booster_case",
@@ -732,7 +732,7 @@
         "checked_at": "2026-12-24T06:42:00Z",
         "kind": "retailer_page",
         "text": "Oregon: $45 for a sealed case. It may vary with size and the cost of forwarding to Arizona.",
-        "text_he": "אורגון: ‏45 דולר לקרטון אטום. הסכום עשוי להשתנות לפי הגודל ועלות ההעברה לאריזונה.",
+        "text_he": "אורגון: ‏45 דולר לקייס אטום. הסכום עשוי להשתנות לפי הגודל ועלות ההעברה לאריזונה.",
         "quote": null,
         "kind_of_fee": "incoming",
         "basis": "booster_case",

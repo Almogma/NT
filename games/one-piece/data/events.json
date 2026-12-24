@@ -1,0 +1,242 @@
+[
+  {
+    "id": "release-eb-05-en",
+    "title": "EB-05 release, English",
+    "start": "2026-10-30",
+    "end": null,
+    "kind": "release",
+    "language": "en",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/eb05.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-eb-05-ja",
+    "title": "EB-05 release, Japanese",
+    "start": "2026-10-31",
+    "end": null,
+    "kind": "release",
+    "language": "ja",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-op-18-en",
+    "title": "OP-18 release, English",
+    "start": "2026-11-20",
+    "end": null,
+    "kind": "release",
+    "language": "en",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/op18.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-op-18-ja",
+    "title": "OP-18 release, Japanese",
+    "start": "2026-11-21",
+    "end": null,
+    "kind": "release",
+    "language": "ja",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/op18.html",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-st-37-en",
+    "title": "ST-37 release, English",
+    "start": "2026-12-18",
+    "end": null,
+    "kind": "release",
+    "language": "en",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/st37.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-st-38-en",
+    "title": "ST-38 release, English",
+    "start": "2026-12-18",
+    "end": null,
+    "kind": "release",
+    "language": "en",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/st38.html",
+      "checked_at": "2026-12-24T09:10:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-st-37-ja",
+    "title": "ST-37 release, Japanese",
+    "start": "2026-12-19",
+    "end": null,
+    "kind": "release",
+    "language": "ja",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/st37.html",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-st-38-ja",
+    "title": "ST-38 release, Japanese",
+    "start": "2026-12-19",
+    "end": null,
+    "kind": "release",
+    "language": "ja",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/st38.html",
+      "checked_at": "2026-12-23T12:15:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-eb-06-en",
+    "title": "EB-06 release, English",
+    "start": "2027-01-29",
+    "end": null,
+    "kind": "release",
+    "language": "en",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/eb06.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-eb-06-ja",
+    "title": "EB-06 release, Japanese",
+    "start": "2027-01-30",
+    "end": null,
+    "kind": "release",
+    "language": "ja",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "prerelease-op-19-en",
+    "title": "OP-19 pre-release events, English",
+    "start": "2027-02-26",
+    "end": null,
+    "kind": "event",
+    "language": "en",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/op19.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-op-19-ja",
+    "title": "OP-19 release, Japanese",
+    "start": "2027-02-27",
+    "end": null,
+    "kind": "release",
+    "language": "ja",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/op19.html",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-op-19-en",
+    "title": "OP-19 release, English",
+    "start": "2027-03-05",
+    "end": null,
+    "kind": "release",
+    "language": "en",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/op19.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-peb-01-en",
+    "title": "PEB-01 release, English",
+    "start": "2027-04-23",
+    "end": null,
+    "kind": "release",
+    "language": "en",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://en.onepiece-cardgame.com/products/peb01.html",
+      "checked_at": "2026-12-23T12:17:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-peb-01-ja",
+    "title": "PEB-01 release, Japanese",
+    "start": "2027-04-24",
+    "end": null,
+    "kind": "release",
+    "language": "ja",
+    "status": "verified",
+    "note": null,
+    "source": {
+      "url": "https://www.onepiece-cardgame.com/products/peb01.html",
+      "checked_at": "2026-12-23T22:49:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "release-eb-07-en",
+    "title": "EB-07 release, English",
+    "start": "2027-07-23",
+    "end": null,
+    "kind": "release",
+    "language": "en",
+    "status": "unverified",
+    "note": null,
+    "source": {
+      "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+      "checked_at": "2026-12-24T09:09:22Z",
+      "kind": "retailer_page"
+    }
+  }
+]

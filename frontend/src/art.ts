@@ -1,42 +1,20 @@
 import type { Product } from "./data";
+import { game, type Theme } from "./game";
 import { html, type Html } from "./html";
 
 /**
  * Original package illustrations. Bandai's artwork may not be reproduced without permission,
  * so each product gets a drawing built from its kind, code and element instead.
  */
-interface Theme {
-  kanji: string;
-  motif: "gust" | "bolt" | "dune" | "wave";
-  /** Deep ground, main colour, light colour. */
-  colours: [string, string, string];
-}
-
-const GUST: Theme = { kanji: "風", motif: "gust", colours: ["#5a1c06", "#f06a12", "#ffd08a"] };
-const BOLT: Theme = { kanji: "雷", motif: "bolt", colours: ["#101a3f", "#3e63c9", "#c9dcff"] };
-const DUNE: Theme = { kanji: "砂", motif: "dune", colours: ["#43280f", "#b9803a", "#f3dba6"] };
-const WAVE: Theme = { kanji: "気", motif: "wave", colours: ["#06302f", "#1f8f86", "#b8f0e2"] };
-
-const THEMES: Record<string, Theme> = {
-  "NT-01": { ...GUST, kanji: "参" },
-  "ST-01": GUST,
-  "ST-02": BOLT,
-  "ST-03": DUNE,
-  "DP-01": { ...GUST, kanji: "双", colours: ["#4d0f0c", "#cf3d26", "#ffc08f"] },
-};
-const BY_KIND: Record<string, Theme> = {
-  premium: WAVE,
-  accessory: { kanji: "決", motif: "bolt", colours: ["#3a0b0f", "#b3262b", "#ffb59a"] },
-  starter_set: { ...GUST, kanji: "忍" },
-};
-/** Sets that are not listed above still get a stable look of their own. */
-const NEXT: Theme[] = [WAVE, DUNE, BOLT, GUST].map((theme) => ({ ...theme, kanji: "忍" }));
+// Every game's themes are in games/games.json. A planned game has none and is never built.
+const look = game.look!;
 
 export function themeOf(product: Pick<Product, "code" | "kind">): Theme {
-  const known = (product.code && THEMES[product.code]) || BY_KIND[product.kind];
+  const known = (product.code && look.by_code[product.code]) || look.by_kind[product.kind];
   if (known) return known;
+  // Sets that are not listed still get a stable look of their own.
   const seed = [...(product.code ?? product.kind)].reduce((sum, c) => sum + c.charCodeAt(0), 0);
-  return NEXT[seed % NEXT.length]!;
+  return look.themes[seed % look.themes.length]!;
 }
 
 const MOTIFS: Record<Theme["motif"], string> = {
@@ -62,7 +40,7 @@ function face(theme: Theme, code: string, lang: string): Html {
       <path d="${MOTIFS[theme.motif]}" fill="none" stroke="${light}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".45" />
       <text x="50" y="93" text-anchor="middle" font-size="58" fill="${deep}" class="art-kanji">${theme.kanji}</text>
       <path d="M0 132 100 118V176H0Z" fill="${deep}" opacity=".88" />
-      <text x="9" y="${code ? 156 : 158}" font-size="${code ? 21 : 13}" fill="#fff" class="art-code">${code || "NARUTO"}</text>
+      <text x="9" y="${code ? 156 : 158}" font-size="${code ? 21 : 13}" fill="#fff" class="art-code">${code || game.name.en.toUpperCase()}</text>
       <text x="9" y="169" font-size="8" fill="${light}" class="art-small">${lang === "ja" ? "日本語版" : "ENGLISH"}</text>
     </g>`;
 }
@@ -113,15 +91,17 @@ function cartonShape(theme: Theme, code: string): Html {
     <path d="M14 134h64M14 142h44" stroke="#3c2811" stroke-width="3" opacity=".5" />`;
 }
 
+/** Two sides that meet: the first two decks, or the first two themes. */
 function matShape(theme: Theme): Html {
   const id = `m${++serial}`;
-  const other = BOLT.colours;
+  const decks = (look.inside.starter_set ?? []).map((code) => look.by_code[code]!);
+  const [one, two] = decks.length > 1 ? decks : look.themes;
   return html`<clipPath id="${id}"><path d="M14 34H222L240 150H0Z" /></clipPath>
     <g clip-path="url(#${id})">
-      <rect width="240" height="160" fill="${GUST.colours[1]}" /><path d="M132 20 104 160H240V20Z" fill="${other[1]}" />
-      <circle cx="58" cy="92" r="36" fill="${GUST.colours[2]}" /><circle cx="184" cy="92" r="36" fill="${other[2]}" />
-      <text x="58" y="112" text-anchor="middle" font-size="52" fill="${GUST.colours[0]}" class="art-kanji">風</text>
-      <text x="184" y="112" text-anchor="middle" font-size="52" fill="${other[0]}" class="art-kanji">雷</text>
+      <rect width="240" height="160" fill="${one!.colours[1]}" /><path d="M132 20 104 160H240V20Z" fill="${two!.colours[1]}" />
+      <circle cx="58" cy="92" r="36" fill="${one!.colours[2]}" /><circle cx="184" cy="92" r="36" fill="${two!.colours[2]}" />
+      <text x="58" y="112" text-anchor="middle" font-size="52" fill="${one!.colours[0]}" class="art-kanji">${one!.kanji}</text>
+      <text x="184" y="112" text-anchor="middle" font-size="52" fill="${two!.colours[0]}" class="art-kanji">${two!.kanji}</text>
       <path d="M140 20 112 92h20l-18 68" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" />
     </g>
     <path d="M14 34H222" stroke="${theme.colours[0]}" stroke-width="9" stroke-linecap="round" />`;
@@ -131,6 +111,8 @@ function shape(product: Product, unit: string): Html {
   const theme = themeOf(product);
   const code = product.code ?? "";
   const lang = product.language;
+  /** The codes of what is packed together, where the game has it only once. */
+  const inside = look.inside[unit] ?? [];
   switch (unit) {
     case "booster_case":
     case "starter_case":
@@ -143,9 +125,10 @@ function shape(product: Product, unit: string): Html {
     case "booster_pack":
       return html`${at("translate(88 44) rotate(-9 50 88) scale(.94)", packShape(theme, code, lang))}${at("translate(136 30) rotate(5 50 88)", packShape(theme, code, lang))}`;
     case "double_pack":
-      return html`${at("translate(74 40) rotate(-8 50 88) scale(.95)", packShape(GUST, "NT-01", lang))}${at("translate(148 36) rotate(8 50 88) scale(.95)", packShape(theme, code, lang))}`;
+      return html`${at("translate(74 40) rotate(-8 50 88) scale(.95)", packShape(look.by_code[inside[0]!] ?? theme, inside[0] ?? code, lang))}${at("translate(148 36) rotate(8 50 88) scale(.95)", packShape(theme, code, lang))}`;
     case "starter_set":
-      return html`${at("translate(50 38) scale(.98)", boxShape(GUST, "ST-01", lang, 22))}${at("translate(164 38) scale(.98)", boxShape(BOLT, "ST-02", lang, 22))}`;
+      if (inside.length < 2) return at("translate(98 32)", boxShape(theme, code, lang, 26));
+      return html`${inside.slice(0, 2).map((deck, i) => at(`translate(${50 + i * 114} 38) scale(.98)`, boxShape(look.by_code[deck] ?? theme, deck, lang, 22)))}`;
     case "premium":
       return html`${[-16, 0, 16].map((angle, i) => at(`translate(${74 + i * 36} ${38 + Math.abs(i - 1) * 10}) rotate(${angle} 50 170) scale(.92)`, html`<rect x="-4" y="-4" width="108" height="184" rx="8" fill="#f4eee6" />`, face({ ...theme, kanji: ["火", "気", "水"][i]! }, "", lang)))}`;
     case "single":
@@ -167,8 +150,28 @@ export function productArt(product: Product, unit: string = product.kind): Html 
   </svg>`;
 }
 
+/** A ship on the open sea, in the colours of the same scene. */
+function seaScene(): Html {
+  const swell = (y: number, step: number, rise: number) => `M-${step} ${y}${Array.from({ length: Math.ceil(1200 / step) + 2 }, () => `q${step / 4}-${rise} ${step / 2} 0t${step / 2} 0`).join("")}V420H-${step}Z`;
+  return html`<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="sky-a" /><stop class="sky-b" offset="1" /></linearGradient>
+      <radialGradient id="sun"><stop class="sun-a" /><stop class="sun-b" offset="1" /></radialGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)" />
+    <circle cx="880" cy="190" r="130" fill="url(#sun)" />
+    <g class="clouds">${[[150, 90, 1], [470, 60, 0.7], [1060, 100, 0.9]].map(([x, y, s]) => html`<path transform="translate(${x!} ${y!}) scale(${s!})" d="M-70 20a22 22 0 0 1 10-42 34 34 0 0 1 62-8 26 26 0 0 1 44 18 17 17 0 0 1 4 32Z" />`)}</g>
+    <path class="ridge ridge-1" d="M560 312 600 262 634 276 668 226 706 268 742 252 790 312Z" />
+    <path class="ridge ridge-1" d="${swell(306, 150, 9)}" />
+    <g class="ship" transform="translate(600 322) scale(.74)"><path class="ridge ridge-3" d="M-92-22H96L70 26H-62ZM-4-22V-168H4V-22ZM-58-22V-112H-52V-22Z" /><path class="sail" d="M-46-150H48C62-118 62-86 48-54H-46C-34-86-34-118-46-150ZM-84-100H-32C-24-82-24-60-32-42H-84C-78-60-78-82-84-100Z" /><path class="flag" d="M4-190H44L34-179 44-168H4Z" /></g>
+    <path class="ridge ridge-2" d="${swell(340, 200, 16)}" />
+    <path class="ridge ridge-3" d="${swell(382, 260, 16)}" />
+  </svg>`;
+}
+
 /** The village at sunrise behind the countdown. Drawn for this site. */
 export function heroScene(): Html {
+  if (look.scene === "sea") return seaScene();
   const roof = (x: number, y: number, s: number) =>
     html`<path transform="translate(${x} ${y}) scale(${s})" d="M-46 0C-30-4-20-14-14-26H14C20-14 30-4 46 0L40 6H-40ZM-30 6H30V34H-30ZM-36 34C-24 32-16 26-12 20H12C16 26 24 32 36 34L62 42H-62ZM-44 42H44V90H-44Z" />`;
   return html`<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">

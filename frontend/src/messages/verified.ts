@@ -10,7 +10,7 @@ export const verified = {
   "ver.old": ["The last check is more than three days old, so no store is shown as verified until the next one.", "הבדיקה האחרונה בת יותר משלושה ימים, ולכן אף חנות לא מוצגת כמאומתת עד הבדיקה הבאה."],
   "ver.none.filter": ["No verified store fits these filters.", "אין חנות מאומתת שמתאימה לסינון הזה."],
   "ver.clear": ["Clear the filters", "ניקוי הסינון"],
-  "ver.naruto": ["Lists Naruto", "מוכרת נארוטו"],
+  "ver.naruto": ["Lists {game}", "מוכרת {game}"],
   "ver.near": ["Close, and not verified", "קרובות, ועוד לא מאומתות"],
   "ver.near.lead": ["What each of them still needs. \"Not checked\" is not a bad sign, and a check that did not pass is a suspicion to look into, not a verdict.", "מה עוד חסר לכל אחת. \"לא נבדק\" הוא לא סימן רע, ובדיקה שלא עברה היא חשד שכדאי לברר ולא קביעה."],
   "ver.suspicion": ["Something on the site looks suspicious", "משהו באתר נראה חשוד"],

@@ -16,14 +16,18 @@ import { historyOf } from "./history";
 const isBoxed = (unit: string): boolean => unit === "booster_box" || unit === "booster_case";
 const packs = (l: Lead): number | null => l.product.units.find((u) => u.kind === "booster_box" && u.contains === "booster_pack")?.quantity ?? null;
 
+/** Boxes of different sets are different goods: each one is named, and no "cheapest" is drawn from them. */
+const severalSets = (leads: Lead[]): boolean => new Set(leads.filter((l) => l.perBox !== null).map((l) => l.product.code)).size > 1;
+
 function chart(leads: Lead[], label: string): Html {
   const currency = displayCurrency();
   const boxed = leads.filter((l) => l.perBox !== null);
   if (!boxed.length) return html`<p class="quiet">${t("price.none")}</p>`;
+  const several = severalSets(boxed);
   const mixed = boxed.some((l) => isOpen(l.offer)) && boxed.some((l) => !isOpen(l.offer));
   return html`${mixed && html`<p class="legend"><span class="swatch">${t("prices.chart.open")}</span><span class="swatch quiet-swatch">${t("prices.chart.closed")}</span></p>`}
     ${bars(boxed.map((l) => ({
-      label: html`${flag(l.supplier.country)} <a href="#/suppliers?id=${l.supplier.id}">${l.supplier.name}</a>${l.offer.unit === "booster_case" && html` <small>${t("kind.booster_case")}</small>`}`,
+      label: html`${flag(l.supplier.country)} <a href="#/suppliers?id=${l.supplier.id}">${l.supplier.name}</a>${l.offer.unit === "booster_case" && html` <small>${t("kind.booster_case")}</small>`}${several && html`<small class="block">${l.product.code}, ${languageName(l.product.language)}</small>`}`,
       value: l.perBox!,
       text: formatAbout(l.perBox!, currency),
       quiet: !isOpen(l.offer),
@@ -111,7 +115,7 @@ export const pricesView: View = {
               })}</div>`
             : !rows.length
               ? empty(t("hunter.none"), { text: t("do.clear.filters"), hash: "#/prices" })
-              : html`${low !== undefined && html`<div class="stats">${figure(t("prices.low"), low, rows[0]!.supplier.name)}${figure(t("prices.middle"), middle!, above(middle!))}${figure(t("prices.high"), high!, above(high!))}</div>
+              : html`${low !== undefined && html`${!severalSets(rows) && html`<div class="stats">${figure(t("prices.low"), low, rows[0]!.supplier.name)}${figure(t("prices.middle"), middle!, above(middle!))}${figure(t("prices.high"), high!, above(high!))}</div>`}
                   ${section(t("prices.chart", { currency }), chart(rows, t("prices.chart", { currency })))}`}
                 ${table(rows)}
                 <p class="fine">${missing.length ? t("prices.landed.help", { missing: list(missing.map((m) => t(`cost.${m}`))) }) : t("prices.landed.full")}</p>`}

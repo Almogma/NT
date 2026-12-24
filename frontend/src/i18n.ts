@@ -1,4 +1,6 @@
 import translations from "../../data/he.json";
+import { game } from "./game";
+import { mainProduct, productById } from "./data";
 import { messages, type Key } from "./messages";
 import { load, save } from "./store";
 
@@ -28,7 +30,10 @@ export function setLang(next: Lang): boolean {
 }
 
 const find = (key: string): string | undefined => table[key]?.[current === "he" ? 1 : 0];
-const fill = (text: string, vars: Vars): string => text.replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? ""));
+/** Texts may name the game and the set to look for first, so one text serves every game. */
+const ofGame = (name: string): string | undefined =>
+  name === "game" ? pick(game.name) : name === "official" ? game.official_name : name === "code" ? (productById.get(mainProduct)?.code ?? pick(game.name)) : undefined;
+const fill = (text: string, vars: Vars): string => text.replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? ofGame(name) ?? ""));
 
 export const t = (key: Key, vars: Vars = {}): string => fill(find(key)!, vars);
 

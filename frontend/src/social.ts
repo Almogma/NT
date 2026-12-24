@@ -33,7 +33,8 @@ export interface Channel {
   languages: string[];
   owner: "official" | "distributor" | "retailer" | "community" | "creator" | "marketplace";
   supplier: string | null;
-  topics: ("naruto" | "one_piece" | "bandai_tcg" | "tcg")[];
+  /** "bandai_tcg", "tcg", or the topic of a game in games/games.json. */
+  topics: string[];
   uses: ("announcements" | "preorders" | "restocks" | "buy_sell" | "wholesale" | "discussion")[];
   /** What the platform permits, not what is running. */
   monitoring: "automatic" | "authorization" | "manual";

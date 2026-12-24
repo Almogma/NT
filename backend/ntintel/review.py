@@ -10,6 +10,7 @@ from ntintel.agent import ZONE, AgentSettings
 from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, Pass, Told, _hebrew
 from ntintel.connectors import OPEN
 from ntintel.dataset import Dataset, Watch
+from ntintel.games import GAME
 from ntintel.hot import Reviews, premium_of, read_reviews
 from ntintel.items import Text, listing_title, money
 from ntintel.msrp import merge_readings
@@ -30,7 +31,7 @@ WHY = {
     "near_estimate": T(en="{n}% above our estimated price", he="{n}% מעל המחיר המשוער"),
     "price_drop": T(en="the price fell by {n}%", he="המחיר ירד ב-{n}%"),
     "good_reviews": T(en="rated {n} of 5 by buyers", he="דירוג {n} מתוך 5 אצל קונים"),
-    "sealed_case": T(en="sealed case", he="קרטון סגור"),
+    "sealed_case": T(en="sealed case", he="קייס סגור"),
     "allocation_confirmed": T(en="allocation confirmed", he="ההקצאה מאושרת"),
     "in_stock": T(en="in stock", he="במלאי"),
     "shipping_verified": T(en="tried up to the shipping step", he="נבדקה עד לשלב המשלוח"),
@@ -785,8 +786,8 @@ def _about_shop(score: int | None, seen: Reviews | None, offers: int) -> Text | 
         en.append(f"Buyers' rating: {seen.rating:g} of 5, {seen.count:,} reviews")
         he.append(f"דירוג הקונים: {seen.rating:g} מתוך 5, {seen.count:,} ביקורות")
     if offers:
-        en.append(f"Open Naruto offers: {offers}")
-        he.append(f"הצעות פתוחות לנארוטו: {offers}")
+        en.append(f"Open {GAME.name_en} offers: {offers}")
+        he.append(f"הצעות פתוחות ל{GAME.name_he}: {offers}")
     return Text(en="\n".join(en), he="\n".join(he)) if en else None
 
 

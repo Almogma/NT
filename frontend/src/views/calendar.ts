@@ -54,7 +54,7 @@ function toIcs(list: Dated[]): string {
   const text = (s: string) => s.replace(/[\\;,]/g, "\\$&").replaceAll("\n", "\\n");
   const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
   return [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NT Command Center//EN",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TCG MA//EN",
     ...list.flatMap((e) => [
       "BEGIN:VEVENT", `UID:${e.id}@nt-command-center`, `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${icsDate(e.start)}`, `DTEND;VALUE=DATE:${icsDate(addDays(e.end ?? e.start, 1))}`,

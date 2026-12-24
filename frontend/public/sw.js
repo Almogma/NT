@@ -3,17 +3,21 @@
 importScripts("./push.js");
 
 // The build fills these in. See vite.config.ts.
-const CACHE = "nt-__BUILD__";
+const GAME = "nt-__GAME__-";
+const CACHE = `${GAME}__BUILD__`;
 const FILES = ["__FILES__"].flat();
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./theme.js", "./icon.svg", "./logo.png", ...FILES])));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./theme.js", "./icon.svg", ...FILES])));
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
-      for (const key of await caches.keys()) if (key !== CACHE) await caches.delete(key);
+      // Each game has a service worker of its own on this address, and leaves the others' caches alone.
+      // A name without a game is from before there was more than one.
+      const mine = (key) => key.startsWith(GAME) || /^nt-[0-9a-f]{12}$/.test(key);
+      for (const key of await caches.keys()) if (mine(key) && key !== CACHE) await caches.delete(key);
       await self.clients.claim();
     })(),
   );

@@ -265,16 +265,16 @@ await sound();
 await go("data");
 await page.locator("#k-lock").fill("a password");
 await act("json");
-await page.waitForFunction(() => window.files?.["nt-private.json"]);
+await page.waitForFunction(() => window.files?.["tcg-ma-private.json"]);
 await act("excel");
 await act("csv");
 await act("sitefile");
 await page.waitForFunction(() => Object.keys(window.files).length === 4);
 const files = await page.evaluate(() => window.files);
-assert.doesNotMatch(files["nt-private.json"], /Sample Cards/);
-assert.deepEqual(files["nt-private.xlsx"].slice(0, 2), [80, 75]);
-assert.match(files["nt-orders.csv"], /Sample Cards/);
-const sent = JSON.parse(files["nt-backup.json"]);
+assert.doesNotMatch(files["tcg-ma-private.json"], /Sample Cards/);
+assert.deepEqual(files["tcg-ma-private.xlsx"].slice(0, 2), [80, 75]);
+assert.match(files["tcg-ma-orders.csv"], /Sample Cards/);
+const sent = JSON.parse(files["tcg-ma-backup.json"]);
 assert.equal(sent.app, "nt-command-center");
 assert.equal(sent.data.notes.gameology, "Kind <b>people</b>");
 assert.deepEqual(sent.data.collections.map((c) => [c.name, c.stores.length, c.deleted ?? false]).sort(), [["", 0, true], ["Mine", 2, false]]);
@@ -284,10 +284,10 @@ await page.locator('#k-form [data-do="remove"]').click();
 await page.locator('#k-form [data-do="remove"]').click();
 await page.waitForFunction((k) => !(k in JSON.parse(localStorage.db)), `orders/${id}`);
 await go("data");
-await page.locator("#k-restore").setInputFiles({ name: "b.json", mimeType: "application/json", buffer: Buffer.from(files["nt-private.json"]) });
+await page.locator("#k-restore").setInputFiles({ name: "b.json", mimeType: "application/json", buffer: Buffer.from(files["tcg-ma-private.json"]) });
 await page.waitForFunction(() => /סיסמה שגויה/.test(document.querySelector("#k-say").textContent), null, { timeout: 5000 }).catch(() => undefined);
 await page.locator("#k-lock").fill("a password");
-await page.locator("#k-restore").setInputFiles({ name: "b.json", mimeType: "application/json", buffer: Buffer.from(files["nt-private.json"]) });
+await page.locator("#k-restore").setInputFiles({ name: "b.json", mimeType: "application/json", buffer: Buffer.from(files["tcg-ma-private.json"]) });
 await page.waitForFunction((k) => k in JSON.parse(localStorage.db), `orders/${id}`);
 // A redraw while the file window is open must not lose the choice.
 const chooser = page.waitForEvent("filechooser");
@@ -333,6 +333,13 @@ for (const [name, width] of [["desktop", 1200], ["pane", 720], ["phone", 360]]) 
   await act("order", undefined).catch(() => undefined);
 }
 assert.deepEqual((await text()).split("\n").filter((l) => /[\u0590-\u05ff]/.test(l) && !/Scenario/.test(l)), [], "Hebrew left in the English page"); // a scenario keeps the name it was given
+
+// Every game is on one page: a quote for another game is read by that game's rules, and finds its product.
+await go("quotes");
+await page.locator("#k-text").fill("One Piece OP-19 English\n€130 per box, €1,500 per case");
+await act("read", "rules");
+await page.waitForFunction(() => Object.values(JSON.parse(localStorage.db)).some((q) => q.lines?.[0]?.code?.value === "OP-19"));
+assert.match(await page.locator("#desk .k-quote", { hasText: "OP-19" }).first().innerText(), /OP-19 English\n.*over the official price/);
 
 // Delete everything: the store accounts stay.
 await page.evaluate(() => { const all = JSON.parse(localStorage.db); for (const k of ["accounts/gameology", "replies/gameology"]) delete all[k]; all["accounts/shop"] = { status: "active" }; localStorage.db = JSON.stringify(all); });

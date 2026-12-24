@@ -1,3 +1,4 @@
+import { game } from "./game";
 import type { OfficialReading } from "./msrp";
 import type { Claim, Language, OfferState, Shipping, ShippingStatus, Verification } from "./data";
 
@@ -141,7 +142,8 @@ export interface CloudProblem {
 }
 
 const REPOSITORY = "Almogma/NT";
-export const LIVE_URL = `https://raw.githubusercontent.com/${REPOSITORY}/live-data/live.json`;
+/** Null while nobody monitors this game. */
+export const LIVE_URL = game.live === null ? null : `https://raw.githubusercontent.com/${REPOSITORY}/live-data/${game.live}live.json`;
 /** Where the owner adds the secrets each channel needs. */
 export const SECRETS_URL = `https://github.com/${REPOSITORY}/settings/secrets/actions`;
 /** Where the owner runs a check now, or sends a test to every channel. */
@@ -149,6 +151,7 @@ export const WORKFLOW_URL = `https://github.com/${REPOSITORY}/actions/workflows/
 
 /** The latest published pass, or null when there is none yet. Throws when it cannot be read. */
 export async function fetchLive(url = LIVE_URL): Promise<Live | null> {
+  if (url === null) return null;
   const response = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(10_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Live data answered ${response.status}`);

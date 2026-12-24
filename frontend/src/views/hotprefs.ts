@@ -1,5 +1,5 @@
 /** What you ask of a hot opportunity, and the prices you are waiting for. */
-import { productById, products, suppliers, unitsOf, type Language } from "../data";
+import { mainProduct, productById, products, suppliers, unitsOf, type Language } from "../data";
 import { html, type Html } from "../html";
 import { formatNumber, t, tn } from "../i18n";
 import { icon } from "../icons";
@@ -61,7 +61,7 @@ const named = (id: string): string => {
 };
 
 function targetList(): Html {
-  const product = current().get("for") || "nt-01-en";
+  const product = current().get("for") || mainProduct;
   const all = targets().filter((x) => productById.has(x.product));
   return section(t("hot.targets"), html`<p class="muted">${t("hot.targets.lead")}</p>
     ${all.length

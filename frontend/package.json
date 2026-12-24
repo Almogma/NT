@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node build-games.mjs",
     "build:desk": "vite build --config desk/vite.config.ts",
     "preview": "vite preview",
-    "test": "vitest run src desk",
+    "test": "vitest run src desk && VITE_GAME=one-piece vitest run src/data.he.test.ts src/games.test.ts",
     "e2e": "playwright test"
   },
   "devDependencies": {

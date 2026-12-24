@@ -1,6 +1,6 @@
 import { blank, draft, setDraft, type Draft } from "../assumptions";
 import { offerTitle } from "../cards";
-import { offers, productById, supplierById, type Money, type Offer } from "../data";
+import { mainProduct, offers, productById, supplierById, type Money, type Offer } from "../data";
 import { formatDate } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, list, locale, t, tn, type Key } from "../i18n";
@@ -326,7 +326,7 @@ export const calculatorView: View = {
         draft.shippingOptions.push({ name: t("calc.options.new", { n: formatNumber(draft.shippingOptions.length + 1) }), price: { amount: 0, currency: draft.shipping?.currency ?? "USD" } });
         update(true);
       } else if ("addBlank" in data) {
-        addLine({ label: "NT-01", quantity: 1, price: { amount: 0, currency: "USD" } });
+        addLine({ label: productById.get(mainProduct)!.code ?? "", quantity: 1, price: { amount: 0, currency: "USD" } });
       } else if ("clear" in data) {
         const before = draft;
         setDraft(blank());

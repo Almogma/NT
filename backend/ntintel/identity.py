@@ -18,7 +18,6 @@ from typing import Literal
 from urllib.parse import unquote, urlsplit
 
 from ntintel.dataset import (
-    DATA_DIR,
     Dataset,
     Language,
     Offer,
@@ -26,6 +25,7 @@ from ntintel.dataset import (
     read_dataset,
     valid_barcode,
 )
+from ntintel.games import data_file
 
 PriceKind = Literal["full", "deposit", "interest", "unknown"]
 Confidence = Literal["certain", "likely", "possible", "none"]
@@ -76,7 +76,7 @@ class Identity:
 
 @cache
 def _rules() -> dict:
-    return json.loads((DATA_DIR / "recognition.json").read_text("utf-8"))
+    return json.loads(data_file("recognition").read_text("utf-8"))
 
 
 @cache
@@ -252,7 +252,7 @@ def _by_name(data: Dataset, rules: dict, text: _Text, code: str | None, held, re
         None,
     )
 
-    if not named and not held and not any(c.startswith("NT") for c in codes):
+    if not named and not held and not any(c.startswith(f"{rules['own_code']}-") for c in codes):
         warnings.append(Finding("not_this_game"))
         return None
     for unknown in (c for c in codes if c not in catalogue):
@@ -292,7 +292,7 @@ def _by_name(data: Dataset, rules: dict, text: _Text, code: str | None, held, re
     bases = [*dict.fromkeys(_base(p) for p in data.products if p.kind == kind)]
     match = [b for b, source in rules["names"] if b in bases and text.find(source)]
     if len(match) > 1:  # the hero's name is also the name of the game
-        match = [b for b in match if b != "st-01"]
+        match = [b for b in match if b != rules["game_name"]]
     if len(match) > 1:
         warnings.append(Finding("several_products", ", ".join(m.upper() for m in match)))
         return None

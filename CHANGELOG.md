@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The site can hold more than one card game, with a button in the top bar that switches between them. One Piece is the second: its sets and official prices, pre-orders, release dates and news, each with its source. Naruto's addresses, stored data and backups stay as they were ([how](GAMES.md))
+- The platform is called TCG MA. In Hebrew a case is "קייס"
 - Every store card and store page says before any price whether the set can be ordered: open now, was open and has to be checked again, not open yet, sold out or not known, with the time each listing was read. A set can be chosen, stores stand in groups by their stock, and one press keeps only the credible ones. A sold out price is no longer compared or shown as a price to pay
 - Stock is read automatically on 42 product pages of 23 stores, about every hour and a half, instead of 5 pages every 3 hours. Stores whose terms bar this keep the date of their last reading. When a page's data says "in stock" but whoever read the page saw it closed, the first automatic reading is not believed
 - Shipping is checked again every day at 21 stores whose terms allow it: whether the checkout accepts Israel and the USA, and whether the shipping rules changed. A new answer counts after two readings. A look that fails changes nothing and asks for another. Messages of their own for new, cheaper, moved and lost shipping, also shown on the store's offers

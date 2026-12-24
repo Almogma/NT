@@ -1,0 +1,103 @@
+[
+  {
+    "id": "naruto",
+    "status": "ready",
+    "name": {"en": "Naruto", "he": "נארוטו"},
+    "official_name": "Naruto Card Game",
+    "data": "data",
+    "path": "",
+    "live": "",
+    "topic": "naruto",
+    "bandai_game": null,
+    "main_product": "nt-01-en",
+    "launch": {"en": "launch-en", "ja": "launch-ja"},
+    "milestone": "limited-en",
+    "official_sites": ["www.naruto-cardgame.com"],
+    "codes": ["NT", "ST", "DP", "EB", "PB", "PRB"],
+    "shop_word": "naruto",
+    "look": {
+      "scene": "village",
+      "themes": [
+        {"kanji": "忍", "motif": "wave", "colours": ["#06302f", "#1f8f86", "#b8f0e2"]},
+        {"kanji": "忍", "motif": "dune", "colours": ["#43280f", "#b9803a", "#f3dba6"]},
+        {"kanji": "忍", "motif": "bolt", "colours": ["#101a3f", "#3e63c9", "#c9dcff"]},
+        {"kanji": "忍", "motif": "gust", "colours": ["#5a1c06", "#f06a12", "#ffd08a"]}
+      ],
+      "by_code": {
+        "NT-01": {"kanji": "参", "motif": "gust", "colours": ["#5a1c06", "#f06a12", "#ffd08a"]},
+        "ST-01": {"kanji": "風", "motif": "gust", "colours": ["#5a1c06", "#f06a12", "#ffd08a"]},
+        "ST-02": {"kanji": "雷", "motif": "bolt", "colours": ["#101a3f", "#3e63c9", "#c9dcff"]},
+        "ST-03": {"kanji": "砂", "motif": "dune", "colours": ["#43280f", "#b9803a", "#f3dba6"]},
+        "DP-01": {"kanji": "双", "motif": "gust", "colours": ["#4d0f0c", "#cf3d26", "#ffc08f"]}
+      },
+      "by_kind": {
+        "premium": {"kanji": "気", "motif": "wave", "colours": ["#06302f", "#1f8f86", "#b8f0e2"]},
+        "accessory": {"kanji": "決", "motif": "bolt", "colours": ["#3a0b0f", "#b3262b", "#ffb59a"]},
+        "starter_set": {"kanji": "忍", "motif": "gust", "colours": ["#5a1c06", "#f06a12", "#ffd08a"]}
+      },
+      "inside": {"double_pack": ["NT-01"], "starter_set": ["ST-01", "ST-02"]}
+    },
+    "logo": {"src": "./logo.png", "width": 480, "height": 177},
+    "cover": {
+      "src": "./cover.jpg",
+      "width": 480,
+      "height": 640,
+      "credit": "©岸本斉史 スコット／集英社・テレビ東京・ぴえろ ©2002 MASASHI KISHIMOTO ©2002 MASASHI KISHIMOTO / 2007 SHIPPUDEN All Rights Reserved."
+    },
+    "ebay_queries": ["naruto card game NT-01", "naruto card game ST-01", "naruto bandai booster"]
+  },
+  {
+    "id": "one-piece",
+    "status": "ready",
+    "name": {"en": "One Piece", "he": "וואן פיס"},
+    "official_name": "One Piece Card Game",
+    "data": "games/one-piece/data",
+    "path": "one-piece/",
+    "live": "one-piece/",
+    "topic": "one_piece",
+    "bandai_game": "one_piece",
+    "main_product": null,
+    "launch": null,
+    "milestone": null,
+    "official_sites": ["en.onepiece-cardgame.com", "www.onepiece-cardgame.com", "asia-en.onepiece-cardgame.com"],
+    "codes": ["OP", "ST", "SD", "DP", "EB", "PEB", "PRB"],
+    "shop_word": "one-piece",
+    "look": {
+      "scene": "sea",
+      "themes": [
+        {"kanji": "海", "motif": "wave", "colours": ["#06263f", "#1f78b4", "#bfe4ff"]},
+        {"kanji": "航", "motif": "gust", "colours": ["#4a0d10", "#c8372f", "#ffd2b0"]},
+        {"kanji": "宝", "motif": "dune", "colours": ["#46300a", "#c08a1e", "#ffe7a6"]},
+        {"kanji": "旗", "motif": "bolt", "colours": ["#241440", "#7549b8", "#e2d1ff"]},
+        {"kanji": "嵐", "motif": "gust", "colours": ["#06302f", "#1f8f86", "#b8f0e2"]}
+      ],
+      "by_code": {},
+      "by_kind": {},
+      "inside": {}
+    },
+    "logo": null,
+    "cover": null,
+    "ebay_queries": ["one piece card game booster box", "one piece card game OP-19", "one piece card game case sealed"]
+  },
+  {
+    "id": "pokemon",
+    "status": "planned",
+    "name": {"en": "Pokémon", "he": "פוקימון"},
+    "official_name": "Pokémon Trading Card Game",
+    "data": "games/pokemon/data",
+    "path": "pokemon/",
+    "live": null,
+    "topic": "pokemon",
+    "bandai_game": null,
+    "main_product": null,
+    "launch": null,
+    "milestone": null,
+    "official_sites": ["www.pokemon.com", "www.pokemon-card.com"],
+    "codes": [],
+    "shop_word": "pokemon",
+    "look": null,
+    "logo": null,
+    "cover": null,
+    "ebay_queries": []
+  }
+]

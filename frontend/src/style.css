@@ -40,6 +40,25 @@
   font: 400 16px/1.55 var(--text);
   scrollbar-color: var(--line) transparent;
 }
+/* One Piece: the sea in place of the fire. The rest of the palette is the same in every game. */
+:root[data-game="one-piece"], [data-game="one-piece"] .hot-zone {
+  --accent: light-dark(#14609f, #5cb3ff);
+  --accent-ink: light-dark(#fff, #041522);
+  --accent-text: light-dark(#0f568f, #7cc1ff);
+  --accent-soft: light-dark(#deedf9, #11293d);
+  --bar: light-dark(#1b74bd, #2e86cf);
+  --lift: inset 0 1px 0 light-dark(#fff, #ffffff12), 0 2px 4px light-dark(#0f1c2a14, #0008), 0 28px 56px -26px light-dark(#1a4a8a70, #5cb3ff38);
+}
+:root[data-game="one-piece"] { background: radial-gradient(1100px 520px at 72% -220px, light-dark(#b9dcff4d, #5cb3ff1f), transparent) no-repeat var(--ground); }
+[data-game="one-piece"] {
+  .sky-a { stop-color: light-dark(#d9efff, #081524); } .sky-b { stop-color: light-dark(#8cc8f0, #12395a); }
+  .sun-a { stop-color: light-dark(#fffbe8, #fff0c2); } .sun-b { stop-color: light-dark(#ffe6a0, #d9a23c); }
+  .ridge-1 { fill: light-dark(#5fa9d8, #1b4e75); } .ridge-2 { fill: light-dark(#2f7fb8, #123a5a); } .ridge-3 { fill: light-dark(#14507f, #0a2338); }
+  .clouds, .sail { fill: light-dark(#fff, #b9d3e6); opacity: 0.9; } .flag { fill: light-dark(#c8372f, #e2584f); }
+  /* On a phone the words stand where the ship would be. */
+  @media (max-width: 760px) { .ship { display: none; } }
+  .launch-hero:not(.launch-ja) { background: radial-gradient(circle at 50% 45%, light-dark(#c3e2fa, #17466d), light-dark(#f0f7fc, #0e151b) 70%); }
+}
 :root[data-theme="dark"] { color-scheme: dark; }
 :root[data-theme="light"] { color-scheme: light; }
 :root:lang(he) { --display: "Rubik Variable", "Instrument Sans Variable", sans-serif; --text: "Assistant Variable", "Instrument Sans Variable", system-ui, sans-serif; font-size: 17px; }
@@ -161,6 +180,15 @@ textarea:placeholder-shown { direction: inherit; unicode-bidi: normal; }
 }
 .page { display: flex; flex-direction: column; min-width: 0; }
 .topbar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 12px clamp(16px, 3vw, 40px); background: color-mix(in oklab, var(--ground) 88%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.games { position: relative; flex: none; }
+.games summary { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); font-weight: 680; white-space: nowrap; cursor: pointer; list-style: none; }
+.games summary::-webkit-details-marker { display: none; }
+.games summary .icon { width: 18px; height: 18px; }
+.games ul { position: absolute; z-index: 7; inset-block-start: calc(100% + 6px); inset-inline-start: 0; min-width: 210px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.games li > * { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; padding: 0 12px; border-radius: 9px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.games a:hover { background: var(--raised); }
+.games [aria-current] { color: var(--accent-text); }
+.games .game-later { color: var(--ink-3); font-weight: 500; }
 .search-open { flex: 1; max-width: 520px; justify-content: flex-start; color: var(--ink-3); font-weight: 500; margin-inline-end: auto; }
 .search-open kbd { margin-inline-start: auto; }
 .currency select { width: auto; margin: 0; }
@@ -608,7 +636,8 @@ summary { cursor: pointer; font-weight: 600; color: var(--ink-2); padding: 4px 0
 .date-when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--ink-2); font-weight: 600; }
 .date-when .countdown { background: var(--raised); }
 .date-card .countdown .icon { width: 15px; height: 15px; }
-.past { opacity: 0.62; }
+.past { background: var(--raised); box-shadow: none; }
+.past svg { opacity: 0.55; }
 .found { background: var(--accent-soft); border-color: var(--accent); }
 .lanes { display: grid; }
 .lanes > li { display: grid; grid-template-columns: 130px repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
@@ -862,9 +891,13 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 @media (max-width: 860px) { .hot-none, .opp-page { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 680px) {
   .wide-table { min-width: 0; }
-  .topbar { padding: 10px 12px; gap: 6px; }
-  .search-open { padding: 0; width: 42px; flex: none; justify-content: center; margin-inline-start: auto; margin-inline-end: 0; }
-  .search-open span, .topbar .currency { display: none; }
+  /* The name and the game stand in a row of their own, which scrolls away. The search row stays. */
+  .topbar { flex-wrap: wrap; top: -52px; padding: 10px 12px; gap: 8px 6px; }
+  .games { margin-inline-start: auto; }
+  .games ul { inset-inline: auto 0; }
+  .search-open { flex: 1; padding-inline: 12px; min-width: calc(100% - 192px); max-width: none; margin-inline: 0; }
+  .search-open span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.92rem; }
+  .topbar .currency { display: none; }
   main { padding: 18px 14px 36px; }
   section.block, aside.block { padding: 16px; }
   .hero { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
@@ -1386,6 +1419,4 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .stock-bar [aria-current].button { background: var(--good-soft); border-color: var(--good); color: var(--good); }
 .stock-bar .to-nav { position: static; margin-block: 0; min-width: 0; max-width: 100%; }
 .stock-bar + .fine { margin: 0 0 12px; }
-/* The name beside the logo stays whole on a narrow phone. */
 .brand.small { flex: none; }
-@media (max-width: 420px) { .brand.small { gap: 8px; font-size: 1rem; } .brand.small .logo { height: 28px; border-radius: 7px; } .topbar #language { padding-inline: 10px; } }

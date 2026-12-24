@@ -1,7 +1,19 @@
+import { game } from "./game";
+
+/**
+ * Settings, and what is about stores, are the same in every game. Purchases, lists, alerts and the rest belong to one game.
+ * Naruto was first, so its keys carry no name and older data and backups keep working.
+ */
+const SHARED = new Set([
+  "language", "theme", "currency", "rates", "rateOverrides", "railSlim", "filtersOpen", "destination", "msrpBands", "msrpCrossRegion", "credibilityWeights",
+  "blocked", "bookmarks", "collections", "notes", "webPushLine",
+]);
+export const storeKey = (key: string): string => `nt.${game.id === "naruto" || SHARED.has(key) ? "" : `${game.id}.`}${key}`;
+
 /** Personal data stays in this browser. Nothing here is ever sent anywhere. */
 export function load<T>(key: string, fallback: T): T {
   try {
-    const raw = localStorage.getItem(`nt.${key}`);
+    const raw = localStorage.getItem(storeKey(key));
     return raw === null ? fallback : (JSON.parse(raw) as T);
   } catch {
     return fallback;
@@ -11,7 +23,7 @@ export function load<T>(key: string, fallback: T): T {
 /** Returns false when the browser refused to store the value. */
 export function save(key: string, value: unknown): boolean {
   try {
-    localStorage.setItem(`nt.${key}`, JSON.stringify(value));
+    localStorage.setItem(storeKey(key), JSON.stringify(value));
     return true;
   } catch {
     return false;

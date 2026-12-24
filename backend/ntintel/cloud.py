@@ -39,7 +39,6 @@ from ntintel.connectors import (
 )
 from ntintel.credibility import RULES, credibility, open_risks
 from ntintel.dataset import (
-    DATA_DIR,
     Dataset,
     Event,
     Offer,
@@ -51,6 +50,7 @@ from ntintel.dataset import (
     read_dataset,
 )
 from ntintel.fetch import Fetcher, FetchError, Unchanged
+from ntintel.games import GAME, data_file
 from ntintel.history import Facts
 from ntintel.identity import identify
 from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
@@ -1052,7 +1052,7 @@ def _from_event(event: Event) -> Dated:
 @cache
 def _hebrew() -> dict[str, str]:
     """The site's translations of the dataset's own English."""
-    return json.loads((DATA_DIR / "he.json").read_text(encoding="utf-8"))
+    return json.loads(data_file("he").read_text(encoding="utf-8"))
 
 
 def _same_site(website, url) -> bool:
@@ -1185,6 +1185,10 @@ def main() -> int:
         raise SystemExit("\n".join(found))
     live, state = load(directory)
     settings, files, env = read_settings(), daily.Files.load(directory), dict(os.environ)
+    # The stores are the same in every game, so only Naruto's pass checks their websites.
+    checks_stores = GAME.id == "naruto"
+    if not checks_stores:
+        files.sites = daily.Files.load(directory.parent).sites
     if told := env.get("RESEARCH_RUN", "").strip():
         research = run_log.Run.model_validate_json(told)
         if research.agent != "research":
@@ -1213,7 +1217,8 @@ def main() -> int:
         record = review(run, files, settings, ratings, report_now=now, run_id=me["id"])
         try:
             outside = sites.Outside(client)
-            files.sites = sites.update(files.sites, data, files.trust, outside, run.now)
+            if checks_stores:
+                files.sites = sites.update(files.sites, data, files.trust, outside, run.now)
         except Exception:  # the pages were read already, and that must not be lost
             log.exception("the store websites were not checked")
             problems.append("The store websites were not checked in this pass.")
@@ -1222,6 +1227,8 @@ def main() -> int:
         test = os.environ.get("TEST_NOTIFICATION") == "true"
         notify(run, alerts.environment(), client, test=test, problems=problems)
     store(directory, run.live, run.state)
+    if not checks_stores:
+        files.sites = None  # it stays in the one place where the site reads it
     files.store()
     ok = sum(s.health == "ok" for s in run.live.sources)
     log.info("%d of %d pages read, %d new", ok, len(run.live.sources), len(run.found))

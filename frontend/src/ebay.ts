@@ -5,6 +5,7 @@
  * are, and never show them once they are six hours old. Do not rank them, and do not measure them against a price.
  */
 import type { Language } from "./data";
+import { game } from "./game";
 import type { Finding } from "./identity";
 
 export const EBAY_PROBLEMS = ["keys_refused", "not_approved", "limit", "unreachable"] as const;
@@ -45,13 +46,14 @@ export type EbayView =
   | { state: "problem"; problem: (typeof EBAY_PROBLEMS)[number] | "old" }
   | { state: "shown"; readAt: string; items: EbayListing[]; problem: (typeof EBAY_PROBLEMS)[number] | null };
 
-const RELEASE = "https://api.github.com/repos/Almogma/NT/releases/tags/ebay-listings";
+const RELEASE = "https://api.github.com/repos/Almogma/NT/releases/tags/ebay-listings" + (game.id === "naruto" ? "" : `-${game.id}`);
 
 /**
  * Null when the connector has no keys yet. The listings are the text of a release and not a file of the
  * live-data branch, because old commits can still be opened and eBay's listings may not be kept.
  */
 export async function fetchEbay(address = RELEASE): Promise<Ebay | null> {
+  if (!game.ebay_queries.length) return null;
   const response = await fetch(address, { headers: { accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(10_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`eBay listings answered ${response.status}`);

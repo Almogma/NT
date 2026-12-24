@@ -1,5 +1,5 @@
 /** Which stores may be shown as verified, and the checks behind it. Written by backend/ntintel/sites.py. */
-import { AGENT_DATA_URL, fetchFile } from "./agent";
+import { STORES_DATA_URL, fetchFile } from "./agent";
 
 /** Unknown never counts as passed. */
 export type SiteResult = "passed" | "failed" | "unknown";
@@ -48,7 +48,7 @@ export interface Sites {
 /** Older than this, the file says nothing: the monitoring stopped, and a site may have changed since. */
 const MAX_AGE = 3 * 86_400_000;
 
-export const fetchSites = (base = AGENT_DATA_URL) => fetchFile<Sites>("sites.json", base);
+export const fetchSites = (base = STORES_DATA_URL) => fetchFile<Sites>("sites.json", base);
 
 /** The only question the verified page should ask. False whenever something is missing or old. */
 export function isListed(sites: Sites | null | undefined, supplier: string, now = Date.now()): boolean {

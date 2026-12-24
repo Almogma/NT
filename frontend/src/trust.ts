@@ -1,5 +1,5 @@
 /** How each supplier's score changed, and what a person should look at. Written by backend/ntintel/trust.py. */
-import { AGENT_DATA_URL, fetchFile } from "./agent";
+import { STORES_DATA_URL, fetchFile } from "./agent";
 import type { Band } from "./credibility";
 
 export interface TrustReason {
@@ -34,4 +34,4 @@ export interface Trust {
   suppliers: Record<string, { entries: TrustEntry[]; flags: TrustFlag[] }>;
 }
 
-export const fetchTrust = (base = AGENT_DATA_URL) => fetchFile<Trust>("trust.json", base);
+export const fetchTrust = (base = STORES_DATA_URL) => fetchFile<Trust>("trust.json", base);

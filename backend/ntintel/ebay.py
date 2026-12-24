@@ -29,17 +29,18 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.agent import read_settings
 from ntintel.dataset import Dataset, read_dataset
+from ntintel.games import GAME
 from ntintel.identity import identify
 
 TOKEN_URL = "https://api.ebay.com/identity/v1/oauth2/token"
 SEARCH_URL = "https://api.ebay.com/buy/browse/v1/item_summary/search"
 SCOPE = "https://api.ebay.com/oauth/api_scope"
 KEYS = ("EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET")
-TAG = "ebay-listings"  # keep in step with frontend/src/ebay.ts
+# Every game has a release of its own. Keep in step with frontend/src/ebay.ts.
+TAG = "ebay-listings" if GAME.id == "naruto" else f"ebay-listings-{GAME.id}"
 MAX_TEXT = 120_000  # GitHub takes 125,000 characters
 EVERY = timedelta(hours=2, minutes=50)  # with a pass every half hour, about every three hours
 MAX_AGE = timedelta(hours=6)  # section 8.1(c) of eBay's API license
-QUERIES = ("naruto card game NT-01", "naruto card game ST-01", "naruto bandai booster")
 SITES = ("EBAY_US", "EBAY_GB", "EBAY_DE", "EBAY_FR", "EBAY_IT", "EBAY_ES", "EBAY_CA", "EBAY_AU")
 HOSTS = (
     "ebay.com",
@@ -196,7 +197,7 @@ def _read(client: httpx.Client, data: Dataset, name: str, secret: str) -> list[L
     found: dict[str, Listing] = {}
     searches = [(site, True) for site in SITES] + [(WAREHOUSE_SITE, False)]
     for site, israel in searches:
-        for query in QUERIES:
+        for query in GAME.ebay_queries:
             params = {"q": query, "limit": str(LIMIT)}
             if israel:
                 params["filter"] = "deliveryCountry:IL"
