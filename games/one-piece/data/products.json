@@ -204,11 +204,21 @@
         "kind": "booster_box",
         "contains": "booster_pack",
         "quantity": 24,
-        "status": "unverified",
+        "status": "corroborated",
         "sources": [
           {
             "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-24-packs-english",
             "checked_at": "2026-12-24T09:09:18Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://www.tcgmarketplace.eu/products/one-piece-card-game-op19-sealed-case",
+            "checked_at": "2026-12-24T09:29:00Z",
+            "kind": "retailer_page"
+          },
+          {
+            "url": "https://toywiz.com/one-piece-trading-card-game-tbd-booster-box-op-19-english-24-packs-1/",
+            "checked_at": "2026-12-24T09:29:00Z",
             "kind": "retailer_page"
           }
         ]
