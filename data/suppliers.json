@@ -29951,6 +29951,15 @@
         "text_he": "ביטול הזמנה מוקדמת עלול לעלות במקדמה או בהוצאות שכבר היו.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://www.kantgame21.com/refund-policy/",
+        "checked_at": "2026-12-24T23:49:00Z",
+        "kind": "retailer_page",
+        "text": "Returns only when the product differs from the order, reported within 48 hours of delivery with photos.",
+        "text_he": "החזרה רק אם המוצר שונה ממה שהוזמן, בדיווח בתוך 48 שעות מהמסירה ועם תמונות.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-24T23:43:00Z",
@@ -30107,6 +30116,15 @@
         "text_he": "אפשר לבטל הזמנה תוך 12 שעות, אם היא עוד לא טופלה.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://otakura.com/en/pages/returns-and-refunds-policy",
+        "checked_at": "2026-12-24T23:49:00Z",
+        "kind": "retailer_page",
+        "text": "EU buyers can withdraw after delivery, and the money is returned within 14 days of the notice.",
+        "text_he": "קונים באיחוד האירופי יכולים להתחרט אחרי המסירה, והכסף מוחזר בתוך 14 יום מההודעה.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-24T23:43:00Z",
@@ -30235,7 +30253,26 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://takognc.com/policies/refund-policy",
+        "checked_at": "2026-12-24T23:49:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled within 48 hours if it has not been sent.",
+        "text_he": "אפשר לבטל הזמנה בתוך 48 שעות אם היא עוד לא נשלחה.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://takognc.com/policies/refund-policy",
+        "checked_at": "2026-12-24T23:49:00Z",
+        "kind": "retailer_page",
+        "text": "Unopened goods may be returned if customer service approves. Postage is not refunded.",
+        "text_he": "מוצרים שלא נפתחו אפשר להחזיר באישור שירות הלקוחות. דמי המשלוח לא מוחזרים.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-24T23:43:00Z",
     "verified_at": "2026-12-24T23:43:00Z"
   }
