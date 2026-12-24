@@ -5,6 +5,7 @@
 - Store accounts: where an account is needed, what it opens, who may register and what the terms say about automated reading. The owner's own accounts are kept on a private page outside this repository ([how](ACCOUNTS.md))
 - 50 more stores, with evidence for shipping to Israel, payment and wholesale terms; parcel forwarders; and a list of stores still to check
 - Shops found through what buyers of other card shops looked at and who exhibits beside them, among them two unrelated shops both called Mythic Vault
+- Shops in Greece, Cyprus and Croatia, with official Bandai tournament organisers among them, and a warning about cancelled pre-orders at one of them
 - Hong Kong shops taking pre-orders for the Japanese edition, with their deposits, and box and case sizes for it; shipping answers for more European shops
 - New design for every page, dark and light, with original illustrations and a layout for phones
 - The whole site in English and Hebrew, right to left where needed
@@ -41,6 +42,7 @@
 - A Hot Opportunities section at the top of the Command Center, a page for each offer with its proof, whole cost and price history, personal rules, target prices and saved offers. When nothing passes, it says so and shows what comes closest
 - An estimated price from One Piece launch prices plus 15%, until Bandai publishes one, always shown as an estimate
 - Alert rules by class, seller credibility, reviews, quantity, PayPal and confirmed shipping to Israel
+- Websites that bar automated reading are listed with the reason, and neither agent opens them ([list](research/closed.json))
 - The web research runs every six hours, day and night, and rotates between marketplaces, regions and languages
 - Opportunity score, with what is unknown shown as unknown, and a separate group for what still needs verification
 - Daily report with an archive, a public change history, and a log of every run of both agents, failures included

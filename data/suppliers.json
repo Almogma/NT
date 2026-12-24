@@ -14915,6 +14915,14 @@
         "text": "Search results show sealed One Piece boxes on its site. The site refuses automated reading, so prices, stock and shipping were not read.",
         "text_he": "בתוצאות החיפוש מופיעות קופסאות One Piece אטומות באתר. האתר חוסם קריאה אוטומטית, ולכן מחירים, מלאי ומשלוח לא נקראו.",
         "quote": null
+      },
+      {
+        "url": "https://thecomiccon.gr/gaming-sessions/?lang=en",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "third_party_report",
+        "text": "Ran the One Piece tournament at The Comic Con in Thessaloniki.",
+        "text_he": "ניהלה את טורניר One Piece ב-The Comic Con בסלוניקי.",
+        "quote": null
       }
     ],
     "risks": [
@@ -14950,8 +14958,17 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://maxmag.gr/city-guide/volos/mythic-vault-your-one-stop-for-epic-adventures-and-collectibles-treasures/",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "third_party_report",
+          "text": "A local magazine wrote in December 2023 that the shop ships within Greece and abroad. Israel is not mentioned.",
+          "text_he": "מגזין מקומי כתב בדצמבר 2023 שהחנות שולחת בתוך יוון ולחו\"ל. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
       "israel_rate": null,
@@ -15009,7 +15026,7 @@
     ],
     "terms": [],
     "discovered_at": "2026-12-23T23:25:00Z",
-    "verified_at": "2026-12-23T23:25:00Z"
+    "verified_at": "2026-12-24T06:33:00Z"
   },
   {
     "id": "mythic-vault-uk",
@@ -15472,6 +15489,14 @@
     ],
     "claims": [
       {
+        "url": "https://en.onepiece-cardgame.com/events/regional-season2-26-27.html",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "official_statement",
+        "text": "Bandai lists it as the organiser of an official One Piece regional tournament in Athens, 2026.",
+        "text_he": "Bandai מציינת אותה כמארגנת של טורניר One Piece אזורי רשמי באתונה ב-2026.",
+        "quote": null
+      },
+      {
         "url": "https://www.athenscollectibles.gr/en",
         "checked_at": "2026-12-23T23:25:00Z",
         "kind": "retailer_page",
@@ -15608,7 +15633,7 @@
       }
     ],
     "discovered_at": "2026-12-23T23:25:00Z",
-    "verified_at": "2026-12-23T23:25:00Z"
+    "verified_at": "2026-12-24T06:33:00Z"
   },
   {
     "id": "buzzer-gr",
@@ -16640,5 +16665,988 @@
     ],
     "discovered_at": "2026-12-24T04:30:02Z",
     "verified_at": "2026-12-24T04:30:02Z"
+  },
+  {
+    "id": "magic-island-cy",
+    "name": "Magic Island",
+    "country": "CY",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://magicisland.store/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@magicisland.store",
+        "source": {
+          "url": "https://magicisland.store/terms-and-conditions/",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://magicisland.store/product-category/trading-card-games/one-piece-card-game/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Lists 117 One Piece products, among them an OP-18 booster box at €200.",
+        "text_he": "מציגה 117 מוצרי One Piece, ביניהם קופסת OP-18 ב-200 אירו.",
+        "quote": null
+      },
+      {
+        "url": "https://magicisland.store/terms-and-conditions/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Run by DCSP GEEKCULTURE LTD, Ermou 27, Larnaca.",
+        "text_he": "מופעלת על ידי DCSP GEEKCULTURE LTD, ‏Ermou 27, Larnaca.",
+        "quote": null
+      },
+      {
+        "url": "https://magicisland.store/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Has a Naruto category that shows no products and does not say if it is Bandai's game.",
+        "text_he": "יש בה קטגוריה של Naruto בלי מוצרים, ולא כתוב אם זה המשחק של Bandai.",
+        "quote": null
+      },
+      {
+        "url": "https://www.tripadvisor.com/Attraction_Review-g190379-d28564966-Reviews-Magic_Island-Larnaca_Larnaka_District.html",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "third_party_report",
+        "text": "A physical shop that holds weekly events. Rated 4.6 in 10 Tripadvisor reviews.",
+        "text_he": "חנות פיזית שמקיימת אירועים שבועיים. ציון 4.6 ב-10 ביקורות ב-Tripadvisor.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Larnaca",
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "digimon"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/magicislandcy/"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/magicislandcy/"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@magicislandeu"
+      },
+      {
+        "kind": "discord",
+        "url": "https://discord.gg/AdYUbwstHz"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://magicisland.store/shipping-policy/"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://magicisland.store/refund_returns/"
+      },
+      {
+        "kind": "products",
+        "url": "https://magicisland.store/product-category/trading-card-games/one-piece-card-game/"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://magicisland.store/shipping-policy/",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Ships to international destinations but does not name Israel.",
+          "text_he": "שולחת ליעדים בינלאומיים אבל לא מזכירה את ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Cyprus Post"
+      ],
+      "cost": {
+        "url": "https://magicisland.store/shipping-policy/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Calculated at checkout.",
+        "text_he": "מחושב בקופה.",
+        "quote": null
+      },
+      "israel_rate": null,
+      "delivery_time": {
+        "url": "https://magicisland.store/shipping-policy/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "7 to 21 business days for international orders.",
+        "text_he": "7 עד 21 ימי עסקים להזמנות בינלאומיות.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://magicisland.store/shipping-policy/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays import taxes and customs fees.",
+        "text_he": "הקונה משלם מסי יבוא ומכס.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": {
+        "url": "https://magicisland.store/shipping-policy/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "A tracking number is sent by email.",
+        "text_he": "מספר מעקב נשלח במייל.",
+        "quote": null
+      }
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://magicisland.store/terms-and-conditions/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders ship once the product is released. If an item cannot be supplied, the payment is refunded in full.",
+        "text_he": "הזמנה מוקדמת נשלחת אחרי שהמוצר יוצא. אם אי אפשר לספק פריט, התשלום מוחזר במלואו.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://magicisland.store/product-category/trading-card-games/one-piece-card-game/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Has a 14-day return policy.",
+        "text_he": "אפשר להחזיר תוך 14 יום.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-24T06:33:00Z",
+    "verified_at": "2026-12-24T06:33:00Z"
+  },
+  {
+    "id": "tcg-island-cy",
+    "name": "TCG Island",
+    "country": "CY",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.tcgisland.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@tcgisland.com",
+        "source": {
+          "url": "https://www.tcgisland.com/terms",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.tcgisland.com/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Sells One Piece cards.",
+        "text_he": "מוכרת קלפי One Piece.",
+        "quote": null
+      },
+      {
+        "url": "https://www.tcgisland.com/terms",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms give no company name or address.",
+        "text_he": "בתנאים שלה אין שם חברה או כתובת.",
+        "quote": null
+      },
+      {
+        "url": "https://www.tcgisland.com/terms",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms forbid automated tools, so it is not monitored.",
+        "text_he": "התנאים שלה אוסרים שימוש בכלים אוטומטיים, ולכן היא לא מנוטרת.",
+        "quote": "Using automated tools to access our site"
+      }
+    ],
+    "risks": [
+      {
+        "url": "https://www.tcgisland.com/terms",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "No company name or address appears in its terms.",
+        "text_he": "בתנאים לא מופיעים שם חברה או כתובת.",
+        "quote": null,
+        "rule": "no_legal_identity",
+        "severity": 2
+      }
+    ],
+    "city": null,
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/tcgislandcyprus"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/tcgislandcy"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.tcgisland.com/shipping"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.tcgisland.com/returns"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.tcgisland.com/shipping",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Ships worldwide but does not name Israel.",
+          "text_he": "שולחת לכל העולם אבל לא מזכירה את ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Cyprus Post"
+      ],
+      "cost": {
+        "url": "https://www.tcgisland.com/shipping",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Worldwide delivery costs €19.99, or €34.99 express. Free over €200.",
+        "text_he": "משלוח לכל העולם עולה 19.99 אירו, או 34.99 במהיר. חינם מעל 200 אירו.",
+        "quote": null
+      },
+      "israel_rate": null,
+      "delivery_time": {
+        "url": "https://www.tcgisland.com/shipping",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "7 to 15 business days, or 3 to 7 with express.",
+        "text_he": "7 עד 15 ימי עסקים, או 3 עד 7 במהיר.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://www.tcgisland.com/shipping",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays import taxes and customs fees.",
+        "text_he": "הקונה משלם מסי יבוא ומכס.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": {
+        "url": "https://www.tcgisland.com/shipping",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Tracking is included on all orders.",
+        "text_he": "כל המשלוחים כוללים מעקב.",
+        "quote": null
+      }
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.tcgisland.com/terms",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-order prices may change before release.",
+        "text_he": "מחיר של הזמנה מוקדמת עשוי להשתנות לפני ההשקה.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-24T06:33:00Z",
+    "verified_at": "2026-12-24T06:33:00Z"
+  },
+  {
+    "id": "cards-hive-gr",
+    "name": "Cards Hive",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.cardshive.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@cardshive.gr",
+        "source": {
+          "url": "https://www.cardshive.gr/",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+30 2310 288 125",
+        "source": {
+          "url": "https://www.cardshive.gr/",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.cardshive.gr/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Sells One Piece cards and boxes and lists three addresses in Thessaloniki.",
+        "text_he": "מוכרת קלפים וקופסאות של One Piece ומציינת שלוש כתובות בסלוניקי.",
+        "quote": null
+      },
+      {
+        "url": "https://thecomiccon.gr/exhibitors/cardshive/",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "third_party_report",
+        "text": "Exhibited at The Comic Con in Thessaloniki, like Mythic Vault.",
+        "text_he": "הציגה ב-The Comic Con בסלוניקי, כמו Mythic Vault.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Thessaloniki",
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/cards.hive/"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/CardsHive"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@cards.hive"
+      },
+      {
+        "kind": "youtube",
+        "url": "https://www.youtube.com/@cardshive"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.cardshive.gr/shipping-methods"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.cardshive.gr/shipping-methods",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Has a rate for countries outside the EU but does not name Israel.",
+          "text_he": "יש לה תעריף למדינות מחוץ לאיחוד האירופי, אבל ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "ELTA Courier"
+      ],
+      "cost": {
+        "url": "https://www.cardshive.gr/shipping-methods",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Outside the EU: €17 up to 500 grams, plus €8 for each further 500 grams.",
+        "text_he": "מחוץ לאיחוד: 17 אירו עד 500 גרם, ועוד 8 אירו לכל 500 גרם נוספים.",
+        "quote": null
+      },
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T06:33:00Z",
+    "verified_at": "2026-12-24T06:33:00Z"
+  },
+  {
+    "id": "efantasy-gr",
+    "name": "eFantasy",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.efantasy.gr/",
+    "status": "high_risk",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@efantasy.gr",
+        "source": {
+          "url": "https://www.efantasy.gr/en/faq",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+30 2313 021 171",
+        "source": {
+          "url": "https://www.efantasy.gr/en/products/card-games",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.efantasy.gr/en/products/card-games",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "A Greek games and comics shop with One Piece and Digimon.",
+        "text_he": "חנות משחקים וקומיקס יוונית עם One Piece ו-Digimon.",
+        "quote": null
+      },
+      {
+        "url": "https://www.bestprice.gr/m/1317/efantasygr.html",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "third_party_report",
+        "text": "Registry number 141133106000, with shops in Thessaloniki and Heraklion.",
+        "text_he": "מספר רישום 141133106000, עם חנויות בסלוניקי ובהרקליון.",
+        "quote": null
+      }
+    ],
+    "risks": [
+      {
+        "url": "https://www.trustpilot.com/review/efantasy.gr",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "third_party_report",
+        "text": "Several Trustpilot reviewers from different countries say card pre-orders were cancelled after months, citing allocation limits. 52% of 52 reviews give one star.",
+        "text_he": "כמה מבקרים ממדינות שונות כותבים ב-Trustpilot שהזמנות מוקדמות של קלפים בוטלו אחרי חודשים בגלל הקצאה. 52% מתוך 52 ביקורות הן של כוכב אחד.",
+        "quote": null,
+        "rule": "cancelled_preorder",
+        "severity": 5
+      },
+      {
+        "url": "https://www.trustpilot.com/review/efantasy.gr",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "third_party_report",
+        "text": "Several reviewers say promised refunds did not arrive. Some opened payment disputes.",
+        "text_he": "כמה מבקרים כותבים שהחזרים שהובטחו לא הגיעו. חלקם פתחו מחלוקת על התשלום.",
+        "quote": null,
+        "rule": "refund_not_paid",
+        "severity": 5
+      }
+    ],
+    "city": "Thessaloniki",
+    "bandai_games": [
+      "one_piece",
+      "digimon"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/eFantasy.gr"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/efantasygr/"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@efantasygr"
+      },
+      {
+        "kind": "youtube",
+        "url": "https://www.youtube.com/user/TopdeckerChannel"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.efantasy.gr/en/faq"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.efantasy.gr/en/faq",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Says it ships worldwide with DHL but does not name Israel.",
+          "text_he": "אומרת שהיא שולחת לכל העולם עם DHL, אבל לא מזכירה את ישראל.",
+          "quote": "ship worldwide using DHL courier service"
+        }
+      ],
+      "carriers": [
+        "DHL"
+      ],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.efantasy.gr/en/faq",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.efantasy.gr/en/faq",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.efantasy.gr/en/faq",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer appears among the payment methods.",
+          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.efantasy.gr/en/faq",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders must be paid in full in advance and cannot be returned.",
+        "text_he": "הזמנה מוקדמת משולמת מראש במלואה ואי אפשר להחזיר אותה.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-24T06:33:00Z",
+    "verified_at": "2026-12-24T06:33:00Z"
+  },
+  {
+    "id": "magic-omens",
+    "name": "Magic Omens",
+    "country": "HR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://magicomens.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "contact@magicomens.com",
+        "source": {
+          "url": "https://magicomens.com/pages/about",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+385 91 982 0250",
+        "source": {
+          "url": "https://magicomens.com/pages/about",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "whatsapp",
+        "value": "+385 91 982 0250",
+        "source": {
+          "url": "https://magicomens.com/pages/about",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/events/regional-season2-26-27.html",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "official_statement",
+        "text": "Bandai lists it as the organiser of an official One Piece regional tournament in Zagreb, 2026.",
+        "text_he": "Bandai מציינת אותה כמארגנת של טורניר One Piece אזורי רשמי בזאגרב ב-2026.",
+        "quote": null
+      },
+      {
+        "url": "https://magicomens.com/pages/about",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Company: Magic Omens d.o.o., Savska cesta 144A, Zagreb. Its shop opened in October 2021.",
+        "text_he": "החברה: Magic Omens d.o.o., ‏Savska cesta 144A, זאגרב. החנות נפתחה באוקטובר 2021.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Zagreb",
+    "bandai_games": [
+      "one_piece",
+      "digimon"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/magicomenstcg"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/magicomenstcg"
+      },
+      {
+        "kind": "products",
+        "url": "https://magicomens.com/collections/one-piece-card-game"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://magicomens.com/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://magicomens.com/pages/faq",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "The FAQ says it does not ship outside the EU, so not to Israel, although Israel is in the checkout list. It suggests a forwarding service.",
+          "text_he": "בשאלות הנפוצות כתוב שהיא לא שולחת מחוץ לאיחוד האירופי, כלומר לא לישראל, אף שישראל מופיעה ברשימת הקופה. היא מציעה להשתמש בשירות שילוח.",
+          "quote": "Currently we don't offer shipping outside the EU"
+        },
+        {
+          "url": "https://magicomens.com/meta.json",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://magicomens.com/pages/faq",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://magicomens.com/pages/faq",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://magicomens.com/pages/faq",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://magicomens.com/pages/faq",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://magicomens.com/pages/faq",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders only for stock that is already confirmed.",
+        "text_he": "מקבלת הזמנות מוקדמות רק על מלאי שכבר אושר.",
+        "quote": "All of our preorders are only for confirmed stock",
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-24T06:33:00Z",
+    "verified_at": "2026-12-24T06:33:00Z"
+  },
+  {
+    "id": "olli-baba",
+    "name": "Olli-Baba Sammelkarten",
+    "country": "DE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.olli-baba.de/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": false,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "Olli-baba@outlook.com",
+        "source": {
+          "url": "https://www.olli-baba.de/",
+          "checked_at": "2026-12-21T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+49 201 89040234",
+        "source": {
+          "url": "https://www.olli-baba.de/",
+          "checked_at": "2026-12-21T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/events/regional-season2-26-27.html",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "official_statement",
+        "text": "Bandai lists it as the organiser of an official One Piece regional tournament in Utrecht, 2026.",
+        "text_he": "Bandai מציינת אותה כמארגנת של טורניר One Piece אזורי רשמי באוטרכט ב-2026.",
+        "quote": null
+      },
+      {
+        "url": "https://www.olli-baba.de/",
+        "checked_at": "2026-12-21T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Address: Maxstraße 41-43, 45127 Essen.",
+        "text_he": "כתובת: Maxstraße 41-43, 45127 Essen.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Essen",
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/Ollibabacards/"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/ollibabacards"
+      },
+      {
+        "kind": "products",
+        "url": "https://www.olli-baba.de/collections/one-piece-sammelkarten"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.olli-baba.de/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.olli-baba.de/meta.json",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://www.olli-baba.de/policies/terms-of-service",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Shown at checkout.",
+        "text_he": "מוצג בקופה.",
+        "quote": null
+      },
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.olli-baba.de/policies/terms-of-service",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.olli-baba.de/policies/terms-of-service",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Credit cards appear among the payment methods.",
+          "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.olli-baba.de/policies/terms-of-service",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.olli-baba.de/policies/terms-of-service",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://www.olli-baba.de/policies/terms-of-service",
+          "checked_at": "2026-12-24T06:33:00Z",
+          "kind": "retailer_page",
+          "text": "Klarna appears among the payment methods.",
+          "text_he": "Klarna מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.olli-baba.de/policies/terms-of-service",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are paid at once. They may be reduced or cancelled, and paying gives no right to delivery.",
+        "text_he": "הזמנה מוקדמת משולמת מיד. היא עשויה להצטמצם או להתבטל, והתשלום לא מבטיח אספקה.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.olli-baba.de/policies/terms-of-service",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Sells only for private use and may cancel orders that look like resale.",
+        "text_he": "מוכרת רק לשימוש פרטי, ועשויה לבטל הזמנה שנראית כמו קנייה למכירה חוזרת.",
+        "quote": "ausschließlich für private Zwecke bestimmt",
+        "topic": "wholesale_account"
+      },
+      {
+        "url": "https://www.olli-baba.de/policies/terms-of-service",
+        "checked_at": "2026-12-24T06:33:00Z",
+        "kind": "retailer_page",
+        "text": "Orders can be cancelled within 14 days of receipt.",
+        "text_he": "אפשר לבטל הזמנה תוך 14 יום מקבלת הסחורה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-24T06:33:00Z",
+    "verified_at": "2026-12-24T06:33:00Z"
   }
 ]
