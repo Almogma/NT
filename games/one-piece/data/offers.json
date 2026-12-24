@@ -3529,5 +3529,73 @@
     "checked_at": "2026-12-24T14:38:00Z",
     "status": "unverified",
     "title": "One Piece TCG: Set 20 [OP-20] - Booster Box (24) (Preorder)"
+  },
+  {
+    "supplier": "kantgame21",
+    "product": "eb-06-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 140,
+      "currency": "USD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.kantgame21.com/prodotto/one-piece-card-game-eb-06-booster-box-jap-pre-order/",
+    "checked_at": "2026-12-24T23:43:00Z",
+    "status": "unverified",
+    "title": "One Piece Card Game EB-06 Booster Box (JAP) Pre-order"
+  },
+  {
+    "supplier": "otakura-it",
+    "product": "op-18-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 1799.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://otakura.com/en/products/op18-the-dominance-of-god-case-da-12-box-one-piece-card-game-eng",
+    "checked_at": "2026-12-24T23:43:00Z",
+    "status": "unverified",
+    "title": "OP18 The Dominance of God – Case da 12 Box – One Piece Card Game (ENG)"
+  },
+  {
+    "supplier": "otakura-it",
+    "product": "eb-05-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 2199.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-case-da-12-box-one-piece-card-game-eng",
+    "checked_at": "2026-12-24T23:43:00Z",
+    "status": "unverified",
+    "title": "EB05 Heroines Edition Vol.2 – Case da 12 Box – One Piece Card Game (ENG)"
+  },
+  {
+    "supplier": "otakura-it",
+    "product": "eb-05-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 164.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-extra-booster-box-da-24-bustine-one-piece-card-game-eng",
+    "checked_at": "2026-12-24T23:43:00Z",
+    "status": "unverified",
+    "title": "EB05 Heroines Edition Vol.2 Extra Booster Box da 24 bustine – One Piece Card Game (ENG)"
   }
 ]

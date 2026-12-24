@@ -29830,5 +29830,413 @@
       "tracking": null,
       "reverify": false
     }
+  },
+  {
+    "id": "kantgame21",
+    "name": "KantGame21",
+    "country": "CH",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.kantgame21.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@kantgame21.com",
+        "source": {
+          "url": "https://www.kantgame21.com/",
+          "checked_at": "2026-12-24T23:43:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+41 779795312",
+        "source": {
+          "url": "https://www.kantgame21.com/",
+          "checked_at": "2026-12-24T23:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/",
+        "checked_at": "2026-12-24T23:42:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for a sealed case of 12 Naruto boxes, Japanese edition, at USD 987. The page shows 97 available.",
+        "text_he": "לוקחת הזמנות מוקדמות לקייס אטום של 12 בוקסים של נארוטו, מהדורה יפנית, ב-987 דולר. בעמוד כתוב שיש 97.",
+        "quote": null
+      },
+      {
+        "url": "https://www.kantgame21.com/marchio/bandai/",
+        "checked_at": "2026-12-24T23:42:00Z",
+        "kind": "retailer_page",
+        "text": "Also sells sealed Japanese One Piece cases.",
+        "text_he": "מוכרת גם קייסים אטומים של One Piece ביפנית.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Vacallo",
+    "premises": [
+      {
+        "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/",
+        "checked_at": "2026-12-24T23:42:00Z",
+        "kind": "retailer_page",
+        "text": "Gives its address as Via Pizzamiglio 6, Vacallo, Ticino.",
+        "text_he": "הכתובת לפי האתר: Via Pizzamiglio 6, ואקאלו, טיצ'ינו.",
+        "quote": null,
+        "use": "office",
+        "country": "CH",
+        "city": "Vacallo"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "ja"
+    ],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.kantgame21.com/marchio/bandai/"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.kantgame21.com/refund-policy/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.kantgame21.com/",
+          "checked_at": "2026-12-24T23:43:00Z",
+          "kind": "retailer_page",
+          "text": "The pages read do not say where it ships, and do not mention Israel.",
+          "text_he": "בעמודים שנקראו לא כתוב לאן היא שולחת, וישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/",
+        "checked_at": "2026-12-24T23:42:00Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays duties and taxes.",
+        "text_he": "הקונה משלם מכס ומיסים.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.kantgame21.com/refund-policy/",
+        "checked_at": "2026-10-21T17:09:00Z",
+        "kind": "retailer_page",
+        "text": "A cancelled pre-order may lose its deposit or be charged the costs already incurred.",
+        "text_he": "ביטול הזמנה מוקדמת עלול לעלות במקדמה או בהוצאות שכבר היו.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-24T23:43:00Z",
+    "verified_at": "2026-12-24T23:43:00Z"
+  },
+  {
+    "id": "otakura-it",
+    "name": "Otakura",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://otakura.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "servizioclienti@otakura.com",
+        "source": {
+          "url": "https://otakura.com/en",
+          "checked_at": "2026-12-24T23:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://otakura.com/en/collections/one-piece-card-game",
+        "checked_at": "2026-12-24T23:43:00Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed English One Piece cases of 12 boxes. OP-18 and EB-05 could be ordered. Naruto is not mentioned.",
+        "text_he": "מוכרת קייסים אטומים של One Piece באנגלית, 12 בוקסים בקייס. אפשר היה להזמין את OP-18 ואת EB-05. נארוטו לא מוזכר.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Turin",
+    "premises": [
+      {
+        "url": "https://otakura.com/en/collections/one-piece-card-game",
+        "checked_at": "2026-12-24T23:42:00Z",
+        "kind": "retailer_page",
+        "text": "Run by an Italian company at Via Susa 35, Turin.",
+        "text_he": "מופעלת בידי חברה איטלקית ב-Via Susa 35, טורינו.",
+        "quote": null,
+        "use": "store",
+        "country": "IT",
+        "city": "Turin"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://otakura.com/en/collections/one-piece-card-game"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://otakura.com/en/pages/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://otakura.com/en/pages/returns-and-refunds-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://otakura.com/meta.json",
+          "checked_at": "2026-12-24T23:43:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the shop's checkout country list.",
+          "text_he": "ישראל לא ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "FedEx"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://otakura.com/en/pages/shipping-policy",
+        "checked_at": "2026-12-24T04:01:00Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays duties and taxes.",
+        "text_he": "הקונה משלם מכס ומיסים.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://otakura.com/en/pages/shipping-policy",
+            "checked_at": "2026-12-24T04:01:00Z",
+            "kind": "retailer_page",
+            "text": "The shipping page prices delivery to the US by FedEx, 3 to 5 business days.",
+            "text_he": "בעמוד המשלוחים יש מחיר למשלוח לארה\"ב ב-FedEx, תוך 3 עד 5 ימי עסקים.",
+            "quote": null
+          }
+        ],
+        "cost": {
+          "url": "https://otakura.com/en/pages/shipping-policy",
+          "checked_at": "2026-12-24T04:01:00Z",
+          "kind": "retailer_page",
+          "text": "Free from EUR 999.99, otherwise EUR 24.90 to 35.",
+          "text_he": "חינם מ-999.99 אירו, ומתחת לזה 24.90 עד 35 אירו.",
+          "quote": null
+        }
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://otakura.com/en",
+          "checked_at": "2026-12-24T23:43:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://otakura.com/en",
+          "checked_at": "2026-12-24T23:43:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://otakura.com/en/pages/returns-and-refunds-policy",
+        "checked_at": "2026-12-24T23:43:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled within 12 hours, if it was not processed.",
+        "text_he": "אפשר לבטל הזמנה תוך 12 שעות, אם היא עוד לא טופלה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-24T23:43:00Z",
+    "verified_at": "2026-12-24T23:43:00Z"
+  },
+  {
+    "id": "tako-games",
+    "name": "Tako Games & Collectibles",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://takognc.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "512-504-3125",
+        "source": {
+          "url": "https://takognc.com/policies/contact-information",
+          "checked_at": "2026-12-24T23:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://takognc.com/products/one-piece-card-game-premium-booster-display-case-prb-01",
+        "checked_at": "2026-12-24T23:43:00Z",
+        "kind": "retailer_page",
+        "text": "Has listed sealed One Piece cases. A PRB-01 case shows USD 1,400, sold out. Naruto was not in the menu.",
+        "text_he": "הציגה קייסים אטומים של One Piece. קייס PRB-01 מופיע ב-1,400 דולר, אזל. נארוטו לא הופיע בתפריט.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Kyle",
+    "premises": [
+      {
+        "url": "https://takognc.com/products/dragon-ball-fusion-world-rivals-clash-booster-box-sealed-case",
+        "checked_at": "2026-12-24T23:42:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Kyle, Texas. It says it moved to 19121 Marketplace Avenue.",
+        "text_he": "יש לה חנות בקייל, טקסס. לפי האתר היא עברה ל-19121 Marketplace Avenue.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Kyle"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://takognc.com/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://takognc.com/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://takognc.com/meta.json",
+          "checked_at": "2026-12-24T23:43:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list. The shipping policy speaks only of delivery inside the US.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות. מדיניות המשלוחים עוסקת רק במשלוח בתוך ארה\"ב.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "USPS"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://takognc.com/policies/shipping-policy",
+            "checked_at": "2026-12-24T23:42:00Z",
+            "kind": "retailer_page",
+            "text": "Ships inside the US from Kyle, in 2 to 14 business days.",
+            "text_he": "שולחת בתוך ארה\"ב מקייל, תוך 2 עד 14 ימי עסקים.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://takognc.com/products/dragon-ball-fusion-world-rivals-clash-booster-box-sealed-case",
+          "checked_at": "2026-12-24T23:42:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://takognc.com/products/dragon-ball-fusion-world-rivals-clash-booster-box-sealed-case",
+          "checked_at": "2026-12-24T23:42:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-24T23:43:00Z",
+    "verified_at": "2026-12-24T23:43:00Z"
   }
 ]
