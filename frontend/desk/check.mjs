@@ -294,15 +294,18 @@ const chooser = page.waitForEvent("filechooser");
 await page.locator("#k-site").click();
 const opened = await chooser;
 await page.evaluate(() => dispatchEvent(new Event("hashchange")));
-const site = { app: "nt-command-center", version: 1, exported_at: "2099-01-01T00:00:00Z", data: { bookmarks: ["a"], notes: { gts: "note", gameology: "Kind <b>people</b>" }, collections: [{ id: "idea-malaysia", name: "Back", stores: ["gts"], createdAt: "2026-12-01", updatedAt: "2026-12-02" }, { id: "from-site", name: "From the site", stores: ["gts"], createdAt: "2026-12-01" }], deals: [{ ...bought, id: "site-1", supplierName: "From the site", updatedAt: "2026-12-20T00:00:00Z" }] } };
+const site = { app: "nt-command-center", version: 1, exported_at: "2099-01-01T00:00:00Z", data: { bookmarks: ["a"], notes: { gts: "note", gameology: "Kind <b>people</b>" }, collections: [{ id: "idea-malaysia", name: "Back", stores: ["gts"], createdAt: "2026-12-01", updatedAt: "2026-12-02" }, { id: "from-site", name: "From the site", stores: ["gts"], createdAt: "2026-12-01" }], deals: [{ ...bought, id: "site-1", supplierName: "From the site", updatedAt: "2026-12-20T00:00:00Z" }], "one-piece.deals": [{ ...bought, id: "site-2", supplierName: "Pirate Cards", updatedAt: "2026-12-20T00:00:00Z" }], "one-piece.lists": [{ id: "l", name: "Pirates", page: "suppliers", query: "israel=1", seen: [] }] } };
 await opened.setFiles({ name: "s.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(site)) });
 await page.waitForFunction(() => "settings/siteMeta" in JSON.parse(localStorage.db));
 now = await db();
-assert.equal(now["orders/site-1"].supplierName, "From the site");
+assert.deepEqual([now["orders/site-1"].supplierName, now["orders/site-2"].supplierName, now["settings/site.one-piece.lists"].value.length], ["From the site", "Pirate Cards", 1]);
 assert.deepEqual([now["settings/col.from-site"].stores, now["settings/col.idea-malaysia"].deleted, now["settings/note.gts"].text, now["settings/note.gameology"].text], [["gts"], true, "note", "Kind <b>people</b>"]);
 await sound();
 await shot("data");
 await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.db)).some((k) => k.startsWith("backups/")), null, { timeout: 8000 });
+
+await go("suppliers");
+assert.match(await page.locator("#desk a", { hasText: "Pirates" }).getAttribute("href"), /\/NT\/one-piece\/#\/suppliers\?israel=1$/);
 
 // The accounts screens still work, and one language switch moves everything.
 await go("accounts");

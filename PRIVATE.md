@@ -33,6 +33,8 @@ Each record has a revision number. When two devices change different fields, bot
 
 The site's backup file carries `collections` (`{id, name, stores, createdAt, updatedAt, deleted}`) and `notes` (`{store id: text}`) both ways. For a collection the later `updatedAt` wins, and a deleted one is kept with `deleted: true` so that an older file cannot bring it back. Without `updatedAt` a file can add stores but never remove any. A note changed on both sides holds both wordings. On the page each collection, note and view is a record of its own in `settings`, under `col.`, `note.` and `view.`.
 
+Deals of every game become orders here: the site keeps those of its first game under `deals` and the others under `<game>.deals`. The file for the site puts each order back under the game of its product.
+
 ## Limits
 
 - Store facts, official prices and exchange rates are those of the last publish. The page shows their dates.
