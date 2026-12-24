@@ -143,17 +143,6 @@
     "found_at": "2026-12-23T18:59:30Z"
   },
   {
-    "id": "dungeon-marvels",
-    "name": "Dungeon Marvels",
-    "country": null,
-    "website": "https://dungeonmarvels.com/",
-    "reason": "A comparison page links to its NT-01 box. The shop page could not be read.",
-    "reason_he": "אתר השוואה מקשר לבוקס NT-01 שלה. דף החנות לא נקרא.",
-    "next_step": "Try again, then check stock, shipping and company details.",
-    "next_step_he": "לנסות שוב, ואז לבדוק מלאי, משלוחים ופרטי חברה.",
-    "found_at": "2026-12-24T04:30:02Z"
-  },
-  {
     "id": "dxcollection-sg",
     "name": "DXCOLLECTION",
     "country": "SG",

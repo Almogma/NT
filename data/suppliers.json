@@ -21716,6 +21716,15 @@
         "text_he": "אם הספק לא מספק, הקונה מקבל שובר, או החזר תוך 14 יום אם ביקש.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://ilantcgbelgium.com/conditions-generales",
+        "checked_at": "2026-12-24T21:29:00Z",
+        "kind": "retailer_page",
+        "text": "If a release is postponed, the buyer has 14 days to cancel for a full refund. If the product cannot be delivered, the buyer may ask for the money back.",
+        "text_he": "אם ההשקה נדחית, לקונה יש 14 יום לבטל ולקבל החזר מלא. אם אי אפשר לספק את המוצר, הקונה יכול לבקש את הכסף בחזרה.",
+        "quote": null,
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-24T11:13:00Z",
@@ -27267,5 +27276,490 @@
     ],
     "discovered_at": "2026-12-24T19:58:40Z",
     "verified_at": "2026-12-24T19:58:40Z"
+  },
+  {
+    "id": "tefuda-games",
+    "name": "Tefuda Games",
+    "country": "SG",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://tefudagames.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://tefudagames.com/policies/shipping-policy",
+        "checked_at": "2026-12-24T21:25:00Z",
+        "kind": "retailer_page",
+        "text": "Lists an NT-01 box for pre-order at SGD 200. Its shipping page gives delivery times for the US and for other countries.",
+        "text_he": "מציגה בוקס NT-01 בהזמנה מוקדמת ב-200 דולר סינגפורי. בעמוד המשלוחים שלה יש זמני מסירה לארה\"ב ולמדינות אחרות.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Singapore",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://tefudagames.com/policies/terms-of-service",
+          "checked_at": "2026-12-24T21:25:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://tefudagames.com/policies/terms-of-service",
+          "checked_at": "2026-12-24T21:25:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://tefudagames.com/policies/shipping-policy",
+        "checked_at": "2026-12-24T21:25:00Z",
+        "kind": "retailer_page",
+        "text": "A paid pre-order that is not collected or posted within 90 days is forfeited.",
+        "text_he": "הזמנה מוקדמת ששולמה ולא נאספה או נשלחה בתוך 90 יום הולכת לאיבוד.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-24T21:25:00Z",
+    "verified_at": "2026-12-24T21:25:00Z",
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "usa": null,
+      "arizona": null,
+      "shipmycards": null,
+      "origins": [],
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "reverify": false
+    }
+  },
+  {
+    "id": "cardboard-collectible",
+    "name": "Cardboard Collectible",
+    "country": "SG",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://cardboardcollectible.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://cardboardcollectible.com/products/sealed-narutocg-nt01",
+        "checked_at": "2026-12-24T21:25:00Z",
+        "kind": "retailer_page",
+        "text": "Lists an NT-01 box at SGD 200. Its stock labels contradict each other.",
+        "text_he": "מציגה בוקס NT-01 ב-200 דולר סינגפורי. סימוני המלאי שלה סותרים זה את זה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Singapore",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://cardboardcollectible.com/policies/terms-of-service",
+          "checked_at": "2026-12-24T21:25:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://cardboardcollectible.com/policies/terms-of-service",
+          "checked_at": "2026-12-24T21:25:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-24T21:25:00Z",
+    "verified_at": "2026-12-24T21:25:00Z",
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "usa": null,
+      "arizona": null,
+      "shipmycards": null,
+      "origins": [],
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "reverify": false
+    }
+  },
+  {
+    "id": "master-of-games",
+    "name": "Master of Games",
+    "country": "ES",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://masterofgames.es/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@masterofgames.es",
+        "source": {
+          "url": "https://masterofgames.es/es/281-naruto-card-game",
+          "checked_at": "2026-12-24T21:25:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://masterofgames.es/es/281-naruto-card-game",
+        "checked_at": "2026-12-24T21:25:00Z",
+        "kind": "retailer_page",
+        "text": "Lists an NT-01 case for pre-order at EUR 3,499.95. The single box was out of stock.",
+        "text_he": "מציגה קייס NT-01 בהזמנה מוקדמת ב-3,499.95 אירו. הבוקס הבודד אזל.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Bilbao",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": true,
+    "links": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://masterofgames.es/es/content/3-condiciones-generales-de-venta",
+          "checked_at": "2026-12-24T21:25:00Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://masterofgames.es/es/content/3-condiciones-generales-de-venta",
+          "checked_at": "2026-12-24T21:25:00Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://masterofgames.es/es/content/3-condiciones-generales-de-venta",
+        "checked_at": "2026-12-24T21:25:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order cannot be withdrawn, and a deposit is not returned.",
+        "text_he": "אי אפשר לבטל הזמנה מוקדמת, ומקדמה לא מוחזרת.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://masterofgames.es/es/content/3-condiciones-generales-de-venta",
+        "checked_at": "2026-12-24T21:25:00Z",
+        "kind": "retailer_page",
+        "text": "Other goods can be returned within 14 days, and the buyer pays the postage.",
+        "text_he": "מוצרים אחרים אפשר להחזיר בתוך 14 יום, והקונה משלם על המשלוח.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-24T21:25:00Z",
+    "verified_at": "2026-12-24T21:25:00Z",
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "usa": null,
+      "arizona": null,
+      "shipmycards": null,
+      "origins": [],
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "reverify": false
+    }
+  },
+  {
+    "id": "stomping-grounds",
+    "name": "Stomping Grounds",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://stompinggroundstcg.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://stompinggroundstcg.com/policies/terms-of-service",
+        "checked_at": "2026-12-24T21:25:00Z",
+        "kind": "retailer_page",
+        "text": "Names a shop at 5300 S Eastern Ave, Suite 140, Las Vegas.",
+        "text_he": "מציגה חנות ב-5300 S Eastern Ave, Suite 140, לאס וגאס.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Las Vegas",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T21:25:00Z",
+    "verified_at": "2026-12-24T21:25:00Z",
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "usa": null,
+      "arizona": null,
+      "shipmycards": null,
+      "origins": [],
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "reverify": false
+    }
+  },
+  {
+    "id": "gt-games",
+    "name": "GT Games",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://gtgames.ca/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://gtgames.ca/pages/about-us",
+        "checked_at": "2026-12-24T21:25:00Z",
+        "kind": "retailer_page",
+        "text": "Says it started in 2020 and later opened a shop in Carleton Place, Ontario. Its terms list a second one in Kanata.",
+        "text_he": "לדבריה התחילה ב-2020 ואחר כך פתחה חנות ב-Carleton Place, אונטריו. בתקנון שלה מופיעה חנות שנייה ב-Kanata.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Carleton Place",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T21:25:00Z",
+    "verified_at": "2026-12-24T21:25:00Z",
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "usa": null,
+      "arizona": null,
+      "shipmycards": null,
+      "origins": [],
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "reverify": false
+    }
+  },
+  {
+    "id": "kingdultes",
+    "name": "Kingdultes",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.kingdultes.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.kingdultes.com/products/op18-boost-blister-kd",
+        "checked_at": "2026-12-24T21:25:00Z",
+        "kind": "retailer_page",
+        "text": "Lists a French blister of One Piece OP-18 at EUR 6.99.",
+        "text_he": "מציגה בליסטר בצרפתית של One Piece OP-18 ב-6.99 אירו.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Voiron",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T21:25:00Z",
+    "verified_at": "2026-12-24T21:25:00Z",
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "usa": null,
+      "arizona": null,
+      "shipmycards": null,
+      "origins": [],
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "reverify": false
+    }
+  },
+  {
+    "id": "dungeon-marvels",
+    "name": "Dungeon Marvels",
+    "country": "ES",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://dungeonmarvels.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://hokagetcg.com/shop",
+        "checked_at": "2026-12-24T21:25:00Z",
+        "kind": "third_party_report",
+        "text": "A comparison page links to its NT-01 box. Its own page was not read.",
+        "text_he": "אתר השוואה מקשר לבוקס NT-01 שלה. הדף של החנות לא נקרא.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Barcelona",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-24T21:25:00Z",
+    "verified_at": "2026-12-24T21:25:00Z",
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "usa": null,
+      "arizona": null,
+      "shipmycards": null,
+      "origins": [],
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "reverify": false
+    }
   }
 ]
