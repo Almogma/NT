@@ -29,7 +29,7 @@ export interface Context {
 
 const page = (path: string, query: Record<string, string>): string => `${SITE}#/${path}?${new URLSearchParams(query)}`;
 export const links = {
-  offer: (id: string) => page("opportunities", { id }),
+  evidence: (id: string) => page("opportunities", { id, open: "evidence" }),
   product: (id: string) => page("products", { id }),
   shop: (id: string) => page("suppliers", { id }),
   shipping: (id: string) => page("suppliers", { id, tab: "shipping" }),
@@ -215,7 +215,7 @@ export function cardButtons(v: Voice, card: Card, context: Context, category = "
   const shop = card.supplier;
   return [
     buy ? [{ text: v.t("button.buy"), url: buy, style }] : [],
-    [{ text: v.t("button.evidence"), url: links.offer(card.id) }, { text: v.t("button.compare"), url: links.prices(card.product.id) }],
+    [{ text: v.t("button.evidence"), url: links.evidence(card.id) }, { text: v.t("button.compare"), url: links.prices(card.product.id) }],
     shop?.id ? [{ text: v.t("button.shop"), url: links.shop(shop.id) }, { text: v.t("button.reviews"), url: links.reviews(shop.id) }, { text: v.t("button.shipping"), url: links.shipping(shop.id) }] : [],
     ...markButtons(v, card, context.marks),
   ];
