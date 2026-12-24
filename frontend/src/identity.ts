@@ -340,7 +340,9 @@ export function identify(listing: ListingText, catalogue: Product[] = products):
       warn("several_units", String(inside));
       return single;
     }
-    return level || !booster ? single : null;
+    // "Naruto ST-01" alone, or with a barcode, says nothing about one deck or a whole display.
+    const named = !booster && text.find((rules.kinds as [string, string][]).find(([id]) => id === kind)![1]);
+    return level || named ? single : null;
   }
 
   function compareSize(known: number | undefined, said: number | null): void {
