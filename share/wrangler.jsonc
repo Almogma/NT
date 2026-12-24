@@ -6,5 +6,5 @@
   "preview_urls": false,
   // Where the public site is. The Worker passes it on to holders of a link.
   "vars": { "SITE": "https://almogma.github.io/NT" },
-  "kv_namespaces": [{ "binding": "LINKS", "id": "LINKS" }]
+  "kv_namespaces": [{ "binding": "LINKS", "id": "9885d9d43e7e4fd4bcd465014b833a29" }]
 }
