@@ -4,6 +4,7 @@ COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY data ../data
 COPY games ../games
+COPY mail ../mail
 COPY frontend ./
 RUN npm run build
 

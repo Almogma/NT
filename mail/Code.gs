@@ -1,0 +1,80 @@
+/**
+ * Tells the bot of new mail under one Gmail label, such as a shop's "back in stock".
+ *
+ * It runs in the owner's own Google account. Its permission is for headers only: it cannot open
+ * the text of a mail, send, change or delete one. It asks only for mail under LABEL, and passes on
+ * the sender, the subject and the time. The address and the key are kept in the script's
+ * properties, never in this file.
+ */
+const LABEL = 'TCG';
+const MOST = 20; // mails in one run
+
+/** Run once by hand, after ADDRESS and KEY were saved. What is there already is not told. */
+function install() {
+  const props = PropertiesService.getScriptProperties();
+  if (!/^https:\/\//.test(props.getProperty('ADDRESS') || '') || !props.getProperty('KEY')) {
+    throw new Error('Save ADDRESS and KEY in the script properties first');
+  }
+  props.setProperty('LABEL_ID', labelId_()); // fails here when there is no such label
+  props.setProperty('SINCE', String(Date.now()));
+  props.deleteProperty('TOLD');
+  remove();
+  ScriptApp.newTrigger('look').timeBased().everyMinutes(1).create();
+  tell_({ id: 'test-' + Date.now(), from: 'test', subject: 'TCG MA', at: new Date().toISOString() });
+}
+
+/** Stops it. */
+function remove() {
+  ScriptApp.getProjectTriggers().forEach((t) => ScriptApp.deleteTrigger(t));
+}
+
+/** Every minute. What the bot did not confirm is sent again on the next run. */
+function look() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return; // the last run is still at work
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const since = Number(props.getProperty('SINCE'));
+    const told = JSON.parse(props.getProperty('TOLD') || '[]');
+    const listed = Gmail.Users.Messages.list('me', { labelIds: [props.getProperty('LABEL_ID')], maxResults: MOST });
+    const fresh = (listed.messages || []).filter((m) => told.indexOf(m.id) < 0).reverse();
+    for (const { id } of fresh) {
+      const mail = Gmail.Users.Messages.get('me', id, {
+        format: 'metadata',
+        metadataHeaders: ['From', 'Subject'],
+      });
+      const at = Number(mail.internalDate);
+      if (at >= since) {
+        tell_({ id, from: header_(mail, 'From'), subject: header_(mail, 'Subject'), at: new Date(at).toISOString() });
+      }
+      told.push(id);
+      props.setProperty('TOLD', JSON.stringify(told.slice(-5 * MOST)));
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function labelId_() {
+  const labels = Gmail.Users.Labels.list('me').labels || [];
+  const found = labels.find((l) => l.name === LABEL);
+  if (!found) throw new Error('There is no Gmail label called ' + LABEL);
+  return found.id;
+}
+
+function header_(mail, name) {
+  const found = (mail.payload.headers || []).find((h) => h.name.toLowerCase() === name.toLowerCase());
+  return found ? found.value.slice(0, 300) : '';
+}
+
+function tell_(news) {
+  const props = PropertiesService.getScriptProperties();
+  const answer = UrlFetchApp.fetch(props.getProperty('ADDRESS'), {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + props.getProperty('KEY') },
+    payload: JSON.stringify(news),
+    muteHttpExceptions: true, // an error would write the address into Google's log
+  });
+  if (answer.getResponseCode() !== 200) throw new Error('The bot answered ' + answer.getResponseCode());
+}
