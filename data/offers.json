@@ -1677,5 +1677,36 @@
     "checked_at": "2026-12-25T09:09:00Z",
     "status": "unverified",
     "title": "NARUTO Card Game Premium Card Collection Chakra Set vol00"
+  },
+  {
+    "supplier": "cardboard-collectible",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 200,
+      "currency": "SGD"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The stock labels on the page contradict each other. Check by hand.",
+    "url": "https://cardboardcollectible.com/products/sealed-narutocg-nt01",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game NT-01 booster box"
+  },
+  {
+    "supplier": "rising-sun-fpv",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://risingsunfpv.com/products/naruto-card-game-starter-deck-naruto-uzumaki-st-01",
+    "checked_at": "2026-12-25T13:57:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game ST-01 Naruto Uzumaki Starter Deck"
   }
 ]
