@@ -1,5 +1,5 @@
 /** Every minute: read the news, send what the owner asked for, and notice when the monitoring stops. */
-import { TelegramError, body, type Call } from "./api";
+import { TelegramError, body, outgoing, type Call } from "./api";
 import { renderBundle, renderEvent, type Message } from "./render";
 import { briefing, roundup, type World } from "./screens";
 import { covers, dayIn, decide, hourIn, type Settings } from "./settings";
@@ -10,8 +10,8 @@ const HOUR = 3_600_000;
 const NEWS_FOR = 3 * 24 * HOUR; // older news is history, as in the monitoring
 const TRIES = 10;
 const AT_ONCE = 40;
-/** More than this at one time becomes one message. */
-const ONE_BY_ONE = 4;
+/** More than this at one time becomes one message. Up to it each has its own, with its picture. */
+const ONE_BY_ONE = 8;
 
 export interface Sender {
   call: Call;
@@ -21,12 +21,25 @@ export interface Sender {
 
 export async function send({ call, chat }: Sender, message: Message, replyTo?: number): Promise<number> {
   const reply = replyTo ? { reply_parameters: { message_id: replyTo, allow_sending_without_reply: true } } : {};
-  const sent = await call<{ message_id: number }>("sendMessage", { chat_id: chat, ...body(message), ...reply });
-  return sent.message_id;
+  const [method, content] = outgoing(message);
+  try {
+    return (await call<{ message_id: number }>(method, { chat_id: chat, ...content, ...reply })).message_id;
+  } catch (error) {
+    // A photo that Telegram could not fetch must not hold the news back.
+    if (method !== "sendPhoto" || !(error instanceof TelegramError && error.code === 400)) throw error;
+    return (await call<{ message_id: number }>("sendMessage", { chat_id: chat, ...body(message), ...reply })).message_id;
+  }
 }
 export async function edit({ call, chat }: Sender, message_id: number, message: Message): Promise<void> {
+  const text = (): Promise<unknown> => call("editMessageText", { chat_id: chat, message_id, ...body(message) });
+  const caption = (): Promise<unknown> => call("editMessageCaption", { chat_id: chat, message_id, caption: message.text, parse_mode: "HTML", reply_markup: { inline_keyboard: message.buttons } });
+  const [first, second] = message.large ? [caption, text] : [text, caption];
   try {
-    await call("editMessageText", { chat_id: chat, message_id, ...body(message) });
+    // An older message may be of the other kind.
+    await first().catch((error: unknown) => {
+      if (error instanceof TelegramError && /no (?:text|caption) in the message/.test(error.message)) return second();
+      throw error;
+    });
   } catch (error) {
     if (!(error instanceof TelegramError && /not modified/.test(error.message))) throw error;
   }

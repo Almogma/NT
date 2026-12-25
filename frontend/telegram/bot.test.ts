@@ -2,7 +2,7 @@ import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { TelegramError, body, caller, type Call } from "./api";
 import { CATEGORY_IDS, MODES } from "./categories";
-import { deliver, roundDue, type Sender } from "./deliver";
+import { deliver, edit, roundDue, send, type Sender } from "./deliver";
 import { exampleCard, exampleEvent } from "./examples";
 import { PICTURES } from "./pictures";
 import { hash, picture, renderBundle, renderCard, renderEvent, web } from "./render";
@@ -78,7 +78,7 @@ const statuses = async () => Object.fromEntries((await env.DB.prepare("SELECT id
 function wellFormed(text: string): void {
   const open: string[] = [];
   for (const [, close, tag] of text.matchAll(/<(\/?)(\w+)[^>]*>/g)) {
-    expect(["b", "i", "a", "blockquote"]).toContain(tag);
+    expect(["b", "i", "a", "code", "blockquote"]).toContain(tag);
     if (close) expect(open.pop()).toBe(tag);
     else open.push(tag!);
   }
@@ -114,7 +114,7 @@ test("prices are shown as asked and in the owner's currency, against a named ref
   const { text } = renderEvent(news("x", "super_hot"), settings({ language: "en" }), { rates: data.rates });
   expect(text).toContain("<b>₪327</b> · $109 USD");
   expect(text).toContain("6% below our estimate");
-  expect(text).toContain("Bandai has published no price yet");
+  expect(renderCard(offer("offer:x"), settings({ language: "en" }), { rates: data.rates }).text).toContain("Bandai has published no price yet");
   expect(renderEvent(news("x", "super_hot"), settings({ language: "en", currency: "USD" }), { rates: data.rates }).text).not.toContain("≈");
 });
 
@@ -125,14 +125,48 @@ test("what changed is shown with both values", () => {
 
 test("a US route is never called direct shipping to Israel", () => {
   const { text } = renderEvent(exampleEvent("shipmycards_deal"), settings({ language: "en" }));
-  expect(text).toContain("Israel ❌ · USA ✅ · ShipMyCards ✅");
+  expect(text).toContain("Israel ❌ · USA ✅");
+});
+
+test("an alert has the lines that the owner asked for, in their order, under a large photo", () => {
+  const m = renderEvent(news("x", "restock"), settings({ language: "en" }), { rates: data.rates, marks: none });
+  expect(m.large).toBe(true);
+  expect(m.text.split("\n").map((l) => l.replace(/<[^>]*>/g, ""))).toEqual([
+    "🇯🇵 Naruto · Tom &amp; &lt;Jerry&gt;", "🟢 Back in stock / available", expect.stringContaining("ENTER: Naruto Uzumaki"), "💰 ₪327 · $109 USD",
+    "🎯 6% below our estimate", "📦 NT-01 · English", "🏷 Pre-order open", "🛡 Credibility 92/100", "🚚 Israel ✅ · USA ✅",
+  ]);
+  expect(m.text).toMatch(/<a href="https:[^"]+">/);
+  expect(m.buttons.map((r) => r.length)).toEqual([2, 2]);
+  // What does not fit under a photo comes as text, with nothing left out.
+  const long = renderEvent(news("x", "restock"), settings({ language: "en", detail: "full" }), { rates: data.rates });
+  expect([long.large, long.text.includes("blockquote")]).toEqual([long.text.replace(/<[^>]*>/g, "").length <= 1024, true]);
+  const closed = offer("offer:x");
+  expect(renderEvent(news("x", "sold_out", { card: { ...closed, purchase: { ...closed.purchase, state: "sold_out" } } }), settings({ language: "en" })).text).toContain("🔴 <b>Update / Sold out</b>");
+});
+
+test("a photo that cannot be fetched does not hold the news back, and other failures are kept", async () => {
+  const photo = renderEvent(news("x", "restock"), settings());
+  const tried: string[] = [];
+  const refusing = (code: number): Sender => ({ ...to, call: (async (method: string) => { tried.push(method); if (method === "sendPhoto") throw new TelegramError("sendPhoto: failed to get HTTP URL content", code); return { message_id: 5 }; }) as Sender["call"] });
+  expect(await send(refusing(400), photo)).toBe(5);
+  expect(tried).toEqual(["sendPhoto", "sendMessage"]);
+  await expect(send(refusing(429), photo)).rejects.toThrow();
+  // A message from before the photos is text.
+  const older = { ...to, call: (async (method: string) => { tried.push(method); if (method === "editMessageCaption") throw new TelegramError("editMessageCaption: 400 Bad Request: there is no caption in the message to edit", 400); return true; }) as Sender["call"] };
+  await edit(older, 3, photo);
+  expect(tried.slice(-2)).toEqual(["editMessageCaption", "editMessageText"]);
+});
+
+test("a button under a photo opens its screen below it", async () => {
+  await onPress(env, { call, store }, { id: "q", data: "m", from: { id: OWNER }, message: { message_id: 7, photo: [{}], chat: { id: OWNER, type: "private" } } }, NOW);
+  expect(calls.map((c) => c.method).toSorted()).toEqual(["answerCallbackQuery", "sendMessage"]);
 });
 
 test("every picture is a file of the site", () => {
   const files = Object.keys(import.meta.glob("../public/bot/*.jpg")).map((path) => /([^/]+)\.jpg$/.exec(path)![1]);
   expect(files.toSorted()).toEqual([...PICTURES]);
-  expect(picture("nt-01-en", "booster_box")).toBe("https://almogma.github.io/NT/bot/nt-01-en-booster_box.jpg");
-  expect(picture("nt-01-en", "odd")).toBe("https://almogma.github.io/NT/bot/nt-01-en.jpg");
+  expect(picture("nt-01-en", "booster_box")).toBe("https://almogma.github.io/NT/bot/nt-01-en-booster_box.jpg?v=2");
+  expect(picture("nt-01-en", "odd")).toBe("https://almogma.github.io/NT/bot/nt-01-en.jpg?v=2");
   expect(picture("odd", null)).toBeNull();
 });
 
@@ -185,7 +219,7 @@ test("an event is sent once, whatever happens", async () => {
   await deliver(to, world());
   await store.add([news("x", "good_price")], "2026");
   await deliver(to, world());
-  expect(calls.map((c) => c.method)).toEqual(["sendMessage"]);
+  expect(calls.map((c) => c.method)).toEqual(["sendPhoto"]);
   expect(await statuses()).toEqual({ x: "sent" });
 });
 
@@ -220,17 +254,17 @@ test("an important change answers the earlier message, a small one rewrites it",
   const card = offer("offer:x");
   await store.add([news("z", "sold_out", { key: "k", card: { ...card, active: false }, changes: [{ field: "state", before: "preorder", after: "sold_out" }] })], "2026");
   await deliver(to, world({ now: NOW + 2000 }));
-  expect(calls[2]!.method).toBe("editMessageText");
+  expect(calls[2]!.method).toBe("editMessageCaption");
   expect(calls[2]!.body.message_id).toBe(102);
-  expect(calls[2]!.body.text).toContain("אי אפשר להזמין יותר");
+  expect(calls[2]!.body.caption).toContain("🔴 <b>אי אפשר להזמין יותר");
   expect(await statuses()).toEqual({ x: "sent", y: "sent", z: "edited" });
 });
 
 test("many at once become one message, except the critical", async () => {
-  await store.add([...Array(7).keys()].map((i) => news(`n${i}`, "good_price", { critical: i === 0 })), "2026");
+  await store.add([...Array(11).keys()].map((i) => news(`n${i}`, "good_price", { critical: i === 0 })), "2026");
   await deliver(to, world());
   expect(calls).toHaveLength(2);
-  expect(calls[1]!.body.text).toContain("6 עדכונים");
+  expect(calls[1]!.body.text).toContain("10 עדכונים");
 });
 
 test("the clock reads the news, leaves out what came before the bot, and registers once", async () => {
@@ -299,7 +333,7 @@ test("with a key the news comes from GitHub's API, and from the file host when t
     return url.includes("/contents/outbox.json") ? api() : url.endsWith("/dispatches") ? new Response(null, { status: 204 }) : usual(url);
   });
   const run = (at: number) => tick({ ...env, GITHUB_TOKEN: "k" }, env.ADDRESS, NOW + at * 60_000, call);
-  const told = () => calls.filter((c) => c.method === "sendMessage").length;
+  const told = () => calls.filter((c) => c.method === "sendPhoto").length;
   await store.put("from", "2026-12-24T14:00:00Z");
   files.outbox = { version: 1, events: [news("a", "good_price", { at: "2026-12-24T15:01:00Z" })] };
   await run(0);
@@ -399,7 +433,7 @@ test("every line of the settings changes something and returns", () => {
 test("the examples say that they are made up", async () => {
   for (const c of [...CATEGORY_IDS, "daily"]) await write(`/start test_${c}`);
   expect(calls).toHaveLength(CATEGORY_IDS.length + 1);
-  for (const c of calls) expect(c.body.text).toContain("דוגמה בלבד");
+  for (const c of calls) expect(c.body.text ?? c.body.caption).toContain("דוגמה בלבד");
 });
 
 test("an empty hot list says so and does not fill up", () => {
@@ -442,9 +476,9 @@ test("a forwarded post is judged, and nothing of it is kept", async () => {
 
 test("changes as the monitoring writes them", () => {
   const event = news("x", "price_drop", { changes: [{ field: "price", before: "USD 1,390.00", after: "10900" }, { field: "shipmycards", before: null, after: "supported" }, { field: "usa", before: "policy", after: "unsupported" }, { field: "refund", before: "a <b>", after: "x".repeat(300) }] });
-  const { text } = renderEvent(event, settings({ language: "en" }));
+  expect(renderEvent(event, settings({ language: "en" })).text).toContain("📉 Price: $1,390 USD → <b>$109 USD</b>");
+  const { text } = renderEvent({ ...event, card: null }, settings({ language: "en" }));
   wellFormed(text);
-  expect(text).toContain("Price: $1,390 USD → <b>$109 USD</b>");
   expect(text).toContain("Shipping to ShipMyCards: not confirmed → <b>confirmed</b>");
   expect(text).toContain("Shipping to the USA: confirmed → <b>no</b>");
 });
@@ -488,7 +522,7 @@ test("of One Piece only blisters come, with their own switch and the pages of th
   expect([at(blister), at(box), at(blister, DEFAULTS, []), at(blister, settings({ categories: ["restock"] }))]).toEqual(["now", "no", "no", "no"]);
   const m = renderEvent(news("x", "restock", { game: "one-piece", card: blister }), settings());
   expect(m.text).toContain("One Piece");
-  expect(JSON.stringify(m.buttons)).toContain("/NT/one-piece/#/opportunities");
+  expect(JSON.stringify(renderCard(blister, settings()).buttons)).toContain("/NT/one-piece/#/opportunities");
 });
 
 test("other news of the same shop stands under the message", () => {
@@ -528,7 +562,7 @@ test("what the monitoring marks for a push comes by itself, and the rest of its 
   expect(at("new_preorder", ["push"], DEFAULTS, null)).toBe("now");
   expect(at("new_product", ["push"], DEFAULTS, null)).toBe("now");
   expect(at("new_product", [])).toBe("no");
-  expect(renderEvent(news("x", "sealed_case", { tags: ["push"] }), settings()).text).toContain("בחנות אמינה");
+  expect(renderEvent(news("x", "sealed_case", { tags: ["push"] }), settings()).text).toContain("הצעה חדשה / זמין");
   expect(renderEvent(news("x", "sealed_case", { tags: ["test"] }), settings()).text).toContain("הודעת בדיקה");
 });
 

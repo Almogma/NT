@@ -22,14 +22,15 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 | `app/`, `../tg/` | The designed page that opens inside Telegram: `https://almogma.github.io/NT/tg/`. It reads `cards.json` and holds nothing private. |
 | `post.ts` | Reads a sale post with fixed rules. |
 | `worker.ts`, `index.ts` | The Worker itself. |
-| `draw-pictures.mjs` | Makes `public/bot/*.jpg` from the site's own drawings, because Telegram shows no SVG. Run it after a product is added, and then once more with `VITE_GAME=one-piece`. |
+| `draw-pictures.mjs` | Makes `public/bot/*.jpg` from the site's own drawings, over the official picture of a set where the owner chose one (`sets.json`), because Telegram shows no SVG. Run it after a product is added, and then once more with `VITE_GAME=one-piece`. |
 
 ## Rules of delivery
 
 - An event has one id, and its row says what became of it. It is marked as sent only after Telegram confirmed it. If the Worker breaks off between those two, the message may come twice; that is better than losing it.
 - A failure is tried again after 1, 2, 4 minutes and so on, up to six hours, ten times in all. When Telegram asks for a pause, the pause is kept.
 - News about an offer that was sent before answers the earlier message. A change the owner did not ask to hear of rewrites that message in silence.
-- More than four at one time become one message. Critical news always comes alone.
+- News of an offer is a large photo with short lines below it, in the order that the owner asked for: shop, status, product, price, code, kind of order, credibility and shipping (`alertLines` in `render.ts`). The button "all details" opens the rest. What is longer than 1,024 characters comes as text with the picture as a preview.
+- More than eight at one time become one message. Critical news always comes alone.
 - News from before the bot was connected, and news older than three days, is not sent.
 - **Only shops with a score of 70 or more.** Neither a message nor a list shows another shop, or one without a score; the site does. Two exceptions: offers the owner saved stay in `/watchlist`, and a warning about a shop is sent whatever its score.
 - **What is sent** until the owner chooses otherwise (`DEFAULTS` in `settings.ts`): good deals, listings, openings, restocks and price drops, order deadlines, new shops, shipping, official and other Naruto news. The monitoring marks what matters with the tag `push`; the rest is only in the lists. Each kind has a switch in `/settings`.

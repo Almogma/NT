@@ -40,6 +40,16 @@ export const words = {
   "deadline": ["Orders close {date}", "ההזמנות נסגרות {date}"],
   "allocation": ["Allocation confidence: {level}", "ודאות ההקצאה: {level}"],
   "paypal.yes": ["PayPal accepted", "אפשר לשלם ב-PayPal"],
+  "now.restock": ["Back in stock", "חזר למלאי"],
+  "now.preorder": ["Pre-order opened", "נפתחה הזמנה מוקדמת"],
+  "now.drop": ["Price drop", "ירידת מחיר"],
+  "now.rise": ["Price rise", "עליית מחיר"],
+  "now.hot": ["Hot deal", "הזדמנות חמה"],
+  "now.good": ["Good price", "מחיר טוב"],
+  "now.new": ["New offer", "הצעה חדשה"],
+  "now.update": ["Update", "עדכון"],
+  "available": ["available", "זמין"],
+  "until": ["until {date}", "עד {date}"],
   "why": ["Why it matters", "למה זה חשוב"],
   "watch": ["Worth knowing", "כדאי לדעת"],
   "checked": ["Checked {when}", "נבדק {when}"],
@@ -194,10 +204,10 @@ export class Voice {
     const when = new Date(iso);
     return Number.isNaN(+when) ? escape(iso) : new Intl.DateTimeFormat(this.locale, { timeZone: "Asia/Jerusalem", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }).format(when);
   }
+  flag = (code: string | null | undefined): string | null => (code && /^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0))) : null);
   country(code: string | null | undefined): string | null {
-    if (!code || !/^[A-Z]{2}$/.test(code)) return null;
-    const flag = String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0)));
-    return `${flag} ${new Intl.DisplayNames([this.locale], { type: "region" }).of(code) ?? code}`;
+    const flag = this.flag(code);
+    return flag && `${flag} ${new Intl.DisplayNames([this.locale], { type: "region" }).of(code!) ?? code}`;
   }
   unit = (id: string | null): string | null => (id ? (this.site(`kind.${id}`) ?? id.replaceAll("_", " ")) : null);
   edition = (id: string): string => this.site(`lang.${id}`) ?? id;

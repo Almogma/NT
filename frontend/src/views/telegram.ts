@@ -37,7 +37,7 @@ function example(what: Shown, s: Settings): Message {
 }
 
 /** Telegram's few tags, with nothing else let through. */
-export const telegramHtml = (text: string): Html => new Html(text.replace(/<(?!\/?(?:b|i|u|s|code|blockquote)>|blockquote expandable>)/g, "&lt;").replaceAll("<blockquote expandable>", "<blockquote>").replace(/<\/blockquote>\n/g, "</blockquote>"));
+export const telegramHtml = (text: string): Html => new Html(text.replace(/<a href="[^"]*">/g, "<u>").replaceAll("</a>", "</u>").replace(/<(?!\/?(?:b|i|u|s|code|blockquote)>|blockquote expandable>)/g, "&lt;").replaceAll("<blockquote expandable>", "<blockquote>").replace(/<\/blockquote>\n/g, "</blockquote>"));
 
 function preview(what: Shown, s: Settings): Html {
   const m = example(what, s);

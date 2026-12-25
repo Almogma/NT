@@ -1,4 +1,4 @@
-/** Draws the pictures of the bot's messages from the site's own art: `node telegram/draw-pictures.mjs`, and then the same with VITE_GAME=one-piece, which adds its blisters. Run both after a change of a product or of src/art.ts. */
+/** Draws the pictures of the bot's messages from the site's own art, over the official picture of a set where the owner chose one: `node telegram/draw-pictures.mjs`, and then the same with VITE_GAME=one-piece, which adds its blisters. Run both after a change of a product or of src/art.ts. */
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
@@ -17,9 +17,11 @@ const PACKAGES = {
 const server = await createServer({ root, logLevel: "error", server: { port: 5199 } });
 await server.listen();
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-await page.goto("http://localhost:5199/");
+const page = await browser.newPage({ viewport: { width: 1280, height: 960 } });
 const OTHER = process.env.VITE_GAME === "one-piece";
+// Another game's own files are copied beside it by the build only.
+if (OTHER) await page.route("**/sets/*.webp", (route) => route.fulfill({ path: `${root}../games/one-piece/public/sets/${route.request().url().split("/").at(-1)}` }));
+await page.goto("http://localhost:5199/");
 if (!OTHER) rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const jobs = await page.evaluate(async ([packages, only]) => {
@@ -27,19 +29,49 @@ const jobs = await page.evaluate(async ([packages, only]) => {
   return products.filter((p) => !only || p.kind === only).flatMap((p) => [[p.id, p.id, p.kind], ...(packages[p.kind] ?? []).map((unit) => [`${p.id}-${unit}`, p.id, unit])]);
 }, [PACKAGES, OTHER ? "blister" : null]);
 for (const [name, id, unit] of jobs) {
+  // First the drawing alone, to see how much of its frame it fills.
   await page.evaluate(async ([id, unit]) => {
-    const { drawing, themeOf } = await import("/src/art.ts");
+    const { drawing } = await import("/src/art.ts");
     const { productById } = await import("/src/data.ts");
+    document.documentElement.dir = "ltr";
+    document.body.innerHTML = `<div id="shot" style="position:fixed;inset:0;z-index:9999;overflow:hidden;background:#0f0"><div id="art" style="position:absolute;left:0;top:0;width:1280px;height:960px;transform-origin:0 0">${drawing(productById.get(id), unit)}</div></div>`;
+    const svg = document.querySelector("#art > *");
+    svg.style.cssText = "display:block;width:100%;height:100%;background:none;border:0;margin:0;max-width:none;max-height:none;filter:none";
+    for (const shadow of svg.querySelectorAll(".art-shadow")) shadow.remove();
+    await document.fonts.ready;
+  }, [id, unit]);
+  const alone = (await page.locator("#shot").screenshot()).toString("base64");
+  await page.evaluate(async ([id, unit, alone]) => {
+    const { themeOf } = await import("/src/art.ts");
+    const { productById, setOfProduct } = await import("/src/data.ts");
+    const image = await createImageBitmap(new Blob([Uint8Array.from(atob(alone), (c) => c.charCodeAt(0))]));
+    const canvas = new OffscreenCanvas(1280, 960).getContext("2d");
+    canvas.drawImage(image, 0, 0);
+    const { data } = canvas.getImageData(0, 0, 1280, 960);
+    let [x, y, right, bottom] = [1280, 960, 0, 0];
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i] < 8 && data[i + 1] > 247 && data[i + 2] < 8) continue;
+      const [px, py] = [(i / 4) % 1280, Math.floor(i / 4 / 1280)];
+      [x, y, right, bottom] = [Math.min(x, px), Math.min(y, py), Math.max(right, px), Math.max(bottom, py)];
+    }
+    const [w, h] = [right - x, bottom - y];
     const product = productById.get(id);
     const [deep, main, light] = themeOf(product).colours;
-    document.documentElement.dir = "ltr";
-    document.body.innerHTML = `<div id="shot" style="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%, ${main} 0, ${deep} 62%, #120e0b 120%)">
-      <div style="position:absolute;width:640px;height:640px;border-radius:50%;border:90px solid ${light};opacity:.10"></div><div id="art" style="position:relative;width:840px;height:630px;filter:drop-shadow(0 24px 40px #0008)">${drawing(product, unit)}</div></div>`;
-    const art = document.querySelector("#art > *");
-    art.style.cssText = "display:block;width:100%;height:100%;background:none;border:0;margin:0";
-    await document.fonts.ready;
-    await Promise.all([...document.images].map((i) => { i.loading = "eager"; return i.decode().catch(() => {}); }));
-  }, [id, unit]);
+    const official = setOfProduct.get(id)?.picture;
+    const shot = document.querySelector("#shot");
+    shot.style.background = official?.cut_out ? "#fff" : `radial-gradient(circle at 50% 45%, ${main} 0, ${deep} 62%, #120e0b 120%)`;
+    shot.insertAdjacentHTML("afterbegin", official
+      ? `<img src="./sets/${official.file}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${official.cut_out ? "contain" : "cover"}">`
+      : `<div style="position:absolute;left:210px;top:50px;width:860px;height:860px;box-sizing:border-box;border-radius:50%;border:110px solid ${light};opacity:.10"></div>`);
+    const art = document.querySelector("#art");
+    // As large as the frame allows, or small in a corner of the set's own picture, where it says how the set is sold.
+    const scale = Math.min((official ? 380 : 1060) / w, (official ? 400 : 780) / h);
+    const [toX, toY] = official ? [1280 - 44 - w * scale, 960 - 44 - h * scale] : [(1280 - w * scale) / 2, (960 - h * scale) / 2];
+    art.style.transform = `translate(${toX - x * scale}px,${toY - y * scale}px) scale(${scale})`;
+    art.style.filter = "drop-shadow(0 18px 30px #000a)";
+    if (official && unit === product.kind && unit !== "blister") art.remove();
+    await Promise.all([...document.images].map((i) => i.decode()));
+  }, [id, unit, alone]);
   await page.locator("#shot").screenshot({ path: `${out}/${name}.jpg`, type: "jpeg", quality: 82 });
 }
 writeFileSync(new URL("pictures.ts", import.meta.url), `/** Made by draw-pictures.mjs: the files in public/bot. */\nexport const PICTURES: readonly string[] = ${JSON.stringify(readdirSync(out).map((name) => name.replace(/\.jpg$/, "")).toSorted(), null, 2)};\n`);

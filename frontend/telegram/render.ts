@@ -3,7 +3,7 @@ import { PICTURES } from "./pictures";
 import type { Marks, Settings } from "./settings";
 import { about } from "./categories";
 import { ships } from "./shipping";
-import { ONE_PIECE, TRUSTED, trusted } from "./trust";
+import { ONE_PIECE, OPEN, TRUSTED, trusted } from "./trust";
 import type { Card, Change, Event, ListedShop, Said } from "./types";
 import { Voice, escape, type Word } from "./words";
 
@@ -21,6 +21,8 @@ export interface Message {
   text: string;
   photo: string | null;
   silent?: boolean;
+  /** A real photo with the text below it. Otherwise the picture is a link's preview, which allows a longer text. */
+  large?: boolean;
   buttons: Button[][];
 }
 export interface Context {
@@ -66,7 +68,8 @@ export function hash(text: string): string {
 
 export function picture(product: string, unit: string | null): string | null {
   const name = [`${product}-${unit}`, product].find((n) => PICTURES.includes(n));
-  return name ? `${SITE}bot/${name}.jpg` : null;
+  // Telegram and Discord keep a picture by its address: raise the number when the pictures are drawn again.
+  return name ? `${SITE}bot/${name}.jpg?v=2` : null;
 }
 
 export const bold = (text: string): string => `<b>${text}</b>`;
@@ -240,20 +243,70 @@ export function renderCard(card: Card, settings: Settings, context: Context = {}
   return { text: assemble(v, [[head, card.game === ONE_PIECE ? "🏴‍☠️ One Piece" : null], warning(v, card), ...cardBody(v, card, settings)]), photo: settings.images ? picture(card.product.id, card.product.unit) : null, buttons: finish(cardButtons(v, card, context), context) };
 }
 
+const NOW: Record<string, Word> = {
+  restock: "now.restock", new_preorder: "now.preorder", price_drop: "now.drop", price_rise: "now.rise", super_hot: "now.hot", hot_deal: "now.hot",
+  shipmycards_deal: "now.hot", good_price: "now.good", new_product: "now.new", sealed_case: "now.new", trusted_offer: "now.new", one_piece: "now.new", wholesale: "now.new",
+};
+const CLOSED = new Set(["sold_out"]);
+
+/** News of an offer in few lines, in the order that the owner asked for: shop, status, product, price, code, kind of order. */
+function alertLines(v: Voice, event: Event, card: Card, settings: Settings, ended: boolean): (string | null)[] {
+  const { product, supplier: shop, price, purchase, shipping } = card;
+  const open = !ended && OPEN.has(purchase.state);
+  const closed = ended || CLOSED.has(purchase.state);
+  const status = ended ? v.t("ended") : joined([v.t(NOW[event.category] ?? "now.update"), open && v.t("available"), closed && v.state(purchase.state)]).replace(" · ", " / ");
+  const named = (v.he && product.name_he) || product.name;
+  const title = joined([v.unit(product.unit), v.keep(escape(product.unit ? named.replace(/^(?:Booster Pack|Blister) /i, "") : named))]);
+  const url = web(card.url);
+  const now = price.minor !== null && price.currency ? { minor: price.minor, currency: price.currency } : null;
+  const told = event.changes?.some((c) => c.field === "price") ? changeLines(v, event.changes.filter((c) => c.field === "price"), price.currency)[0]! : null;
+  const flag = v.flag(shop?.country);
+  return [
+    `${flag || "🏪"} ${bold(joined([v.keep(card.game === ONE_PIECE ? "One Piece" : "Naruto"), shop && shopName(v, shop.name)]))}`,
+    `${open ? "🟢" : closed ? "🔴" : "🟡"} ${bold(status)}`,
+    url ? `<a href="${escape(url)}">${title}</a>` : title,
+    `💰 ${now ? `${v.price(now, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : v.t("price.none")}`,
+    settings.detail !== "short" && told ? `${event.category === "price_rise" ? "📈" : "📉"} ${told}` : null,
+    settings.detail !== "short" && price.premium !== null && price.premium <= 0 && premium(v, card) ? `🎯 ${premium(v, card)}` : null,
+    `📦 ${joined([product.code && `<code>${escape(product.code)}</code>`, v.edition(product.language)])}`,
+    `🏷 ${joined([v.state(purchase.state), purchase.deadline && v.t("until", { date: v.day(purchase.deadline) })])}`,
+    `🛡 ${shop?.credibility == null ? v.t("credibility.none") : v.t("credibility", { n: shop.credibility })}`,
+    `🚚 ${(["israel", "usa"] as const).map((to) => `${v.t(`to.${to}`)} ${mark(shipping[to])}`).join(" · ")}`,
+  ];
+}
+/** The shop, the whole offer, and what the owner may keep or silence. */
+function alertButtons(v: Voice, card: Card, context: Context, category: string): Button[][] {
+  if (context.example) return cardButtons(v, card, context, category);
+  const buy = web(card.url);
+  const [[save] = [], [mute] = []] = markButtons(v, card, context.marks);
+  return [
+    [...(buy ? [{ text: v.t("button.buy"), url: buy, style: COLOUR[category] ?? ("primary" as const) }] : []), { text: v.t("button.details"), callback_data: `c:${hash(card.id)}` }],
+    [save, mute].filter((b): b is Button => Boolean(b)),
+  ];
+}
+/** What Telegram counts: the text without its tags. */
+const length = (text: string): number => text.replace(/<[^>]*>/g, "").replace(/&\w+;/g, "&").length;
+const CAPTION = 1024;
+
 /** One piece of news. `ended` marks an old message whose offer closed since. */
 export function renderEvent(event: Event, settings: Settings, context: Context = {}, ended = false): Message {
   const v = new Voice(settings, context.rates);
-  const { icon, name } = v.category(event.category === "sealed_case" && event.card ? "trusted_offer" : about(event).includes("news") ? "news" : event.category);
+  const { icon, name } = v.category(about(event).includes("news") ? "news" : event.category);
   const { card, supplier } = event;
-  const head = [event.tags?.includes("test") && `🧪 <i>${v.t("test")}</i>`, context.example && `🧪 <i>${v.t("example")}</i>`, ended ? `⛔ ${bold(v.t("ended"))}` : null, `${icon} ${bold(name)}`, card?.game === ONE_PIECE && event.category !== "one_piece" ? "🏴‍☠️ One Piece" : null].filter((r): r is string => Boolean(r));
+  const marks = [event.tags?.includes("test") && `🧪 <i>${v.t("test")}</i>`, context.example && `🧪 <i>${v.t("example")}</i>`].filter((r): r is string => Boolean(r));
+  const head = [...marks, `${icon} ${bold(name)}`];
   const also = (event.also ?? []).slice(0, 5).map(({ title, url }) => { const to = web(url); const text = escape(v.pick(title)); return `• ${to ? `<a href="${escape(to)}">${text}</a>` : text}`; });
   if (also.length) also.unshift(bold(v.t("also")));
   const changes = event.changes?.length ? [bold(v.t("changed")), ...changeLines(v, event.changes, card?.price.currency ?? null)] : [];
   if (card) {
+    const more = settings.detail === "full" ? cardBody(v, card, settings, true).slice(1).flat().filter((r): r is string => Boolean(r) && r !== FOLD) : [];
+    const text = assemble(v, [marks, ended || context.example ? [] : warning(v, card), alertLines(v, event, card, settings, ended), more.length ? [FOLD, ...more] : [], also]);
+    const photo = settings.images ? picture(card.product.id, card.product.unit) : null;
     return {
-      text: assemble(v, [head, ended || context.example ? [] : warning(v, card), changes, ...cardBody(v, card, settings, event.changes?.some((c) => c.field === "price")), also]),
-      photo: settings.images ? picture(card.product.id, card.product.unit) : null,
-      buttons: finish(cardButtons(v, card, context, event.category), context),
+      text,
+      photo,
+      large: photo !== null && length(text) <= CAPTION,
+      buttons: finish(alertButtons(v, card, context, event.category), context),
     };
   }
   const shop = supplier ? [...shopLines(v, supplier), shippingLine(v, supplier)] : [];
