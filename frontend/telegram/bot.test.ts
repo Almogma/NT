@@ -11,7 +11,8 @@ import { DEFAULTS, decide, decode, encode, modeOf, nextHour, type Marks, type Se
 import { Store } from "./store";
 import type { Card, Cards, Event } from "./types";
 import schema from "./schema.sql?raw";
-import worker, { onMessage, onPress, sha256, tick, webhookSecret, type Env } from "./worker";
+import { mailMessage, shopOf } from "./mail";
+import worker, { onMail, onMessage, onPress, sha256, tick, webhookSecret, type Env } from "./worker";
 
 /** D1 is SQLite, so the real statements run here. */
 function database(): D1Database {
@@ -452,6 +453,60 @@ test("only Telegram may call the bot", async () => {
   expect((await worker.fetch(new Request("https://bot.example/"), env)).status).toBe(404);
   const health = await (await worker.fetch(new Request("https://bot.example/health"), env)).text();
   expect(health).not.toContain(String(OWNER));
+});
+
+const mail = (more: object = {}, key = "k") => new Request("https://bot.example/mail", { method: "POST", headers: { authorization: `Bearer ${key}` }, body: JSON.stringify({ id: "m1", from: "Tom <news@mail.shop.example>", subject: "Back in stock", at: new Date(NOW).toISOString(), ...more }) });
+const post = (request: Request) => onMail(env, { call, store }, request, NOW);
+
+test("a shop's mail becomes one push, however often it is sent", async () => {
+  expect(await post(mail())).toBe(401); // no key was made
+  await store.put("mail_key", await sha256("k"));
+  expect(await post(mail({}, "wrong"))).toBe(401);
+  for (const bad of [{ id: 1 }, { id: "a b" }, { at: "soon" }, { subject: null }, { from: "x".repeat(20_001) }]) expect(await post(mail(bad)), JSON.stringify(bad).slice(0, 40)).toBe(400);
+  expect(await post(new Request("https://bot.example/mail", { method: "POST", headers: { authorization: "Bearer k" }, body: "null" }))).toBe(400);
+  fail = new TelegramError("sendMessage: 500", 500);
+  expect(await post(mail())).toBe(503);
+  fail = null;
+  expect([await post(mail()), await post(mail())]).toEqual([200, 200]);
+  expect(calls).toHaveLength(1);
+  expect(calls[0]!.body.text).toContain("Tom &amp; &lt;Jerry&gt;");
+  expect(calls[0]!.body.reply_markup.inline_keyboard[0][0].url).toBe("https://shop.example/");
+  expect(await post(mail({ id: "old", at: new Date(NOW - 4 * 86_400_000).toISOString() }))).toBe(200);
+  await store.toggle("muted", "shop", NOW);
+  expect(await post(mail({ id: "muted" }))).toBe(200);
+  expect(calls).toHaveLength(1);
+  // Nothing of the mail stays.
+  expect(JSON.stringify([(await env.DB.prepare("SELECT * FROM mails").all()).results, [...(await store.memory()).meta]])).not.toMatch(/Back in|news@/);
+});
+
+test("a stranger's mail cannot write links, tags or hidden signs", () => {
+  const m = mailMessage({ id: "x", from: '"<b>Bank</b>" <a@evil.example>', subject: `<a href="https://evil.example">win</a> https://evil.example \u202Eabc\n${"x".repeat(500)}`, at: new Date(NOW).toISOString() }, data, settings({ language: "en" }), none.muted)!;
+  wellFormed(m.text);
+  expect(m.buttons).toEqual([]);
+  expect(m.text).not.toMatch(/<a |\u202E/);
+  expect(m.text.replace(/<code>.*?<\/code>/g, "")).not.toContain("evil");
+  expect(Math.max(...m.text.split("\n").map((l) => l.length))).toBeLessThan(260);
+  const at = (domain: string, url = "https://www.shop.example/en/") => shopOf(domain, [{ ...data.suppliers[0]!, url }])?.id ?? null;
+  expect([at("shop.example"), at("mail.shop.example"), at("notshop.example"), at("shop.example.evil.example"), at("ebay.example", "https://ebay.example/str/tom")]).toEqual(["shop", "shop", null, null, null]);
+});
+
+test("only the owner gets a mail key, once, and only its hash stays", async () => {
+  await write("/mail new", 7);
+  expect((await store.memory()).meta.has("mail_key")).toBe(false);
+  calls = [];
+  await write("/mail");
+  expect(calls[0]!.body.text).toContain("/mail new");
+  await write("/mail new");
+  const text = calls[1]!.body.text as string;
+  const key = /<code>([0-9a-f]{64})<\/code>/.exec(text)![1]!;
+  expect(text).toContain("<code>https://bot.example/mail</code>");
+  expect((await store.memory()).meta.get("mail_key")).toBe(await sha256(key));
+  expect(await post(mail({}, key))).toBe(200);
+  await write("/mail");
+  expect(calls.at(-1)!.body.text).not.toContain(key);
+  await write("/mail new");
+  expect(await post(mail({ id: "m2" }, key))).toBe(401);
+  expect((await worker.fetch(new Request("https://bot.example/mail"), env)).status).toBe(404);
 });
 
 test("no error shows the token", async () => {

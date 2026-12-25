@@ -140,6 +140,14 @@ const texts = {
   "post.shop": ["Links to the site of {name}", "מקשר לאתר של {name}"],
   "post.named": ["Mentions {name}, which proves nothing", "מזכיר את {name}, וזה לא מוכיח כלום"],
   "post.kept": ["Fixed rules read the text. It was not saved.", "הטקסט נקרא לפי כללים קבועים ולא נשמר."],
+  "mail": ["📬 Shops' mails", "📬 מיילים מחנויות"],
+  "mail.none": ["Not connected yet. /mail new makes a key for the script in your Google account.", "עוד לא מחובר. הפקודה /mail new יוצרת מפתח לתוכנית שבחשבון Google שלך."],
+  "mail.ready": ["A key exists. Last mail: {when}. /mail new makes another key, and the old one stops working.", "יש מפתח. מייל אחרון: {when}. הפקודה /mail new יוצרת מפתח אחר, והקודם מפסיק לעבוד."],
+  "mail.never": ["none yet", "עוד לא הגיע"],
+  "mail.key": ["Paste these two into the script. The key is shown only this once, and any earlier key no longer works.", "את שני אלה מדביקים בתוכנית. המפתח מוצג רק הפעם, ומפתח קודם כבר לא עובד."],
+  "mail.address": ["Address", "כתובת"],
+  "mail.secret": ["Key", "מפתח"],
+  "mail.hide": ["After pasting, delete this message. Whoever has the key can send you pushes in the shops' name.", "אחרי ההדבקה כדאי למחוק את ההודעה הזאת. מי שמחזיק במפתח יכול לשלוח לך פושים בשם החנויות."],
   "unknown": ["I don't know this command.", "אני לא מכיר את הפקודה הזאת."],
   "toast.saved": ["Saved", "נשמר"],
   "toast.unsaved": ["Removed from the list", "הוסר מהרשימה"],
@@ -162,6 +170,8 @@ const plain = (text: string, buttons: Button[][]): Message => ({ text, photo: nu
 
 export const COMMANDS = ["hot", "latest", "english", "japanese", "israel", "usa", "shipmycards", "cases", "onepiece", "prices", "drops", "restocks", "suppliers", "releases", "watchlist", "status", "daily", "settings", "help"] as const satisfies readonly Text[];
 export type Command = (typeof COMMANDS)[number];
+/** With the one that is no page: it makes a key. */
+export const ALL_COMMANDS = [...COMMANDS, "mail"] as const satisfies readonly Text[];
 
 export function menu(w: World): Message {
   const v = voice(w);
@@ -172,9 +182,18 @@ export function menu(w: World): Message {
   );
 }
 
+/** The state of the shops' mails, or a new key, which is shown once and kept nowhere. */
+export function mailPage(settings: Settings, state: { ready: boolean; last: number | null } | { address: string; key: string }): Message {
+  const v = new Voice(settings);
+  const title = [bold(say(settings, "mail"))];
+  if (!("key" in state)) return plain(assemble(v, [title, [state.ready ? say(settings, "mail.ready", { when: state.last ? v.moment(new Date(state.last).toISOString()) : say(settings, "mail.never") }) : say(settings, "mail.none")]]), []);
+  const field = (name: Text, value: string): string[] => [`${bold(say(settings, name))}`, `<code>${escape(value)}</code>`];
+  return plain(assemble(v, [title, [say(settings, "mail.key")], field("mail.address", state.address), field("mail.secret", state.key), [say(settings, "mail.hide")]]), []);
+}
+
 export function help(w: World): Message {
   const v = voice(w);
-  return plain(assemble(v, [[bold(say(w.settings, "help"))], COMMANDS.map((c) => `/${c} · ${say(w.settings, c).replace(/^\S+ /, "")}`), [say(w.settings, "help.text")]]), [menuRow(w)]);
+  return plain(assemble(v, [[bold(say(w.settings, "help"))], ALL_COMMANDS.map((c) => `/${c} · ${say(w.settings, c).replace(/^\S+ /, "")}`), [say(w.settings, "help.text")]]), [menuRow(w)]);
 }
 
 // ---------- Offers ----------

@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS events (
   sent_at INTEGER,
   note TEXT
 );
+-- Shops' mails that were told of: the mail's id and the time, and nothing of the mail itself.
+CREATE TABLE IF NOT EXISTS mails (id TEXT PRIMARY KEY, at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS events_waiting ON events (status, next_at);
 CREATE INDEX IF NOT EXISTS events_key ON events (key, sent_at);
 CREATE INDEX IF NOT EXISTS events_at ON events (at);

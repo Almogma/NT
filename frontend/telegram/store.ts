@@ -73,6 +73,12 @@ export class Store {
     const { results } = await this.db.prepare("SELECT json FROM events WHERE at >= ? ORDER BY at DESC LIMIT 200").bind(iso).all<{ json: string }>();
     return results.map((r) => JSON.parse(r.json) as Event);
   }
+  /** False when this mail was taken before. */
+  async takeMail(id: string, now: number): Promise<boolean> {
+    return (await this.db.prepare("INSERT OR IGNORE INTO mails VALUES (?, ?)").bind(id, now).run()).meta.changes > 0;
+  }
+  returnMail = (id: string): Promise<unknown> => this.db.prepare("DELETE FROM mails WHERE id = ?").bind(id).run();
+  lastMail = async (): Promise<number | null> => (await this.db.prepare("SELECT MAX(at) AS at FROM mails").first<{ at: number | null }>())?.at ?? null;
   async delivery(now: number): Promise<{ sent: number; waiting: number; failed: number }> {
     const row = await this.db
       .prepare(`SELECT SUM(status = 'sent' AND sent_at > ?1) AS sent, SUM(status IN ${WAITING}) AS waiting, SUM(status = 'dead' AND at > ?2) AS failed FROM events`)
