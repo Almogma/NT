@@ -1439,5 +1439,82 @@
     "next_step": "Ask whether it will sell sealed NT-01 boxes and ship them.",
     "next_step_he": "לשאול אם היא תמכור בוקסים אטומים של NT-01 ותשלח אותם.",
     "found_at": "2026-12-25T07:12:00Z"
+  },
+  {
+    "id": "amiami",
+    "name": "AmiAmi",
+    "country": "JP",
+    "website": "https://www.amiami.com/eng/",
+    "reason": "A large Japanese figure and hobby shop. Its shipping table lists EMS, DHL and air parcel to Israel. No Naruto or One Piece card box was found there by search.",
+    "reason_he": "חנות יפנית גדולה של דמויות ותחביבים. בטבלת המשלוחים שלה יש EMS, DHL וחבילה אווירית לישראל. בחיפוש לא נמצא אצלה בוקס קלפים של נארוטו או One Piece.",
+    "next_step": "Look for card boxes on its site by hand.",
+    "next_step_he": "לחפש באתר שלה ידנית בוקסים של קלפים.",
+    "found_at": "2026-12-25T08:01:00Z"
+  },
+  {
+    "id": "evolution-tcg-nl",
+    "name": "Evolution TCG",
+    "country": "NL",
+    "website": "https://evlutcg.com/",
+    "reason": "Sells sealed One Piece cases and says it ships worldwide, but Trustpilot shows 3.3 from 42 reviews, with several 2026 reports of paid pre-orders not delivered. Its terms bar crawling.",
+    "reason_he": "מוכרת קייסים אטומים של One Piece וכותבת שהיא שולחת לכל העולם, אבל ב-Trustpilot יש לה 3.3 לפי 42 ביקורות, עם כמה דיווחים מ-2026 על הזמנות ששולמו ולא הגיעו. התקנון אוסר סריקה.",
+    "next_step": "Do not prepay. Check by hand only.",
+    "next_step_he": "לא לשלם מראש. לבדוק ידנית בלבד.",
+    "found_at": "2026-12-25T08:01:00Z"
+  },
+  {
+    "id": "gc-hobby",
+    "name": "GC Hobby",
+    "country": "US",
+    "website": "https://gchobby.com/",
+    "reason": "Lists sealed One Piece cases and sleeved boosters, in Picayune, Mississippi. It cancels orders sent to mail forwarders, and Israel is not among the countries shown. Its terms bar crawling.",
+    "reason_he": "מציגה קייסים ובוסטרים מוסלבים של One Piece, בפיקיון, מיסיסיפי. היא מבטלת הזמנות לחברות שילוח, וישראל לא מופיעה בין המדינות. התקנון אוסר סריקה.",
+    "next_step": "Not usable with a forwarder. Check by hand only.",
+    "next_step_he": "לא מתאימה למשלוח דרך חברת שילוח. לבדוק ידנית בלבד.",
+    "found_at": "2026-12-25T08:01:00Z"
+  },
+  {
+    "id": "trade-shop-us",
+    "name": "Trade Shop",
+    "country": "US",
+    "website": "https://www.tradeshop.com/",
+    "reason": "A shop in Crossroads, Texas, that sells English One Piece boxes and ships only inside the US. No Naruto was seen. Its terms bar crawling.",
+    "reason_he": "חנות בקרוסרודס, טקסס, שמוכרת בוקסים של One Piece באנגלית ושולחת רק בתוך ארה\"ב. נארוטו לא נראה. התקנון אוסר סריקה.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
+    "found_at": "2026-12-25T08:01:00Z"
+  },
+  {
+    "id": "double-infinity-gaming",
+    "name": "Double Infinity Gaming",
+    "country": "US",
+    "website": "https://doubleinfinitygaming.com/",
+    "reason": "A shop in Royal Palm Beach, Florida, that says it ships to the US and most regions of the world. No Naruto was seen. Its terms bar crawling.",
+    "reason_he": "חנות ברויאל פאלם ביץ', פלורידה, שכותבת שהיא שולחת לארה\"ב ולרוב האזורים בעולם. נארוטו לא נראה. התקנון אוסר סריקה.",
+    "next_step": "Check by hand only, and ask about Israel and NT-01.",
+    "next_step_he": "לבדוק ידנית בלבד, ולשאול על ישראל ועל NT-01.",
+    "found_at": "2026-12-25T08:01:00Z"
+  },
+  {
+    "id": "kyzen-tcg",
+    "name": "KyZen TCG",
+    "country": "AU",
+    "website": "https://kyzentcg.com.au/",
+    "reason": "Lists an English NT-01 box on pre-order at AUD 329. It ships abroad only where the checkout offers it, and names no countries. No street address or reviews were found.",
+    "reason_he": "מציגה בוקס NT-01 באנגלית בהזמנה מוקדמת ב-329 דולר אוסטרלי. היא שולחת לחו\"ל רק למדינות שמופיעות בקופה, ולא כתוב לאילו. לא נמצאו כתובת או ביקורות.",
+    "next_step": "Look for its company details and reviews.",
+    "next_step_he": "לחפש את פרטי החברה שלה וביקורות.",
+    "found_at": "2026-12-25T08:01:00Z"
+  },
+  {
+    "id": "rare-cards-japan",
+    "name": "Rare Cards Japan",
+    "country": "HK",
+    "website": "https://rarecardsjapan.com/",
+    "reason": "Sells sealed Japanese One Piece cases and says it ships worldwide, but Israel is not among the 44 countries it shows, and no reviews were found.",
+    "reason_he": "מוכרת קייסים יפניים אטומים של One Piece וכותבת שהיא שולחת לכל העולם, אבל ישראל לא מופיעה בין 44 המדינות שלה, ולא נמצאו ביקורות.",
+    "next_step": "Do not prepay before reviews are found.",
+    "next_step_he": "לא לשלם מראש לפני שנמצאות ביקורות.",
+    "found_at": "2026-12-25T08:01:00Z"
   }
 ]
