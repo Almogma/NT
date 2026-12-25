@@ -3342,5 +3342,23 @@
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": true
+  },
+  {
+    "id": "shop-fnac-op-18-blister",
+    "name": "Fnac: OP-18 blister",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.fnac.com/Cartes-a-collectionner-One-Piece-OP18-Booster-Blister/a23540948/w-4",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "fnac",
+      "product": "op-18-blister-fr",
+      "unit": "blister"
+    },
+    "terms_url": "https://www.fnac.com/Help/cgv-fnac",
+    "terms_checked_at": "2026-12-25T08:06:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading in the part that could be read. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
   }
 ]

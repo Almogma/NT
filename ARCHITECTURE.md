@@ -101,7 +101,7 @@ The change log says what changed. `evidence.py` says how each value is known. A 
 
 GitHub's schedule, which may come hours late or not at all in a young repository, and the job `next` in `monitor.yml`: each pass starts the one after it, once the wait timer of the environment `monitor-timer` has run. No machine runs during the wait. Only the newest run goes on, and a wait shorter than 20 minutes stops the chain, so it cannot race.
 
-Between whole passes the bot's Worker starts `quick.yml` every ten minutes, when it has a token for that. Such a short pass reads up to ten awaited pages of each game (`State.quick`), at most two of one store, and does nothing while a whole pass runs or is about to. It leaves `ran_at`, the health of the Worker and the run log alone, so a chain that stopped is still seen.
+Between whole passes the bot's Worker starts `quick.yml` every five minutes, when it has a token for that. Such a short pass reads up to ten awaited pages of each game (`State.quick`), at most two of one store, and does nothing while a whole pass runs or is about to. It leaves `ran_at`, the health of the Worker and the run log alone, so a chain that stopped is still seen.
 
 ### The daily research
 

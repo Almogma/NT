@@ -1,7 +1,7 @@
 name: Quick check
 
 # Between two whole passes of monitor.yml, reads only a few pages: boxes, cases and blisters at
-# reliable shops, and first what is sold out there. The bot's Worker starts it every ten minutes.
+# reliable shops, and first what is sold out there. The bot's Worker starts it every five minutes.
 # It starts nothing itself, so the chain of whole passes goes on as if it were not there.
 on:
   workflow_dispatch:
