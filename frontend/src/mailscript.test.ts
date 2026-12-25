@@ -42,7 +42,7 @@ test("the mail script tells of each new mail once, and again when the bot did no
   expect(g.state.triggers).toEqual(["look:1"]);
   g.look();
   expect(g.sent).toEqual([]);
-  mails.unshift({ id: "b", at: Date.now() + 2, subject: "x".repeat(900) }, { id: "a", at: Date.now() + 1, subject: "Back in stock" });
+  mails.unshift({ id: "b", at: Date.now() + 2, subject: `Available: ${"x".repeat(900)}` }, { id: "a", at: Date.now() + 1, subject: "Back in stock" });
   g.state.answer = 500;
   expect(g.look).toThrow("500");
   g.state.answer = 200;
@@ -59,7 +59,7 @@ test("the bot takes the script's invented mail, and one that it can't read does 
   g.install();
   g.test();
   expect(readMail(JSON.stringify(g.sent[0]))).toEqual(g.sent[0]);
-  const odd = google([{ id: "x", at: Date.now() + 60_000, subject: "?" }]);
+  const odd = google([{ id: "x", at: Date.now() + 60_000, subject: "Naruto" }]);
   odd.install();
   odd.state.answer = 400;
   odd.look();
@@ -68,6 +68,18 @@ test("the bot takes the script's invented mail, and one that it can't read does 
   expect(odd.sent).toEqual([]);
   odd.state.answer = 401;
   expect(odd.test).toThrow("/mail new");
+});
+
+test("letters, codes and orders of a shop stay in the mailbox", () => {
+  const subjects = {
+    told: ["NT-01 is back in stock!", "Naruto pre-orders are live", "Your waitlisted item is available", "Le produit est de nouveau disponible"],
+    kept: ["Re: Naruto booster boxes in stock?", "RE: available for Israel", "Your sign-in code: 482910", "482910 is available as your code", "Order #1182 confirmed", "Your order is available", "Merry Christmas"],
+  };
+  const mails = [...subjects.told, ...subjects.kept].map((subject, n) => ({ id: `m${n}`, at: Date.now() + 60_000, subject }));
+  const g = google(mails);
+  g.install();
+  g.look();
+  expect(g.sent.map((s) => s.subject).toSorted()).toEqual(subjects.told.toSorted());
 });
 
 test("the mail script may see headers only", () => {
