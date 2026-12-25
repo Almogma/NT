@@ -132,7 +132,7 @@ for (const path of ["", "one-piece/"]) {
     await expect(rows).toHaveCount(promised);
     await expect(page.locator("#main .group-title")).toHaveCount(0);
     // The figure in the ring. The real data may have no such store on some days, and then the page says so.
-    const scores = (await rows.locator("summary").allTextContents()).map((x) => Number(/(\d+) of 100/.exec(x)![1]));
+    const scores = (await rows.locator("> details > summary").allTextContents()).map((x) => Number(/(\d+) of 100/.exec(x)![1]));
     expect(scores.every((n) => n >= 65)).toBe(true);
     expect(scores).toEqual(scores.toSorted((a, b) => b - a));
     await expect(page.locator(".ready-why")).toContainText("65");
