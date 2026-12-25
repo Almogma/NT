@@ -1,5 +1,13 @@
 [
   {
+    "ref": "ace-cards-my",
+    "topic": "contact",
+    "attempted_at": "2026-12-24T22:31:20.587558Z",
+    "verified_at": "2026-12-24T22:31:20.587558Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "asmodee-nl",
     "topic": "contact",
     "attempted_at": "2026-12-24T10:25:57.480758Z",
@@ -48,6 +56,38 @@
     "reason": "unclear"
   },
   {
+    "ref": "hobbydigi",
+    "topic": "contact",
+    "attempted_at": "2026-12-24T22:31:27.621238Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "hobbylink-japan",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T04:31:45.272344Z",
+    "verified_at": "2026-12-25T04:31:45.272344Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "kira-cards",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T04:31:45.560368Z",
+    "verified_at": "2026-12-25T04:31:45.560368Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "kworld-tcg",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T04:31:46.022070Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "lorenzone",
     "topic": "contact",
     "attempted_at": "2026-12-24T04:30:34.941266Z",
@@ -86,6 +126,46 @@
     "verified_at": "2026-12-24T04:30:34.941293Z",
     "failures": 0,
     "reason": null
+  },
+  {
+    "ref": "pizzacards-il",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T04:31:46.183073Z",
+    "verified_at": "2026-12-25T04:31:46.183073Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "play-in",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T04:31:46.362338Z",
+    "verified_at": "2026-12-25T04:31:46.362338Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "plugstars-ath",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T04:31:46.592644Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "barred"
+  },
+  {
+    "ref": "rotemz",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T04:31:46.906510Z",
+    "verified_at": "2026-12-25T04:31:46.906510Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "smartoys",
+    "topic": "contact",
+    "attempted_at": "2026-12-24T22:31:23.745313Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "toywiz",
@@ -176,6 +256,30 @@
     "reason": null
   },
   {
+    "ref": "offer:jumanji/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T22:24:51.138659Z",
+    "verified_at": "2026-12-24T22:24:51.138659Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:kantgame21/nt-01-ja/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T04:31:44.570614Z",
+    "verified_at": "2026-12-25T04:31:44.570614Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:kantgame21/nt-01-ja/booster_case",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T04:31:44.428419Z",
+    "verified_at": "2026-12-25T04:31:44.428419Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:onytcg/nt-01-en/booster_box",
     "topic": "listing",
     "attempted_at": "2026-12-24T04:30:34.941201Z",
@@ -208,6 +312,14 @@
     "reason": null
   },
   {
+    "ref": "offer:rgfk/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-24T22:31:31.540506Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
     "ref": "offer:stalozaidimai/nt-01-en/booster_box",
     "topic": "listing",
     "attempted_at": "2026-12-24T16:27:23.448831Z",
@@ -228,6 +340,38 @@
     "topic": "listing",
     "attempted_at": "2026-12-24T04:30:34.941162Z",
     "verified_at": "2026-12-24T04:30:34.941162Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:the-one-piece-vault/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T04:31:44.333634Z",
+    "verified_at": "2026-12-25T04:31:44.333634Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "playmat-arriving-en/global/accessory",
+    "topic": "msrp",
+    "attempted_at": "2026-12-24T22:31:29.468632Z",
+    "verified_at": "2026-12-24T22:31:29.468632Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "playmat-arriving-ja/japan/accessory",
+    "topic": "msrp",
+    "attempted_at": "2026-12-24T22:31:30.434186Z",
+    "verified_at": "2026-12-24T22:31:30.434186Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "ace-cards-my",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T22:31:19.608158Z",
+    "verified_at": "2026-12-24T22:31:19.608158Z",
     "failures": 0,
     "reason": null
   },
@@ -264,6 +408,14 @@
     "reason": null
   },
   {
+    "ref": "bdv",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T22:31:25.649592Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "blackfire",
     "topic": "payments",
     "attempted_at": "2026-12-24T16:27:36.747229Z",
@@ -298,10 +450,10 @@
   {
     "ref": "gametrade",
     "topic": "payments",
-    "attempted_at": "2026-12-24T16:32:17.767805Z",
-    "verified_at": "2026-12-24T16:27:33.271244Z",
-    "failures": 1,
-    "reason": "unclear"
+    "attempted_at": "2026-12-24T22:31:18.530975Z",
+    "verified_at": "2026-12-24T22:31:18.530975Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "general-card-shop-hk",
@@ -320,9 +472,49 @@
     "reason": "unclear"
   },
   {
+    "ref": "hobbydigi",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T22:31:26.726364Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "hobbylink-japan",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T04:31:45.122870Z",
+    "verified_at": "2026-12-25T04:31:45.122870Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "kira-cards",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T04:31:45.468849Z",
+    "verified_at": "2026-12-25T04:31:45.468849Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "kitadex-id",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T04:31:45.808846Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
     "ref": "kritik",
     "topic": "payments",
     "attempted_at": "2026-12-24T16:27:39.112107Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "kworld-tcg",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T04:31:45.944866Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
@@ -358,6 +550,46 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "pizzacards-il",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T04:31:46.092555Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "play-in",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T04:31:46.270781Z",
+    "verified_at": "2026-12-25T04:31:46.270781Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "plugstars-ath",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T04:31:46.452425Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "barred"
+  },
+  {
+    "ref": "rotemz",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T04:31:46.771637Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "smartoys",
+    "topic": "payments",
+    "attempted_at": "2026-12-24T22:31:22.759364Z",
+    "verified_at": "2026-12-24T22:31:22.759364Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "tcg-europe",
@@ -400,6 +632,14 @@
     "reason": "unclear"
   },
   {
+    "ref": "aquitaz",
+    "topic": "reviews",
+    "attempted_at": "2026-12-25T04:31:47.468914Z",
+    "verified_at": "2026-12-25T04:31:47.468914Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "avacyn-tcg",
     "topic": "reviews",
     "attempted_at": "2026-12-24T04:30:34.941259Z",
@@ -414,6 +654,22 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "hobbydigi",
+    "topic": "reviews",
+    "attempted_at": "2026-12-25T04:31:47.173728Z",
+    "verified_at": "2026-12-25T04:31:47.173728Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "hobbylink-japan",
+    "topic": "reviews",
+    "attempted_at": "2026-12-25T04:31:45.367575Z",
+    "verified_at": "2026-12-25T04:31:45.367575Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "hobbytown-my",
@@ -458,10 +714,18 @@
   {
     "ref": "shumiya",
     "topic": "reviews",
-    "attempted_at": "2026-12-24T04:30:34.941330Z",
+    "attempted_at": "2026-12-24T22:31:28.538791Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
+  },
+  {
+    "ref": "aquitaz",
+    "topic": "shipping",
+    "attempted_at": "2026-12-25T04:31:47.368175Z",
+    "verified_at": "2026-12-25T04:31:47.368175Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "asmodee-nl",
@@ -492,6 +756,22 @@
     "topic": "shipping",
     "attempted_at": "2026-12-24T16:29:30.306206Z",
     "verified_at": "2026-12-24T16:29:30.306206Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "bdv",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T22:31:24.577926Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "carta",
+    "topic": "shipping",
+    "attempted_at": "2026-12-25T04:31:47.086238Z",
+    "verified_at": "2026-12-25T04:31:47.086238Z",
     "failures": 0,
     "reason": null
   },
@@ -552,6 +832,22 @@
     "reason": "barred"
   },
   {
+    "ref": "kira-cards",
+    "topic": "shipping",
+    "attempted_at": "2026-12-25T04:31:45.649022Z",
+    "verified_at": "2026-12-25T04:31:45.649022Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "kitadex-id",
+    "topic": "shipping",
+    "attempted_at": "2026-12-25T04:31:45.733098Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
     "ref": "kritik",
     "topic": "shipping",
     "attempted_at": "2026-12-24T16:27:38.316977Z",
@@ -564,6 +860,30 @@
     "topic": "shipping",
     "attempted_at": "2026-12-24T04:30:34.941245Z",
     "verified_at": "2026-12-24T04:30:34.941245Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "rgfk",
+    "topic": "shipping",
+    "attempted_at": "2026-12-25T04:31:46.997689Z",
+    "verified_at": "2026-12-25T04:31:46.997689Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "rotemz",
+    "topic": "shipping",
+    "attempted_at": "2026-12-25T04:31:46.683153Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "smartoys",
+    "topic": "shipping",
+    "attempted_at": "2026-12-24T22:31:21.580697Z",
+    "verified_at": "2026-12-24T22:31:21.580697Z",
     "failures": 0,
     "reason": null
   }

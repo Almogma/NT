@@ -447,7 +447,7 @@
  },
  {
   "supplier": "banana-games",
-  "checked_at": "2026-12-24T13:20:00Z",
+  "checked_at": "2026-12-24T21:57:00Z",
   "reviews": [
    {
     "platform": "google",
@@ -455,9 +455,24 @@
     "rating": 4.7,
     "scale": 5,
     "count": 1069,
-    "themes": [],
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Patient and friendly staff who explain prices, as a city guide sums up the reviews.",
+      "text_he": "צוות סבלני ואדיב שמסביר את המחירים, לפי סיכום הביקורות במדריך עירוני."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Trade-in prices below those of some competitors.",
+      "text_he": "מחירי קנייה מלקוחות נמוכים מאלה של חלק מהמתחרים."
+     }
+    ],
     "as_of": "2026-12-07T06:00:00Z",
-    "checked_at": "2026-12-24T13:20:00Z",
+    "checked_at": "2026-12-24T21:57:00Z",
     "caution": {
      "en": "Google reviews as quoted by a shop directory, without their text or dates. Most are about the shop itself.",
      "he": "ביקורות גוגל כפי שצוטטו במדריך חנויות, בלי הטקסט ובלי תאריכים. רובן על החנות הפיזית."
@@ -483,9 +498,46 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2022-08-22"
+   },
+   {
+    "url": "https://ultraman-cardgame.com/page/ca/news/news-detail/259",
+    "checked_at": "2026-12-24T21:57:00Z",
+    "kind": "official_statement",
+    "text": "The official site of the Ultraman Card Game, published by Tsuburaya Productions, lists a release tournament at the shop, 530 Yonge Street, in February 2026.",
+    "text_he": "האתר הרשמי של משחק הקלפים Ultraman, של Tsuburaya Productions, מציג טורניר השקה בחנות, ב-530 Yonge Street, בפברואר 2026.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-canada.pdf",
+    "checked_at": "2026-12-24T21:57:00Z",
+    "kind": "official_statement",
+    "text": "Bandai's Gundam Card Game site names Banana Games and Hobby in its list of Canadian shops for a store trial event. The list gives no street address.",
+    "text_he": "האתר של משחק הקלפים Gundam של Bandai מציין את Banana Games and Hobby ברשימת החנויות בקנדה לאירוע התנסות. הרשימה לא כוללת כתובת.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://riftdecks.com/organizations/organization-banana-games-hobby-toronto-on-257",
+    "checked_at": "2026-12-24T21:57:00Z",
+    "kind": "third_party_report",
+    "text": "A results site records five Riftbound tournaments at the shop from January to June 2026, with 29 to 70 players.",
+    "text_he": "אתר תוצאות מתעד חמישה טורנירים של Riftbound בחנות מינואר עד יוני 2026, עם 29 עד 70 שחקנים.",
+    "topic": "community",
+    "direction": "supports"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://bananagames.ca/policies/refund-policy",
+    "checked_at": "2026-12-24T21:57:00Z",
+    "kind": "retailer_page",
+    "text": "Cancelling before shipping costs 10%, and sales of card games are final.",
+    "text_he": "ביטול לפני המשלוח עולה 10%, ומכירות של משחקי קלפים הן סופיות.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
   "searched": [
    {
     "place": "trustpilot",
@@ -946,7 +998,7 @@
  },
  {
   "supplier": "carta",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-25T04:31:42Z",
   "reviews": [],
   "findings": [
    {
@@ -958,6 +1010,16 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2025-08-31"
+   },
+   {
+    "url": "https://cartadistribution.com/terms",
+    "checked_at": "2026-12-25T04:31:42Z",
+    "kind": "supplier_document",
+    "text": "The terms name Carta International Limited in Hong Kong as the company behind the site.",
+    "text_he": "התקנון מציין את Carta International Limited בהונג קונג כחברה שמאחורי האתר.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -1817,8 +1879,51 @@
  },
  {
   "supplier": "hobbydigi",
-  "checked_at": "2026-12-23T20:32:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-25T04:31:42Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.hobbydigi.com",
+    "rating": 2.5,
+    "scale": 5,
+    "count": 5,
+    "recent_count": 1,
+    "one_star_percent": 100,
+    "invited": false,
+    "as_of": "2026-09-30T15:34:00Z",
+    "checked_at": "2026-12-25T04:31:42Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Paid orders that did not arrive, or waited long for stock.",
+      "text_he": "הזמנות ששולמו ולא הגיעו, או חיכו זמן רב למלאי."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "No refund for goods that never came.",
+      "text_he": "לא ניתן החזר על מוצר שלא הגיע."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2023-12",
+      "text": "A cancellation was not possible and support did not answer.",
+      "text_he": "אי אפשר היה לבטל, והתמיכה לא ענתה."
+     }
+    ],
+    "caution": {
+     "en": "Only five reviews, all with one star, and most are from 2023 and 2024.",
+     "he": "רק חמש ביקורות, כולן עם כוכב אחד, ורובן מ-2023 ומ-2024."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/com/v1/domain/hobbydigi.com",
@@ -1832,13 +1937,7 @@
    }
   ],
   "risks": [],
-  "searched": [
-   {
-    "place": "trustpilot",
-    "result": "nothing",
-    "checked_at": "2026-12-23T20:32:00Z"
-   }
-  ]
+  "searched": []
  },
  {
   "supplier": "hobbylink-japan",
@@ -1847,15 +1946,9 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/www.hlj.com",
-    "rating": 3.1,
     "scale": 5,
-    "count": 176,
-    "recent_count": 49,
-    "one_star_percent": 48,
     "invited": true,
     "replies_percent": 38,
-    "as_of": "2026-12-23T20:32:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "packaging",
@@ -1889,7 +1982,29 @@
       "text": "A cancellation was accepted during a sale.",
       "text_he": "ביטול התקבל במהלך מבצע."
      }
-    ]
+    ],
+    "history": [
+     {
+      "as_of": "2026-12-23T20:32:00Z",
+      "checked_at": "2026-12-23T20:32:00Z",
+      "rating": 3.1,
+      "count": 176,
+      "recent_count": 49,
+      "one_star_percent": 48
+     },
+     {
+      "as_of": "2026-12-24T21:12:29Z",
+      "checked_at": "2026-12-24T21:12:29Z",
+      "rating": 3.2,
+      "count": 178
+     }
+    ],
+    "as_of": "2026-12-25T04:31:43Z",
+    "checked_at": "2026-12-25T04:31:43Z",
+    "rating": 3.2,
+    "count": 179,
+    "recent_count": 54,
+    "one_star_percent": 47
    }
   ],
   "findings": [
@@ -2393,7 +2508,7 @@
  },
  {
   "supplier": "kira-cards",
-  "checked_at": "2026-12-23T20:50:00Z",
+  "checked_at": "2026-12-25T04:31:42Z",
   "reviews": [],
   "findings": [
    {
@@ -2405,6 +2520,16 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2026-03-01"
+   },
+   {
+    "url": "https://www.kira-cards.com/en/contact",
+    "checked_at": "2026-12-25T04:31:42Z",
+    "kind": "supplier_document",
+    "text": "The shop names Kira Cards Co., Ltd. and an address in Patong, Phuket.",
+    "text_he": "החנות מציינת את Kira Cards Co., Ltd. וכתובת בפאטונג, פוקט.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -3583,7 +3708,7 @@
  },
  {
   "supplier": "sc-collection",
-  "checked_at": "2026-12-24T14:03:00Z",
+  "checked_at": "2026-12-25T03:21:00Z",
   "reviews": [
    {
     "platform": "other",
@@ -3621,7 +3746,7 @@
       "text_he": "החנות הייתה סגורה כשמבקר אחד הגיע."
      }
     ],
-    "checked_at": "2026-12-24T14:03:00Z",
+    "checked_at": "2026-12-25T03:21:00Z",
     "as_of": "2026-12-24T14:03:00Z",
     "caution": {
      "en": "Reviews on a guide to Orchard Road malls. All carry the same date, 31 December 2025, so they were probably copied from elsewhere.",
@@ -3665,6 +3790,15 @@
     "text": "An events site lists weekly tournaments at the shop up to February 2027.",
     "text_he": "אתר אירועים מציג טורנירים שבועיים בחנות עד פברואר 2027.",
     "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://asia-en.onepiece-cardgame.com/pdf/replacement-shoplist_sg_01.pdf",
+    "checked_at": "2026-12-25T03:21:00Z",
+    "kind": "official_statement",
+    "text": "Bandai's One Piece site names it in a list of Singapore shops, at an earlier address in Far East Shopping Centre. The list has no date.",
+    "text_he": "אתר וואן פיס של Bandai מציין אותה ברשימת חנויות בסינגפור, בכתובת קודמת ב-Far East Shopping Centre. לרשימה אין תאריך.",
+    "topic": "bandai_history",
     "direction": "supports"
    }
   ],
@@ -5940,16 +6074,24 @@
    {
     "platform": "other",
     "url": "https://carousell.sg/u/brints.co/reviews",
-    "rating": 4.96,
     "scale": 5,
-    "count": 385,
     "themes": [],
-    "checked_at": "2026-12-24T13:20:00Z",
-    "as_of": "2026-12-24T13:20:00Z",
     "caution": {
      "en": "Reviews of its account on the Carousell marketplace, open for more than 5 years. They are not about orders on its own site.",
      "he": "ביקורות על החשבון שלה בזירת המסחר Carousell, שפתוח יותר מ-5 שנים. הן לא על הזמנות באתר שלה."
-    }
+    },
+    "as_of": "2026-12-24T21:12:29Z",
+    "checked_at": "2026-12-24T21:12:29Z",
+    "rating": 4.96,
+    "count": 386,
+    "history": [
+     {
+      "as_of": "2026-12-24T13:20:00Z",
+      "checked_at": "2026-12-24T13:20:00Z",
+      "rating": 4.96,
+      "count": 385
+     }
+    ]
    }
   ],
   "findings": [
@@ -6123,7 +6265,7 @@
  },
  {
   "supplier": "punkouter-games",
-  "checked_at": "2026-12-23T23:21:00Z",
+  "checked_at": "2026-12-25T03:21:00Z",
   "reviews": [
    {
     "platform": "google",
@@ -6132,11 +6274,29 @@
     "scale": 5,
     "count": 171,
     "as_of": "2026-07-31T00:00:00Z",
-    "checked_at": "2026-12-23T23:21:00Z",
-    "themes": [],
+    "checked_at": "2026-12-25T03:21:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly and helpful staff, and a large selection.",
+      "text_he": "צוות אדיב ומועיל ומבחר גדול.",
+      "latest": "2025-11"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Prices that follow the resale market rather than the recommended price, above all for Pokémon.",
+      "text_he": "מחירים לפי שוק היד השנייה ולא לפי המחיר המומלץ, בעיקר בפוקימון.",
+      "latest": "2025-11",
+      "cards": true
+     }
+    ],
     "caution": {
-     "en": "A Google rating of the store in Gainesville as quoted by a card shop directory in July 2026. We did not read the reviews themselves.",
-     "he": "דירוג Google של החנות ב-Gainesville, כפי שצוטט במדריך חנויות קלפים ביולי 2026. לא קראנו את הביקורות עצמן."
+     "en": "A Google rating of the physical store, as quoted by a card shop directory in July 2026. A travel guide shows a different count, 4.5 from 274, with 11% one star reviews. None of those we read is about an online order.",
+     "he": "דירוג Google של החנות הפיזית, כפי שצוטט במדריך חנויות קלפים ביולי 2026. מדריך טיולים מציג נתון אחר, 4.5 מ-274, עם 11% ביקורות של כוכב אחד. אף אחת מאלה שקראנו לא עוסקת בהזמנה באתר."
     }
    }
   ],
@@ -6168,9 +6328,47 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2021-01-16"
+   },
+   {
+    "url": "https://search.sunbiz.org/Inquiry/corporationsearch/SearchResults?inquiryType=EntityName&searchTerm=PUNKOUTER+GAMES+LLC",
+    "checked_at": "2026-12-25T03:21:00Z",
+    "kind": "official_statement",
+    "text": "Florida's company register lists PUNKOUTER GAMES, LLC, L21000532710, as active.",
+    "text_he": "מרשם החברות של פלורידה מציג את PUNKOUTER GAMES, LLC, מספר L21000532710, כפעילה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://bisprofiles.com/fl/punkouter-games-p21000065622",
+    "checked_at": "2026-12-25T03:21:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Florida register shows that the company was first formed in Gainesville on 19 July 2021, and changed its form in December 2021.",
+    "text_he": "העתק של מרשם פלורידה מראה שהחברה הוקמה לראשונה בגיינסוויל ב-19 ביולי 2021, ושינתה את צורתה בדצמבר 2021.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-07-19"
+   },
+   {
+    "url": "https://www.bbb.org/us/fl/gainesville/profile/games/punkouter-games-llc-0403-236030092",
+    "checked_at": "2026-12-25T03:21:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau rates it A- and shows one complaint in three years, without details. It is not an accredited member.",
+    "text_he": "BBB נותן לה A- ומציג תלונה אחת בשלוש שנים, בלי פרטים. היא אינה חברה מוסמכת בו.",
+    "topic": "fulfilment",
+    "direction": "neutral"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://punkouter.com/policies/refund-policy",
+    "checked_at": "2026-12-25T03:21:00Z",
+    "kind": "retailer_page",
+    "text": "The shop may keep up to 10% on a return or a cancellation.",
+    "text_he": "החנות יכולה לנכות עד 10% בהחזרה או בביטול.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
   "searched": []
  },
  {
@@ -6511,15 +6709,9 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/hikarudistribution.com",
-    "rating": 4.8,
     "scale": 5,
-    "count": 1558,
-    "recent_count": 713,
-    "one_star_percent": 1,
     "invited": true,
     "replies_percent": 100,
-    "as_of": "2026-12-23T23:32:00Z",
-    "checked_at": "2026-12-23T23:32:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -6558,7 +6750,21 @@
     "caution": {
      "en": "The store invites its customers to review, which tends to raise the rating.",
      "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
-    }
+    },
+    "as_of": "2026-12-24T21:12:29Z",
+    "checked_at": "2026-12-24T21:12:29Z",
+    "rating": 4.8,
+    "count": 1557,
+    "history": [
+     {
+      "as_of": "2026-12-23T23:32:00Z",
+      "checked_at": "2026-12-23T23:32:00Z",
+      "rating": 4.8,
+      "count": 1558,
+      "recent_count": 713,
+      "one_star_percent": 1
+     }
+    ]
    }
   ],
   "findings": [
@@ -6788,15 +6994,9 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/destocktcg.fr",
-    "rating": 4.6,
     "scale": 5,
-    "count": 257,
-    "recent_count": 157,
-    "one_star_percent": 9,
     "invited": false,
     "replies_percent": 100,
-    "as_of": "2026-12-23T23:32:00Z",
-    "checked_at": "2026-12-23T23:32:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -6806,6 +7006,20 @@
       "text_he": "עסק אחד טוען ששתי הזמנות מ-2023 לא הגיעו ולא הוחזרו כספית. החנות עונה שהיא עוד לא הייתה קיימת אז. אף צד לא אומת.",
       "latest": "2026-03",
       "cards": true
+     }
+    ],
+    "as_of": "2026-12-24T21:12:29Z",
+    "checked_at": "2026-12-24T21:12:29Z",
+    "rating": 4.6,
+    "count": 258,
+    "history": [
+     {
+      "as_of": "2026-12-23T23:32:00Z",
+      "checked_at": "2026-12-23T23:32:00Z",
+      "rating": 4.6,
+      "count": 257,
+      "recent_count": 157,
+      "one_star_percent": 9
      }
     ]
    }
@@ -7871,16 +8085,12 @@
  },
  {
   "supplier": "ilan-tcg-belgium",
-  "checked_at": "2026-12-24T11:29:00Z",
+  "checked_at": "2026-12-24T21:29:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
     "url": "https://fr-be.trustpilot.com/review/ilantcgbelgium.com",
-    "rating": 4.9,
     "scale": 5,
-    "count": 115,
-    "recent_count": 73,
-    "one_star_percent": 0,
     "invited": true,
     "themes": [
      {
@@ -7907,14 +8117,36 @@
       "text_he": "בוקס שנפתח בדרך פוצה במוצרים אחרים באותו ערך.",
       "latest": "2026-10",
       "cards": true
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A sealing defect on one product, which the shop answered.",
+      "text_he": "פגם באיטום של מוצר אחד, והחנות ענתה.",
+      "latest": "2025-12"
      }
     ],
-    "checked_at": "2026-12-24T11:29:00Z",
-    "as_of": "2026-12-24T11:29:00Z",
     "caution": {
      "en": "The store invites its customers to write, and every review gives five stars.",
      "he": "החנות מזמינה לקוחות לכתוב, וכל הביקורות נותנות חמישה כוכבים."
-    }
+    },
+    "as_of": "2026-12-24T22:21:55Z",
+    "checked_at": "2026-12-24T22:21:55Z",
+    "rating": 4.9,
+    "count": 115,
+    "history": [
+     {
+      "as_of": "2026-12-24T11:29:00Z",
+      "checked_at": "2026-12-24T11:29:00Z",
+      "rating": 4.9,
+      "count": 115,
+      "recent_count": 73,
+      "one_star_percent": 0
+     }
+    ],
+    "recent_count": 73,
+    "one_star_percent": 0
    }
   ],
   "findings": [
@@ -7936,6 +8168,16 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2024-11-20"
+   },
+   {
+    "url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0792206423",
+    "checked_at": "2026-12-24T21:29:00Z",
+    "kind": "official_statement",
+    "text": "The Belgian business register lists the number as an active one-person business since 7 October 2022.",
+    "text_he": "מרשם העסקים הבלגי מציג את המספר כעסק פעיל של אדם אחד מ-7 באוקטובר 2022.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-10-07"
    }
   ],
   "risks": [],
@@ -8103,7 +8345,7 @@
  },
  {
   "supplier": "deckoutden",
-  "checked_at": "2026-12-24T11:31:00Z",
+  "checked_at": "2026-12-24T21:29:00Z",
   "reviews": [],
   "findings": [
    {
@@ -8141,6 +8383,15 @@
     "text": "A Digimon results site records a tournament of 16 players at the shop on 2026-04-17.",
     "text_he": "אתר תוצאות של Digimon מתעד טורניר של 16 שחקנים בחנות בתאריך 2026-04-17.",
     "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://cl2u.net/retail-shops/detail/jmZe6kA/deckoutden-enterprise",
+    "checked_at": "2026-12-24T21:29:00Z",
+    "kind": "third_party_report",
+    "text": "A Malaysian business directory lists it as DeckOutDen Enterprise at the same address, without a registration number.",
+    "text_he": "מדריך עסקים מלזי מציג אותה כ-DeckOutDen Enterprise באותה כתובת, בלי מספר רישום.",
+    "topic": "premises",
     "direction": "supports"
    }
   ],
@@ -10162,6 +10413,1766 @@
     "severity": 2
    }
   ],
+  "searched": []
+ },
+ {
+  "supplier": "tefuda-games",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.scam.sg/companies/T23LL0200K/tefuda-llp",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 92,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "as_of": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.scam.sg/companies/T23LL0200K/tefuda-llp",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Singapore register lists TEFUDA LLP, T23LL0200K, as live since 22 February 2023, at 401 Macpherson Road, #B1-02.",
+    "text_he": "העתק של מרשם החברות בסינגפור מציג את TEFUDA LLP, מספר T23LL0200K, כפעילה מ-22 בפברואר 2023, ב-401 Macpherson Road, #B1-02.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tefudagames.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "The address tefudagames.com was registered on 2023-03-31.",
+    "text_he": "הכתובת tefudagames.com נרשמה בתאריך 2023-03-31.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-03-31"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T21:25:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "cardboard-collectible",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thesmartlocal.com/read/cardboard-collectible-orchard/",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 126,
+    "invited": null,
+    "as_of": "2024-09-11T00:00:00Z",
+    "themes": [],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://acrawatch.sg/company/cardboard-collectible",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Singapore register lists CARDBOARD COLLECTIBLE, 53391305E, as active since 17 December 2018, at 277 Orchard Road, #04-09.",
+    "text_he": "העתק של מרשם העסקים בסינגפור מציג את CARDBOARD COLLECTIBLE, מספר 53391305E, כפעילה מ-17 בדצמבר 2018, ב-277 Orchard Road, #04-09.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/cardboardcollectible.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "The address cardboardcollectible.com was registered on 2019-05-09.",
+    "text_he": "הכתובת cardboardcollectible.com נרשמה בתאריך 2019-05-09.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2019-05-09"
+   },
+   {
+    "url": "https://thesmartlocal.com/read/cardboard-collectible-orchard/",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A Singapore magazine visited its shop at Orchard Gateway in September 2024.",
+    "text_he": "מגזין מסינגפור ביקר בחנות שלה ב-Orchard Gateway בספטמבר 2024.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T21:25:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "master-of-games",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://masterofgames.es/es/content/2-aviso-legal-condiciones-generales-de-uso",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "retailer_page",
+    "text": "The legal notice names LA GUARIDA DEL DRAGON, S.L., tax number B95984555.",
+    "text_he": "בהודעה המשפטית מופיעה LA GUARIDA DEL DRAGON, S.L., מספר מס B95984555.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/B95984555",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms that the tax number is valid. For Spain it does not name the holder.",
+    "text_he": "מרשם המע\"מ האירופי מאשר שמספר המס תקף. בספרד הוא לא מציג את שם הבעלים.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://www.emprendedoresdehoy.com/ver/tienda-de-juegos-master-of-games-bilbao",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A business directory lists its shop at María Díaz de Haro 55, Bilbao, the address on its own site.",
+    "text_he": "מדריך עסקים מציג את החנות ב-María Díaz de Haro 55, בילבאו, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://esopiniones.com/basque-country/mulligan-a3-40706",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "Twenty five comments from 2017 to 2023 are mixed: praise for the playing space and events, complaints about prices, unanswered messages and one order that did not arrive.",
+    "text_he": "25 תגובות מ-2017 עד 2023 מעורבות: שבחים למקום המשחק ולאירועים, ותלונות על מחירים, על הודעות בלי מענה ועל הזמנה אחת שלא הגיעה.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://masterofgames.es/es/content/3-condiciones-generales-de-venta",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "retailer_page",
+    "text": "A buyer who withdraws from a pre-order loses the deposit, while the shop is not responsible for delays of its supplier.",
+    "text_he": "קונה שמבטל הזמנה מוקדמת מאבד את המקדמה, והחנות אינה אחראית לעיכובים של הספק שלה.",
+    "rule": "one_sided_cancellation",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "stomping-grounds",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thecardshopfinder.com/nv/las-vegas/stomping-grounds-game-store/",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 504,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "as_of": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/stompinggroundstcg.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 93,
+    "recent_count": 85,
+    "one_star_percent": 2,
+    "invited": false,
+    "as_of": "2026-10-24T05:22:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Orders arrived on time and well protected.",
+      "text_he": "הזמנות הגיעו בזמן וארוזות היטב.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Pre-orders were sent by release day.",
+      "text_he": "הזמנות מוקדמות נשלחו עד יום ההשקה.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "sealed",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Sealed products in good condition.",
+      "text_he": "מוצרים אטומים במצב טוב.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Some prices well above the recommended price.",
+      "text_he": "חלק מהמחירים גבוהים בהרבה מהמחיר המומלץ.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A first order was late, and was settled after a mail to the shop.",
+      "text_he": "הזמנה ראשונה התעכבה, והעניין נפתר אחרי מייל לחנות.",
+      "latest": "2026-04"
+     }
+    ],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "Most of the reviews we saw were written in the same two weeks of April 2026.",
+     "he": "רוב הביקורות שראינו נכתבו באותם שבועיים באפריל 2026."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/stompinggroundstcg.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "The address stompinggroundstcg.com was registered on 2023-03-31.",
+    "text_he": "הכתובת stompinggroundstcg.com נרשמה בתאריך 2023-03-31.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-03-31"
+   },
+   {
+    "url": "https://thecardshopfinder.com/nv/las-vegas/stomping-grounds-game-store/",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A shop directory lists it at 5300 S Eastern Ave, Suite 140, Las Vegas, the address on its own site.",
+    "text_he": "מדריך חנויות מציג אותה ב-5300 S Eastern Ave, Suite 140, לאס וגאס, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "gt-games",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.loc8nearme.com/ontario/almonte/gt-games/7221671/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 139,
+    "invited": null,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly and honest staff, good prices and selection.",
+      "text_he": "צוות אדיב וישר, מחירים ומבחר טובים.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Online purchases that were delivered.",
+      "text_he": "רכישות באתר שהגיעו.",
+      "latest": "2026-10"
+     }
+    ],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "as_of": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "Rating shown by a business directory, which does not name its source.",
+     "he": "דירוג שמציג מדריך עסקים, בלי לציין את מקורו."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.loc8nearme.com/ontario/almonte/gt-games/7221671/",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A business directory lists its shop at 10 Franklin Street, Carleton Place, the address on its own site.",
+    "text_he": "מדריך עסקים מציג את החנות ב-10 Franklin Street, Carleton Place, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-24T21:25:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "kingdultes",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/kingdultes.com",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 761,
+    "recent_count": 757,
+    "one_star_percent": 13,
+    "invited": true,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Praise for the shop and its service.",
+      "text_he": "שבחים לחנות ולשירות.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "as_of": "2026-12-24T21:25:00Z",
+    "caution": {
+     "en": "The shop invites its customers to write. We could not read the low ratings, 15% of the total.",
+     "he": "החנות מזמינה את לקוחותיה לכתוב. לא יכולנו לקרוא את הדירוגים הנמוכים, 15% מהכלל."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.kingdultes.com/policies/terms-of-service",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "retailer_page",
+    "text": "The terms name JOUET ONLINE, a company in Voiron, register number 351 996 079.",
+    "text_he": "בתקנון מופיעה JOUET ONLINE, חברה ב-Voiron, מספר רישום 351 996 079.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/77351996079",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names SARL JOUET ONLINE in Voiron as the holder of the number.",
+    "text_he": "מרשם המע\"מ האירופי מציג את SARL JOUET ONLINE ב-Voiron כבעלת המספר.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.lejournaldesentreprises.com/breve/king-jouet-ouvre-un-magasin-kingdultes-bordeaux-2145474",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "A French business paper wrote in June 2026 that Kingdultes stores in Marseille, Nantes and Paris belong to King Jouet, a toy chain founded in 1875.",
+    "text_he": "עיתון עסקים צרפתי כתב ביוני 2026 שחנויות Kingdultes במרסיי, בנאנט ובפריז שייכות ל-King Jouet, רשת צעצועים שנוסדה ב-1875.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kingdultes.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "The address kingdultes.com was registered on 2025-05-23.",
+    "text_he": "הכתובת kingdultes.com נרשמה בתאריך 2025-05-23.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-05-23"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "dungeon-marvels",
+  "checked_at": "2026-12-24T21:25:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://es.trustpilot.com/review/dungeonmarvels.com",
+    "rating": 2.9,
+    "scale": 5,
+    "count": 41,
+    "recent_count": 9,
+    "one_star_percent": 49,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Pre-orders that kept being postponed or never came.",
+      "text_he": "הזמנות מוקדמות שנדחו שוב ושוב או לא הגיעו.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Refunds that came late or were refused.",
+      "text_he": "החזרים שהתעכבו או סורבו.",
+      "latest": "2026-02"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Orders cancelled because the stock shown was wrong.",
+      "text_he": "הזמנות שבוטלו כי המלאי שהוצג היה שגוי.",
+      "latest": "2025-11"
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Products that looked opened and sealed again.",
+      "text_he": "מוצרים שנראו כאילו נפתחו ונאטמו מחדש.",
+      "latest": "2024-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Others report quick orders and good prices.",
+      "text_he": "אחרים מספרים על הזמנות מהירות ומחירים טובים.",
+      "latest": "2025-04"
+     }
+    ],
+    "checked_at": "2026-12-24T21:25:00Z",
+    "as_of": "2026-12-24T21:25:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/dungeonmarvels.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "The address dungeonmarvels.com was registered on 2013-02-22.",
+    "text_he": "הכתובת dungeonmarvels.com נרשמה בתאריך 2013-02-22.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2013-02-22"
+   },
+   {
+    "url": "https://labsk.net/consultas-de-compras-en-tiendas/experiencias-con-dungeon-marvels/75/",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "Buyers in a Spanish games forum wrote from 2019 to 2021 about orders that were late or cancelled for lack of stock, and about good packing.",
+    "text_he": "קונים בפורום משחקים ספרדי כתבו מ-2019 עד 2021 על הזמנות שהתעכבו או בוטלו בגלל חוסר מלאי, וגם על אריזה טובה.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://es.trustpilot.com/review/dungeonmarvels.com",
+    "checked_at": "2026-12-24T21:25:00Z",
+    "kind": "third_party_report",
+    "text": "At least six reviews from 2024 to September 2026 say that paid pre-orders or orders did not arrive. By their account, some were refunded and some are still waiting.",
+    "text_he": "לפחות שש ביקורות מ-2024 עד ספטמבר 2026 אומרות שהזמנות ששולמו לא הגיעו. לפי הכותבים, חלק קיבלו החזר וחלק עדיין מחכים.",
+    "rule": "undelivered_orders",
+    "severity": 4
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "miniature-market",
+  "checked_at": "2026-12-24T21:44:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/miniaturemarket.com",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 89,
+    "recent_count": 42,
+    "one_star_percent": 35,
+    "invited": true,
+    "as_of": "2026-10-29T17:59:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Quick delivery at a fair price.",
+      "text_he": "משלוח מהיר במחיר סביר.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Orders that were not sent for more than a week, with calls and mails unanswered.",
+      "text_he": "הזמנות שלא נשלחו במשך יותר משבוע, בלי מענה לטלפון ולמייל.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A damaged game was sent back, and the replacement had not come weeks later.",
+      "text_he": "משחק פגום הוחזר, והמוצר החלופי לא הגיע גם אחרי שבועות.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "caution": {
+     "en": "Opinions are split: 51% give five stars and 35% give one. Some of the reviews were invited.",
+     "he": "הדעות חלוקות: 51% נותנים חמישה כוכבים ו-35% נותנים כוכב אחד. חלק מהביקורות הוזמנו."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.reviews.io/company-reviews/store/miniature-market/rj",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 38104,
+    "invited": null,
+    "as_of": "2025-02-18T00:00:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery, and orders that arrive whole and well packed.",
+      "text_he": "משלוח מהיר, והזמנות שמגיעות שלמות וארוזות היטב."
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A pre-order was sent on release day.",
+      "text_he": "הזמנה מוקדמת נשלחה ביום ההשקה."
+     }
+    ],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "caution": {
+     "en": "The newest dated review we saw is from February 2025.",
+     "he": "הביקורת החדשה ביותר עם תאריך שראינו היא מפברואר 2025."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/us/mo/saint-louis/profile/games/miniature-market-llc-0734-310240951",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists MINIATURE MARKET LLC as a company formed on 10 May 2007, with an A+ grade. The grade does not count buyers' reviews.",
+    "text_he": "ה-Better Business Bureau מציג את MINIATURE MARKET LLC כחברה שהוקמה ב-10 במאי 2007, עם ציון A+. הציון לא כולל ביקורות של קונים.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2007-05-10"
+   },
+   {
+    "url": "https://www.miniaturemarket.com/terms-of-use",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "The terms name Miniature Market LLC, in Hazelwood, Missouri.",
+    "text_he": "בתקנון מופיעה Miniature Market LLC, בהייזלווד, מיזורי.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.ksdk.com/article/entertainment/television/show-me-st-louis/damaged-board-games-are-flying-off-the-shelves-at-this-des-peres-store/63-572027325",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "A St. Louis television station reported from its store at 13380 Manchester Road, Des Peres.",
+    "text_he": "תחנת טלוויזיה מסנט לואיס דיווחה מהחנות שלה ב-13380 Manchester Road, Des Peres.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/miniaturemarket.com",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The address miniaturemarket.com was registered on 2004-09-12.",
+    "text_he": "הכתובת miniaturemarket.com נרשמה בתאריך 2004-09-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2004-09-12"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.miniaturemarket.com/utility/customer-service",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "A 15% fee on cancellations, and only store credit after 30 days. A pre-order is paid in full in advance, so it may be tied up for longer than that.",
+    "text_he": "עמלה של 15% על ביטול, ואחרי 30 יום רק זיכוי לחנות. הזמנה מוקדמת משולמת במלואה מראש, ולכן הכסף עלול להיות תקוע יותר מזה.",
+    "rule": "cancellation_fee",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "noble-knight-games",
+  "checked_at": "2026-12-24T21:44:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://tcgshopfinder.com/tcgshop/united-states/wi/fitchburg/noble-knight-games/",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 1412,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "as_of": "2026-12-24T21:44:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/nobleknight.com",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 185,
+    "recent_count": 74,
+    "one_star_percent": 7,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery, also abroad.",
+      "text_he": "משלוח מהיר, גם לחו\"ל.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Orders are packed well.",
+      "text_he": "ההזמנות ארוזות היטב.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A parcel lost by the post was replaced.",
+      "text_he": "חבילה שאבדה בדואר הוחלפה.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A dispute over a set with missing parts.",
+      "text_he": "מחלוקת על ערכה שחסרו בה חלקים.",
+      "latest": "2026-08"
+     }
+    ],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "as_of": "2026-12-24T21:44:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/us/wi/fitchburg/profile/retail-hobby-supplies/noble-knight-games-inc-0694-44098694",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists Noble Knight Games, Inc. as a corporation formed on 3 July 2002, with an A+ grade.",
+    "text_he": "ה-Better Business Bureau מציג את Noble Knight Games, Inc. כחברה שהוקמה ב-3 ביולי 2002, עם ציון A+.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2002-07-03"
+   },
+   {
+    "url": "https://www.nobleknight.com/About",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "Its site names Noble Knight Games, Inc. and says the shop was founded in 1997.",
+    "text_he": "באתר מופיעה Noble Knight Games, Inc., ולפיו החנות נוסדה ב-1997.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/nobleknight.com",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The address nobleknight.com was registered on 1999-08-16.",
+    "text_he": "הכתובת nobleknight.com נרשמה בתאריך 1999-08-16.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1999-08-16"
+   },
+   {
+    "url": "https://tcgshopfinder.com/tcgshop/united-states/wi/fitchburg/noble-knight-games/",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists it at 2835 Commerce Park Drive, Fitchburg, the address on its own site.",
+    "text_he": "מדריך חנויות קלפים מציג אותה ב-2835 Commerce Park Drive, פיצ'בורג, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "titan-toyz",
+  "checked_at": "2026-12-24T21:44:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/titantoyz.com",
+    "rating": 3.3,
+    "scale": 5,
+    "count": 25,
+    "recent_count": 5,
+    "one_star_percent": 28,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "An order was cancelled after the goods had been shown as in stock.",
+      "text_he": "הזמנה בוטלה אחרי שהמוצרים הוצגו כבמלאי.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A Pokémon pre-order was not sent and was cancelled. The shop says the buyer agreed to another solution.",
+      "text_he": "הזמנה מוקדמת של פוקימון לא נשלחה ובוטלה. החנות אומרת שהקונה הסכים לפתרון אחר.",
+      "latest": "2025-03",
+      "cards": true
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "In 2024 a buyer said the refund came only after a dispute with the bank.",
+      "text_he": "ב-2024 קונה סיפר שההחזר הגיע רק אחרי פנייה לבנק."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Unclear tracking, and import duties that buyers did not expect.",
+      "text_he": "מעקב לא ברור, ומיסי יבוא שהקונים לא ציפו להם.",
+      "latest": "2026-02"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Earlier reviews praise the packing.",
+      "text_he": "ביקורות ישנות יותר משבחות את האריזה."
+     }
+    ],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "as_of": "2026-12-24T21:44:00Z",
+    "caution": {
+     "en": "Few reviews, and only five from the last year.",
+     "he": "מעט ביקורות, ורק חמש מהן מהשנה האחרונה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/titantoyz.com",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The address titantoyz.com was registered on 2021-09-12.",
+    "text_he": "הכתובת titantoyz.com נרשמה בתאריך 2021-09-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-09-12"
+   },
+   {
+    "url": "https://www.dnb.com/business-directory/company-profiles.titan_toyz.0ffc524af6f569ad1d85bedc5266f142.html",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "Dun & Bradstreet lists it at 43 Goldthorne Ave, unit 202, Etobicoke, the address on its own site.",
+    "text_he": "Dun & Bradstreet מציגה אותה ב-43 Goldthorne Ave, יחידה 202, אטוביקו, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://titantoyz.com/policies/refund-policy",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "A cancellation can cost 15%, and deposits are not returned.",
+    "text_he": "ביטול יכול לעלות 15%, ומקדמות לא מוחזרות.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "card-dynasty",
+  "checked_at": "2026-12-24T21:44:00Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://judge.me/reviews/stores/carddynasty.ca",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 1827,
+    "invited": true,
+    "themes": [],
+    "checked_at": "2026-12-24T21:44:00Z",
+    "as_of": "2026-12-24T21:44:00Z",
+    "caution": {
+     "en": "A rating from Judge.me, which the shop uses to ask buyers for reviews. Only the rating and the number were readable.",
+     "he": "דירוג מ-Judge.me, שהחנות משתמשת בו כדי לבקש ביקורות מקונים. אפשר היה לקרוא רק את הדירוג ואת המספר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://carddynasty.ca/policies/terms-of-service",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "The terms name Card Dynasty inc, 175 Chemin Jean-Adam #103, Saint-Sauveur.",
+    "text_he": "בתקנון מופיעה Card Dynasty inc, 175 Chemin Jean-Adam #103, Saint-Sauveur.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://valleesaintsauveur.com/en/directory/saint-sauveur/card-dynasty/",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The regional tourism site lists the shop at 175 Jean Adam #103, Saint-Sauveur, with the same phone number.",
+    "text_he": "אתר התיירות האזורי מציג את החנות ב-175 Jean Adam #103, Saint-Sauveur, עם אותו מספר טלפון.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://riftbound.org/events/stores/card-dynasty-saint-sauveur",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "An events site for the Riftbound card game lists two coming tournaments at the shop.",
+    "text_he": "אתר אירועים של משחק הקלפים Riftbound מציג שני טורנירים קרובים בחנות.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/carddynasty.ca",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "third_party_report",
+    "text": "The address carddynasty.ca was registered on 2025-04-03.",
+    "text_he": "הכתובת carddynasty.ca נרשמה בתאריך 2025-04-03.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-04-03"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://carddynasty.ca/policies/refund-policy",
+    "checked_at": "2026-12-24T21:44:00Z",
+    "kind": "retailer_page",
+    "text": "Cancelling a pre-order costs 10%, unless the buyer takes store credit.",
+    "text_he": "ביטול הזמנה מוקדמת עולה 10%, אלא אם הקונה לוקח זיכוי לחנות.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "potomac-distribution",
+  "checked_at": "2026-12-24T22:12:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://reviews.birdeye.com/potomac-distribution-166600321341252",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 46,
+    "invited": null,
+    "as_of": "2026-10-18T11:01:00Z",
+    "themes": [
+     {
+      "topic": "sealed",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A repeat buyer says all sealed products came in great shape.",
+      "text_he": "קונה חוזר מספר שכל המוצרים האטומים הגיעו במצב מצוין.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Repeated online orders were fast and accurate.",
+      "text_he": "הזמנות חוזרות באתר היו מהירות ומדויקות.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Good prices for buying in quantity.",
+      "text_he": "מחירים טובים לקנייה בכמות."
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. Only five of the reviews could be read.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. אפשר היה לקרוא רק חמש מהביקורות."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://business.walmart.com/seller/101038853?itemId=925726835",
+    "rating": 4.3,
+    "scale": 5,
+    "count": 9,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "as_of": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "Its rating as a seller on Walmart, from nine reviews.",
+     "he": "הדירוג שלה כמוכרת ב-Walmart, מתשע ביקורות."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/us/va/sterling/profile/auto-distributor/potomac-distribution-llc-0241-7003962",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau dates the business to January 1990 and rates it A+. It is not an accredited member.",
+    "text_he": "BBB מתארך את העסק לינואר 1990 ונותן לו A+. הוא אינו חבר מוסמך בארגון.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1990-01-01"
+   },
+   {
+    "url": "https://www.bbb.org/us/va/sterling/profile/auto-distributor/potomac-distribution-llc-0241-7003962",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau shows no complaint in the last three years.",
+    "text_he": "ב-BBB לא מופיעה אף תלונה בשלוש השנים האחרונות.",
+    "topic": "fulfilment",
+    "direction": "supports"
+   },
+   {
+    "url": "https://business.walmart.com/seller/101038853?itemId=925726835",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "Walmart's seller page gives its address as 8340 Ulmerton Rd, Suite 212, Largo, Florida, the address in its own terms. Older listings, the Better Business Bureau's among them, still show Sterling, Virginia.",
+    "text_he": "עמוד המוכר ב-Walmart מציג את הכתובת 8340 Ulmerton Rd, Suite 212, לארגו, פלורידה, הכתובת שמופיעה גם בתנאים שלה. רישומים ישנים, ובהם BBB, עדיין מציגים את סטרלינג, וירג'יניה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/potomacdist.com",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "The address potomacdist.com was registered on 1998-12-30.",
+    "text_he": "הכתובת potomacdist.com נרשמה בתאריך 1998-12-30.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1998-12-30"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.potomacdist.com/terms.asp",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "retailer_page",
+    "text": "An order cannot be cancelled or returned, pre-orders included, unless the release is more than 60 days late.",
+    "text_he": "אי אפשר לבטל או להחזיר הזמנה, גם הזמנה מוקדמת, אלא אם ההשקה מתעכבת ביותר מ-60 יום.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "philibert",
+  "checked_at": "2026-12-24T22:12:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://magasin.tel/f/philibert-5533662/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 1817,
+    "one_star_percent": 4,
+    "invited": null,
+    "as_of": "2026-12-23T00:00:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast and well packed orders.",
+      "text_he": "הזמנות מהירות וארוזות היטב."
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Reliable pre-orders.",
+      "text_he": "הזמנות מוקדמות אמינות."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "High prices for One Piece and Pokémon.",
+      "text_he": "מחירים גבוהים לוואן פיס ולפוקימון.",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "Google rating as quoted by a shop directory. Part of it is about the physical shop.",
+     "he": "דירוג Google כפי שמדריך חנויות מצטט אותו. חלק ממנו על החנות הפיזית."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://fr.trustpilot.com/review/www.philibertnet.com",
+    "rating": 3.1,
+    "scale": 5,
+    "count": 247,
+    "recent_count": 53,
+    "one_star_percent": 28,
+    "invited": false,
+    "as_of": "2026-10-25T23:52:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery and careful packing.",
+      "text_he": "משלוח מהיר ואריזה מוקפדת.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Orders cancelled by the shop, some of them of card games.",
+      "text_he": "הזמנות שהחנות ביטלה, חלקן של משחקי קלפים.",
+      "latest": "2026-10",
+      "cards": true
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Pre-orders that came weeks or months late.",
+      "text_he": "הזמנות מוקדמות שהתעכבו שבועות או חודשים.",
+      "latest": "2026-07"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Refunds that took time.",
+      "text_he": "החזרים שהתעכבו.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://api-avis-situation-sirene.insee.fr/identification/pdf/31364261300035",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "official_statement",
+    "text": "The French statistics office lists PHILIBERT, 313 642 613, as an active company in Strasbourg.",
+    "text_he": "לשכת הסטטיסטיקה הצרפתית מציגה את PHILIBERT, מספר 313 642 613, כחברה פעילה בשטרסבורג.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://api-avis-situation-sirene.insee.fr/identification/pdf/31364261300035",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "official_statement",
+    "text": "The French statistics office dates the company to 1 January 1978.",
+    "text_he": "לשכת הסטטיסטיקה הצרפתית מתארכת את החברה ל-1 בינואר 1978.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1978-01-01"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/philibertnet.com",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "The address philibertnet.com was registered on 2000-08-18.",
+    "text_he": "הכתובת philibertnet.com נרשמה בתאריך 2000-08-18.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2000-08-18"
+   },
+   {
+    "url": "https://magasin.tel/f/philibert-5533662/",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "A French shop directory lists its shop at 12 Rue de la Grange, Strasbourg, the address in its own terms.",
+    "text_he": "מדריך חנויות צרפתי מציג את החנות ב-12 Rue de la Grange, שטרסבורג, הכתובת שמופיעה גם בתנאים שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://fr.trustpilot.com/review/www.philibertnet.com",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "Six reviews from August to October 2026 say the shop cancelled their orders, some for lack of stock.",
+    "text_he": "שש ביקורות מאוגוסט עד אוקטובר 2026 אומרות שהחנות ביטלה הזמנות, חלקן בגלל חוסר במלאי.",
+    "rule": "preorders_cancelled",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "total-cards",
+  "checked_at": "2026-12-24T22:12:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/totalcards.net",
+    "rating": 2.8,
+    "scale": 5,
+    "count": 15193,
+    "recent_count": 31,
+    "one_star_percent": 3,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Refunds that took weeks, some of them only after a dispute with the card company or PayPal.",
+      "text_he": "החזרים שהתעכבו שבועות, חלקם רק אחרי פנייה לחברת האשראי או ל-PayPal.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Pre-orders that were not sent.",
+      "text_he": "הזמנות מוקדמות שלא נשלחו.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Goods shown as in stock that could not be supplied.",
+      "text_he": "מוצרים שהוצגו כבמלאי ולא היה אפשר לספק.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Some orders came quickly and well packed.",
+      "text_he": "חלק מההזמנות הגיעו מהר וארוזות היטב.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "as_of": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "Most of the 15,193 reviews are old and good. Of the 31 from the last year, most of those we read are bad.",
+     "he": "רוב 15,193 הביקורות ישנות וטובות. מתוך 31 מהשנה האחרונה, רוב אלה שקראנו רעות."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.reviews.io/company-reviews/store/www.totalcards.net/insights/delivery",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 4433,
+    "invited": null,
+    "as_of": "2026-12-19T01:38:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast dispatch and careful packing.",
+      "text_he": "שליחה מהירה ואריזה מוקפדת.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "A rating from reviews.io, where shops usually invite their buyers. It differs sharply from the recent Trustpilot reviews.",
+     "he": "דירוג מ-reviews.io, שבו חנויות בדרך כלל מזמינות קונים לכתוב. הוא שונה מאוד מהביקורות האחרונות ב-Trustpilot."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://open.endole.co.uk/insight/company/11698908-total-cards-ltd",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the UK register lists TOTAL CARDS LTD, 11698908, as an active company at 6 Maple Way, Newton Aycliffe.",
+    "text_he": "העתק של מרשם החברות הבריטי מציג את TOTAL CARDS LTD, מספר 11698908, כחברה פעילה ב-6 Maple Way, Newton Aycliffe.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://open.endole.co.uk/insight/company/11698908-total-cards-ltd",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the UK register dates the company to 27 November 2018.",
+    "text_he": "העתק של מרשם החברות הבריטי מתארך את החברה ל-27 בנובמבר 2018.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2018-11-27"
+   },
+   {
+    "url": "https://rdap.verisign.com/net/v1/domain/totalcards.net",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "The address totalcards.net was registered on 2015-05-19.",
+    "text_he": "הכתובת totalcards.net נרשמה בתאריך 2015-05-19.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2015-05-19"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://uk.trustpilot.com/review/totalcards.net",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "third_party_report",
+    "text": "Of 16 reviews from August to December 2026, about five say paid orders did not arrive and about eight say a refund was late or missing. The shop replied that several were refunded.",
+    "text_he": "מתוך 16 ביקורות מאוגוסט עד דצמבר 2026, כחמש אומרות שהזמנות ששולמו לא הגיעו וכשמונה אומרות שהחזר התעכב או לא הגיע. החנות ענתה שכמה מהן קיבלו החזר.",
+    "rule": "undelivered_orders",
+    "severity": 4
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "oasis-trading-jp",
+  "checked_at": "2026-12-24T22:12:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/eeyan.jp",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 4,
+    "recent_count": 4,
+    "one_star_percent": 0,
+    "invited": false,
+    "as_of": "2026-10-29T00:26:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery from Japan with tracking.",
+      "text_he": "משלוח מהיר מיפן עם מעקב.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "sealed",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Sealed Pokémon boxes were received.",
+      "text_he": "בוקסים אטומים של פוקימון התקבלו."
+     }
+    ],
+    "checked_at": "2026-12-24T22:12:00Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.invoice-kohyo.nta.go.jp/regno-search/detail?selRegNo=9810320772211",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "official_statement",
+    "text": "Japan's tax office lists the shop's number, T9810320772211, as a registered invoice issuer since 1 January 2025. We did not record a holder's name, so this alone does not tie it to the shop.",
+    "text_he": "רשות המסים של יפן מציגה את המספר של החנות, T9810320772211, כמנפיק חשבוניות רשום מ-1 בינואר 2025. לא רשמנו שם של בעל המספר, ולכן זה לבדו לא קושר אותו לחנות.",
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://eeyan.jp/service/trading/",
+    "checked_at": "2026-12-24T22:12:00Z",
+    "kind": "retailer_page",
+    "text": "Everything is paid in advance, and a pre-order cannot be cancelled after payment.",
+    "text_he": "הכול משולם מראש, ואי אפשר לבטל הזמנה מוקדמת אחרי התשלום.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "losers-club-es",
+  "checked_at": "2026-12-24T22:28:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.losersclub.es/aviso-legal/",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "kind": "supplier_document",
+    "text": "The legal notice gives a tax number and a shop address in Sabadell. The owner is a private person, not a company.",
+    "text_he": "ההודעה המשפטית נותנת מספר מס וכתובת חנות בסבאדל. הבעלים הוא אדם פרטי ולא חברה.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.losersclub.es/envios-y-devoluciones/",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "kind": "retailer_page",
+    "text": "What was paid as a deposit for a pre-order is not given back when the buyer cancels.",
+    "text_he": "מה ששולם כמקדמה על הזמנה מוקדמת לא מוחזר כשהקונה מבטל.",
+    "quote": null,
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "deckdynastie",
+  "checked_at": "2026-12-24T22:28:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://de.trustpilot.com/review/deckdynastie.com",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 17,
+    "recent_count": 17,
+    "one_star_percent": 6,
+    "invited": true,
+    "as_of": "2026-10-21T00:00:00Z",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery.",
+      "text_he": "משלוח מהיר."
+     },
+     {
+      "topic": "sealed",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Boxes came well packed and in their original seal.",
+      "text_he": "הבוקסים הגיעו ארוזים היטב ובאטימה המקורית."
+     }
+    ],
+    "caution": {
+     "en": "Few reviews, most from the first months of the shop, and it invites buyers to write them.",
+     "he": "מעט ביקורות, רובן מהחודשים הראשונים של החנות, והיא מזמינה קונים לכתוב אותן."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://deckdynastie.com/en/products/naruto-card-game-1st-edition",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "kind": "supplier_document",
+    "text": "The site names register number HRB 751890 at the Ulm court and a VAT number. We did not check them in the register.",
+    "text_he": "האתר מציין מספר HRB 751890 בבית המשפט באולם ומספר מע\"מ. לא בדקנו אותם במרשם.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/deckdynastie.com",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "kind": "third_party_report",
+    "text": "The address deckdynastie.com was registered on 2026-05-04, so the site is less than a year old.",
+    "text_he": "הכתובת deckdynastie.com נרשמה בתאריך 2026-05-04, כלומר האתר בן פחות משנה.",
+    "quote": null,
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-05-04"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "comic-stores-es",
+  "checked_at": "2026-12-24T22:28:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://comicstores.es/especial/condiciones-de-venta",
+    "checked_at": "2026-12-24T22:28:00Z",
+    "kind": "supplier_document",
+    "text": "The terms name the company Comic Stores Group SL, its tax number and its address in Málaga.",
+    "text_he": "התקנון מציין את החברה Comic Stores Group SL, את מספר המס שלה ואת כתובתה במלאגה.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "kantgame21",
+  "checked_at": "2026-12-24T23:49:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/kantgame21.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 38,
+    "recent_count": 10,
+    "one_star_percent": 0,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast and well packed delivery.",
+      "text_he": "משלוח מהיר וארוז היטב.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good communication and friendly staff.",
+      "text_he": "תקשורת טובה וצוות אדיב.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good prices.",
+      "text_he": "מחירים טובים.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-24T23:49:00Z",
+    "as_of": "2026-12-24T23:49:00Z",
+    "caution": {
+     "en": "All reviews give five stars. Of the 20 we read, 12 are from writers with a single review, eight are from April 2025, and none speaks of a pre-order.",
+     "he": "כל הביקורות נותנות חמישה כוכבים. מתוך 20 שקראנו, 12 הן של כותבים עם ביקורת אחת בלבד, שמונה הן מאפריל 2025, ואף אחת לא מדברת על הזמנה מוקדמת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kantgame21.com",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "The address kantgame21.com was registered on 2025-01-26.",
+    "text_he": "הכתובת kantgame21.com נרשמה בתאריך 2025-01-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-01-26"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.kantgame21.com/privacy-policy/",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "retailer_page",
+    "text": "Its refund and privacy pages give a name and an address in Vacallo, but no company and no register number.",
+    "text_he": "בעמודי ההחזרות והפרטיות מופיעים שם וכתובת בוואקאלו, אבל לא חברה ולא מספר רישום.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kantgame21.com",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "The site's address was registered in January 2025, less than two years ago.",
+    "text_he": "כתובת האתר נרשמה בינואר 2025, לפני פחות משנתיים.",
+    "rule": "new_domain",
+    "severity": 2
+   },
+   {
+    "url": "https://www.kantgame21.com/refund-policy/",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "retailer_page",
+    "text": "A buyer who cancels a pre-order may lose the deposit, while the Naruto page says that Bandai has not announced all the details of the case.",
+    "text_he": "קונה שמבטל הזמנה מוקדמת עלול לאבד את המקדמה, ובעמוד של נארוטו כתוב ש-Bandai עוד לא פרסמה את כל פרטי הקייס.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "otakura-it",
+  "checked_at": "2026-12-24T23:49:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/otakura.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 273,
+    "recent_count": 46,
+    "one_star_percent": 3,
+    "invited": true,
+    "as_of": "2026-10-09T15:59:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery with tracking.",
+      "text_he": "משלוח מהיר עם מעקב.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Well packed, and products in good condition.",
+      "text_he": "אריזה טובה ומוצרים במצב טוב.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Pre-orders came in full and on time.",
+      "text_he": "הזמנות מוקדמות הגיעו במלואן ובזמן.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A One Piece deck came with a slightly dented box.",
+      "text_he": "חפיסת וואן פיס הגיעה עם קופסה מעט מעוכה.",
+      "latest": "2026-12",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-24T23:49:00Z",
+    "caution": {
+     "en": "Part of the reviews were invited by the shop. We could not read the one star reviews, 3% of the total.",
+     "he": "חלק מהביקורות נכתבו בהזמנת החנות. לא יכולנו לקרוא את הביקורות עם כוכב אחד, 3% מהסך הכול."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://otakura.com/en/pages/returns-and-refunds-policy",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "retailer_page",
+    "text": "The returns page names an Italian limited partnership, VAT number IT13044310012.",
+    "text_he": "בעמוד ההחזרות מופיעה שותפות איטלקית רשומה, מספר מע\"מ IT13044310012.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/13044310012",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the number and names the same partnership, at Via Susa 35, Turin.",
+    "text_he": "מרשם המע\"מ האירופי מאשר את המספר ומציג את אותה שותפות, ב-Via Susa 35, טורינו.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/otakura.com",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "The address otakura.com was registered on 2023-09-05.",
+    "text_he": "הכתובת otakura.com נרשמה בתאריך 2023-09-05.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-09-05"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tako-games",
+  "checked_at": "2026-12-24T23:49:00Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://closo.co/tools/registry/places/p/trading-card-shops-tx-kyle-tako-games-and-collectibles",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 63,
+    "invited": null,
+    "as_of": "2026-10-01T00:00:00Z",
+    "themes": [],
+    "checked_at": "2026-12-24T23:49:00Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://closo.co/tools/registry/places/p/trading-card-shops-tx-kyle-tako-games-and-collectibles",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "A shop directory lists it at 19121 Marketplace Ave, Bldg. 2, Kyle, the address on its own site.",
+    "text_he": "מדריך חנויות מציג אותה ב-19121 Marketplace Ave, Bldg. 2, קייל, הכתובת שמופיעה גם באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://tcg.ravensburgerplay.com/events/510627",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "The play network of the Lorcana card game records a tournament of 10 players at the shop on 14 June 2026.",
+    "text_he": "רשת המשחק של Lorcana מתעדת טורניר של 10 שחקנים בחנות ב-14 ביוני 2026.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/takognc.com",
+    "checked_at": "2026-12-24T23:49:00Z",
+    "kind": "third_party_report",
+    "text": "The address takognc.com was registered on 2022-12-22.",
+    "text_he": "הכתובת takognc.com נרשמה בתאריך 2022-12-22.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-12-22"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "east-coast-cards-and-nerds",
+  "checked_at": "2026-12-25T07:19:24Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thecardshopfinder.com/fl/palm-bay/east-coast-cards-and-nerds/",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 68,
+    "as_of": "2026-09-30T00:00:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Kind, patient and knowledgeable staff.",
+      "text_he": "צוות אדיב, סבלני ובעל ידע.",
+      "latest": "2025-09"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Fair prices and a selection that changes often.",
+      "text_he": "מחירים הוגנים ומבחר שמתחלף לעיתים קרובות.",
+      "latest": "2025-02"
+     }
+    ],
+    "checked_at": "2026-12-25T07:19:24Z",
+    "caution": {
+     "en": "A Google rating of the physical store, as quoted by a card shop directory in September 2026. Another directory shows 4.6 from 107. We could read only three reviews, all from 2025, and none is about an online order.",
+     "he": "דירוג Google של החנות הפיזית, כפי שצוטט במדריך חנויות קלפים בספטמבר 2026. מדריך אחר מציג 4.6 מ-107. הצלחנו לקרוא רק שלוש ביקורות, כולן מ-2025, ואף אחת לא עוסקת בהזמנה באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://fun4spacecoastkids.com/Shopping-and-Dining/Toy-and-Game-Stores/East-Coast-Anime/View-details.html",
+    "checked_at": "2026-12-25T07:19:24Z",
+    "kind": "third_party_report",
+    "text": "A local family guide lists the shop at 4651 Babcock St NE #15, Palm Bay, checked by the guide on 21 July 2026.",
+    "text_he": "מדריך מקומי למשפחות מציג את החנות ב-4651 Babcock St NE #15, פאלם ביי, ובדק אותה ב-21 ביולי 2026.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://search.sunbiz.org/Inquiry/corporationsearch/SearchResultDetail?inquirytype=EntityName&directionType=Initial&searchNameOrder=EASTCOASTANIME%20L220002198240&aggregateId=flal-l22000219824-e5f8229e-7005-4bf0-af9a-4ff144503f36",
+    "checked_at": "2026-12-25T07:19:24Z",
+    "kind": "official_statement",
+    "text": "Florida's company register lists EAST COAST ANIME LLC, L22000219824, as active, at Babcock St, Suite 15, Palm Bay, like the shop.",
+    "text_he": "מרשם החברות של פלורידה מציג את EAST COAST ANIME LLC, מספר L22000219824, כפעילה, ב-Babcock St, Suite 15, פאלם ביי, כמו החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://search.sunbiz.org/Inquiry/corporationsearch/SearchResultDetail?inquirytype=EntityName&directionType=Initial&searchNameOrder=EASTCOASTANIME%20L220002198240&aggregateId=flal-l22000219824-e5f8229e-7005-4bf0-af9a-4ff144503f36",
+    "checked_at": "2026-12-25T07:19:24Z",
+    "kind": "official_statement",
+    "text": "The company was registered on 10 May 2022 and filed its yearly reports for 2024 to 2026.",
+    "text_he": "החברה נרשמה ב-10 במאי 2022 והגישה דוחות שנתיים ל-2024 עד 2026.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-05-10"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/ecanime.com",
+    "checked_at": "2026-12-25T07:19:24Z",
+    "kind": "third_party_report",
+    "text": "The address ecanime.com was registered on 2022-05-17.",
+    "text_he": "הכתובת ecanime.com נרשמה בתאריך 2022-05-17.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-05-17"
+   }
+  ],
+  "risks": [],
   "searched": []
  }
 ]

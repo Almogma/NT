@@ -183,11 +183,10 @@ def test_a_lost_reading_is_reported(data):
 
 def test_history_must_be_in_order(data):
     page = record_of(data).reviews[0]
-    late = page.checked_at + timedelta(days=1)
     good = edit_page(data, history=[reading(page, 30), reading(page, 10)])
     bad = edit_page(data, history=[reading(page, 10), reading(page, 30)])
-    assert find_problems(good, late) == []
-    assert any("out of order" in p for p in find_problems(bad, late))
+    assert find_problems(good) == []
+    assert any("out of order" in p for p in find_problems(bad))
 
 
 def test_who_is_due(data):
