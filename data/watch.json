@@ -1701,8 +1701,8 @@
     },
     "terms_url": "https://actionfiguremania.it/content/termini-e-condizioni-di-uso.html",
     "terms_checked_at": "2026-12-24T19:52:00Z",
-    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
-    "allowed": true,
+    "terms_note": "Not monitored. The site answers the program with 403, so it is left alone. Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": false,
     "status_reliable": true
   },
   {
@@ -1739,7 +1739,7 @@
       "unit": "booster_box"
     },
     "terms_url": "https://rgfk.pl/content/3-regulamin",
-    "terms_checked_at": "2026-12-25T08:05:00Z",
+    "terms_checked_at": "2026-12-25T08:03:00Z",
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": true
@@ -1757,7 +1757,7 @@
       "unit": "starter_display"
     },
     "terms_url": "https://rgfk.pl/content/3-regulamin",
-    "terms_checked_at": "2026-12-25T08:05:00Z",
+    "terms_checked_at": "2026-12-25T08:03:00Z",
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": true
@@ -1775,7 +1775,7 @@
       "unit": "display"
     },
     "terms_url": "https://rgfk.pl/content/3-regulamin",
-    "terms_checked_at": "2026-12-25T08:05:00Z",
+    "terms_checked_at": "2026-12-25T08:03:00Z",
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": true
