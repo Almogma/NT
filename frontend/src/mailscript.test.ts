@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import manifest from "../../mail/appsscript.json";
 import script from "../../mail/Code.gs?raw";
+import { readMail } from "../telegram/mail";
 
 /** Google's services, as far as the script uses them. */
 function google(mails: { id: string; at: number; subject: string }[]) {
@@ -29,7 +30,7 @@ function google(mails: { id: string; at: number; subject: string }[]) {
     } },
     UrlFetchApp: { fetch: (_: string, how: { payload: string }) => { if (state.answer === 200) sent.push(JSON.parse(how.payload)); return { getResponseCode: () => state.answer }; } },
   };
-  const run = new Function(...Object.keys(services), `${script}; return { install, look };`) as (...given: unknown[]) => { install: () => void; look: () => void };
+  const run = new Function(...Object.keys(services), `${script}; return { install, look, test };`) as (...given: unknown[]) => Record<"install" | "look" | "test", () => void>;
   return { sent, asked, state, ...run(...Object.values(services)) };
 }
 
@@ -39,7 +40,6 @@ test("the mail script tells of each new mail once, and again when the bot did no
   g.install();
   g.install();
   expect(g.state.triggers).toEqual(["look:1"]);
-  g.sent.length = 0;
   g.look();
   expect(g.sent).toEqual([]);
   mails.unshift({ id: "b", at: Date.now() + 2, subject: "x".repeat(900) }, { id: "a", at: Date.now() + 1, subject: "Back in stock" });
@@ -52,6 +52,22 @@ test("the mail script tells of each new mail once, and again when the bot did no
   expect(g.sent[0]).toMatchObject({ from: "Shop <a@shop.test>", subject: "Back in stock" });
   expect(g.sent[1]!.subject).toHaveLength(300);
   expect(g.asked.every((a) => a.labelIds[0] === "L1" && a.labelIds.length === 1 && !a.q)).toBe(true);
+});
+
+test("the bot takes the script's invented mail, and one that it can't read does not hold up the rest", () => {
+  const g = google([]);
+  g.install();
+  g.test();
+  expect(readMail(JSON.stringify(g.sent[0]))).toEqual(g.sent[0]);
+  const odd = google([{ id: "x", at: Date.now() + 60_000, subject: "?" }]);
+  odd.install();
+  odd.state.answer = 400;
+  odd.look();
+  odd.state.answer = 200;
+  odd.look();
+  expect(odd.sent).toEqual([]);
+  odd.state.answer = 401;
+  expect(odd.test).toThrow("/mail new");
 });
 
 test("the mail script may see headers only", () => {

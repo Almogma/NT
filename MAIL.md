@@ -13,14 +13,15 @@
 ## הקמה, פעם אחת, במחשב
 
 1. **מסנן בג'ימייל.** בתיבת החיפוש לוחצים על סמל הסינון. בשדה "מאת" כותבים את כתובות החנויות עם OR ביניהן, למשל `theawesomecardshop.com OR nin-nin-game.com`. לוחצים "יצירת מסנן", מסמנים "החלת התווית", ויוצרים תווית בשם `TCG`. יש חנויות ששולחות מכתובת אחרת. כשמגיע מהן מייל ראשון, מוסיפים את הכתובת שלו למסנן.
-2. **מפתח מהבוט.** שולחים לבוט `/mail`. הוא עונה בכתובת ובמפתח. לא מעבירים אותם לאף אחד.
+2. **מפתח מהבוט.** שולחים לבוט `/mail new`. הוא מציג פעם אחת כתובת ומפתח. לא מעבירים אותם לאף אחד.
 3. **התוכנית.** נכנסים ל-[script.google.com](https://script.google.com) ולוחצים New project. מוחקים את מה שיש ב-`Code.gs` ומדביקים את [הקובץ הזה](https://github.com/Almogma/NT/blob/HEAD/mail/Code.gs).
 4. **ההרשאות.** ב-Project Settings מסמנים `Show "appsscript.json" manifest file in editor`, חוזרים לעורך, ומדביקים ב-`appsscript.json` את [הקובץ הזה](https://github.com/Almogma/NT/blob/HEAD/mail/appsscript.json).
 5. **הכתובת והמפתח.** ב-Project Settings, תחת Script Properties, מוסיפים `ADDRESS` עם הכתובת ו-`KEY` עם המפתח.
-6. **הפעלה.** בעורך בוחרים בפונקציה `install` ולוחצים Run. Google תבקש אישור ותזהיר שהאפליקציה לא מאומתת, כי זו תוכנית פרטית שלך. לוחצים Advanced ואז Go to. מיד אחרי זה מגיעה הודעת בדיקה מהבוט.
+6. **הפעלה.** בעורך בוחרים בפונקציה `install` ולוחצים Run. Google תבקש אישור ותזהיר שהאפליקציה לא מאומתת, כי זו תוכנית פרטית שלך. לוחצים Advanced ואז Go to.
+7. **בדיקה.** בוחרים בפונקציה `test` ולוחצים Run. תוך כמה שניות מגיע מהבוט פוש עם מייל מומצא. אם הוא לא הגיע, החיבור עוד לא עובד. אחר כך `/mail` מראה מתי הגיע המייל האחרון.
 
 ## עצירה
 
-מריצים את `remove` בעורך. אפשר גם למחוק את הגישה ב-[myaccount.google.com/permissions](https://myaccount.google.com/permissions). מפתח חדש מ-`/mail` מבטל את הקודם.
+מריצים את `remove` בעורך. אפשר גם למחוק את הגישה ב-[myaccount.google.com/permissions](https://myaccount.google.com/permissions). מפתח חדש מ-`/mail new` מבטל את הקודם.
 
 </div>

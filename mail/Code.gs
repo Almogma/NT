@@ -20,7 +20,16 @@ function install() {
   props.deleteProperty('TOLD');
   remove();
   ScriptApp.newTrigger('look').timeBased().everyMinutes(1).create();
-  tell_({ id: 'test-' + Date.now(), from: 'test', subject: 'TCG MA', at: new Date().toISOString() });
+}
+
+/** Run by hand after install: an invented mail, to see that a push arrives. */
+function test() {
+  tell_({
+    id: 'test-' + Date.now(),
+    from: 'TCG MA <test@example.com>',
+    subject: 'הודעת בדיקה: ככה יגיע מייל של חנות',
+    at: new Date().toISOString(),
+  });
 }
 
 /** Stops it. */
@@ -76,5 +85,8 @@ function tell_(news) {
     payload: JSON.stringify(news),
     muteHttpExceptions: true, // an error would write the address into Google's log
   });
-  if (answer.getResponseCode() !== 200) throw new Error('The bot answered ' + answer.getResponseCode());
+  const code = answer.getResponseCode();
+  if (code === 400) return console.warn('The bot could not read this mail, so it is left out');
+  if (code === 401) throw new Error('The bot does not know this key. Ask it for one with /mail new');
+  if (code !== 200) throw new Error('The bot answered ' + code + ', so this is sent again');
 }
