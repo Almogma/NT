@@ -546,7 +546,7 @@ def test_another_game_adds_only_what_was_asked_for(days, tmp_path, monkeypatch):
 
 
 def test_the_test_message_shows_a_real_offer_of_a_credible_shop(days):
-    run = days.check()
+    run = days.check(ratings=GOOD)
     shown = cloud._example(run, days.files, GOOD)
     offers = {o.id: o for o in days.files.opportunities.items}
     assert shown and offers[shown["id"]].state in ("preorder", "in_stock")
