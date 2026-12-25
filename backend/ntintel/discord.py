@@ -296,10 +296,10 @@ def offer(
     if read:
         foot += f" · {words['checked'].format(when=_clock(read))}"
     game = "One Piece" if card.get("game") == "one-piece" else "Naruto"
+    # A flag counts as a Latin letter, so each part is kept apart, or it ends on the wrong side.
+    seller = f"{_ltr(_flag(shop['country'])) or '🏪'} {_ltr(game)} · {_ltr(plain(shop['name']))}"
     shown: Embed = {
-        "title": _side(
-            f"{_flag(shop['country']) or '🏪'} {game} · {plain(shop['name'])}", language
-        )[:250],
+        "title": _side(seller, language)[:250],
         "url": card["url"],
         "color": _quality(card["price"]),
         "description": _sides("\n".join([*lines, "", _links(card, words)]), language),
