@@ -1582,5 +1582,27 @@
     "next_step": "Low priority. Add it only for use with a European forwarder.",
     "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח באירופה.",
     "found_at": "2026-12-25T16:28:07Z"
+  },
+  {
+    "id": "g-point-hobby-hk",
+    "name": "G Point",
+    "country": "HK",
+    "website": "https://gpointhobby.store/",
+    "reason": "A shop in Sham Shui Po, Hong Kong, with a category for Bandai's Naruto Card Game. No product in it could be read. It lists only local payment methods, without PayPal or cards, and no overseas shipping was found.",
+    "reason_he": "חנות בשאם שווי פו, הונג קונג, עם קטגוריה למשחק הקלפים של נארוטו מבית Bandai. לא הצלחנו לקרוא מוצרים בקטגוריה. יש בה רק אמצעי תשלום מקומיים, בלי PayPal או כרטיסי אשראי, ולא נמצא משלוח לחו\"ל.",
+    "next_step": "Open the Naruto category by hand and look for shipping abroad.",
+    "next_step_he": "לפתוח ידנית את קטגוריית נארוטו ולחפש משלוח לחו\"ל.",
+    "found_at": "2026-12-25T21:02:00Z"
+  },
+  {
+    "id": "toyc-infinity-hk",
+    "name": "T.O.Y.C. Infinity",
+    "country": "HK",
+    "website": "https://www.toyc.com.hk/",
+    "reason": "Named on a fan site as a host of Bandai's Naruto demo event in Hong Kong. Its card page listed no Naruto Card Game products.",
+    "reason_he": "אתר מעריצים מציין אותה כמארחת של אירוע ההתנסות בנארוטו של Bandai בהונג קונג. בעמוד הקלפים שלה לא היו מוצרים של משחק הקלפים של נארוטו.",
+    "next_step": "Look again when it lists NT-01.",
+    "next_step_he": "לבדוק שוב כשתציג NT-01.",
+    "found_at": "2026-12-25T21:02:00Z"
   }
 ]
