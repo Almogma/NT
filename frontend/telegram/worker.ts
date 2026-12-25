@@ -2,9 +2,9 @@
  * The Telegram bot, as a Cloudflare Worker on the free plan. See TELEGRAM.md.
  * Telegram calls it at once for commands and buttons. Its clock reads the monitoring's news every minute.
  */
-import { body, caller, type Call } from "./api";
+import { caller, type Call } from "./api";
 import { CATEGORY_IDS, isCategory } from "./categories";
-import { briefingDue, daily, deliver, edit, newsSince, round, roundDue, watch, type Sender } from "./deliver";
+import { briefingDue, daily, deliver, edit, newsSince, round, roundDue, send, watch, type Sender } from "./deliver";
 import { exampleDay, exampleEvent } from "./examples";
 import { hash, links, renderEvent, type Button, type Message } from "./render";
 import { COMMANDS, briefing, card, categoriesPage, menu, open, postAnswer, press, prices, proposal, say, settingsPage, shop, type World } from "./screens";
@@ -62,7 +62,7 @@ interface Entity {
 }
 interface Update {
   message?: { message_id: number; text?: string; caption?: string; entities?: Entity[]; caption_entities?: Entity[]; chat: { id: number; type: string }; from?: { id: number } };
-  callback_query?: { id: string; data?: string; from: { id: number }; message?: { message_id: number; chat: { id: number; type: string }; reply_markup?: { inline_keyboard: Button[][] } } };
+  callback_query?: { id: string; data?: string; from: { id: number }; message?: { message_id: number; photo?: unknown[]; chat: { id: number; type: string }; reply_markup?: { inline_keyboard: Button[][] } } };
 }
 
 async function page(env: Env, store: Store, memory: Memory, name: string, at: number, now: number): Promise<Message | null> {
@@ -72,12 +72,12 @@ async function page(env: Env, store: Store, memory: Memory, name: string, at: nu
 }
 
 export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: NonNullable<Update["message"]>, now: number): Promise<void> {
-  const { store, call } = to;
+  const { store } = to;
   if (message.chat.type !== "private") return;
   const chat = message.chat.id;
   const memory = await store.memory();
   const [, command = "", argument = ""] = /^\/([a-z]+)(?:@\w+)?(?:\s+([\w-]+))?/i.exec(message.text ?? "") ?? [];
-  const reply = (m: Message): Promise<unknown> => call("sendMessage", { chat_id: chat, ...body(m) });
+  const reply = (m: Message): Promise<unknown> => send({ ...to, chat }, m);
   const text = (key: Parameters<typeof say>[1]): Message => ({ text: say(memory.settings, key), photo: null, buttons: [] });
 
   if (String(chat) !== memory.meta.get("owner")) {
@@ -125,7 +125,8 @@ export async function onPress(env: Env, to: Omit<Sender, "chat">, query: NonNull
   if (!message || message.chat.type !== "private" || String(message.chat.id) !== memory.meta.get("owner")) return void (await answer(say(memory.settings, "private")));
   const here: Sender = { ...to, chat: message.chat.id };
   const [what = "", id = "", list, at] = (query.data ?? "").split(":");
-  const show = (m: Message | null): Promise<unknown> => Promise.all([answer(), m && edit(here, message.message_id, m)]);
+  // A photo stays as it is, and the screen that was asked for comes below it.
+  const show = (m: Message | null): Promise<unknown> => Promise.all([answer(), m && (message.photo ? send(here, m, message.message_id) : edit(here, message.message_id, m))]);
   const world = (): Promise<World> => worldOf(env, store, memory, now, {});
 
   const mark = MARKS[what];
