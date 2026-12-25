@@ -1448,6 +1448,20 @@ def send_open_now(
     return len(offers[:BULK])
 
 
+def _example(run: Pass, files: daily.Files, ratings: Mapping[str, Rating]) -> dict | None:
+    """An open offer of a credible shop, to show the owner how news looks. First one that may reach
+    them, then the one read last. The card says when that was."""
+    offers = [
+        o
+        for o in (files.opportunities.items if files.opportunities else [])
+        if o.origin == "offer" and o.unit in outbox.WANTED and o.state in OPEN and outbox.trusted(o)
+    ]
+    if not offers:
+        return None
+    best = max(offers, key=lambda o: (o.route in REACH, o.route != "none", o.verified_at))
+    return cards.Deck(run.data, ratings, run.state.rates, run.now, _hebrew()).card(best)
+
+
 def round_due(now: datetime, last: datetime | None) -> bool:
     """By day only: the one of 23:00 is not sent after midnight."""
     clock = now.astimezone(ISRAEL)
@@ -1567,6 +1581,7 @@ def notify(
     worker_sends: bool = False,
     cards: Mapping[str, dict] | None = None,
     queue: list[outbox.Event] | None = None,
+    example: dict | None = None,  # an offer for the test message
 ) -> None:
     """Send to each channel that has its secrets, and record honestly what happened.
 
@@ -1608,7 +1623,7 @@ def notify(
         if test:
             channel.last_test_at = run.now
             try:
-                send(alerts.test_message(settings.language))
+                send(alerts.test_message(settings.language, example))
                 channel.last_error = None
                 log.info("%s: test message sent", name)
             except alerts.AlertError as error:
@@ -1813,6 +1828,7 @@ def main() -> int:
             worker_sends=worker,
             cards={e.ref: e.card for e in files.outbox.events if e.ref and e.card},
             queue=files.outbox.events,
+            example=_example(run, files, ratings) if test else None,
         )
         measure_delivery(run, files)
         if checks_stores:

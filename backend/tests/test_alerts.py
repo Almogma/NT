@@ -203,18 +203,19 @@ def test_discord_shows_an_offer_as_a_card():
     card, plain = body["embeds"]
     assert (body["username"], body["avatar_url"][-12:]) == ("TCG MA", "icon-512.png")
     assert (card["url"], card["color"]) == (CARD["url"], discord.AMBER)
-    assert card["image"]["url"].endswith("/bot/nt-01-en-booster_box.jpg?v=2")
+    assert card["image"]["url"].endswith("/bot/nt-01-en-booster_box.jpg?v=3")
     marks = dict.fromkeys(map(ord, "\u200f\u2066\u2069"))
-    assert card["title"].translate(marks) == "🇪🇸 Naruto · Good shop"
-    assert card["description"].translate(marks).splitlines()[:-2] == [
-        "🟢 **חזר למלאי / זמין**",
+    assert card["title"].translate(marks) == "🇪🇸 Good shop · 🟢 חזר למלאי / הזמנה מוקדמת פתוחה"
+    lines = card["description"].translate(marks).splitlines()
+    assert lines[:3] == [
         "[בוקס בוסטרים · ENTER](https://shop.test/box%281%29)",
-        "💰 **₪495** · EUR 140.00",
-        "📦 `NT-01` · אנגלית",
-        "🏷 הזמנה מוקדמת פתוחה · עד 20.01",
-        "🛡 אמינות **84/100**",
-        "🚚 ישראל ✅ · ארה״ב ❔",
+        "💰 **₪495** · EUR 140.00 · `NT-01` אנגלית",
+        "⏳ ההזמנות נסגרות ב-20.01",
     ]
+    assert (
+        lines[3].startswith("🛡 84/100 · 🚚 ישראל ✅ ארה״ב ❔ · [פרטים](https://")
+        and len(lines) == 4
+    )
     assert "נבדק 05.01 11:30" in card["footer"]["text"]
     assert "fields" not in plain and "הבוקס חזר" in plain["title"]
 
@@ -222,13 +223,21 @@ def test_discord_shows_an_offer_as_a_card():
 def test_a_card_says_plainly_where_a_shop_ships_what_moved_and_what_is_over():
     for answer, said in (("inquiry", "Israel ❔"), ("no", "Israel ❌"), ("confirmed", "Israel ✅")):
         card = CARD | {"shipping": {"israel": answer, "usa": "yes"}}
-        assert f"{said} · USA ✅" in discord.offer(card, "en", "x")["description"]
+        assert f"{said} USA ✅" in discord.offer(card, "en", "x")["description"]
     over = CARD | {"purchase": {"state": "sold_out", "deadline": None}}
     over["price"] = CARD["price"] | {"premium": -6.2}
-    said = discord.offer(over, "en", "", "EUR 150.00")["description"]
-    assert "🔴 **Sold out**" in said and "🎯 6% below our estimate" in said
+    shown = discord.offer(over, "en", "", "EUR 150.00")
+    said = shown["description"]
+    assert shown["title"].endswith("🔴 Sold out") and "🎯 6% below our estimate" in said
     assert "📉 \u2066EUR 150.00 → EUR 140.00" in said
     assert "📈 \u2066EUR 90.00" in discord.offer(CARD, "en", "", "9000")["description"]
+
+
+def test_the_title_does_not_say_one_thing_twice():
+    title = discord.offer(CARD | {"game": "one-piece"}, "en", "Pre-order opened")
+    assert title["title"].endswith("· 🟢 Pre-order opened")
+    assert title["description"].startswith("[One Piece · booster box · ENTER]")
+    assert "A test" in discord.example(CARD, "en")["description"]
 
 
 def test_what_is_open_now_is_not_told_as_news():

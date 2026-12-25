@@ -80,6 +80,17 @@ def test_an_unclear_price_is_not_a_price(price):
     assert read_listing(html, released=False) == Listing("preorder", None, None)
 
 
+def test_a_prestashop_page_without_such_data_is_read_from_its_cart_button():
+    told = '<script type="application/sender+json">{"price": "552", "currency": "PLN"}</script>'
+    button = '<div class="product-add-to-cart"><button data-button-action="add-to-cart" {}></div>'
+    shut, open_ = button.format("disabled"), button.format("")
+    assert read_listing(f"<main>{shut}{told}</main>", True) == Listing("sold_out", 55200, "PLN")
+    assert read_listing(f"<main>{open_}{told}</main>", False) == Listing("preorder", 55200, "PLN")
+    assert read_listing(f"<main>{open_}</main>", True) == Listing("in_stock", None, None)
+    with pytest.raises(Unreadable):  # which of them is the page's own is not known
+        read_listing(f"<main>{open_}{open_}</main>", True)
+
+
 def test_falls_back_to_microdata_then_meta_tags():
     micro = (
         '<div itemprop="offers"><link itemprop="availability" href="https://schema.org/InStock">'

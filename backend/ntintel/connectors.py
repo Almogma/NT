@@ -50,7 +50,7 @@ def read_listing(
     `shared` by a box and a case, the price tells the two apart, because few shops name them there.
     """
     tree = HTMLParser(html)
-    found = [*_json_ld(tree)] or [*_microdata(tree)] or [*_meta(tree)]
+    found = [*_json_ld(tree)] or [*_microdata(tree)] or [*_meta(tree)] or [*_prestashop(tree)]
     if not found:
         raise Unreadable("no price or availability in the page's structured data")
     if shared:
@@ -154,6 +154,25 @@ def _meta(tree: HTMLParser) -> Iterator[Listing]:
         value("product:price:amount") or value("og:price:amount"),
         value("product:price:currency") or value("og:price:currency"),
     )
+    if listing:
+        yield listing
+
+
+def _prestashop(tree: HTMLParser) -> Iterator[Listing]:
+    """A PrestaShop page without such data: its own cart button, off when nothing can be ordered,
+    and the product as the page tells it to the shop's mail service."""
+    buttons = tree.css('.product-add-to-cart [data-button-action="add-to-cart"]')
+    if len(buttons) != 1:
+        return
+    told: dict = {}
+    for script in tree.css('script[type="application/sender+json"]'):
+        try:
+            told = json.loads(script.text(), strict=False)
+        except ValueError:
+            continue
+    told = told if isinstance(told, dict) else {}
+    state = "OutOfStock" if "disabled" in buttons[0].attributes else "InStock"
+    listing = _listing(state, told.get("special_price") or told.get("price"), told.get("currency"))
     if listing:
         yield listing
 
