@@ -1520,6 +1520,7 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .quick a { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
 .quick a > .icon { width: 18px; color: var(--ink-3); }
+.ready-why { margin: 0 0 14px; }
 .quick b { margin-inline-start: auto; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .quick [aria-current] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
 .quick [aria-current] :is(b, .icon) { color: inherit; }
@@ -1530,7 +1531,7 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .explorer .find-bar .filters-fold { display: inline-flex; width: auto; margin: 0; min-height: 48px; }
 .result-bar [aria-current].button, .order-bar [aria-current].button { background: var(--good-soft); border-color: var(--good); color: var(--good); }
 .numbers { margin-block: 26px 14px; }
-@media (max-width: 680px) { .quick { display: grid; grid-template-columns: 1fr 1fr; } .quick a { padding: 6px 12px; font-size: 0.95rem; line-height: 1.25; } .explorer .find-bar { flex-wrap: nowrap; } .explorer .find-bar .grow { flex: 1 1 0; } }
+@media (max-width: 680px) { .quick { display: grid; grid-template-columns: 1fr 1fr; } .quick .quick-ready { grid-column: 1 / -1; } .quick a { padding: 6px 12px; font-size: 0.95rem; line-height: 1.25; } .explorer .find-bar { flex-wrap: nowrap; } .explorer .find-bar .grow { flex: 1 1 0; } }
 
 /* The bot's messages, as Telegram shows them. */
 .tg { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 28px; align-items: start; }

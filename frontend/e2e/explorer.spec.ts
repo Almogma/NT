@@ -230,3 +230,16 @@ test("on a narrow phone nothing in the top bar covers the name", async ({ page }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   }
 });
+
+test("In stock says so when no reliable store has any, and explains why pre-orders count before the first release", async ({ page }) => {
+  // In the fixed copy every store with an open pre-order has a lower score or none.
+  await page.goto("./#/suppliers?to=all");
+  await expect(page.locator("[data-ready] b")).toHaveText("0");
+  await page.locator("[data-ready]").click();
+  await expect(page.locator("#main .supplier")).toHaveCount(0);
+  await expect(page.locator("#main .empty")).toContainText("No store with a score of 65 or more has stock right now.");
+  await expect(page.locator(".ready-why")).toContainText("Nothing here has been released yet");
+  await expect(page.locator('[data-stock="open"]')).toHaveCount(0);
+  await openFilters(page);
+  await expect(page.locator("#explorer [name=ready]")).toBeChecked();
+});

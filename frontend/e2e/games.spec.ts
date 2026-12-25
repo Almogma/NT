@@ -119,3 +119,27 @@ test("stores that stand in Israel are one press away, apart from those that ship
   await expect(page).toHaveURL(/country=IL/);
   await expect(page.locator("#main .supplier")).toHaveCount(promised);
 });
+
+for (const path of ["", "one-piece/"]) {
+  test(`In stock lists only stores scored 65 or more, from high to low, in ${path || "naruto"}`, async ({ page }) => {
+    await page.goto(`${path}#/suppliers?to=all`);
+    const button = page.locator("[data-ready]");
+    const promised = Number(await button.locator("b").innerText());
+    await button.click();
+    await expect(page).toHaveURL(/ready=1/);
+    await expect(button).toHaveAttribute("aria-current", "true");
+    const rows = page.locator("#main .supplier");
+    await expect(rows).toHaveCount(promised);
+    await expect(page.locator("#main .group-title")).toHaveCount(0);
+    // The figure in the ring. The real data may have no such store on some days, and then the page says so.
+    const scores = (await rows.locator("> details > summary").allTextContents()).map((x) => Number(/(\d+) of 100/.exec(x)![1]));
+    expect(scores.every((n) => n >= 65)).toBe(true);
+    expect(scores).toEqual(scores.toSorted((a, b) => b - a));
+    await expect(page.locator(".ready-why")).toContainText("65");
+    if (!promised) await expect(page.locator("#main .empty")).toContainText("65");
+    if (path && promised) await expect(rows.first().locator("summary .pill").first()).toHaveText("In stock");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await button.click();
+    await expect(page).not.toHaveURL(/ready=1/);
+  });
+}

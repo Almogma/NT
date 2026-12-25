@@ -1,8 +1,9 @@
 import { expect, test, vi } from "vitest";
 import { joined, type Collection } from "./collections";
-import { suppliers } from "./data";
+import { products, suppliers } from "./data";
 import { destinationsOf } from "./destinations";
-import { answers, DESTINATION_CHOICES, factsOf, filterSuppliers, fit, matches, SORTS, tally } from "./explorer";
+import { answers, DESTINATION_CHOICES, factsOf, filterSuppliers, fit, matches, onlyPreorders, READY_SCORE, SORTS, tally } from "./explorer";
+import { setOf } from "./stock";
 
 vi.setSystemTime(new Date("2026-12-24T09:00:00Z"));
 
@@ -69,3 +70,31 @@ test("joining collections keeps the later change, and a deleted one stays delete
   expect(joined([gone], [at("2026-12-24"), at("2026-12-24", { id: "b" })])).toEqual([gone, at("2026-12-24", { id: "b" })]);
 });
 
+
+test("In stock shows only stores with a score of 65 or more that have stock, from the highest score to the lowest", () => {
+  const found = matches(new URLSearchParams("ready=1"));
+  const by = new Map(found.map((f) => [f.s.id, f.trust.score!]));
+  for (const f of found) {
+    expect(f.trust.score, f.s.id).toBeGreaterThanOrEqual(READY_SCORE);
+    expect(f.open.length, f.s.id).toBeGreaterThan(0);
+  }
+  for (const f of matches(new URLSearchParams("stock=open"))) expect(by.has(f.s.id), f.s.id).toBe(f.trust.score !== null && f.trust.score >= READY_SCORE);
+  const scores = ask("ready=1&sort=trust").map((id) => by.get(id)!);
+  expect(scores).toEqual(scores.toSorted((a, b) => b - a));
+});
+
+test("an open pre-order counts as stock only until the first product is out", () => {
+  const before = new URLSearchParams();
+  const waiting = matches(before).filter((f) => f.open.length > 0);
+  expect(onlyPreorders(before)).toBe(true);
+  expect(waiting.every((f) => f.ready !== null)).toBe(true);
+  const first = products.find((p) => p.release_date !== null)!;
+  const date = first.release_date;
+  first.release_date = "2026-12-01";
+  try {
+    // A set of its own, so that nothing kept from before is seen.
+    const asked = new URLSearchParams({ set: setOf(first) });
+    expect(onlyPreorders(asked)).toBe(false);
+    for (const f of matches(asked)) expect(f.ready === "in_stock", f.s.id).toBe(f.open.some((l) => l.offer.state === "in_stock"));
+  } finally { first.release_date = date; }
+});
