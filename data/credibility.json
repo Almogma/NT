@@ -12174,5 +12174,312 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "japandco",
+  "checked_at": "2026-12-25T08:10:51Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/japandco.net",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 69,
+    "one_star_percent": 15,
+    "replies_percent": 87,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery and items in perfect condition. The buyers who name an item mostly write about figures.",
+      "text_he": "משלוח מהיר ומוצרים במצב מושלם. קונים שמציינים מה קנו כותבים בעיקר על פסלונים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer says two One Piece OP-17 boxes came without seals and with no valuable cards. No reply from the shop is shown.",
+      "text_he": "קונה טוען ששני בוקסים של One Piece OP-17 הגיעו בלי אטימה ובלי קלפים יקרים. לא מופיעה תשובה של החנות.",
+      "latest": "2026-09",
+      "cards": true
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers say the shop cancelled their pre-order, one of them two days before shipping. The shop blamed a supplier shortage.",
+      "text_he": "שני קונים מספרים שהחנות ביטלה הזמנה מוקדמת, אחת מהן יומיים לפני המשלוח. החנות הסבירה זאת במחסור אצל הספק.",
+      "latest": "2026-03",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-25T08:10:51Z",
+    "as_of": "2026-12-25T08:10:51Z",
+    "caution": {
+     "en": "Trustpilot shows only 11 of the 69 reviews, so most of the text could not be read.",
+     "he": "Trustpilot מציג רק 11 מתוך 69 הביקורות, ולכן את רוב הטקסט לא הצלחנו לקרוא."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=5010003035087",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "official_statement",
+    "text": "Japan's government company database lists the company 株式会社JAPANDCO, 5010003035087, at the address the shop gives in Sotokanda, Tokyo.",
+    "text_he": "מאגר החברות של ממשלת יפן מציג את החברה 株式会社JAPANDCO, מספר 5010003035087, בכתובת שהחנות מציינת ב-Sotokanda, טוקיו.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/net/v1/domain/japandco.net",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "third_party_report",
+    "text": "The address japandco.net was registered on 2020-07-25.",
+    "text_he": "הכתובת japandco.net נרשמה בתאריך 2020-07-25.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-07-25"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://japandco.net/policies/refund-policy",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "retailer_page",
+    "text": "The shop may keep up to 20% on a return.",
+    "text_he": "החנות יכולה לנכות עד 20% בהחזרה.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   },
+   {
+    "url": "https://japandco.net/policies/terms-of-service",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "retailer_page",
+    "text": "A pre-order is paid in full and the buyer cannot cancel it, even when the maker is late.",
+    "text_he": "הזמנה מוקדמת משולמת במלואה, והקונה לא יכול לבטל אותה גם אם היצרן מאחר.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   },
+   {
+    "url": "https://www.trustpilot.com/review/japandco.net",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "third_party_report",
+    "text": "Two reviews from March 2026 say the shop cancelled a pre-order. The shop blamed a supply shortage.",
+    "text_he": "שתי ביקורות ממרץ 2026 מספרות שהחנות ביטלה הזמנה מוקדמת. החנות הסבירה זאת במחסור.",
+    "rule": "preorders_cancelled",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "omotenashi-tcg",
+  "checked_at": "2026-12-25T08:10:51Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/omotenashitcg.com",
+    "rating": 4.1,
+    "scale": 5,
+    "count": 55,
+    "recent_count": 48,
+    "one_star_percent": 14,
+    "replies_percent": 40,
+    "invited": true,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery and careful packing.",
+      "text_he": "משלוח מהיר ואריזה קפדנית.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "authenticity",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Genuine cards at good prices.",
+      "text_he": "קלפים מקוריים במחירים טובים.",
+      "latest": "2026-10",
+      "cards": true
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers say a parcel did not arrive or was weeks late. One got the money back only through PayPal.",
+      "text_he": "כמה קונים מספרים שחבילה לא הגיעה או איחרה בשבועות. אחד קיבל את הכסף חזרה רק דרך PayPal.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers were refused a refund, for a late pre-order, a parcel sent back by customs or a price they thought too high.",
+      "text_he": "כמה קונים קיבלו סירוב להחזר כספי: על הזמנה מוקדמת שהתעכבה, על חבילה שהוחזרה מהמכס ועל מחיר שנראה להם גבוה.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-25T08:10:51Z",
+    "as_of": "2026-12-25T08:10:51Z"
+   },
+   {
+    "platform": "other",
+    "url": "https://judge.me/reviews/stores/omotenashitcg.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 1322,
+    "invited": true,
+    "themes": [],
+    "checked_at": "2026-12-25T08:10:51Z",
+    "as_of": "2026-12-25T08:10:51Z",
+    "caution": {
+     "en": "A rating from Judge.me, which the shop uses to ask buyers for reviews. Only the rating and the number were readable.",
+     "he": "דירוג מ-Judge.me, שהחנות משתמשת בו כדי לבקש ביקורות מקונים. אפשר היה לקרוא רק את הדירוג ואת המספר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/omotenashitcg.com",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "third_party_report",
+    "text": "The address omotenashitcg.com was registered on 2022-10-09.",
+    "text_he": "הכתובת omotenashitcg.com נרשמה בתאריך 2022-10-09.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-10-09"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://omotenashitcg.com/policies/contact-information",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "retailer_page",
+    "text": "The site gives an address, a phone number and a used goods licence number, but no company name or company number.",
+    "text_he": "באתר יש כתובת, טלפון ומספר רישיון לסחר במוצרים משומשים, אבל אין שם חברה או מספר חברה.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   },
+   {
+    "url": "https://www.trustpilot.com/review/omotenashitcg.com",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "third_party_report",
+    "text": "Four reviews from February to December 2026 say a paid order did not arrive or was over a month late. One buyer was refunded through PayPal. The claims are unconfirmed.",
+    "text_he": "ארבע ביקורות מפברואר עד דצמבר 2026 מספרות על הזמנה ששולמה ולא הגיעה או איחרה ביותר מחודש. קונה אחד קיבל החזר דרך PayPal. הטענות לא אומתו.",
+    "rule": "undelivered_orders",
+    "severity": 3
+   },
+   {
+    "url": "https://omotenashitcg.com/policies/terms-of-service",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "retailer_page",
+    "text": "A pre-order can be cancelled only within 24 hours, even if the release is delayed.",
+    "text_he": "אפשר לבטל הזמנה מוקדמת רק בתוך 24 שעות, גם אם היציאה נדחית.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "cdjapan",
+  "checked_at": "2026-12-25T08:10:51Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.cdjapan.co.jp",
+    "rating": 3.5,
+    "scale": 5,
+    "count": 482,
+    "recent_count": 21,
+    "one_star_percent": 17,
+    "replies_percent": 0,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Quick delivery and sturdy packing, to the UK and the EU among others.",
+      "text_he": "משלוח מהיר ואריזה חזקה, בין השאר לבריטניה ולאיחוד האירופי.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers got shop points instead of money when an order was cancelled.",
+      "text_he": "כמה קונים קיבלו נקודות לחנות במקום כסף כשהזמנה בוטלה.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Late or cancelled pre-orders of music and films, and shipping costs that rose a year after payment.",
+      "text_he": "הזמנות מוקדמות של מוזיקה וסרטים שהתעכבו או בוטלו, ודמי משלוח שעלו שנה אחרי התשלום.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-25T08:10:51Z",
+    "as_of": "2026-12-25T08:10:51Z",
+    "caution": {
+     "en": "Trustpilot shows only 21 reviews from the last year. None of those we read is about cards.",
+     "he": "ב-Trustpilot יש רק 21 ביקורות מהשנה האחרונה. אף אחת מאלה שקראנו לא עוסקת בקלפים."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.resellerratings.com/store/CD_Japan",
+    "rating": 3.86,
+    "scale": 5,
+    "count": 82,
+    "themes": [],
+    "checked_at": "2026-12-25T08:10:51Z",
+    "as_of": "2026-12-25T08:10:51Z",
+    "caution": {
+     "en": "Only the rating and the number were readable, without dates.",
+     "he": "אפשר היה לקרוא רק את הדירוג ואת המספר, בלי תאריכים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=9010001053970",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "official_statement",
+    "text": "Japan's government company database lists 株式会社ネオ・ウィング (Neowing), 9010001053970, at the address the shop gives in Nihonbashi, Tokyo.",
+    "text_he": "מאגר החברות של ממשלת יפן מציג את 株式会社ネオ・ウィング (Neowing), מספר 9010001053970, בכתובת שהחנות מציינת ב-Nihonbashi, טוקיו.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://doda.jp/DodaFront/View/Company/j_id__10005456879/",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "third_party_report",
+    "text": "A Japanese job site lists Neowing as an online retailer founded in December 1995.",
+    "text_he": "אתר דרושים יפני מציג את Neowing כקמעונאית ברשת שנוסדה בדצמבר 1995.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1995-12-01"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/www.cdjapan.co.jp",
+    "checked_at": "2026-12-25T08:10:51Z",
+    "kind": "third_party_report",
+    "text": "Reviews from August and December 2026 describe pre-orders of other goods that were not supplied or were refunded in points.",
+    "text_he": "ביקורות מאוגוסט ומדצמבר 2026 מתארות הזמנות מוקדמות של מוצרים אחרים שלא סופקו או שהוחזרו בנקודות.",
+    "rule": "preorders_cancelled",
+    "severity": 2
+   }
+  ],
+  "searched": []
  }
 ]
