@@ -14,6 +14,9 @@ const PACKAGES = {
   blister: ["blister_case"],
 };
 
+/** How far down a set's picture its faces are, in percent, where a quarter does not show them. */
+const FACES = { "eb-02": 85, "eb-05": 0, "op-09": 45, "op-10": 75, "prb-01": 65 };
+
 const server = await createServer({ root, logLevel: "error", server: { port: 5199 } });
 await server.listen();
 const browser = await chromium.launch();
@@ -41,7 +44,7 @@ for (const [name, id, unit] of jobs) {
     await document.fonts.ready;
   }, [id, unit]);
   const alone = (await page.locator("#shot").screenshot()).toString("base64");
-  await page.evaluate(async ([id, unit, alone]) => {
+  await page.evaluate(async ([id, unit, alone, faces]) => {
     const { themeOf } = await import("/src/art.ts");
     const { productById, setOfProduct } = await import("/src/data.ts");
     const image = await createImageBitmap(new Blob([Uint8Array.from(atob(alone), (c) => c.charCodeAt(0))]));
@@ -57,21 +60,24 @@ for (const [name, id, unit] of jobs) {
     const [w, h] = [right - x, bottom - y];
     const product = productById.get(id);
     const [deep, main, light] = themeOf(product).colours;
+    const [W, H] = [1280, 480];
     const official = setOfProduct.get(id)?.picture;
     const shot = document.querySelector("#shot");
+    // A low, wide picture keeps the message short on a phone.
+    shot.style.cssText = `position:fixed;left:0;top:0;width:${W}px;height:${H}px;z-index:9999;overflow:hidden`;
     shot.style.background = official?.cut_out ? "#fff" : `radial-gradient(circle at 50% 45%, ${main} 0, ${deep} 62%, #120e0b 120%)`;
     shot.insertAdjacentHTML("afterbegin", official
-      ? `<img src="./sets/${official.file}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${official.cut_out ? "contain" : "cover"}">`
-      : `<div style="position:absolute;left:210px;top:50px;width:860px;height:860px;box-sizing:border-box;border-radius:50%;border:110px solid ${light};opacity:.10"></div>`);
+      ? `<img src="./sets/${official.file}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${official.cut_out ? "contain" : "cover"};object-position:50% ${faces[official.file.replace(".webp", "")] ?? 25}%">`
+      : `<div style="position:absolute;left:210px;top:-190px;width:860px;height:860px;box-sizing:border-box;border-radius:50%;border:110px solid ${light};opacity:.10"></div>`);
     const art = document.querySelector("#art");
     // As large as the frame allows, or small in a corner of the set's own picture, where it says how the set is sold.
-    const scale = Math.min((official ? 380 : 1060) / w, (official ? 400 : 780) / h);
-    const [toX, toY] = official ? [1280 - 44 - w * scale, 960 - 44 - h * scale] : [(1280 - w * scale) / 2, (960 - h * scale) / 2];
+    const scale = Math.min((official ? 300 : 1060) / w, (official ? 300 : 400) / h);
+    const [toX, toY] = official ? [W - 40 - w * scale, H - 30 - h * scale] : [(W - w * scale) / 2, (H - h * scale) / 2];
     art.style.transform = `translate(${toX - x * scale}px,${toY - y * scale}px) scale(${scale})`;
     art.style.filter = "drop-shadow(0 18px 30px #000a)";
     if (official && unit === product.kind && unit !== "blister") art.remove();
     await Promise.all([...document.images].map((i) => i.decode()));
-  }, [id, unit, alone]);
+  }, [id, unit, alone, FACES]);
   await page.locator("#shot").screenshot({ path: `${out}/${name}.jpg`, type: "jpeg", quality: 82 });
 }
 writeFileSync(new URL("pictures.ts", import.meta.url), `/** Made by draw-pictures.mjs: the files in public/bot. */\nexport const PICTURES: readonly string[] = ${JSON.stringify(readdirSync(out).map((name) => name.replace(/\.jpg$/, "")).toSorted(), null, 2)};\n`);

@@ -48,8 +48,6 @@ export const words = {
   "now.good": ["Good price", "מחיר טוב"],
   "now.new": ["New offer", "הצעה חדשה"],
   "now.update": ["Update", "עדכון"],
-  "available": ["available", "זמין"],
-  "until": ["until {date}", "עד {date}"],
   "why": ["Why it matters", "למה זה חשוב"],
   "watch": ["Worth knowing", "כדאי לדעת"],
   "checked": ["Checked {when}", "נבדק {when}"],
@@ -95,6 +93,8 @@ export const words = {
 
   "button.details": ["📋 All the details", "📋 כל הפרטים"],
   "button.app": ["✨ Open the full view", "✨ פתיחת התצוגה המלאה"],
+  "button.to_shop": ["🛒 Shop", "🛒 לחנות"],
+  "button.more": ["📋 Details", "📋 פרטים"],
   "button.buy": ["🛒 To the shop's page", "🛒 לעמוד בחנות"],
   "button.source": ["🔗 To the source", "🔗 למקור"],
   "button.evidence": ["📋 Details and evidence", "📋 פרטים והוכחות"],
