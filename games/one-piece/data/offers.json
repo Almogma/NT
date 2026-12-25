@@ -3597,5 +3597,22 @@
     "checked_at": "2026-12-24T23:43:00Z",
     "status": "unverified",
     "title": "EB05 Heroines Edition Vol.2 Extra Booster Box da 24 bustine – One Piece Card Game (ENG)"
+  },
+  {
+    "supplier": "hobby-genki",
+    "product": "op-18-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 8490,
+      "currency": "JPY"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://hobby-genki.com/en/one-piece-trading-card-game/101907-one-piece-card-game-booster-pack-god-s-dominion-op-18-24pack-box.html",
+    "checked_at": "2026-12-25T09:09:00Z",
+    "status": "unverified",
+    "title": "ONE PIECE Card Game Booster Pack The Dominance of God OP-18 24Pack Box"
   }
 ]
