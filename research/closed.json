@@ -113,5 +113,9 @@
   {"host": "meccha-japan.com", "reason": "Its robots.txt refused the page reader."},
   {"host": "cardboardhousetcg.com", "reason": "Its robots.txt refused the page reader."},
   {"host": "actionfiguresjapan.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "p-bandai.com", "reason": "The terms of its European site bar robots and automated devices, and those of its American, Singaporean and Australian sites could not be read on 2026-12-25."}
+  {"host": "p-bandai.com", "reason": "The terms of its European site bar robots and automated devices, and those of its American, Singaporean and Australian sites could not be read on 2026-12-25."},
+  {"host": "risingsunfpv.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "plugstarsath.com", "reason": "Its terms bar crawling."},
+  {"host": "fujicardshop.com", "reason": "Its terms bar scraping."},
+  {"host": "toysonejapan.com", "reason": "Its terms bar scraping."}
 ]
