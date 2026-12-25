@@ -30918,6 +30918,15 @@
         "text_he": "הזמנה מוקדמת משולמת במלואה מראש, ואי אפשר לבטל אותה מסיבה אישית. גם עיכוב של היצרן אינו עילה לביטול.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://japandco.net/policies/refund-policy",
+        "checked_at": "2026-12-25T08:10:51Z",
+        "kind": "retailer_page",
+        "text": "An unopened item can be returned if asked within 14 days of delivery. The buyer pays the postage, and up to 20% may be kept on orders sent from outside the EU.",
+        "text_he": "אפשר להחזיר מוצר סגור אם מבקשים בתוך 14 יום מהמסירה. הקונה משלם את המשלוח, ובהזמנה שנשלחה מחוץ לאיחוד האירופי אפשר שינוכו עד 20%.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-25T08:01:00Z",
@@ -30945,6 +30954,15 @@
           "checked_at": "2026-12-25T08:01:00Z",
           "kind": "retailer_page"
         }
+      },
+      {
+        "channel": "phone",
+        "value": "050-5799-8544",
+        "source": {
+          "url": "https://omotenashitcg.com/policies/contact-information",
+          "checked_at": "2026-12-25T08:10:51Z",
+          "kind": "retailer_page"
+        }
       }
     ],
     "claims": [
@@ -30959,7 +30977,19 @@
     ],
     "risks": [],
     "city": "Koshigaya",
-    "premises": [],
+    "premises": [
+      {
+        "url": "https://omotenashitcg.com/policies/contact-information",
+        "checked_at": "2026-12-25T08:10:51Z",
+        "kind": "retailer_page",
+        "text": "Gives its address as 495-1 Funato, Koshigaya, Saitama, and a dealer licence number for used goods.",
+        "text_he": "הכתובת לפי האתר: 495-1 Funato, קושיגאיה, סאיטמה. מופיע גם מספר רישיון לסחר במוצרים משומשים.",
+        "quote": null,
+        "use": "office",
+        "country": "JP",
+        "city": "Koshigaya"
+      }
+    ],
     "bandai_games": [
       "one_piece"
     ],
@@ -31041,6 +31071,15 @@
         "text_he": "אפשר לבטל הזמנה תוך 24 שעות אם היא עוד לא נשלחה.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://omotenashitcg.com/policies/refund-policy",
+        "checked_at": "2026-12-25T08:10:51Z",
+        "kind": "retailer_page",
+        "text": "Returns are accepted only for faulty or wrong items, within 14 days of delivery.",
+        "text_he": "החזרה אפשרית רק במוצר פגום או שגוי, בתוך 14 יום מהמסירה.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-25T08:01:00Z",
@@ -31162,7 +31201,26 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.cdjapan.co.jp/guide/help/ordering/general_returns",
+        "checked_at": "2026-12-25T08:10:51Z",
+        "kind": "retailer_page",
+        "text": "An unopened item can be returned if asked within 30 days. A partial refund in money is possible only for PayPal payments. Others get shop points.",
+        "text_he": "אפשר להחזיר מוצר סגור אם מבקשים בתוך 30 יום. החזר כספי חלקי אפשרי רק בתשלום ב-PayPal. באמצעי תשלום אחרים מקבלים נקודות לחנות.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.cdjapan.co.jp/guide/help/ordering/how_to_cancel_your_order",
+        "checked_at": "2026-12-25T08:10:51Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled until it is being packed. PayPal orders are cancelled by email.",
+        "text_he": "אפשר לבטל הזמנה עד שלב האריזה. הזמנה ששולמה ב-PayPal מבטלים במייל.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-25T08:01:00Z",
     "verified_at": "2026-12-25T08:01:00Z"
   }
