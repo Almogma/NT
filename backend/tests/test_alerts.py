@@ -167,7 +167,14 @@ def test_discord_cannot_be_made_to_ping_everyone():
 CARD = {
     "url": "https://shop.test/box(1)",
     "id": "offer:x",
-    "product": {"id": "nt-01-en", "code": "NT-01", "language": "en", "unit": "booster_box"},
+    "product": {
+        "id": "nt-01-en",
+        "name": "ENTER",
+        "name_he": None,
+        "code": "NT-01",
+        "language": "en",
+        "unit": "booster_box",
+    },
     "supplier": {"name": "Good [shop]", "country": "ES", "credibility": 84},
     "price": {
         "minor": 14000,
@@ -196,26 +203,32 @@ def test_discord_shows_an_offer_as_a_card():
     card, plain = body["embeds"]
     assert (body["username"], body["avatar_url"][-12:]) == ("TCG MA", "icon-512.png")
     assert (card["url"], card["color"]) == (CARD["url"], discord.AMBER)
-    assert card["image"]["url"].endswith("/bot/nt-01-en-booster_box.jpg")
-    assert "חזר" in card["author"]["name"] and "בוקס בוסטרים NT-01" in card["title"]
-    lines = card["description"].splitlines()
-    assert lines[0].startswith("# ") and "₪495" in lines[0]
-    assert "EUR 140.00" in lines[1] and "12% מעל האומדן שלנו" in lines[2]
-    assert "https://shop.test/box%281%29" in lines[-1]
+    assert card["image"]["url"].endswith("/bot/nt-01-en-booster_box.jpg?v=2")
     marks = dict.fromkeys(map(ord, "\u200f\u2066\u2069"))
-    said = {f["name"]: f["value"].translate(marks) for f in card["fields"]}
-    assert said["🏪 חנות"] == "**Good shop** 🇪🇸"
-    assert said["🛡 אמינות"] == "▰▰▰▰▰▰▰▰▱▱\n**84/100**"
-    assert said["🚚 משלוח"] == "✅ ישראל\n❔ ארה״ב"
-    assert "עד 20.01" in said["📦 מצב"]
-    assert "נבדק 05.01 11:30" in card["description"] and "לא מאומת" not in card["description"]
+    assert card["title"].translate(marks) == "🇪🇸 Naruto · Good shop"
+    assert card["description"].translate(marks).splitlines()[:-2] == [
+        "🟢 **חזר למלאי / זמין**",
+        "[בוקס בוסטרים · ENTER](https://shop.test/box%281%29)",
+        "💰 **₪495** · EUR 140.00",
+        "📦 `NT-01` · אנגלית",
+        "🏷 הזמנה מוקדמת פתוחה · עד 20.01",
+        "🛡 אמינות **84/100**",
+        "🚚 ישראל ✅ · ארה״ב ❔",
+    ]
+    assert "נבדק 05.01 11:30" in card["footer"]["text"]
     assert "fields" not in plain and "הבוקס חזר" in plain["title"]
 
 
-def test_a_card_says_plainly_when_shipping_to_israel_is_not_confirmed():
-    for answer, said in (("inquiry", "המשלוח לישראל לא מאומת"), ("no", "לא שולחת לישראל")):
-        card = CARD | {"shipping": {"israel": answer, "usa": None}}
-        assert said in discord.offer(card, "he", "x")["description"]
+def test_a_card_says_plainly_where_a_shop_ships_what_moved_and_what_is_over():
+    for answer, said in (("inquiry", "Israel ❔"), ("no", "Israel ❌"), ("confirmed", "Israel ✅")):
+        card = CARD | {"shipping": {"israel": answer, "usa": "yes"}}
+        assert f"{said} · USA ✅" in discord.offer(card, "en", "x")["description"]
+    over = CARD | {"purchase": {"state": "sold_out", "deadline": None}}
+    over["price"] = CARD["price"] | {"premium": -6.2}
+    said = discord.offer(over, "en", "", "EUR 150.00")["description"]
+    assert "🔴 **Sold out**" in said and "🎯 6% below our estimate" in said
+    assert "📉 \u2066EUR 150.00 → EUR 140.00" in said
+    assert "📈 \u2066EUR 90.00" in discord.offer(CARD, "en", "", "9000")["description"]
 
 
 def test_what_is_open_now_is_not_told_as_news():
