@@ -2,12 +2,17 @@
  * Tells the bot of new mail under one Gmail label, such as a shop's "back in stock".
  *
  * It runs in the owner's own Google account. Its permission is for headers only: it cannot open
- * the text of a mail, send, change or delete one. It asks only for mail under LABEL, and passes on
- * the sender, the subject and the time. The address and the key are kept in the script's
- * properties, never in this file.
+ * the text of a mail, send, change or delete one. It asks only for mail under LABEL. Of those whose
+ * subject reads like news of stock it passes on the sender, the subject and the time. Letters and
+ * sign-in codes from the same shops stay in Google. The address and the key are kept in the
+ * script's properties, never in this file.
  */
 const LABEL = 'TCG';
 const MOST = 20; // mails in one run
+const STOCK =
+  /in stock|re-?stock|available|pre-?orders?\b|wait-?list|now live|naruto|one piece|disponib|de retour|precommande|précommande|preordin|verfügbar|auf lager|vorbestell|i lager|dostępn/i;
+const PRIVATE =
+  /^\s*(re|aw|sv|vs|r|antw|fwd?|wg|tr|rif)\s*:|\bcode\b|verif|sign.?in|log.?in|passwor|\botp\b|\d{6}|your order|order #|invoice|account/i;
 
 /** Run once by hand, after ADDRESS and KEY were saved. What is there already is not told. */
 function install() {
@@ -20,7 +25,16 @@ function install() {
   props.deleteProperty('TOLD');
   remove();
   ScriptApp.newTrigger('look').timeBased().everyMinutes(1).create();
-  tell_({ id: 'test-' + Date.now(), from: 'test', subject: 'TCG MA', at: new Date().toISOString() });
+}
+
+/** Run by hand after install: an invented mail, to see that a push arrives. */
+function test() {
+  tell_({
+    id: 'test-' + Date.now(),
+    from: 'TCG MA <test@example.com>',
+    subject: 'הודעת בדיקה: ככה יגיע מייל של חנות',
+    at: new Date().toISOString(),
+  });
 }
 
 /** Stops it. */
@@ -44,8 +58,9 @@ function look() {
         metadataHeaders: ['From', 'Subject'],
       });
       const at = Number(mail.internalDate);
-      if (at >= since) {
-        tell_({ id, from: header_(mail, 'From'), subject: header_(mail, 'Subject'), at: new Date(at).toISOString() });
+      const subject = header_(mail, 'Subject');
+      if (at >= since && STOCK.test(subject) && !PRIVATE.test(subject)) {
+        tell_({ id, from: header_(mail, 'From'), subject, at: new Date(at).toISOString() });
       }
       told.push(id);
       props.setProperty('TOLD', JSON.stringify(told.slice(-5 * MOST)));
@@ -76,5 +91,8 @@ function tell_(news) {
     payload: JSON.stringify(news),
     muteHttpExceptions: true, // an error would write the address into Google's log
   });
-  if (answer.getResponseCode() !== 200) throw new Error('The bot answered ' + answer.getResponseCode());
+  const code = answer.getResponseCode();
+  if (code === 400) return console.warn('The bot could not read this mail, so it is left out');
+  if (code === 401) throw new Error('The bot does not know this key. Ask it for one with /mail new');
+  if (code !== 200) throw new Error('The bot answered ' + code + ', so this is sent again');
 }
