@@ -31998,5 +31998,177 @@
       "insurance": null,
       "tracking": null
     }
+  },
+  {
+    "id": "az-card-games",
+    "name": "AZ Card & Games",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.azcardtrading.it/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "Metacardandgames@gmail.com",
+        "source": {
+          "url": "https://www.azcardtrading.it/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+          "checked_at": "2026-12-25T00:40:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+39 338 185 1342",
+        "source": {
+          "url": "https://www.azcardtrading.it/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+          "checked_at": "2026-12-25T00:40:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.azcardtrading.it/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+        "checked_at": "2026-12-25T00:40:00Z",
+        "kind": "retailer_page",
+        "text": "Listed the English NT-01 box at EUR 140 on pre-order, sold out, with 12 boxes in a case.",
+        "text_he": "הציגה בוקס NT-01 באנגלית ב-140 אירו בהזמנה מוקדמת, אזל. יש 12 בוקסים בקייס.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Sesto Fiorentino",
+    "premises": [
+      {
+        "url": "https://www.azcardtrading.it/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+        "checked_at": "2026-12-25T00:40:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop on Via Armando Giachetti in Sesto Fiorentino, near Florence.",
+        "text_he": "יש לה חנות ב-Via Armando Giachetti בססטו פיורנטינו, ליד פירנצה.",
+        "quote": null,
+        "use": "store",
+        "country": "IT",
+        "city": "Sesto Fiorentino"
+      },
+      {
+        "url": "https://www.azcardtrading.it/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+        "checked_at": "2026-12-25T00:40:00Z",
+        "kind": "retailer_page",
+        "text": "The company behind it is Meta Card & Games S.r.l., registered in Prato, VAT number IT07155270486.",
+        "text_he": "החברה שמאחוריה היא Meta Card & Games S.r.l., רשומה בפראטו, מספר מע\"מ IT07155270486.",
+        "quote": null,
+        "use": "registered",
+        "country": "IT",
+        "city": "Prato"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.azcardtrading.it/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.azcardtrading.it/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.azcardtrading.it/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.azcardtrading.it/policies/shipping-policy",
+          "checked_at": "2026-12-25T15:03:00Z",
+          "kind": "retailer_page",
+          "text": "Has a rate for other countries outside Europe. Israel is not named there and appears only in the country selector.",
+          "text_he": "יש לה תעריף למדינות אחרות מחוץ לאירופה. ישראל לא מוזכרת בו, ומופיעה רק ברשימת המדינות באתר.",
+          "quote": null
+        },
+        {
+          "url": "https://www.azcardtrading.it/meta.json",
+          "checked_at": "2026-12-25T15:03:00Z",
+          "kind": "retailer_page",
+          "text": "The checkout country list has a worldwide wildcard but does not list Israel by name.",
+          "text_he": "ברשימת המדינות בקופה יש סימון כללי לכל העולם, אבל ישראל לא מופיעה בה בשמה.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://www.azcardtrading.it/policies/shipping-policy",
+        "checked_at": "2026-12-25T15:03:00Z",
+        "kind": "retailer_page",
+        "text": "To other countries, EUR 49.99 up to 6 kg and EUR 99.99 above it, without customs and VAT.",
+        "text_he": "למדינות אחרות, 49.99 אירו עד 6 ק\"ג ו-99.99 אירו מעל, בלי מכס ומע\"מ.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.azcardtrading.it/pages/faqs",
+          "checked_at": "2026-12-25T15:03:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.azcardtrading.it/pages/faqs",
+          "checked_at": "2026-12-25T15:03:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.azcardtrading.it/pages/faqs",
+        "checked_at": "2026-12-25T15:03:00Z",
+        "kind": "retailer_page",
+        "text": "An order with a pre-order item cannot be cancelled.",
+        "text_he": "אי אפשר לבטל הזמנה שיש בה מוצר בהזמנה מוקדמת.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.azcardtrading.it/pages/faqs",
+        "checked_at": "2026-12-25T15:03:00Z",
+        "kind": "retailer_page",
+        "text": "Stock of a pre-order is not guaranteed until release. If it cannot deliver, it may refund the amount paid.",
+        "text_he": "המלאי בהזמנה מוקדמת לא מובטח עד ההשקה. אם לא תוכל לספק, ייתכן שתחזיר את הסכום ששולם.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-25T15:03:00Z",
+    "verified_at": "2026-12-25T15:03:00Z"
   }
 ]

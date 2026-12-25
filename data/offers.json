@@ -1788,5 +1788,22 @@
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-double-pack-set-vol-1-dp-01/",
     "checked_at": "2026-12-25T14:25:14Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "az-card-games",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 140,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.azcardtrading.it/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+    "checked_at": "2026-12-25T00:40:00Z",
+    "status": "unverified",
+    "title": "Box Naruto Card Game ENTER: Naruto Uzumaki [NT-01] ENG"
   }
 ]
