@@ -12782,5 +12782,86 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "darkwing-boardgames",
+  "checked_at": "2026-12-25T14:25:14Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://pdelegacionales.cdmx.gob.mx/storage/app/media/2024/MARZO/BENITO_JUAREZ.pdf",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "kind": "official_statement",
+    "text": "Mexico City's list of business openings for March 2024 has Darkwing Boardgames at Av. Cuauhtémoc 915, local 2, as a low impact business. It is a city notice, not a company registration.",
+    "text_he": "רשימת פתיחות העסקים של מקסיקו סיטי ממרץ 2024 כוללת את Darkwing Boardgames ב-Av. Cuauhtémoc 915, יחידה 2, כעסק בעל השפעה נמוכה. זו הודעה לעירייה, לא רישום של חברה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://pdelegacionales.cdmx.gob.mx/storage/app/media/2024/MARZO/BENITO_JUAREZ.pdf",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "kind": "official_statement",
+    "text": "The city's file number for the opening is dated 6 March 2024, which fits the shop's own story of opening in March 2024.",
+    "text_he": "מספר התיק של הפתיחה בעירייה הוא מ-6 במרץ 2024, וזה מתאים לסיפור של החנות עצמה על פתיחה במרץ 2024.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-03-06"
+   },
+   {
+    "url": "https://devir.mx/ligadevir2026/",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "kind": "third_party_report",
+    "text": "The board game publisher Devir lists the shop as a host of its 2026 league in Mexico.",
+    "text_he": "הוצאת משחקי הקופסה Devir מציגה את החנות כמארחת בליגה שלה במקסיקו לשנת 2026.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://oazis.app/en/venue/darkwing-boardgames",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "kind": "third_party_report",
+    "text": "An events site lists weekly card game evenings at the shop in November and December 2026.",
+    "text_he": "אתר אירועים מציג ערבי קלפים שבועיים בחנות בנובמבר ובדצמבר 2026.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/darkwingboardgames.com",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "kind": "third_party_report",
+    "text": "The address darkwingboardgames.com was registered on 2026-07-02.",
+    "text_he": "הכתובת darkwingboardgames.com נרשמה בתאריך 2026-07-02.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-07-02"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://darkwingboardgames.com/terminos-y-condiciones/",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "kind": "retailer_page",
+    "text": "A cancelled pre-order is refunded less 5% to 25%, depending on the date.",
+    "text_he": "על הזמנה מוקדמת שבוטלה מנכים 5% עד 25%, לפי המועד.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   },
+   {
+    "url": "https://darkwingboardgames.com/terminos-y-condiciones/",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "kind": "retailer_page",
+    "text": "The site gives an address, a phone number and an email, but no company name or tax number.",
+    "text_he": "באתר יש כתובת, טלפון ומייל, אבל אין שם חברה או מספר מס.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-25T14:25:14Z"
+   }
+  ]
  }
 ]
