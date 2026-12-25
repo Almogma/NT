@@ -15041,7 +15041,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@punkouter.com",
+        "source": {
+          "url": "https://punkouter.com/policies/refund-policy",
+          "checked_at": "2026-12-25T03:21:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
@@ -15202,6 +15212,15 @@
         "text_he": "על ביטול או החזרה עשויה לחול עמלה.",
         "quote": "including any restocking fee for cancellations and returns",
         "topic": "cancellation"
+      },
+      {
+        "url": "https://punkouter.com/policies/refund-policy",
+        "checked_at": "2026-12-25T03:21:00Z",
+        "kind": "retailer_page",
+        "text": "Most sealed goods can be returned within 30 days, and the shop may keep up to 10%. Paid goods not claimed within two weeks count as abandoned, with no refund.",
+        "text_he": "רוב המוצרים האטומים אפשר להחזיר בתוך 30 יום, והחנות יכולה לנכות עד 10%. מוצרים ששולמו ולא נאספו בתוך שבועיים נחשבים נטושים, בלי החזר.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-23T21:12:00Z",
