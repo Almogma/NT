@@ -1708,5 +1708,85 @@
     "checked_at": "2026-12-25T13:57:00Z",
     "status": "unverified",
     "title": "Naruto Card Game ST-01 Naruto Uzumaki Starter Deck"
+  },
+  {
+    "supplier": "darkwing-boardgames",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 2600,
+      "currency": "MXN"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit. The page does not state the language; the pictures show English cards.",
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "darkwing-boardgames",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 410,
+      "currency": "MXN"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit. The page does not state the language; the pictures show English cards.",
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-naruto-uzumaki-st-01/",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "darkwing-boardgames",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 410,
+      "currency": "MXN"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit. The page does not state the language; the pictures show English cards.",
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-sasuke-uchiha-st-02/",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "darkwing-boardgames",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 410,
+      "currency": "MXN"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit. The page does not state the language; the pictures show English cards.",
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-gaara-st-03/",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "darkwing-boardgames",
+    "product": "dp-01-en",
+    "unit": "double_pack",
+    "price": {
+      "amount": 320,
+      "currency": "MXN"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit. The page does not state the language; the pictures show English cards.",
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-double-pack-set-vol-1-dp-01/",
+    "checked_at": "2026-12-25T14:25:14Z",
+    "status": "unverified"
   }
 ]

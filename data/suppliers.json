@@ -31833,5 +31833,170 @@
     ],
     "discovered_at": "2026-12-25T13:57:00Z",
     "verified_at": "2026-12-25T13:57:00Z"
+  },
+  {
+    "id": "darkwing-boardgames",
+    "name": "Darkwing Boardgames",
+    "country": "MX",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://darkwingboardgames.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "blackwingboardgames@gmail.com",
+        "source": {
+          "url": "https://darkwingboardgames.com/",
+          "checked_at": "2026-12-25T14:25:14Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+52 55 6174 8177",
+        "source": {
+          "url": "https://darkwingboardgames.com/",
+          "checked_at": "2026-12-25T14:25:14Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
+        "checked_at": "2026-12-25T14:25:14Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for Bandai's Naruto NT-01 box until 3 January 2027. The deposit is MXN 100 a unit. The page does not state the language, and gives July 2027 as the release.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 של Naruto עד 3 בינואר 2027. המקדמה היא 100 פסו ליחידה. השפה לא כתובה בעמוד, ומועד היציאה שמופיע בו הוא יולי 2027.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Mexico City",
+    "premises": [
+      {
+        "url": "https://darkwingboardgames.com/",
+        "checked_at": "2026-12-25T14:25:14Z",
+        "kind": "retailer_page",
+        "text": "Gives its address as Av. Cuauhtémoc 915, first floor, Narvarte Poniente, Mexico City.",
+        "text_he": "הכתובת לפי האתר: Av. Cuauhtémoc 915, קומה ראשונה, Narvarte Poniente, מקסיקו סיטי.",
+        "quote": null,
+        "use": "store",
+        "country": "MX",
+        "city": "Mexico City"
+      }
+    ],
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://darkwingboardgames.com/otros-tcg/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://darkwingboardgames.com/politica-de-envios/"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://darkwingboardgames.com/politica-de-cambios-y-devoluciones/"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/DarkwingBoardgames/"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/darkwing_boardgames/"
+      },
+      {
+        "kind": "tiktok",
+        "url": "https://www.tiktok.com/@darkwing.boardgames"
+      }
+    ],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://darkwingboardgames.com/terminos-y-condiciones/",
+          "checked_at": "2026-12-25T14:25:14Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
+        "checked_at": "2026-12-25T14:25:14Z",
+        "kind": "retailer_page",
+        "text": "The deposit is MXN 100 a unit, and the final price of the NT-01 box is MXN 2,600.",
+        "text_he": "המקדמה היא 100 פסו ליחידה, והמחיר הסופי של בוקס NT-01 הוא 2,600 פסו.",
+        "quote": null,
+        "topic": "deposit"
+      },
+      {
+        "url": "https://darkwingboardgames.com/politica-de-preventas/",
+        "checked_at": "2026-12-25T14:25:14Z",
+        "kind": "retailer_page",
+        "text": "Asks buyers not to pay the balance before it confirms how many units they get. It tries to give each buyer at least one, in order of purchase, and says it will not charge for goods that do not arrive.",
+        "text_he": "מבקשת לא לשלם את היתרה לפני שהיא מאשרת כמה יחידות מקבלים. היא משתדלת לתת לכל קונה לפחות יחידה אחת, לפי סדר ההזמנות, וכותבת שלא תחייב על מוצר שלא יגיע.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://darkwingboardgames.com/terminos-y-condiciones/",
+        "checked_at": "2026-12-25T14:25:14Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are not meant to be cancelled. The terms still allow a refund of 95% on the same day, up to 90% later, and 75% once the pre-order has closed and was paid in full.",
+        "text_he": "הזמנה מוקדמת לא אמורה להתבטל. ובכל זאת לפי התנאים אפשר לקבל 95% באותו יום, עד 90% אחר כך, ו-75% אחרי שההזמנות נסגרו והמחיר שולם במלואו.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://darkwingboardgames.com/politica-de-cambios-y-devoluciones/",
+        "checked_at": "2026-12-25T14:25:14Z",
+        "kind": "retailer_page",
+        "text": "Returns are accepted within 3 days, for a factory fault.",
+        "text_he": "החזרה אפשרית בתוך 3 ימים, במקרה של פגם מהמפעל.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-25T14:25:14Z",
+    "verified_at": "2026-12-25T14:25:14Z",
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://darkwingboardgames.com/politica-de-envios/",
+          "checked_at": "2026-12-25T14:25:14Z",
+          "kind": "retailer_page",
+          "text": "Its shipping page speaks of delivery by state in Mexico and names no other country. Israel and the US are not mentioned.",
+          "text_he": "עמוד המשלוחים מדבר על משלוח לפי מדינות בתוך מקסיקו, ולא מזכיר ארץ אחרת. ישראל וארה\"ב לא מוזכרות.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Estafeta",
+        "DHL",
+        "FedEx"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    }
   }
 ]
