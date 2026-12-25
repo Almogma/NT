@@ -4,10 +4,10 @@ import type { Card, Event } from "./types";
 export const TRUSTED = 70;
 export const reliable = (shop: { credibility: number | null } | null | undefined): boolean => (shop?.credibility ?? 0) >= TRUSTED;
 const OF_A_SHOP = new Set(["deadline", "new_supplier", "shipping_update"]);
-/** News of a shop with a good score, or of no shop at all. News that is always about a shop does not pass when it names none. */
+/** News of a shop with a good score, or of no shop at all. News that is always about a shop and names none passes only with the mark `push`: the monitoring gives it to official dates, and names the shop in all the rest. */
 export const vouched = (event: Event): boolean => {
   const shop = event.card?.supplier ?? event.supplier;
-  return shop ? reliable(shop) : !OF_A_SHOP.has(event.category);
+  return shop ? reliable(shop) : !OF_A_SHOP.has(event.category) || (event.tags?.includes("push") ?? false);
 };
 /** A shop with a good score, and no open question that holds the offer back. */
 export const trusted = (card: Card): boolean => reliable(card.supplier) && card.tier !== "needs_verification" && card.tier !== "expired";

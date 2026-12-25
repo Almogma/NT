@@ -257,12 +257,12 @@ test("a stop of the monitoring is told once, and so is its return", async () => 
   expect(said[1]).toContain("חזר לפעול");
 });
 
-test("with a key GitHub is asked for a short look every ten minutes, for a whole pass after a stop, and a refused key is told once", async () => {
+test("with a key GitHub is asked for a short look every five minutes, for a whole pass after a stop, and a refused key is told once", async () => {
   const asked: { flow: string; body: unknown }[] = [];
   let status = 204;
   const usual = fetch;
   vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
-    if (!url.startsWith("https://api.github.com/")) return usual(url);
+    if (!url.endsWith("/dispatches")) return usual(url);
     asked.push({ flow: /(\w+)\.yml/.exec(url)![1]!, body: JSON.parse(String(init!.body)) });
     return new Response(null, { status });
   });
@@ -272,7 +272,7 @@ test("with a key GitHub is asked for a short look every ten minutes, for a whole
   files.health = { worker: { status: "ok", last_ok_at: new Date(NOW).toISOString(), next_at: null }, stopped_after_minutes: 90 };
   await run(0, "");
   expect(asked).toEqual([]);
-  for (const at of [0, 2, 8, 10]) await run(at);
+  for (const at of [0, 1, 4, 5]) await run(at);
   expect(asked).toEqual(Array(2).fill({ flow: "quick", body: { ref: "claude/project-thread-d43y0l" } }));
   status = 404;
   await run(20);
@@ -288,6 +288,32 @@ test("with a key GitHub is asked for a short look every ten minutes, for a whole
   asked.length = 0;
   for (const at of [100, 102, 132]) await run(at);
   expect(asked).toEqual(Array(2).fill({ flow: "monitor", body: { ref: "claude/project-thread-d43y0l", inputs: { planned: "true" } } }));
+});
+
+test("with a key the news comes from GitHub's API, and from the file host when that fails", async () => {
+  let api: () => Response = () => new Response(null, { status: 401 });
+  const asked: [string, Record<string, string>][] = [];
+  const usual = fetch;
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+    if (/outbox\.json/.test(url)) asked.push([new URL(url).host, { ...(init?.headers as Record<string, string>) }]);
+    return url.includes("/contents/outbox.json") ? api() : url.endsWith("/dispatches") ? new Response(null, { status: 204 }) : usual(url);
+  });
+  const run = (at: number) => tick({ ...env, GITHUB_TOKEN: "k" }, env.ADDRESS, NOW + at * 60_000, call);
+  const told = () => calls.filter((c) => c.method === "sendMessage").length;
+  await store.put("from", "2026-12-24T14:00:00Z");
+  files.outbox = { version: 1, events: [news("a", "good_price", { at: "2026-12-24T15:01:00Z" })] };
+  await run(0);
+  expect(asked.map(([host]) => host)).toEqual(["api.github.com", "data.example"]);
+  expect(told()).toBe(1);
+  api = () => Response.json({ version: 1, events: [news("b", "good_price", { at: "2026-12-24T15:02:00Z" })] }, { headers: { etag: '"2"' } });
+  await run(1);
+  expect(told()).toBe(2);
+  api = () => new Response(null, { status: 304 });
+  asked.length = 0;
+  await run(2);
+  expect(asked).toHaveLength(1);
+  expect(asked[0]![1]["if-none-match"]).toBe('"2"');
+  expect(told()).toBe(2);
 });
 
 test("the briefing comes once a day at the chosen hour", async () => {
@@ -447,7 +473,8 @@ test("neither a list nor a push shows a shop without a score of 70", () => {
   expect(open(w, "cases", 99)!.text).toContain("דורשת אימות");
   for (const [card, send] of cards.map((c, i) => [c, i > 1 ? "now" : "no"] as const)) expect(decide(news("x", "sealed_case", { card, tags: ["push"] }), DEFAULTS, { ...none, followed: new Set([card.product.id]) }, NOW).send, card.id).toBe(send);
   expect(decide(news("x", "new_supplier", { card: null, supplier: suppliers[0]! }), DEFAULTS, none, NOW).send).toBe("no");
-  expect(decide(news("x", "deadline", { card: null, tags: ["push"] }), DEFAULTS, none, NOW).send).toBe("no");
+  const dated = (tags: string[]) => decide(news("x", "deadline", { card: null, tags }), DEFAULTS, none, NOW).send;
+  expect([dated([]), dated(["push"])]).toEqual(["no", "now"]);
 });
 
 test("of One Piece only blisters come, with their own switch and the pages of that game", () => {
