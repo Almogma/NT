@@ -1324,10 +1324,10 @@
     "name": "Krucis Games",
     "country": "ES",
     "website": null,
-    "reason": "A comparison page (hokagetcg.com/shop) lists it for the English NT-01 box, by message only.",
-    "reason_he": "אתר השוואה (hokagetcg.com/shop) מציג אותה לבוקס NT-01 באנגלית, בפנייה בלבד.",
-    "next_step": "Find its own page, then read its terms, price and shipping.",
-    "next_step_he": "למצוא את העמוד שלה, ואז לקרוא תנאים, מחיר ומשלוחים.",
+    "reason": "Has a page for the English NT-01 box with no price yet, only an email notice. It says it ships across Spain.",
+    "reason_he": "יש לה עמוד לבוקס NT-01 באנגלית, עדיין בלי מחיר, ואפשר רק לבקש הודעה במייל. כתוב שהיא שולחת בתוך ספרד.",
+    "next_step": "Look again when it sets a price.",
+    "next_step_he": "לבדוק שוב כשיתפרסם מחיר.",
     "found_at": "2026-12-24T22:28:00Z"
   },
   {
@@ -1357,10 +1357,10 @@
     "name": "Cardoya",
     "country": "HK",
     "website": null,
-    "reason": "A comparison page (hokagetcg.com/shop) lists it with a Japanese NT-01 box at HK$500.",
-    "reason_he": "אתר השוואה (hokagetcg.com/shop) מציג אותה עם בוקס NT-01 ביפנית ב-HK$500.",
-    "next_step": "Find its own page, then read its terms, price and shipping.",
-    "next_step_he": "למצוא את העמוד שלה, ואז לקרוא תנאים, מחיר ומשלוחים.",
+    "reason": "Takes pre-orders for the Japanese NT-01 box at HKD 500 and a case of 12 at HKD 5,800, until 26 December 2026. It takes only FPS or PayMe, Hong Kong payment services, and its delivery page names no countries.",
+    "reason_he": "לוקחת הזמנות מוקדמות לבוקס NT-01 ביפנית ב-500 דולר הונג קונגי ולקייס של 12 בוקסים ב-5,800, עד 26 בדצמבר 2026. אפשר לשלם רק ב-FPS או ב-PayMe, שירותי תשלום של הונג קונג, ובעמוד המשלוחים לא כתוב לאילו מדינות היא שולחת.",
+    "next_step": "Ask whether it takes card or PayPal and ships abroad.",
+    "next_step_he": "לשאול אם אפשר לשלם בכרטיס או ב-PayPal ואם היא שולחת לחו\"ל.",
     "found_at": "2026-12-24T22:28:00Z"
   },
   {
