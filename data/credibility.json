@@ -3708,7 +3708,7 @@
  },
  {
   "supplier": "sc-collection",
-  "checked_at": "2026-12-25T03:21:00Z",
+  "checked_at": "2026-12-25T13:22:35Z",
   "reviews": [
    {
     "platform": "other",
@@ -3800,17 +3800,31 @@
     "text_he": "אתר וואן פיס של Bandai מציין אותה ברשימת חנויות בסינגפור, בכתובת קודמת ב-Far East Shopping Centre. לרשימה אין תאריך.",
     "topic": "bandai_history",
     "direction": "supports"
+   },
+   {
+    "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_c0650f23e94c42e7a20921f4c5b75c24&q=cardvortex",
+    "checked_at": "2026-12-25T13:22:35Z",
+    "kind": "official_statement",
+    "text": "Singapore's company register lists a card shop company, CARDVORTEX PRIVATE LTD., 202408393E, as live at 400 Orchard Road #04-13, the shop's own address.",
+    "text_he": "מרשם החברות של סינגפור מציג חברה פעילה של חנות קלפים, CARDVORTEX PRIVATE LTD., מספר 202408393E, ב-400 Orchard Road #04-13, הכתובת של החנות עצמה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_c0650f23e94c42e7a20921f4c5b75c24&q=cardvortex",
+    "checked_at": "2026-12-25T13:22:35Z",
+    "kind": "official_statement",
+    "text": "The company was registered on 3 March 2024.",
+    "text_he": "החברה נרשמה ב-3 במרץ 2024.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-03-03"
    }
   ],
   "risks": [],
   "searched": [
    {
     "place": "trustpilot",
-    "result": "nothing",
-    "checked_at": "2026-12-23T20:32:00Z"
-   },
-   {
-    "place": "registry",
     "result": "nothing",
     "checked_at": "2026-12-23T20:32:00Z"
    }
