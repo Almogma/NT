@@ -5,6 +5,7 @@ is in the file. So a sender that was down finds what it missed, and one that not
 never sends an event twice. An event also stays on the site, whatever becomes of its message.
 """
 
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from datetime import datetime, timedelta
 from typing import Any, Literal, get_args
@@ -92,12 +93,17 @@ OFFICIAL = ("official_update", "new_product", "msrp_published", "msrp_changed")
 # What the owner is told of without asking, by their messages of 24 December 2026.
 BLISTERS = ("blister", "blister_case")
 WANTED = BLISTERS if GAME.id == "one-piece" else UNITS
+# On 25 December they asked for a message about every shop. So all that a credible shop sells is
+# told and read often, decks and single packs too, while the round-ups keep to boxes and cases.
+SINGLES = ("starter_deck", "starter_set", "double_pack", "booster_pack", "blister", "premium")
+TOLD = BLISTERS if GAME.id == "one-piece" else (*UNITS, *SINGLES)
 ALWAYS = ("super_hot", "hot_deal", "shipmycards_deal", "good_price", "health")
 AT_SHOPS = ("case_offer", "box_offer")
 MOVES = ("new_listing", "preorder_open", "restock", "price_down", "social_post", *AT_SHOPS)
 ARRIVES = ("ships_israel_new", "shipmycards_confirmed")
 LEAST_DROP = 0.99  # a smaller one is a shop rounding its price
 DANGERS = {"supplier_high_risk", "preorders_broken"}
+OF_A_SHOP = 3  # products of one shop that get a message of their own in one pass
 MOST_AT_ONCE = 6  # messages of one pass. What is left becomes one list
 # The bot sends these three whatever their tags are.
 LOUD = ("deadline", "new_supplier", "shipping_update")
@@ -206,7 +212,7 @@ def wanted(
     """Whether the owner asked to hear of this without opening the bot. What a shop sells or says
     counts only when the shop is credible, whatever else is good about it."""
     first = about[0]
-    if GAME.id == "one-piece" and (offer.unit if offer else first.unit) not in WANTED:
+    if GAME.id == "one-piece" and (offer.unit if offer else first.unit) not in TOLD:
         return False
     if category in ALWAYS:
         return category == "health" or (offer is not None and trusted(offer))
@@ -217,16 +223,16 @@ def wanted(
             return False
         if first.kind == "new_supplier":
             return first.priority < 3  # it sells this game
-        return first.kind in ARRIVES or (first.kind == "new_listing" and first.unit in WANTED)
+        return first.kind in ARRIVES or (first.kind == "new_listing" and first.unit in TOLD)
     if first.kind == "deadline":
-        return first.status == "verified" and first.unit in (None, *WANTED)
+        return first.status == "verified" and first.unit in (None, *TOLD)
     if first.kind == "social_post":  # the news sites tell only of articles about buying
         return first.source.startswith("feed-")
     return first.kind in OFFICIAL and first.priority == 1
 
 
 def _wanted_offer(about: list[Item], offer: Opportunity) -> bool:
-    if offer.unit not in WANTED or offer.state == "unknown":
+    if offer.unit not in TOLD or offer.state == "unknown":
         return False
     if about[0].kind == "deadline":
         return offer.state != "sold_out" and offer.route != "none"
@@ -427,15 +433,19 @@ def can_wait(offer: Opportunity) -> bool:
 
 
 def _gather(events: list[Event], now: datetime) -> list[Event]:
-    """One message for all news of a shop, and one list for what is too much at once."""
+    """A message for each product, up to a few of one shop, whose other news joins the first of
+    them. What is too much at once becomes one list."""
     pushed = [e for e in events if "push" in e.tags]
     pushed.sort(key=lambda e: (ORDER.index(e.category), e.priority))
     leaders: dict[str, Event] = {}
+    products: Counter[str] = Counter()
     for event in pushed:
         shop = (event.card or {}).get("supplier") or event.supplier or {}
         name = shop.get("id") or event.id
         leader = leaders.setdefault(name, event)
-        if leader is not event and event.category not in ALWAYS:
+        own = event.card is not None and products[name] < OF_A_SHOP
+        products[name] += own
+        if leader is not event and not own and event.category not in ALWAYS:
             _join(leader, event)
     left = [e for e in pushed if "push" in e.tags and e.category not in ALWAYS][MOST_AT_ONCE:]
     if len(left) > 1:

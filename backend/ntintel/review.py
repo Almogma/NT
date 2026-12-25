@@ -863,7 +863,7 @@ class Review:
             if openings and (watch.kind == "official_site" or self._language(watch) in openings):
                 pace[watch.id] = FASTER
                 if watch.kind == "official_site":
-                    quick[watch.id] = (False, False, 0)
+                    quick[watch.id] = (False, False, False, 0)
             if not watch.offer:
                 continue
             key = (watch.offer.supplier, watch.offer.product, watch.offer.unit)
@@ -872,9 +872,15 @@ class Review:
             # What can't reach the owner is told only of a case of boxes. The rest would cost the
             # others their turn at Shopify, and is still read by every whole pass.
             reaches = item.route != "none" or item.unit == "booster_case"
-            if item.unit in outbox.WANTED and outbox.trusted(item) and reaches:
+            if item.unit in outbox.TOLD and outbox.trusted(item) and reaches:
                 awaited = item.state == "sold_out" and (item.credibility or 0) >= AWAITED
-                quick[watch.id] = (not awaited, item.route == "none", -(item.credibility or 0))
+                single = item.unit not in outbox.WANTED
+                quick[watch.id] = (
+                    single,
+                    not awaited,
+                    item.route == "none",
+                    -(item.credibility or 0),
+                )
             if item.tier in HOT:
                 pace[watch.id] = HOTTEST
             elif (
@@ -885,7 +891,7 @@ class Review:
                 pace[watch.id] = FASTER
             elif (
                 item.state == "sold_out"
-                and item.unit in outbox.WANTED
+                and item.unit in outbox.TOLD
                 and outbox.trusted(item)
                 and (item.credibility or 0) >= AWAITED
             ):

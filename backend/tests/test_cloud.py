@@ -283,6 +283,15 @@ def test_a_reminder_gives_the_hour_and_the_day_in_israel(site):
     assert "Premium Bandai general pre-sale: opens tomorrow, 12:00 Israel time" in titles
 
 
+def test_a_sale_is_told_of_once_at_its_hour(site):
+    event = next(e for e in read_dataset().events if e.id == "jp-general-1")
+    opened = event.model_copy(update={"opens_at": START + timedelta(hours=2)})
+    site.data = site.data.model_copy(update={"events": [opened]})
+    runs = [site.check({}, 1) for _ in range(5)]
+    [run] = [r for r in runs if any("opens now" in i.title.en for i in r.found)]
+    assert timedelta() <= run.now - opened.opens_at < timedelta(hours=1)
+
+
 def test_state_survives_a_round_trip_and_damage_is_not_ignored(site, tmp_path):
     site.check({"shop-nosolomerch": shop_page("140", "OutOfStock")})
     store(tmp_path, site.live, site.state)

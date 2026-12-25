@@ -34,6 +34,7 @@ Bandai pages and shops are connected. The rest are not. Details and terms links 
 | News sites on the game | Connected: Kunai.gg, NARUTORECA | Their own RSS feeds. Shonen TCG's terms bar it |
 | Discord | Built, waits for the owner's server and bot ([steps](SOCIAL.md)) | Only announcement channels followed into that server. Automating a personal account is banned |
 | Telegram | Posts forwarded to the bot, or a bot an admin adds | Its [content terms](https://telegram.org/tos/content-licensing) bar scraping and collecting, so channel pages are not polled, and bar using content for AI, so rules only |
+| Premium Bandai | The dates Bandai publishes, told at the opening hour | The [terms of its European site](https://p-bandai.com/eu/cont/guide/website_rule) bar robots; those of the American, Singaporean and Australian sites could not be read, so no page of it is polled |
 | Reddit | None | Reported to have closed its API to new requests on 31 October 2026 ([source](https://superframeworks.com/articles/reddit-api-shutdown-founder-migration-plan), not confirmed on Reddit) |
 | YouTube | Possible with a free key, not built | Its policies require a public privacy notice, and channels bring videos rather than offers |
 | eBay | Built, waits for the owner's keys ([steps](EBAY.md)) | The site bars robots and AI agents, so its pages are never opened. Its API license bars comparing eBay with other shops |
