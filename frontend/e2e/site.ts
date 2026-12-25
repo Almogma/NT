@@ -70,6 +70,8 @@ export async function openRows(page: Page): Promise<void> {
 
 export async function openFilters(page: Page): Promise<void> {
   await page.locator("#main h1").waitFor();
+  // The heading can stand before the data has come, and the filters are drawn only with the data.
+  await page.locator("form[data-filters]").first().waitFor({ state: "attached" });
   const fold = page.locator(".filters-fold");
   if (await fold.isVisible()) await fold.click();
 }
