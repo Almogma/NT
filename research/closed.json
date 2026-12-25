@@ -111,5 +111,6 @@
   {"host": "doubleinfinitygaming.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "hobby-addicts.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "meccha-japan.com", "reason": "Its robots.txt refused the page reader."},
-  {"host": "cardboardhousetcg.com", "reason": "Its robots.txt refused the page reader."}
+  {"host": "cardboardhousetcg.com", "reason": "Its robots.txt refused the page reader."},
+  {"host": "actionfiguresjapan.com", "reason": "Its terms bar crawling and scraping."}
 ]
