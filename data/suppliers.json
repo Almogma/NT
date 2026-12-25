@@ -32146,6 +32146,17 @@
           "text_he": "מקבלת כרטיסי אשראי.",
           "quote": null
         }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.azcardtrading.it/pages/faqs",
+          "checked_at": "2026-12-25T15:11:17Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
     "terms": [
@@ -32166,6 +32177,15 @@
         "text_he": "המלאי בהזמנה מוקדמת לא מובטח עד ההשקה. אם לא תוכל לספק, ייתכן שתחזיר את הסכום ששולם.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://www.azcardtrading.it/policies/refund-policy",
+        "checked_at": "2026-12-25T15:11:17Z",
+        "kind": "retailer_page",
+        "text": "Sealed goods can be returned within 14 days, at the buyer's cost. Single cards, sale items and pre-orders cannot.",
+        "text_he": "אפשר להחזיר מוצרים סגורים בתוך 14 יום, על חשבון הקונה. קלפים בודדים, מוצרים במבצע והזמנות מוקדמות לא ניתנים להחזרה.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-25T15:03:00Z",
