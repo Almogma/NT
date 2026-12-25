@@ -97,6 +97,14 @@ WANTED = BLISTERS if GAME.id == "one-piece" else UNITS
 # told and read often, decks and single packs too, while the round-ups keep to boxes and cases.
 SINGLES = ("starter_deck", "starter_set", "double_pack", "booster_pack", "blister", "premium")
 TOLD = BLISTERS if GAME.id == "one-piece" else (*UNITS, *SINGLES)
+STATES = {
+    "in_stock": Text(en="in stock", he="במלאי"),
+    "preorder": Text(en="open for pre-order", he="פתוח להזמנה מוקדמת"),
+    "interest_list": Text(en="waiting list", he="רשימת המתנה"),
+    "announced": Text(en="orders not open yet", he="ההזמנות עוד לא נפתחו"),
+    "sold_out": Text(en="sold out", he="אזל"),
+    "unknown": Text(en="stock not stated", he="המלאי לא צוין"),
+}
 ALWAYS = ("super_hot", "hot_deal", "shipmycards_deal", "good_price", "health")
 AT_SHOPS = ("case_offer", "box_offer")
 MOVES = ("new_listing", "preorder_open", "restock", "price_down", "social_post", *AT_SHOPS)
@@ -232,7 +240,10 @@ def wanted(
 
 
 def _wanted_offer(about: list[Item], offer: Opportunity) -> bool:
-    if offer.unit not in TOLD or offer.state == "unknown":
+    # A new listing is told even when its page does not state the stock. The card says so.
+    if offer.unit not in TOLD or (
+        offer.state == "unknown" and "new_listing" not in {i.kind for i in about}
+    ):
         return False
     if about[0].kind == "deadline":
         return offer.state != "sold_out" and offer.route != "none"
@@ -284,6 +295,7 @@ def build(
     page,  # from an offer to its page on the site
     now: datetime,
     counts: dict[str, int] | None = None,
+    queue: Iterable[Event] = (),  # what earlier passes said
 ) -> list[Event]:
     """One event for each offer that something happened to, and one for each other piece of news."""
     items = {o.id: o for o in ranked}
@@ -305,12 +317,20 @@ def build(
 
     risky = {o.supplier for o in items.values() if DANGERS & {*o.gates}}
     credible = {id: shop for id, shop in shops.items() if id not in risky}
-    rises = {
-        c.ref: int(c.after or 0)
+    sold: dict[str, list[Opportunity]] = {}
+    for offer in items.values():
+        if offer.supplier and offer.unit in TOLD and offer.route != "none" and trusted(offer):
+            sold.setdefault(offer.supplier, []).append(offer)
+    risen = {
+        c.ref
         for c in changes
-        if c.record == "supplier" and c.field == "credibility" and c.ref in credible
+        if c.record == "supplier" and c.field == "credibility"
         if int(c.before or 0) < CREDIBLE_SHOP <= int(c.after or 0)
-        if any(o.supplier == c.ref and can_wait(o) for o in items.values())
+    }
+    rises = {
+        shop: credible[shop].get("credibility") or 0
+        for shop in sorted(risen | _never_told(queue))
+        if shop in credible and shop in sold
     }
     at_url = {o.url: o for o in items.values()}
     events = []
@@ -372,6 +392,7 @@ def build(
                 ),
                 url=f"{SITE}#/suppliers?id={shop}",
                 supplier=shops[shop],
+                also=[Also(title=_with_state(label(o), o.state), url=page(o)) for o in sold[shop]],
                 game=GAME.id,
             )
         )
@@ -424,6 +445,24 @@ def build(
             event.category in ("health", "risk") and event.priority == 1
         )
     return events
+
+
+def _never_told(queue: Iterable[Event]) -> set[str]:
+    """Shops that were added before they had a good score, which was then no news for the owner."""
+    added, told = set(), set()
+    for event in queue:
+        shop = event.supplier or (event.card or {}).get("supplier") or {}
+        if "push" in event.tags or event.key.startswith("credible:"):
+            told.add(shop.get("id"))
+        elif event.key.startswith("new_supplier:") and event.ref:
+            if (shop.get("credibility") or 0) < CREDIBLE_SHOP:
+                added.add(event.ref)
+    return added - told
+
+
+def _with_state(name: Text, state: str) -> Text:
+    said = STATES.get(state)
+    return Text(en=f"{name.en}: {said.en}", he=f"{name.he}: {said.he}") if said else name
 
 
 def can_wait(offer: Opportunity) -> bool:

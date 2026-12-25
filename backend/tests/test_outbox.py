@@ -184,6 +184,46 @@ def test_an_unrated_shop_is_told_of_only_once_it_is_credible(days, data, shop):
     assert "At a shop now found credible" in shop_news(days)
 
 
+@pytest.mark.parametrize(
+    ("state", "said"), [("sold_out", "sold out"), ("unknown", "stock not stated")]
+)
+def test_a_shop_that_gets_its_score_after_it_was_added_is_told_once(days, state, said):
+    days.check()
+    shown = next(o for o in days.files.opportunities.items if o.unit == "starter_deck")
+    good = {"credibility": 87, "gates": [], "state": state, "route": "unknown"}
+    offer = shown.model_copy(update=good)
+    shop = {"id": offer.supplier, "name": "Shop", "credibility": 87}
+    new = event(
+        id="n", key=f"new_supplier:supplier:{offer.supplier}", category="update",
+        ref=offer.supplier, card=None, supplier=shop | {"credibility": None},
+    )  # fmt: skip
+
+    def said_of(offer, queue):
+        return build(
+            [], [], [offer], None, card=lambda o: {}, shops={offer.supplier: shop},
+            label=lambda o: WORDS, page=lambda o: "https://site.test", now=NOW, queue=queue,
+        )  # fmt: skip
+
+    [told] = said_of(offer, [new])
+    assert (told.key, told.tags) == (f"credible:{offer.supplier}", ["push", "trusted"])
+    assert [a.title.en for a in told.also] == [f"Box is back: {said}"]
+    assert said_of(offer, [new, told]) == []
+    assert said_of(offer, []) == []
+    for silent in ({"route": "none"}, {"credibility": 69}, {"unit": None}):
+        assert said_of(offer.model_copy(update=silent), [new]) == []
+
+
+def test_a_new_listing_is_told_even_when_its_stock_is_not_stated(days):
+    days.check()
+    shown = next(o for o in days.files.opportunities.items if o.unit == "booster_box")
+    good = {"credibility": 89, "gates": [], "state": "unknown", "route": "direct"}
+    offer = shown.model_copy(update=good)
+    about = {"supplier": offer.supplier, "product": offer.product, "unit": offer.unit}
+    for kind, told in (("new_listing", True), ("price_down", False)):
+        [made] = make([item(kind=kind, **about)], ranked=[offer])
+        assert ("push" in made.tags) is told
+
+
 def test_each_product_of_a_shop_has_its_own_message_up_to_a_few():
     def news(n: int) -> Event:
         card = {"id": f"o{n}", "supplier": {"id": "oupi"}}

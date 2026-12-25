@@ -814,6 +814,7 @@ class Review:
             page=_page,
             now=self.now,
             counts={k: len(v) for k, v in files.report.sections.items()} if files.report else None,
+            queue=files.outbox.events,
         )
         cooldown = timedelta(hours=self.settings.alerts.cooldown_hours)
         self.repeated = files.outbox.add(events, cooldown, self.now)
