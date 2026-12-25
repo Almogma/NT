@@ -2,12 +2,13 @@
  * The Telegram bot, as a Cloudflare Worker on the free plan. See TELEGRAM.md.
  * Telegram calls it at once for commands and buttons. Its clock reads the monitoring's news every minute.
  */
-import { caller, type Call } from "./api";
+import { TelegramError, caller, type Call } from "./api";
 import { CATEGORY_IDS, isCategory } from "./categories";
 import { briefingDue, daily, deliver, edit, newsSince, round, roundDue, send, watch, type Sender } from "./deliver";
+import { mailMessage, readMail } from "./mail";
 import { exampleDay, exampleEvent } from "./examples";
 import { hash, links, renderEvent, type Button, type Message } from "./render";
-import { COMMANDS, briefing, card, categoriesPage, menu, open, postAnswer, press, prices, proposal, say, settingsPage, shop, type World } from "./screens";
+import { ALL_COMMANDS, briefing, card, categoriesPage, mailPage, menu, open, postAnswer, press, prices, proposal, say, settingsPage, shop, type World } from "./screens";
 import { DEFAULTS, decode, type Settings } from "./settings";
 import { Store, type MarkKind } from "./store";
 import type { Cards, Health, Outbox } from "./types";
@@ -103,6 +104,12 @@ export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: Non
     const category = isCategory(what) ? what : CATEGORY_IDS[0]!;
     return void (await reply(renderEvent(exampleEvent(category, new Date(now)), memory.settings, { rates: world.data.rates, example: true })));
   }
+  if (command.toLowerCase() === "mail") {
+    if (argument.toLowerCase() !== "new") return void (await reply(mailPage(memory.settings, { ready: memory.meta.has("mail_key"), last: await store.lastMail() })));
+    const key = hex(crypto.getRandomValues(new Uint8Array(32)).buffer);
+    await store.put("mail_key", await sha256(key));
+    return void (await reply(mailPage(memory.settings, { address: new URL("/mail", env.ADDRESS).href, key })));
+  }
   if (!command) {
     // A sale post the owner forwarded or pasted. It is answered and forgotten. An address behind words is only in the entities.
     const post = [message.text ?? message.caption ?? "", ...(message.entities ?? message.caption_entities ?? []).flatMap((e) => e.url ?? [])].join("\n").trim();
@@ -169,7 +176,7 @@ const blank = (memory: Memory, now: number): World => ({ data: NO_DATA, settings
 
 // ---------- The clock ----------
 
-const describe = (language: "en" | "he"): { command: string; description: string }[] => COMMANDS.map((c) => ({ command: c, description: say({ language }, c) }));
+const describe = (language: "en" | "he"): { command: string; description: string }[] => ALL_COMMANDS.map((c) => ({ command: c, description: say({ language }, c) }));
 
 /** Tells Telegram where the bot lives and what it can do. Once for each address, token and list of commands. */
 async function register(call: Call, token: string, address: string, meta: Map<string, string>, store: Store): Promise<void> {
@@ -254,6 +261,32 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   for (const p of problems) console.error(p instanceof Error ? p.message : "error");
 }
 
+// ---------- Shops' mails ----------
+
+const MAIL_FOR = 3 * 86_400_000;
+/** From the script in the owner's Google account, which sends again until it hears 200. The mail itself is neither kept nor logged. */
+export async function onMail(env: Env, to: Omit<Sender, "chat">, request: Request, now: number): Promise<number> {
+  const { store } = to;
+  const memory = await store.memory();
+  const right = memory.meta.get("mail_key");
+  const given = /^Bearer (\S+)$/.exec(request.headers.get("authorization") ?? "")?.[1];
+  if (!right || !given || (await sha256(given)) !== right) return 401;
+  const chat = Number(memory.meta.get("owner"));
+  if (!chat) return 503;
+  const mail = readMail(await request.text());
+  if (!mail) return 400;
+  if (!(await store.takeMail(mail.id, now)) || now - Date.parse(mail.at) > MAIL_FOR) return 200;
+  try {
+    const message = mailMessage(mail, (await published<Cards>(env, "cards")) ?? NO_DATA, memory.settings, memory.marks.muted);
+    if (message) await send({ ...to, chat }, message);
+    return 200;
+  } catch (error) {
+    await store.returnMail(mail.id);
+    console.error(error instanceof TelegramError ? error.message : "a mail was not told of");
+    return 503;
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
@@ -266,6 +299,7 @@ export default {
       const record = { connected: Boolean(token && meta.get("owner")), last_run_at: last ? new Date(last).toISOString() : null, delivery: await store.delivery(Date.now()) };
       return Response.json(record, { headers: { "access-control-allow-origin": "https://almogma.github.io", "cache-control": "public, max-age=60" } });
     }
+    if (pathname === "/mail" && request.method === "POST" && token) return new Response(null, { status: await onMail(env, { call: caller(token), store: new Store(env.DB) }, request, Date.now()) });
     if (pathname !== "/telegram" || request.method !== "POST" || !token) return new Response(null, { status: 404 });
     const [given, right] = await Promise.all([sha256(request.headers.get("x-telegram-bot-api-secret-token") ?? ""), webhookSecret(token).then(sha256)]);
     if (given !== right) return new Response(null, { status: 403 });

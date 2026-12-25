@@ -20,6 +20,7 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 | `store.ts`, `schema.sql` | What the bot remembers, in the D1 database `tcg-ma-bot`. |
 | `trust.ts` | Which shops count as reliable (score 70 or more), which One Piece offers belong here, and the order of every list. |
 | `app/`, `../tg/` | The designed page that opens inside Telegram: `https://almogma.github.io/NT/tg/`. It reads `cards.json` and holds nothing private. |
+| `mail.ts` | Turns the headings of shops' "back in stock" mails into a push. |
 | `post.ts` | Reads a sale post with fixed rules. |
 | `worker.ts`, `index.ts` | The Worker itself. |
 | `draw-pictures.mjs` | Makes `public/bot/*.jpg` from the site's own drawings, over the official picture of a set where the owner chose one (`sets.json`), because Telegram shows no SVG. Run it after a product is added, and then once more with `VITE_GAME=one-piece`. |
@@ -42,6 +43,7 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 - **Who may use it:** one chat. It becomes the owner's with a link that works once and for a short time. The database holds only the hash of that link.
 - **Who may call it:** Telegram only. Each call carries a secret that follows from the token.
 - **Secrets:** `TELEGRAM_BOT_TOKEN`, `ADDRESS` (where Telegram finds the Worker; it names its owner's Cloudflare account), and `GITHUB_TOKEN` if wanted, are secrets of the Worker. They are never in this repository, in a log or in an error.
+- **Shops' mails:** `POST /mail` takes them from a script in the owner's own Google account ([MAIL.md](MAIL.md)), with a key that `/mail new` shows once. The database holds the key's hash, and of each mail its id and time. The sender and the subject are strangers' text: escaped, cut to 200 signs, and never a link. The button leads to the shop's address from our own data.
 - **Private:** the settings, saved offers and muted shops are in the database and nowhere else. `/health` shows counts only.
 - **Links from the site** (`?start=test_…`, `?start=set_…`) hold no secret. Settings from a link are shown first and change only after a press.
 - Text from shops and posts is escaped, and only `https` addresses become buttons. A forwarded post is not stored. No AI reads anything here.

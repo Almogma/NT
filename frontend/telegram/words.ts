@@ -93,6 +93,7 @@ export const words = {
 
   "button.details": ["📋 All the details", "📋 כל הפרטים"],
   "button.app": ["✨ Open the full view", "✨ פתיחת התצוגה המלאה"],
+  "mail.from": ["Mail from {name}", "מייל מ-{name}"],
   "button.to_shop": ["🛒 Shop", "🛒 לחנות"],
   "button.more": ["📋 Details", "📋 פרטים"],
   "button.buy": ["🛒 To the shop's page", "🛒 לעמוד בחנות"],
