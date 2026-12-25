@@ -12863,5 +12863,105 @@
     "checked_at": "2026-12-25T14:25:14Z"
    }
   ]
+ },
+ {
+  "supplier": "az-card-games",
+  "checked_at": "2026-12-25T15:11:17Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://ogameita.it/az-card-games/",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 27,
+    "as_of": "2024-12-10T00:00:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several of the eight quoted reviews praise fast shipping.",
+      "text_he": "כמה מתוך שמונה הביקורות המצוטטות משבחות משלוח מהיר."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says the shop refuses refunds, and that only a PayPal claim got the money back.",
+      "text_he": "קונה אחד כותב שהחנות מסרבת להחזרים, ושרק פנייה ל-PayPal החזירה לו את הכסף."
+     }
+    ],
+    "checked_at": "2026-12-25T15:11:17Z",
+    "caution": {
+     "en": "Google rating as quoted by another site in December 2024. The reviews carry no dates.",
+     "he": "דירוג Google כפי שאתר אחר ציטט אותו בדצמבר 2024. לביקורות אין תאריכים."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/azcardtrading.it",
+    "rating": 3.7,
+    "scale": 5,
+    "count": 1,
+    "themes": [],
+    "checked_at": "2026-12-25T15:11:17Z",
+    "as_of": "2026-12-25T15:11:17Z",
+    "caution": {
+     "en": "One review only, from August 2023, and it gives five stars. The 3.7 is Trustpilot's formula for few reviews.",
+     "he": "ביקורת אחת בלבד, מאוגוסט 2023, עם חמישה כוכבים. ה-3.7 נובע מהנוסחה של Trustpilot למעט ביקורות."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/07155270486",
+    "checked_at": "2026-12-25T15:11:17Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for Meta Card & Games S.r.l. in Prato, the company and address the store names.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם Meta Card & Games S.r.l. בפראטו, החברה והכתובת שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.aziende.it/meta-card-games-s-r-l",
+    "checked_at": "2026-12-25T15:11:17Z",
+    "kind": "third_party_report",
+    "text": "An Italian company directory lists the company as active, registered on 2 February 2022, with sales of EUR 252,676 in 2025.",
+    "text_he": "מדריך חברות איטלקי מציג את החברה כפעילה, רשומה מ-2 בפברואר 2022, עם מכירות של 252,676 אירו ב-2025.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-02-02"
+   },
+   {
+    "url": "https://www.playstile.com/venues/18d453bf-3442-46b0-9d43-dab23c88ee13",
+    "checked_at": "2026-12-25T15:11:17Z",
+    "kind": "third_party_report",
+    "text": "An events site lists a card game evening at the shop on 29 December 2026, at the address the shop gives.",
+    "text_he": "אתר אירועים מציג ערב משחק קלפים בחנות ב-29 בדצמבר 2026, בכתובת שהחנות מציינת.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://fabtcg.com/locator/az-card-games/",
+    "checked_at": "2026-12-25T15:11:17Z",
+    "kind": "third_party_report",
+    "text": "The maker of Flesh and Blood lists the shop in its store finder, with the same phone and email but another street in the same town.",
+    "text_he": "היצרנית של Flesh and Blood מציגה את החנות באיתור החנויות שלה, עם אותו טלפון ואותו מייל אבל ברחוב אחר באותה עיר.",
+    "topic": "community",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.azcardtrading.it/pages/faqs",
+    "checked_at": "2026-12-25T15:11:17Z",
+    "kind": "retailer_page",
+    "text": "The buyer cannot cancel a pre-order, while the shop does not guarantee it and only reserves the right to refund if it cannot deliver.",
+    "text_he": "הקונה לא יכול לבטל הזמנה מוקדמת, והחנות לא מבטיחה אותה ורק שומרת לעצמה את הזכות להחזיר כסף אם לא תספק.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": []
  }
 ]
