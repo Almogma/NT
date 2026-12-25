@@ -545,6 +545,17 @@ def test_another_game_adds_only_what_was_asked_for(days, tmp_path, monkeypatch):
         assert told.id == "p" and {*told.tags} == {"push", "one_piece"}
 
 
+def test_the_test_message_shows_a_real_offer_of_a_credible_shop(days):
+    run = days.check()
+    shown = cloud._example(run, days.files, GOOD)
+    offers = {o.id: o for o in days.files.opportunities.items}
+    assert shown and offers[shown["id"]].state in ("preorder", "in_stock")
+    assert outbox.trusted(offers[shown["id"]])
+    for offer in offers.values():
+        offer.credibility = 69
+    assert cloud._example(run, days.files, GOOD) is None
+
+
 def test_nothing_is_said_of_what_was_not_measured():
     assert health.latency([None, NOW], NOW) is None
     ages = [NOW - timedelta(minutes=m) for m in (10, 20, 30)]

@@ -283,8 +283,11 @@ def _premium(item: Item, language: str) -> str | None:
     return getattr(premium_text(item.premium), language)
 
 
-def test_message(language: str) -> Message:
-    return Message(f"TCG MA: {WORDS[language]['test']}", getattr(TEST_BODY, language), SITE)
+def test_message(language: str, example: dict | None = None) -> Message:
+    """With a real offer, it also shows how news of one looks. It says that it is no news."""
+    title, body = f"TCG MA: {WORDS[language]['test']}", getattr(TEST_BODY, language)
+    embeds = (discord.example(example, language),) if example else ()
+    return Message(title, body, SITE, embeds)
 
 
 Sender = Callable[[Message], None]
