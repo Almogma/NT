@@ -1682,7 +1682,10 @@
     "terms_checked_at": "2026-12-24T19:52:00Z",
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
-    "status_reliable": true
+    "status_reliable": true,
+    "sold_out_words": [
+      "Första leveransen fullbokad"
+    ]
   },
   {
     "id": "shop-actionfiguremania",
@@ -1717,6 +1720,63 @@
     "terms_url": "https://www.onytcg.it/en/termini-e-condizioni",
     "terms_checked_at": "2026-12-24T19:54:00Z",
     "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true,
+    "sold_out_words": [
+      "Out of stock"
+    ]
+  },
+  {
+    "id": "shop-rgfk",
+    "name": "RGFK",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://rgfk.pl/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24/68951.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "rgfk",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://rgfk.pl/content/3-regulamin",
+    "terms_checked_at": "2026-12-25T08:05:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-rgfk-st-01-display",
+    "name": "RGFK: ST-01",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "rgfk",
+      "product": "st-01-en",
+      "unit": "starter_display"
+    },
+    "terms_url": "https://rgfk.pl/content/3-regulamin",
+    "terms_checked_at": "2026-12-25T08:05:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-rgfk-dp-01-display",
+    "name": "RGFK: DP-01",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "rgfk",
+      "product": "dp-01-en",
+      "unit": "display"
+    },
+    "terms_url": "https://rgfk.pl/content/3-regulamin",
+    "terms_checked_at": "2026-12-25T08:05:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": true
   }

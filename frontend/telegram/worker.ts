@@ -1,6 +1,6 @@
 /**
  * The Telegram bot, as a Cloudflare Worker on the free plan. See TELEGRAM.md.
- * Telegram calls it at once for commands and buttons. Its clock reads the monitoring's news every two minutes.
+ * Telegram calls it at once for commands and buttons. Its clock reads the monitoring's news every minute.
  */
 import { body, caller, type Call } from "./api";
 import { CATEGORY_IDS, isCategory } from "./categories";
@@ -184,8 +184,8 @@ async function register(call: Call, token: string, address: string, meta: Map<st
 }
 
 const RESTART = 30 * 60_000;
-const QUICK = 10 * 60_000;
-/** With a key for GitHub: every ten minutes a short look at the awaited pages, or, when the monitoring stopped, a whole pass that starts its chain again. The Worker reads no shop itself. */
+const QUICK = 5 * 60_000;
+/** With a key for GitHub: every five minutes a short look at the awaited pages, or, when the monitoring stopped, a whole pass that starts its chain again. The Worker reads no shop itself. */
 async function start(env: Env, to: Sender, settings: Settings, meta: Map<string, string>, stopped: boolean, now: number): Promise<void> {
   const [workflow, mark, every, body] = stopped ? (["monitor.yml", "started_at", RESTART, { inputs: { planned: "true" } }] as const) : (["quick.yml", "quick_at", QUICK, {}] as const);
   const key = env.GITHUB_TOKEN?.trim();
@@ -204,14 +204,28 @@ async function start(env: Env, to: Sender, settings: Settings, meta: Map<string,
   await to.store.put("key_refused", String(now));
 }
 
+/** The news, or null when nothing changed. GitHub's file host may keep an old copy for five minutes; with a key its API gives the newest at once. */
+async function news(env: Env, tag: string | undefined): Promise<Response | null> {
+  const same: Record<string, string> = tag ? { "if-none-match": tag } : {};
+  const key = env.GITHUB_TOKEN?.trim();
+  if (key) {
+    const answer = await fetch("https://api.github.com/repos/Almogma/NT/contents/outbox.json?ref=live-data", {
+      headers: { ...same, authorization: `Bearer ${key}`, accept: "application/vnd.github.raw+json", "user-agent": "tcg-ma-bot" },
+      signal: AbortSignal.timeout(10_000),
+    }).catch(() => null);
+    if (answer?.ok || answer?.status === 304) return answer.ok ? answer : null;
+  }
+  const answer = await fetch(`${env.DATA}/outbox.json`, { headers: same }).catch(() => null);
+  return answer?.ok ? answer : null;
+}
+
 export async function tick(env: Env, address: string, now: number, call: Call): Promise<void> {
   const store = new Store(env.DB);
   const memory = await store.memory();
   await register(call, env.TELEGRAM_BOT_TOKEN!, address, memory.meta, store);
 
-  const tag = memory.meta.get("outbox_tag");
-  const answer = await fetch(`${env.DATA}/outbox.json`, { headers: tag ? { "if-none-match": tag } : {} }).catch(() => null);
-  if (answer?.ok) {
+  const answer = await news(env, memory.meta.get("outbox_tag"));
+  if (answer) {
     const { events } = (await answer.json()) as Outbox;
     // What was published before the bot was first connected is not news.
     const from = memory.meta.get("from") ?? new Date(now).toISOString();

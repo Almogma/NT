@@ -15,7 +15,7 @@ import sys
 import time
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, timedelta
 from functools import cache
 from pathlib import Path
@@ -38,6 +38,7 @@ from ntintel.connectors import (
     read_listing,
     read_product_links,
     read_site_links,
+    says_sold_out,
 )
 from ntintel.credibility import RULES, credibility, open_risks
 from ntintel.dataset import (
@@ -77,7 +78,7 @@ MAX_BACKOFF = timedelta(hours=24)
 # A short pass between two whole ones reads only a few pages, so it asks no shop for much.
 QUICK_PAGES = 10
 QUICK_OF_A_SHOP = 2
-QUICK_EARLY = timedelta(minutes=4)  # a whole pass in between must not cost a page its turn
+QUICK_EARLY = timedelta(minutes=2)  # a whole pass in between must not cost a page its turn
 QUICK_LASTS = timedelta(hours=1)  # without a short pass for so long, none is counted on
 FEED_SIZE = 300
 HISTORY_POINTS = 500
@@ -372,7 +373,11 @@ class Pass:
         self._measure()
 
     def _due_quickly(self) -> list[Watch]:
-        """A few pages, the most awaited first, and of those the ones that waited longest."""
+        """A few pages, the most awaited first, and of those the ones that waited longest.
+
+        Shopify answers or refuses the machine and not the page. So its first refusal ends its part
+        of the pass, and when it answers, every awaited page is read, also one refused before.
+        """
         watches = {w.id: w for w in self.watched}
         rank = {name: n // QUICK_PAGES for n, name in enumerate(self.state.quick)}
         first = datetime.min.replace(tzinfo=UTC)
@@ -382,7 +387,8 @@ class Pass:
             key=lambda n: (rank[n], self.state.sources[n].last_attempt_at or first),
         ):
             source, watch = self.state.sources[name], watches[name]
-            if source.next_run_at and source.next_run_at > self.now + QUICK_EARLY:
+            later = source.next_run_at and source.next_run_at > self.now + QUICK_EARLY
+            if later and not self._was_refused(watch):
                 continue
             if any(watch.url == w.url for w in due) or taken[watch.url.host] >= QUICK_OF_A_SHOP:
                 continue
@@ -399,14 +405,16 @@ class Pass:
         due = []
         for watch in self.watched:
             source = self.state.sources.setdefault(watch.id, SourceState())
-            if source.next_run_at is None or source.next_run_at <= self.now + EARLY:
+            awaited = watch.id in self.state.quick and self._was_refused(watch)
+            if awaited or source.next_run_at is None or source.next_run_at <= self.now + EARLY:
                 due.append(watch)
         shops = [w for w in due if w.kind == "retailer"]
         first = datetime.min.replace(tzinfo=UTC)
         refused = {
             w.id
             for w in shops
-            if any(self.state.sources[p.id].last_status == 429 for p in self._on_page(w))
+            if w.id not in self.state.quick
+            and any(self.state.sources[p.id].last_status == 429 for p in self._on_page(w))
         }
         shops.sort(
             key=lambda w: (
@@ -421,6 +429,9 @@ class Pass:
         chosen = _alternate([w for w in due if w.id not in refused]) + again
         # A page that is asked for tells about everything on it, so nothing on it has to ask again.
         return [*{w.id: w for first in chosen for w in self._on_page(first)}.values()]
+
+    def _was_refused(self, watch: Watch) -> bool:
+        return _shares_a_limit(watch) and self.state.sources[watch.id].last_status == 429
 
     def _on_page(self, watch: Watch) -> list[Watch]:
         return [watch, *(w for w in self.watched if w.url == watch.url and w.id != watch.id)]
@@ -565,6 +576,8 @@ class Pass:
         product = self.products[ref.product]
         released = bool(product.release_date and product.release_date <= self.now.date())
         now = read_listing(page, released=released, shared=self._shared(watch))
+        if watch.sold_out_words and says_sold_out(page, watch.sold_out_words):
+            now = replace(now, state="sold_out")
         history = self._history(watch)
         last = history.points[-1]
         before = Listing(last.state, last.price_minor, last.currency)
@@ -1738,7 +1751,7 @@ def main() -> int:
             datetime.now(UTC),
             _rates_once(client),
             shop_pages=SHOP_PAGES,
-            patience=1 if resting or quick else SLOW_DOWN_AFTER,
+            patience=(0 if resting else 1) if quick else 1 if resting else SLOW_DOWN_AFTER,
             intervals=settings.intervals,
             quick=quick,
         )

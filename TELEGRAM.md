@@ -5,9 +5,9 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 ## What is immediate and what is not
 
 - **Commands and buttons are answered at once.** Telegram calls the Worker when one is pressed.
-- **News is polled.** GitHub Actions reads the shops in rounds, and publishes `outbox.json`, `cards.json` and `health.json` on the `live-data` branch. The Worker looks for a new file every two minutes. GitHub's file host may keep an old copy for five minutes.
+- **News is polled.** GitHub Actions reads the shops in rounds, and publishes `outbox.json`, `cards.json` and `health.json` on the `live-data` branch. The Worker looks for a new file every minute. With the secret `GITHUB_TOKEN` it asks GitHub's API, which has the newest at once; without it, or when the API fails, GitHub's file host, which may keep an old copy for five minutes.
 - **The Worker watches the monitoring from outside.** When no pass was published for the time in `health.json`, it writes once that the monitoring stopped, and once that it is back.
-- **A short look every ten minutes.** With the secret `GITHUB_TOKEN` the Worker starts `quick.yml` on GitHub, which reads the awaited pages between two whole passes, and `monitor.yml` when the monitoring stopped. When GitHub refuses the key, it says so once. Without the key only the whole passes run.
+- **A short look every five minutes.** With the secret `GITHUB_TOKEN` the Worker starts `quick.yml` on GitHub, which reads the awaited pages between two whole passes, and `monitor.yml` when the monitoring stopped. When GitHub refuses the key, it says so once. Without the key only the whole passes run.
 
 ## Files
 

@@ -9,7 +9,7 @@ import httpx
 import pytest
 from pinned import pinned
 from test_alerts import MESSAGE
-from test_cloud import DISCORD
+from test_cloud import DISCORD, shop_page
 from test_daily import NOW, OFFER, Days, edit_offer, make_settings
 
 from ntintel import alerts, cloud, daily, discord, health, outbox
@@ -340,8 +340,8 @@ def test_a_short_pass_reads_only_what_is_awaited(days, data):
     assert (run.live.ran_at, days.files.health.worker) == (ran, before)
     first = next(w for w in run.read if w.kind == "retailer")
     source = state.sources[first.id]
-    assert run.minutes(first) == 10
-    assert source.next_run_at == days.now + timedelta(minutes=10)
+    assert run.minutes(first) == 5
+    assert source.next_run_at == days.now + timedelta(minutes=5)
     # A shop that refuses is asked less and less, and its page goes back to its own pace.
     waits, now = [], days.now
     for _ in range(6):
@@ -353,11 +353,74 @@ def test_a_short_pass_reads_only_what_is_awaited(days, data):
         state.quick = [first.id]
         go(Answers(refuse=True), now)
         waits.append((source.next_run_at - now) / timedelta(minutes=1))
-    assert waits[0] == 20 and waits == sorted(waits)
+    assert waits[0] == 10 and waits == sorted(waits)
     assert waits[-1] <= 2 * first.every_minutes
     # When the short passes stop, a page says its usual interval again.
     late = Pass(data, days.live, state, Answers(), now + 2 * HOUR, dict)
     assert late.minutes(first) > 10
+
+
+def test_when_shopify_answers_every_awaited_page_is_read(days, data):
+    days.check(hours=1)
+    state, shops = days.state, [w for w in data.watch if w.id in days.state.sources]
+    shops = [w for w in shops if w.offer and "/products/" in str(w.url)]
+    shops = [*{w.url.host: w for w in shops}.values()]
+    state.quick = [w.id for w in shops[:4]]
+    for source in state.sources.values():
+        source.next_run_at = days.now + 9 * HOUR
+    for name in state.quick:
+        state.sources[name].last_status, state.sources[name].failures = 429, 5
+
+    def go(refuse, patience):
+        site = Answers(refuse)
+        args = (data, days.live, state, site, days.now, dict)
+        Pass(*args, patience=patience, quick=True).run()
+        return len(site.asked)
+
+    assert go(refuse=True, patience=1) == 1  # the machine is refused, whatever the page
+    assert go(refuse=False, patience=0) == 0  # and the next game knows it already
+    pages = {w.url for w in shops[:4]}
+    assert go(refuse=False, patience=1) == len(pages)
+
+
+BOX = "shop-oupi"
+
+
+def test_a_box_that_comes_back_reaches_the_phone_from_one_short_pass(days, data):
+    """From the shop's page to the message in Discord and the event that the bot sends."""
+    watch = next(w for w in data.watch if w.id == BOX)
+    ratings = {"oupi": Rating(90, "excellent", identity=1.0, researched=True)}
+
+    def go(availability):
+        class Shop:
+            def get(self, url):
+                if url == str(watch.url):
+                    return shop_page("140", availability)
+                raise Unchanged
+
+        run = Pass(data, days.live, days.state, Shop(), days.now, dict, quick=bool(days.live))
+        days.state.quick = [BOX]
+        for source in days.state.sources.values():
+            source.next_run_at = days.now
+        run.run()
+        Review(run, days.files, make_settings(), ratings).run(False)
+        days.live, days.now = run.live, days.now + timedelta(minutes=5)
+        calls = []
+
+        def answer(request):
+            calls.append(json.loads(request.content))
+            return httpx.Response(204)
+
+        client = httpx.Client(transport=httpx.MockTransport(answer))
+        cloud.notify(run, DISCORD, client, test=False, problems=[], queue=days.files.outbox.events)
+        pushed = [e for e in days.files.outbox.events if e.at == run.now and "push" in e.tags]
+        return calls, [e for e in pushed if e.key == "offer:oupi/nt-01-en/booster_box"]
+
+    go("OutOfStock")
+    assert go("OutOfStock") == ([], [])
+    [message], [event] = go("InStock")
+    assert event.category == "restock" and event.card["supplier"]["credibility"] == 90
+    assert any(str(watch.url) in json.dumps(e) for e in message["embeds"])
 
 
 # ---------- Every channel ----------

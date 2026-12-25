@@ -512,6 +512,8 @@ class Watch(Model):
     offer: WatchedOffer | None
     supplier: Slug | None = None  # whose shipping the page is about
     status_reliable: bool  # false where the structured data contradicts the page
+    # What the page shows while it is sold out, where its data always says "in stock".
+    sold_out_words: list[str] = []
     terms_url: HttpUrl
     terms_checked_at: AwareDatetime
     terms_note: str = Field(min_length=1)

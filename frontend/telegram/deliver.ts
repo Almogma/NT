@@ -1,4 +1,4 @@
-/** Every two minutes: read the news, send what the owner asked for, and notice when the monitoring stops. */
+/** Every minute: read the news, send what the owner asked for, and notice when the monitoring stops. */
 import { TelegramError, body, type Call } from "./api";
 import { renderBundle, renderEvent, type Message } from "./render";
 import { briefing, roundup, type World } from "./screens";

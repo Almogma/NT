@@ -9,6 +9,7 @@ from ntintel.connectors import (
     read_lines,
     read_listing,
     read_product_links,
+    says_sold_out,
 )
 
 
@@ -132,3 +133,9 @@ def test_reads_codes():
     assert read_codes("nt01 and ST-02, NT-01, 2027 US-99") == ["NT-01", "ST-02"]
     assert read_codes("【EX-01】 [NT-02] [PG13]") == ["NT-02"]
     assert read_codes("【EX-01】 [NT-02]", official=True) == ["NT-02", "EX-01"]
+
+
+def test_the_page_itself_may_say_that_nothing_can_be_ordered():
+    page = "<main><h1>Box</h1><p>{}</p><h2>Related products</h2><p>Out of stock</p></main>"
+    assert says_sold_out(page.format("Out of stock"), ["out of stock"])
+    assert not says_sold_out(page.format("Pre-order"), ["Out of stock"])

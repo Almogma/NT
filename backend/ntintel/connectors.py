@@ -158,6 +158,22 @@ def _meta(tree: HTMLParser) -> Iterator[Listing]:
         yield listing
 
 
+OTHER_PRODUCTS = re.compile(
+    r"related|correlat|also like|potrebbe|liknande|relaterade", re.IGNORECASE
+)
+
+
+def says_sold_out(html: str, words: list[str]) -> bool:
+    """Whether one of the words stands on a line of its own, above the list of other products."""
+    wanted = {w.casefold() for w in words}
+    for line in read_lines(html):
+        if OTHER_PRODUCTS.search(line):
+            break
+        if line.casefold() in wanted:
+            return True
+    return False
+
+
 def read_lines(html: str) -> list[str]:
     """The page's visible text, one line per block, without menus or repeats."""
     tree = HTMLParser(html)
