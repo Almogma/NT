@@ -12481,5 +12481,202 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "hobby-genki",
+  "checked_at": "2026-12-25T09:16:15Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/hobby-genki.com",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 1727,
+    "recent_count": 358,
+    "one_star_percent": 5,
+    "replies_percent": 14,
+    "invited": true,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery and good packing, to the UK and Latin America among others.",
+      "text_he": "משלוח מהיר ואריזה טובה, בין השאר לבריטניה ולאמריקה הלטינית.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Pre-orders that shipped on time.",
+      "text_he": "הזמנות מוקדמות שנשלחו בזמן.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some parcels took more than a month, with slow answers. One buyer got a refund after 12 days without news.",
+      "text_he": "חלק מהחבילות הגיעו אחרי יותר מחודש, והתשובות היו איטיות. קונה אחד קיבל החזר אחרי 12 ימים בלי עדכון.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-25T09:16:15Z",
+    "as_of": "2026-12-25T09:16:15Z",
+    "caution": {
+     "en": "We read about 45 of the 1,727 reviews. None of them is about cards.",
+     "he": "קראנו כ-45 מתוך 1,727 הביקורות. אף אחת מהן לא עוסקת בקלפים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://houjin.jp/c/8120001234998",
+    "checked_at": "2026-12-25T09:16:15Z",
+    "kind": "third_party_report",
+    "text": "A copy of Japan's company register lists フォント・ジーエム株式会社 (Font-GM), 8120001234998, at 4-12-10 Kitahorie, Osaka, the address on the shop's About page.",
+    "text_he": "העתק של מרשם החברות היפני מציג את フォント・ジーエム株式会社 (Font-GM), מספר 8120001234998, ב-4-12-10 Kitahorie, אוסקה, הכתובת שבעמוד האודות של החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://houjin.jp/c/8120001234998",
+    "checked_at": "2026-12-25T09:16:15Z",
+    "kind": "third_party_report",
+    "text": "The company received its number on 3 February 2021.",
+    "text_he": "החברה קיבלה את המספר שלה ב-3 בפברואר 2021.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-02-03"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/hobby-genki.com",
+    "checked_at": "2026-12-25T09:16:15Z",
+    "kind": "third_party_report",
+    "text": "The address hobby-genki.com was registered on 2019-09-22.",
+    "text_he": "הכתובת hobby-genki.com נרשמה בתאריך 2019-09-22.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2019-09-22"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://hobby-genki.com/en/content/2-terms-and-conditions",
+    "checked_at": "2026-12-25T09:16:15Z",
+    "kind": "retailer_page",
+    "text": "An approved cancellation of a pre-order costs 5%.",
+    "text_he": "ביטול מאושר של הזמנה מוקדמת עולה 5%.",
+    "rule": "cancellation_fee",
+    "severity": 1
+   },
+   {
+    "url": "https://hobby-genki.com/en/content/2-terms-and-conditions",
+    "checked_at": "2026-12-25T09:16:15Z",
+    "kind": "retailer_page",
+    "text": "A cancellation needs the shop's approval, and a delay by the maker does not give the buyer a right to cancel.",
+    "text_he": "ביטול דורש את אישור החנות, ועיכוב של היצרן לא נותן לקונה זכות לבטל.",
+    "rule": "one_sided_cancellation",
+    "severity": 1
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "plaza-japan",
+  "checked_at": "2026-12-25T09:16:15Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.plazajapan.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 7969,
+    "recent_count": 985,
+    "one_star_percent": 2,
+    "replies_percent": 97,
+    "invited": true,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast and well packed deliveries, to Australia, the UK and Slovakia among others.",
+      "text_he": "משלוחים מהירים וארוזים היטב, בין השאר לאוסטרליה, לבריטניה ולסלובקיה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Quick answers and good communication.",
+      "text_he": "תשובות מהירות ותקשורת טובה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Late parcels before Christmas 2026. One buyer had paid for express shipping.",
+      "text_he": "חבילות שהתעכבו לפני חג המולד 2026. קונה אחד שילם על משלוח מהיר.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-25T09:16:15Z",
+    "as_of": "2026-12-25T09:16:15Z",
+    "caution": {
+     "en": "We read about 40 of the 7,969 reviews. None of them is about cards.",
+     "he": "קראנו כ-40 מתוך 7,969 הביקורות. אף אחת מהן לא עוסקת בקלפים."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://ratingfacts.com/reviews/plazajapan.com",
+    "rating": 3.7,
+    "scale": 5,
+    "count": 130,
+    "themes": [],
+    "checked_at": "2026-12-25T09:16:15Z",
+    "as_of": "2026-12-25T09:16:15Z",
+    "caution": {
+     "en": "An older source. All its reviews are listed under 2024.",
+     "he": "מקור ישן יותר. כל הביקורות בו רשומות תחת 2024."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/plazajapan.com",
+    "checked_at": "2026-12-25T09:16:15Z",
+    "kind": "third_party_report",
+    "text": "The address plazajapan.com was registered on 2011-02-07.",
+    "text_he": "הכתובת plazajapan.com נרשמה בתאריך 2011-02-07.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2011-02-07"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.plazajapan.com/about-us/",
+    "checked_at": "2026-12-25T09:16:15Z",
+    "kind": "retailer_page",
+    "text": "The site gives only the city, Osaka. No company name and no street address were found.",
+    "text_he": "באתר מופיעה רק העיר, אוסקה. לא נמצאו שם חברה או כתובת רחוב.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   },
+   {
+    "url": "https://www.plazajapan.com/ordering-information/",
+    "checked_at": "2026-12-25T09:16:15Z",
+    "kind": "retailer_page",
+    "text": "A refund to the payment method after a cancellation costs 5%.",
+    "text_he": "החזר לאמצעי התשלום אחרי ביטול עולה 5%.",
+    "rule": "cancellation_fee",
+    "severity": 1
+   }
+  ],
+  "searched": []
  }
 ]
