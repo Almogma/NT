@@ -589,7 +589,7 @@ test("other news of the same shop stands under the message", () => {
   expect(text).toContain('<a href="https://shop.example/d">גם &lt;חפיסה&gt;</a>');
 });
 
-test("a round-up comes every three hours by day, once, and with a sound only when something is new", async () => {
+test("a round-up comes every three hours by day, once, and always with a sound", async () => {
   const at = (clock: string) => roundDue(DEFAULTS, `2026-12-24 17 ${NOW}`, Date.parse(clock));
   expect(at("2026-12-24T17:58:00Z")).toBeNull();
   expect(at("2026-12-24T18:00:00Z")).toBe("2026-12-24 20");
@@ -601,13 +601,12 @@ test("a round-up comes every three hours by day, once, and with a sound only whe
   await tick(env, env.ADDRESS, NOW + hours + 120_000, call);
   const sent = () => calls.filter((c) => c.method === "sendMessage");
   expect(sent()).toHaveLength(1);
-  expect(sent()[0]!.body.disable_notification).toBe(true);
+  expect(sent()[0]!.body.disable_notification).toBeUndefined();
   wellFormed(sent()[0]!.body.text);
   await store.add([news("n", "price_drop", { at: new Date(NOW + hours + 60_000).toISOString() })], "2026");
   await tick(env, env.ADDRESS, NOW + 2 * hours, call);
   const last = sent().at(-1)!.body;
   expect(last.text).toContain("חדשות n");
-  expect(last.disable_notification).toBeUndefined();
 });
 
 test("what the monitoring marks for a push comes by itself, and the rest of its kind does not", () => {

@@ -20,7 +20,6 @@ export interface Message {
   /** Telegram's HTML. */
   text: string;
   photo: string | null;
-  silent?: boolean;
   /** A real photo with the text below it. Otherwise the picture is a link's preview, which allows a longer text. */
   large?: boolean;
   buttons: Button[][];
