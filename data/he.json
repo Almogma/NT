@@ -234,5 +234,6 @@
   "The page names no language, read here as Japanese.": "בעמוד לא כתובה שפה, והמוצר נקרא כאן כמהדורה יפנית.",
   "The price rose from €350 to €550. The page still takes orders, does not say how many boxes it has, and its box picture is AI-made.": "המחיר עלה מ-350 ל-550 אירו. אפשר עדיין להזמין בדף, אבל לא כתוב כמה בוקסים יש, ותמונת הבוקס נוצרה בבינה מלאכותית.",
   "The page contradicts itself: the price shown is €550 while its pre-order text says €350, and it shows both 72 available and sold out.": "הדף סותר את עצמו: המחיר המוצג הוא 550 אירו, אבל בטקסט ההזמנה המוקדמת כתוב 350. מופיע בו גם שיש 72 זמינים וגם שהמוצר אזל.",
-  "Pre-orders have not started. The page calls it the Japanese edition.": "ההזמנה המוקדמת עוד לא נפתחה. לפי הדף זו המהדורה היפנית."
+  "Pre-orders have not started. The page calls it the Japanese edition.": "ההזמנה המוקדמת עוד לא נפתחה. לפי הדף זו המהדורה היפנית.",
+  "Not monitored. The site sends the program to its home page instead of the product, so it is left alone. Terms say nothing against automated reading. Only price and availability are kept, never the text.": "לא במעקב. האתר מעביר את התוכנה לעמוד הבית במקום לעמוד המוצר, ולכן לא קוראים אותו. התנאים לא אומרים דבר נגד קריאה אוטומטית. נשמרים רק המחיר והזמינות, אף פעם לא הטקסט."
 }

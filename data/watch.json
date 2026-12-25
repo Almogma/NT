@@ -1110,8 +1110,8 @@
     },
     "terms_url": "https://www.primegame.it/termini",
     "terms_checked_at": "2026-12-24T14:06:00Z",
-    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
-    "allowed": true,
+    "terms_note": "Not monitored. The site sends the program to its home page instead of the product, so it is left alone. Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": false,
     "status_reliable": true
   },
   {
@@ -1128,8 +1128,8 @@
     },
     "terms_url": "https://www.primegame.it/termini",
     "terms_checked_at": "2026-12-24T14:06:00Z",
-    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
-    "allowed": true,
+    "terms_note": "Not monitored. The site sends the program to its home page instead of the product, so it is left alone. Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": false,
     "status_reliable": true
   },
   {
@@ -1146,8 +1146,8 @@
     },
     "terms_url": "https://www.primegame.it/termini",
     "terms_checked_at": "2026-12-24T14:06:00Z",
-    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
-    "allowed": true,
+    "terms_note": "Not monitored. The site sends the program to its home page instead of the product, so it is left alone. Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": false,
     "status_reliable": true
   },
   {
@@ -1164,8 +1164,8 @@
     },
     "terms_url": "https://www.primegame.it/termini",
     "terms_checked_at": "2026-12-24T14:06:00Z",
-    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
-    "allowed": true,
+    "terms_note": "Not monitored. The site sends the program to its home page instead of the product, so it is left alone. Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": false,
     "status_reliable": true
   },
   {
