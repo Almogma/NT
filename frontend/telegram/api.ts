@@ -23,14 +23,13 @@ export const caller = (token: string, send: typeof fetch = fetch): Call => async
 /** How a new message is sent: with a real photo above it, or as text. */
 export const outgoing = (message: Message): [method: string, body: object] =>
   message.large && message.photo
-    ? ["sendPhoto", { photo: message.photo, caption: message.text, parse_mode: "HTML", ...(message.silent && { disable_notification: true }), reply_markup: { inline_keyboard: message.buttons } }]
+    ? ["sendPhoto", { photo: message.photo, caption: message.text, parse_mode: "HTML", reply_markup: { inline_keyboard: message.buttons } }]
     : ["sendMessage", body(message)];
 
 /** The picture stands above the text as a link's preview. A real photo allows only 1,024 letters below it. */
 export const body = (message: Message): object => ({
   text: message.text.length > 4000 ? cut(message.text) : message.text,
   parse_mode: "HTML",
-  ...(message.silent && { disable_notification: true }),
   link_preview_options: message.photo ? { url: message.photo, prefer_large_media: true, show_above_text: true } : { is_disabled: true },
   reply_markup: { inline_keyboard: message.buttons },
 });
