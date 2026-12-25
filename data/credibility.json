@@ -3643,7 +3643,7 @@
  },
  {
   "supplier": "sc-collection",
-  "checked_at": "2026-12-24T14:03:00Z",
+  "checked_at": "2026-12-25T03:21:00Z",
   "reviews": [
    {
     "platform": "other",
@@ -3681,7 +3681,7 @@
       "text_he": "החנות הייתה סגורה כשמבקר אחד הגיע."
      }
     ],
-    "checked_at": "2026-12-24T14:03:00Z",
+    "checked_at": "2026-12-25T03:21:00Z",
     "as_of": "2026-12-24T14:03:00Z",
     "caution": {
      "en": "Reviews on a guide to Orchard Road malls. All carry the same date, 31 December 2025, so they were probably copied from elsewhere.",
@@ -3725,6 +3725,15 @@
     "text": "An events site lists weekly tournaments at the shop up to February 2027.",
     "text_he": "אתר אירועים מציג טורנירים שבועיים בחנות עד פברואר 2027.",
     "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://asia-en.onepiece-cardgame.com/pdf/replacement-shoplist_sg_01.pdf",
+    "checked_at": "2026-12-25T03:21:00Z",
+    "kind": "official_statement",
+    "text": "Bandai's One Piece site names it in a list of Singapore shops, at an earlier address in Far East Shopping Centre. The list has no date.",
+    "text_he": "אתר וואן פיס של Bandai מציין אותה ברשימת חנויות בסינגפור, בכתובת קודמת ב-Far East Shopping Centre. לרשימה אין תאריך.",
+    "topic": "bandai_history",
     "direction": "supports"
    }
   ],
@@ -6191,7 +6200,7 @@
  },
  {
   "supplier": "punkouter-games",
-  "checked_at": "2026-12-23T23:21:00Z",
+  "checked_at": "2026-12-25T03:21:00Z",
   "reviews": [
    {
     "platform": "google",
@@ -6200,11 +6209,29 @@
     "scale": 5,
     "count": 171,
     "as_of": "2026-07-31T00:00:00Z",
-    "checked_at": "2026-12-23T23:21:00Z",
-    "themes": [],
+    "checked_at": "2026-12-25T03:21:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly and helpful staff, and a large selection.",
+      "text_he": "צוות אדיב ומועיל ומבחר גדול.",
+      "latest": "2025-11"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Prices that follow the resale market rather than the recommended price, above all for Pokémon.",
+      "text_he": "מחירים לפי שוק היד השנייה ולא לפי המחיר המומלץ, בעיקר בפוקימון.",
+      "latest": "2025-11",
+      "cards": true
+     }
+    ],
     "caution": {
-     "en": "A Google rating of the store in Gainesville as quoted by a card shop directory in July 2026. We did not read the reviews themselves.",
-     "he": "דירוג Google של החנות ב-Gainesville, כפי שצוטט במדריך חנויות קלפים ביולי 2026. לא קראנו את הביקורות עצמן."
+     "en": "A Google rating of the physical store, as quoted by a card shop directory in July 2026. A travel guide shows a different count, 4.5 from 274, with 11% one star reviews. None of those we read is about an online order.",
+     "he": "דירוג Google של החנות הפיזית, כפי שצוטט במדריך חנויות קלפים ביולי 2026. מדריך טיולים מציג נתון אחר, 4.5 מ-274, עם 11% ביקורות של כוכב אחד. אף אחת מאלה שקראנו לא עוסקת בהזמנה באתר."
     }
    }
   ],
@@ -6236,9 +6263,47 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2021-01-16"
+   },
+   {
+    "url": "https://search.sunbiz.org/Inquiry/corporationsearch/SearchResults?inquiryType=EntityName&searchTerm=PUNKOUTER+GAMES+LLC",
+    "checked_at": "2026-12-25T03:21:00Z",
+    "kind": "official_statement",
+    "text": "Florida's company register lists PUNKOUTER GAMES, LLC, L21000532710, as active.",
+    "text_he": "מרשם החברות של פלורידה מציג את PUNKOUTER GAMES, LLC, מספר L21000532710, כפעילה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://bisprofiles.com/fl/punkouter-games-p21000065622",
+    "checked_at": "2026-12-25T03:21:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Florida register shows that the company was first formed in Gainesville on 19 July 2021, and changed its form in December 2021.",
+    "text_he": "העתק של מרשם פלורידה מראה שהחברה הוקמה לראשונה בגיינסוויל ב-19 ביולי 2021, ושינתה את צורתה בדצמבר 2021.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-07-19"
+   },
+   {
+    "url": "https://www.bbb.org/us/fl/gainesville/profile/games/punkouter-games-llc-0403-236030092",
+    "checked_at": "2026-12-25T03:21:00Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau rates it A- and shows one complaint in three years, without details. It is not an accredited member.",
+    "text_he": "BBB נותן לה A- ומציג תלונה אחת בשלוש שנים, בלי פרטים. היא אינה חברה מוסמכת בו.",
+    "topic": "fulfilment",
+    "direction": "neutral"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://punkouter.com/policies/refund-policy",
+    "checked_at": "2026-12-25T03:21:00Z",
+    "kind": "retailer_page",
+    "text": "The shop may keep up to 10% on a return or a cancellation.",
+    "text_he": "החנות יכולה לנכות עד 10% בהחזרה או בביטול.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
   "searched": []
  },
  {
