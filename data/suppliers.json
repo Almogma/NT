@@ -31269,6 +31269,17 @@
         "use": "office",
         "country": "JP",
         "city": "Higashiosaka"
+      },
+      {
+        "url": "https://hobby-genki.com/en/content/4-about-us",
+        "checked_at": "2026-12-25T09:16:15Z",
+        "kind": "retailer_page",
+        "text": "Its About page also gives the address of its company, at 4-12-10 Kitahorie, Nishi, Osaka.",
+        "text_he": "בעמוד האודות מופיעה גם כתובת החברה, 4-12-10 Kitahorie, נישי, אוסקה.",
+        "quote": null,
+        "use": "registered",
+        "country": "JP",
+        "city": "Osaka"
       }
     ],
     "bandai_games": [
@@ -31368,6 +31379,24 @@
         "text_he": "חלק מההזמנות המוקדמות אפשר לשלם מאוחר יותר, כחודש לפני היציאה, בלי חיוב בעת ההזמנה.",
         "quote": null,
         "topic": "preorder"
+      },
+      {
+        "url": "https://hobby-genki.com/en/content/2-terms-and-conditions",
+        "checked_at": "2026-12-25T09:16:15Z",
+        "kind": "retailer_page",
+        "text": "If a maker or distributor cuts the quantity, the affected orders are cancelled with a full refund, in order of date.",
+        "text_he": "אם היצרן או המפיץ מקצץ בכמות, ההזמנות שנפגעו מבוטלות עם החזר מלא, לפי סדר התאריכים.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://hobby-genki.com/en/content/1-shipping-delivery-returns",
+        "checked_at": "2026-12-25T09:16:15Z",
+        "kind": "retailer_page",
+        "text": "An unopened item can be returned if asked within 7 days of delivery. The buyer pays the postage.",
+        "text_he": "אפשר להחזיר מוצר סגור אם מבקשים בתוך 7 ימים מהמסירה. הקונה משלם את המשלוח.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-25T09:09:00Z",
@@ -31386,7 +31415,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@plazajapan.com",
+        "source": {
+          "url": "https://www.plazajapan.com/about-us/",
+          "checked_at": "2026-12-25T09:16:15Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.plazajapan.com/toys/trading-cards/one-piece/",
@@ -31495,6 +31534,15 @@
         "text_he": "ביטול נבחן לגופו. החזר לאמצעי התשלום עולה 5%, וזיכוי לחנות בלי עמלה.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://www.plazajapan.com/ordering-information/",
+        "checked_at": "2026-12-25T09:16:15Z",
+        "kind": "retailer_page",
+        "text": "A return needs approval and must be asked for within a week of delivery. Compensation is usually store credit.",
+        "text_he": "החזרה דורשת אישור, ויש לבקש אותה בתוך שבוע מהמסירה. הפיצוי הוא בדרך כלל זיכוי לחנות.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-25T09:09:00Z",
