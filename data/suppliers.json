@@ -30781,5 +30781,389 @@
     "terms": [],
     "discovered_at": "2026-12-25T07:12:00Z",
     "verified_at": "2026-12-25T07:12:00Z"
+  },
+  {
+    "id": "japandco",
+    "name": "JapandCo",
+    "country": "JP",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://japandco.net/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@japandco.net",
+        "source": {
+          "url": "https://japandco.net/policies/terms-of-service",
+          "checked_at": "2026-12-25T08:01:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://japandco.net/en/collections/cartes-one-piece",
+        "checked_at": "2026-12-25T08:01:00Z",
+        "kind": "retailer_page",
+        "text": "Sells Japanese One Piece booster boxes, from OP-16 to OP-18 and EB-05. Its card menu does not name the Naruto Card Game.",
+        "text_he": "מוכרת בוקסים יפניים של One Piece, מ-OP-16 עד OP-18 ו-EB-05. Naruto Card Game לא מופיע בתפריט הקלפים.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Tokyo",
+    "premises": [
+      {
+        "url": "https://japandco.net/policies/legal-notice",
+        "checked_at": "2026-12-23T22:36:00Z",
+        "kind": "retailer_page",
+        "text": "A Japanese company registered at 3-6-2 Sotokanda, Chiyoda, Tokyo.",
+        "text_he": "חברה יפנית שרשומה ב-3-6-2 Sotokanda, צ'יודה, טוקיו.",
+        "quote": null,
+        "use": "registered",
+        "country": "JP",
+        "city": "Tokyo"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://japandco.net/en/collections/cartes-one-piece"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://japandco.net/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://japandco.net/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://japandco.net/meta.json",
+          "checked_at": "2026-12-25T08:01:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "FedEx"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://japandco.net/meta.json",
+            "checked_at": "2026-12-25T08:01:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://japandco.net/policies/terms-of-service",
+          "checked_at": "2026-12-25T08:01:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://japandco.net/policies/terms-of-service",
+          "checked_at": "2026-12-25T08:01:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://japandco.net/policies/terms-of-service",
+        "checked_at": "2026-12-25T08:01:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid in full when placed and cannot be cancelled for personal reasons. A delay by the maker is not a reason to cancel either.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה מראש, ואי אפשר לבטל אותה מסיבה אישית. גם עיכוב של היצרן אינו עילה לביטול.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-25T08:01:00Z",
+    "verified_at": "2026-12-25T08:01:00Z"
+  },
+  {
+    "id": "omotenashi-tcg",
+    "name": "Omotenashi TCG",
+    "country": "JP",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://omotenashitcg.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@omotenashitcg.com",
+        "source": {
+          "url": "https://omotenashitcg.com/policies/terms-of-service",
+          "checked_at": "2026-12-25T08:01:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://omotenashitcg.com/",
+        "checked_at": "2026-12-24T09:42:00Z",
+        "kind": "retailer_page",
+        "text": "Sells Japanese One Piece packs and boxes, from OP-13 to OP-19. The home page lists no Naruto products.",
+        "text_he": "מוכרת חבילות ובוקסים יפניים של One Piece, מ-OP-13 עד OP-19. בעמוד הבית אין מוצרי נארוטו.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Koshigaya",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://omotenashitcg.com/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://omotenashitcg.com/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://omotenashitcg.com/meta.json",
+          "checked_at": "2026-12-25T08:01:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://omotenashitcg.com/meta.json",
+            "checked_at": "2026-12-25T08:01:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://omotenashitcg.com/policies/terms-of-service",
+          "checked_at": "2026-12-25T08:01:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://omotenashitcg.com/policies/terms-of-service",
+          "checked_at": "2026-12-25T08:01:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://omotenashitcg.com/policies/terms-of-service",
+        "checked_at": "2026-12-25T08:01:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled within 24 hours if it has not been sent.",
+        "text_he": "אפשר לבטל הזמנה תוך 24 שעות אם היא עוד לא נשלחה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-25T08:01:00Z",
+    "verified_at": "2026-12-25T08:01:00Z"
+  },
+  {
+    "id": "cdjapan",
+    "name": "CDJapan",
+    "country": "JP",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.cdjapan.co.jp/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@cdjapan.co.jp",
+        "source": {
+          "url": "https://www.cdjapan.co.jp/guide/help/payment/paypal",
+          "checked_at": "2026-12-25T08:01:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.cdjapan.co.jp/product/NEODAI-152209",
+        "checked_at": "2026-12-25T08:01:00Z",
+        "kind": "retailer_page",
+        "text": "Has sold Japanese One Piece booster boxes. The OP-03 box shows JPY 8,687, sold out. No Naruto card product was found.",
+        "text_he": "מכרה בוקסים יפניים של One Piece. הבוקס של OP-03 מופיע ב-8,687 ין, אזל. לא נמצא אצלה מוצר קלפים של נארוטו.",
+        "quote": null
+      },
+      {
+        "url": "https://www.cdjapan.co.jp/guide/help/about_cdjapan/about",
+        "checked_at": "2026-12-25T08:01:00Z",
+        "kind": "retailer_page",
+        "text": "Run by Neowing, a company set up in 1995. The shop has been online since 1997.",
+        "text_he": "מופעלת בידי Neowing, חברה שהוקמה ב-1995. החנות פועלת ברשת מאז 1997.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Tokyo",
+    "premises": [
+      {
+        "url": "https://www.cdjapan.co.jp/guide/help/about_cdjapan/about",
+        "checked_at": "2026-12-25T08:01:00Z",
+        "kind": "retailer_page",
+        "text": "Gives its address as 1-10-15-3F Nihonbashi Horidome, Chuo, Tokyo.",
+        "text_he": "הכתובת לפי האתר: 1-10-15-3F Nihonbashi Horidome, צ'ואו, טוקיו.",
+        "quote": null,
+        "use": "office",
+        "country": "JP",
+        "city": "Tokyo"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "refund_policy",
+        "url": "https://www.cdjapan.co.jp/guide/help/ordering/general_returns"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.cdjapan.co.jp/info/20200401",
+          "checked_at": "2026-12-24T22:46:00Z",
+          "kind": "retailer_page",
+          "text": "Its notice on suspended deliveries says shipping to Israel is back: DHL and FedEx since April 2026, Japan Post since September 2026.",
+          "text_he": "לפי ההודעה שלה על עצירת משלוחים, המשלוח לישראל חזר: ב-DHL וב-FedEx מאפריל 2026, ובדואר יפן מספטמבר 2026.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "DHL",
+        "FedEx",
+        "Japan Post"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.cdjapan.co.jp/guide/help/payment/paypal",
+          "checked_at": "2026-12-25T08:01:00Z",
+          "kind": "retailer_page",
+          "text": "Takes PayPal, charged in yen.",
+          "text_he": "מקבלת PayPal, בחיוב בין.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.cdjapan.co.jp/guide/help/payment/paypal",
+          "checked_at": "2026-12-25T08:01:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-25T08:01:00Z",
+    "verified_at": "2026-12-25T08:01:00Z"
   }
 ]
