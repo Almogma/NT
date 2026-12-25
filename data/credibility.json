@@ -998,7 +998,7 @@
  },
  {
   "supplier": "carta",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-25T04:31:42Z",
   "reviews": [],
   "findings": [
    {
@@ -1010,6 +1010,16 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2025-08-31"
+   },
+   {
+    "url": "https://cartadistribution.com/terms",
+    "checked_at": "2026-12-25T04:31:42Z",
+    "kind": "supplier_document",
+    "text": "The terms name Carta International Limited in Hong Kong as the company behind the site.",
+    "text_he": "התקנון מציין את Carta International Limited בהונג קונג כחברה שמאחורי האתר.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -1869,8 +1879,51 @@
  },
  {
   "supplier": "hobbydigi",
-  "checked_at": "2026-12-23T20:32:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-25T04:31:42Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.hobbydigi.com",
+    "rating": 2.5,
+    "scale": 5,
+    "count": 5,
+    "recent_count": 1,
+    "one_star_percent": 100,
+    "invited": false,
+    "as_of": "2026-09-30T15:34:00Z",
+    "checked_at": "2026-12-25T04:31:42Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "latest": "2026-09",
+      "text": "Paid orders that did not arrive, or waited long for stock.",
+      "text_he": "הזמנות ששולמו ולא הגיעו, או חיכו זמן רב למלאי."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "No refund for goods that never came.",
+      "text_he": "לא ניתן החזר על מוצר שלא הגיע."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2023-12",
+      "text": "A cancellation was not possible and support did not answer.",
+      "text_he": "אי אפשר היה לבטל, והתמיכה לא ענתה."
+     }
+    ],
+    "caution": {
+     "en": "Only five reviews, all with one star, and most are from 2023 and 2024.",
+     "he": "רק חמש ביקורות, כולן עם כוכב אחד, ורובן מ-2023 ומ-2024."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/com/v1/domain/hobbydigi.com",
@@ -1884,13 +1937,7 @@
    }
   ],
   "risks": [],
-  "searched": [
-   {
-    "place": "trustpilot",
-    "result": "nothing",
-    "checked_at": "2026-12-23T20:32:00Z"
-   }
-  ]
+  "searched": []
  },
  {
   "supplier": "hobbylink-japan",
@@ -1936,10 +1983,6 @@
       "text_he": "ביטול התקבל במהלך מבצע."
      }
     ],
-    "as_of": "2026-12-24T21:12:29Z",
-    "checked_at": "2026-12-24T21:12:29Z",
-    "rating": 3.2,
-    "count": 178,
     "history": [
      {
       "as_of": "2026-12-23T20:32:00Z",
@@ -1948,8 +1991,20 @@
       "count": 176,
       "recent_count": 49,
       "one_star_percent": 48
+     },
+     {
+      "as_of": "2026-12-24T21:12:29Z",
+      "checked_at": "2026-12-24T21:12:29Z",
+      "rating": 3.2,
+      "count": 178
      }
-    ]
+    ],
+    "as_of": "2026-12-25T04:31:43Z",
+    "checked_at": "2026-12-25T04:31:43Z",
+    "rating": 3.2,
+    "count": 179,
+    "recent_count": 54,
+    "one_star_percent": 47
    }
   ],
   "findings": [
@@ -2453,7 +2508,7 @@
  },
  {
   "supplier": "kira-cards",
-  "checked_at": "2026-12-23T20:50:00Z",
+  "checked_at": "2026-12-25T04:31:42Z",
   "reviews": [],
   "findings": [
    {
@@ -2465,6 +2520,16 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2026-03-01"
+   },
+   {
+    "url": "https://www.kira-cards.com/en/contact",
+    "checked_at": "2026-12-25T04:31:42Z",
+    "kind": "supplier_document",
+    "text": "The shop names Kira Cards Co., Ltd. and an address in Patong, Phuket.",
+    "text_he": "החנות מציינת את Kira Cards Co., Ltd. וכתובת בפאטונג, פוקט.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],

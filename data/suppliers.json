@@ -5146,10 +5146,38 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": false,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "contact@kira-cards.com",
+        "source": {
+          "url": "https://www.kira-cards.com/en/contact",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+66 62 096 0153",
+        "source": {
+          "url": "https://www.kira-cards.com/en/contact",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "line",
+        "value": "@kiracards",
+        "source": {
+          "url": "https://www.kira-cards.com/en/contact",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.kira-cards.com/en",
@@ -5165,6 +5193,14 @@
         "kind": "retailer_page",
         "text": "Delivers within Thailand only.",
         "text_he": "משלוחים בתוך תאילנד בלבד.",
+        "quote": null
+      },
+      {
+        "url": "https://www.kira-cards.com/en/terms",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders and limited releases are held to one unit per customer.",
+        "text_he": "הזמנות מוקדמות ומהדורות מוגבלות הן עד יחידה אחת ללקוח.",
         "quote": null
       }
     ],
@@ -5183,6 +5219,14 @@
       {
         "kind": "instagram",
         "url": "https://www.instagram.com/kiracardsTCG"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.kira-cards.com/en/shipping"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.kira-cards.com/en/returns"
       }
     ],
     "shipping": {
@@ -5195,9 +5239,19 @@
           "text": "Delivers within Thailand only, so not to Israel.",
           "text_he": "משלוחים בתוך תאילנד בלבד, כך שאין משלוח לישראל.",
           "quote": null
+        },
+        {
+          "url": "https://www.kira-cards.com/en/shipping",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page",
+          "text": "The shipping page says delivery is within Thailand only.",
+          "text_he": "בעמוד המשלוחים כתוב שהמשלוח הוא רק בתוך תאילנד.",
+          "quote": "We deliver within Thailand only."
         }
       ],
-      "carriers": [],
+      "carriers": [
+        "Thailand Post"
+      ],
       "cost": null,
       "delivery_time": null,
       "minimum_order": null,
@@ -5218,10 +5272,63 @@
         ]
       }
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.kira-cards.com/en/terms",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page",
+          "text": "Cards are accepted with no added fee.",
+          "text_he": "מקבלת כרטיסי אשראי בלי תוספת.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.kira-cards.com/en/terms",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page",
+          "text": "PayPal adds 5% to the order total.",
+          "text_he": "תשלום ב-PayPal מוסיף 5% לסכום ההזמנה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://www.kira-cards.com/en/terms",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page",
+          "text": "PromptPay, the Thai bank transfer by QR code.",
+          "text_he": "PromptPay, העברה בנקאית תאילנדית בקוד QR.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.kira-cards.com/en/returns",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "Unopened sealed boxes can be returned within 7 days of delivery. The buyer pays the postage back.",
+        "text_he": "בוקס אטום שלא נפתח אפשר להחזיר בתוך 7 ימים מהמסירה. הקונה משלם על המשלוח חזרה.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.kira-cards.com/en/returns",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "A pre-order cannot be cancelled once the shop has begun to handle it.",
+        "text_he": "אי אפשר לבטל הזמנה מוקדמת אחרי שהחנות התחילה לטפל בה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-23T11:05:00Z",
-    "verified_at": "2026-12-23T11:05:00Z"
+    "verified_at": "2026-12-25T04:31:42Z"
   },
   {
     "id": "ktcg",
@@ -5337,7 +5444,7 @@
   {
     "id": "carta",
     "name": "Carta Distribution",
-    "country": null,
+    "country": "HK",
     "region": null,
     "kind": "wholesaler",
     "website": "https://cartadistribution.com/",
@@ -5364,10 +5471,26 @@
         "text": "The Asia wholesale page lists Asian destinations only; Israel is not among them. No payment methods are stated.",
         "text_he": "עמוד הסיטונאות לאסיה מפרט יעדים באסיה בלבד; ישראל לא ביניהם. לא מצוינים אמצעי תשלום.",
         "quote": null
+      },
+      {
+        "url": "https://cartadistribution.com/terms",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "The terms name Carta International Limited, with an address in Wan Chai, Hong Kong. No register number is given.",
+        "text_he": "התקנון מציין את Carta International Limited, עם כתובת בוואן צ'אי, הונג קונג. אין בו מספר רישום.",
+        "quote": null
+      },
+      {
+        "url": "https://cartadistribution.com/",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "Opens accounts only for trade buyers such as card stores, after checking them.",
+        "text_he": "פותחת חשבון רק לקונים עסקיים, כמו חנויות קלפים, אחרי בדיקה.",
+        "quote": null
       }
     ],
     "risks": [],
-    "city": null,
+    "city": "Hong Kong",
     "bandai_games": [
       "one_piece",
       "digimon",
@@ -5377,8 +5500,17 @@
     "sells_cases": null,
     "links": [],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://cartadistribution.com/",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page",
+          "text": "Says it ships worldwide, and does not name Israel.",
+          "text_he": "לפי האתר היא שולחת לכל העולם. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
       "delivery_time": null,
@@ -5404,10 +5536,32 @@
         "text_he": "הזמנה מינימלית 250 דולר. מוכרים One Piece, Digimon ו-Gundam. לא טוענים שהם מפיץ מורשה של Bandai.",
         "quote": null,
         "topic": "minimum_quantity"
+      },
+      {
+        "url": "https://cartadistribution.com/terms",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "A quote binds only after both sides confirm it in writing.",
+        "text_he": "הצעת מחיר מחייבת רק אחרי ששני הצדדים מאשרים אותה בכתב.",
+        "quote": null,
+        "topic": "wholesale_account"
       }
     ],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-23T19:53:06Z"
+    "verified_at": "2026-12-25T04:31:42Z",
+    "premises": [
+      {
+        "url": "https://cartadistribution.com/terms",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "Gives its address as 23 Thomson Road, Wan Chai, Hong Kong.",
+        "text_he": "הכתובת לפי האתר: 23 Thomson Road, וואן צ'אי, הונג קונג.",
+        "quote": null,
+        "use": "office",
+        "country": "HK",
+        "city": "Hong Kong"
+      }
+    ]
   },
   {
     "id": "rotemz",
@@ -5429,6 +5583,15 @@
         "source": {
           "url": "https://www.rotemz.co.il/one-piece",
           "checked_at": "2026-12-23T17:43:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "054-311-6463",
+        "source": {
+          "url": "https://www.rotemz.co.il/about",
+          "checked_at": "2026-12-25T04:31:42Z",
           "kind": "retailer_page"
         }
       }
@@ -5489,7 +5652,7 @@
     "payments": [],
     "terms": [],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-24T11:48:14Z"
+    "verified_at": "2026-12-25T04:31:42Z"
   },
   {
     "id": "card-master",
@@ -7232,10 +7395,20 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": null,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@hlj.com",
+        "source": {
+          "url": "https://support.hlj.com/hc/en-us/articles/115001722094-Terms-Conditions-of-Use",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.hlj.com/one-piece-cg-booster-justice-on-sea-1box-20p-ban916564",
@@ -7247,7 +7420,7 @@
       }
     ],
     "risks": [],
-    "city": null,
+    "city": "Sano",
     "bandai_games": [
       "one_piece"
     ],
@@ -7257,6 +7430,10 @@
       {
         "kind": "shipping_policy",
         "url": "https://support.hlj.com/hc/en-us/articles/55637357228825-Temporary-Suspension-of-Shipments-to-the-Middle-East-March-3-2026"
+      },
+      {
+        "kind": "payment_policy",
+        "url": "https://support.hlj.com/hc/en-us/articles/115000489633-Accepted-Payment-Methods"
       }
     ],
     "shipping": {
@@ -7286,10 +7463,61 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://support.hlj.com/hc/en-us/articles/115000489633-Accepted-Payment-Methods",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page",
+          "text": "PayPal is accepted. The order is charged once the goods are available.",
+          "text_he": "PayPal מתקבל. החיוב נעשה כשהמוצר זמין.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://support.hlj.com/hc/en-us/articles/115000489633-Accepted-Payment-Methods",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page",
+          "text": "Credit cards are accepted through the payment company Reach.",
+          "text_he": "כרטיסי אשראי מתקבלים דרך חברת הסליקה Reach.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://support.hlj.com/hc/en-us/articles/115001722094-Terms-Conditions-of-Use",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "A pre-order does not guarantee the goods. The shop charges only when they arrive.",
+        "text_he": "הזמנה מוקדמת לא מבטיחה את המוצר. החנות מחייבת רק כשהוא מגיע.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://support.hlj.com/hc/en-us/articles/115001722094-Terms-Conditions-of-Use",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled only before the cut-off date on the product page. Costly pre-orders paid in advance usually cannot be cancelled.",
+        "text_he": "אפשר לבטל רק לפני המועד האחרון שבעמוד המוצר. הזמנות מוקדמות יקרות ששולמו מראש בדרך כלל אי אפשר לבטל.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://support.hlj.com/hc/en-us/articles/115001722094-Terms-Conditions-of-Use",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "Only damaged or faulty goods can be returned, when reported within 10 days of delivery.",
+        "text_he": "אפשר להחזיר רק מוצר פגום, בדיווח בתוך 10 ימים מהמסירה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T19:18:00Z",
-    "verified_at": "2026-12-23T19:18:00Z"
+    "verified_at": "2026-12-25T04:31:42Z"
   },
   {
     "id": "solaris-japan",
@@ -9311,6 +9539,15 @@
           "checked_at": "2026-12-23T19:00:00Z",
           "kind": "retailer_page"
         }
+      },
+      {
+        "channel": "email",
+        "value": "support@aquitaz.se",
+        "source": {
+          "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page"
+        }
       }
     ],
     "claims": [
@@ -9329,15 +9566,34 @@
         "text": "Aquitaz states company registration number 559405-4552 and VAT registration.",
         "text_he": "Aquitaz מציינת מספר רישום חברה 559405-4552 ורישום למע\"מ.",
         "quote": null
+      },
+      {
+        "url": "https://aquitaz.se/en/collections/naruto-card-game-booster-box/products/naruto-card-game-naruto-booster-box-jp",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "Lists a Japanese Naruto box at SEK 1,337 as coming soon. It cannot be ordered yet.",
+        "text_he": "מציגה בוקס נארוטו ביפנית ב-1,337 כתר שוודי, כ\"בקרוב\". עוד אי אפשר להזמין.",
+        "quote": null
+      },
+      {
+        "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "The terms name three companies: Veritaz Alpha AB (559405-4552) and AQTZ AB (559527-8598) for Sweden and the EU, and Wieshop Limited (13812396) for buyers outside the EU.",
+        "text_he": "התקנון מציין שלוש חברות: Veritaz Alpha AB ‏(559405-4552) ו-AQTZ AB ‏(559527-8598) לשוודיה ולאיחוד האירופי, ו-Wieshop Limited ‏(13812396) לקונים מחוץ לאיחוד.",
+        "quote": null
       }
     ],
     "risks": [],
     "city": "Värnamo",
     "bandai_games": [
+      "one_piece",
+      "union_arena",
       "other"
     ],
     "naruto_languages": [
-      "en"
+      "en",
+      "ja"
     ],
     "sells_cases": null,
     "links": [
@@ -9352,6 +9608,10 @@
       {
         "kind": "products",
         "url": "https://aquitaz.se/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-eng"
+      },
+      {
+        "kind": "products",
+        "url": "https://aquitaz.se/en/collections/naruto-card-game-booster-box"
       }
     ],
     "shipping": {
@@ -9359,15 +9619,25 @@
       "evidence": [
         {
           "url": "https://aquitaz.se/meta.json",
-          "checked_at": "2026-12-23T19:00:00Z",
+          "checked_at": "2026-12-25T04:31:42Z",
           "kind": "retailer_page",
           "text": "Israel is not in the shop's checkout country list, which holds many European and Asian countries, the US, Canada and Saudi Arabia, but not IL.",
           "text_he": "Israel לא מופיעה ברשימת מדינות המשלוח בקופה של החנות, הכוללת: many European and Asian countries, the US, Canada and Saudi Arabia, but not IL.",
           "quote": null
         }
       ],
-      "carriers": [],
-      "cost": null,
+      "carriers": [
+        "PostNord",
+        "DHL"
+      ],
+      "cost": {
+        "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "Shipping abroad is priced at checkout. The buyer pays duties and taxes.",
+        "text_he": "מחיר המשלוח לחו\"ל מופיע בקופה. הקונה משלם מכס ומיסים.",
+        "quote": null
+      },
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -9378,7 +9648,7 @@
         "evidence": [
           {
             "url": "https://aquitaz.se/meta.json",
-            "checked_at": "2026-12-24T07:21:00Z",
+            "checked_at": "2026-12-25T04:31:42Z",
             "kind": "retailer_page",
             "text": "The US is in the shop's checkout country list.",
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
@@ -9406,6 +9676,28 @@
           "text_he": "בדף החנות PayPal מופיע כאמצעי תשלום.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page",
+          "text": "Cards are accepted.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page",
+          "text": "Klarna is accepted.",
+          "text_he": "מקבלת תשלום ב-Klarna.",
+          "quote": null
+        }
       }
     ],
     "terms": [
@@ -9426,10 +9718,37 @@
         "text_he": "החנות רשאית להקטין כמויות או לבטל הזמנות אם היצרן או המפיץ לא יספקו מספיק.",
         "quote": null,
         "topic": "preorder"
+      },
+      {
+        "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is binding, but can be cancelled free of charge before it is sent.",
+        "text_he": "הזמנה מוקדמת מחייבת, אבל אפשר לבטל אותה בלי עלות לפני המשלוח.",
+        "quote": "Pre-orders are binding.",
+        "topic": "preorder"
+      },
+      {
+        "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "The shop may limit the quantity for each buyer, and may refuse or cancel an order, pre-orders included.",
+        "text_he": "החנות רשאית להגביל כמות לכל קונה, ולסרב להזמנה או לבטל אותה, גם הזמנה מוקדמת.",
+        "quote": null,
+        "topic": "allocation"
+      },
+      {
+        "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "Unopened goods can be returned within 14 days, and the buyer pays the postage. The refund follows within 14 days.",
+        "text_he": "אפשר להחזיר מוצר שלא נפתח בתוך 14 יום, והקונה משלם על המשלוח. ההחזר בתוך 14 יום.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-23T19:00:00Z",
-    "verified_at": "2026-12-23T19:00:00Z",
+    "verified_at": "2026-12-25T04:31:42Z",
     "premises": [
       {
         "use": "store",
@@ -10107,7 +10426,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+33 9 71 24 98 87",
+        "source": {
+          "url": "https://www.play-in.com/fr/articles/article/contact-et-faq",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.play-in.com/en/gamme/24/one-piece/catalogue",
@@ -10155,10 +10484,22 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.play-in.com/fr/articles/article/contact-et-faq",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page",
+          "text": "Orders can be paid by card, also in instalments. Read in a copy from October 2026.",
+          "text_he": "אפשר לשלם בכרטיס אשראי, גם בתשלומים. נקרא בעותק מאוקטובר 2026.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [],
     "discovered_at": "2026-12-23T18:59:56Z",
-    "verified_at": "2026-12-23T18:59:56Z"
+    "verified_at": "2026-12-25T04:31:42Z"
   },
   {
     "id": "lorenzone",
@@ -13712,10 +14053,10 @@
     "claims": [
       {
         "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
-        "checked_at": "2026-12-23T20:59:00Z",
+        "checked_at": "2026-12-25T04:31:42Z",
         "kind": "retailer_page",
-        "text": "Lists the English NT-01 display as a pre-order at $234, down from $260.",
-        "text_he": "מציגה את בוקס NT-01 באנגלית בהזמנה מוקדמת ב-234 דולר, במקום 260.",
+        "text": "Lists the English NT-01 display as a pre-order at $230, down from $256.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית בהזמנה מוקדמת ב-230 דולר, במקום 256.",
         "quote": null
       },
       {
@@ -19292,7 +19633,7 @@
       "evidence": [
         {
           "url": "https://rgfk.pl/content/1-koszty-dostawy",
-          "checked_at": "2026-12-24T04:30:02Z",
+          "checked_at": "2026-12-25T04:31:42Z",
           "kind": "retailer_page",
           "text": "The delivery price list names Israel, by Postmail at PLN 30.",
           "text_he": "מחירון המשלוחים מציין את ישראל, ב-Postmail ב-30 זלוטי.",
@@ -19305,6 +19646,14 @@
           "text": "The terms say delivery is only within the European Union. That conflicts with the price list, so Israel is not confirmed.",
           "text_he": "לפי התקנון המשלוח הוא רק בתוך האיחוד האירופי. זה סותר את המחירון, ולכן ישראל לא מאושרת.",
           "quote": null
+        },
+        {
+          "url": "https://rgfk.pl/content/1-koszty-dostawy",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page",
+          "text": "The price list also names the USA: Postmail at PLN 35, FedEx from PLN 210. The terms say delivery is only within the European Union, so the USA is not confirmed either.",
+          "text_he": "המחירון מציין גם את ארה\"ב: Postmail ב-35 זלוטי ו-FedEx החל מ-210 זלוטי. לפי התקנון המשלוח הוא רק בתוך האיחוד האירופי, ולכן גם ארה\"ב לא מאושרת.",
+          "quote": null
         }
       ],
       "carriers": [
@@ -19312,7 +19661,7 @@
       ],
       "cost": {
         "url": "https://rgfk.pl/content/1-koszty-dostawy",
-        "checked_at": "2026-12-24T04:30:02Z",
+        "checked_at": "2026-12-25T04:31:42Z",
         "kind": "retailer_page",
         "text": "PLN 30 to Israel by the price list. No weight limit is stated, and the terms do not allow for such a delivery.",
         "text_he": "30 זלוטי לישראל לפי המחירון. לא מצוינת מגבלת משקל, והתקנון לא מאפשר משלוח כזה.",
@@ -19383,7 +19732,7 @@
       }
     ],
     "discovered_at": "2026-12-24T04:30:02Z",
-    "verified_at": "2026-12-24T04:30:02Z"
+    "verified_at": "2026-12-25T04:31:42Z"
   },
   {
     "id": "a-jogar",
@@ -22141,7 +22490,26 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "Pizzacardss@gmail.com",
+        "source": {
+          "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "058-668-8207",
+        "source": {
+          "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+          "checked_at": "2026-12-25T04:31:42Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://pizzacards.co.il/product-category/onepiece/",
@@ -22230,10 +22598,19 @@
         "text_he": "אפשר להחזיר מוצר שלא נעשה בו שימוש ובמצבו המקורי. חבילות שנפתחו לא.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "An order is cancelled under the Israeli consumer protection law. Items marked final cannot be returned.",
+        "text_he": "ביטול עסקה הוא לפי חוק הגנת הצרכן. מוצרים שסומנו כסופיים אי אפשר להחזיר.",
+        "quote": null,
+        "topic": "cancellation"
       }
     ],
     "discovered_at": "2026-12-24T11:32:00Z",
-    "verified_at": "2026-12-24T11:35:32Z"
+    "verified_at": "2026-12-25T04:31:42Z"
   },
   {
     "id": "jed-cards",
@@ -29886,7 +30263,7 @@
     "claims": [
       {
         "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/",
-        "checked_at": "2026-12-24T23:42:00Z",
+        "checked_at": "2026-12-25T04:31:42Z",
         "kind": "retailer_page",
         "text": "Takes pre-orders for a sealed case of 12 Naruto boxes, Japanese edition, at USD 987. The page shows 97 available.",
         "text_he": "לוקחת הזמנות מוקדמות לקייס אטום של 12 בוקסים של נארוטו, מהדורה יפנית, ב-987 דולר. בעמוד כתוב שיש 97.",
@@ -29898,6 +30275,14 @@
         "kind": "retailer_page",
         "text": "Also sells sealed Japanese One Piece cases.",
         "text_he": "מוכרת גם קייסים אטומים של One Piece ביפנית.",
+        "quote": null
+      },
+      {
+        "url": "https://www.kantgame21.com/prodotto/naruto-card-game/",
+        "checked_at": "2026-12-25T04:31:42Z",
+        "kind": "retailer_page",
+        "text": "The box page shows 163 pre-orders available. The shop shows prices in francs, euros and dollars, by the visitor's choice.",
+        "text_he": "בעמוד הבוקס כתוב שיש 163 להזמנה מוקדמת. החנות מציגה מחירים בפרנקים, באירו ובדולר, לפי בחירת המבקר.",
         "quote": null
       }
     ],
@@ -29964,7 +30349,7 @@
     "terms": [
       {
         "url": "https://www.kantgame21.com/refund-policy/",
-        "checked_at": "2026-10-21T17:09:00Z",
+        "checked_at": "2026-12-25T04:31:42Z",
         "kind": "retailer_page",
         "text": "A cancelled pre-order may lose its deposit or be charged the costs already incurred.",
         "text_he": "ביטול הזמנה מוקדמת עלול לעלות במקדמה או בהוצאות שכבר היו.",
@@ -29973,7 +30358,7 @@
       },
       {
         "url": "https://www.kantgame21.com/refund-policy/",
-        "checked_at": "2026-12-24T23:49:00Z",
+        "checked_at": "2026-12-25T04:31:42Z",
         "kind": "retailer_page",
         "text": "Returns only when the product differs from the order, reported within 48 hours of delivery with photos.",
         "text_he": "החזרה רק אם המוצר שונה ממה שהוזמן, בדיווח בתוך 48 שעות מהמסירה ועם תמונות.",
@@ -29982,7 +30367,7 @@
       }
     ],
     "discovered_at": "2026-12-24T23:43:00Z",
-    "verified_at": "2026-12-24T23:43:00Z"
+    "verified_at": "2026-12-25T04:31:42Z"
   },
   {
     "id": "otakura-it",

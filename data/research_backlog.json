@@ -389,10 +389,10 @@
     "name": "Lichcards",
     "country": "NL",
     "website": "https://lichcards.nl/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "reason": "A shop in Enkhuizen with One Piece and a company number on its site. It ships to the EU and Canada, not to the USA or Israel, and lists no Bandai Naruto.",
+    "reason_he": "חנות באנקהאוזן עם One Piece ומספר חברה באתר. היא שולחת לאיחוד האירופי ולקנדה, לא לארה\"ב ולא לישראל, ואין בה נארוטו של Bandai.",
+    "next_step": "Low priority. Look again if it lists Bandai's Naruto.",
+    "next_step_he": "עדיפות נמוכה. לבדוק שוב אם יופיע בה נארוטו של Bandai.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -521,10 +521,10 @@
     "name": "Packratt",
     "country": "GB",
     "website": "https://packratt.co.uk/",
-    "reason": "Its own site says it ships to the UK and Europe and quotes other orders one by one. Israel is not named.",
-    "reason_he": "לפי האתר שלה היא שולחת לבריטניה ולאירופה, ומתמחרת הזמנות אחרות בנפרד. ישראל לא מוזכרת.",
-    "next_step": "Read its Bandai products and payment methods.",
-    "next_step_he": "לקרוא את מוצרי Bandai ואת אמצעי התשלום.",
+    "reason": "A registered company in London, number 15171101, with Japanese One Piece and Gundam. It quotes orders outside the UK one by one. Israel is not named, and Bandai's Naruto is not listed.",
+    "reason_he": "חברה רשומה בלונדון, מספר 15171101, עם One Piece ו-Gundam ביפנית. היא מתמחרת בנפרד הזמנות מחוץ לבריטניה. ישראל לא מוזכרת, ונארוטו של Bandai לא מופיע.",
+    "next_step": "Look again if it lists Bandai's Naruto. Its wholesale terms are at /wholesale-terms.",
+    "next_step_he": "לבדוק שוב אם יופיע בה נארוטו של Bandai. תנאי הסיטונאות שלה ב-/wholesale-terms.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -1406,5 +1406,16 @@
     "next_step": "Do not order before the claims are checked.",
     "next_step_he": "לא להזמין לפני שהטענות נבדקות.",
     "found_at": "2026-12-24T23:43:00Z"
+  },
+  {
+    "id": "cardxtcg-ro",
+    "name": "CardXTCG",
+    "country": "RO",
+    "website": "https://www.cardxtcg.ro/",
+    "reason": "A Romanian company in Sibiu with One Piece boxes, all sold out when read. It quotes DHL shipping abroad one by one and does not name Israel. Its Naruto category was not opened.",
+    "reason_he": "חברה רומנית בסיביו עם בוקסים של One Piece, שכולם אזלו בעת הבדיקה. היא מתמחרת בנפרד משלוח DHL לחו\"ל ולא מזכירה את ישראל. קטגוריית נארוטו שלה לא נפתחה.",
+    "next_step": "Open its Naruto category and see whether it is Bandai's game.",
+    "next_step_he": "לפתוח את קטגוריית נארוטו ולבדוק אם זה המשחק של Bandai.",
+    "found_at": "2026-12-25T04:31:42Z"
   }
 ]
