@@ -1516,5 +1516,38 @@
     "next_step": "Do not prepay before reviews are found.",
     "next_step_he": "לא לשלם מראש לפני שנמצאות ביקורות.",
     "found_at": "2026-12-25T08:01:00Z"
+  },
+  {
+    "id": "yoyakunow",
+    "name": "yoyakunow",
+    "country": "JP",
+    "website": "https://www.yoyakunow.com/en/",
+    "reason": "A Japanese pre-order shop in Matsuyama with Trustpilot 4.9 from 1,357 reviews. It has sold One Piece boxes. Shipping countries and terms were not found, and its product page did not open to programs.",
+    "reason_he": "חנות הזמנות מוקדמות יפנית במצויאמה, עם 4.9 ב-Trustpilot לפי 1,357 ביקורות. היא מכרה בוקסים של One Piece. לא נמצאו מדינות משלוח ותקנון, ועמוד המוצר לא נפתח לתוכנות.",
+    "next_step": "Read by hand its shipping countries and look for Naruto.",
+    "next_step_he": "לקרוא ידנית לאילו מדינות היא שולחת ולחפש נארוטו.",
+    "found_at": "2026-12-25T09:09:00Z"
+  },
+  {
+    "id": "shin-sekai-fr",
+    "name": "Shin Sekai",
+    "country": "FR",
+    "website": "https://www.shin-sekai.fr/en/",
+    "reason": "A figure shop in Chambly, France, that says it delivers worldwide and to the US. Its cards are mostly Japanese, and no sealed One Piece or Naruto Card Game box was seen. Israel is not mentioned.",
+    "reason_he": "חנות דמויות בשאמבלי, צרפת, שכותבת שהיא שולחת לכל העולם ולארה\"ב. הקלפים שלה ברובם יפניים, ולא נראה בוקס אטום של One Piece או של Naruto Card Game. ישראל לא מוזכרת.",
+    "next_step": "Look by hand for sealed card boxes.",
+    "next_step_he": "לחפש ידנית בוקסים אטומים של קלפים.",
+    "found_at": "2026-12-25T09:09:00Z"
+  },
+  {
+    "id": "big-orbit-cards",
+    "name": "Big Orbit Cards",
+    "country": "GB",
+    "website": "https://www.bigorbitcards.co.uk/",
+    "reason": "A shop in Evesham that says it ships worldwide, tracked from GBP 10.95. Its One Piece page shows single cards only, with no sealed boxes and no Naruto.",
+    "reason_he": "חנות באיבשם שכותבת שהיא שולחת לכל העולם, עם מעקב מ-10.95 ליש\"ט. בעמוד One Piece שלה יש רק קלפים בודדים, בלי בוקסים אטומים ובלי נארוטו.",
+    "next_step": "Look again when Naruto pre-orders open.",
+    "next_step_he": "לבדוק שוב כשייפתחו הזמנות מוקדמות לנארוטו.",
+    "found_at": "2026-12-25T09:09:00Z"
   }
 ]
