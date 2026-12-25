@@ -184,6 +184,30 @@ def test_an_unrated_shop_is_told_of_only_once_it_is_credible(days, data, shop):
     assert "At a shop now found credible" in shop_news(days)
 
 
+def test_each_product_of_a_shop_has_its_own_message_up_to_a_few():
+    def news(n: int) -> Event:
+        card = {"id": f"o{n}", "supplier": {"id": "oupi"}}
+        return event(id=f"e{n}", key=f"o{n}", category="restock", tags=["push"], card=card)
+
+    box = Outbox(generated_at=NOW)
+    box.add([news(n) for n in range(5)], timedelta(hours=24), NOW)
+    told = [e for e in box.events if "push" in e.tags]
+    assert [e.id for e in told] == ["e0", "e1", "e2"]
+    assert [len(e.also) for e in told] == [2, 0, 0]
+
+
+def test_a_deck_at_a_credible_shop_is_told_too(days):
+    days.check()
+    deck = next(o for o in days.files.opportunities.items if o.unit == "starter_deck")
+    for score, told in ((70, True), (69, False), (None, False)):
+        offer = deck.model_copy(
+            update={"credibility": score, "gates": [], "state": "in_stock", "route": "direct"}
+        )
+        about = {"supplier": offer.supplier, "product": offer.product, "unit": offer.unit}
+        [made] = make([item(kind="restock", **about)], ranked=[offer])
+        assert (made.category, "push" in made.tags) == ("restock", told)
+
+
 def test_what_is_too_much_at_once_becomes_one_list(days, data):
     days.data = data.model_copy(update={"watch": []})
     days.check(hours=1)

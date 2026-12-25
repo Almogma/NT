@@ -112,5 +112,6 @@
   {"host": "hobby-addicts.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "meccha-japan.com", "reason": "Its robots.txt refused the page reader."},
   {"host": "cardboardhousetcg.com", "reason": "Its robots.txt refused the page reader."},
-  {"host": "actionfiguresjapan.com", "reason": "Its terms bar crawling and scraping."}
+  {"host": "actionfiguresjapan.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "p-bandai.com", "reason": "The terms of its European site bar robots and automated devices, and those of its American, Singaporean and Australian sites could not be read on 2026-12-25."}
 ]

@@ -93,6 +93,7 @@ CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
 READ_WHOLE = timedelta(hours=24)
 PROBLEM_AFTER = 5  # failures in a row
 DEADLINE_DAYS = (14, 3, 1, 0)
+JUST_OPENED = timedelta(hours=2)  # later than this it is no news that a sale opened
 ISRAEL = ZoneInfo("Asia/Jerusalem")
 # What makes a new line on Bandai's pages worth a message of its own, in the order it is named.
 SUBJECTS = (
@@ -1167,7 +1168,34 @@ class Pass:
                 keep += keys
                 if due:
                     self._remind_of(dated, moment, day, left)
+                hour = dated.hours.get(moment)
+                if moment != "opens" or not hour or left:
+                    continue
+                key = f"{dated.id}:{moment}:{day}:now"
+                if key in self.state.reminded or self.now >= hour:
+                    keep.append(key)
+                if key not in self.state.reminded and hour <= self.now < hour + JUST_OPENED:
+                    self._say_open(dated)
         self.state.reminded = keep
+
+    def _say_open(self, dated: "Dated") -> None:
+        """At its hour, by the date that was published. Nobody looked at the shop itself."""
+        self._add(
+            f"event:{dated.id}:opens:now",
+            kind="deadline",
+            title=Text(
+                en=f"{dated.title.en}: opens now, by the published date",
+                he=f"{dated.title.he}: נפתח עכשיו, לפי המועד שפורסם",
+            ),
+            url=dated.url,
+            source="dataset",
+            status=dated.status,
+            priority=1,
+            product=dated.product,
+            unit=dated.unit,
+            language=dated.language,
+            due=self.now.astimezone(ISRAEL).date(),
+        )
 
     def _from_post(self, post: Post) -> "Dated":
         names = ", ".join(self.products[i].code or self.products[i].name for i in post.products)
