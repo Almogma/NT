@@ -12095,5 +12095,84 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "east-coast-cards-and-nerds",
+  "checked_at": "2026-12-25T07:19:24Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thecardshopfinder.com/fl/palm-bay/east-coast-cards-and-nerds/",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 68,
+    "as_of": "2026-09-30T00:00:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Kind, patient and knowledgeable staff.",
+      "text_he": "צוות אדיב, סבלני ובעל ידע.",
+      "latest": "2025-09"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Fair prices and a selection that changes often.",
+      "text_he": "מחירים הוגנים ומבחר שמתחלף לעיתים קרובות.",
+      "latest": "2025-02"
+     }
+    ],
+    "checked_at": "2026-12-25T07:19:24Z",
+    "caution": {
+     "en": "A Google rating of the physical store, as quoted by a card shop directory in September 2026. Another directory shows 4.6 from 107. We could read only three reviews, all from 2025, and none is about an online order.",
+     "he": "דירוג Google של החנות הפיזית, כפי שצוטט במדריך חנויות קלפים בספטמבר 2026. מדריך אחר מציג 4.6 מ-107. הצלחנו לקרוא רק שלוש ביקורות, כולן מ-2025, ואף אחת לא עוסקת בהזמנה באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://fun4spacecoastkids.com/Shopping-and-Dining/Toy-and-Game-Stores/East-Coast-Anime/View-details.html",
+    "checked_at": "2026-12-25T07:19:24Z",
+    "kind": "third_party_report",
+    "text": "A local family guide lists the shop at 4651 Babcock St NE #15, Palm Bay, checked by the guide on 21 July 2026.",
+    "text_he": "מדריך מקומי למשפחות מציג את החנות ב-4651 Babcock St NE #15, פאלם ביי, ובדק אותה ב-21 ביולי 2026.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://search.sunbiz.org/Inquiry/corporationsearch/SearchResultDetail?inquirytype=EntityName&directionType=Initial&searchNameOrder=EASTCOASTANIME%20L220002198240&aggregateId=flal-l22000219824-e5f8229e-7005-4bf0-af9a-4ff144503f36",
+    "checked_at": "2026-12-25T07:19:24Z",
+    "kind": "official_statement",
+    "text": "Florida's company register lists EAST COAST ANIME LLC, L22000219824, as active, at Babcock St, Suite 15, Palm Bay, like the shop.",
+    "text_he": "מרשם החברות של פלורידה מציג את EAST COAST ANIME LLC, מספר L22000219824, כפעילה, ב-Babcock St, Suite 15, פאלם ביי, כמו החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://search.sunbiz.org/Inquiry/corporationsearch/SearchResultDetail?inquirytype=EntityName&directionType=Initial&searchNameOrder=EASTCOASTANIME%20L220002198240&aggregateId=flal-l22000219824-e5f8229e-7005-4bf0-af9a-4ff144503f36",
+    "checked_at": "2026-12-25T07:19:24Z",
+    "kind": "official_statement",
+    "text": "The company was registered on 10 May 2022 and filed its yearly reports for 2024 to 2026.",
+    "text_he": "החברה נרשמה ב-10 במאי 2022 והגישה דוחות שנתיים ל-2024 עד 2026.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-05-10"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/ecanime.com",
+    "checked_at": "2026-12-25T07:19:24Z",
+    "kind": "third_party_report",
+    "text": "The address ecanime.com was registered on 2022-05-17.",
+    "text_he": "הכתובת ecanime.com נרשמה בתאריך 2022-05-17.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-05-17"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
