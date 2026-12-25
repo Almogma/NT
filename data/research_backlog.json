@@ -1102,12 +1102,12 @@
   {
     "id": "bay-games-uk",
     "name": "Bay Games",
-    "country": null,
-    "website": null,
-    "reason": "A price comparison site, cardwatch.eu, shows an NT-01 case of 12 boxes there at £3,000. Its own site was not found by search.",
-    "reason_he": "אתר השוואת המחירים cardwatch.eu מציג אצלה קייס NT-01 של 12 בוקסים ב-3,000 ליש״ט. האתר שלה לא נמצא בחיפוש.",
-    "next_step": "Find its own site and read the listing.",
-    "next_step_he": "למצוא את האתר שלה ולקרוא את דף המוצר.",
+    "country": "GB",
+    "website": "https://www.bay-games.co.uk/",
+    "reason": "A shop in Whitley Bay, England. cardwatch.eu showed an NT-01 case of 12 boxes there at £3,000 on 25 December. Its shipping page says it does not ship outside the UK.",
+    "reason_he": "חנות בוויטלי ביי, אנגליה. אתר ההשוואה cardwatch.eu הציג אצלה ב-25 בדצמבר קייס NT-01 של 12 בוקסים ב-3,000 ליש״ט. בעמוד המשלוחים כתוב שהיא לא שולחת מחוץ לבריטניה.",
+    "next_step": "None unless it starts shipping abroad.",
+    "next_step_he": "אין, אלא אם תתחיל לשלוח לחו״ל.",
     "found_at": "2026-12-24T16:27:22Z"
   },
   {
@@ -1549,5 +1549,27 @@
     "next_step": "Look again when Naruto pre-orders open.",
     "next_step_he": "לבדוק שוב כשייפתחו הזמנות מוקדמות לנארוטו.",
     "found_at": "2026-12-25T09:09:00Z"
+  },
+  {
+    "id": "comics-figure-store-it",
+    "name": "Comics Figure Store",
+    "country": "IT",
+    "website": "https://www.comicsfigurestore.it/",
+    "reason": "Listed the English Naruto starter deck at EUR 23.99 on pre-order with a 20% deposit, one unit. No NT-01 box was seen. Its shipping page names no countries, and Trustpilot has one review.",
+    "reason_he": "הציגה חפיסת פתיחה של נארוטו באנגלית ב-23.99 אירו בהזמנה מוקדמת עם מקדמה של 20%, יחידה אחת. לא נראה בוקס NT-01. בעמוד המשלוחים אין רשימת מדינות, וב-Trustpilot יש ביקורת אחת.",
+    "next_step": "Look for an NT-01 box and for shipping outside Italy.",
+    "next_step_he": "לחפש בוקס NT-01 ומשלוח מחוץ לאיטליה.",
+    "found_at": "2026-12-25T15:03:00Z"
+  },
+  {
+    "id": "anime-market-it",
+    "name": "Anime Market",
+    "country": "IT",
+    "website": "https://anime-market.com/",
+    "reason": "Listed the English Naruto starter deck ST-01 at EUR 30, sold out. No NT-01 box and no shipping countries were found. Not the Israeli shop of the same name.",
+    "reason_he": "הציגה את חפיסת הפתיחה ST-01 של נארוטו באנגלית ב-30 אירו, אזלה. לא נמצאו בוקס NT-01 או מדינות משלוח. זו לא החנות הישראלית באותו שם.",
+    "next_step": "Look for an NT-01 box and a shipping page.",
+    "next_step_he": "לחפש בוקס NT-01 ועמוד משלוחים.",
+    "found_at": "2026-12-25T15:03:00Z"
   }
 ]
