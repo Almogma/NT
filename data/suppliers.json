@@ -31223,5 +31223,281 @@
     ],
     "discovered_at": "2026-12-25T08:01:00Z",
     "verified_at": "2026-12-25T08:01:00Z"
+  },
+  {
+    "id": "hobby-genki",
+    "name": "Hobby-Genki",
+    "country": "JP",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://hobby-genki.com/en/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://hobby-genki.com/en/210-naruto-series",
+        "checked_at": "2026-12-25T09:09:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the Naruto Card Game Chakra Set and two official playmats, all out of stock. No NT-01 box was seen on the first page of its Naruto list.",
+        "text_he": "מציגה את Chakra Set של Naruto Card Game ושני משטחי משחק רשמיים, וכולם אזלו. בעמוד הראשון של רשימת נארוטו שלה לא נראה בוקס NT-01.",
+        "quote": null
+      },
+      {
+        "url": "https://hobby-genki.com/en/one-piece-trading-card-game/101907-one-piece-card-game-booster-pack-god-s-dominion-op-18-24pack-box.html",
+        "checked_at": "2026-12-25T09:09:00Z",
+        "kind": "retailer_page",
+        "text": "Sells Japanese One Piece booster boxes. The OP-18 box was in stock at JPY 8,490.",
+        "text_he": "מוכרת בוקסים יפניים של One Piece. הבוקס של OP-18 היה במלאי ב-8,490 ין.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Higashiosaka",
+    "premises": [
+      {
+        "url": "https://hobby-genki.com/en/content/4-about-us",
+        "checked_at": "2026-12-25T09:09:00Z",
+        "kind": "retailer_page",
+        "text": "Gives its shop address as 3-7-34 Shinke, Higashiosaka, Osaka.",
+        "text_he": "הכתובת לפי האתר: 3-7-34 Shinke, היגאשיאוסקה, אוסקה.",
+        "quote": null,
+        "use": "office",
+        "country": "JP",
+        "city": "Higashiosaka"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "ja"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://hobby-genki.com/en/210-naruto-series"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://hobby-genki.com/en/content/1-shipping-delivery-returns"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://hobby-genki.com/en/content/1-shipping-delivery-returns",
+          "checked_at": "2026-12-25T09:09:00Z",
+          "kind": "retailer_page",
+          "text": "Says it ships worldwide. The shipping page does not mention Israel, and some carriers do not serve every country.",
+          "text_he": "כתוב שהיא שולחת לכל העולם. ישראל לא מוזכרת בעמוד המשלוחים, וחלק מהמובילים לא מגיעים לכל מדינה.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Japan Post",
+        "DHL",
+        "UPS",
+        "FedEx"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://hobby-genki.com/en/content/1-shipping-delivery-returns",
+            "checked_at": "2026-12-25T09:09:00Z",
+            "kind": "retailer_page",
+            "text": "The shipping page has options for US buyers with duties paid at checkout, by FedEx or Japan Post.",
+            "text_he": "בעמוד המשלוחים יש אפשרויות לקונים בארה\"ב, עם תשלום מכס כבר בקופה, ב-FedEx או בדואר יפן.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://hobby-genki.com/en/content/2-terms-and-conditions",
+          "checked_at": "2026-12-25T09:09:00Z",
+          "kind": "retailer_page",
+          "text": "Takes PayPal.",
+          "text_he": "מקבלת PayPal.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://hobby-genki.com/en/content/2-terms-and-conditions",
+          "checked_at": "2026-12-25T09:09:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://hobby-genki.com/en/content/2-terms-and-conditions",
+        "checked_at": "2026-12-25T09:09:00Z",
+        "kind": "retailer_page",
+        "text": "Orders for goods in stock cannot be cancelled. An approved pre-order cancellation costs 5%. A product the maker cancels is refunded in full.",
+        "text_he": "הזמנות של מוצרים במלאי אי אפשר לבטל. ביטול מאושר של הזמנה מוקדמת עולה 5%. על מוצר שהיצרן ביטל מקבלים החזר מלא.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://hobby-genki.com/en/content/8-pre-orders-and-pay-later-orders",
+        "checked_at": "2026-10-18T07:49:00Z",
+        "kind": "retailer_page",
+        "text": "Some pre-orders can be paid later, about a month before release, and nothing is charged when ordering.",
+        "text_he": "חלק מההזמנות המוקדמות אפשר לשלם מאוחר יותר, כחודש לפני היציאה, בלי חיוב בעת ההזמנה.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-25T09:09:00Z",
+    "verified_at": "2026-12-25T09:09:00Z"
+  },
+  {
+    "id": "plaza-japan",
+    "name": "Plaza Japan",
+    "country": "JP",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.plazajapan.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.plazajapan.com/toys/trading-cards/one-piece/",
+        "checked_at": "2026-12-25T09:09:00Z",
+        "kind": "retailer_page",
+        "text": "Sells Japanese One Piece booster boxes. OP-14, OP-15 and EB-03 were in stock, from USD 78 to 113. No Naruto Card Game category was seen.",
+        "text_he": "מוכרת בוקסים יפניים של One Piece. OP-14, ‏OP-15 ו-EB-03 היו במלאי, ב-78 עד 113 דולר. לא נראתה קטגוריה של Naruto Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://www.plazajapan.com/about-us/",
+        "checked_at": "2026-12-25T09:09:00Z",
+        "kind": "retailer_page",
+        "text": "By its own page, sells online since 2004 and is located in Osaka.",
+        "text_he": "לפי האתר, היא מוכרת ברשת מאז 2004 ונמצאת באוסקה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Osaka",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.plazajapan.com/toys/trading-cards/one-piece/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.plazajapan.com/ordering-information/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.plazajapan.com/ordering-information/",
+          "checked_at": "2026-12-25T09:09:00Z",
+          "kind": "retailer_page",
+          "text": "Ships abroad from Japan. The part of its ordering page that was read does not mention Israel.",
+          "text_he": "שולחת לחו\"ל מיפן. בחלק שנקרא מעמוד ההזמנות ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "FedEx",
+        "Sagawa",
+        "Japan Post",
+        "DHL",
+        "UPS"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.plazajapan.com/ordering-information/",
+            "checked_at": "2026-12-25T09:09:00Z",
+            "kind": "retailer_page",
+            "text": "Its ordering page names the carriers for the US and says which of them prepay the duties.",
+            "text_he": "בעמוד ההזמנות מפורטים המובילים לארה\"ב, וכתוב אצל מי מהם המכס משולם מראש.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.plazajapan.com/ordering-information/",
+          "checked_at": "2026-12-25T09:09:00Z",
+          "kind": "retailer_page",
+          "text": "Takes PayPal, charged in yen.",
+          "text_he": "מקבלת PayPal, בחיוב בין.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.plazajapan.com/ordering-information/",
+          "checked_at": "2026-12-25T09:09:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit and debit cards.",
+          "text_he": "מקבלת כרטיסי אשראי וחיוב.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.plazajapan.com/ordering-information/",
+        "checked_at": "2026-12-25T09:09:00Z",
+        "kind": "retailer_page",
+        "text": "Cancellation is decided case by case. A refund to the payment method costs 5%, store credit has no fee.",
+        "text_he": "ביטול נבחן לגופו. החזר לאמצעי התשלום עולה 5%, וזיכוי לחנות בלי עמלה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-25T09:09:00Z",
+    "verified_at": "2026-12-25T09:09:00Z"
   }
 ]

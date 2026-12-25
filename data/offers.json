@@ -1658,5 +1658,22 @@
     "checked_at": "2026-12-25T04:31:42Z",
     "status": "unverified",
     "title": "Naruto Card Game: Naruto Booster Box (JP)"
+  },
+  {
+    "supplier": "hobby-genki",
+    "product": "pcc-00-ja",
+    "unit": "premium",
+    "price": {
+      "amount": 2200,
+      "currency": "JPY"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page names no language, read here as Japanese.",
+    "url": "https://hobby-genki.com/en/210-naruto-series",
+    "checked_at": "2026-12-25T09:09:00Z",
+    "status": "unverified",
+    "title": "NARUTO Card Game Premium Card Collection Chakra Set vol00"
   }
 ]
