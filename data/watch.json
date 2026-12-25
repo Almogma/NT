@@ -1779,5 +1779,19 @@
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": true
+  },
+  {
+    "id": "list-hobby-genki",
+    "name": "Hobby-Genki, newest Naruto listings",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://hobby-genki.com/en/210-naruto-series",
+    "every_minutes": 180,
+    "offer": null,
+    "terms_url": "https://hobby-genki.com/en/content/2-terms-and-conditions",
+    "terms_checked_at": "2026-12-25T09:15:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
   }
 ]
