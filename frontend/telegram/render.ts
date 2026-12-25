@@ -69,7 +69,7 @@ export function hash(text: string): string {
 export function picture(product: string, unit: string | null): string | null {
   const name = [`${product}-${unit}`, product].find((n) => PICTURES.includes(n));
   // Telegram and Discord keep a picture by its address: raise the number when the pictures are drawn again.
-  return name ? `${SITE}bot/${name}.jpg?v=2` : null;
+  return name ? `${SITE}bot/${name}.jpg?v=3` : null;
 }
 
 export const bold = (text: string): string => `<b>${text}</b>`;
@@ -249,40 +249,37 @@ const NOW: Record<string, Word> = {
 };
 const CLOSED = new Set(["sold_out"]);
 
-/** News of an offer in few lines, in the order that the owner asked for: shop, status, product, price, code, kind of order. */
+/** What the news already says of the order, so that it is not said twice. */
+const IMPLIED: Record<string, string> = { restock: "in_stock", new_preorder: "preorder" };
+
+/** News of an offer in four short lines: shop and status, product, price and code, credibility and shipping. */
 function alertLines(v: Voice, event: Event, card: Card, settings: Settings, ended: boolean): (string | null)[] {
   const { product, supplier: shop, price, purchase, shipping } = card;
   const open = !ended && OPEN.has(purchase.state);
   const closed = ended || CLOSED.has(purchase.state);
-  const status = ended ? v.t("ended") : joined([v.t(NOW[event.category] ?? "now.update"), open && v.t("available"), closed && v.state(purchase.state)]).replace(" · ", " / ");
+  const says = v.t(NOW[event.category] ?? "now.update");
+  const status = ended ? v.t("ended") : IMPLIED[event.category] === purchase.state ? says : `${says} / ${v.state(purchase.state)}`;
   const named = (v.he && product.name_he) || product.name;
-  const title = joined([v.unit(product.unit), v.keep(escape(product.unit ? named.replace(/^(?:Booster Pack|Blister) /i, "") : named))]);
+  const title = joined([card.game === ONE_PIECE && v.keep("One Piece"), v.unit(product.unit), v.keep(escape(product.unit ? named.replace(/^(?:Booster Pack|Blister) /i, "") : named))]);
   const url = web(card.url);
   const now = price.minor !== null && price.currency ? { minor: price.minor, currency: price.currency } : null;
   const told = event.changes?.some((c) => c.field === "price") ? changeLines(v, event.changes.filter((c) => c.field === "price"), price.currency)[0]! : null;
-  const flag = v.flag(shop?.country);
+  const cost = now ? joined([v.price(now, price.ils), price.kind === "deposit" && v.t("price.deposit")]) : v.t("price.none");
   return [
-    `${flag || "🏪"} ${bold(joined([v.keep(card.game === ONE_PIECE ? "One Piece" : "Naruto"), shop && shopName(v, shop.name)]))}`,
-    `${open ? "🟢" : closed ? "🔴" : "🟡"} ${bold(status)}`,
+    joined([shop && `${v.flag(shop.country) || "🏪"} ${bold(shopName(v, shop.name))}`, `${open ? "🟢" : closed ? "🔴" : "🟡"} ${bold(status)}`]),
     url ? `<a href="${escape(url)}">${title}</a>` : title,
-    `💰 ${now ? `${v.price(now, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : v.t("price.none")}`,
+    joined([`💰 ${cost}`, [product.code && `<code>${escape(product.code)}</code>`, v.edition(product.language)].filter(Boolean).join(" ")]),
     settings.detail !== "short" && told ? `${event.category === "price_rise" ? "📈" : "📉"} ${told}` : null,
     settings.detail !== "short" && price.premium !== null && price.premium <= 0 && premium(v, card) ? `🎯 ${premium(v, card)}` : null,
-    `📦 ${joined([product.code && `<code>${escape(product.code)}</code>`, v.edition(product.language)])}`,
-    `🏷 ${joined([v.state(purchase.state), purchase.deadline && v.t("until", { date: v.day(purchase.deadline) })])}`,
-    `🛡 ${shop?.credibility == null ? v.t("credibility.none") : v.t("credibility", { n: shop.credibility })}`,
-    `🚚 ${(["israel", "usa"] as const).map((to) => `${v.t(`to.${to}`)} ${mark(shipping[to])}`).join(" · ")}`,
+    purchase.deadline && open ? `⏳ ${v.t("deadline", { date: v.day(purchase.deadline) })}` : null,
+    `🛡 ${shop?.credibility == null ? v.t("credibility.none") : `${shop.credibility}/100`} · 🚚 ${(["israel", "usa"] as const).map((to) => `${v.t(`to.${to}`)} ${mark(shipping[to])}`).join(" ")}`,
   ];
 }
-/** The shop, the whole offer, and what the owner may keep or silence. */
+/** One row: the shop, and the whole offer, where it can also be saved and its shop muted. */
 function alertButtons(v: Voice, card: Card, context: Context, category: string): Button[][] {
   if (context.example) return cardButtons(v, card, context, category);
   const buy = web(card.url);
-  const [[save] = [], [mute] = []] = markButtons(v, card, context.marks);
-  return [
-    [...(buy ? [{ text: v.t("button.buy"), url: buy, style: COLOUR[category] ?? ("primary" as const) }] : []), { text: v.t("button.details"), callback_data: `c:${hash(card.id)}` }],
-    [save, mute].filter((b): b is Button => Boolean(b)),
-  ];
+  return [[...(buy ? [{ text: v.t("button.to_shop"), url: buy, style: COLOUR[category] ?? ("primary" as const) }] : []), { text: v.t("button.more"), callback_data: `c:${hash(card.id)}` }]];
 }
 /** What Telegram counts: the text without its tags. */
 const length = (text: string): number => text.replace(/<[^>]*>/g, "").replace(/&\w+;/g, "&").length;
