@@ -1417,5 +1417,27 @@
     "next_step": "Open its Naruto category and see whether it is Bandai's game.",
     "next_step_he": "לפתוח את קטגוריית נארוטו ולבדוק אם זה המשחק של Bandai.",
     "found_at": "2026-12-25T04:31:42Z"
+  },
+  {
+    "id": "aqua-card-games",
+    "name": "Aqua Card Games",
+    "country": "PH",
+    "website": "https://www.facebook.com/AquaOCGCardGames/",
+    "reason": "A Philippine chain that takes One Piece pre-orders through Facebook. Its post announces a sale from 25 to 31 December. No web shop, price list or shipping abroad was found.",
+    "reason_he": "רשת פיליפינית שלוקחת הזמנות מוקדמות ל-One Piece דרך פייסבוק. בפוסט שלה מוכרז מבצע מ-25 עד 31 בדצמבר. לא נמצאו חנות אונליין, מחירון או משלוח לחו\"ל.",
+    "next_step": "Read the full sale post by hand and ask whether it ships abroad.",
+    "next_step_he": "לקרוא ידנית את פוסט המבצע המלא ולשאול אם היא שולחת לחו\"ל.",
+    "found_at": "2026-12-25T07:12:00Z"
+  },
+  {
+    "id": "pop-stop-pokemon-shop",
+    "name": "Pop Stop and Pokemon Shop",
+    "country": "US",
+    "website": "https://www.popstopandpokemonshop.com/",
+    "reason": "A shop in Bradley Beach, New Jersey. Its calendar lists tentative dates for a Naruto Card Game Store Road Tour, from 19 February to 28 March 2027. Its One Piece page shows mostly sleeves and figures.",
+    "reason_he": "חנות בבראדלי ביץ', ניו ג'רזי. בלוח האירועים שלה יש תאריכים לא סופיים ל-Store Road Tour של Naruto Card Game, מ-19 בפברואר עד 28 במרץ 2027. בעמוד One Piece שלה יש בעיקר שרוולים ודמויות.",
+    "next_step": "Ask whether it will sell sealed NT-01 boxes and ship them.",
+    "next_step_he": "לשאול אם היא תמכור בוקסים אטומים של NT-01 ותשלח אותם.",
+    "found_at": "2026-12-25T07:12:00Z"
   }
 ]

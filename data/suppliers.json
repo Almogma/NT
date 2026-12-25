@@ -30679,5 +30679,107 @@
     ],
     "discovered_at": "2026-12-24T23:43:00Z",
     "verified_at": "2026-12-24T23:43:00Z"
+  },
+  {
+    "id": "east-coast-cards-and-nerds",
+    "name": "East Coast Cards and Nerds",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.ecanime.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "julliacreations@gmail.com",
+        "source": {
+          "url": "https://www.ecanime.com/about",
+          "checked_at": "2026-12-25T07:12:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "321-802-3155",
+        "source": {
+          "url": "https://www.ecanime.com/about",
+          "checked_at": "2026-12-25T07:12:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.facebook.com/EastCoastAnime/",
+        "checked_at": "2026-12-25T07:12:00Z",
+        "kind": "retailer_page",
+        "text": "By its own Facebook post, Bandai chose it to host the Naruto Card Game Store Road Tour. Bandai's pages read do not mention this tour.",
+        "text_he": "לפי פוסט שלה בפייסבוק, Bandai בחרה בה לארח את Store Road Tour של Naruto Card Game. בעמודים של Bandai שנקראו הסיור לא מוזכר.",
+        "quote": null
+      },
+      {
+        "url": "https://www.ecanime.com/about",
+        "checked_at": "2026-12-25T07:12:00Z",
+        "kind": "retailer_page",
+        "text": "A family shop that sells Bandai card games, among them One Piece, and has a separate TCGplayer store.",
+        "text_he": "חנות משפחתית שמוכרת משחקי קלפים של Bandai, ביניהם One Piece, ויש לה גם חנות ב-TCGplayer.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Palm Bay",
+    "premises": [
+      {
+        "url": "https://www.ecanime.com/about",
+        "checked_at": "2026-12-25T07:12:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop at 4651 Babcock St NE, Suite 15, Palm Bay, Florida.",
+        "text_he": "יש לה חנות ב-4651 Babcock St NE, Suite 15, פאלם ביי, פלורידה.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Palm Bay"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/EastCoastAnime/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.ecanime.com/about",
+          "checked_at": "2026-12-25T07:12:00Z",
+          "kind": "retailer_page",
+          "text": "The pages read say nothing about shipping. Israel is not mentioned.",
+          "text_he": "בעמודים שנקראו לא כתוב דבר על משלוחים. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-25T07:12:00Z",
+    "verified_at": "2026-12-25T07:12:00Z"
   }
 ]
