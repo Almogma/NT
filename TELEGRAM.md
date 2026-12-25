@@ -29,7 +29,7 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 - An event has one id, and its row says what became of it. It is marked as sent only after Telegram confirmed it. If the Worker breaks off between those two, the message may come twice; that is better than losing it.
 - A failure is tried again after 1, 2, 4 minutes and so on, up to six hours, ten times in all. When Telegram asks for a pause, the pause is kept.
 - News about an offer that was sent before answers the earlier message. A change the owner did not ask to hear of rewrites that message in silence.
-- News of an offer is a large photo with short lines below it, in the order that the owner asked for: shop, status, product, price, code, kind of order, credibility and shipping (`alertLines` in `render.ts`). The button "all details" opens the rest. What is longer than 1,024 characters comes as text with the picture as a preview.
+- News of an offer is a low, wide photo (1280×480) with four short lines below it: shop and status, product, price with code and edition, credibility and shipping (`alertLines` in `render.ts`). A price change, a good price and a deadline add a line. One row of buttons: the shop, and the details, where the offer can be saved and the shop muted. What is longer than 1,024 characters comes as text with the picture as a preview.
 - More than eight at one time become one message. Critical news always comes alone.
 - News from before the bot was connected, and news older than three days, is not sent.
 - **Only shops with a score of 70 or more.** Neither a message nor a list shows another shop, or one without a score; the site does. Two exceptions: offers the owner saved stay in `/watchlist`, and a warning about a shop is sent whatever its score.

@@ -125,18 +125,21 @@ test("what changed is shown with both values", () => {
 
 test("a US route is never called direct shipping to Israel", () => {
   const { text } = renderEvent(exampleEvent("shipmycards_deal"), settings({ language: "en" }));
-  expect(text).toContain("Israel ❌ · USA ✅");
+  expect(text).toContain("Israel ❌ USA ✅");
 });
 
 test("an alert has the lines that the owner asked for, in their order, under a large photo", () => {
   const m = renderEvent(news("x", "restock"), settings({ language: "en" }), { rates: data.rates, marks: none });
   expect(m.large).toBe(true);
   expect(m.text.split("\n").map((l) => l.replace(/<[^>]*>/g, ""))).toEqual([
-    "🇯🇵 Naruto · Tom &amp; &lt;Jerry&gt;", "🟢 Back in stock / available", expect.stringContaining("ENTER: Naruto Uzumaki"), "💰 ₪327 · $109 USD",
-    "🎯 6% below our estimate", "📦 NT-01 · English", "🏷 Pre-order open", "🛡 Credibility 92/100", "🚚 Israel ✅ · USA ✅",
+    "🇯🇵 Tom &amp; &lt;Jerry&gt; · 🟢 Back in stock / Pre-order open", expect.stringContaining("ENTER: Naruto Uzumaki"), "💰 ₪327 · $109 USD · NT-01 English",
+    "🎯 6% below our estimate", "🛡 92/100 · 🚚 Israel ✅ USA ✅",
   ]);
   expect(m.text).toMatch(/<a href="https:[^"]+">/);
-  expect(m.buttons.map((r) => r.length)).toEqual([2, 2]);
+  expect(m.buttons.map((r) => r.length)).toEqual([2]);
+  expect(renderEvent(news("x", "new_preorder"), settings({ language: "en" })).text).toContain("<b>Pre-order opened</b>");
+  const stock = offer("offer:y");
+  expect(renderEvent(news("y", "restock", { card: { ...stock, purchase: { ...stock.purchase, state: "in_stock" } } }), settings({ language: "en" })).text).toContain("<b>Back in stock</b>");
   // What does not fit under a photo comes as text, with nothing left out.
   const long = renderEvent(news("x", "restock"), settings({ language: "en", detail: "full" }), { rates: data.rates });
   expect([long.large, long.text.includes("blockquote")]).toEqual([long.text.replace(/<[^>]*>/g, "").length <= 1024, true]);
@@ -165,8 +168,8 @@ test("a button under a photo opens its screen below it", async () => {
 test("every picture is a file of the site", () => {
   const files = Object.keys(import.meta.glob("../public/bot/*.jpg")).map((path) => /([^/]+)\.jpg$/.exec(path)![1]);
   expect(files.toSorted()).toEqual([...PICTURES]);
-  expect(picture("nt-01-en", "booster_box")).toBe("https://almogma.github.io/NT/bot/nt-01-en-booster_box.jpg?v=2");
-  expect(picture("nt-01-en", "odd")).toBe("https://almogma.github.io/NT/bot/nt-01-en.jpg?v=2");
+  expect(picture("nt-01-en", "booster_box")).toBe("https://almogma.github.io/NT/bot/nt-01-en-booster_box.jpg?v=3");
+  expect(picture("nt-01-en", "odd")).toBe("https://almogma.github.io/NT/bot/nt-01-en.jpg?v=3");
   expect(picture("odd", null)).toBeNull();
 });
 
@@ -562,7 +565,7 @@ test("what the monitoring marks for a push comes by itself, and the rest of its 
   expect(at("new_preorder", ["push"], DEFAULTS, null)).toBe("now");
   expect(at("new_product", ["push"], DEFAULTS, null)).toBe("now");
   expect(at("new_product", [])).toBe("no");
-  expect(renderEvent(news("x", "sealed_case", { tags: ["push"] }), settings()).text).toContain("הצעה חדשה / זמין");
+  expect(renderEvent(news("x", "sealed_case", { tags: ["push"] }), settings()).text).toContain("הצעה חדשה / ");
   expect(renderEvent(news("x", "sealed_case", { tags: ["test"] }), settings()).text).toContain("הודעת בדיקה");
 });
 
