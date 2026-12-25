@@ -230,3 +230,14 @@ test("on a narrow phone nothing in the top bar covers the name", async ({ page }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   }
 });
+
+test("before the first release an open pre-order stands for stock, and the page says so", async ({ page }) => {
+  await page.goto("./#/suppliers?to=all");
+  await page.locator("[data-ready]").click();
+  const rows = page.locator("#main .supplier");
+  await expect(rows.first().locator("summary .pill").first()).toHaveText("Pre-order open");
+  await expect(page.locator(".ready-why")).toContainText("Nothing here has been released yet");
+  await expect(page.locator('[data-stock="open"]')).toHaveCount(0);
+  await openFilters(page);
+  await expect(page.locator("#explorer [name=ready]")).toBeChecked();
+});

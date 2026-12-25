@@ -142,6 +142,10 @@ export const explorer = {
 
   "quick.label": ["Which stores?", "אילו חנויות?"],
   "quick.local": ["Located in Israel", "נמצאות בישראל"],
+  "quick.ready": ["In stock", "In stock"],
+  "quick.ready.why": ["Reliable stores with a score of {n} or more that have stock, from the highest score to the lowest. The stock was read within the last day.", "חנויות אמינות עם ציון {n} ומעלה שיש להן מלאי, מהציון הגבוה לנמוך. המלאי נבדק ביממה האחרונה."],
+  "quick.ready.preorders": ["Nothing here has been released yet, so an open pre-order counts as stock.", "עוד לא יצא כאן אף מוצר לחנויות, ולכן הזמנה מוקדמת פתוחה נחשבת כמלאי."],
+  "quick.ready.none": ["No store with a score of {n} or more has stock right now.", "כרגע אין מלאי באף חנות עם ציון {n} ומעלה."],
   "quick.numbers": ["All the numbers", "כל המספרים"],
   "store.local": ["Located in Israel", "נמצאת בישראל"],
   "stores.more.one": ["One more store", "עוד חנות אחת"],

@@ -4,7 +4,8 @@ import { landedUnit } from "./assumptions";
 import { priceMove } from "./cards";
 import { collections } from "./collections";
 import { credibilityOf, recordOf, RULES, type Assessment } from "./credibility";
-import { EDITIONS, offers, productById, suppliers, type Supplier } from "./data";
+import { EDITIONS, offers, productById, products, suppliers, type Product, type Supplier } from "./data";
+import { today } from "./dates";
 import { accepts, destinationsOf, type Place, type PlaceAnswer } from "./destinations";
 import { passesChecked } from "./freshness";
 import type { Part } from "./landed";
@@ -36,6 +37,8 @@ export interface Facts {
   /** Those that can be ordered now, as read within the last day. */
   open: Lead[];
   stock: Stock;
+  /** What makes the store count as in stock. A pre-order does so only while nothing that is asked for has been released. */
+  ready: "in_stock" | "preorder" | null;
   /** The listing whose price stands on the card. */
   low: Lead | null;
   /** Percent above the official price, or above the marked estimate where Bandai published none. */
@@ -54,14 +57,22 @@ export function reviewsOf(id: string): Reviews | null {
   return count ? { count, rating: Math.round((pages.reduce((n, r) => n + outOfFive(r) * r.count, 0) / count) * 10) / 10 } : null;
 }
 
+/** The lowest score that "In stock" shows. It was the owner's choice. */
+export const READY_SCORE = 65;
+const released = (asked: (p: Product) => boolean): boolean => products.some((p) => asked(p) && p.release_date !== null && p.release_date <= today());
+/** Whether "In stock" also has to count pre-orders, because nothing that is asked for can be on a shelf yet. */
+export const onlyPreorders = (params: URLSearchParams): boolean => !released(askedFor(params));
+
 /** What the listings say. A price that nobody can pay is still shown, but it is not compared with anything. */
-function goodsOf(s: Supplier, leads: Lead[]): Pick<Facts, "leads" | "open" | "low" | "stock" | "premium" | "landed" | "left"> {
+function goodsOf(s: Supplier, leads: Lead[], preorders: boolean): Pick<Facts, "leads" | "open" | "low" | "stock" | "ready" | "premium" | "landed" | "left"> {
   const low = leads.filter((l) => l.offer.price).toSorted(byStock)[0] ?? null;
   const buyable = low && stockOf(low.offer) !== "out" ? low : null;
   const measured = buyable && offerPremium(buyable.offer);
   const cost = buyable && landedUnit(buyable.offer.price!);
+  const open = leads.filter((l) => stockOf(l.offer) === "open");
   return {
-    leads, open: leads.filter((l) => stockOf(l.offer) === "open"), low, stock: bestStock(leads, s.naruto_listed),
+    leads, open, low, ready: open.some((l) => l.offer.state === "in_stock") ? "in_stock" : preorders && open.length ? "preorder" : null,
+    stock: bestStock(leads, s.naruto_listed),
     premium: measured ? (known(measured) ? measured.percent : (estimateOf(measured)?.percent ?? null)) : null,
     landed: cost?.total ?? null, left: cost?.missing ?? [],
   };
@@ -69,7 +80,7 @@ function goodsOf(s: Supplier, leads: Lead[]): Pick<Facts, "leads" | "open" | "lo
 
 function gather(s: Supplier): Facts {
   return {
-    s, ...goodsOf(s, offers.filter((o) => o.supplier === s.id).map((o) => toLead(o)).toSorted(byPrice)), to: destinationsOf(s), trust: credibilityOf(s.id), reviews: reviewsOf(s.id),
+    s, ...goodsOf(s, offers.filter((o) => o.supplier === s.id).map((o) => toLead(o)).toSorted(byPrice), !released(() => true)), to: destinationsOf(s), trust: credibilityOf(s.id), reviews: reviewsOf(s.id),
     origins: [...new Set((s.shipping.origins ?? []).map((o) => o.country))], checked: storeChecked(s),
   };
 }
@@ -86,14 +97,21 @@ export function factsOf(s: Supplier): Facts {
   return found;
 }
 
+function askedFor(params: URLSearchParams, without?: string): (p: Product) => boolean {
+  const set = without === "set" ? null : askedSet(params);
+  const editions = without === "edition" ? [] : (answers(params).get("edition") ?? []);
+  return (p) => (!set || setOf(p) === set) && (!editions.length || editions.includes(p.language));
+}
+
 /** Every store, seen only through the set and the edition that are asked for. */
 export function storesFor(params: URLSearchParams, without?: string): Facts[] {
   const set = without === "set" ? null : askedSet(params);
   const editions = without === "edition" ? [] : (answers(params).get("edition") ?? []);
-  const wanted = (l: Lead) => (!set || setOf(l.product) === set) && (!editions.length || editions.includes(l.product.language));
+  const wanted = askedFor(params, without);
+  const preorders = !released(wanted);
   return suppliers.map((s) => {
     const f = factsOf(s);
-    return !set && !editions.length ? f : { ...f, ...goodsOf(s, f.leads.filter(wanted)) };
+    return !set && !editions.length ? f : { ...f, ...goodsOf(s, f.leads.filter((l) => wanted(l.product)), preorders) };
   });
 }
 
@@ -155,6 +173,7 @@ const ASK: Record<string, (f: Facts, value: string) => boolean> = {
   reviews: (f, v) => f.reviews !== null && f.reviews.count >= Number(v),
   edition: (f, v) => edition(f, v),
   stock: (f, v) => f.stock === v,
+  ready: (f) => f.ready !== null && f.trust.score !== null && f.trust.score >= READY_SCORE && f.s.status !== "high_risk" && f.s.status !== "blacklisted",
   // A store that lists Naruto may carry a set that nobody has looked for there yet.
   set: (f) => f.s.naruto_listed || f.leads.length > 0,
   sells: (f, v) => SELLS[v]?.(f) ?? true,

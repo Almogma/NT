@@ -119,13 +119,13 @@ export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null, 
 export const warningPill = (): Html => html`<span class="pill pill-ask">${icon("question")}${t("order.warning")}</span>`;
 
 /** One line for a store: its score, where it is, whether it has something to order and whether that arrives. A press opens the whole card. */
-export function storeRow(f: Facts, extra: Html, choice: Choice): Html {
+export function storeRow(f: Facts, extra: Html, choice: Choice, ready = false): Html {
   const { s } = f;
   const reach = reachOf(f);
   return html`<li class="supplier order card"><details>
     <summary>${trustRing(f.trust)}
       <span class="order-what"><b class="lead-name">${s.name}</b><small>${flag(s.country)} ${place(s)}</small></span>
-      <span class="tags">${stockPill(f.stock)}${s.country === "IL" ? html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>` : reachPill(reach)}${openRisks(s, recordOf.get(s.id)).length > 0 && warningPill()}${icon("chevron")}</span>
+      <span class="tags">${ready && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${s.country === "IL" ? html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>` : reachPill(reach)}${openRisks(s, recordOf.get(s.id)).length > 0 && warningPill()}${icon("chevron")}</span>
     </summary>
     <div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>
   </details></li>`;
