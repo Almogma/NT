@@ -1060,10 +1060,10 @@
     "name": "TokyoToys",
     "country": "GB",
     "website": "https://tokyotoys.com/",
-    "reason": "Bandai names it in its shop list for the Gundam trial event. It sells One Piece boxes. Its checkout lists the US, not Israel by name.",
-    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מוכרת בוקסים של One Piece. בקופה שלה מופיעה ארה\"ב, וישראל לא מופיעה בשמה.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. It sells One Piece, not Naruto cards. Its shipping page says it does not ship abroad, and its terms bar crawling.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מוכרת One Piece ולא קלפי נארוטו. בעמוד המשלוחים כתוב שאינה שולחת לחו\"ל, והתקנון אוסר סריקה.",
+    "next_step": "Low priority: only for use with a UK forwarder, read by a person.",
+    "next_step_he": "עדיפות נמוכה: רק לשימוש עם שירות שילוח מבריטניה, בקריאה של אדם.",
     "found_at": "2026-12-24T14:01:20Z"
   },
   {
@@ -1071,10 +1071,10 @@
     "name": "Tolarie",
     "country": "CZ",
     "website": "https://tolarie.store/en",
-    "reason": "Bandai names it in its shop list for the Gundam trial event. It sells One Piece. Its shipping countries were not found.",
-    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מוכרת One Piece. לא נמצאו מדינות המשלוח שלה.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "reason": "Bandai names it in its shop list for the Gundam trial event. It sells One Piece. On its site the shipping and terms links lead nowhere, and its registration number, 12 345 678, looks like a placeholder.",
+    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא מוכרת One Piece. באתר שלה הקישורים למשלוחים ולתקנון לא מובילים לשום מקום, ומספר החברה, 12 345 678, נראה כמו ממלא מקום.",
+    "next_step": "Do not buy from the site before real company details and terms appear.",
+    "next_step_he": "לא לקנות באתר לפני שיופיעו בו פרטי חברה ותקנון אמיתיים.",
     "found_at": "2026-12-24T14:01:20Z"
   },
   {
@@ -1357,8 +1357,8 @@
     "name": "Cardoya",
     "country": "HK",
     "website": null,
-    "reason": "Takes pre-orders for the Japanese NT-01 box at HKD 500 and a case of 12 at HKD 5,800, until 26 December 2026. It takes only FPS or PayMe, Hong Kong payment services, and its delivery page names no countries.",
-    "reason_he": "לוקחת הזמנות מוקדמות לבוקס NT-01 ביפנית ב-500 דולר הונג קונגי ולקייס של 12 בוקסים ב-5,800, עד 26 בדצמבר 2026. אפשר לשלם רק ב-FPS או ב-PayMe, שירותי תשלום של הונג קונג, ובעמוד המשלוחים לא כתוב לאילו מדינות היא שולחת.",
+    "reason": "Takes pre-orders for the Japanese NT-01 box at HKD 500 and a case of 12 at HKD 5,800 (deposit HKD 2,000, one case per person), until 26 December 2026. It warns that a cut is likely. It takes only FPS or PayMe, Hong Kong payment services, and its delivery page names no countries.",
+    "reason_he": "לוקחת הזמנות מוקדמות לבוקס NT-01 ביפנית ב-500 דולר הונג קונגי ולקייס של 12 בוקסים ב-5,800 (מקדמה 2,000, קייס אחד לאדם), עד 26 בדצמבר 2026. היא מזהירה שקיצוץ באספקה סביר. אפשר לשלם רק ב-FPS או ב-PayMe, שירותי תשלום של הונג קונג, ובעמוד המשלוחים לא כתוב לאילו מדינות היא שולחת.",
     "next_step": "Ask whether it takes card or PayPal and ships abroad.",
     "next_step_he": "לשאול אם אפשר לשלם בכרטיס או ב-PayPal ואם היא שולחת לחו\"ל.",
     "found_at": "2026-12-24T22:28:00Z"
@@ -1379,10 +1379,10 @@
     "name": "Felimar",
     "country": "IT",
     "website": "https://www.felimar.it/",
-    "reason": "It has a page for the English NT-01 box, seen in a search. The page did not answer.",
-    "reason_he": "יש לה עמוד לבוקס NT-01 באנגלית, לפי תוצאת חיפוש. העמוד לא נפתח.",
-    "next_step": "Try the page again, then read its terms, price and shipping.",
-    "next_step_he": "לנסות שוב את העמוד, ואז לקרוא תנאים, מחיר ומשלוחים.",
+    "reason": "Its page for the English NT-01 box shows no price, only \"arriving, contact us\". Its shipping and returns page is still an unfilled template.",
+    "reason_he": "בעמוד שלה לבוקס NT-01 באנגלית אין מחיר, רק \"בדרך, צרו קשר\". עמוד המשלוחים וההחזרות עדיין תבנית ריקה.",
+    "next_step": "Look again when it sets a price and writes its shipping terms.",
+    "next_step_he": "לבדוק שוב כשיתפרסמו מחיר ותנאי משלוח.",
     "found_at": "2026-12-24T22:28:00Z"
   },
   {
@@ -1571,5 +1571,16 @@
     "next_step": "Look for an NT-01 box and a shipping page.",
     "next_step_he": "לחפש בוקס NT-01 ועמוד משלוחים.",
     "found_at": "2026-12-25T15:03:00Z"
+  },
+  {
+    "id": "team-samuringer",
+    "name": "Team-Samuringer",
+    "country": "DE",
+    "website": "https://www.team-samuringer.com/",
+    "reason": "A shop in Eschweiler, Germany. Lists the English NT-01 box at EUR 149.99, sold out. Its checkout ships to 20 European countries, without Israel or the US.",
+    "reason_he": "חנות ב-Eschweiler בגרמניה. מציגה את בוקס NT-01 באנגלית ב-149.99 אירו, אזל. הקופה שלה שולחת אל 20 מדינות באירופה, בלי ישראל וארה\"ב.",
+    "next_step": "Low priority. Add it only for use with a European forwarder.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח באירופה.",
+    "found_at": "2026-12-25T16:28:07Z"
   }
 ]

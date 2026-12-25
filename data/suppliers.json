@@ -354,7 +354,14 @@
       "status": "not_investigated",
       "evidence": [],
       "carriers": [],
-      "cost": null,
+      "cost": {
+        "url": "https://www.southernhobby.com/cpg8/customer-care/pg45/shipping-delivery/",
+        "checked_at": "2026-12-25T16:28:07Z",
+        "kind": "supplier_document",
+        "text": "Free freight over $500 from the main warehouse, with $7.50 handling per order. The page dates from May 2022 and covers only the continental US.",
+        "text_he": "משלוח חינם מעל $500 מהמחסן הראשי, ודמי טיפול של $7.50 להזמנה. העמוד ממאי 2022 ועוסק רק בארה\"ב היבשתית.",
+        "quote": null
+      },
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
@@ -1638,6 +1645,14 @@
         "text": "Named by Bandai as an official One Piece Card Game distributor.",
         "text_he": "Bandai מציינת אותה כמפיצה רשמית של One Piece Card Game.",
         "quote": null
+      },
+      {
+        "url": "https://jazeelme.com/pages/terms-conditions",
+        "checked_at": "2026-12-25T16:28:07Z",
+        "kind": "supplier_document",
+        "text": "The terms name Little Things Trading LLC, based in the UAE, and do not promise that the site suits buyers elsewhere.",
+        "text_he": "התנאים מציינים את Little Things Trading LLC מאיחוד האמירויות, ולא מבטיחים שהאתר מתאים לקונים במקומות אחרים.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -1672,7 +1687,19 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://jazeelme.com/pages/terms-conditions",
+          "checked_at": "2026-12-25T16:28:07Z",
+          "kind": "supplier_document",
+          "text": "Takes Visa and Mastercard, in UAE dirhams.",
+          "text_he": "מקבל Visa ו-Mastercard, בדירהם של איחוד האמירויות.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://jazeelme.com/pages/be-a-business-partner",
@@ -32190,5 +32217,158 @@
     ],
     "discovered_at": "2026-12-25T15:03:00Z",
     "verified_at": "2026-12-25T15:03:00Z"
+  },
+  {
+    "id": "2-degree-studio",
+    "name": "2 Degree Studio",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.2degreestudio.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "2degreestudiohk@gmail.com",
+        "source": {
+          "url": "https://www.2degreestudio.com/about/terms",
+          "checked_at": "2026-12-25T16:28:07Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.2degreestudio.com/products/narutotcg-nt01",
+        "checked_at": "2026-12-25T16:28:07Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the Japanese NT-01 booster, to ship in late June 2027. The price did not load, and the page does not say if it is a pack or a box.",
+        "text_he": "לוקחת הזמנות מוקדמות לבוסטר NT-01 ביפנית, למשלוח בסוף יוני 2027. המחיר לא נטען, ובעמוד לא כתוב אם מדובר בחבילה או בבוקס.",
+        "quote": null
+      },
+      {
+        "url": "https://www.2degreestudio.com/products/narutotcg-nt01",
+        "checked_at": "2026-12-25T16:28:07Z",
+        "kind": "retailer_page",
+        "text": "If its supply is cut, it promises a full refund and HK$200 in store credit.",
+        "text_he": "אם האספקה תקוצץ, היא מבטיחה החזר מלא וזיכוי של HK$200 לקנייה בחנות.",
+        "quote": "如遇cut單派貨不足，將會全額退款另加網店購物金$200補償"
+      },
+      {
+        "url": "https://hokagetcg.com/shop",
+        "checked_at": "2026-12-24T19:36:00Z",
+        "kind": "third_party_report",
+        "text": "A comparison site shows its Japanese NT-01 box at HK$450. The shop's own page did not confirm it.",
+        "text_he": "אתר השוואה מציג את בוקס NT-01 ביפנית שלה ב-HK$450. העמוד של החנות עצמה לא אישר זאת.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Hong Kong",
+    "premises": [
+      {
+        "url": "https://www.2degreestudio.com/about/terms",
+        "checked_at": "2026-12-25T16:28:07Z",
+        "kind": "retailer_page",
+        "text": "Store: Shop 318, level 3, MOKO, Mong Kok.",
+        "text_he": "חנות: מספר 318, קומה 3, קניון MOKO, מונג קוק.",
+        "quote": "九龍旺角MOKO新世紀廣場3樓318號舖",
+        "use": "store",
+        "country": "HK",
+        "city": "Hong Kong"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "digimon"
+    ],
+    "naruto_languages": [
+      "ja"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.2degreestudio.com/products/narutotcg-nt01"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/2degreestudio/"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.2degreestudio.com/products/narutotcg-nt01",
+          "checked_at": "2026-12-25T16:28:07Z",
+          "kind": "retailer_page",
+          "text": "Offers free shipping abroad on orders above HK$1,500. No country is named, and the Naruto page lists only pickup in the store.",
+          "text_he": "מציעה משלוח חינם לחו\"ל בהזמנה מעל HK$1,500. לא מצוינת אף מדינה, ובעמוד של נארוטו מופיע רק איסוף מהחנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.2degreestudio.com/products/narutotcg-nt01",
+          "checked_at": "2026-12-25T16:28:07Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.2degreestudio.com/products/narutotcg-nt01",
+          "checked_at": "2026-12-25T16:28:07Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.2degreestudio.com/products/narutotcg-nt01",
+          "checked_at": "2026-12-25T16:28:07Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.2degreestudio.com/about/terms",
+        "checked_at": "2026-12-25T16:28:07Z",
+        "kind": "retailer_page",
+        "text": "Its site says it gives no refunds, except when goods do not arrive by the expected date or are not as described.",
+        "text_he": "באתר כתוב שאין החזרים, חוץ מסחורה שלא הגיעה עד המועד הצפוי או שאינה מתאימה לתיאור.",
+        "quote": "不設任何退款安排",
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-25T16:28:07Z",
+    "verified_at": "2026-12-25T16:28:07Z"
   }
 ]
