@@ -994,10 +994,10 @@
     "name": "Les Trésors du TCG",
     "country": "FR",
     "website": "https://www.lestresorsdutcg.fr/",
-    "reason": "Has a page for Bandai's Naruto game, without prices or pre-orders yet.",
-    "reason_he": "יש לה עמוד למשחק נארוטו של Bandai, עדיין בלי מחירים ובלי הזמנה מוקדמת.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "reason": "A shop in Jacou, France. Its page for Bandai's Naruto game has no prices and no pre-orders yet. It delivers to eight EU countries, not to Israel or the US.",
+    "reason_he": "חנות ב-Jacou שבצרפת. בעמוד שלה למשחק נארוטו של Bandai אין עדיין מחירים או הזמנה מוקדמת. היא שולחת לשמונה מדינות באיחוד האירופי, לא לישראל ולא לארה\"ב.",
+    "next_step": "Look again when Naruto pre-orders open.",
+    "next_step_he": "לבדוק שוב כשתיפתח הזמנה מוקדמת לנארוטו.",
     "found_at": "2026-12-24T12:57:25Z"
   },
   {
@@ -1126,10 +1126,10 @@
     "name": "PokeBox",
     "country": "AU",
     "website": "https://www.pokebox.com.au/",
-    "reason": "Lists an NT-01 box by a web search. Its robots.txt keeps programs out of its policy pages, so its terms were not read.",
-    "reason_he": "לפי חיפוש ברשת היא מציגה בוקס NT-01. קובץ robots.txt חוסם תוכנות מעמודי המדיניות, ולכן התקנון לא נקרא.",
-    "next_step": "Read its terms and listing by hand.",
-    "next_step_he": "לקרוא ידנית את התקנון ואת דף המוצר.",
+    "reason": "Shows an English NT-01 box at AUD 219.99 as coming soon, for 25 June 2027. Its robots.txt keeps programs out of its policy pages, so its terms were not read.",
+    "reason_he": "מציגה בוקס NT-01 באנגלית ב-219.99 דולר אוסטרלי, בסימון \"בקרוב\", ל-25 ביוני 2027. קובץ robots.txt חוסם תוכנות מעמודי המדיניות, ולכן התקנון לא נקרא.",
+    "next_step": "Read its terms and shipping by hand.",
+    "next_step_he": "לקרוא ידנית את התקנון ואת תנאי המשלוח.",
     "found_at": "2026-12-24T16:29:29Z"
   },
   {

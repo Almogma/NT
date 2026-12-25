@@ -12678,5 +12678,32 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "asmodee-fr",
+  "checked_at": "2026-12-25T10:28:59Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.asmodee.fr/home/mentions-legales/",
+    "checked_at": "2026-12-25T10:28:59Z",
+    "kind": "supplier_document",
+    "text": "The legal notice names Asmodee France in Guyancourt, register number 821 169 794.",
+    "text_he": "בהודעה המשפטית מופיעה Asmodee France ב-Guyancourt, מספר רישום 821 169 794.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/06821169794",
+    "checked_at": "2026-12-25T10:28:59Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names SAS ASMODEE FRANCE at the same address in Guyancourt.",
+    "text_he": "מרשם המע\"מ האירופי מציג את SAS ASMODEE FRANCE באותה כתובת ב-Guyancourt.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]

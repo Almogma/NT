@@ -5803,6 +5803,22 @@
         "text": "On the first of two pages of sealed One Piece items, every box is out of stock. Two card collections and an EB-02 pack are in stock.",
         "text_he": "בעמוד הראשון מתוך שניים של One Piece אטום, כל הבוקסים אזלו. במלאי שני מארזי קלפים וחבילת EB-02.",
         "quote": null
+      },
+      {
+        "url": "https://www.bdvtrading.com/shipping-guide/",
+        "checked_at": "2026-12-25T10:28:59Z",
+        "kind": "retailer_page",
+        "text": "Buyers pay on BDV Trading and not directly to the seller. The payment methods are not named.",
+        "text_he": "הקונים משלמים באתר BDV Trading ולא ישירות למוכר. אמצעי התשלום לא מצוינים.",
+        "quote": null
+      },
+      {
+        "url": "https://www.bdvtrading.com/shipping-guide/",
+        "checked_at": "2026-12-25T10:28:59Z",
+        "kind": "retailer_page",
+        "text": "Each seller sets the shipping price and may turn on shipping abroad. The guide names no countries.",
+        "text_he": "כל מוכר קובע את מחיר המשלוח, ויכול לאפשר משלוח לחו\"ל. במדריך לא מצוינות מדינות.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -24814,7 +24830,17 @@
     "accepts_paypal": null,
     "wholesale": true,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+33 1 34 52 19 70",
+        "source": {
+          "url": "https://www.asmodee.fr/home/mentions-legales/",
+          "checked_at": "2026-12-25T10:28:59Z",
+          "kind": "supplier_document"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://en.onepiece-cardgame.com/forstore/",
@@ -24826,7 +24852,7 @@
       }
     ],
     "risks": [],
-    "city": null,
+    "city": "Guyancourt",
     "premises": [],
     "bandai_games": [
       "one_piece"
@@ -28261,11 +28287,30 @@
     "website": "https://www.kingdultes.com/",
     "status": "needs_verification",
     "naruto_listed": false,
-    "ships_to_israel": null,
-    "accepts_paypal": null,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "contact@kingdultes.com",
+        "source": {
+          "url": "https://www.kingdultes.com/pages/faq",
+          "checked_at": "2026-12-25T10:28:59Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+33 4 56 80 23 00",
+        "source": {
+          "url": "https://www.kingdultes.com/policies/terms-of-sale",
+          "checked_at": "2026-12-25T10:28:59Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.kingdultes.com/products/op18-boost-blister-kd",
@@ -28284,22 +28329,123 @@
     ],
     "naruto_languages": [],
     "sells_cases": null,
-    "links": [],
-    "payments": [],
-    "terms": [],
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.kingdultes.com/pages/faq"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.kingdultes.com/policies/terms-of-sale"
+      }
+    ],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.kingdultes.com/pages/faq",
+          "checked_at": "2026-12-25T10:28:59Z",
+          "kind": "retailer_page",
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.kingdultes.com/pages/faq",
+          "checked_at": "2026-12-25T10:28:59Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa, Mastercard and American Express.",
+          "text_he": "מקבלת Visa, Mastercard ו-American Express.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.kingdultes.com/pages/faq",
+          "checked_at": "2026-12-25T10:28:59Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://www.kingdultes.com/pages/faq",
+          "checked_at": "2026-12-25T10:28:59Z",
+          "kind": "retailer_page",
+          "text": "Klarna appears among the payment methods.",
+          "text_he": "Klarna מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.kingdultes.com/policies/terms-of-sale",
+        "checked_at": "2026-12-25T10:28:59Z",
+        "kind": "retailer_page",
+        "text": "A purchase can be withdrawn within 14 days of delivery. Opened booster packs are not taken back.",
+        "text_he": "אפשר לבטל קנייה בתוך 14 יום מהמסירה. בוסטרים שנפתחו לא מתקבלים בחזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-24T21:25:00Z",
-    "verified_at": "2026-12-24T21:25:00Z",
+    "verified_at": "2026-12-25T10:28:59Z",
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
-      "carriers": [],
-      "cost": null,
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.kingdultes.com/pages/faq",
+          "checked_at": "2026-12-25T10:28:59Z",
+          "kind": "retailer_page",
+          "text": "Delivers only within mainland France, so not to Israel.",
+          "text_he": "שולחת רק בתוך צרפת היבשתית, כלומר לא לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Colissimo"
+      ],
+      "cost": {
+        "url": "https://www.kingdultes.com/pages/faq",
+        "checked_at": "2026-12-25T10:28:59Z",
+        "kind": "retailer_page",
+        "text": "In France: EUR 3.99 to 4.99, free from EUR 29. Express costs EUR 9.90.",
+        "text_he": "בתוך צרפת: 3.99 עד 4.99 אירו, חינם מ-29 אירו. משלוח מהיר עולה 9.90 אירו.",
+        "quote": null
+      },
       "israel_rate": null,
-      "usa": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://www.kingdultes.com/pages/faq",
+            "checked_at": "2026-12-25T10:28:59Z",
+            "kind": "retailer_page",
+            "text": "Delivers only within mainland France, so not to the US.",
+            "text_he": "שולחת רק בתוך צרפת היבשתית, כלומר לא לארה\"ב.",
+            "quote": null
+          }
+        ]
+      },
       "arizona": null,
       "shipmycards": null,
       "origins": [],
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://www.kingdultes.com/pages/faq",
+        "checked_at": "2026-12-25T10:28:59Z",
+        "kind": "retailer_page",
+        "text": "2 to 3 working days in France, or 1 to 2 by express.",
+        "text_he": "2 עד 3 ימי עסקים בצרפת, או 1 עד 2 במשלוח מהיר.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,

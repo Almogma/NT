@@ -231,5 +231,8 @@
   "Coming soon: the page offers only a notice when it can be ordered. It names no set code, read here as NT-01, and gives 30 July 2027 as the date.": "בקרוב: בעמוד אפשר רק לבקש הודעה כשתיפתח הזמנה. לא כתוב בו קוד סדרה, ונקרא כאן כ-NT-01. התאריך שצוין הוא 30 ביולי 2027.",
   "Not monitored. The site answers the program with 403, so it is left alone. Terms say nothing against automated reading. Only price and availability are kept, never the text.": "לא במעקב. האתר מחזיר לתוכנה שגיאה 403, ולכן היא לא פונה אליו. התנאים לא אומרים דבר נגד קריאה אוטומטית. נשמרים רק המחיר והזמינות, אף פעם לא הטקסט.",
   "Terms bar copying the content and say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.": "התנאים אוסרים להעתיק את התוכן ולא אומרים דבר נגד קריאה אוטומטית. נשמרות רק הכתובות של מוצרי Naruto Card Game.",
-  "The page names no language, read here as Japanese.": "בעמוד לא כתובה שפה, והמוצר נקרא כאן כמהדורה יפנית."
+  "The page names no language, read here as Japanese.": "בעמוד לא כתובה שפה, והמוצר נקרא כאן כמהדורה יפנית.",
+  "The price rose from €350 to €550. The page still takes orders, does not say how many boxes it has, and its box picture is AI-made.": "המחיר עלה מ-350 ל-550 אירו. אפשר עדיין להזמין בדף, אבל לא כתוב כמה בוקסים יש, ותמונת הבוקס נוצרה בבינה מלאכותית.",
+  "The page contradicts itself: the price shown is €550 while its pre-order text says €350, and it shows both 72 available and sold out.": "הדף סותר את עצמו: המחיר המוצג הוא 550 אירו, אבל בטקסט ההזמנה המוקדמת כתוב 350. מופיע בו גם שיש 72 זמינים וגם שהמוצר אזל.",
+  "Pre-orders have not started. The page calls it the Japanese edition.": "ההזמנה המוקדמת עוד לא נפתחה. לפי הדף זו המהדורה היפנית."
 }

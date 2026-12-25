@@ -40,6 +40,14 @@
     "reason": "unclear"
   },
   {
+    "ref": "carta",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T10:30:02.694839Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "cartinha",
     "topic": "contact",
     "attempted_at": "2026-12-24T10:25:59.826293Z",
@@ -68,6 +76,14 @@
     "topic": "contact",
     "attempted_at": "2026-12-25T04:31:45.272344Z",
     "verified_at": "2026-12-25T04:31:45.272344Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "kingdultes",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T10:29:56.860523Z",
+    "verified_at": "2026-12-25T10:29:56.860523Z",
     "failures": 0,
     "reason": null
   },
@@ -110,6 +126,38 @@
     "verified_at": "2026-12-24T04:30:34.941279Z",
     "failures": 0,
     "reason": null
+  },
+  {
+    "ref": "op-official-shop-fr",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T10:29:57.590437Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "op-official-shop-my",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T10:29:58.309527Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "op-official-shop-uk",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T10:29:59.035038Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "op-official-shop-us",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T10:29:59.748281Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "opss-market",
@@ -172,6 +220,14 @@
     "topic": "contact",
     "attempted_at": "2026-12-24T04:30:34.941300Z",
     "verified_at": "2026-12-24T04:30:34.941300Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:aquitaz/nt-01-ja/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T10:29:44.361000Z",
+    "verified_at": "2026-12-25T10:29:44.361000Z",
     "failures": 0,
     "reason": null
   },
@@ -240,6 +296,22 @@
     "reason": "barred"
   },
   {
+    "ref": "offer:chococards/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T10:29:39.800675Z",
+    "verified_at": "2026-12-25T10:29:39.800675Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:dracoon/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T10:29:40.602803Z",
+    "verified_at": "2026-12-25T10:29:40.602803Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:gameology/nt-01-en/booster_box",
     "topic": "listing",
     "attempted_at": "2026-12-24T10:24:22.511080Z",
@@ -248,10 +320,34 @@
     "reason": null
   },
   {
+    "ref": "offer:ita-casa/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T10:29:48.955700Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "offer:jct/nt-01-ja/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T10:29:41.348564Z",
+    "verified_at": "2026-12-25T10:29:41.348564Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:jct/pcc-00-ja/premium",
     "topic": "listing",
-    "attempted_at": "2026-12-24T04:30:34.941206Z",
-    "verified_at": "2026-12-24T04:30:34.941206Z",
+    "attempted_at": "2026-12-25T10:29:38.284260Z",
+    "verified_at": "2026-12-25T10:29:38.284260Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:jct/st-01-ja/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T10:29:37.498167Z",
+    "verified_at": "2026-12-25T10:29:37.498167Z",
     "failures": 0,
     "reason": null
   },
@@ -266,24 +362,40 @@
   {
     "ref": "offer:kantgame21/nt-01-ja/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T04:31:44.570614Z",
-    "verified_at": "2026-12-25T04:31:44.570614Z",
+    "attempted_at": "2026-12-25T10:29:43.602524Z",
+    "verified_at": "2026-12-25T10:29:43.602524Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:kantgame21/nt-01-ja/booster_case",
     "topic": "listing",
-    "attempted_at": "2026-12-25T04:31:44.428419Z",
-    "verified_at": "2026-12-25T04:31:44.428419Z",
+    "attempted_at": "2026-12-25T10:29:42.832123Z",
+    "verified_at": "2026-12-25T10:29:42.832123Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:nin-nin-game/pcc-00-ja/premium",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T10:29:39.052742Z",
+    "verified_at": "2026-12-25T10:29:39.052742Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:onytcg/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-24T04:30:34.941201Z",
-    "verified_at": "2026-12-24T04:30:34.941201Z",
+    "attempted_at": "2026-12-25T10:29:45.102648Z",
+    "verified_at": "2026-12-25T10:29:45.102648Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:opss-market/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T10:29:42.086831Z",
+    "verified_at": "2026-12-25T10:29:42.086831Z",
     "failures": 0,
     "reason": null
   },
@@ -318,6 +430,14 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unreachable"
+  },
+  {
+    "ref": "offer:shumiya/nt-01-ja/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T10:29:45.850418Z",
+    "verified_at": "2026-12-25T10:29:45.850418Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "offer:stalozaidimai/nt-01-en/booster_box",
@@ -410,15 +530,23 @@
   {
     "ref": "bdv",
     "topic": "payments",
-    "attempted_at": "2026-12-24T22:31:25.649592Z",
+    "attempted_at": "2026-12-25T10:30:01.236170Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
     "ref": "blackfire",
     "topic": "payments",
     "attempted_at": "2026-12-24T16:27:36.747229Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "carta",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T10:30:01.990791Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
@@ -488,6 +616,14 @@
     "reason": null
   },
   {
+    "ref": "kingdultes",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T10:29:53.275880Z",
+    "verified_at": "2026-12-25T10:29:53.275880Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "kira-cards",
     "topic": "payments",
     "attempted_at": "2026-12-25T04:31:45.468849Z",
@@ -547,6 +683,38 @@
     "ref": "mister-helium",
     "topic": "payments",
     "attempted_at": "2026-12-24T10:25:49.677524Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "op-official-shop-fr",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T10:29:53.979730Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "op-official-shop-my",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T10:29:54.693297Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "op-official-shop-uk",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T10:29:55.407720Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "op-official-shop-us",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T10:29:56.125375Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
@@ -618,8 +786,8 @@
   {
     "ref": "dp-01-en",
     "topic": "product",
-    "attempted_at": "2026-12-24T04:30:34.941252Z",
-    "verified_at": "2026-12-24T04:30:34.941252Z",
+    "attempted_at": "2026-12-25T10:30:04.139714Z",
+    "verified_at": "2026-12-25T10:30:04.139714Z",
     "failures": 0,
     "reason": null
   },
@@ -636,6 +804,14 @@
     "topic": "reviews",
     "attempted_at": "2026-12-25T04:31:47.468914Z",
     "verified_at": "2026-12-25T04:31:47.468914Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "asmodee-fr",
+    "topic": "reviews",
+    "attempted_at": "2026-12-25T10:30:03.416299Z",
+    "verified_at": "2026-12-25T10:30:03.416299Z",
     "failures": 0,
     "reason": null
   },
@@ -762,9 +938,9 @@
   {
     "ref": "bdv",
     "topic": "shipping",
-    "attempted_at": "2026-12-24T22:31:24.577926Z",
+    "attempted_at": "2026-12-25T10:30:00.488898Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -832,6 +1008,14 @@
     "reason": "barred"
   },
   {
+    "ref": "kingdultes",
+    "topic": "shipping",
+    "attempted_at": "2026-12-25T10:29:49.678556Z",
+    "verified_at": "2026-12-25T10:29:49.678556Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "kira-cards",
     "topic": "shipping",
     "attempted_at": "2026-12-25T04:31:45.649022Z",
@@ -862,6 +1046,38 @@
     "verified_at": "2026-12-24T04:30:34.941245Z",
     "failures": 0,
     "reason": null
+  },
+  {
+    "ref": "op-official-shop-fr",
+    "topic": "shipping",
+    "attempted_at": "2026-12-25T10:29:50.400462Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "op-official-shop-my",
+    "topic": "shipping",
+    "attempted_at": "2026-12-25T10:29:51.122604Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "op-official-shop-uk",
+    "topic": "shipping",
+    "attempted_at": "2026-12-25T10:29:51.834472Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "op-official-shop-us",
+    "topic": "shipping",
+    "attempted_at": "2026-12-25T10:29:52.565815Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "rgfk",
