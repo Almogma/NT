@@ -11,6 +11,8 @@
   "min_coverage": 50,
   "high_min_coverage": 75,
   "credible_min_reviews": 5,
+  "unhappy_percent": 40,
+  "unhappy_cap": 69,
   "bands": { "high": 90, "credible": 75, "promising": 60, "caution": 40, "risk": 0 },
   "penalty": { "1": 1, "2": 3, "3": 6, "4": 12, "5": 25 },
   "max_penalty": 40,

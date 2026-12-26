@@ -131,11 +131,19 @@ export function assess(s: Supplier, record: CredibilityRecord | undefined, day: 
   if (risks.some((r) => r.severity >= rulesJson.severe_from)) score = Math.min(score, rulesJson.severe_cap);
   if (coverage < rulesJson.high_min_coverage) score = Math.min(score, rulesJson.bands.high - 1); // the top class needs most of the picture
   if (fewReviews(record)) score = Math.min(score, rulesJson.bands.credible - 1); // papers in order do not show that buyers were served
+  if (manyUnhappy(record)) score = Math.min(score, rulesJson.unhappy_cap); // a store is not reliable when so many buyers gave it one star
   return { score, band: BANDS.find((b) => score >= rulesJson.bands[b])!, ...rest };
 }
 
 export function fewReviews(record?: CredibilityRecord): boolean {
   return (record?.reviews ?? []).reduce((n, r) => n + r.count, 0) < rulesJson.credible_min_reviews;
+}
+
+/** One star reviews out of all reviews. A page that does not show its share counts as none. */
+export function manyUnhappy(record?: CredibilityRecord): boolean {
+  const all = record?.reviews ?? [];
+  const count = all.reduce((n, r) => n + r.count, 0);
+  return count > 0 && all.reduce((n, r) => n + r.count * (r.one_star_percent ?? 0), 0) >= rulesJson.unhappy_percent * count;
 }
 
 function identity(s: Supplier, record?: CredibilityRecord): Category {

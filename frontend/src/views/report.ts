@@ -1,7 +1,7 @@
 /** The verification report of one supplier, and the small signs of its score that other pages show. */
 import { place } from "../cards";
 import {
-  BANDS, CATEGORIES, credibilityOf, fewReviews, isIndependent, isRecent, openRisks, questions, recordOf, RULES, saveWeights, weights,
+  BANDS, CATEGORIES, credibilityOf, fewReviews, isIndependent, isRecent, manyUnhappy, openRisks, questions, recordOf, RULES, saveWeights, weights,
   type Assessment, type Band, type CategoryName, type CredibilityRecord, type Finding, type ReviewProfile, type ReviewTheme, type Weights,
 } from "../credibility";
 import type { Claim, Supplier } from "../data";
@@ -131,6 +131,7 @@ export function report(s: Supplier): Html {
       ${a.score !== null && severe && html`<p>${t("cred.capped", { n: RULES.severe_cap })}</p>`}
       ${a.score === RULES.bands.high - 1 && a.coverage < RULES.high_min_coverage && html`<p>${t("cred.topcap", { n: RULES.high_min_coverage })}</p>`}
       ${a.score === RULES.bands.credible - 1 && fewReviews(record) && html`<p>${t("cred.fewcap", { n: RULES.credible_min_reviews })}</p>`}
+      ${a.score === RULES.unhappy_cap && manyUnhappy(record) && html`<p>${t("cred.unhappycap", { n: RULES.unhappy_percent, cap: RULES.unhappy_cap })}</p>`}
       <p class="fine">${t("cred.guarantee")}</p>
     </article>
     ${trustFlags(s.id)}

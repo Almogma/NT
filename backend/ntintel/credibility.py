@@ -114,6 +114,8 @@ def assess(
         score = min(score, RULES["bands"]["high"] - 1)
     if few_reviews(record):  # papers in order do not show that buyers were served
         score = min(score, RULES["bands"]["credible"] - 1)
+    if many_unhappy(record):  # a store is not reliable when so many buyers gave it one star
+        score = min(score, RULES["unhappy_cap"])
     band = next(name for name, floor_ in RULES["bands"].items() if score >= floor_)
     return Assessment(score, coverage, band, penalty, categories, record is not None)
 
@@ -121,6 +123,14 @@ def assess(
 def few_reviews(record: Credibility | None) -> bool:
     count = sum(r.count for r in record.reviews) if record else 0
     return count < RULES["credible_min_reviews"]
+
+
+def many_unhappy(record: Credibility | None) -> bool:
+    """One star reviews out of all reviews. A page that does not show its share counts as none."""
+    reviews = record.reviews if record else []
+    count = sum(r.count for r in reviews)
+    unhappy = sum(r.count * (r.one_star_percent or 0) for r in reviews)
+    return count > 0 and unhappy >= RULES["unhappy_percent"] * count
 
 
 def open_risks(supplier: Supplier, record: Credibility | None) -> list[Risk]:
