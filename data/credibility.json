@@ -13005,5 +13005,99 @@
     "checked_at": "2026-12-25T16:28:07Z"
    }
   ]
+ },
+ {
+  "supplier": "kaissa",
+  "checked_at": "2026-12-26T07:41:52Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.keepupcards.com/shop/kaissa-of-kallidromiou-athina",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 451,
+    "as_of": "2025-07-18T00:00:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "The quoted reviews from June and July 2025 praise helpful and kind staff.",
+      "text_he": "הביקורות המצוטטות מיוני ויולי 2025 משבחות צוות אדיב ועוזר."
+     }
+    ],
+    "checked_at": "2026-12-26T07:41:52Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/800521422",
+    "checked_at": "2026-12-26T07:41:52Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the number as active, for ELEAND S.A. at Kallidromiou 8, Athens, the company and address the store names.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, על שם ELEAND S.A. ב-Kallidromiou 8 באתונה, החברה והכתובת שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://directory.acci.gr/companies/details/326369",
+    "checked_at": "2026-12-26T07:41:52Z",
+    "kind": "official_statement",
+    "text": "The Athens Chamber of Commerce lists ELEAND S.A. as active, founded on 1 October 2013, in retail sale of games.",
+    "text_he": "לשכת המסחר של אתונה מציגה את ELEAND S.A. כפעילה, מ-1 באוקטובר 2013, בתחום מכירת משחקים לצרכנים.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://directory.acci.gr/companies/details/326369",
+    "checked_at": "2026-12-26T07:41:52Z",
+    "kind": "official_statement",
+    "text": "The company behind the store has been registered since October 2013. The store itself says it opened in 1985.",
+    "text_he": "החברה שמאחורי החנות רשומה מאוקטובר 2013. החנות עצמה כותבת שנפתחה ב-1985.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2013-10-01"
+   },
+   {
+    "url": "https://www.lifo.gr/tropos-zois/living/kaissa-i-istoria-tis-etaireias-piso-apo-ta-epitrapezia-paihnidia-poy-agapisame",
+    "checked_at": "2026-12-26T07:41:52Z",
+    "kind": "third_party_report",
+    "text": "A Greek magazine told the story of Kaissa in 2020: it began in Exarchia in 1985 as a chess shop, and brought Magic and Pokémon cards to Greece.",
+    "text_he": "מגזין יווני סיפר ב-2020 את סיפורה של Kaissa: היא התחילה ב-Exarchia ב-1985 כחנות שחמט, והביאה ליוון את הקלפים של Magic ושל Pokémon.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.athensvoice.gr/life/life-in-athens/789761/kaissa-ta-epitrapezia-paihnidia-gia-oli-tin-parea/",
+    "checked_at": "2026-12-26T07:41:52Z",
+    "kind": "third_party_report",
+    "text": "The city paper Athens Voice wrote about the store in February 2023, at the same address.",
+    "text_he": "העיתון המקומי Athens Voice כתב על החנות בפברואר 2023, באותה כתובת.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kaissagames.com",
+    "checked_at": "2026-12-26T07:41:52Z",
+    "kind": "third_party_report",
+    "text": "The address kaissagames.com was registered on 2000-05-11.",
+    "text_he": "הכתובת kaissagames.com נרשמה בתאריך 2000-05-11.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2000-05-11"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T07:41:52Z"
+   }
+  ]
  }
 ]

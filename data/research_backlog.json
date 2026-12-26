@@ -1593,5 +1593,93 @@
     "next_step": "Look again if it lists the Naruto Card Game.",
     "next_step_he": "לבדוק שוב אם יציג את משחק הקלפים של נארוטו.",
     "found_at": "2026-12-25T22:27:49Z"
+  },
+  {
+    "id": "g-point-hobby-hk",
+    "name": "G Point",
+    "country": "HK",
+    "website": "https://gpointhobby.store/",
+    "reason": "A shop in Sham Shui Po, Hong Kong, with a category for Bandai's Naruto Card Game. No product in it could be read. It lists only local payment methods, without PayPal or cards, and no overseas shipping was found.",
+    "reason_he": "חנות בשאם שווי פו, הונג קונג, עם קטגוריה למשחק הקלפים של נארוטו מבית Bandai. לא הצלחנו לקרוא מוצרים בקטגוריה. יש בה רק אמצעי תשלום מקומיים, בלי PayPal או כרטיסי אשראי, ולא נמצא משלוח לחו\"ל.",
+    "next_step": "Open the Naruto category by hand and look for shipping abroad.",
+    "next_step_he": "לפתוח ידנית את קטגוריית נארוטו ולחפש משלוח לחו\"ל.",
+    "found_at": "2026-12-25T21:02:00Z"
+  },
+  {
+    "id": "toyc-infinity-hk",
+    "name": "T.O.Y.C. Infinity",
+    "country": "HK",
+    "website": "https://www.toyc.com.hk/",
+    "reason": "Named on a fan site as a host of Bandai's Naruto demo event in Hong Kong. Its card page listed no Naruto Card Game products.",
+    "reason_he": "אתר מעריצים מציין אותה כמארחת של אירוע ההתנסות בנארוטו של Bandai בהונג קונג. בעמוד הקלפים שלה לא היו מוצרים של משחק הקלפים של נארוטו.",
+    "next_step": "Look again when it lists NT-01.",
+    "next_step_he": "לבדוק שוב כשתציג NT-01.",
+    "found_at": "2026-12-25T21:02:00Z"
+  },
+  {
+    "id": "gunpla-panama",
+    "name": "Gunpla Panamá",
+    "country": "PA",
+    "website": "https://gunplapanama.com/",
+    "reason": "Listed the NT-01 box at $175, the starter decks at $24 and the double pack at $20, all sold out. Its shipping policy says it delivers only within Panama.",
+    "reason_he": "הציגה בוקס NT-01 ב-175 דולר, חפיסות פתיחה ב-24 דולר ודאבל פאק ב-20 דולר, הכול אזל. במדיניות המשלוחים כתוב שהיא שולחת רק בתוך פנמה.",
+    "next_step": "None unless it starts shipping abroad.",
+    "next_step_he": "אין, אלא אם תתחיל לשלוח לחו\"ל.",
+    "found_at": "2026-12-26T06:02:00Z"
+  },
+  {
+    "id": "piedra-bruja-cl",
+    "name": "PiedraBruja",
+    "country": "CL",
+    "website": "https://piedrabruja.cl/",
+    "reason": "A shop in Providencia, Santiago. Listed the NT-01 box at CLP 169,990, sold out. The page speaks only of delivery inside Chile.",
+    "reason_he": "חנות בפרובידנסיה, סנטיאגו. הציגה בוקס NT-01 ב-169,990 פסו צ'יליאני, אזל. בעמוד מוזכר רק משלוח בתוך צ'ילה.",
+    "next_step": "None unless it starts shipping abroad.",
+    "next_step_he": "אין, אלא אם תתחיל לשלוח לחו\"ל.",
+    "found_at": "2026-12-26T06:02:00Z"
+  },
+  {
+    "id": "kabenzots-es",
+    "name": "Kabenzots",
+    "country": "ES",
+    "website": "https://kabenzots.com/",
+    "reason": "A shop in Girona, Spain. Listed the English NT-01 box at EUR 130 and the starter decks at EUR 22.50, all sold out. It mentions free shipping only to mainland Spain, and no shipping abroad was found.",
+    "reason_he": "חנות בז'ירונה, ספרד. הציגה בוקס NT-01 באנגלית ב-130 אירו וחפיסות פתיחה ב-22.50 אירו, הכול אזל. מוזכר בה משלוח חינם רק לספרד היבשתית, ולא נמצא משלוח לחו\"ל.",
+    "next_step": "Read its shipping page for countries abroad.",
+    "next_step_he": "לקרוא בעמוד המשלוחים אם יש מדינות בחו\"ל.",
+    "found_at": "2026-12-26T07:31:00Z"
+  },
+  {
+    "id": "zillerstore-it",
+    "name": "Zillerstore",
+    "country": "IT",
+    "website": "https://www.zillerstore.it/",
+    "reason": "An Italian comics shop with a page for the English NT-01 box, sold out, with a placeholder price of EUR 1. Its country selector shows only Italy.",
+    "reason_he": "חנות קומיקס איטלקית עם עמוד לבוקס NT-01 באנגלית, אזל, עם מחיר זמני של אירו אחד. ברשימת המדינות באתר מופיעה רק איטליה.",
+    "next_step": "Look again when it shows a real price.",
+    "next_step_he": "לבדוק שוב כשיופיע מחיר אמיתי.",
+    "found_at": "2026-12-26T07:31:00Z"
+  },
+  {
+    "id": "syndiq-games-gr",
+    "name": "SyndiQ Games",
+    "country": "GR",
+    "website": "https://syndiqgames.com/",
+    "reason": "A card shop in Argyroupoli, Athens. Its release calendar has no entry for Bandai's Naruto Card Game, only another Naruto game, Mythos. No list of countries was found.",
+    "reason_he": "חנות קלפים בארגירופולי, אתונה. בלוח ההשקות שלה אין את משחק הקלפים של נארוטו מבית Bandai, רק משחק נארוטו אחר, Mythos. לא נמצאה רשימת מדינות.",
+    "next_step": "Look again in January for NT-01.",
+    "next_step_he": "לבדוק שוב בינואר אם נוסף NT-01.",
+    "found_at": "2026-12-26T07:36:00Z"
+  },
+  {
+    "id": "zardo-cards",
+    "name": "Zardo Cards",
+    "country": null,
+    "website": "https://zardocards.com/",
+    "reason": "Sells Pokémon and One Piece, with sealed cases, and says it ships to over 100 countries. No Naruto is listed. Trustpilot showed 3.4 of 5 from 34 reviews in November 2026, with complaints about ID requests and high prices.",
+    "reason_he": "מוכרת Pokémon ו-One Piece, כולל קייסים אטומים, וכותבת שהיא שולחת ליותר מ-100 מדינות. נארוטו לא מופיע. ב-Trustpilot היה לה בנובמבר 2026 ציון 3.4 מתוך 5 מ-34 ביקורות, עם תלונות על בקשת תעודה מזהה ועל מחירים גבוהים.",
+    "next_step": "Look again if it lists NT-01.",
+    "next_step_he": "לבדוק שוב אם תציג NT-01.",
+    "found_at": "2026-12-26T07:36:00Z"
   }
 ]
