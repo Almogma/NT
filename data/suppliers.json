@@ -38172,6 +38172,15 @@
         "text_he": "כשהאספקה מקוצצת היא ממלאת הזמנות מוקדמות לפי סדר ההזמנה, ועשויה להגביל מוצר ליחידה אחת ללקוח.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://www.atomicempire.com/Main/Help/Returns",
+        "checked_at": "2026-12-26T14:40:31Z",
+        "kind": "retailer_page",
+        "text": "Sealed products can be returned within 30 days of shipping. Returning ten or more of one product costs 20%.",
+        "text_he": "מוצרים אטומים אפשר להחזיר בתוך 30 יום מהמשלוח. החזרה של עשר יחידות או יותר מאותו מוצר עולה 20%.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-26T14:32:00Z",
@@ -38187,7 +38196,7 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": null,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -38277,7 +38286,30 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://guubuu.com/pages/frequently-asked-questions",
+          "checked_at": "2026-12-26T14:40:31Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://guubuu.com/pages/frequently-asked-questions",
+          "checked_at": "2026-12-26T14:40:31Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://guubuu.com/policies/terms-of-service",
@@ -38287,6 +38319,24 @@
         "text_he": "הזמנה מוקדמת לאיסוף נשמרת 30 יום מיום היציאה, או 60 בהארכה מאושרת, ואחר כך עשויה להתבטל או להיות מוחזרת בכסף.",
         "quote": null,
         "topic": "preorder"
+      },
+      {
+        "url": "https://guubuu.com/policies/refund-policy",
+        "checked_at": "2026-12-26T14:40:31Z",
+        "kind": "retailer_page",
+        "text": "Returns are accepted only for approved reasons, such as a wrong item, within 14 business days. A 6% fee is taken off.",
+        "text_he": "החזרה מתקבלת רק מסיבות מאושרות, כמו מוצר שגוי, בתוך 14 ימי עסקים. מההחזר יורדת עמלה של 6%.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://guubuu.com/policies/refund-policy",
+        "checked_at": "2026-12-26T14:40:31Z",
+        "kind": "retailer_page",
+        "text": "An order that has not shipped can be cancelled if the shop approves, less a 6% fee.",
+        "text_he": "אפשר לבטל הזמנה שעוד לא נשלחה אם החנות מאשרת, בניכוי עמלה של 6%.",
+        "quote": null,
+        "topic": "cancellation"
       }
     ],
     "discovered_at": "2026-12-26T14:32:00Z",
