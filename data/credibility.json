@@ -13511,7 +13511,7 @@
  },
  {
   "supplier": "victory-road-collections",
-  "checked_at": "2026-12-26T08:03:53Z",
+  "checked_at": "2026-12-26T08:54:50Z",
   "reviews": [
    {
     "platform": "google",
@@ -13536,7 +13536,27 @@
     }
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/victoryroadcollections.com",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "The address victoryroadcollections.com was registered on 2024-06-26.",
+    "text_he": "הכתובת victoryroadcollections.com נרשמה בתאריך 2024-06-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-06-26"
+   },
+   {
+    "url": "https://thecardshopfinder.com/ks/overland-park/victory-road-collections/",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists the store at 8715 Metcalf Ave in Overland Park, the address on the shop's own site.",
+    "text_he": "מדריך חנויות קלפים מציג את החנות ב-8715 Metcalf Ave באוברלנד פארק, הכתובת שבאתר החנות.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
   "risks": [],
   "searched": []
  },
@@ -13642,6 +13662,659 @@
     "severity": 4
    }
   ],
+  "searched": []
+ },
+ {
+  "supplier": "mazeek",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/mazeek.it",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 219,
+    "as_of": "2026-09-28T21:42:00Z",
+    "recent_count": 11,
+    "one_star_percent": 0,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast shipping.",
+      "text_he": "קונים משבחים משלוח מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe careful packing. Two parcels were damaged in transit, and both buyers say the shop handled it well.",
+      "text_he": "קונים מתארים אריזה קפדנית. שתי חבילות ניזוקו בדרך, ושני הקונים כותבים שהחנות טיפלה בזה היטב."
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "One buyer writes that no pre-order was cancelled.",
+      "text_he": "קונה אחד כותב ששום הזמנה מוקדמת לא בוטלה."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers call the staff friendly and helpful.",
+      "text_he": "קונים כותבים שהצוות אדיב ועוזר."
+     }
+    ],
+    "checked_at": "2026-12-26T08:54:50Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/04124860711",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number on the shop's site as active, under the shop's name.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבאתר החנות פעיל, על שם החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "isle-of-games",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thecardshopfinder.com/az/tucson/isle-of-games/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 332,
+    "themes": [],
+    "checked_at": "2026-12-26T08:54:50Z",
+    "as_of": "2026-12-26T08:54:50Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://thecardshopfinder.com/az/tucson/isle-of-games/",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists the store at 7835 E Broadway Blvd in Tucson, with the same phone number as the shop's site.",
+    "text_he": "מדריך חנויות קלפים מציג את החנות ב-7835 E Broadway Blvd בטוסון, עם אותו מספר טלפון שבאתר החנות.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/isleofgamesaz.com",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "The address isleofgamesaz.com was registered on 2014-09-14.",
+    "text_he": "הכתובת isleofgamesaz.com נרשמה בתאריך 2014-09-14.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2014-09-14"
+   },
+   {
+    "url": "https://www.boardgamemeeplelady.com/?p=4053",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "A board game blog writes that the store opened in July 2014.",
+    "text_he": "בלוג משחקי לוח כותב שהחנות נפתחה ביולי 2014.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2014-07-01"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "fpvfaster",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://au.trustpilot.com/review/fpvfaster.com.au",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 4,
+    "recent_count": 2,
+    "one_star_percent": 0,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers mention fast dispatch and good packing.",
+      "text_he": "קונים מזכירים שליחה מהירה ואריזה טובה."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "positive",
+      "reports": "one",
+      "text": "One buyer was allowed to cancel a pre-order.",
+      "text_he": "לקונה אחד אפשרו לבטל הזמנה מוקדמת."
+     }
+    ],
+    "checked_at": "2026-12-26T08:54:50Z",
+    "as_of": "2026-12-26T08:54:50Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "gametraders-modbury",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://au.oceaniabiz.com/south-australia/gametraders-ingle-farm-273294",
+    "rating": 4.3,
+    "scale": 5,
+    "count": 22,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Visitors call the staff friendly and knowledgeable.",
+      "text_he": "מבקרים כותבים שהצוות אדיב ומבין."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "The shipping company it used is criticised.",
+      "text_he": "יש ביקורת על חברת המשלוחים שבה השתמשה."
+     }
+    ],
+    "checked_at": "2026-12-26T08:54:50Z",
+    "as_of": "2026-12-26T08:54:50Z",
+    "caution": {
+     "en": "The rating is about the physical store, not online orders.",
+     "he": "הדירוג הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://au.oceaniabiz.com/south-australia/gametraders-ingle-farm-273294",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "A business directory lists the store at 7/172 Ladywood Rd, Modbury Heights, with the shop's own web address.",
+    "text_he": "מדריך עסקים מציג את החנות ב-7/172 Ladywood Rd, Modbury Heights, עם כתובת האתר של החנות.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "rainbow-collectibles-it",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/rainbowcollectibles.eu",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 3,
+    "recent_count": 3,
+    "one_star_percent": 0,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise very fast shipping and sturdy packing.",
+      "text_he": "קונים משבחים משלוח מהיר מאוד ואריזה חזקה."
+     }
+    ],
+    "checked_at": "2026-12-26T08:54:50Z",
+    "as_of": "2026-12-26T08:54:50Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "kabenzots-es",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://es.trustpilot.com/review/kabenzots.com",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 6,
+    "one_star_percent": 50,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast delivery.",
+      "text_he": "קונים משבחים משלוח מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some buyers report damaged or badly packed items.",
+      "text_he": "חלק מהקונים מדווחים על מוצרים פגומים או ארוזים גרוע.",
+      "latest": "2024-02"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer who cancelled a reservation says the EUR 10 deposit was not returned as a voucher.",
+      "text_he": "קונה שביטל הזמנה מוקדמת כותב שלא קיבל שובר על מקדמה של 10 אירו.",
+      "latest": "2024-02"
+     }
+    ],
+    "checked_at": "2026-12-26T08:54:50Z",
+    "as_of": "2026-12-26T08:54:50Z",
+    "caution": {
+     "en": "Only six reviews, three of them one star, so the rating says little.",
+     "he": "רק שש ביקורות, ושלוש מהן של כוכב אחד, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/J55359335",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the number on the shop's site as active. It does not show a name.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר שבאתר החנות פעיל. הוא לא מציג שם.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://kabenzots.com/",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "retailer_page",
+    "text": "The shop names its company, tax number and address in Girona.",
+    "text_he": "החנות מפרסמת את שם החברה, מספר המס והכתובת בג'ירונה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kabenzots.com",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "The address kabenzots.com was registered on 2016-01-14.",
+    "text_he": "הכתובת kabenzots.com נרשמה בתאריך 2016-01-14.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2016-01-14"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://es.trustpilot.com/review/kabenzots.com",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "Three of its six Trustpilot reviews are one star. Buyers in February 2024 wrote of damaged items and unanswered emails.",
+    "text_he": "שלוש מתוך שש הביקורות ב-Trustpilot הן של כוכב אחד. קונים כתבו בפברואר 2024 על מוצרים פגומים ומיילים בלי תשובה.",
+    "rule": "complaints_unanswered",
+    "severity": 2
+   },
+   {
+    "url": "https://kabenzots.com/condiciones-de-reserva-y-compra/",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "retailer_page",
+    "text": "A pre-order is paid in full, a cancellation may be refused, and a voucher is offered before money.",
+    "text_he": "הזמנה מוקדמת משולמת במלואה, ביטול יכול להיענות בסירוב, ולפני החזר כספי מוצע שובר.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "mayener-fantasyland",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://de.trustpilot.com/review/mayener-fantasyland.de",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 6,
+    "as_of": "2026-10-07T12:30:00Z",
+    "recent_count": 3,
+    "one_star_percent": 0,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers call the staff friendly and helpful.",
+      "text_he": "קונים כותבים שהצוות אדיב ועוזר."
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast shipping and careful packing.",
+      "text_he": "קונים משבחים משלוח מהיר ואריזה קפדנית."
+     }
+    ],
+    "checked_at": "2026-12-26T08:54:50Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.shopauskunft.de/review/mayener-fantasyland.de",
+    "rating": 4.97,
+    "scale": 5,
+    "count": 17,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers mention same-day dispatch.",
+      "text_he": "קונים מזכירים שליחה באותו יום."
+     }
+    ],
+    "checked_at": "2026-12-26T08:54:50Z",
+    "as_of": "2026-12-26T08:54:50Z",
+    "caution": {
+     "en": "The reviews that could be read are from 2022 and 2023.",
+     "he": "הביקורות שאפשר היה לקרוא הן מ-2022 ומ-2023."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.shopauskunft.de/review/mayener-fantasyland.de",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "A German shop review site lists the shop at Habsburgring 3 in Mayen.",
+    "text_he": "אתר ביקורות גרמני מציג את החנות ב-Habsburgring 3 במאיין.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "mega-comics-it",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/01216810430",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number as active, for the company and address the shop gives.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם החברה והכתובת שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "supermarket-del-fumetto",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/03067120646",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the VAT number on the shop's site as active, under the shop's name.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ שבאתר החנות פעיל, על שם החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "gamersphere-nz",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.companyhub.nz/companyDetails.cfm?nzbn=9429050469796",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "A copy of the New Zealand company register shows Gamersphere NZ Limited as registered, under the number on the shop's site.",
+    "text_he": "עותק של מרשם החברות של ניו זילנד מציג את Gamersphere NZ Limited כחברה רשומה, לפי המספר שבאתר החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.companyhub.nz/companyDetails.cfm?nzbn=9429050469796",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "The company was incorporated on 2022-04-04.",
+    "text_he": "החברה נרשמה בתאריך 2022-04-04.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-04-04"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "team-samuringer",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/360295725",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the number in the shop's legal notice as active. It does not show a name.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר שבפרטים המשפטיים של החנות פעיל. הוא לא מציג שם.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://www.team-samuringer.com/policies/legal-notice",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "retailer_page",
+    "text": "The shop publishes its operator, VAT number and address in Eschweiler.",
+    "text_he": "החנות מפרסמת מי מפעיל אותה, את מספר המע\"מ ואת הכתובת באשווילר.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/team-samuringer.com",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "The address team-samuringer.com was registered on 2023-05-25.",
+    "text_he": "הכתובת team-samuringer.com נרשמה בתאריך 2023-05-25.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-05-25"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T08:54:50Z"
+   }
+  ]
+ },
+ {
+  "supplier": "pull-house-it",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [
+   {
+    "url": "https://www.pullhouse.it/policies/refund-policy",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "retailer_page",
+    "text": "A paid pre-order cannot be cancelled before it ships.",
+    "text_he": "אי אפשר לבטל הזמנה מוקדמת ששולמה לפני שהיא נשלחת.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T08:54:50Z"
+   }
+  ]
+ },
+ {
+  "supplier": "everson-emporium",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T08:54:50Z"
+   }
+  ]
+ },
+ {
+  "supplier": "green-gate-hobbies",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://tcgtalk.com/guides/tcg-shops-philippines",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "A guide to card shops lists the store at 857 Aurora Blvd in Quezon City, with the shop's web address.",
+    "text_he": "מדריך לחנויות קלפים מציג את החנות ב-857 Aurora Blvd בקסון סיטי, עם כתובת האתר של החנות.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/greengatehobbies.com",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "The address greengatehobbies.com was registered on 2024-07-07.",
+    "text_he": "הכתובת greengatehobbies.com נרשמה בתאריך 2024-07-07.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-07-07"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T08:54:50Z"
+   }
+  ]
+ },
+ {
+  "supplier": "desk-monxter",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/deskmonxter.com",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "The address deskmonxter.com was registered on 2023-06-16.",
+    "text_he": "הכתובת deskmonxter.com נרשמה בתאריך 2023-06-16.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-06-16"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T08:54:50Z"
+   }
+  ]
+ },
+ {
+  "supplier": "oasis-games-cl",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://chilopina.com/tienda/las-condes/mtg-oasis-chile/",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "A Chilean reviews site lists the store at Av. Apoquindo 4501, local 5, the address on the shop's site.",
+    "text_he": "אתר ביקורות צ'יליאני מציג את החנות ב-Av. Apoquindo 4501, local 5, הכתובת שבאתר החנות.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.oasisgames.cl/policies/terms-of-service",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders cannot be cancelled.",
+    "text_he": "אי אפשר לבטל הזמנה מוקדמת.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "tradingtcg-pt",
+  "checked_at": "2026-12-26T08:54:50Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tradingtcg.com",
+    "checked_at": "2026-12-26T08:54:50Z",
+    "kind": "third_party_report",
+    "text": "The address tradingtcg.com was registered on 2026-03-24.",
+    "text_he": "הכתובת tradingtcg.com נרשמה בתאריך 2026-03-24.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-03-24"
+   }
+  ],
+  "risks": [],
   "searched": []
  }
 ]

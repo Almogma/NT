@@ -33210,7 +33210,7 @@
     "status": "needs_verification",
     "naruto_listed": true,
     "ships_to_israel": null,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -33279,8 +33279,41 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://megacomics.eu/termini-e-condizioni-di-vendita-del-servizio-di-vendita-on-line/",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://megacomics.eu/termini-e-condizioni-di-vendita-del-servizio-di-vendita-on-line/",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://megacomics.eu/termini-e-condizioni-di-vendita-del-servizio-di-vendita-on-line/",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 30 days of receiving the last item. Shipping is not refunded.",
+        "text_he": "אפשר להתחרט בתוך 30 יום מקבלת המוצר האחרון. דמי המשלוח לא מוחזרים.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -33494,7 +33527,17 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.supermarketdelfumetto.it/termini-di-servizio",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days of delivery, and also before delivery. The refund includes standard shipping.",
+        "text_he": "אפשר להתחרט בתוך 14 יום מהמסירה, וגם לפניה. ההחזר כולל משלוח רגיל.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -33577,9 +33620,30 @@
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://mazeek.it/policies/refund-policy",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://mazeek.it/pages/spedizioni",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "Returns are accepted within 14 days of delivery, after the shop approves them. Shipping costs are deducted.",
+        "text_he": "אפשר להחזיר בתוך 14 יום מהמסירה, אחרי אישור של החנות. דמי המשלוח מנוכים מההחזר.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -33831,9 +33895,39 @@
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.pullhouse.it/policies/refund-policy",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.pullhouse.it/policies/refund-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "A paid pre-order cannot be changed or cancelled before it ships.",
+        "text_he": "אי אפשר לשנות או לבטל הזמנה מוקדמת ששולמה לפני שהיא נשלחת.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.pullhouse.it/policies/refund-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days of delivery.",
+        "text_he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -33918,9 +34012,30 @@
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.rainbowcollectibles.eu/policies/refund-policy",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.rainbowcollectibles.eu/policies/refund-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "Unused, unopened items can be returned within 14 days of purchase. The refund is paid within 5 working days.",
+        "text_he": "אפשר להחזיר מוצר סגור שלא נעשה בו שימוש בתוך 14 יום מהקנייה. ההחזר משולם בתוך 5 ימי עבודה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -34094,8 +34209,30 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://tradingtcg.com/",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://tradingtcg.com/policies/refund-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "An unaltered item can be returned within 14 days. Shipping is deducted.",
+        "text_he": "אפשר להחזיר מוצר שלא נפתח ולא השתנה בתוך 14 יום. דמי המשלוח מנוכים.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T03:54:00Z",
     "verified_at": "2026-12-26T03:54:00Z"
   },
@@ -34181,9 +34318,30 @@
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.team-samuringer.com/policies/legal-notice",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.team-samuringer.com/policies/refund-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days of delivery.",
+        "text_he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-25T21:53:00Z",
     "verified_at": "2026-12-25T21:53:00Z"
   },
@@ -34295,9 +34453,39 @@
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://kabenzots.com/sobre-nosotros/metodos-de-pago/",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://kabenzots.com/condiciones-de-reserva-y-compra/",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are paid in full when ordering.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה בזמן ההזמנה.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://kabenzots.com/condiciones-de-reserva-y-compra/",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "A cancelled pre-order is first offered a voucher valid for one year, and the shop may refuse the cancellation.",
+        "text_he": "על ביטול הזמנה מוקדמת מוצע קודם שובר לשנה, והחנות יכולה לסרב לביטול.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -34690,8 +34878,30 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.fpvfaster.com.au/",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.fpvfaster.com.au/policies/refund-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "An unopened item can be returned if the shop is told within 7 days. A refund to the card has 3% deducted; store credit is in full.",
+        "text_he": "אפשר להחזיר מוצר סגור אם מודיעים בתוך 7 ימים. מהחזר לכרטיס מנוכים 3%, וזיכוי בחנות הוא מלא.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -34794,9 +35004,30 @@
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://eetcg.com.au/policies/refund-policy",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://eetcg.com.au/policies/refund-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "A refund for a change of mind may be offered within 15 days, with proof of purchase.",
+        "text_he": "החזר על חרטה אפשרי בתוך 15 יום, עם הוכחת קנייה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-25T21:59:00Z",
     "verified_at": "2026-12-25T21:59:00Z"
   },
@@ -34813,7 +35044,26 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "08 8265 7283",
+        "source": {
+          "url": "https://www.gametradersinglefarm.com.au/policies/contact-information",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "email",
+        "value": "website@gametradersinglefarm.com.au",
+        "source": {
+          "url": "https://www.gametradersinglefarm.com.au/policies/contact-information",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.gametradersinglefarm.com.au/products/pre-order-naruto-card-game-booster-display-enter-naruto-uzumaki-nt-01-25th-june-copy",
@@ -34860,9 +35110,30 @@
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.gametradersinglefarm.com.au/policies/refund-policy",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.gametradersinglefarm.com.au/policies/refund-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "A sealed, new item can be sent back within 14 days of purchase. Faults should be reported within 30 days.",
+        "text_he": "מוצר חדש וסגור אפשר להחזיר בתוך 14 יום מהקנייה. על תקלה צריך לדווח בתוך 30 יום.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -34944,9 +35215,30 @@
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://gamersphere.nz/policies/refund-policy",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://gamersphere.nz/policies/refund-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled within one hour.",
+        "text_he": "אפשר לבטל הזמנה בתוך שעה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -35270,7 +35562,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "customerservice@victoryroadcollections.com",
+        "source": {
+          "url": "https://victoryroadcollections.com/policies/refund-policy",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://victoryroadcollections.com/products/template-do-not-list-naruto-tcg-box-copy",
@@ -35364,7 +35666,17 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://victoryroadcollections.com/policies/refund-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "Trading cards and sealed card products cannot be returned. Damaged or wrong items must be reported at once.",
+        "text_he": "אי אפשר להחזיר קלפים ומוצרי קלפים סגורים. על מוצר פגום או שגוי צריך לדווח מיד.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -35462,7 +35774,17 @@
       }
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://isleofgamesaz.com/pages/return-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "Returns within 30 days with a receipt, if the item can still be sold. A 10% fee applies when the packaging was opened but the contents were not.",
+        "text_he": "אפשר להחזיר בתוך 30 יום עם קבלה, אם עדיין אפשר למכור את המוצר. אם האריזה נפתחה והתכולה לא, מנוכים 10%.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -35677,8 +35999,39 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.oasisgames.cl/policies/terms-of-service",
+          "checked_at": "2026-12-26T08:54:50Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.oasisgames.cl/policies/terms-of-service",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders cannot be cancelled, and a delay by the maker is not a reason for a refund.",
+        "text_he": "אי אפשר לבטל הזמנה מוקדמת, ועיכוב אצל היצרן לא מזכה בהחזר.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.oasisgames.cl/policies/refund-policy",
+        "checked_at": "2026-12-26T08:54:50Z",
+        "kind": "retailer_page",
+        "text": "Sealed items bought online can be returned within 10 days. Pre-orders, single cards and booster packs cannot.",
+        "text_he": "אפשר להחזיר מוצר סגור שנקנה באתר בתוך 10 ימים, אבל לא הזמנות מוקדמות, קלפים בודדים וחבילות בוסטר.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
