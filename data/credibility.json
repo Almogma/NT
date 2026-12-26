@@ -7131,7 +7131,7 @@
  },
  {
   "supplier": "rgfk",
-  "checked_at": "2026-12-24T10:25:00Z",
+  "checked_at": "2026-12-26T18:23:45Z",
   "reviews": [
    {
     "platform": "google",
@@ -7155,6 +7155,20 @@
      "en": "Google's rating as quoted by a review site in June 2022. Very few reviews, and all are old.",
      "he": "הדירוג של Google כפי שצוטט באתר ביקורות ביוני 2022. מעט מאוד ביקורות, וכולן ישנות."
     }
+   },
+   {
+    "platform": "google",
+    "url": "https://www.top100.pl/company/4872467/rgfk-gry-fabularne-planszowe-karciane-zabawki",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 324,
+    "themes": [],
+    "checked_at": "2026-12-26T18:23:45Z",
+    "as_of": "2026-12-26T18:23:45Z",
+    "caution": {
+     "en": "Google rating as quoted by a Polish business ranking of 2026, which gives no date for it. It lists the shop at another address in Wrocław. No review text could be read, so nothing is known about paid pre-orders.",
+     "he": "דירוג Google כפי שמצוטט בדירוג עסקים פולני מ-2026, בלי תאריך. החנות מופיעה שם בכתובת אחרת בוורוצלב. לא ניתן היה לקרוא את הביקורות עצמן, ולכן לא ידוע איך היו הזמנות מוקדמות ששולמו."
+    }
    }
   ],
   "findings": [
@@ -7166,6 +7180,26 @@
     "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם עוסק יחיד ב-Opolska 13B, ורוצלב, הכתובת של החנות.",
     "topic": "registration",
     "direction": "supports"
+   },
+   {
+    "url": "https://nipgo.pl/firma/8971845968",
+    "checked_at": "2026-12-26T18:23:45Z",
+    "kind": "third_party_report",
+    "text": "A site that copies the Polish business register dates the business behind the shop to 2 October 2017 and shows it as active.",
+    "text_he": "אתר שמעתיק את מרשם העסקים הפולני מציג את העסק שמאחורי החנות כפעיל, מ-2 באוקטובר 2017.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2017-10-02"
+   },
+   {
+    "url": "https://rdap.dns.pl/domain/rgfk.pl",
+    "checked_at": "2026-12-26T18:23:45Z",
+    "kind": "third_party_report",
+    "text": "The address rgfk.pl was registered on 2019-12-02.",
+    "text_he": "הכתובת rgfk.pl נרשמה בתאריך 2019-12-02.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2019-12-02"
    }
   ],
   "risks": [],
