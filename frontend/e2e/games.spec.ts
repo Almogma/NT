@@ -148,12 +148,14 @@ for (const path of ["", "one-piece/"]) {
   test(`In stock lists only stores scored 65 or more, from high to low, in ${path || "naruto"}`, async ({ page }) => {
     await page.goto(`${path}#/suppliers?to=all`);
     const button = page.locator("[data-ready]");
-    const promised = Number(await button.locator("b").innerText());
     await button.click();
     await expect(page).toHaveURL(/ready=1/);
     await expect(button).toHaveAttribute("aria-current", "true");
     const rows = page.locator("#main .supplier");
-    await expect(rows).toHaveCount(promised);
+    // The live data may arrive after the page opens and change both, so they are read together.
+    const promise = async () => Number(await button.locator("b").innerText());
+    await expect.poll(async () => (await rows.count()) - (await promise())).toBe(0);
+    const promised = await promise();
     await expect(page.locator("#main .group-title")).toHaveCount(0);
     // The figure in the ring. The real data may have no such store on some days, and then the page says so.
     const scores = (await rows.locator("> details > summary").allTextContents()).map((x) => Number(/(\d+) of 100/.exec(x)![1]));
