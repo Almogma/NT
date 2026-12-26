@@ -36,7 +36,7 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 - **Only shops with a score of 70 or more.** Neither a message nor a list shows another shop, or one without a score; the site does. Two exceptions: offers the owner saved stay in `/watchlist`, and a warning about a shop is sent whatever its score.
 - **What is sent** until the owner chooses otherwise (`DEFAULTS` in `settings.ts`): good deals, listings, openings, restocks and price drops, order deadlines, new shops, shipping, official and other Naruto news. The monitoring marks what matters with the tag `push`; the rest is only in the lists. Each kind has a switch in `/settings`.
 - **One Piece** comes as blisters only, single or by the case (`isBlister` in `trust.ts`), with its own list (`/onepiece`) and its own switch.
-- **A round-up** comes at 8, 11, 14, 17, 20 and 23 o'clock (`ROUNDS` in `deliver.ts`): what is new since the last one, what can be ordered, what is watched and what closes soon. With nothing new it comes without a sound. The bot makes it itself and skips events tagged `roundup`, which are for Discord.
+- **A round-up** comes at 8, 11, 14, 17, 20 and 23 o'clock (`ROUNDS` in `deliver.ts`): what is new since the last one, what can be ordered, what is watched and what closes soon. It always comes with a sound, so that silence never looks like a fault. The bot makes it itself and skips events tagged `roundup`, which are for Discord.
 
 ## Security
 

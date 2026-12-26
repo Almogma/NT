@@ -403,8 +403,6 @@ export function roundup(w: World, since: number): Message {
   const today = dayIn(w.now);
   const next = w.data.cards.filter((c) => c.active && isNaruto(c) && reliable(c.supplier) && c.purchase.deadline && c.purchase.deadline >= today && c.purchase.deadline <= dayIn(w.now + 3 * 86_400_000)).toSorted((a, b) => a.purchase.deadline!.localeCompare(b.purchase.deadline!)).slice(0, 2);
   return {
-    // Without news it comes without a sound.
-    silent: !news.length,
     ...plain(
       assemble(v, [
         [`🧭 ${bold(say(w.settings, "round.title"))} · ${v.moment(new Date(w.now).toISOString())}`],

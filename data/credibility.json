@@ -259,13 +259,7 @@
    {
     "platform": "trustpilot",
     "url": "https://uk.trustpilot.com/review/aquitaz.se?page=2",
-    "rating": 2.9,
     "scale": 5,
-    "count": 111,
-    "recent_count": 64,
-    "one_star_percent": 34,
-    "as_of": "2026-12-23T20:32:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -307,12 +301,26 @@
       "latest": "2026-02",
       "text": "Good support during a late delivery.",
       "text_he": "תמיכה טובה בזמן משלוח שהתעכב."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2026-09",
+      "text": "A pre-ordered product did not arrive, and the store blamed a parcel lost on the way from its supplier.",
+      "text_he": "מוצר בהזמנה מוקדמת לא הגיע, והחנות תלתה זאת בחבילה שאבדה בדרך מהספק."
      }
     ],
     "caution": {
      "en": "We read one of three pages of reviews.",
      "he": "קראנו עמוד אחד מתוך שלושה של ביקורות."
-    }
+    },
+    "as_of": "2026-12-25T22:27:49Z",
+    "checked_at": "2026-12-25T22:27:49Z",
+    "rating": 2.9,
+    "count": 111,
+    "recent_count": 64,
+    "one_star_percent": 34
    }
   ],
   "findings": [
@@ -1361,14 +1369,8 @@
    {
     "platform": "trustpilot",
     "url": "https://uk.trustpilot.com/review/dracoon.nl",
-    "rating": 4.1,
     "scale": 5,
-    "count": 133,
-    "recent_count": 22,
-    "one_star_percent": 8,
     "replies_percent": 100,
-    "as_of": "2026-10-10T14:52:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -1395,7 +1397,13 @@
       "text": "A cancelled order was refunded at once.",
       "text_he": "הזמנה שבוטלה הוחזרה מיד."
      }
-    ]
+    ],
+    "as_of": "2026-10-10T14:52:00Z",
+    "checked_at": "2026-12-26T04:27:50Z",
+    "rating": 4.1,
+    "count": 133,
+    "recent_count": 22,
+    "one_star_percent": 8
    }
   ],
   "findings": [
@@ -12963,5 +12971,39 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "2-degree-studio",
+  "checked_at": "2026-12-25T16:28:07Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.moko.com.hk/shoppings/2-degree-studio/",
+    "checked_at": "2026-12-25T16:28:07Z",
+    "kind": "third_party_report",
+    "text": "The MOKO shopping centre lists the store at shop 318, level 3, the same address as on its site.",
+    "text_he": "קניון MOKO מציג את החנות במספר 318, קומה 3, אותה כתובת שמופיעה באתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/2degreestudio.com",
+    "checked_at": "2026-12-25T16:28:07Z",
+    "kind": "third_party_report",
+    "text": "The address 2degreestudio.com was registered on 2020-03-23.",
+    "text_he": "הכתובת 2degreestudio.com נרשמה בתאריך 2020-03-23.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-03-23"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-25T16:28:07Z"
+   }
+  ]
  }
 ]
