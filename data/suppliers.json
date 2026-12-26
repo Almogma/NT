@@ -532,7 +532,26 @@
     "accepts_paypal": null,
     "wholesale": true,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@blackfire.eu",
+        "source": {
+          "url": "https://business.blackfire.eu/imprint/",
+          "checked_at": "2026-12-26T07:58:42Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+49 2102 30592 0",
+        "source": {
+          "url": "https://business.blackfire.eu/imprint/",
+          "checked_at": "2026-12-26T07:58:42Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.naruto-cardgame.com/en/retailers/",
@@ -597,7 +616,19 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.blackfire.eu/de-de/faq",
+          "checked_at": "2026-12-26T07:58:42Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://www.blackfire.eu/en-gb/",
@@ -606,6 +637,15 @@
         "text": "Retailers are asked to register with Blackfire.",
         "text_he": "קמעונאים מתבקשים להירשם ל-Blackfire.",
         "quote": "Register with Blackfire now and benefit from many additional services!",
+        "topic": "wholesale_account"
+      },
+      {
+        "url": "https://www.blackfire.eu/de-de/faq",
+        "checked_at": "2026-12-26T07:58:42Z",
+        "kind": "retailer_page",
+        "text": "Sells to businesses only. A new customer must buy for at least EUR 5,000 within 6 months.",
+        "text_he": "מוכרת לעסקים בלבד. לקוח חדש צריך לקנות ב-5,000 אירו לפחות בתוך 6 חודשים.",
+        "quote": null,
         "topic": "wholesale_account"
       }
     ],
@@ -33323,7 +33363,30 @@
         ]
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.cartemagic.com/ordini-resi-e-garanzia-legale/",
+          "checked_at": "2026-12-26T08:03:53Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://www.cartemagic.com/ordini-resi-e-garanzia-legale/",
+          "checked_at": "2026-12-26T08:03:53Z",
+          "kind": "retailer_page",
+          "text": "Cash on delivery is among the payment methods the shop lists.",
+          "text_he": "תשלום במסירה מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://www.cartemagic.com/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-24-bustine-eng/",
@@ -33333,6 +33396,15 @@
         "text_he": "אפשר להזמין מראש במקדמה של 50%. את היתרה משלמים תוך 7 ימים מהבקשה.",
         "quote": null,
         "topic": "deposit"
+      },
+      {
+        "url": "https://www.cartemagic.com/ordini-resi-e-garanzia-legale/",
+        "checked_at": "2026-12-26T08:03:53Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days of delivery and send the goods back within another 14.",
+        "text_he": "אפשר להתחרט בתוך 14 יום מהמסירה, ולהחזיר את המוצר בתוך 14 יום נוספים.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-25T14:41:00Z",
@@ -35277,6 +35349,17 @@
           "kind": "retailer_page",
           "text": "PayPal appears among the payment methods.",
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://victoryroadcollections.com/",
+          "checked_at": "2026-12-26T08:03:53Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
       }
