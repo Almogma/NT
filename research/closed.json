@@ -123,5 +123,7 @@
   {"host": "altairtcg.com", "reason": "Its terms bar robots and AI agents."},
   {"host": "carousell.sg", "reason": "Its terms bar robots or scraping."},
   {"host": "kryptonitekollectibles.com", "reason": "Its terms bar robots or scraping."},
-  {"host": "zcgamestcg.com", "reason": "Its terms bar robots or scraping."}
+  {"host": "zcgamestcg.com", "reason": "Its terms bar robots or scraping."},
+  {"host": "dreamwizards.com", "reason": "Its robots.txt refuses programs."},
+  {"host": "tcgcollectors.com.au", "reason": "Its robots.txt refuses programs."}
 ]
