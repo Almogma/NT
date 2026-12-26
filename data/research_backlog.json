@@ -341,17 +341,6 @@
     "found_at": "2026-12-23T19:19:00Z"
   },
   {
-    "id": "isle-of-games",
-    "name": "Isle of Games",
-    "country": "US",
-    "website": "https://isleofgamesaz.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. Its checkout ships only within the US.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג בוקס NT-01 בחנות הזו. הקופה שלה שולחת רק בתוך ארה\"ב.",
-    "next_step": "Low priority. Add it only for use with a US forwarder.",
-    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מארה\"ב.",
-    "found_at": "2026-12-23T19:00:00Z"
-  },
-  {
     "id": "jpstr-ph",
     "name": "JPSTR PH",
     "country": "PH",
@@ -416,17 +405,6 @@
     "next_step": "Verify on Bandai pages and find a trade contact.",
     "next_step_he": "לאמת בדפי Bandai ולאתר איש קשר לסיטונאות.",
     "found_at": "2026-12-23T18:59:30Z"
-  },
-  {
-    "id": "mayener-fantasyland",
-    "name": "Mayener Fantasyland",
-    "country": "DE",
-    "website": "https://mayener-fantasyland.de/",
-    "reason": "A comparison page shows an NT-01 English display at EUR 149.99 (sold out); the shop page could not be fetched.",
-    "reason_he": "אתר השוואה מציג תצוגת NT-01 באנגלית ב-149.99 אירו (אזלה); דף החנות לא נטען.",
-    "next_step": "Open the shop in a browser and check the listing and shipping countries.",
-    "next_step_he": "לפתוח את החנות בדפדפן ולבדוק את המוצר ואת מדינות המשלוח.",
-    "found_at": "2026-12-23T19:00:00Z"
   },
   {
     "id": "metagames",
@@ -715,17 +693,6 @@
     "found_at": "2026-12-23T19:10:00Z"
   },
   {
-    "id": "tradingtcg-pt",
-    "name": "TradingTCG",
-    "country": "PT",
-    "website": "https://tradingtcg.com/",
-    "reason": "Its NT-01 page is sold out and shows no price. It names a physical store in Paços de Ferreira and shipping across Europe.",
-    "reason_he": "דף NT-01 שלה מסומן כאזל ובלי מחיר. מצוינים חנות פיזית ב-Paços de Ferreira ומשלוח ברחבי אירופה.",
-    "next_step": "Read its country list, company details and independent reviews.",
-    "next_step_he": "לקרוא את רשימת המדינות, פרטי החברה וביקורות עצמאיות.",
-    "found_at": "2026-12-24T04:30:02Z"
-  },
-  {
     "id": "vaultgames-au",
     "name": "Vault Games",
     "country": "AU",
@@ -734,17 +701,6 @@
     "reason_he": "רשימת המדינות בקופה כוללת רק את אוסטרליה, ניו זילנד וארה\"ב. בדף הבית לא מופיע משחק קלפים של Bandai. היא מקבלת PayPal.",
     "next_step": "Low priority. Look again if it starts to sell Bandai card games.",
     "next_step_he": "עדיפות נמוכה. לבדוק שוב אם תתחיל למכור משחקי קלפים של Bandai.",
-    "found_at": "2026-12-23T19:00:00Z"
-  },
-  {
-    "id": "victory-road-collections",
-    "name": "Victory Road Collections",
-    "country": "US",
-    "website": "https://victoryroadcollections.com/",
-    "reason": "A fan site (hokagetcg.com) lists an NT-01 box at this shop. Its checkout ships only within the US.",
-    "reason_he": "אתר מעריצים (hokagetcg.com) מציג בוקס NT-01 בחנות הזו. הקופה שלה שולחת רק בתוך ארה\"ב.",
-    "next_step": "Low priority. Add it only for use with a US forwarder.",
-    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח מארה\"ב.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -1309,17 +1265,6 @@
     "found_at": "2026-12-24T22:28:00Z"
   },
   {
-    "id": "krucis-games",
-    "name": "Krucis Games",
-    "country": "ES",
-    "website": null,
-    "reason": "Has a page for the English NT-01 box with no price yet, only an email notice. It says it ships across Spain.",
-    "reason_he": "יש לה עמוד לבוקס NT-01 באנגלית, עדיין בלי מחיר, ואפשר רק לבקש הודעה במייל. כתוב שהיא שולחת בתוך ספרד.",
-    "next_step": "Look again when it sets a price.",
-    "next_step_he": "לבדוק שוב כשיתפרסם מחיר.",
-    "found_at": "2026-12-24T22:28:00Z"
-  },
-  {
     "id": "dragon-world-store",
     "name": "Dragon World Store",
     "country": "CZ",
@@ -1372,17 +1317,6 @@
     "reason_he": "בעמוד שלה לבוקס NT-01 באנגלית אין מחיר, רק \"בדרך, צרו קשר\". עמוד המשלוחים וההחזרות עדיין תבנית ריקה.",
     "next_step": "Look again when it sets a price and writes its shipping terms.",
     "next_step_he": "לבדוק שוב כשיתפרסמו מחיר ותנאי משלוח.",
-    "found_at": "2026-12-24T22:28:00Z"
-  },
-  {
-    "id": "gameshop360-it",
-    "name": "GameShop360",
-    "country": "IT",
-    "website": "https://www.gameshop360.it/",
-    "reason": "A comparison page (hokagetcg.com/shop) lists it without a price.",
-    "reason_he": "אתר השוואה (hokagetcg.com/shop) מציג אותה בלי מחיר.",
-    "next_step": "Read its terms, then its Naruto page and shipping.",
-    "next_step_he": "לקרוא את התקנון, ואז את עמוד נארוטו והמשלוחים.",
     "found_at": "2026-12-24T22:28:00Z"
   },
   {
@@ -1562,17 +1496,6 @@
     "found_at": "2026-12-25T15:03:00Z"
   },
   {
-    "id": "team-samuringer",
-    "name": "Team-Samuringer",
-    "country": "DE",
-    "website": "https://www.team-samuringer.com/",
-    "reason": "A shop in Eschweiler, Germany. Lists the English NT-01 box at EUR 149.99, sold out. Its checkout ships to 20 European countries, without Israel or the US.",
-    "reason_he": "חנות ב-Eschweiler בגרמניה. מציגה את בוקס NT-01 באנגלית ב-149.99 אירו, אזל. הקופה שלה שולחת אל 20 מדינות באירופה, בלי ישראל וארה\"ב.",
-    "next_step": "Low priority. Add it only for use with a European forwarder.",
-    "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח באירופה.",
-    "found_at": "2026-12-25T16:28:07Z"
-  },
-  {
     "id": "northline-distribution",
     "name": "Northline Distribution",
     "country": "SI",
@@ -1626,17 +1549,6 @@
     "next_step": "None unless it starts shipping abroad.",
     "next_step_he": "אין, אלא אם תתחיל לשלוח לחו\"ל.",
     "found_at": "2026-12-26T06:02:00Z"
-  },
-  {
-    "id": "kabenzots-es",
-    "name": "Kabenzots",
-    "country": "ES",
-    "website": "https://kabenzots.com/",
-    "reason": "A shop in Girona, Spain. Listed the English NT-01 box at EUR 130 and the starter decks at EUR 22.50, all sold out. It mentions free shipping only to mainland Spain, and no shipping abroad was found.",
-    "reason_he": "חנות בז'ירונה, ספרד. הציגה בוקס NT-01 באנגלית ב-130 אירו וחפיסות פתיחה ב-22.50 אירו, הכול אזל. מוזכר בה משלוח חינם רק לספרד היבשתית, ולא נמצא משלוח לחו\"ל.",
-    "next_step": "Read its shipping page for countries abroad.",
-    "next_step_he": "לקרוא בעמוד המשלוחים אם יש מדינות בחו\"ל.",
-    "found_at": "2026-12-26T07:31:00Z"
   },
   {
     "id": "zillerstore-it",
