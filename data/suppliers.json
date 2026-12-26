@@ -38889,5 +38889,135 @@
     ],
     "discovered_at": "2026-12-26T15:02:00Z",
     "verified_at": "2026-12-26T15:02:00Z"
+  },
+  {
+    "id": "unicorn-cards-uk",
+    "name": "Unicorn Cards",
+    "country": "GB",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://unicorncards.co.uk/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@unicorncards.co.uk",
+        "source": {
+          "url": "https://unicorncards.co.uk/terms-and-conditions",
+          "checked_at": "2026-12-26T21:04:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://unicorncards.co.uk/terms-and-conditions",
+        "checked_at": "2026-12-26T21:04:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Unicorn Cards and Games Ltd, number 15821487, VAT number GB482313403.",
+        "text_he": "מציינת את החברה Unicorn Cards and Games Ltd, מספר 15821487, מספר מע\"מ GB482313403.",
+        "quote": null
+      },
+      {
+        "url": "https://unicorncards.co.uk/contactus",
+        "checked_at": "2026-10-27T12:11:00Z",
+        "kind": "retailer_page",
+        "text": "Its menu has One Piece, Dragon Ball, Digimon and Gundam. Naruto was not in the menu.",
+        "text_he": "בתפריט שלה יש One Piece, ‏Dragon Ball, ‏Digimon ו-Gundam. נארוטו לא הופיע בתפריט.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Saltaire",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "digimon",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://unicorncards.co.uk/international_shipping"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://unicorncards.co.uk/international_shipping",
+          "checked_at": "2026-12-26T21:04:00Z",
+          "kind": "retailer_page",
+          "text": "Ships to the US, Canada, Europe, Australia, parts of Asia and \"other countries\". Israel is not named.",
+          "text_he": "שולחת לארה\"ב, לקנדה, לאירופה, לאוסטרליה, לחלק מאסיה ול\"מדינות אחרות\". ישראל לא מוזכרת בשם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://unicorncards.co.uk/international_shipping",
+            "checked_at": "2026-12-26T21:04:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in its list of destinations. It warns that import fees may be added.",
+            "text_he": "ארה\"ב מופיעה ברשימת היעדים שלה, עם אזהרה שייתכנו תשלומי יבוא.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://unicorncards.co.uk/terms-and-conditions",
+          "checked_at": "2026-12-26T21:04:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among its payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שלה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://unicorncards.co.uk/terms-and-conditions",
+          "checked_at": "2026-12-26T21:04:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa, Mastercard and American Express.",
+          "text_he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://unicorncards.co.uk/terms-and-conditions",
+        "checked_at": "2026-12-26T21:04:00Z",
+        "kind": "retailer_page",
+        "text": "Unopened goods can be cancelled up to 14 days after they arrive. The buyer pays the return delivery.",
+        "text_he": "אפשר לבטל עד 14 יום אחרי שהמוצר מגיע, אם לא נפתח. הקונה משלם על ההחזרה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-26T21:04:00Z",
+    "verified_at": "2026-12-26T21:04:00Z"
   }
 ]
