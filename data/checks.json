@@ -72,11 +72,19 @@
     "reason": "barred"
   },
   {
-    "ref": "gts",
+    "ref": "dungeon-marvels",
     "topic": "contact",
-    "attempted_at": "2026-12-24T10:25:52.678252Z",
+    "attempted_at": "2026-12-26T04:28:05.084177Z",
     "verified_at": null,
     "failures": 1,
+    "reason": "unreachable"
+  },
+  {
+    "ref": "gts",
+    "topic": "contact",
+    "attempted_at": "2026-12-26T04:28:05.912957Z",
+    "verified_at": null,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -200,6 +208,14 @@
     "reason": null
   },
   {
+    "ref": "phd",
+    "topic": "contact",
+    "attempted_at": "2026-12-26T04:28:07.564508Z",
+    "verified_at": "2026-12-26T04:28:07.564508Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "pizzacards-il",
     "topic": "contact",
     "attempted_at": "2026-12-25T04:31:46.183073Z",
@@ -234,9 +250,9 @@
   {
     "ref": "smartoys",
     "topic": "contact",
-    "attempted_at": "2026-12-24T22:31:23.745313Z",
+    "attempted_at": "2026-12-26T04:27:55.358804Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -246,6 +262,14 @@
     "verified_at": "2026-12-24T04:30:34.941300Z",
     "failures": 0,
     "reason": null
+  },
+  {
+    "ref": "universal-ca",
+    "topic": "contact",
+    "attempted_at": "2026-12-26T04:28:06.733149Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "offer:aquitaz/nt-01-ja/booster_box",
@@ -336,6 +360,14 @@
     "reason": null
   },
   {
+    "ref": "offer:fantasy-sphere/dp-01-en/double_pack",
+    "topic": "listing",
+    "attempted_at": "2026-12-26T04:27:53.706198Z",
+    "verified_at": "2026-12-26T04:27:53.706198Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:gameology/nt-01-en/booster_box",
     "topic": "listing",
     "attempted_at": "2026-12-25T16:28:22.237933Z",
@@ -386,8 +418,8 @@
   {
     "ref": "offer:jumanji/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-24T22:24:51.138659Z",
-    "verified_at": "2026-12-24T22:24:51.138659Z",
+    "attempted_at": "2026-12-26T04:27:52.897081Z",
+    "verified_at": "2026-12-26T04:27:52.897081Z",
     "failures": 0,
     "reason": null
   },
@@ -410,9 +442,9 @@
   {
     "ref": "offer:kritik/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T16:28:29.700871Z",
+    "attempted_at": "2026-12-26T04:27:51.251663Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -514,9 +546,9 @@
   {
     "ref": "offer:prime-game-it/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T16:28:30.479401Z",
+    "attempted_at": "2026-12-26T04:27:52.097514Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -594,16 +626,16 @@
   {
     "ref": "playmat-arriving-en/global/accessory",
     "topic": "msrp",
-    "attempted_at": "2026-12-24T22:31:29.468632Z",
-    "verified_at": "2026-12-24T22:31:29.468632Z",
+    "attempted_at": "2026-12-26T04:28:08.400868Z",
+    "verified_at": "2026-12-26T04:28:08.400868Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "playmat-arriving-ja/japan/accessory",
     "topic": "msrp",
-    "attempted_at": "2026-12-24T22:31:30.434186Z",
-    "verified_at": "2026-12-24T22:31:30.434186Z",
+    "attempted_at": "2026-12-26T04:28:09.237349Z",
+    "verified_at": "2026-12-26T04:28:09.237349Z",
     "failures": 0,
     "reason": null
   },
@@ -704,6 +736,22 @@
     "reason": null
   },
   {
+    "ref": "deckoutden",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T04:27:57.812107Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "dungeon-marvels",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T04:28:01.848006Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
     "ref": "gameology",
     "topic": "payments",
     "attempted_at": "2026-12-25T22:28:02.366289Z",
@@ -730,9 +778,9 @@
   {
     "ref": "gts",
     "topic": "payments",
-    "attempted_at": "2026-12-24T10:25:51.129964Z",
+    "attempted_at": "2026-12-26T04:28:02.661994Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -888,6 +936,14 @@
     "reason": "unclear"
   },
   {
+    "ref": "phd",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T04:28:04.278964Z",
+    "verified_at": "2026-12-26T04:28:04.278964Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "pizzacards-il",
     "topic": "payments",
     "attempted_at": "2026-12-25T04:31:46.092555Z",
@@ -968,6 +1024,22 @@
     "reason": null
   },
   {
+    "ref": "the-booster-box-us",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T04:27:56.168750Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "universal-ca",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T04:28:03.482497Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "dp-01-en",
     "topic": "product",
     "attempted_at": "2026-12-25T10:30:04.139714Z",
@@ -1014,6 +1086,14 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "dracoon",
+    "topic": "reviews",
+    "attempted_at": "2026-12-26T04:27:54.540383Z",
+    "verified_at": "2026-12-26T04:27:54.540383Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "hobbydigi",
@@ -1160,6 +1240,22 @@
     "reason": null
   },
   {
+    "ref": "deckoutden",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T04:27:56.992571Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "dungeon-marvels",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T04:27:58.617079Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
     "ref": "gameology",
     "topic": "shipping",
     "attempted_at": "2026-12-24T04:30:34.941239Z",
@@ -1186,9 +1282,9 @@
   {
     "ref": "gts",
     "topic": "shipping",
-    "attempted_at": "2026-12-24T10:25:51.922471Z",
+    "attempted_at": "2026-12-26T04:27:59.446716Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -1288,6 +1384,14 @@
     "reason": "unclear"
   },
   {
+    "ref": "phd",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T04:28:01.065891Z",
+    "verified_at": "2026-12-26T04:28:01.065891Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "rgfk",
     "topic": "shipping",
     "attempted_at": "2026-12-25T04:31:46.997689Z",
@@ -1326,5 +1430,13 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unreachable"
+  },
+  {
+    "ref": "universal-ca",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T04:28:00.259114Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
   }
 ]

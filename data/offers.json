@@ -44,7 +44,7 @@
     "max_per_customer": null,
     "note": "The page shows both pre-order and out-of-stock labels. Ask before relying on it.",
     "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-26T04:27:50Z",
     "status": "unverified"
   },
   {
@@ -185,7 +185,7 @@
     "max_per_customer": 3,
     "note": "First-day copies are gone. Waiting list only.",
     "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
-    "checked_at": "2026-12-24T00:42:00Z",
+    "checked_at": "2026-12-25T13:09:00Z",
     "status": "unverified"
   },
   {
@@ -476,7 +476,7 @@
     "max_per_customer": 1,
     "note": "First delivery fully booked (\"Första leveransen fullbokad\").",
     "url": "https://alphaspel.se/3153-digimon-card-game/366172-naruto-card-game-naruto-uzumaki-nt-01-booster-display-24",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-26T04:27:50Z",
     "status": "unverified"
   },
   {
@@ -647,7 +647,7 @@
     "max_per_customer": null,
     "note": "Pre-orders close on 28 December 2026. Allocation is not guaranteed.",
     "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-    "checked_at": "2026-12-24T13:35:48Z",
+    "checked_at": "2026-12-26T04:27:50Z",
     "status": "unverified"
   },
   {
@@ -723,11 +723,11 @@
       "currency": "MXN"
     },
     "state": "preorder",
-    "quantity": 8,
+    "quantity": 5,
     "max_per_customer": 1,
     "note": "Ships in August 2027, by the page.",
     "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-26T04:27:50Z",
     "status": "unverified"
   },
   {
@@ -1608,7 +1608,7 @@
     "max_per_customer": null,
     "note": "Shown as a pre-order but not sold on the site now. The shop gives 25 June 2027, other shops 20 August 2027.",
     "url": "https://en.fantasysphere.net/product/double-pack-set-vol-1-naruto-cg-dp-01-en-10046013",
-    "checked_at": "2026-12-24T22:28:00Z",
+    "checked_at": "2026-12-26T04:27:50Z",
     "status": "unverified",
     "title": "Double Pack - Set Vol.1 - Naruto CG - DP-01 - EN"
   },
@@ -1807,5 +1807,73 @@
     "checked_at": "2026-12-25T00:40:00Z",
     "status": "unverified",
     "title": "Box Naruto Card Game ENTER: Naruto Uzumaki [NT-01] ENG"
+  },
+  {
+    "supplier": "hobbytown-my",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 499.95,
+      "currency": "MYR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Out of stock. The page names no language. Read here as the English edition, by its release date of 25 June 2027.",
+    "url": "https://hobbytown.com.my/collections/naruto-tcg",
+    "checked_at": "2026-12-26T04:27:50Z",
+    "status": "unverified",
+    "title": "Naruto - TCG - ENTER: Naruto Uzumaki [NT-01] Booster Box"
+  },
+  {
+    "supplier": "hobbytown-my",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 69.95,
+      "currency": "MYR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Out of stock. The page names no language. Read here as the English edition, by its release date of 25 June 2027.",
+    "url": "https://hobbytown.com.my/collections/naruto-tcg",
+    "checked_at": "2026-12-26T04:27:50Z",
+    "status": "unverified",
+    "title": "Naruto - TCG - STARTER DECK Naruto Uzumaki [ST-01]"
+  },
+  {
+    "supplier": "hobbytown-my",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 69.95,
+      "currency": "MYR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Out of stock. The page names no language. Read here as the English edition, by its release date of 25 June 2027.",
+    "url": "https://hobbytown.com.my/collections/naruto-tcg",
+    "checked_at": "2026-12-26T04:27:50Z",
+    "status": "unverified",
+    "title": "Naruto - TCG - STARTER DECK Sasuke Uchiha [ST-02]"
+  },
+  {
+    "supplier": "hobbytown-my",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 69.95,
+      "currency": "MYR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Out of stock. The page names no language. Read here as the English edition, by its release date of 25 June 2027.",
+    "url": "https://hobbytown.com.my/collections/naruto-tcg",
+    "checked_at": "2026-12-26T04:27:50Z",
+    "status": "unverified",
+    "title": "Naruto - TCG - STARTER DECK Gaara [ST-03]"
   }
 ]
