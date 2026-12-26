@@ -14401,7 +14401,7 @@
  },
  {
   "supplier": "house-of-cards-and-figures",
-  "checked_at": "2026-12-26T08:59:04Z",
+  "checked_at": "2026-12-26T09:31:19Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -14438,13 +14438,33 @@
     "as_of": "2026-12-26T08:59:04Z"
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/801407438",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's tax number as active, for the company the shop names and at its store's address.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המס של החנות פעיל, על שם החברה שהחנות מציינת ובכתובת החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/cardsandfigures.com",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "third_party_report",
+    "text": "The address cardsandfigures.com was registered on 2021-08-02.",
+    "text_he": "הכתובת cardsandfigures.com נרשמה בתאריך 2021-08-02.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-08-02"
+   }
+  ],
   "risks": [],
   "searched": []
  },
  {
   "supplier": "gaming-galaxy-gr",
-  "checked_at": "2026-12-26T08:59:04Z",
+  "checked_at": "2026-12-26T09:31:19Z",
   "reviews": [
    {
     "platform": "other",
@@ -14478,6 +14498,25 @@
     "text_he": "אתר Skroutz מציג את החברה ב-Alimou Avenue 127 בארגירופולי, עם מספר הרישום שלה.",
     "topic": "premises",
     "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/800470153",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's tax number as active, for the company the shop names and at its store's address.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המס של החנות פעיל, על שם החברה שהחנות מציינת ובכתובת החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.skroutz.gr/shop/3940/G-Galaxy",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "third_party_report",
+    "text": "The Skroutz marketplace says the shop has sold there for more than ten years.",
+    "text_he": "אתר Skroutz כותב שהחנות מוכרת שם יותר מעשר שנים.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2016-12-26"
    }
   ],
   "risks": [],
@@ -14485,7 +14524,7 @@
  },
  {
   "supplier": "crystal-lotus-gr",
-  "checked_at": "2026-12-26T08:59:04Z",
+  "checked_at": "2026-12-26T09:31:19Z",
   "reviews": [
    {
     "platform": "other",
@@ -14526,6 +14565,16 @@
     "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המס של החנות פעיל, על שם Lotus Group ב-Skouze 3 באתונה.",
     "topic": "registration",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.skroutz.eu/shop/7975/Crystal-Lotus",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "third_party_report",
+    "text": "The Skroutz marketplace says the shop has sold there for more than five years.",
+    "text_he": "אתר Skroutz כותב שהחנות מוכרת שם יותר מחמש שנים.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-12-26"
    }
   ],
   "risks": [],
@@ -14598,6 +14647,306 @@
     "text": "A Spanish directory with 54 written opinions lists the store at Blasco de Garay 36 in Madrid.",
     "text_he": "מדריך עסקים ספרדי עם 54 חוות דעת מציג את החנות ב-Blasco de Garay 36 במדריד.",
     "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "trader-online-de",
+  "checked_at": "2026-12-26T09:31:19Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://ie.trustpilot.com/review/trader-online.de",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 263,
+    "recent_count": 262,
+    "one_star_percent": 2,
+    "themes": [
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the prices.",
+      "text_he": "קונים משבחים את המחירים."
+     }
+    ],
+    "checked_at": "2026-12-26T09:31:19Z",
+    "as_of": "2026-12-26T09:31:19Z"
+   },
+   {
+    "platform": "trusted_shops",
+    "url": "https://www.trustedshops.de/bewertung/info_XF90D5266AE3F1FB2B43D157B2433D468.html",
+    "rating": 4.88,
+    "scale": 5,
+    "count": 32887,
+    "one_star_percent": 1,
+    "invited": true,
+    "as_of": "2026-12-25T14:01:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast delivery.",
+      "text_he": "קונים משבחים משלוח מהיר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise careful packing.",
+      "text_he": "קונים משבחים אריזה קפדנית.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some buyers find prices or shipping of small orders high.",
+      "text_he": "חלק מהקונים חושבים שהמחירים או דמי המשלוח על הזמנות קטנות גבוהים.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-26T09:31:19Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/814042875",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's VAT number as active. It does not show a name.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ של החנות פעיל. הוא לא מציג שם.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://trader-online.de/en/imprint-1/",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "retailer_page",
+    "text": "The shop publishes its company name, register number and VAT number.",
+    "text_he": "החנות מפרסמת את שם החברה, מספר הרישום ומספר המע\"מ.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.trustedshops.de/bewertung/info_XF90D5266AE3F1FB2B43D157B2433D468.html",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "third_party_report",
+    "text": "Trusted Shops has collected reviews of the shop since 2021-03-23.",
+    "text_he": "אתר Trusted Shops אוסף ביקורות על החנות מאז 2021-03-23.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-03-23"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "bescards-nl",
+  "checked_at": "2026-12-26T09:31:19Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/bescards.com",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 6125,
+    "recent_count": 847,
+    "one_star_percent": 5,
+    "invited": true,
+    "replies_percent": 49,
+    "as_of": "2026-11-01T10:42:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast shipping.",
+      "text_he": "קונים משבחים משלוח מהיר."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer writes that an order was never sent.",
+      "text_he": "קונה אחד כותב שהזמנה מעולם לא נשלחה.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise good packing.",
+      "text_he": "קונים משבחים אריזה טובה."
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some buyers received dented or squashed boxes.",
+      "text_he": "חלק מהקונים קיבלו בוקסים מעוכים.",
+      "latest": "2026-10"
+     }
+    ],
+    "checked_at": "2026-12-26T09:31:19Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/bescards.com",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "third_party_report",
+    "text": "The address bescards.com was registered on 2021-01-28.",
+    "text_he": "הכתובת bescards.com נרשמה בתאריך 2021-01-28.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-01-28"
+   },
+   {
+    "url": "https://bescards.com/policies/terms-of-service",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "retailer_page",
+    "text": "The terms name BesCards B.V., its Dutch chamber of commerce number and its address in Rotterdam.",
+    "text_he": "התקנון מציין את BesCards B.V., את מספר הרישום שלה בלשכת המסחר ההולנדית ואת הכתובת ברוטרדם.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "magic-madhouse",
+  "checked_at": "2026-12-26T09:31:19Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/www.magicmadhouse.co.uk",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 45806,
+    "recent_count": 5100,
+    "one_star_percent": 3,
+    "invited": true,
+    "replies_percent": 49,
+    "as_of": "2026-10-30T12:52:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast delivery.",
+      "text_he": "קונים משבחים משלוח מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise careful packing.",
+      "text_he": "קונים משבחים אריזה קפדנית."
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some buyers received bent cards or damaged boxes.",
+      "text_he": "חלק מהקונים קיבלו קלפים כפופים או אריזות פגומות."
+     }
+    ],
+    "checked_at": "2026-12-26T09:31:19Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://uk.globaldatabase.com/company/magic-madhouse-limited",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "third_party_report",
+    "text": "A company directory shows Magic Madhouse Limited, number 07969584, as active.",
+    "text_he": "מדריך חברות מציג את Magic Madhouse Limited, מספר 07969584, כחברה פעילה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://uk.globaldatabase.com/company/magic-madhouse-limited",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "third_party_report",
+    "text": "The company was founded on 2012-02-29.",
+    "text_he": "החברה הוקמה בתאריך 2012-02-29.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2012-02-29"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "metagame-hu",
+  "checked_at": "2026-12-26T09:31:19Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://maexx.eu/metagame-kartya-es-tarsasjatek-bolt/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 485,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Reviewers praise fast and accurate deliveries.",
+      "text_he": "מבקרים משבחים משלוחים מהירים ומדויקים."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Reviewers praise the helpful staff.",
+      "text_he": "מבקרים משבחים את הצוות העוזר."
+     }
+    ],
+    "checked_at": "2026-12-26T09:31:19Z",
+    "as_of": "2026-12-26T09:31:19Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/HU/vat/24185321",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's tax number as active, for the company the shop names and at its store's address.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המס של החנות פעיל, על שם החברה שהחנות מציינת ובכתובת החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "red-goblin-ro",
+  "checked_at": "2026-12-26T09:31:19Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/RO/vat/24591630",
+    "checked_at": "2026-12-26T09:31:19Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's tax number as active, for Red Goblin SRL.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המס של החנות פעיל, על שם Red Goblin SRL.",
+    "topic": "registration",
     "direction": "supports"
    }
   ],
