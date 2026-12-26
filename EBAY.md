@@ -40,7 +40,7 @@ eBay מחייבת כל אפליקציה לקבל הודעה כשמשתמש מו�
 <div dir="ltr">
 
 ```
-The application searches public Buy It Now listings of one trading card game through the Browse API.
+The application searches public Buy It Now listings of two trading card games through the Browse API.
 It does not request, store or log any eBay user data: seller fields in the response are discarded.
 Public listing data (title, price, condition, country, shipping cost, link) is never shown when
 older than six hours. Each run, about every three hours, overwrites or deletes the previous
@@ -88,13 +88,14 @@ listings. No history of eBay listings is kept.
 
 ```
 What the application does
-A free, public website that follows the release of one trading card game (Bandai's Naruto Card Game).
+A free, public website that follows two trading card games of Bandai (Naruto and One Piece).
 It would show public Buy It Now listings of sealed products on a separate eBay page, and send the
 visitor to the listing on eBay to buy. There is no checkout, bidding or automatic purchase.
 
 API and calls
 Browse API, item_summary/search only, with an application token.
-About 27 searches every three hours, roughly 250 calls a day, on eight eBay sites.
+About 110 searches every three hours, by name and by barcode, roughly 900 calls a day, on eight
+eBay sites.
 
 Data handling
 Title, price, condition, country, shipping cost and link are shown with the time they were read.
@@ -109,7 +110,7 @@ suggestions, statistics or training. Seller data is discarded and never stored.
 
 ## מה החיבור עושה ולא עושה
 
-- מחפש מוצרים סגורים בשמונה אתרים של eBay, כל שלוש שעות בערך, ובודק אילו מודעות נשלחות לישראל.
+- מחפש מוצרים סגורים, לפי שם ולפי ברקוד, בשמונה אתרים של eBay, כל שלוש שעות בערך, ובודק אילו מודעות נשלחות לישראל.
 - לא שומר שום פרט על המוכר. לכן גם אין למודעות האלה ציון אמינות, והן לעולם לא יסומנו כהזדמנות חמה.
 - לא משווה את המודעות לחנויות אחרות ולא למחיר הרשמי, ולא שומר היסטוריית מחירים. הרישיון של eBay אוסר על השוואה כזאת בתצוגה, ועל הצעת מחירים לפי המודעות שלה.
 - לא מציג מודעה שנקראה לפני יותר משש שעות. כל קריאה מחליפה את הקודמת, והמודעות לא נשמרות בהיסטוריה של המאגר, בדוחות או ביומן ההרצות.

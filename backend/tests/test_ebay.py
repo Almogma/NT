@@ -10,7 +10,7 @@ from pinned import pinned
 from test_daily import NOW
 
 from ntintel import ebay
-from ntintel.dataset import DATA_DIR, read_dataset
+from ntintel.dataset import DATA_DIR, Barcode, read_dataset
 
 ENV = {"EBAY_CLIENT_ID": "name-of-app", "EBAY_CLIENT_SECRET": "very-secret"}
 BOX = {
@@ -131,6 +131,49 @@ def test_shipping_to_israel_is_claimed_only_by_the_search_that_asked_for_it(gith
 )
 def test_other_games_and_broken_rows_are_left_out(github, data, change):
     assert read(github, data, Shop([BOX | change])).items == []
+
+
+def test_a_box_is_also_found_by_its_barcode(github, data):
+    """Its name in another language says too little without the code."""
+    row = BOX | {"title": "Bandai Display ENTER: Naruto Uzumaki, 24 Booster, neu"}
+
+    class ByCode(Shop):
+        def answer(self, request):
+            answer = super().answer(request)
+            asked = parse_qs(request.url.query.decode())
+            assert not ("gtin" in asked and "q" in asked)  # eBay refuses both together
+            by_code = asked.get("gtin") == ["810233920491"]
+            if request.method == "GET" and not by_code:
+                return httpx.Response(200, json={})
+            return answer
+
+    kinds = [("booster_box", "810233920491"), ("booster_pack", "810233920484")]
+    codes = [
+        Barcode(unit=u, value=v, type="upc", status="verified", sources=data.products[0].sources)
+        for u, v in kinds
+    ]
+    data = data.model_copy(
+        update={
+            "products": [
+                p.model_copy(update={"barcodes": codes if p.id == "nt-01-en" else []})
+                for p in data.products
+            ]
+        }
+    )
+    assert ebay.barcodes(data) == ["810233920491"]  # no single packs
+    [item] = read(github, data, ByCode([row])).items
+    assert (item.product, item.unit, item.ships_to_israel) == ("nt-01-en", "booster_box", True)
+
+
+def test_what_the_words_found_stays_when_a_barcode_fails(github, data):
+    class NoCodes(Shop):
+        def answer(self, request):
+            if b"gtin" in request.url.query:
+                return httpx.Response(400, json={})
+            return super().answer(request)
+
+    record = read(github, data, NoCodes())
+    assert record.problem is None and len(record.items) == 1
 
 
 def test_it_is_read_about_every_three_hours(github, data):

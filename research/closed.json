@@ -125,5 +125,6 @@
   {"host": "kryptonitekollectibles.com", "reason": "Its terms bar robots or scraping."},
   {"host": "zcgamestcg.com", "reason": "Its terms bar robots or scraping."},
   {"host": "dreamwizards.com", "reason": "Its robots.txt refuses programs."},
-  {"host": "tcgcollectors.com.au", "reason": "Its robots.txt refuses programs."}
+  {"host": "tcgcollectors.com.au", "reason": "Its robots.txt refuses programs."},
+  {"host": "manacore.ca", "reason": "Its terms bar robots, scraping and AI tools."}
 ]
