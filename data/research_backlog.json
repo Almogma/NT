@@ -1659,5 +1659,38 @@
     "next_step": "Look again when it shows a real price.",
     "next_step_he": "לבדוק שוב כשיופיע מחיר אמיתי.",
     "found_at": "2026-12-26T07:31:00Z"
+  },
+  {
+    "id": "kaissa-gr",
+    "name": "Kaissa",
+    "country": "GR",
+    "website": "https://kaissagames.com/",
+    "reason": "A Greek chain of board game shops, run by ELEAND S.A. in Athens, that sells One Piece boxes and packs. No Naruto Card Game is listed. Its shipping page gives a price abroad only for Cyprus, EUR 40.",
+    "reason_he": "רשת יוונית של חנויות משחקים, של חברת ELEAND S.A. מאתונה, שמוכרת בוקסים וחבילות של One Piece. נארוטו לא מופיע. בעמוד המשלוחים יש מחיר לחו\"ל רק לקפריסין, 40 אירו.",
+    "next_step": "Ask whether it will carry NT-01 and deliver to Israel.",
+    "next_step_he": "לשאול אם תמכור NT-01 ואם תשלח לישראל.",
+    "found_at": "2026-12-26T07:36:00Z"
+  },
+  {
+    "id": "syndiq-games-gr",
+    "name": "SyndiQ Games",
+    "country": "GR",
+    "website": "https://syndiqgames.com/",
+    "reason": "A card shop in Argyroupoli, Athens. Its release calendar has no entry for Bandai's Naruto Card Game, only another Naruto game, Mythos. No list of countries was found.",
+    "reason_he": "חנות קלפים בארגירופולי, אתונה. בלוח ההשקות שלה אין את משחק הקלפים של נארוטו מבית Bandai, רק משחק נארוטו אחר, Mythos. לא נמצאה רשימת מדינות.",
+    "next_step": "Look again in January for NT-01.",
+    "next_step_he": "לבדוק שוב בינואר אם נוסף NT-01.",
+    "found_at": "2026-12-26T07:36:00Z"
+  },
+  {
+    "id": "zardo-cards",
+    "name": "Zardo Cards",
+    "country": null,
+    "website": "https://zardocards.com/",
+    "reason": "Sells Pokémon and One Piece, with sealed cases, and says it ships to over 100 countries. No Naruto is listed. Trustpilot showed 3.4 of 5 from 34 reviews in November 2026, with complaints about ID requests and high prices.",
+    "reason_he": "מוכרת Pokémon ו-One Piece, כולל קייסים אטומים, וכותבת שהיא שולחת ליותר מ-100 מדינות. נארוטו לא מופיע. ב-Trustpilot היה לה בנובמבר 2026 ציון 3.4 מתוך 5 מ-34 ביקורות, עם תלונות על בקשת תעודה מזהה ועל מחירים גבוהים.",
+    "next_step": "Look again if it lists NT-01.",
+    "next_step_he": "לבדוק שוב אם תציג NT-01.",
+    "found_at": "2026-12-26T07:36:00Z"
   }
 ]
