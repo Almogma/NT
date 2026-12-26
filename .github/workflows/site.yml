@@ -70,15 +70,33 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
     needs: [backend, frontend, compose]
     runs-on: ubuntu-latest
-    permissions: { pages: write, id-token: write }
+    permissions: { actions: read, pages: write, id-token: write }
     concurrency: { group: pages, cancel-in-progress: false }
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # The checks of two pushes run side by side, so those of the older one can end last. Without
+      # this look it would put the older site back over the newer one.
+      - name: Look for a newer version on the site
+        id: newer
+        continue-on-error: true # When GitHub gives no answer, the site is still published
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          runs="repos/$GITHUB_REPOSITORY/actions"
+          for run in $(gh api "$runs/workflows/site.yml/runs?branch=$GITHUB_REF_NAME&per_page=30" \
+            --jq ".workflow_runs[] | select(.event != \"pull_request\" and .run_number > $GITHUB_RUN_NUMBER) | .id"); do
+            if gh api "$runs/runs/$run/jobs" --jq '.jobs[] | select(.name == "deploy") | .conclusion' | grep -qx success; then
+              echo "::notice::Run $run already published a newer version, so this one is left out."
+              echo "found=yes" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
       - id: deploy
+        if: steps.newer.outputs.found != 'yes'
         uses: actions/deploy-pages@v5
       - name: Check the live site
+        if: steps.newer.outputs.found != 'yes'
         env:
           SITE: ${{ steps.deploy.outputs.page_url }}
         run: |
@@ -90,6 +108,7 @@ jobs:
             echo "ok $path"
           done
       - name: Check that the exchange-rate service accepts the site
+        if: steps.newer.outputs.found != 'yes'
         continue-on-error: true # An outside service: worth knowing, not worth failing a deploy
         run: |
           curl -fsS -D - -H "Origin: https://${{ github.repository_owner }}.github.io" \
