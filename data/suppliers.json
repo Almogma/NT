@@ -32982,10 +32982,29 @@
     "status": "needs_verification",
     "naruto_listed": true,
     "ships_to_israel": null,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@pokebox.com.au",
+        "source": {
+          "url": "https://www.pokebox.com.au/",
+          "checked_at": "2026-12-26T07:50:38Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+61 426 500 353",
+        "source": {
+          "url": "https://www.pokebox.com.au/",
+          "checked_at": "2026-12-26T07:50:38Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
@@ -33020,6 +33039,14 @@
       {
         "kind": "products",
         "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box"
+      },
+      {
+        "kind": "facebook",
+        "url": "https://www.facebook.com/pokeboxau"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/pokeboxau/"
       }
     ],
     "shipping": {
@@ -33042,7 +33069,30 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.pokebox.com.au/",
+          "checked_at": "2026-12-26T07:50:38Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.pokebox.com.au/",
+          "checked_at": "2026-12-26T07:50:38Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [],
     "discovered_at": "2026-12-25T21:59:00Z",
     "verified_at": "2026-12-25T21:59:00Z"

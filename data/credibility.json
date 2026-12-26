@@ -5612,7 +5612,7 @@
  },
  {
   "supplier": "many-realms",
-  "checked_at": "2026-12-24T12:55:00Z",
+  "checked_at": "2026-12-26T07:50:38Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -5654,6 +5654,20 @@
     "caution": {
      "en": "Very few reviews, so the rating says little.",
      "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   },
+   {
+    "platform": "google",
+    "url": "https://tcgshopfinder.com/tcgshop/united-states/nv/las-vegas/many-realms/",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 267,
+    "as_of": "2026-12-12T00:00:00Z",
+    "themes": [],
+    "checked_at": "2026-12-26T07:50:38Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
     }
    }
   ],
@@ -6381,8 +6395,23 @@
  },
  {
   "supplier": "dragon-eye-gaming",
-  "checked_at": "2026-12-24T18:21:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-26T07:50:38Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://tcgshopfinder.com/tcgshop/united-states/nj/paramus/dragon-eye-gaming/",
+    "rating": 4.1,
+    "scale": 5,
+    "count": 78,
+    "as_of": "2026-12-12T00:00:00Z",
+    "themes": [],
+    "checked_at": "2026-12-26T07:50:38Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/net/v1/domain/dragoneyegaming.net",
@@ -6407,11 +6436,10 @@
     "url": "https://www.bbb.org/us/nj/jersey-city/profile/online-retailer/dragon-eye-gaming-0221-90175308",
     "checked_at": "2026-12-24T18:21:00Z",
     "kind": "third_party_report",
-    "text": "The US Better Business Bureau says the business started in November 2015. It shows no complaints in three years and gives no rating, for lack of information.",
-    "text_he": "ארגון BBB האמריקאי כותב שהעסק התחיל בנובמבר 2015. אין בו תלונות משלוש השנים האחרונות, ואין דירוג כי חסר מידע.",
-    "topic": "trading",
-    "direction": "supports",
-    "since": "2015-11-22"
+    "text": "The US Better Business Bureau has a Dragon Eye Gaming in Jersey City, with the address dragoneyegaming.com, started in November 2015 and without complaints in three years. We do not know whether it is the same business as the Paramus shop.",
+    "text_he": "ל-Better Business Bureau האמריקאי יש רישום של Dragon Eye Gaming בג'רזי סיטי, עם הכתובת dragoneyegaming.com, מנובמבר 2015 ובלי תלונות בשלוש שנים. לא ידוע אם זה אותו עסק כמו החנות בפרמוס.",
+    "topic": "community",
+    "direction": "neutral"
    }
   ],
   "risks": [],
@@ -7749,8 +7777,23 @@
  },
  {
   "supplier": "kritik",
-  "checked_at": "2026-12-24T18:21:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-26T07:50:38Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://gopapelerias.es/barcelona/vic/libreria",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 149,
+    "as_of": "2026-12-26T00:00:00Z",
+    "themes": [],
+    "checked_at": "2026-12-26T07:50:38Z",
+    "caution": {
+     "en": "Rating as quoted by a business directory, which names no source and no date. It is about the physical store, not online orders.",
+     "he": "דירוג כפי שמדריך עסקים מציג אותו, בלי מקור ובלי תאריך. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.verisign.com/com/v1/domain/llibreriakritik.com",
@@ -7769,6 +7812,15 @@
     "text": "A Spanish review site lists the shop at Carrer de Cardona 5, Vic, with 14 reviews and no overall rating.",
     "text_he": "אתר ביקורות ספרדי מציג את החנות ב-Carrer de Cardona 5, Vic, עם 14 ביקורות ובלי דירוג כולל.",
     "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://esopiniones.com/catalonia/kritik-606977",
+    "checked_at": "2026-12-26T07:50:38Z",
+    "kind": "third_party_report",
+    "text": "Fourteen visitor reviews from 2020 to 2024, on another site, describe a specialist comics and games shop with friendly staff and regular Magic and Pokémon evenings.",
+    "text_he": "14 ביקורות של מבקרים מ-2020 עד 2024, באתר אחר, מתארות חנות קומיקס ומשחקים עם צוות אדיב וערבי Magic ו-Pokémon קבועים.",
+    "topic": "community",
     "direction": "supports"
    }
   ],
@@ -10534,8 +10586,38 @@
  },
  {
   "supplier": "master-of-games",
-  "checked_at": "2026-12-24T21:25:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-26T07:50:38Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://bilbao10.es/juegos-de-mesa-bilbao/",
+    "rating": 3.9,
+    "scale": 5,
+    "count": 280,
+    "as_of": "2026-08-09T00:00:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several reviews of 2021 to 2023, on another site, complain of slow or dismissive answers and high prices for sealed goods.",
+      "text_he": "כמה ביקורות מ-2021 עד 2023, באתר אחר, מתלוננות על מענה איטי או מזלזל ועל מחירים גבוהים למוצרים סגורים."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says an order was never shipped, and the money came back only after a long wait.",
+      "text_he": "קונה אחד כותב שהזמנה לא נשלחה, ושהכסף חזר רק אחרי המתנה ארוכה."
+     }
+    ],
+    "checked_at": "2026-12-26T07:50:38Z",
+    "caution": {
+     "en": "Rating as quoted by a local guide in August 2026, which says it does not check it. It is about the physical store. The complaints come from esopiniones.com.",
+     "he": "דירוג כפי שמדריך מקומי ציטט באוגוסט 2026, והמדריך כותב שהוא לא בודק אותו. הוא על החנות הפיזית. התלונות לקוחות מ-esopiniones.com."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://masterofgames.es/es/content/2-aviso-legal-condiciones-generales-de-uso",
@@ -11762,8 +11844,24 @@
  },
  {
   "supplier": "losers-club-es",
-  "checked_at": "2026-12-24T22:28:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-26T07:50:38Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://trustedbrands.eu/opiniones/losers-club",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 1,
+    "as_of": "2026-07-01T00:00:00Z",
+    "themes": [],
+    "invited": true,
+    "checked_at": "2026-12-26T07:50:38Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://www.losersclub.es/aviso-legal/",
@@ -11855,8 +11953,40 @@
  },
  {
   "supplier": "comic-stores-es",
-  "checked_at": "2026-12-24T22:28:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-26T07:50:38Z",
+  "reviews": [
+   {
+    "platform": "trusted_shops",
+    "url": "https://www.trustedshops.es/evaluacion/comicstores-es",
+    "rating": 4.62,
+    "scale": 5,
+    "count": 1141,
+    "as_of": "2026-12-26T00:00:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some buyers report delays or parcels sent to the wrong post office.",
+      "text_he": "כמה קונים מדווחים על עיכובים או על חבילות שהגיעו לסניף דואר לא נכון."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer waited about two weeks with neither the product nor a refund.",
+      "text_he": "קונה אחד חיכה כשבועיים בלי המוצר ובלי החזר."
+     }
+    ],
+    "invited": true,
+    "one_star_percent": 6,
+    "checked_at": "2026-12-26T07:50:38Z",
+    "caution": {
+     "en": "Trusted Shops asks buyers for these reviews after an order.",
+     "he": "Trusted Shops מבקש מהקונים את הביקורות האלה אחרי הזמנה."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://comicstores.es/especial/condiciones-de-venta",
@@ -11865,6 +11995,15 @@
     "text": "The terms name the company Comic Stores Group SL, its tax number and its address in Málaga.",
     "text_he": "התקנון מציין את החברה Comic Stores Group SL, את מספר המס שלה ואת כתובתה במלאגה.",
     "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.trustedshops.es/evaluacion/comicstores-es",
+    "checked_at": "2026-12-26T07:50:38Z",
+    "kind": "third_party_report",
+    "text": "Trusted Shops names the company as Comic Stores Group, S.L., Paseo de los Tilos 30, Málaga.",
+    "text_he": "Trusted Shops מציג את החברה בשם Comic Stores Group, S.L., Paseo de los Tilos 30, מלגה.",
     "topic": "legal_notice",
     "direction": "supports"
    }
@@ -13132,6 +13271,70 @@
     "place": "trustpilot",
     "result": "nothing",
     "checked_at": "2026-12-26T07:45:43Z"
+   }
+  ]
+ },
+ {
+  "supplier": "pokebox-au",
+  "checked_at": "2026-12-26T07:50:38Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.themarketsociety.co/blogs/happiness/best-card-shops-australia-travel-guide",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 596,
+    "as_of": "2026-07-14T00:00:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Reviews of 2022 to 2024, on another site, praise fast delivery and careful packing.",
+      "text_he": "ביקורות מ-2022 עד 2024, באתר אחר, משבחות משלוח מהיר ואריזה טובה."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers call the staff friendly and quick to answer.",
+      "text_he": "קונים מתארים צוות אדיב שעונה מהר."
+     }
+    ],
+    "checked_at": "2026-12-26T07:50:38Z",
+    "caution": {
+     "en": "Rating as quoted by a card shop guide in July 2026, without naming the source. The review texts come from au.oceaniabiz.com.",
+     "he": "דירוג כפי שמדריך לחנויות קלפים ציטט ביולי 2026, בלי לציין מקור. תוכן הביקורות לקוח מ-au.oceaniabiz.com."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.psacard.com/dealers/detail/pokebox-australia-pty-ltd/5571",
+    "checked_at": "2026-12-26T07:50:38Z",
+    "kind": "third_party_report",
+    "text": "The grading company PSA lists PokeBox Australia Pty Ltd in its dealer directory, with the shop's address and phone.",
+    "text_he": "חברת הדירוג PSA מציגה את PokeBox Australia Pty Ltd במדריך הסוחרים שלה, עם הכתובת והטלפון של החנות.",
+    "topic": "community",
+    "direction": "supports"
+   },
+   {
+    "url": "https://au.oceaniabiz.com/victoria/pokebox-australia-pty-ltd-848891",
+    "checked_at": "2026-12-26T07:50:38Z",
+    "kind": "third_party_report",
+    "text": "A business directory shows buyers' reviews of the shop from August 2022 on.",
+    "text_he": "מדריך עסקים מציג ביקורות של קונים על החנות מאוגוסט 2022 והלאה.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-08-21"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T07:50:38Z"
    }
   ]
  }
