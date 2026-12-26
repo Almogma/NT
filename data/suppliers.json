@@ -37672,17 +37672,8 @@
     "discovered_at": "2026-12-26T10:40:11Z",
     "verified_at": "2026-12-26T10:40:11Z",
     "shipping": {
-      "status": "inquiry",
-      "evidence": [
-        {
-          "url": "https://www.keepupcards.com/shop/gamers-empyrean-orange-park-fl",
-          "checked_at": "2026-12-26T10:40:11Z",
-          "kind": "third_party_report",
-          "text": "The pages read say nothing about shipping. Israel is not mentioned.",
-          "text_he": "בעמודים שנקראו לא כתוב דבר על משלוחים. ישראל לא מוזכרת.",
-          "quote": null
-        }
-      ],
+      "status": "not_investigated",
+      "evidence": [],
       "carriers": [],
       "cost": null,
       "delivery_time": null,
