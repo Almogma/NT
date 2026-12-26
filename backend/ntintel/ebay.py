@@ -30,6 +30,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 from ntintel.agent import read_settings
 from ntintel.dataset import Dataset, read_dataset
 from ntintel.games import GAME
+from ntintel.hot import UNITS
 from ntintel.identity import identify
 
 TOKEN_URL = "https://api.ebay.com/identity/v1/oauth2/token"
@@ -55,6 +56,7 @@ HOSTS = (
 WAREHOUSE_SITE = "EBAY_US"  # also searched for what reaches only the owner's warehouse
 LIMIT = 100  # results of one search
 KEEP = 300
+CODES = 6  # barcodes searched on each site
 
 log = logging.getLogger("ntintel.ebay")
 
@@ -196,27 +198,44 @@ def _read(client: httpx.Client, data: Dataset, name: str, secret: str) -> list[L
         raise Refused("keys_refused")
     found: dict[str, Listing] = {}
     searches = [(site, True) for site in SITES] + [(WAREHOUSE_SITE, False)]
-    for site, israel in searches:
-        for query in GAME.ebay_queries:
-            params = {"q": query, "limit": str(LIMIT)}
+    asked = [({"q": query}, None) for query in GAME.ebay_queries]
+    asked += [({"gtin": code}, code) for code in barcodes(data)]  # eBay takes it only without words
+    for what, code in asked:
+        for site, israel in searches:
+            params = {**what, "limit": str(LIMIT)}
             if israel:
                 params["filter"] = "deliveryCountry:IL"
-            answer = _ask(
-                client,
-                "GET",
-                SEARCH_URL,
-                headers={
-                    "Authorization": f"Bearer {token}",
-                    "X-EBAY-C-MARKETPLACE-ID": site,
-                    "X-EBAY-C-ENDUSERCTX": "contextualLocation=country%3DIL",
-                },
-                params=params,
-            )
+            try:
+                answer = _ask(
+                    client,
+                    "GET",
+                    SEARCH_URL,
+                    headers={
+                        "Authorization": f"Bearer {token}",
+                        "X-EBAY-C-MARKETPLACE-ID": site,
+                        "X-EBAY-C-ENDUSERCTX": "contextualLocation=country%3DIL",
+                    },
+                    params=params,
+                )
+            except Refused as error:
+                if code is None or error.problem == "limit":
+                    raise
+                log.warning("eBay: a search by barcode failed on %s", site)
+                continue  # What the words found stays.
             for row in answer.get("itemSummaries") or []:
-                item = _listing(row, site, israel, data)
-                if item:  # The search with the condition runs first, and its answer stays.
-                    found.setdefault(item.id, item)
+                item = _listing(row, site, israel, data, code)
+                # The words, and the condition, run first, and their answer stays.
+                if item and (
+                    item.id not in found or (israel and not found[item.id].ships_to_israel)
+                ):
+                    found[item.id] = item
     return list(found.values())[:KEEP]
+
+
+def barcodes(data: Dataset) -> list[str]:
+    """Of sealed boxes, displays and cases. eBay finds only American codes this way."""
+    codes = [b.value for p in data.products for b in p.barcodes if b.unit in UNITS]
+    return [code for code in codes if len(code) == 12][:CODES]
 
 
 def _ask(client: httpx.Client, method: str, url: str, **about) -> dict:
@@ -240,7 +259,9 @@ def _ask(client: httpx.Client, method: str, url: str, **about) -> dict:
     return answer if isinstance(answer, dict) else {}
 
 
-def _listing(row: dict, site: str, israel: bool, data: Dataset) -> Listing | None:
+def _listing(
+    row: dict, site: str, israel: bool, data: Dataset, code: str | None = None
+) -> Listing | None:
     """Only the fields named here are taken. The seller is not among them."""
     try:
         title, price = str(row["title"]), row["price"]
@@ -254,7 +275,7 @@ def _listing(row: dict, site: str, israel: bool, data: Dataset) -> Listing | Non
         host == end or host.endswith(f".{end}") for end in HOSTS
     ):
         return None
-    known = identify(data, title)
+    known = identify(data, title, barcode=code)
     if known.product is None and "code_unknown" not in {w.id for w in known.warnings}:
         return None  # Another game, or a single card, or nobody can tell.
     return Listing(
