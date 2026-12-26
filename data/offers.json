@@ -2387,18 +2387,5 @@
     "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
     "checked_at": "2026-12-25T14:04:00Z",
     "status": "unverified"
-  },
-  {
-    "supplier": "adventurecardz-de",
-    "product": "nt-01-en",
-    "unit": "booster_box",
-    "price": null,
-    "state": "announced",
-    "quantity": null,
-    "max_per_customer": null,
-    "note": null,
-    "url": "https://adventurecardz.de/collections/naruto-card-game",
-    "checked_at": "2026-12-25T20:04:00Z",
-    "status": "unverified"
   }
 ]
