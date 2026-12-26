@@ -356,7 +356,7 @@
     "max_per_customer": null,
     "note": "The shop's terms bar republishing its price. See its page.",
     "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
-    "checked_at": "2026-12-25T08:23:00Z",
+    "checked_at": "2026-12-26T09:19:00Z",
     "status": "unverified"
   },
   {
@@ -428,7 +428,7 @@
     "max_per_customer": null,
     "note": "The page takes orders and shows 7 in stock, but is also labelled sold out. The supplier has not confirmed an allocation, so an order may be cancelled.",
     "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
-    "checked_at": "2026-12-26T10:24:30Z",
+    "checked_at": "2026-12-26T11:05:00Z",
     "status": "unverified",
     "title": "Naruto Card Game - Display 01 [ENG] PreOrder - Release: 2027"
   },
@@ -1453,7 +1453,7 @@
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
     "url": "https://www.mangacomicsmarket.it/catalogo/prodotti/naruto-card-game-nt-01-enter-naruto-uzumaki-box-24-buste-eng",
-    "checked_at": "2026-12-25T16:28:07Z",
+    "checked_at": "2026-12-26T05:41:00Z",
     "status": "unverified",
     "title": "Naruto Card Game – NT-01 Enter: Naruto Uzumaki Box 24 Buste (ENG)"
   },
@@ -1481,7 +1481,7 @@
     "max_per_customer": null,
     "note": "By invitation only, first to loyal customers.",
     "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
-    "checked_at": "2026-12-25T16:28:07Z",
+    "checked_at": "2026-12-26T22:26:30Z",
     "status": "unverified",
     "title": "Box Naruto Card Game NT-01 Enter: Naruto Uzumaki ENG"
   },
@@ -1628,9 +1628,9 @@
     "state": "preorder",
     "quantity": 97,
     "max_per_customer": null,
-    "note": "The page names no set code, read here as NT-01. The contents of the case may still change.",
+    "note": "The page names no set code, read here as NT-01. It speaks of 12 boxes in the case, but says the contents may still change.",
     "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/",
-    "checked_at": "2026-12-26T10:24:30Z",
+    "checked_at": "2026-12-26T22:26:30Z",
     "status": "unverified",
     "title": "NARUTO CARD GAME – SEALED CASE – PRE-ORDER (jap)"
   },
@@ -1911,9 +1911,9 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
-    "checked_at": "2026-12-25T21:59:00Z",
+    "checked_at": "2026-12-26T22:26:30Z",
     "status": "unverified",
-    "title": "Naruto Card Game NT-01 Booster Box"
+    "title": "Naruto Card Game: Enter Naruto Uzumaki [NT-01] Booster Box"
   },
   {
     "supplier": "altair-tcg",
@@ -2127,8 +2127,9 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://lootable.com.au/products/naruto-card-game-nt-01-booster-box-english",
-    "checked_at": "2026-12-25T21:59:00Z",
-    "status": "unverified"
+    "checked_at": "2026-12-26T22:26:30Z",
+    "status": "unverified",
+    "title": "Naruto Card Game: NT-01 Booster Box (English)"
   },
   {
     "supplier": "gamers-room-au",

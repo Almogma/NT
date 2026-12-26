@@ -70,10 +70,10 @@
     "name": "cardcosmos",
     "country": "DE",
     "website": "https://cardcosmos.de/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "reason": "Run by cardcosmos GmbH. Sells One Piece and Dragon Ball and takes PayPal. Its checkout list has only EU countries, without Israel and the US. Its Naruto goods are Mythos, not Bandai's game.",
+    "reason_he": "מופעלת על ידי cardcosmos GmbH. מוכרת One Piece ו-Dragon Ball ומקבלת PayPal. רשימת המדינות בקופה כוללת רק את האיחוד האירופי, בלי ישראל וארה״ב. מוצרי נארוטו שלה הם Mythos ולא המשחק של Bandai.",
+    "next_step": "Look again if it lists NT-01.",
+    "next_step_he": "לבדוק שוב אם תציג NT-01.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -103,10 +103,10 @@
     "name": "Cardstore.nl",
     "country": "NL",
     "website": "https://cardstore.nl/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "reason": "Based in Belgium, company number BE0760476436. Sells One Piece, Dragon Ball, Digimon and Gundam and takes PayPal. Bandai's Naruto game was not on its home page. Its shipping page was not read yet.",
+    "reason_he": "יושבת בבלגיה, מספר חברה BE0760476436. מוכרת One Piece, ‏Dragon Ball, ‏Digimon ו-Gundam ומקבלת PayPal. המשחק של Bandai לנארוטו לא הופיע בעמוד הבית. עמוד המשלוחים עוד לא נקרא.",
+    "next_step": "Read https://cardstore.nl/pages/verzenden for Israel and the US.",
+    "next_step_he": "לקרוא את https://cardstore.nl/pages/verzenden לגבי ישראל וארה״ב.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -202,10 +202,10 @@
     "name": "Games Portal",
     "country": "AU",
     "website": "https://gamesportal.com.au/",
-    "reason": "Its checkout country list has only Australia. Its Bandai products were not checked.",
-    "reason_he": "רשימת המדינות בקופה כוללת רק את אוסטרליה. מוצרי Bandai שלה לא נבדקו.",
-    "next_step": "Confirm that it sells Bandai card games before adding it.",
-    "next_step_he": "לוודא שהיא מוכרת משחקי קלפים של Bandai לפני שמוסיפים אותה.",
+    "reason": "Sells One Piece, Dragon Ball, Digimon and Gundam, sealed and on pre-order. Its checkout country list has only Australia. Naruto was not on its home page.",
+    "reason_he": "מוכרת One Piece, ‏Dragon Ball, ‏Digimon ו-Gundam, אטומים ובהזמנה מוקדמת. רשימת המדינות בקופה כוללת רק את אוסטרליה. נארוטו לא הופיע בעמוד הבית.",
+    "next_step": "Look again if it lists NT-01.",
+    "next_step_he": "לבדוק שוב אם תציג NT-01.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -257,10 +257,10 @@
     "name": "Get Those Cards",
     "country": "NZ",
     "website": "https://getthosecards.co.nz/",
-    "reason": "Its checkout country list has five countries, without Israel. Its Bandai products were not checked.",
-    "reason_he": "רשימת המדינות בקופה כוללת חמש מדינות, בלי ישראל. מוצרי Bandai שלה לא נבדקו.",
-    "next_step": "Confirm that it sells Bandai card games before adding it.",
-    "next_step_he": "לוודא שהיא מוכרת משחקי קלפים של Bandai לפני שמוסיפים אותה.",
+    "reason": "Sells singles of One Piece, Dragon Ball, Digimon and Gundam, and marks the Naruto Card Game as coming soon. Its checkout country list has five countries, without Israel.",
+    "reason_he": "מוכרת קלפים בודדים של One Piece, ‏Dragon Ball, ‏Digimon ו-Gundam, ומציגה את Naruto Card Game בתור ״בקרוב״. רשימת המדינות בקופה כוללת חמש מדינות, בלי ישראל.",
+    "next_step": "Look again for a page of a sealed Naruto product.",
+    "next_step_he": "לבדוק שוב אם יש עמוד של מוצר נארוטו אטום.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -422,10 +422,10 @@
     "name": "Miraj Trading",
     "country": "CA",
     "website": "https://www.mirajtrading.com/",
-    "reason": "Montreal shop advertising worldwide shipping and PayPal (https://www.mirajtrading.com/collections/naruto-cards). Its Naruto items seen were mostly Kayou; Bandai card game sales not confirmed.",
-    "reason_he": "חנות ממונטריאול שמפרסמת משלוח לכל העולם ו-PayPal. פריטי Naruto שנראו הם בעיקר של Kayou; לא אושרה מכירת משחקי קלפים של Bandai.",
-    "next_step": "Check the Bandai card collections and the Shipping & Handling page for Israel.",
-    "next_step_he": "לבדוק את מוצרי הקלפים של Bandai ואת דף המשלוחים לגבי ישראל.",
+    "reason": "Montreal shop that sells One Piece and takes PayPal. No NT-01 was on its home page. Its terms bar crawling and scraping, so no program may read it further.",
+    "reason_he": "חנות ממונטריאול שמוכרת One Piece ומקבלת PayPal. לא הופיע NT-01 בעמוד הבית. התנאים שלה אוסרים קריאה אוטומטית, ולכן אסור לתוכנה להמשיך לקרוא אותה.",
+    "next_step": "A person has to check whether it lists NT-01 and ships to Israel.",
+    "next_step_he": "אדם צריך לבדוק אם היא מציגה NT-01 ושולחת לישראל.",
     "found_at": "2026-12-23T18:59:30Z"
   },
   {
@@ -1582,5 +1582,27 @@
     "next_step": "Look again if it lists NT-01.",
     "next_step_he": "לבדוק שוב אם תציג NT-01.",
     "found_at": "2026-12-26T07:36:00Z"
+  },
+  {
+    "id": "god-of-cards",
+    "name": "God of Cards",
+    "country": "DE",
+    "website": "https://godofcards.com/",
+    "reason": "Trustpilot showed 4.8 of 5 from 1,370 reviews in October 2026. Its menu has One Piece, not Naruto. The checkout country list of October has only European countries, without Israel and the US.",
+    "reason_he": "ב-Trustpilot היה לה באוקטובר 2026 ציון 4.8 מתוך 5 מ-1,370 ביקורות. בתפריט שלה יש One Piece, בלי נארוטו. רשימת המדינות בקופה מאוקטובר כוללת רק מדינות באירופה, בלי ישראל וארה״ב.",
+    "next_step": "Look again if it lists NT-01.",
+    "next_step_he": "לבדוק שוב אם תציג NT-01.",
+    "found_at": "2026-12-26T22:26:30Z"
+  },
+  {
+    "id": "marbell-tcg",
+    "name": "Marbell TCG",
+    "country": "GB",
+    "website": "https://marbelltcg.com/",
+    "reason": "British company number 15725895, active. Trustpilot shows 4.7 of 5 from 193 reviews. Sells One Piece and Gundam, but ships only within the UK. Its Naruto goods are the Smriti cards, not Bandai's game.",
+    "reason_he": "חברה בריטית מספר 15725895, פעילה. ב-Trustpilot יש לה 4.7 מתוך 5 מ-193 ביקורות. מוכרת One Piece ו-Gundam, אבל שולחת רק בתוך בריטניה. מוצרי נארוטו שלה הם קלפי Smriti ולא המשחק של Bandai.",
+    "next_step": "Look again if it lists NT-01.",
+    "next_step_he": "לבדוק שוב אם תציג NT-01.",
+    "found_at": "2026-12-26T22:26:30Z"
   }
 ]
