@@ -13947,6 +13947,17 @@
           "text_he": "אמצעי התשלום שמופיעים בדף.",
           "quote": null
         }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.stalozaidimai.eu/en/terms",
+          "checked_at": "2026-12-26T22:48:36Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
     "terms": [
@@ -39378,7 +39389,26 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@gameroom.lt",
+        "source": {
+          "url": "https://gameroom.lt/en/content/3-terms-and-conditions-of-use",
+          "checked_at": "2026-12-26T22:48:36Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+370 647 22203",
+        "source": {
+          "url": "https://gameroom.lt/en/content/3-terms-and-conditions-of-use",
+          "checked_at": "2026-12-26T22:48:36Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-33606",
@@ -39446,6 +39476,15 @@
         "text_he": "אם מוצר ששולם לא זמין, היא מציעה מוצר אחר או מחזירה את הכסף תוך שלושה ימי עסקים.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://gameroom.lt/en/content/3-terms-and-conditions-of-use",
+        "checked_at": "2026-12-26T22:48:36Z",
+        "kind": "retailer_page",
+        "text": "A private buyer may withdraw within 14 days of delivery. The terms do not cover pre-orders.",
+        "text_he": "קונה פרטי יכול לבטל תוך 14 יום מהמסירה. התנאים לא עוסקים בהזמנות מוקדמות.",
+        "quote": null,
+        "topic": "cancellation"
       }
     ],
     "discovered_at": "2026-12-26T22:39:00Z",
@@ -39566,6 +39605,15 @@
         "text_he": "היא רשאית לבטל או לשנות כל הזמנה מוקדמת בגלל שינויים אצל המפיץ.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://fridamstore.com/policies/refund-policy",
+        "checked_at": "2026-12-26T22:48:36Z",
+        "kind": "retailer_page",
+        "text": "Approved refunds go to the original payment method within 10 business days.",
+        "text_he": "החזר שאושר ניתן לאמצעי התשלום המקורי תוך 10 ימי עסקים.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-26T22:39:00Z",
