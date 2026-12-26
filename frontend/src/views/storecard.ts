@@ -2,12 +2,12 @@
 import { accountOf } from "../accounts";
 import { credibilityBand, moveBadge, offerTitle, place } from "../cards";
 import { monogram } from "../art";
-import { openRisks, recordOf } from "../credibility";
+import { openRisks, recordOf, type ReviewProfile } from "../credibility";
 import type { Language, Supplier } from "../data";
 import { EDITIONS } from "../data";
 import { formatStamp } from "../dates";
 import { STOCKS, stockOf, type Stock } from "../stock";
-import { factsOf, type Choice, type Facts } from "../explorer";
+import { factsOf, reaches, type Choice, type Facts } from "../explorer";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t, term, tn } from "../i18n";
 import { icon, type Icon } from "../icons";
@@ -119,16 +119,29 @@ export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null, 
 export const warningPill = (): Html => html`<span class="pill pill-ask">${icon("question")}${t("order.warning")}</span>`;
 
 /** One line for a store: its score, where it is, whether it has something to order and whether that arrives. A press opens the whole card. */
-export function storeRow(f: Facts, extra: Html, choice: Choice, ready = false): Html {
+const TO = { "1": ["yes", "check", "glance.yes"], no: ["no", "cross", "glance.no"], unknown: ["none", "question", "glance.unknown"] } as const;
+const toPill = (f: Facts, place: "israel" | "usa"): Html => {
+  const [tone, sign, said] = TO[reaches(f, place)];
+  return html`<span class="pill pill-${tone}">${icon(sign)}${t("reliable.to", { place: t(`place.${place}`), answer: t(said) })}</span>`;
+};
+/** The page the figure was read on. A rating from Google is often read where another site quotes it, and then the name says so. */
+function reviewLink(r: ReviewProfile, _: number, all: ReviewProfile[]): Html {
+  const host = new URL(r.url).hostname.replace(/^www\./, "");
+  const name = r.platform === "other" ? host : r.platform === "google" && !/(^|\.)google\./.test(host) ? t("reliable.quoted", { platform: term("platform", r.platform), host }) : term("platform", r.platform);
+  // One page alone is what the figure above says, so only its name is left to tell.
+  return outside(r.url, all.length === 1 ? t("reliable.source", { name }) : html`${name}: ${t("reliable.rating", { rating: formatNumber(r.rating), scale: r.scale })}, ${tn("cred.reviews.count", r.count)}`);
+}
+
+export function storeRow(f: Facts, extra: Html, choice: Choice, list: "ready" | "reliable" | null = null): Html {
   const { s } = f;
   const reach = reachOf(f);
   return html`<li class="supplier order card"><details>
     <summary>${trustRing(f.trust)}
-      <span class="order-what"><b class="lead-name">${s.name}</b><small>${flag(s.country)} ${place(s)}</small></span>
-      <span class="tags">${ready && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${s.country === "IL" ? html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>` : reachPill(reach)}${openRisks(s, recordOf.get(s.id)).length > 0 && warningPill()}${icon("chevron")}</span>
+      <span class="order-what"><b class="lead-name">${s.name}</b><small>${flag(s.country)} ${place(s)}${list === "reliable" && s.kind !== "retailer" && html`, ${kindName(s.kind)}`}</small></span>
+      <span class="tags">${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${list === "reliable" ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${openRisks(s, recordOf.get(s.id)).length > 0 && warningPill()}${icon("chevron")}</span>
     </summary>
     <div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>
-  </details></li>`;
+  </details>${list === "reliable" && html`<div class="row-reviews">${reviewFigure(f)}<p>${(recordOf.get(s.id)?.reviews ?? []).map(reviewLink)}</p></div>`}</li>`;
 }
 
 /** Stores under a heading for each state of their stock, those that can be ordered from first. */

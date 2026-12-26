@@ -121,6 +121,30 @@ test("stores that stand in Israel are one press away, apart from those that ship
 });
 
 for (const path of ["", "one-piece/"]) {
+  test(`the reliable list shows every store with its reviews and their source in ${path || "naruto"}`, async ({ page }) => {
+    await page.goto(`${path}#/suppliers?to=all`);
+    const button = page.locator("[data-reliable]");
+    const promised = Number(await button.locator("b").innerText());
+    await button.click();
+    await expect(button).toHaveAttribute("aria-current", "true");
+    const rows = page.locator("#main .supplier");
+    await expect(rows).toHaveCount(promised);
+    await expect(page.locator(".reliable-count")).toContainText(`${promised} reliable`);
+    for (const row of await rows.all()) {
+      expect(Number(/(\d+) of 100/.exec((await row.locator("> details > summary").textContent())!)![1])).toBeGreaterThanOrEqual(70);
+      expect(await row.locator('.row-reviews a[href^="http"]').count()).toBeGreaterThan(0);
+    }
+    const titles = await page.locator("#main .group-title").allTextContents();
+    expect(titles.filter((x) => x.startsWith("With")).length + titles.filter((x) => x.startsWith("Without")).length).toBe(titles.length);
+    const game = page.locator(".reliable-head .switch a").nth(1);
+    const some = Number(await game.locator("b").innerText());
+    await game.click();
+    await expect(rows).toHaveCount(some);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await button.click();
+    await expect(page).not.toHaveURL(/reliable=1|sells=/);
+  });
+
   test(`In stock lists only stores scored 65 or more, from high to low, in ${path || "naruto"}`, async ({ page }) => {
     await page.goto(`${path}#/suppliers?to=all`);
     const button = page.locator("[data-ready]");

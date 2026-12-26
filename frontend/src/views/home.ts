@@ -154,7 +154,7 @@ function storeLine(f: Facts): Html {
 export function storesBlock(): Html {
   const all = reliableStores(shownSuppliers.map(factsOf));
   return section(t("home.reliable"), html`<p class="muted">${t("home.reliable.lead")}</p>
-    ${all.length ? html`<ul class="home-stores">${all.slice(0, 9).map(storeLine)}</ul>` : html`<p class="quiet">${t("home.reliable.none")}</p>`}`, { text: tn("home.reliable.all", all.length), hash: "#/suppliers?trust=credible&sells=naruto" }, "open-block");
+    ${all.length ? html`<ul class="home-stores">${all.slice(0, 9).map(storeLine)}</ul>` : html`<p class="quiet">${t("home.reliable.none")}</p>`}`, { text: t("home.reliable.list"), hash: "#/suppliers?reliable=1&sort=trust" }, "open-block");
 }
 
 /* News about the game, not about single listings. */

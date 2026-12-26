@@ -1369,8 +1369,8 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .explorer-table .dest-cell { min-height: 32px; border: 0; white-space: nowrap; }
 .explorer-table .stick-0 { position: sticky; inset-inline-start: 0; z-index: 2; background: var(--surface); }
 .map-block { margin-bottom: 20px; } .map-block .switch { margin-bottom: 12px; }
-.map-block .switch a { min-height: 38px; border: 0; background: none; color: var(--ink-2); }
-.map-block .switch [aria-current] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px #0003; }
+:is(.map-block, .reliable-head) .switch a { min-height: 38px; border: 0; background: none; color: var(--ink-2); }
+:is(.map-block, .reliable-head) .switch [aria-current] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px #0003; }
 .map-hold { min-height: 300px; }
 .tray { position: sticky; bottom: 14px; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; width: fit-content; max-width: 100%; margin: 20px auto 0; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 18px; background: var(--surface); box-shadow: var(--lift); }
 .tray ul { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1521,6 +1521,14 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .quick a { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
 .quick a > .icon { width: 18px; color: var(--ink-3); }
 .ready-why { margin: 0 0 14px; }
+.reliable-head { display: grid; gap: 8px; margin-bottom: 14px; padding: 14px 16px; }
+.reliable-head p { margin: 0; }
+.reliable-count { font-size: 1.1rem; }
+.reliable-head .meter { display: block; }
+.reliable-head .switch { justify-self: start; flex-wrap: wrap; }
+.row-reviews { display: grid; gap: 4px; padding: 0 14px 12px; }
+.row-reviews p { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.row-reviews a { padding-block: 4px; }
 .quick b { margin-inline-start: auto; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .quick [aria-current] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
 .quick [aria-current] :is(b, .icon) { color: inherit; }
