@@ -14,6 +14,7 @@ export const credibility = {
   "cred.unrated.distributor": ["Bandai itself names this company as an official distributor. Public reviews of wholesale companies are rare, so there is no score.", "בנדאי עצמה מציינת את החברה כמפיצה רשמית. ביקורות פומביות על חברות סיטונאיות נדירות, ולכן אין ציון."],
   "cred.unchecked.why": ["Nobody has researched this store's background yet.", "עוד לא נעשה מחקר על הרקע של החנות."],
   "cred.penalty": ["{n} points were taken off for risk indicators.", "הורדו {n} נקודות בגלל סימני סיכון."],
+  "cred.unhappycap": ["{n}% or more of the reviews are one star, which keeps the score at {cap} or below.", "{n}% מהביקורות או יותר הן של כוכב אחד, ולכן הציון מוגבל ל-{cap} לכל היותר."],
   "cred.capped": ["A serious risk indicator keeps the score at {n} or below.", "סימן סיכון חמור מגביל את הציון ל-{n} לכל היותר."],
   "cred.topcap": ["The top class needs evidence coverage of at least {n}%.", "הדירוג הגבוה ביותר דורש כיסוי ראיות של {n}% לפחות."],
   "cred.fewcap": ["With fewer than {n} buyer reviews the score stops here, even when the store's papers are in order.", "כשיש פחות מ-{n} ביקורות של קונים הציון נעצר כאן, גם כשהמסמכים של החנות תקינים."],

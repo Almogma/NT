@@ -2592,6 +2592,282 @@
     "penalty": 0,
     "checked": true
    }
+  },
+  {
+   "name": "many one star reviews cap the score",
+   "supplier": {
+    "id": "shop",
+    "name": "Shop",
+    "country": "JP",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://shop.example/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+     {
+      "channel": "email",
+      "value": "x",
+      "source": {
+       "url": "https://shop.example/",
+       "checked_at": "2026-12-01T00:00:00Z",
+       "kind": "supplier_document"
+      }
+     },
+     {
+      "channel": "phone",
+      "value": "x",
+      "source": {
+       "url": "https://shop.example/",
+       "checked_at": "2026-12-01T00:00:00Z",
+       "kind": "supplier_document"
+      }
+     }
+    ],
+    "claims": [
+     {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "kind": "supplier_document",
+      "text": "Invented",
+      "text_he": "מומצא"
+     }
+    ],
+    "risks": [],
+    "bandai_games": [
+     "one_piece"
+    ],
+    "links": [],
+    "payments": [],
+    "terms": [
+     {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "kind": "supplier_document",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "topic": "refund"
+     },
+     {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "kind": "supplier_document",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "topic": "cancellation"
+     }
+    ],
+    "shipping": {
+     "status": "not_investigated",
+     "evidence": []
+    }
+   },
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-01T00:00:00Z",
+    "reviews": [
+     {
+      "platform": "other",
+      "url": "https://reviews.example/shop",
+      "rating": 5,
+      "scale": 5,
+      "count": 180,
+      "as_of": "2026-12-01T00:00:00Z",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "themes": [
+       {
+        "topic": "preorder",
+        "direction": "positive",
+        "reports": "several",
+        "latest": "2026-11",
+        "text": "Invented",
+        "text_he": "מומצא"
+       },
+       {
+        "topic": "delivery",
+        "direction": "positive",
+        "reports": "several",
+        "latest": "2026-11",
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ],
+      "one_star_percent": 40
+     }
+    ],
+    "findings": [
+     {
+      "url": "https://reviews.example/shop",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "kind": "third_party_report",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "topic": "registration",
+      "direction": "supports"
+     },
+     {
+      "url": "https://reviews.example/shop",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "kind": "third_party_report",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "topic": "trading",
+      "direction": "supports",
+      "since": "2010-01-01"
+     }
+    ],
+    "risks": [],
+    "searched": []
+   },
+   "expected": {
+    "score": 69,
+    "coverage": 92,
+    "band": "promising",
+    "penalty": 0,
+    "checked": true
+   }
+  },
+  {
+   "name": "fewer one star reviews do not cap it",
+   "supplier": {
+    "id": "shop",
+    "name": "Shop",
+    "country": "JP",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://shop.example/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+     {
+      "channel": "email",
+      "value": "x",
+      "source": {
+       "url": "https://shop.example/",
+       "checked_at": "2026-12-01T00:00:00Z",
+       "kind": "supplier_document"
+      }
+     },
+     {
+      "channel": "phone",
+      "value": "x",
+      "source": {
+       "url": "https://shop.example/",
+       "checked_at": "2026-12-01T00:00:00Z",
+       "kind": "supplier_document"
+      }
+     }
+    ],
+    "claims": [
+     {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "kind": "supplier_document",
+      "text": "Invented",
+      "text_he": "מומצא"
+     }
+    ],
+    "risks": [],
+    "bandai_games": [
+     "one_piece"
+    ],
+    "links": [],
+    "payments": [],
+    "terms": [
+     {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "kind": "supplier_document",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "topic": "refund"
+     },
+     {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "kind": "supplier_document",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "topic": "cancellation"
+     }
+    ],
+    "shipping": {
+     "status": "not_investigated",
+     "evidence": []
+    }
+   },
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-01T00:00:00Z",
+    "reviews": [
+     {
+      "platform": "other",
+      "url": "https://reviews.example/shop",
+      "rating": 5,
+      "scale": 5,
+      "count": 180,
+      "as_of": "2026-12-01T00:00:00Z",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "themes": [
+       {
+        "topic": "preorder",
+        "direction": "positive",
+        "reports": "several",
+        "latest": "2026-11",
+        "text": "Invented",
+        "text_he": "מומצא"
+       },
+       {
+        "topic": "delivery",
+        "direction": "positive",
+        "reports": "several",
+        "latest": "2026-11",
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ],
+      "one_star_percent": 39
+     }
+    ],
+    "findings": [
+     {
+      "url": "https://reviews.example/shop",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "kind": "third_party_report",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "topic": "registration",
+      "direction": "supports"
+     },
+     {
+      "url": "https://reviews.example/shop",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "kind": "third_party_report",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "topic": "trading",
+      "direction": "supports",
+      "since": "2010-01-01"
+     }
+    ],
+    "risks": [],
+    "searched": []
+   },
+   "expected": {
+    "score": 100,
+    "coverage": 92,
+    "band": "high",
+    "penalty": 0,
+    "checked": true
+   }
   }
  ]
 }
