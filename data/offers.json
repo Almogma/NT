@@ -1892,5 +1892,22 @@
     "checked_at": "2026-12-26T07:39:00Z",
     "status": "unverified",
     "title": "NARUTO CARD GAME NT-01 pre-order"
+  },
+  {
+    "supplier": "pokebox-au",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 219.99,
+      "currency": "AUD"
+    },
+    "state": "announced",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "checked_at": "2026-12-25T21:59:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game NT-01 Booster Box"
   }
 ]
