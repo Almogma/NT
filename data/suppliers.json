@@ -158,7 +158,17 @@
     "accepts_paypal": null,
     "wholesale": true,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+1 407-571-1250",
+        "source": {
+          "url": "https://www.phdgames.com/contact/",
+          "checked_at": "2026-12-25T08:04:00Z",
+          "kind": "supplier_document"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.naruto-cardgame.com/en/retailers/",
@@ -220,12 +230,35 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.phdgames.com/faqs/",
+          "checked_at": "2026-12-26T04:27:50Z",
+          "kind": "supplier_document",
+          "text": "International orders need the approval of an account manager. Israel is not mentioned.",
+          "text_he": "הזמנות לחו\"ל דורשות אישור של מנהל תיק לקוח. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
       "carriers": [],
-      "cost": null,
+      "cost": {
+        "url": "https://www.phdgames.com/faqs/",
+        "checked_at": "2026-12-26T04:27:50Z",
+        "kind": "supplier_document",
+        "text": "Ground shipping is free from USD 750 out of one warehouse. Every order has a USD 7.50 handling fee.",
+        "text_he": "משלוח יבשתי חינם מ-750 דולר ממחסן אחד. לכל הזמנה נוספים דמי טיפול של 7.50 דולר.",
+        "quote": null
+      },
       "delivery_time": null,
-      "minimum_order": null,
+      "minimum_order": {
+        "url": "https://www.phdgames.com/faqs/",
+        "checked_at": "2026-12-26T04:27:50Z",
+        "kind": "supplier_document",
+        "text": "USD 400 for games.",
+        "text_he": "400 דולר למשחקים.",
+        "quote": null
+      },
       "restrictions": null,
       "insurance": null,
       "tracking": null,
@@ -243,7 +276,19 @@
         ]
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.phdgames.com/faqs/",
+          "checked_at": "2026-12-26T04:27:50Z",
+          "kind": "supplier_document",
+          "text": "New accounts must be set up with a credit card. Payment terms are given only after a review.",
+          "text_he": "חשבון חדש נפתח עם כרטיס אשראי. תנאי אשראי ניתנים רק אחרי בדיקה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://www.phdgames.com/",
@@ -262,10 +307,32 @@
         "text_he": "בקשות לחשבונות משחקים חדשים מושהות כרגע; כשיחודשו ייפתחו חשבונות רק לחנויות פיזיות.",
         "quote": "NOT currently considering applications for new gaming or sports accounts",
         "topic": "wholesale_account"
+      },
+      {
+        "url": "https://www.phdgames.com/faqs/",
+        "checked_at": "2026-12-26T04:27:50Z",
+        "kind": "supplier_document",
+        "text": "Accounts are for retail stores with a sales tax certificate. An account expires after six months without an order.",
+        "text_he": "החשבונות מיועדים לחנויות עם אישור מס מכירה. חשבון נסגר אחרי שישה חודשים בלי הזמנה.",
+        "quote": null,
+        "topic": "wholesale_account"
       }
     ],
     "discovered_at": "2026-12-23T15:22:00Z",
-    "verified_at": "2026-12-23T19:53:06Z"
+    "verified_at": "2026-12-26T04:27:50Z",
+    "premises": [
+      {
+        "url": "https://www.phdgames.com/web-site-terms-of-use/",
+        "checked_at": "2026-12-26T04:27:50Z",
+        "kind": "supplier_document",
+        "text": "Its terms give a registered office at 2551 McCracken Rd, Sanford, Florida.",
+        "text_he": "בתנאי השימוש מופיע משרד רשום ב-2551 McCracken Rd, Sanford, פלורידה.",
+        "quote": null,
+        "use": "registered",
+        "country": "US",
+        "city": "Sanford"
+      }
+    ]
   },
   {
     "id": "southern-hobby",
@@ -4898,7 +4965,7 @@
     "kind": "retailer",
     "website": "https://hobbytown.com.my/",
     "status": "needs_verification",
-    "naruto_listed": false,
+    "naruto_listed": true,
     "ships_to_israel": false,
     "accepts_paypal": null,
     "wholesale": null,
@@ -4931,6 +4998,14 @@
         "text": "Hobby Town (M) Sdn. Bhd. Sells One Piece booster boxes and a sealed premium case.",
         "text_he": "Hobby Town (M) Sdn. Bhd. מוכרים בוקסים של בוסטר של One Piece וקייס פרימיום אטום.",
         "quote": null
+      },
+      {
+        "url": "https://hobbytown.com.my/collections/naruto-tcg",
+        "checked_at": "2026-12-26T04:27:50Z",
+        "kind": "retailer_page",
+        "text": "Lists Bandai's NT-01 box at MYR 499.95 and the three starter decks at MYR 69.95 each. All are out of stock.",
+        "text_he": "מציגה בוקס NT-01 של Bandai ב-499.95 רינגיט ואת שלוש חפיסות הפתיחה ב-69.95 רינגיט כל אחת. הכול אזל.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -4944,6 +5019,14 @@
       {
         "kind": "instagram",
         "url": "https://www.instagram.com/hobbytown_my"
+      },
+      {
+        "kind": "products",
+        "url": "https://hobbytown.com.my/collections/naruto-tcg"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://hobbytown.com.my/policies/refund-policy"
       }
     ],
     "shipping": {
@@ -4990,11 +5073,52 @@
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://hobbytown.com.my/",
+          "checked_at": "2026-12-26T04:27:50Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among the payment methods the shop shows.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://hobbytown.com.my/",
+          "checked_at": "2026-12-26T04:27:50Z",
+          "kind": "retailer_page",
+          "text": "Google Pay is among the payment methods the shop shows.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://hobbytown.com.my/policies/refund-policy",
+        "checked_at": "2026-12-26T04:27:50Z",
+        "kind": "retailer_page",
+        "text": "Unopened items can be returned within 7 days of delivery. Damaged goods are exchanged, not refunded.",
+        "text_he": "אפשר להחזיר מוצר סגור תוך 7 ימים מהקבלה. מוצר פגום מוחלף, בלי החזר כספי.",
+        "quote": "exchange only (no refunds)",
+        "topic": "refund"
+      },
+      {
+        "url": "https://hobbytown.com.my/policies/refund-policy",
+        "checked_at": "2026-12-26T04:27:50Z",
+        "kind": "retailer_page",
+        "text": "Cancelling within 24 hours costs MYR 5. Later, 30% of the product amount and MYR 5 are deducted. Pre-orders have their own rules, which the page does not give.",
+        "text_he": "ביטול תוך 24 שעות עולה 5 רינגיט. אחר כך מנוכים 30% ממחיר המוצר ועוד 5 רינגיט. להזמנות מוקדמות יש כללים אחרים, שהדף לא מפרט.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-23T17:43:00Z",
-    "verified_at": "2026-12-23T20:01:29Z"
+    "verified_at": "2026-12-26T04:27:50Z"
   },
   {
     "id": "brave-soul",
@@ -12276,7 +12400,14 @@
         "text_he": "30 עד 50 ש\"ח. חינם מעל 400 ש\"ח, חוץ ממוצרים במבצע.",
         "quote": "משלוח עד הבית בחינם ברכישה מעל 400 ₪ (לא כולל מוצרים במבצע)"
       },
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://mister-helium.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/",
+        "checked_at": "2026-12-26T04:27:50Z",
+        "kind": "retailer_page",
+        "text": "2 to 7 business days to the door across Israel. A banner on the same page says 1 to 3.",
+        "text_he": "2 עד 7 ימי עסקים עד הבית בכל הארץ. באנר באותו עמוד אומר 1 עד 3.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -18271,7 +18402,17 @@
       "tracking": null
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://kitadex.com/account/terms",
+        "checked_at": "2026-12-26T04:27:50Z",
+        "kind": "retailer_page",
+        "text": "No returns for a change of mind. Wrong, faulty or missing items must be claimed within 3 to 7 days, with a video of the opening. Fake cards are refunded in full.",
+        "text_he": "אין החזרה בגלל חרטה. על פריט שגוי, פגום או חסר צריך לפנות תוך 3 עד 7 ימים, עם סרטון פתיחה. על קלף מזויף מקבלים החזר מלא.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T22:26:00Z",
     "verified_at": "2026-12-23T22:26:00Z"
   },
@@ -22470,6 +22611,28 @@
           "kind": "retailer_page",
           "text": "The foot of the home page says it takes credit cards.",
           "text_he": "בתחתית עמוד הבית כתוב שמתקבלים כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.smartoys.be/catalog/conditions-generales-n-2082.html",
+          "checked_at": "2026-12-26T04:27:50Z",
+          "kind": "retailer_page",
+          "text": "The terms list bank transfer.",
+          "text_he": "התנאים מציינים העברה בנקאית.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://www.smartoys.be/catalog/conditions-generales-n-2082.html",
+          "checked_at": "2026-12-26T04:27:50Z",
+          "kind": "retailer_page",
+          "text": "The terms list cash on delivery.",
+          "text_he": "התנאים מציינים תשלום במזומן בעת המסירה.",
           "quote": null
         }
       }

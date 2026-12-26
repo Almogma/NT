@@ -1369,14 +1369,8 @@
    {
     "platform": "trustpilot",
     "url": "https://uk.trustpilot.com/review/dracoon.nl",
-    "rating": 4.1,
     "scale": 5,
-    "count": 133,
-    "recent_count": 22,
-    "one_star_percent": 8,
     "replies_percent": 100,
-    "as_of": "2026-10-10T14:52:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -1403,7 +1397,13 @@
       "text": "A cancelled order was refunded at once.",
       "text_he": "הזמנה שבוטלה הוחזרה מיד."
      }
-    ]
+    ],
+    "as_of": "2026-10-10T14:52:00Z",
+    "checked_at": "2026-12-26T04:27:50Z",
+    "rating": 4.1,
+    "count": 133,
+    "recent_count": 22,
+    "one_star_percent": 8
    }
   ],
   "findings": [
