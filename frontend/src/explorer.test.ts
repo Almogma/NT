@@ -2,7 +2,7 @@ import { expect, test, vi } from "vitest";
 import { joined, type Collection } from "./collections";
 import { products, suppliers } from "./data";
 import { destinationsOf } from "./destinations";
-import { answers, DESTINATION_CHOICES, factsOf, filterSuppliers, fit, matches, onlyPreorders, READY_SCORE, SORTS, tally } from "./explorer";
+import { answers, DESTINATION_CHOICES, factsOf, filterSuppliers, fit, matches, onlyPreorders, READY_SCORE, RELIABLE_SCORE, SORTS, tally } from "./explorer";
 import { setOf } from "./stock";
 
 vi.setSystemTime(new Date("2026-12-24T09:00:00Z"));
@@ -81,6 +81,14 @@ test("In stock shows only stores with a score of 65 or more that have stock, fro
   for (const f of matches(new URLSearchParams("stock=open"))) expect(by.has(f.s.id), f.s.id).toBe(f.trust.score !== null && f.trust.score >= READY_SCORE);
   const scores = ask("ready=1&sort=trust").map((id) => by.get(id)!);
   expect(scores).toEqual(scores.toSorted((a, b) => b - a));
+});
+
+test("the reliable list asks for a score of 70 and for reviews, and counts apart those that only have the score", () => {
+  const all = matches(new URLSearchParams());
+  const good = all.filter((f) => f.trust.score !== null && f.trust.score >= 70 && f.s.status !== "high_risk" && f.s.status !== "blacklisted");
+  expect(RELIABLE_SCORE).toBe(70);
+  expect(ask("reliable=1").toSorted()).toEqual(good.filter((f) => f.reviews).map((f) => f.s.id).toSorted());
+  expect(ask("reliable=no").toSorted()).toEqual(good.filter((f) => !f.reviews).map((f) => f.s.id).toSorted());
 });
 
 test("an open pre-order counts as stock only until the first product is out", () => {

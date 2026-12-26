@@ -121,15 +121,41 @@ test("stores that stand in Israel are one press away, apart from those that ship
 });
 
 for (const path of ["", "one-piece/"]) {
+  test(`the reliable list shows every store with its reviews and their source in ${path || "naruto"}`, async ({ page }) => {
+    await page.goto(`${path}#/suppliers?to=all`);
+    const button = page.locator("[data-reliable]");
+    const promised = Number(await button.locator("b").innerText());
+    await button.click();
+    await expect(button).toHaveAttribute("aria-current", "true");
+    const rows = page.locator("#main .supplier");
+    await expect(rows).toHaveCount(promised);
+    await expect(page.locator(".reliable-count")).toContainText(`${promised} reliable`);
+    for (const row of await rows.all()) {
+      expect(Number(/(\d+) of 100/.exec((await row.locator("> details > summary").textContent())!)![1])).toBeGreaterThanOrEqual(70);
+      expect(await row.locator('.row-reviews a[href^="http"]').count()).toBeGreaterThan(0);
+    }
+    const titles = await page.locator("#main .group-title").allTextContents();
+    expect(titles.every((x) => /^With(out)? /.test(x)), titles.join()).toBe(true);
+    const game = page.locator(".reliable-head .switch a").nth(1);
+    const some = Number(await game.locator("b").innerText());
+    await game.click();
+    await expect(rows).toHaveCount(some);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await button.click();
+    await expect(page).not.toHaveURL(/reliable=1|sells=/);
+  });
+
   test(`In stock lists only stores scored 65 or more, from high to low, in ${path || "naruto"}`, async ({ page }) => {
     await page.goto(`${path}#/suppliers?to=all`);
     const button = page.locator("[data-ready]");
-    const promised = Number(await button.locator("b").innerText());
     await button.click();
     await expect(page).toHaveURL(/ready=1/);
     await expect(button).toHaveAttribute("aria-current", "true");
     const rows = page.locator("#main .supplier");
-    await expect(rows).toHaveCount(promised);
+    // The live data may arrive after the page opens and change both, so they are read together.
+    const promise = async () => Number(await button.locator("b").innerText());
+    await expect.poll(async () => (await rows.count()) - (await promise())).toBe(0);
+    const promised = await promise();
     await expect(page.locator("#main .group-title")).toHaveCount(0);
     // The figure in the ring. The real data may have no such store on some days, and then the page says so.
     const scores = (await rows.locator("> details > summary").allTextContents()).map((x) => Number(/(\d+) of 100/.exec(x)![1]));
