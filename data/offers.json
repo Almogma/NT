@@ -1875,5 +1875,39 @@
     "checked_at": "2026-12-26T04:27:50Z",
     "status": "unverified",
     "title": "Naruto - TCG - STARTER DECK Gaara [ST-03]"
+  },
+  {
+    "supplier": "card-noya-hk",
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 450,
+      "currency": "HKD"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The box is marked sold out, yet the page also shows an add to cart button. It does not name the language, read here as Japanese.",
+    "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82",
+    "checked_at": "2026-12-26T07:39:00Z",
+    "status": "unverified",
+    "title": "NARUTO CARD GAME NT-01 pre-order"
+  },
+  {
+    "supplier": "pokebox-au",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 219.99,
+      "currency": "AUD"
+    },
+    "state": "announced",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "checked_at": "2026-12-25T21:59:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game NT-01 Booster Box"
   }
 ]
