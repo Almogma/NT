@@ -15925,5 +15925,68 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "kawaiisenpai-boutique",
+  "checked_at": "2026-12-26T16:27:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/kawaiisenpaiboutique.com",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 8,
+    "one_star_percent": 13,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast delivery.",
+      "text_he": "קונים משבחים משלוח מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the careful packing.",
+      "text_he": "קונים משבחים את האריזה הקפדנית."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says a Pokémon pre-order was cancelled without a reason and that emails went unanswered.",
+      "text_he": "קונה אחד כותב שהזמנה מוקדמת של Pokémon בוטלה בלי הסבר ושלא ענו לו למיילים.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-26T16:27:00Z",
+    "as_of": "2026-12-26T16:27:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kawaiisenpaiboutique.com",
+    "checked_at": "2026-12-26T16:27:00Z",
+    "kind": "third_party_report",
+    "text": "The address kawaiisenpaiboutique.com was registered on 2025-04-28.",
+    "text_he": "הכתובת kawaiisenpaiboutique.com נרשמה בתאריך 2025-04-28.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-04-28"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/08794411218",
+    "checked_at": "2026-12-26T16:27:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register does not confirm the shop's tax number. An Italian number can be valid at home without being in it, so this settles nothing.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי לא מאשר את מספר המס של החנות. מספר איטלקי יכול להיות תקף באיטליה גם בלי להופיע בו, ולכן זה לא מכריע.",
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]

@@ -80,6 +80,14 @@
     "reason": "unreachable"
   },
   {
+    "ref": "dyskeu-cl",
+    "topic": "contact",
+    "attempted_at": "2026-12-26T16:28:07.877012Z",
+    "verified_at": "2026-12-26T16:28:07.877012Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "fpvfaster",
     "topic": "contact",
     "attempted_at": "2026-12-26T10:27:45.142410Z",
@@ -102,6 +110,14 @@
     "verified_at": "2026-12-26T10:27:49.136187Z",
     "failures": 0,
     "reason": null
+  },
+  {
+    "ref": "green-gate-hobbies",
+    "topic": "contact",
+    "attempted_at": "2026-12-26T16:28:11.384897Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "barred"
   },
   {
     "ref": "gts",
@@ -132,6 +148,14 @@
     "topic": "contact",
     "attempted_at": "2026-12-25T04:31:45.272344Z",
     "verified_at": "2026-12-25T04:31:45.272344Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "kawaiisenpai-boutique",
+    "topic": "contact",
+    "attempted_at": "2026-12-26T16:28:02.232888Z",
+    "verified_at": "2026-12-26T16:28:02.232888Z",
     "failures": 0,
     "reason": null
   },
@@ -370,16 +394,64 @@
   {
     "ref": "offer:chococards/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T10:29:39.800675Z",
-    "verified_at": "2026-12-25T10:29:39.800675Z",
+    "attempted_at": "2026-12-26T16:27:50.921841Z",
+    "verified_at": "2026-12-26T16:27:50.921841Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:darkwing-boardgames/dp-01-en/double_pack",
+    "topic": "listing",
+    "attempted_at": "2026-12-26T16:27:53.639800Z",
+    "verified_at": "2026-12-26T16:27:53.639800Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:darkwing-boardgames/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-26T16:27:54.462218Z",
+    "verified_at": "2026-12-26T16:27:54.462218Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:darkwing-boardgames/st-01-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-26T16:27:55.330700Z",
+    "verified_at": "2026-12-26T16:27:55.330700Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:darkwing-boardgames/st-02-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-26T16:27:56.289999Z",
+    "verified_at": "2026-12-26T16:27:56.289999Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:darkwing-boardgames/st-03-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-26T16:27:57.450160Z",
+    "verified_at": "2026-12-26T16:27:57.450160Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:dracoon/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T10:29:40.602803Z",
-    "verified_at": "2026-12-25T10:29:40.602803Z",
+    "attempted_at": "2026-12-26T16:27:51.823024Z",
+    "verified_at": "2026-12-26T16:27:51.823024Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:fantasiacards/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-26T16:27:58.392669Z",
+    "verified_at": "2026-12-26T16:27:58.392669Z",
     "failures": 0,
     "reason": null
   },
@@ -410,32 +482,32 @@
   {
     "ref": "offer:ita-casa/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T22:27:59.127766Z",
+    "attempted_at": "2026-12-26T16:28:00.398100Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unclear"
   },
   {
     "ref": "offer:jct/nt-01-ja/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T10:29:41.348564Z",
-    "verified_at": "2026-12-25T10:29:41.348564Z",
+    "attempted_at": "2026-12-26T16:27:49.202886Z",
+    "verified_at": "2026-12-26T16:27:49.202886Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:jct/pcc-00-ja/premium",
     "topic": "listing",
-    "attempted_at": "2026-12-25T10:29:38.284260Z",
-    "verified_at": "2026-12-25T10:29:38.284260Z",
+    "attempted_at": "2026-12-26T16:27:48.365322Z",
+    "verified_at": "2026-12-26T16:27:48.365322Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:jct/st-01-ja/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-25T10:29:37.498167Z",
-    "verified_at": "2026-12-25T10:29:37.498167Z",
+    "attempted_at": "2026-12-26T16:27:47.527546Z",
+    "verified_at": "2026-12-26T16:27:47.527546Z",
     "failures": 0,
     "reason": null
   },
@@ -472,6 +544,14 @@
     "reason": "unclear"
   },
   {
+    "ref": "offer:krucis-games/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-26T16:27:52.795753Z",
+    "verified_at": "2026-12-26T16:27:52.795753Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:losers-club-es/nt-01-en/booster_box",
     "topic": "listing",
     "attempted_at": "2026-12-25T22:27:56.718306Z",
@@ -490,8 +570,8 @@
   {
     "ref": "offer:nin-nin-game/pcc-00-ja/premium",
     "topic": "listing",
-    "attempted_at": "2026-12-25T10:29:39.052742Z",
-    "verified_at": "2026-12-25T10:29:39.052742Z",
+    "attempted_at": "2026-12-26T16:27:50.027971Z",
+    "verified_at": "2026-12-26T16:27:50.027971Z",
     "failures": 0,
     "reason": null
   },
@@ -530,8 +610,8 @@
   {
     "ref": "offer:pochacards/nt-01-ja/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T22:27:54.325707Z",
-    "verified_at": "2026-12-25T22:27:54.325707Z",
+    "attempted_at": "2026-12-26T16:27:59.412128Z",
+    "verified_at": "2026-12-26T16:27:59.412128Z",
     "failures": 0,
     "reason": null
   },
@@ -776,6 +856,14 @@
     "reason": "unreachable"
   },
   {
+    "ref": "dyskeu-cl",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T16:28:07.052432Z",
+    "verified_at": "2026-12-26T16:28:07.052432Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "gameology",
     "topic": "payments",
     "attempted_at": "2026-12-25T22:28:02.366289Z",
@@ -816,6 +904,14 @@
     "reason": null
   },
   {
+    "ref": "green-gate-hobbies",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T16:28:10.468369Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "barred"
+  },
+  {
     "ref": "gts",
     "topic": "payments",
     "attempted_at": "2026-12-26T04:28:02.661994Z",
@@ -851,6 +947,14 @@
     "ref": "kantgame21",
     "topic": "payments",
     "attempted_at": "2026-12-25T22:28:04.742265Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "kawaiisenpai-boutique",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T16:28:01.404191Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
@@ -936,6 +1040,14 @@
     "reason": "unclear"
   },
   {
+    "ref": "mayener-fantasyland",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T16:28:09.513704Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
     "ref": "mister-helium",
     "topic": "payments",
     "attempted_at": "2026-12-24T10:25:49.677524Z",
@@ -1006,6 +1118,14 @@
     "verified_at": null,
     "failures": 1,
     "reason": "barred"
+  },
+  {
+    "ref": "rockets-tcg-mx",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T16:28:05.345019Z",
+    "verified_at": "2026-12-26T16:28:05.345019Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "rotemz",
@@ -1082,8 +1202,8 @@
   {
     "ref": "dp-01-en",
     "topic": "product",
-    "attempted_at": "2026-12-25T10:30:04.139714Z",
-    "verified_at": "2026-12-25T10:30:04.139714Z",
+    "attempted_at": "2026-12-26T16:28:12.198065Z",
+    "verified_at": "2026-12-26T16:28:12.198065Z",
     "failures": 0,
     "reason": null
   },
@@ -1174,6 +1294,14 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "kawaiisenpai-boutique",
+    "topic": "reviews",
+    "attempted_at": "2026-12-26T16:28:03.065028Z",
+    "verified_at": "2026-12-26T16:28:03.065028Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "kritik",
@@ -1312,6 +1440,14 @@
     "reason": "unreachable"
   },
   {
+    "ref": "dyskeu-cl",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T16:28:06.258247Z",
+    "verified_at": "2026-12-26T16:28:06.258247Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "fpvfaster",
     "topic": "shipping",
     "attempted_at": "2026-12-26T10:27:44.157256Z",
@@ -1440,6 +1576,14 @@
     "reason": "unclear"
   },
   {
+    "ref": "mayener-fantasyland",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T16:28:08.692059Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
     "ref": "onytcg",
     "topic": "shipping",
     "attempted_at": "2026-12-24T04:30:34.941245Z",
@@ -1492,6 +1636,14 @@
     "topic": "shipping",
     "attempted_at": "2026-12-25T04:31:46.997689Z",
     "verified_at": "2026-12-25T04:31:46.997689Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "rockets-tcg-mx",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T16:28:04.080161Z",
+    "verified_at": "2026-12-26T16:28:04.080161Z",
     "failures": 0,
     "reason": null
   },

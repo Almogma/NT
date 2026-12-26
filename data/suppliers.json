@@ -33787,7 +33787,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@kawaiisenpaiboutique.com",
+        "source": {
+          "url": "https://kawaiisenpaiboutique.com/policies/refund-policy",
+          "checked_at": "2026-12-26T16:27:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://kawaiisenpaiboutique.com/products/naruto-bandai-nc01-booster-box-eng",
@@ -33795,6 +33805,14 @@
         "kind": "retailer_page",
         "text": "Lists the English NT-01 box at EUR 160.00, sold out.",
         "text_he": "מציגה בוקס NT-01 באנגלית ב-160.00 אירו, אזל.",
+        "quote": null
+      },
+      {
+        "url": "https://kawaiisenpaiboutique.com/policies/refund-policy",
+        "checked_at": "2026-12-26T16:27:00Z",
+        "kind": "retailer_page",
+        "text": "Names VAT number IT08794411218.",
+        "text_he": "מציינת מספר מע\"מ IT08794411218.",
         "quote": null
       }
     ],
@@ -33810,6 +33828,14 @@
       {
         "kind": "products",
         "url": "https://kawaiisenpaiboutique.com/products/naruto-bandai-nc01-booster-box-eng"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://kawaiisenpaiboutique.com/policies/refund-policy"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://kawaiisenpaiboutique.com/policies/shipping-policy"
       }
     ],
     "shipping": {
@@ -33855,6 +33881,15 @@
         "text_he": "אפשר לבטל הזמנה מוקדמת רק תוך 24 שעות ממייל האישור.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://kawaiisenpaiboutique.com/policies/refund-policy",
+        "checked_at": "2026-12-26T16:27:00Z",
+        "kind": "retailer_page",
+        "text": "Goods can be returned within 14 days if they are as new; the buyer pays the return. A pre-order can be cancelled only when the shop cannot supply it.",
+        "text_he": "אפשר להחזיר סחורה תוך 14 יום אם היא במצב חדש, והקונה משלם על ההחזרה. הזמנה מוקדמת אפשר לבטל רק אם החנות לא יכולה לספק אותה.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-26T07:50:30Z",
@@ -36032,7 +36067,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "whatsapp",
+        "value": "+56981700970",
+        "source": {
+          "url": "https://dyskeu.cl/",
+          "checked_at": "2026-12-26T16:27:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://dyskeu.cl/producto/preventa-naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-nt-01-24-packs/",
@@ -36064,6 +36109,17 @@
         "use": "store",
         "country": "CL",
         "city": "Linares"
+      },
+      {
+        "url": "https://dyskeu.cl/",
+        "checked_at": "2026-12-26T16:27:00Z",
+        "kind": "retailer_page",
+        "text": "Has a second shop in Talca.",
+        "text_he": "יש לה חנות נוספת בטלקה.",
+        "quote": null,
+        "use": "store",
+        "country": "CL",
+        "city": "Talca"
       }
     ],
     "bandai_games": [],
@@ -36075,11 +36131,24 @@
       {
         "kind": "products",
         "url": "https://dyskeu.cl/producto/preventa-naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-nt-01-24-packs/"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://dyskeu.cl/reembolso_devoluciones/"
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://dyskeu.cl/",
+          "checked_at": "2026-12-26T16:27:00Z",
+          "kind": "retailer_page",
+          "text": "Speaks only of delivery inside Chile. Israel and the US are not mentioned.",
+          "text_he": "מדברת רק על משלוח בתוך צ'ילה. ישראל וארה\"ב לא מוזכרות.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
       "delivery_time": null,
@@ -36088,8 +36157,50 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://dyskeu.cl/terminos-y-condiciones-de-uso/",
+          "checked_at": "2026-12-26T16:27:00Z",
+          "kind": "retailer_page",
+          "text": "Takes bank deposit or transfer.",
+          "text_he": "מקבלת הפקדה או העברה בנקאית.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://dyskeu.cl/terminos-y-condiciones-de-uso/",
+          "checked_at": "2026-12-26T16:27:00Z",
+          "kind": "retailer_page",
+          "text": "Takes payment through Webpay and Mercado Pago.",
+          "text_he": "מקבלת תשלום דרך Webpay ו-Mercado Pago.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://dyskeu.cl/reembolso_devoluciones/",
+        "checked_at": "2026-12-26T16:27:00Z",
+        "kind": "retailer_page",
+        "text": "New or sealed goods can be returned within ten days. The shop pays the return only when the mistake is its own.",
+        "text_he": "אפשר להחזיר מוצר חדש או אטום תוך עשרה ימים. החנות משלמת על ההחזרה רק כשהטעות שלה.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://dyskeu.cl/reembolso_devoluciones/",
+        "checked_at": "2026-12-26T16:27:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order cannot be cancelled, also when the release is late.",
+        "text_he": "אי אפשר לבטל הזמנה מוקדמת, גם כשההשקה מתעכבת.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
   },
@@ -36332,20 +36443,59 @@
       {
         "kind": "products",
         "url": "https://rocketstcg.com/catalogo/naruto-uzumaki-booster-display"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://rocketstcg.com/politicas/pago-y-envio"
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://rocketstcg.com/politicas/pago-y-envio",
+          "checked_at": "2026-12-26T16:27:00Z",
+          "kind": "retailer_page",
+          "text": "Speaks only of delivery inside Mexico. Israel and the US are not mentioned.",
+          "text_he": "מדברת רק על משלוח בתוך מקסיקו. ישראל וארה\"ב לא מוזכרות.",
+          "quote": null
+        }
+      ],
       "carriers": [],
-      "cost": null,
-      "delivery_time": null,
+      "cost": {
+        "url": "https://rocketstcg.com/politicas/pago-y-envio",
+        "checked_at": "2026-12-26T16:27:00Z",
+        "kind": "retailer_page",
+        "text": "MXN 250 an order inside Mexico.",
+        "text_he": "250 פזו מקסיקני להזמנה בתוך מקסיקו.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://rocketstcg.com/politicas/pago-y-envio",
+        "checked_at": "2026-12-26T16:27:00Z",
+        "kind": "retailer_page",
+        "text": "3 to 7 working days inside Mexico.",
+        "text_he": "3 עד 7 ימי עבודה בתוך מקסיקו.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://rocketstcg.com/politicas/pago-y-envio",
+          "checked_at": "2026-12-26T16:27:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit and debit cards through Mercado Pago.",
+          "text_he": "מקבלת כרטיסי אשראי וחיוב דרך Mercado Pago.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://rocketstcg.com/catalogo/naruto-uzumaki-booster-display",
@@ -36355,6 +36505,15 @@
         "text_he": "המקדמה היא 50 פזו לבוקס ואינה מוחזרת.",
         "quote": null,
         "topic": "deposit"
+      },
+      {
+        "url": "https://rocketstcg.com/politicas/pago-y-envio",
+        "checked_at": "2026-12-26T16:27:00Z",
+        "kind": "retailer_page",
+        "text": "A refund of a paid order is decided case by case, by the stock and the state of the delivery.",
+        "text_he": "החזר על הזמנה ששולמה נשקל בכל מקרה לגופו, לפי המלאי ומצב המשלוח.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-26T07:50:30Z",
