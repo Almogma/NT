@@ -37882,6 +37882,15 @@
         "text_he": "אפשר להחזיר הזמנה מהאתר תוך 14 יום מקבלתה.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://arlytrading.nl/algemene-voorwaarden/",
+        "checked_at": "2026-12-26T12:10:02Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled only before it is processed or shipped, and the shop calls this a courtesy, not a right.",
+        "text_he": "אפשר לבטל הזמנה רק לפני שהיא מטופלת או נשלחת, והחנות מגדירה זאת כמחווה ולא כזכות.",
+        "quote": null,
+        "topic": "cancellation"
       }
     ],
     "discovered_at": "2026-12-26T12:02:00Z",

@@ -15249,5 +15249,113 @@
     "checked_at": "2026-12-26T10:40:11Z"
    }
   ]
+ },
+ {
+  "supplier": "arlytrading-nl",
+  "checked_at": "2026-12-26T12:10:02Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/arlytrading.nl",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 606,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast delivery.",
+      "text_he": "קונים משבחים משלוח מהיר.",
+      "latest": "2026-06"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers call the prices fair.",
+      "text_he": "קונים מתארים את המחירים כהוגנים.",
+      "latest": "2026-05"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers say boxes arrive well packed and in good shape.",
+      "text_he": "קונים כותבים שהבוקסים מגיעים ארוזים היטב ובמצב טוב.",
+      "latest": "2025-05"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe friendly staff and a well kept store.",
+      "text_he": "קונים מתארים צוות אדיב וחנות מטופחת."
+     }
+    ],
+    "checked_at": "2026-12-26T12:10:02Z",
+    "as_of": "2026-12-26T12:10:02Z",
+    "caution": {
+     "en": "Only 69 of the reviews are from the last year. The text of the few bad reviews could not be read.",
+     "he": "רק 69 מהביקורות הן מהשנה האחרונה. את הטקסט של הביקורות הרעות המעטות לא ניתן היה לקרוא."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.webwinkelkeur.nl/webshop/ArlyToys-Trading-Card-Games-Winkel_1214601",
+    "rating": 9.8,
+    "scale": 10,
+    "count": 629,
+    "themes": [],
+    "checked_at": "2026-12-26T12:10:02Z",
+    "as_of": "2026-12-26T12:10:02Z",
+    "caution": {
+     "en": "Reviews collected by the shop mark Webwinkelkeur, which the shop is a member of. Five of them give one or two stars, without readable text. The same page quotes a Google rating of 9.8 out of 10 from 324.",
+     "he": "ביקורות שאסף תו האיכות Webwinkelkeur, שהחנות חברה בו. חמש מהן נותנות כוכב אחד או שניים, בלי טקסט שאפשר לקרוא. אותו דף מצטט דירוג Google של 9.8 מתוך 10 מ-324 ביקורות."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/NL/vat/003592077B25",
+    "checked_at": "2026-12-26T12:10:02Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's VAT number as active under the name Arly Trading, at its address in Lelystad.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ של החנות פעיל, על שם Arly Trading ובכתובת שלה בלליסטאד.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://arlytrading.nl/algemene-voorwaarden/",
+    "checked_at": "2026-12-26T12:10:02Z",
+    "kind": "retailer_page",
+    "text": "The terms name Arly Trading, its Dutch chamber of commerce number 81693761 and its address in Lelystad.",
+    "text_he": "התקנון מציין את Arly Trading, את מספר 81693761 בלשכת המסחר ההולנדית ואת הכתובת בלליסטאד.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.trustpilot.com/review/arlytrading.nl",
+    "checked_at": "2026-12-26T12:10:02Z",
+    "kind": "third_party_report",
+    "text": "Its Trustpilot profile has been claimed since March 2021, so it was trading by then.",
+    "text_he": "פרופיל ה-Trustpilot שלה בבעלותה ממרץ 2021, כלומר היא כבר פעלה אז.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-03-01"
+   },
+   {
+    "url": "https://rdap.sidn.nl/domain/arlytrading.nl",
+    "checked_at": "2026-12-26T12:10:02Z",
+    "kind": "third_party_report",
+    "text": "The address arlytrading.nl was registered on 2021-01-26.",
+    "text_he": "הכתובת arlytrading.nl נרשמה בתאריך 2021-01-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-01-26"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
