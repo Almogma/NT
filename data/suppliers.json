@@ -34115,8 +34115,50 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://krucisgames.es/terminos-y-condiciones",
+          "checked_at": "2026-12-26T09:44:07Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://krucisgames.es/terminos-y-condiciones",
+          "checked_at": "2026-12-26T09:44:07Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://krucisgames.es/terminos-y-condiciones",
+        "checked_at": "2026-12-26T09:44:07Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days of delivery.",
+        "text_he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://krucisgames.es/terminos-y-condiciones",
+        "checked_at": "2026-12-26T09:44:07Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are paid when ordering. If the product cannot be supplied, the refund is full.",
+        "text_he": "הזמנה מוקדמת משולמת בזמן ההזמנה. אם אי אפשר לספק את המוצר, ההחזר מלא.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
     "discovered_at": "2026-12-25T13:17:00Z",
     "verified_at": "2026-12-25T13:17:00Z"
   },
@@ -35313,7 +35355,19 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://blinkgiftstation.com/",
+          "checked_at": "2026-12-26T09:44:07Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [],
     "discovered_at": "2026-12-25T21:59:00Z",
     "verified_at": "2026-12-25T21:59:00Z"
@@ -35396,7 +35450,19 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.myhobby.com.my/",
+          "checked_at": "2026-12-26T09:44:07Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://www.myhobby.com.my/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-",
@@ -35848,6 +35914,17 @@
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.goldsliver.cl/",
+          "checked_at": "2026-12-26T09:44:07Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
     "terms": [],
@@ -36094,7 +36171,19 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.midulcejapon.com/",
+          "checked_at": "2026-12-26T09:44:07Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://www.midulcejapon.com/productos/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-preventa-lanzamiento-25-jun-2027-precio-final-2600-mxn-y30i2/",
