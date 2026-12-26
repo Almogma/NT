@@ -36564,8 +36564,39 @@
         ]
       }
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://ggalaxy.gr/",
+          "checked_at": "2026-12-26T09:31:19Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://ggalaxy.gr/epistrofes",
+        "checked_at": "2026-12-26T09:31:19Z",
+        "kind": "retailer_page",
+        "text": "Returns are accepted within 14 days of delivery, unopened and unused.",
+        "text_he": "אפשר להחזיר מוצר סגור שלא נעשה בו שימוש בתוך 14 יום מהמסירה.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://ggalaxy.gr/epistrofes",
+        "checked_at": "2026-12-26T09:31:19Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled by phone before it ships.",
+        "text_he": "אפשר לבטל הזמנה בטלפון לפני שהיא נשלחת.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
     "discovered_at": "2026-12-26T08:52:00Z",
     "verified_at": "2026-12-26T08:52:00Z"
   },
@@ -36958,6 +36989,28 @@
           "text_he": "מקבלת כרטיסים באתר דרך Barion.",
           "quote": null
         }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.metagames.hu/szallitas",
+          "checked_at": "2026-12-26T09:31:19Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://www.metagames.hu/szallitas",
+          "checked_at": "2026-12-26T09:31:19Z",
+          "kind": "retailer_page",
+          "text": "Cash on delivery is among the payment methods the shop lists.",
+          "text_he": "תשלום במסירה מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
     "terms": [
@@ -36969,6 +37022,24 @@
         "text_he": "אם האספקה מקוצצת, היא מחזירה תוך 14 יום את מה ששולם על המוצרים החסרים.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://www.metagames.hu/aszf",
+        "checked_at": "2026-12-26T09:31:19Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days of delivery.",
+        "text_he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.metagames.hu/aszf",
+        "checked_at": "2026-12-26T09:31:19Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled for free before it ships.",
+        "text_he": "אפשר לבטל הזמנה בחינם לפני שהיא נשלחת.",
+        "quote": null,
+        "topic": "cancellation"
       }
     ],
     "discovered_at": "2026-12-26T09:01:00Z",
@@ -37096,7 +37167,17 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://redgoblin.ro/policies/refund-policy",
+        "checked_at": "2026-12-26T09:31:19Z",
+        "kind": "retailer_page",
+        "text": "Unopened items bought online can be returned within 14 days. For opened, unused items 70% is refunded.",
+        "text_he": "אפשר להחזיר מוצר סגור שנקנה באתר בתוך 14 יום. על מוצר שנפתח ולא נעשה בו שימוש מוחזרים 70%.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T09:01:00Z",
     "verified_at": "2026-12-26T09:01:00Z"
   },
@@ -37352,7 +37433,17 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://trader-online.de/en/right-of-withdrawal/",
+        "checked_at": "2026-12-26T09:31:19Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days of delivery.",
+        "text_he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T09:23:00Z",
     "verified_at": "2026-12-26T09:23:00Z"
   },
