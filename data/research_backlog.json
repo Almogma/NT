@@ -1342,6 +1342,17 @@
     "found_at": "2026-12-25T07:12:00Z"
   },
   {
+    "id": "merchant-from-the-south",
+    "name": "Merchant From The South",
+    "country": "PH",
+    "website": "https://www.facebook.com/MageRingHobbyShop/",
+    "reason": "A Facebook shop in Dasmariñas, Cavite. Its page names Mage-Ring Hobby Shop as its branch, a shop that Bandai's One Piece event list shows at the same building; the link here is Mage-Ring's page. It takes 30% deposits for Bandai's English Naruto decks, playmats and card cases, with no NT-01 boxes. No website, business registration, readable reviews or shipping abroad were found.",
+    "reason_he": "חנות פייסבוק בדסמריניאס, קוויטה. בעמוד שלה מופיעה Mage-Ring Hobby Shop כסניף שלה, חנות שרשימת אירועי One Piece של Bandai מציגה באותו בניין; הקישור כאן הוא לעמוד של Mage-Ring. היא לוקחת מקדמה של 30% על חפיסות, משטחים וקופסאות קלפים של נארוטו באנגלית מבית Bandai, בלי בוקסים של NT-01. לא נמצאו אתר, רישום עסק, ביקורות שאפשר לקרוא או משלוח לחו\"ל.",
+    "next_step": "Ask for its business name registration (DTI), its refund rule for deposits, and whether it ships abroad.",
+    "next_step_he": "לבקש את רישום שם העסק (DTI), את כלל ההחזר על מקדמות, ולשאול אם היא שולחת לחו\"ל.",
+    "found_at": "2026-12-26T13:39:16Z"
+  },
+  {
     "id": "pop-stop-pokemon-shop",
     "name": "Pop Stop and Pokemon Shop",
     "country": "US",
