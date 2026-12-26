@@ -69,15 +69,17 @@ function quick(params: URLSearchParams): Html {
     ${pick(icon("plane"), t("dash.israel"), { to: "israel", country: kept }, to === "israel" && !local)}
     ${pick(icon("box"), t("home.reach.shipmycards"), { to: "shipmycards", country: kept }, to === "shipmycards" && !local)}</nav>`;
 }
-/** How many there are out of the wished number, and those with cards of this game alone. The bar counts all of them, whatever else is chosen. */
+/** How many list this game, out of the wished number. The bar counts the same stores whatever else is chosen. */
 function reliableHead(params: URLSearchParams): Html {
   const all = matches(new URLSearchParams({ reliable: "1" })).length;
+  const here = matches(new URLSearchParams({ reliable: "1", sells: "naruto" })).length;
   const waiting = matches(new URLSearchParams({ reliable: "no" })).length;
   const game = (answers(params).get("sells") ?? []).includes("naruto");
   const choice = (sells: string, label: string, on: boolean) => html`<a class="button" href="${link("suppliers", params, { sells })}" ${on && html`aria-current="true"`}>${label} <b>${formatNumber(count(params, { sells }))}</b></a>`;
   return html`<section class="reliable-head card" aria-label="${t("quick.reliable")}">
-    <p class="reliable-count"><b>${t("reliable.count", { n: all, goal: RELIABLE_GOAL })}</b></p>
-    <span class="meter" aria-hidden="true"><i style="width:${Math.min(100, (100 * all) / RELIABLE_GOAL)}%"></i></span>
+    <p class="reliable-count"><b>${t("reliable.count", { n: here, goal: RELIABLE_GOAL })}</b></p>
+    <span class="meter" aria-hidden="true"><i style="width:${Math.min(100, (100 * here) / RELIABLE_GOAL)}%"></i></span>
+    <p>${tn("reliable.more", all - here)}</p>
     <p class="fine">${t("reliable.why", { n: RELIABLE_SCORE })}${waiting > 0 && html` ${tn("reliable.waiting", waiting)}`}</p>
     <div class="switch" role="group" aria-label="${t("reliable.which")}">${choice("", t("reliable.all"), !game)}${choice("naruto", t("reliable.game"), game)}</div>
   </section>`;
