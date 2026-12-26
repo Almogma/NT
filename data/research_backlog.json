@@ -1650,17 +1650,6 @@
     "found_at": "2026-12-26T07:31:00Z"
   },
   {
-    "id": "kaissa-gr",
-    "name": "Kaissa",
-    "country": "GR",
-    "website": "https://kaissagames.com/",
-    "reason": "A Greek chain of board game shops, run by ELEAND S.A. in Athens, that sells One Piece boxes and packs. No Naruto Card Game is listed. Its shipping page gives a price abroad only for Cyprus, EUR 40.",
-    "reason_he": "רשת יוונית של חנויות משחקים, של חברת ELEAND S.A. מאתונה, שמוכרת בוקסים וחבילות של One Piece. נארוטו לא מופיע. בעמוד המשלוחים יש מחיר לחו\"ל רק לקפריסין, 40 אירו.",
-    "next_step": "Ask whether it will carry NT-01 and deliver to Israel.",
-    "next_step_he": "לשאול אם תמכור NT-01 ואם תשלח לישראל.",
-    "found_at": "2026-12-26T07:36:00Z"
-  },
-  {
     "id": "syndiq-games-gr",
     "name": "SyndiQ Games",
     "country": "GR",

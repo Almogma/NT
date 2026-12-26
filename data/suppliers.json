@@ -1992,7 +1992,7 @@
           "checked_at": "2026-12-23T22:26:00Z",
           "kind": "retailer_page",
           "text": "Bank transfer appears among the payment methods.",
-          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום.",
           "quote": null
         }
       }
@@ -7867,7 +7867,7 @@
           "checked_at": "2026-12-24T12:55:00Z",
           "kind": "retailer_page",
           "text": "Bank transfer is among the payment methods the shop lists.",
-          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
       },
@@ -19210,7 +19210,7 @@
           "checked_at": "2026-12-23T23:25:00Z",
           "kind": "retailer_page",
           "text": "Bank transfer appears among the payment methods.",
-          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום.",
           "quote": null
         }
       }
@@ -21045,7 +21045,7 @@
           "checked_at": "2026-12-24T06:33:00Z",
           "kind": "retailer_page",
           "text": "Bank transfer appears among the payment methods.",
-          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום.",
           "quote": null
         }
       }
@@ -22332,7 +22332,7 @@
           "checked_at": "2026-12-24T11:29:00Z",
           "kind": "supplier_document",
           "text": "Lists bank transfer as a payment method.",
-          "text_he": "העברה בנקאית מופיע כאמצעי תשלום.",
+          "text_he": "העברה בנקאית מופיעה כאמצעי תשלום.",
           "quote": null
         }
       },
@@ -26212,7 +26212,7 @@
           "checked_at": "2026-12-24T15:16:00Z",
           "kind": "retailer_page",
           "text": "Bank transfer is among the payment methods the shop lists.",
-          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
       },
@@ -27111,7 +27111,7 @@
           "checked_at": "2026-12-24T15:26:00Z",
           "kind": "retailer_page",
           "text": "Bank transfer is among the payment methods the shop lists.",
-          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
       }
@@ -28119,7 +28119,7 @@
           "checked_at": "2026-12-24T20:03:00Z",
           "kind": "retailer_page",
           "text": "Bank transfer is among the payment methods the shop lists.",
-          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
       }
@@ -28421,7 +28421,7 @@
           "checked_at": "2026-12-24T21:25:00Z",
           "kind": "retailer_page",
           "text": "Bank transfer is among the payment methods the shop lists.",
-          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
       }
@@ -32476,7 +32476,7 @@
           "checked_at": "2026-12-25T15:11:17Z",
           "kind": "retailer_page",
           "text": "Bank transfer is among the payment methods the shop lists.",
-          "text_he": "העברה בנקאית מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
       }
@@ -32665,6 +32665,155 @@
     ],
     "discovered_at": "2026-12-25T16:28:07Z",
     "verified_at": "2026-12-25T16:28:07Z"
+  },
+  {
+    "id": "kaissa",
+    "name": "Kaissa",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://kaissagames.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+30 210 360 6488",
+        "source": {
+          "url": "https://kaissagames.com/etairiki-tautotita",
+          "checked_at": "2026-12-26T07:41:52Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://kaissagames.com/b2c_gr/trading-card-games/one-piece-cards.html",
+        "checked_at": "2026-12-26T07:41:52Z",
+        "kind": "retailer_page",
+        "text": "Has a section for One Piece cards. No Naruto Card Game was found on its site.",
+        "text_he": "יש לה מדור לקלפי One Piece. משחק הקלפים של נארוטו לא נמצא באתר.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Athens",
+    "premises": [
+      {
+        "url": "https://kaissagames.com/etairiki-tautotita",
+        "checked_at": "2026-12-26T07:41:52Z",
+        "kind": "retailer_page",
+        "text": "The store is at Kallidromiou 8 and Ippokratous, Exarchia, Athens.",
+        "text_he": "החנות נמצאת ב-Kallidromiou 8, פינת Ippokratous, בשכונת Exarchia באתונה.",
+        "quote": null,
+        "use": "store",
+        "country": "GR",
+        "city": "Athens"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://kaissagames.com/b2c_gr/trading-card-games/one-piece-cards.html"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://kaissagames.com/b2c_gr/shipping_cost"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://kaissagames.com/b2c_gr/terms-of-use"
+      }
+    ],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://kaissagames.com/b2c_gr/payments",
+          "checked_at": "2026-12-26T07:41:52Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://kaissagames.com/b2c_gr/payments",
+          "checked_at": "2026-12-26T07:41:52Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://kaissagames.com/b2c_gr/payments",
+          "checked_at": "2026-12-26T07:41:52Z",
+          "kind": "retailer_page",
+          "text": "Cash on delivery is among the payment methods the shop lists.",
+          "text_he": "תשלום במסירה מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://kaissagames.com/b2c_gr/terms-of-use",
+        "checked_at": "2026-12-26T07:41:52Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled by email within 24 hours of placing it.",
+        "text_he": "אפשר לבטל הזמנה במייל בתוך 24 שעות מרגע ההזמנה.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://kaissagames.com/b2c_gr/terms-of-use",
+        "checked_at": "2026-12-26T07:41:52Z",
+        "kind": "retailer_page",
+        "text": "Products can be returned within 14 days in their original packaging, with the receipt. The buyer pays the postage.",
+        "text_he": "אפשר להחזיר מוצר בתוך 14 יום באריזה המקורית, עם הקבלה. הקונה משלם על המשלוח.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-26T07:41:52Z",
+    "verified_at": "2026-12-26T07:41:52Z",
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://kaissagames.com/b2c_gr/shipping_cost",
+          "checked_at": "2026-12-26T07:41:52Z",
+          "kind": "retailer_page",
+          "text": "Its shipping page gives prices for Greece and Cyprus only. Israel and the US are not mentioned.",
+          "text_he": "בעמוד המשלוחים יש מחירים רק ליוון ולקפריסין. ישראל וארה\"ב לא מוזכרות.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "ELTA Courier",
+        "Porta Porta"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    }
   },
   {
     "id": "card-noya-hk",
