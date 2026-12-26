@@ -37673,5 +37673,68 @@
     "terms": [],
     "discovered_at": "2026-12-26T09:23:00Z",
     "verified_at": "2026-12-26T09:23:00Z"
+  },
+  {
+    "id": "gamers-empyrean",
+    "name": "Gamer's Empyrean",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://gamersempyrean.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.keepupcards.com/shop/gamers-empyrean-orange-park-fl",
+        "checked_at": "2026-12-26T10:40:11Z",
+        "kind": "third_party_report",
+        "text": "A card shop directory lists One Piece, Digimon and Union Arena among its games. No Naruto product was found on a page we could read.",
+        "text_he": "מדריך חנויות קלפים מונה אצלה את One Piece, Digimon ו-Union Arena. לא נמצא מוצר נארוטו בדף שאפשר היה לקרוא.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Orange Park",
+    "premises": [
+      {
+        "url": "https://www.keepupcards.com/shop/gamers-empyrean-orange-park-fl",
+        "checked_at": "2026-12-26T10:40:11Z",
+        "kind": "third_party_report",
+        "text": "Has a shop at 1101 Blanding Blvd, Orange Park, Florida.",
+        "text_he": "יש לה חנות ב-1101 Blanding Blvd, אורנג' פארק, פלורידה.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Orange Park"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "digimon",
+      "union_arena"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-26T10:40:11Z",
+    "verified_at": "2026-12-26T10:40:11Z",
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    }
   }
 ]
