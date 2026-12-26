@@ -129,7 +129,6 @@ for (const path of ["", "one-piece/"]) {
     await expect(button).toHaveAttribute("aria-current", "true");
     const rows = page.locator("#main .supplier");
     await expect(rows).toHaveCount(promised);
-    await expect(page.locator(".reliable-count")).toContainText(`${promised} reliable`);
     for (const row of await rows.all()) {
       expect(Number(/(\d+) of 100/.exec((await row.locator("> details > summary").textContent())!)![1])).toBeGreaterThanOrEqual(70);
       expect(await row.locator('.row-reviews a[href^="http"]').count()).toBeGreaterThan(0);
@@ -138,6 +137,7 @@ for (const path of ["", "one-piece/"]) {
     expect(titles.every((x) => /^With(out)? /.test(x)), titles.join()).toBe(true);
     const game = page.locator(".reliable-head .switch a").nth(1);
     const some = Number(await game.locator("b").innerText());
+    await expect(page.locator(".reliable-count")).toContainText(`${some} reliable`);
     await game.click();
     await expect(rows).toHaveCount(some);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

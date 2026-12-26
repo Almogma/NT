@@ -61,7 +61,7 @@ export function reviewsOf(id: string): Reviews | null {
 export const READY_SCORE = 65;
 /** What the list of reliable stores asks for, the same score as the agent's pushes. */
 export const RELIABLE_SCORE = 70;
-/** How many reliable stores with reviews the owner wants to see. The bar is never lowered to get there. */
+/** How many reliable stores that list the game and have reviews the owner wants to see. The bar is never lowered to get there. */
 export const RELIABLE_GOAL = 100;
 const scored = (f: Facts, least: number): boolean => f.trust.score !== null && f.trust.score >= least && f.s.status !== "high_risk" && f.s.status !== "blacklisted";
 const released = (asked: (p: Product) => boolean): boolean => products.some((p) => asked(p) && p.release_date !== null && p.release_date <= today());
