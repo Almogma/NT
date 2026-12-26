@@ -34880,7 +34880,7 @@
     "website": "https://www.fpvfaster.com.au/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": true,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -34910,15 +34910,37 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.fpvfaster.com.au/meta.json",
+          "checked_at": "2026-12-26T10:24:30Z",
+          "kind": "retailer_page",
+          "text": "The shop's own country list names Israel and the US.",
+          "text_he": "ברשימת המדינות של החנות עצמה מופיעות ישראל וארה\"ב.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.fpvfaster.com.au/meta.json",
+            "checked_at": "2026-12-26T10:24:30Z",
+            "kind": "retailer_page",
+            "text": "The shop's own country list names Israel and the US.",
+            "text_he": "ברשימת המדינות של החנות עצמה מופיעות ישראל וארה\"ב.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -35558,7 +35580,7 @@
     "website": "https://shop.greengatehobbies.com/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -35600,15 +35622,37 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://shop.greengatehobbies.com/meta.json",
+          "checked_at": "2026-12-26T10:24:30Z",
+          "kind": "retailer_page",
+          "text": "The shop's own country list holds only the Philippines, so neither Israel nor the US.",
+          "text_he": "ברשימת המדינות של החנות עצמה מופיעים רק הפיליפינים, ולכן לא ישראל ולא ארה\"ב.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://shop.greengatehobbies.com/meta.json",
+            "checked_at": "2026-12-26T10:24:30Z",
+            "kind": "retailer_page",
+            "text": "The shop's own country list holds only the Philippines, so neither Israel nor the US.",
+            "text_he": "ברשימת המדינות של החנות עצמה מופיעים רק הפיליפינים, ולכן לא ישראל ולא ארה\"ב.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
@@ -35867,7 +35911,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "goldsliveriqq@gmail.com",
+        "source": {
+          "url": "https://www.goldsliver.cl/",
+          "checked_at": "2026-12-26T10:24:30Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.goldsliver.cl/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-nt-01-24-packs",
@@ -35879,7 +35933,7 @@
       }
     ],
     "risks": [],
-    "city": null,
+    "city": "Iquique",
     "premises": [],
     "bandai_games": [],
     "naruto_languages": [

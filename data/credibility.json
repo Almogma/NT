@@ -13805,11 +13805,7 @@
    {
     "platform": "trustpilot",
     "url": "https://au.trustpilot.com/review/fpvfaster.com.au",
-    "rating": 4.0,
     "scale": 5,
-    "count": 4,
-    "recent_count": 2,
-    "one_star_percent": 0,
     "themes": [
      {
       "topic": "delivery",
@@ -13826,12 +13822,16 @@
       "text_he": "לקונה אחד אפשרו לבטל הזמנה מוקדמת."
      }
     ],
-    "checked_at": "2026-12-26T08:54:50Z",
-    "as_of": "2026-12-26T08:54:50Z",
     "caution": {
      "en": "Very few reviews, so the rating says little.",
      "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
-    }
+    },
+    "as_of": "2026-12-26T10:27:26Z",
+    "checked_at": "2026-12-26T10:27:26Z",
+    "rating": 4.0,
+    "count": 4,
+    "recent_count": 2,
+    "one_star_percent": 0
    }
   ],
   "findings": [],
@@ -14133,7 +14133,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T10:24:30Z"
+   }
+  ]
  },
  {
   "supplier": "supermarket-del-fumetto",
@@ -14151,7 +14157,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T10:24:30Z"
+   }
+  ]
  },
  {
   "supplier": "gamersphere-nz",
@@ -14179,7 +14191,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T10:24:30Z"
+   }
+  ]
  },
  {
   "supplier": "team-samuringer",
@@ -14366,7 +14384,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T10:24:30Z"
+   }
+  ]
  },
  {
   "supplier": "najada-games",

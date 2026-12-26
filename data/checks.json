@@ -80,6 +80,30 @@
     "reason": "unreachable"
   },
   {
+    "ref": "fpvfaster",
+    "topic": "contact",
+    "attempted_at": "2026-12-26T10:27:45.142410Z",
+    "verified_at": "2026-12-26T10:27:45.142410Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "gameshop360-it",
+    "topic": "contact",
+    "attempted_at": "2026-12-26T10:27:42.176021Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
+    "ref": "gold-sliver-cl",
+    "topic": "contact",
+    "attempted_at": "2026-12-26T10:27:49.136187Z",
+    "verified_at": "2026-12-26T10:27:49.136187Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "gts",
     "topic": "contact",
     "attempted_at": "2026-12-26T04:28:05.912957Z",
@@ -594,9 +618,9 @@
   {
     "ref": "offer:stalozaidimai/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T22:27:58.321618Z",
+    "attempted_at": "2026-12-26T10:27:39.163981Z",
     "verified_at": "2026-12-24T16:27:23.448831Z",
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -758,6 +782,22 @@
     "verified_at": "2026-12-25T22:28:02.366289Z",
     "failures": 0,
     "reason": null
+  },
+  {
+    "ref": "gamers-room-au",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T10:27:47.144949Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "gameshop360-it",
+    "topic": "payments",
+    "attempted_at": "2026-12-26T10:27:41.183624Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
   },
   {
     "ref": "gametrade",
@@ -1096,6 +1136,14 @@
     "reason": null
   },
   {
+    "ref": "gamers-room-au",
+    "topic": "reviews",
+    "attempted_at": "2026-12-26T10:27:50.122732Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "hobbydigi",
     "topic": "reviews",
     "attempted_at": "2026-12-25T04:31:47.173728Z",
@@ -1157,6 +1205,14 @@
     "attempted_at": "2026-12-25T16:28:44.323071Z",
     "verified_at": null,
     "failures": 3,
+    "reason": "unclear"
+  },
+  {
+    "ref": "active-gulf",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T10:27:51.126797Z",
+    "verified_at": null,
+    "failures": 1,
     "reason": "unclear"
   },
   {
@@ -1256,12 +1312,36 @@
     "reason": "unreachable"
   },
   {
+    "ref": "fpvfaster",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T10:27:44.157256Z",
+    "verified_at": "2026-12-26T10:27:44.157256Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "gameology",
     "topic": "shipping",
     "attempted_at": "2026-12-24T04:30:34.941239Z",
     "verified_at": "2026-12-24T04:30:34.941239Z",
     "failures": 0,
     "reason": null
+  },
+  {
+    "ref": "gamers-room-au",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T10:27:46.136867Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "gameshop360-it",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T10:27:40.178503Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
   },
   {
     "ref": "gametrade",
@@ -1276,6 +1356,22 @@
     "topic": "shipping",
     "attempted_at": "2026-12-24T16:27:42.454551Z",
     "verified_at": "2026-12-24T16:27:42.454551Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "gold-sliver-cl",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T10:27:48.132448Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "green-gate-hobbies",
+    "topic": "shipping",
+    "attempted_at": "2026-12-26T10:27:43.154125Z",
+    "verified_at": "2026-12-26T10:27:43.154125Z",
     "failures": 0,
     "reason": null
   },
