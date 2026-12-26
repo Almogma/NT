@@ -2393,5 +2393,133 @@
     "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
     "checked_at": "2026-12-25T14:04:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "tcg-zielona",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 499,
+      "currency": "PLN"
+    },
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Waiting list only. Pre-orders open one to two weeks before release.",
+    "url": "https://tcg-zielona.pl/product/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-eng/",
+    "checked_at": "2026-12-26T08:23:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "game-room-lt",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 163,
+      "currency": "EUR"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Marked as a pre-order with an add to cart button, and also as sold out. Ask before relying on it.",
+    "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-33606",
+    "checked_at": "2026-12-26T22:39:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "game-room-lt",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 21,
+      "currency": "EUR"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Marked as a pre-order. Ask before relying on it.",
+    "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-naruto-uzumaki-st-01-beginners-deck-33609",
+    "checked_at": "2026-12-26T22:39:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "fridam-store",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 164.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 6,
+    "note": null,
+    "url": "https://fridamstore.com/products/preorder-naruto-tcg-nt-01-booster-box-ingles-sellado",
+    "checked_at": "2026-12-26T22:39:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "fridam-store",
+    "product": "dp-01-en",
+    "unit": "double_pack",
+    "price": {
+      "amount": 21.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 2,
+    "note": null,
+    "url": "https://fridamstore.com/products/preorder-naruto-tcg-double-pack-dp-01-ingles-sellado-max-2-por-cliente",
+    "checked_at": "2026-12-26T22:39:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "fridam-store",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 25.4,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": null,
+    "url": "https://fridamstore.com/products/preorder-naruto-starter-deck-st-01-naruto-max-1-por-cliente",
+    "checked_at": "2026-12-26T22:39:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "fridam-store",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 25.4,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": null,
+    "url": "https://fridamstore.com/products/preorder-naruto-starter-deck-st-02-sasuke-max-1-por-cliente",
+    "checked_at": "2026-12-26T22:39:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "fridam-store",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 25.4,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": null,
+    "url": "https://fridamstore.com/products/preorder-naruto-starter-deck-st-03-gaara-max-1-por-cliente",
+    "checked_at": "2026-12-26T22:39:00Z",
+    "status": "unverified"
   }
 ]
