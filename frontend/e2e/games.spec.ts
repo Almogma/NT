@@ -135,7 +135,7 @@ for (const path of ["", "one-piece/"]) {
       expect(await row.locator('.row-reviews a[href^="http"]').count()).toBeGreaterThan(0);
     }
     const titles = await page.locator("#main .group-title").allTextContents();
-    expect(titles.filter((x) => x.startsWith("With")).length + titles.filter((x) => x.startsWith("Without")).length).toBe(titles.length);
+    expect(titles.every((x) => /^With(out)? /.test(x)), titles.join()).toBe(true);
     const game = page.locator(".reliable-head .switch a").nth(1);
     const some = Number(await game.locator("b").innerText());
     await game.click();
