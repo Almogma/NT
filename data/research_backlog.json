@@ -1122,17 +1122,6 @@
     "found_at": "2026-12-24T16:27:22Z"
   },
   {
-    "id": "pokebox-au",
-    "name": "PokeBox",
-    "country": "AU",
-    "website": "https://www.pokebox.com.au/",
-    "reason": "Shows an English NT-01 box at AUD 219.99 as coming soon, for 25 June 2027. Its robots.txt keeps programs out of its policy pages, so its terms were not read.",
-    "reason_he": "מציגה בוקס NT-01 באנגלית ב-219.99 דולר אוסטרלי, בסימון \"בקרוב\", ל-25 ביוני 2027. קובץ robots.txt חוסם תוכנות מעמודי המדיניות, ולכן התקנון לא נקרא.",
-    "next_step": "Read its terms and shipping by hand.",
-    "next_step_he": "לקרוא ידנית את התקנון ואת תנאי המשלוח.",
-    "found_at": "2026-12-24T16:29:29Z"
-  },
-  {
     "id": "cartell-games-au",
     "name": "Cartell Games",
     "country": "AU",
