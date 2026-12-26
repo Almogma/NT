@@ -119,5 +119,6 @@
   {"host": "fujicardshop.com", "reason": "Its terms bar scraping."},
   {"host": "toysonejapan.com", "reason": "Its terms bar scraping."},
   {"host": "cardtrader.com", "reason": "Its terms bar robots or scraping."},
-  {"host": "crystallotus.eu", "reason": "Its terms bar crawling and scraping."}
+  {"host": "crystallotus.eu", "reason": "Its terms bar crawling and scraping."},
+  {"host": "altairtcg.com", "reason": "Its terms bar robots and AI agents."}
 ]

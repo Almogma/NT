@@ -7821,7 +7821,7 @@
  },
  {
   "supplier": "kritik",
-  "checked_at": "2026-12-26T07:50:38Z",
+  "checked_at": "2026-12-26T09:44:07Z",
   "reviews": [
    {
     "platform": "other",
@@ -7866,6 +7866,16 @@
     "text_he": "14 ביקורות של מבקרים מ-2020 עד 2024, באתר אחר, מתארות חנות קומיקס ומשחקים עם צוות אדיב וערבי Magic ו-Pokémon קבועים.",
     "topic": "community",
     "direction": "supports"
+   },
+   {
+    "url": "https://esopiniones.com/catalonia/kritik-606977",
+    "checked_at": "2026-12-26T09:44:07Z",
+    "kind": "third_party_report",
+    "text": "Visitor reviews of the shop on another site begin in 2020.",
+    "text_he": "ביקורות של מבקרים על החנות באתר אחר מתחילות ב-2020.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2020-12-31"
    }
   ],
   "risks": [],
@@ -13562,7 +13572,7 @@
  },
  {
   "supplier": "gameshop360-it",
-  "checked_at": "2026-12-26T08:03:53Z",
+  "checked_at": "2026-12-26T09:44:07Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -13593,7 +13603,18 @@
     "checked_at": "2026-12-26T08:03:53Z"
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://it.trustpilot.com/review/gameshop360.it?page=5",
+    "checked_at": "2026-12-26T09:44:07Z",
+    "kind": "third_party_report",
+    "text": "The oldest buyer review on Trustpilot is from 2025-06-10.",
+    "text_he": "ביקורת הקונה הישנה ביותר ב-Trustpilot היא מ-2025-06-10.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-06-10"
+   }
+  ],
   "risks": [],
   "searched": []
  },
@@ -13819,7 +13840,7 @@
  },
  {
   "supplier": "gametraders-modbury",
-  "checked_at": "2026-12-26T08:54:50Z",
+  "checked_at": "2026-12-26T09:44:07Z",
   "reviews": [
    {
     "platform": "other",
@@ -13860,6 +13881,16 @@
     "text_he": "מדריך עסקים מציג את החנות ב-7/172 Ladywood Rd, Modbury Heights, עם כתובת האתר של החנות.",
     "topic": "premises",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.productreview.com.au/listings/gametraders",
+    "checked_at": "2026-12-26T09:44:07Z",
+    "kind": "third_party_report",
+    "text": "A buyer's review from about 2020 praises the Modbury Heights store.",
+    "text_he": "ביקורת של קונה מסביבות 2020 משבחת את החנות ב-Modbury Heights.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2020-11-09"
    }
   ],
   "risks": [],
@@ -13867,7 +13898,7 @@
  },
  {
   "supplier": "rainbow-collectibles-it",
-  "checked_at": "2026-12-26T08:54:50Z",
+  "checked_at": "2026-12-26T09:44:07Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -13894,7 +13925,17 @@
     }
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://www.rainbowcollectibles.eu/policies/legal-notice",
+    "checked_at": "2026-12-26T09:44:07Z",
+    "kind": "retailer_page",
+    "text": "The legal page names the person who runs the shop and gives addresses in Perugia and Corciano. It gives no VAT number.",
+    "text_he": "הדף המשפטי מציין מי מפעיל את החנות ונותן כתובות בפרוג'ה ובקורצ'אנו. אין בו מספר מע\"מ.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
   "risks": [],
   "searched": []
  },
@@ -13996,7 +14037,7 @@
  },
  {
   "supplier": "mayener-fantasyland",
-  "checked_at": "2026-12-26T08:54:50Z",
+  "checked_at": "2026-12-26T09:44:07Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -14061,6 +14102,16 @@
     "text_he": "אתר ביקורות גרמני מציג את החנות ב-Habsburgring 3 במאיין.",
     "topic": "premises",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.shopauskunft.de/review/mayener-fantasyland.de",
+    "checked_at": "2026-12-26T09:44:07Z",
+    "kind": "third_party_report",
+    "text": "The oldest buyer review that could be read is from 2022-07-15.",
+    "text_he": "ביקורת הקונה הישנה ביותר שאפשר היה לקרוא היא מ-2022-07-15.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-07-15"
    }
   ],
   "risks": [],
@@ -14952,5 +15003,150 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "krucis-games",
+  "checked_at": "2026-12-26T09:44:07Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/B70637731",
+    "checked_at": "2026-12-26T09:44:07Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's tax number as active. It does not show a name.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המס של החנות פעיל. הוא לא מציג שם.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "checked_at": "2026-12-26T09:44:07Z",
+    "kind": "retailer_page",
+    "text": "The terms name Krucis Games, S.L., its tax number and its registered address.",
+    "text_he": "התקנון מציין את Krucis Games, S.L., את מספר המס ואת הכתובת הרשומה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T09:44:07Z"
+   }
+  ]
+ },
+ {
+  "supplier": "my-hobby-my",
+  "checked_at": "2026-12-26T09:44:07Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T09:44:07Z"
+   }
+  ]
+ },
+ {
+  "supplier": "blink-gift-station",
+  "checked_at": "2026-12-26T09:44:07Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T09:44:07Z"
+   }
+  ]
+ },
+ {
+  "supplier": "mi-dulce-japon",
+  "checked_at": "2026-12-26T09:44:07Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T09:44:07Z"
+   }
+  ]
+ },
+ {
+  "supplier": "gold-sliver-cl",
+  "checked_at": "2026-12-26T09:44:07Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T09:44:07Z"
+   }
+  ]
+ },
+ {
+  "supplier": "dyskeu-cl",
+  "checked_at": "2026-12-26T09:44:07Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T09:44:07Z"
+   }
+  ]
+ },
+ {
+  "supplier": "rockets-tcg-mx",
+  "checked_at": "2026-12-26T09:44:07Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T09:44:07Z"
+   }
+  ]
+ },
+ {
+  "supplier": "lootable-au",
+  "checked_at": "2026-12-26T09:44:07Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T09:44:07Z"
+   }
+  ]
+ },
+ {
+  "supplier": "gamers-room-au",
+  "checked_at": "2026-12-26T09:44:07Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T09:44:07Z"
+   }
+  ]
  }
 ]
