@@ -114,8 +114,8 @@
     "name": "卡片通TCG",
     "country": "TW",
     "website": "https://www.cardtcg.com.tw/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
+    "reason": "Found by search. Its site did not answer on 25 December 2026, so nothing about it is confirmed.",
+    "reason_he": "נמצאה בחיפוש. האתר לא ענה ב-25 בדצמבר 2026, ולכן שום פרט לא מאומת.",
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:07:30Z"
@@ -378,10 +378,10 @@
     "name": "Kyodai Card",
     "country": "HK",
     "website": "https://kyodai-card.com/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "reason": "A shop in San Po Kong, Hong Kong. Its home page names One Piece, Union Arena and Dragon Ball, and Naruto only in its keywords. It says it opens in October 2026. No delivery, payment or contact details could be read.",
+    "reason_he": "חנות ב-San Po Kong, הונג קונג. דף הבית מזכיר את One Piece, Union Arena ו-Dragon Ball, ואת נארוטו רק במילות המפתח. כתוב שהיא נפתחת באוקטובר 2026. לא היה אפשר לקרוא פרטי משלוח, תשלום או קשר.",
+    "next_step": "Look again for a Naruto product page and a delivery page.",
+    "next_step_he": "לבדוק שוב אם יש עמוד מוצר של נארוטו ועמוד משלוחים.",
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
@@ -477,10 +477,10 @@
     "name": "諾亞方舟益智遊戲",
     "country": "TW",
     "website": "https://www.nacg.tw/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "reason": "A Taiwanese chain with three branches. It sells Gundam, Digimon and Dragon Ball, and no Naruto product was listed on its home page. Delivery abroad and payment are not stated there.",
+    "reason_he": "רשת טאיוואנית עם שלושה סניפים. מוכרת Gundam, Digimon ו-Dragon Ball, ובדף הבית לא הופיע מוצר של נארוטו. משלוח לחו״ל ותשלום לא מצוינים שם.",
+    "next_step": "Look again once Naruto is listed, and then read its delivery terms.",
+    "next_step_he": "לבדוק שוב כשיופיע נארוטו, ואז לקרוא את תנאי המשלוח.",
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
@@ -510,8 +510,8 @@
     "name": "Orion Game",
     "country": "TW",
     "website": "https://www.oriongame.com.tw/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
+    "reason": "Found by search. Its site did not answer on 25 December 2026, so nothing about it is confirmed.",
+    "reason_he": "נמצאה בחיפוש. האתר לא ענה ב-25 בדצמבר 2026, ולכן שום פרט לא מאומת.",
     "next_step": "Read its shipping policy, payment methods and Bandai products.",
     "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:07:30Z"
@@ -543,10 +543,10 @@
     "name": "피스팩 (PiecePack)",
     "country": "KR",
     "website": "https://piecepack.co.kr/",
-    "reason": "Korean shop selling One Piece with business registration on the page; no overseas shipping statement seen and the shipping guide was not read.",
-    "reason_he": "חנות קוריאנית שמוכרת One Piece ומציגה פרטי רישום עסק; לא נמצאה הצהרה על משלוח לחו\"ל ומדריך המשלוחים לא נקרא.",
-    "next_step": "Open the shop's product and shipping pages.",
-    "next_step_he": "לפתוח את עמודי המוצרים והמשלוחים של החנות.",
+    "reason": "A Korean shop for One Piece and Pokémon that names its business registration. Payment is by card or bank transfer. No Naruto and no delivery abroad on its home page.",
+    "reason_he": "חנות קוריאנית ל-One Piece ולפוקימון שמציינת את רישום העסק. התשלום בכרטיס או בהעברה בנקאית. בדף הבית אין נארוטו ואין משלוח לחו״ל.",
+    "next_step": "Look again once Naruto is listed.",
+    "next_step_he": "לבדוק שוב כשיופיע נארוטו.",
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
@@ -1582,6 +1582,17 @@
     "next_step": "Low priority. Add it only for use with a European forwarder.",
     "next_step_he": "עדיפות נמוכה. להוסיף רק לשימוש עם שירות שילוח באירופה.",
     "found_at": "2026-12-25T16:28:07Z"
+  },
+  {
+    "id": "northline-distribution",
+    "name": "Northline Distribution",
+    "country": "SI",
+    "website": "https://b2b-northline-distribution.com/",
+    "reason": "A wholesaler in Kranj, Slovenia, for shops only. It lists One Piece, Gundam and Dragon Ball, but not Naruto.",
+    "reason_he": "סיטונאי ב-Kranj, סלובניה, לחנויות בלבד. מציג את One Piece, Gundam ו-Dragon Ball, אבל לא את נארוטו.",
+    "next_step": "Look again if it lists the Naruto Card Game.",
+    "next_step_he": "לבדוק שוב אם יציג את משחק הקלפים של נארוטו.",
+    "found_at": "2026-12-25T22:27:49Z"
   },
   {
     "id": "g-point-hobby-hk",

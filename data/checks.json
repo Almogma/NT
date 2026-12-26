@@ -32,12 +32,28 @@
     "reason": null
   },
   {
+    "ref": "barto-store",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T22:28:01.555455Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "blackfire",
     "topic": "contact",
     "attempted_at": "2026-12-24T16:27:37.566260Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "brickznmore",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T22:27:59.943468Z",
+    "verified_at": "2026-12-25T22:27:59.943468Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "carta",
@@ -62,6 +78,14 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "hobby-genki",
+    "topic": "contact",
+    "attempted_at": "2026-12-25T22:28:00.742260Z",
+    "verified_at": "2026-12-25T22:28:00.742260Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "hobbydigi",
@@ -226,8 +250,8 @@
   {
     "ref": "offer:aquitaz/nt-01-ja/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T16:28:21.479754Z",
-    "verified_at": "2026-12-25T16:28:21.479754Z",
+    "attempted_at": "2026-12-25T22:27:52.771345Z",
+    "verified_at": "2026-12-25T22:27:52.771345Z",
     "failures": 0,
     "reason": null
   },
@@ -282,8 +306,8 @@
   {
     "ref": "offer:brickznmore/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-24T04:30:34.941178Z",
-    "verified_at": "2026-12-24T04:30:34.941178Z",
+    "attempted_at": "2026-12-25T22:27:55.892136Z",
+    "verified_at": "2026-12-25T22:27:55.892136Z",
     "failures": 0,
     "reason": null
   },
@@ -330,9 +354,9 @@
   {
     "ref": "offer:ita-casa/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T10:29:48.955700Z",
+    "attempted_at": "2026-12-25T22:27:59.127766Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -370,16 +394,16 @@
   {
     "ref": "offer:kantgame21/nt-01-ja/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T16:28:20.821613Z",
-    "verified_at": "2026-12-25T16:28:20.821613Z",
+    "attempted_at": "2026-12-25T22:27:51.996004Z",
+    "verified_at": "2026-12-25T22:27:51.996004Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:kantgame21/nt-01-ja/booster_case",
     "topic": "listing",
-    "attempted_at": "2026-12-25T16:28:20.052239Z",
-    "verified_at": "2026-12-25T16:28:20.052239Z",
+    "attempted_at": "2026-12-25T22:27:51.214116Z",
+    "verified_at": "2026-12-25T22:27:51.214116Z",
     "failures": 0,
     "reason": null
   },
@@ -390,6 +414,14 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "offer:losers-club-es/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T22:27:56.718306Z",
+    "verified_at": "2026-12-25T22:27:56.718306Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "offer:manga-comics-market/nt-01-en/booster_box",
@@ -424,6 +456,14 @@
     "reason": null
   },
   {
+    "ref": "offer:oupi/nt-01-en/booster_case",
+    "topic": "listing",
+    "attempted_at": "2026-12-25T22:27:57.522728Z",
+    "verified_at": "2026-12-25T22:27:57.522728Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:p-rex-hobby/nt-01-en/booster_box",
     "topic": "listing",
     "attempted_at": "2026-12-24T04:30:34.941188Z",
@@ -434,16 +474,16 @@
   {
     "ref": "offer:pochacards/nt-01-ja/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-24T16:27:29.395128Z",
-    "verified_at": "2026-12-24T16:27:29.395128Z",
+    "attempted_at": "2026-12-25T22:27:54.325707Z",
+    "verified_at": "2026-12-25T22:27:54.325707Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:pochacards/nt-01-ja/booster_case",
     "topic": "listing",
-    "attempted_at": "2026-12-24T16:27:30.283880Z",
-    "verified_at": "2026-12-24T16:27:30.283880Z",
+    "attempted_at": "2026-12-25T22:27:55.102494Z",
+    "verified_at": "2026-12-25T22:27:55.102494Z",
     "failures": 0,
     "reason": null
   },
@@ -522,16 +562,16 @@
   {
     "ref": "offer:stalozaidimai/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-24T16:27:23.448831Z",
+    "attempted_at": "2026-12-25T22:27:58.321618Z",
     "verified_at": "2026-12-24T16:27:23.448831Z",
-    "failures": 0,
-    "reason": null
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "offer:tcg-factory/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-24T16:27:24.406890Z",
-    "verified_at": "2026-12-24T16:27:24.406890Z",
+    "attempted_at": "2026-12-25T22:27:53.539406Z",
+    "verified_at": "2026-12-25T22:27:53.539406Z",
     "failures": 0,
     "reason": null
   },
@@ -648,6 +688,14 @@
     "reason": "barred"
   },
   {
+    "ref": "comic-stores-es",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T22:28:03.157187Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "coqui",
     "topic": "payments",
     "attempted_at": "2026-12-24T16:27:34.087971Z",
@@ -658,10 +706,10 @@
   {
     "ref": "gameology",
     "topic": "payments",
-    "attempted_at": "2026-12-24T04:30:34.941213Z",
-    "verified_at": null,
-    "failures": 1,
-    "reason": "unclear"
+    "attempted_at": "2026-12-25T22:28:02.366289Z",
+    "verified_at": "2026-12-25T22:28:02.366289Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "gametrade",
@@ -710,6 +758,14 @@
     "verified_at": "2026-12-25T16:28:34.687877Z",
     "failures": 0,
     "reason": null
+  },
+  {
+    "ref": "kantgame21",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T22:28:04.742265Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "kingdultes",
@@ -779,6 +835,14 @@
     "ref": "many-realms",
     "topic": "payments",
     "attempted_at": "2026-12-24T04:30:34.941231Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "masterpacks",
+    "topic": "payments",
+    "attempted_at": "2026-12-25T22:28:03.945125Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
@@ -922,8 +986,8 @@
   {
     "ref": "aquitaz",
     "topic": "reviews",
-    "attempted_at": "2026-12-25T04:31:47.468914Z",
-    "verified_at": "2026-12-25T04:31:47.468914Z",
+    "attempted_at": "2026-12-25T22:28:05.534922Z",
+    "verified_at": "2026-12-25T22:28:05.534922Z",
     "failures": 0,
     "reason": null
   },
@@ -1050,8 +1114,8 @@
   {
     "ref": "banana-games",
     "topic": "shipping",
-    "attempted_at": "2026-12-24T16:27:31.062275Z",
-    "verified_at": "2026-12-24T16:27:31.062275Z",
+    "attempted_at": "2026-12-25T22:27:50.383660Z",
+    "verified_at": "2026-12-25T22:27:50.383660Z",
     "failures": 0,
     "reason": null
   },

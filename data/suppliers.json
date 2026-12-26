@@ -3765,7 +3765,7 @@
       "evidence": [
         {
           "url": "https://bananagames.ca/meta.json",
-          "checked_at": "2026-12-24T16:27:22Z",
+          "checked_at": "2026-12-25T22:27:49Z",
           "kind": "retailer_page",
           "text": "The checkout country list now includes Israel, unlike the collection page that only mentions shipping to the US.",
           "text_he": "רשימת המדינות בקופה כוללת את ישראל, בניגוד לעמוד הקטגוריה שמזכיר רק משלוח לארה\"ב.",
@@ -3781,7 +3781,7 @@
         },
         {
           "url": "https://bananagames.ca/policies/shipping-policy",
-          "checked_at": "2026-12-22T03:46:00Z",
+          "checked_at": "2026-12-25T22:27:49Z",
           "kind": "retailer_page",
           "text": "The shipping policy speaks of Canada and the USA only and does not mention Israel, while the checkout country list names it.",
           "text_he": "מדיניות המשלוחים מדברת רק על קנדה וארה״ב ולא מזכירה את ישראל, אף שרשימת המדינות בקופה כוללת אותה.",
@@ -3790,17 +3790,31 @@
       ],
       "carriers": [],
       "cost": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://bananagames.ca/policies/shipping-policy",
+        "checked_at": "2026-12-25T22:27:49Z",
+        "kind": "retailer_page",
+        "text": "Goods in stock are usually sent within 3 to 7 business days. No arrival date is promised.",
+        "text_he": "מוצרים שבמלאי נשלחים בדרך כלל בתוך 3 עד 7 ימי עסקים. אין התחייבות למועד הגעה.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
-      "insurance": null,
+      "insurance": {
+        "url": "https://bananagames.ca/policies/shipping-policy",
+        "checked_at": "2026-12-25T22:27:49Z",
+        "kind": "retailer_page",
+        "text": "A buyer who does not pay for insurance bears the loss of a lost parcel.",
+        "text_he": "קונה שלא שילם על ביטוח נושא בהפסד אם החבילה הולכת לאיבוד.",
+        "quote": null
+      },
       "tracking": null,
       "usa": {
         "answer": "yes",
         "evidence": [
           {
             "url": "https://bananagames.ca/meta.json",
-            "checked_at": "2026-12-24T16:27:22Z",
+            "checked_at": "2026-12-25T22:27:49Z",
             "kind": "retailer_page",
             "text": "The US is in the shop's checkout country list.",
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
@@ -3876,7 +3890,7 @@
       }
     ],
     "discovered_at": "2026-12-23T02:52:00Z",
-    "verified_at": "2026-12-23T20:01:29Z"
+    "verified_at": "2026-12-25T22:27:49Z"
   },
   {
     "id": "gameology",
@@ -4020,7 +4034,30 @@
         }
       ]
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.gameology.com.au/policies/refund-policy",
+          "checked_at": "2026-12-25T22:27:49Z",
+          "kind": "retailer_page",
+          "text": "The refund policy speaks of payment by credit or debit card.",
+          "text_he": "מדיניות ההחזרים מזכירה תשלום בכרטיס אשראי או חיוב.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://www.gameology.com.au/policies/refund-policy",
+          "checked_at": "2026-12-25T22:27:49Z",
+          "kind": "retailer_page",
+          "text": "Also takes the instalment services Afterpay and Zip Pay.",
+          "text_he": "מקבלת גם את שירותי התשלומים Afterpay ו-Zip Pay.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://www.gameology.com.au/policies/refund-policy",
@@ -4030,6 +4067,15 @@
         "text_he": "אחרי שהטיפול בהזמנה מתחיל, קשה מאוד לבטל או לשנות אותה.",
         "quote": "it is very difficult to cancel or amend an order",
         "topic": "cancellation"
+      },
+      {
+        "url": "https://www.gameology.com.au/policies/refund-policy",
+        "checked_at": "2026-12-25T22:27:49Z",
+        "kind": "retailer_page",
+        "text": "Trading card games are excluded from its 30-day returns.",
+        "text_he": "משחקי קלפים לא נכללים באפשרות ההחזרה בתוך 30 יום.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-23T05:19:00Z",
@@ -8897,7 +8943,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@brickznmore.de",
+        "source": {
+          "url": "https://brickznmore.myshopify.com/policies/legal-notice",
+          "checked_at": "2026-12-25T22:27:49Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
@@ -8905,6 +8961,14 @@
         "kind": "retailer_page",
         "text": "The shop lists the English NT-01 booster display of the Bandai Naruto Card Game.",
         "text_he": "בחנות מופיעה תצוגת הבוסטרים NT-01 באנגלית של Bandai Naruto Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://brickznmore.myshopify.com/policies/legal-notice",
+        "checked_at": "2026-12-25T22:27:49Z",
+        "kind": "retailer_page",
+        "text": "The legal notice names a private person trading as TWs Brickznmore, with German VAT number DE340418698.",
+        "text_he": "ההודעה המשפטית מציינת אדם פרטי שסוחר בשם TWs Brickznmore, עם מספר מע\"מ גרמני DE340418698.",
         "quote": null
       }
     ],
@@ -8959,9 +9023,25 @@
           "quote": null
         }
       ],
-      "carriers": [],
-      "cost": null,
-      "delivery_time": null,
+      "carriers": [
+        "DPD"
+      ],
+      "cost": {
+        "url": "https://brickznmore.myshopify.com/policies/shipping-policy",
+        "checked_at": "2026-12-25T22:27:49Z",
+        "kind": "retailer_page",
+        "text": "EUR 5.99 inside Germany, free over EUR 150.",
+        "text_he": "5.99 אירו בתוך גרמניה, חינם מעל 150 אירו.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://brickznmore.myshopify.com/policies/shipping-policy",
+        "checked_at": "2026-12-25T22:27:49Z",
+        "kind": "retailer_page",
+        "text": "Usually within 3 working days inside Germany.",
+        "text_he": "בדרך כלל בתוך 3 ימי עסקים בגרמניה.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -9040,7 +9120,7 @@
     "terms": [
       {
         "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
-        "checked_at": "2026-12-22T21:55:00Z",
+        "checked_at": "2026-12-25T22:27:49Z",
         "kind": "retailer_page",
         "text": "The shop takes NT-01 preorders without a confirmed allocation and may cancel them with a refund if supply is short.",
         "text_he": "החנות מקבלת הזמנות מוקדמות ל-NT-01 ללא הקצאה מאושרת, ועשויה לבטל אותן ולהחזיר את הכסף אם לא תקבל מספיק מלאי.",
@@ -9049,7 +9129,7 @@
       }
     ],
     "discovered_at": "2026-12-23T19:00:00Z",
-    "verified_at": "2026-12-23T19:00:00Z"
+    "verified_at": "2026-12-25T22:27:49Z"
   },
   {
     "id": "s-games",
@@ -9612,7 +9692,7 @@
       },
       {
         "url": "https://aquitaz.se/en/collections/naruto-card-game-booster-box/products/naruto-card-game-naruto-booster-box-jp",
-        "checked_at": "2026-12-25T04:31:42Z",
+        "checked_at": "2026-12-25T22:27:49Z",
         "kind": "retailer_page",
         "text": "Lists a Japanese Naruto box at SEK 1,337 as coming soon. It cannot be ordered yet.",
         "text_he": "מציגה בוקס נארוטו ביפנית ב-1,337 כתר שוודי, כ\"בקרוב\". עוד אי אפשר להזמין.",
@@ -13524,7 +13604,7 @@
       "evidence": [
         {
           "url": "https://masterpacks.pt/pt/envios",
-          "checked_at": "2026-12-23T22:26:00Z",
+          "checked_at": "2026-12-25T22:27:49Z",
           "kind": "retailer_page",
           "text": "The shipping page names Portugal, Spain and other European destinations, but not Israel.",
           "text_he": "דף המשלוחים מזכיר את פורטוגל, ספרד ויעדים נוספים באירופה, אבל לא את ישראל.",
@@ -13532,9 +13612,23 @@
         }
       ],
       "carriers": [],
-      "cost": null,
+      "cost": {
+        "url": "https://masterpacks.pt/pt/envios",
+        "checked_at": "2026-12-25T22:27:49Z",
+        "kind": "retailer_page",
+        "text": "Free to Portugal and Spain from EUR 200. Elsewhere the buyer always pays, and checkout shows the price.",
+        "text_he": "חינם לפורטוגל ולספרד מ-200 אירו. ליעדים אחרים הקונה תמיד משלם, והמחיר מופיע בקופה.",
+        "quote": null
+      },
       "israel_rate": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://masterpacks.pt/pt/envios",
+        "checked_at": "2026-12-25T22:27:49Z",
+        "kind": "retailer_page",
+        "text": "5 to 10 working days to other European destinations, 1 to 3 in mainland Portugal.",
+        "text_he": "5 עד 10 ימי עסקים ליעדים אחרים באירופה, 1 עד 3 בפורטוגל היבשתית.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -16879,9 +16973,19 @@
           "text": "The page does not mention delivery outside Hong Kong.",
           "text_he": "הדף לא מזכיר משלוח אל מחוץ להונג קונג.",
           "quote": null
+        },
+        {
+          "url": "https://www.pochacards.com/shop/box-nt-01",
+          "checked_at": "2026-12-25T22:27:49Z",
+          "kind": "retailer_page",
+          "text": "Goods are collected at the shop in Tsim Sha Tsui or sent by SF Express, paid by the buyer on delivery. No delivery abroad is mentioned.",
+          "text_he": "איסוף מהחנות ב-Tsim Sha Tsui או משלוח ב-SF Express שהקונה משלם במסירה. משלוח לחו״ל לא מוזכר.",
+          "quote": null
         }
       ],
-      "carriers": [],
+      "carriers": [
+        "SF Express"
+      ],
       "cost": null,
       "israel_rate": null,
       "delivery_time": null,
@@ -16912,10 +17016,28 @@
         "text_he": "מקדמה ל-NT-01: ‏HK$150 לבוקס. היתרה משולמת כשהמוצר מגיע.",
         "quote": null,
         "topic": "deposit"
+      },
+      {
+        "url": "https://www.pochacards.com/shop/box-nt-01",
+        "checked_at": "2026-12-25T22:27:49Z",
+        "kind": "retailer_page",
+        "text": "If an item is cancelled for lack of stock, the deposit is returned in full.",
+        "text_he": "אם פריט מתבטל בגלל חוסר במלאי, המקדמה מוחזרת במלואה.",
+        "quote": "因缺貨而取消的商品，已付訂金將全數退回。",
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.pochacards.com/shop/box-nt-01",
+        "checked_at": "2026-12-25T22:27:49Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are not guaranteed. When supply is short, earlier orders are filled first.",
+        "text_he": "ההזמנות המוקדמות לא מובטחות. כשאין מספיק מלאי, הזמנות מוקדמות יותר מתמלאות קודם.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-23T22:26:00Z",
-    "verified_at": "2026-12-23T22:26:00Z"
+    "verified_at": "2026-12-25T22:27:49Z"
   },
   {
     "id": "dream-trading-card",
@@ -30436,7 +30558,7 @@
     "claims": [
       {
         "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/",
-        "checked_at": "2026-12-25T04:31:42Z",
+        "checked_at": "2026-12-25T22:27:49Z",
         "kind": "retailer_page",
         "text": "Takes pre-orders for a sealed case of 12 Naruto boxes, Japanese edition, at USD 987. The page shows 97 available.",
         "text_he": "לוקחת הזמנות מוקדמות לקייס אטום של 12 בוקסים של נארוטו, מהדורה יפנית, ב-987 דולר. בעמוד כתוב שיש 97.",
@@ -30452,7 +30574,7 @@
       },
       {
         "url": "https://www.kantgame21.com/prodotto/naruto-card-game/",
-        "checked_at": "2026-12-25T04:31:42Z",
+        "checked_at": "2026-12-25T22:27:49Z",
         "kind": "retailer_page",
         "text": "The box page shows 163 pre-orders available. The shop shows prices in francs, euros and dollars, by the visitor's choice.",
         "text_he": "בעמוד הבוקס כתוב שיש 163 להזמנה מוקדמת. החנות מציגה מחירים בפרנקים, באירו ובדולר, לפי בחירת המבקר.",
@@ -30464,7 +30586,7 @@
     "premises": [
       {
         "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/",
-        "checked_at": "2026-12-24T23:42:00Z",
+        "checked_at": "2026-12-25T22:27:49Z",
         "kind": "retailer_page",
         "text": "Gives its address as Via Pizzamiglio 6, Vacallo, Ticino.",
         "text_he": "הכתובת לפי האתר: Via Pizzamiglio 6, ואקאלו, טיצ'ינו.",
@@ -30509,7 +30631,7 @@
       "minimum_order": null,
       "restrictions": {
         "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/",
-        "checked_at": "2026-12-24T23:42:00Z",
+        "checked_at": "2026-12-25T22:27:49Z",
         "kind": "retailer_page",
         "text": "The buyer pays duties and taxes.",
         "text_he": "הקונה משלם מכס ומיסים.",
@@ -30522,7 +30644,7 @@
     "terms": [
       {
         "url": "https://www.kantgame21.com/refund-policy/",
-        "checked_at": "2026-12-25T04:31:42Z",
+        "checked_at": "2026-12-25T22:27:49Z",
         "kind": "retailer_page",
         "text": "A cancelled pre-order may lose its deposit or be charged the costs already incurred.",
         "text_he": "ביטול הזמנה מוקדמת עלול לעלות במקדמה או בהוצאות שכבר היו.",
@@ -30531,7 +30653,7 @@
       },
       {
         "url": "https://www.kantgame21.com/refund-policy/",
-        "checked_at": "2026-12-25T04:31:42Z",
+        "checked_at": "2026-12-25T22:27:49Z",
         "kind": "retailer_page",
         "text": "Returns only when the product differs from the order, reported within 48 hours of delivery with photos.",
         "text_he": "החזרה רק אם המוצר שונה ממה שהוזמן, בדיווח בתוך 48 שעות מהמסירה ועם תמונות.",
@@ -31410,7 +31532,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "form",
+        "value": "https://hobby-genki.com/en/support/newticket",
+        "source": {
+          "url": "https://hobby-genki.com/en/content/4-about-us",
+          "checked_at": "2026-12-25T22:27:49Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://hobby-genki.com/en/210-naruto-series",
@@ -31477,7 +31609,7 @@
       "evidence": [
         {
           "url": "https://hobby-genki.com/en/content/1-shipping-delivery-returns",
-          "checked_at": "2026-12-25T09:09:00Z",
+          "checked_at": "2026-12-25T22:27:49Z",
           "kind": "retailer_page",
           "text": "Says it ships worldwide. The shipping page does not mention Israel, and some carriers do not serve every country.",
           "text_he": "כתוב שהיא שולחת לכל העולם. ישראל לא מוזכרת בעמוד המשלוחים, וחלק מהמובילים לא מגיעים לכל מדינה.",
@@ -31501,7 +31633,7 @@
         "evidence": [
           {
             "url": "https://hobby-genki.com/en/content/1-shipping-delivery-returns",
-            "checked_at": "2026-12-25T09:09:00Z",
+            "checked_at": "2026-12-25T22:27:49Z",
             "kind": "retailer_page",
             "text": "The shipping page has options for US buyers with duties paid at checkout, by FedEx or Japan Post.",
             "text_he": "בעמוד המשלוחים יש אפשרויות לקונים בארה\"ב, עם תשלום מכס כבר בקופה, ב-FedEx או בדואר יפן.",
