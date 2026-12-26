@@ -1615,5 +1615,27 @@
     "next_step": "Look again when it lists NT-01.",
     "next_step_he": "לבדוק שוב כשתציג NT-01.",
     "found_at": "2026-12-25T21:02:00Z"
+  },
+  {
+    "id": "gunpla-panama",
+    "name": "Gunpla Panamá",
+    "country": "PA",
+    "website": "https://gunplapanama.com/",
+    "reason": "Listed the NT-01 box at $175, the starter decks at $24 and the double pack at $20, all sold out. Its shipping policy says it delivers only within Panama.",
+    "reason_he": "הציגה בוקס NT-01 ב-175 דולר, חפיסות פתיחה ב-24 דולר ודאבל פאק ב-20 דולר, הכול אזל. במדיניות המשלוחים כתוב שהיא שולחת רק בתוך פנמה.",
+    "next_step": "None unless it starts shipping abroad.",
+    "next_step_he": "אין, אלא אם תתחיל לשלוח לחו\"ל.",
+    "found_at": "2026-12-26T06:02:00Z"
+  },
+  {
+    "id": "piedra-bruja-cl",
+    "name": "PiedraBruja",
+    "country": "CL",
+    "website": "https://piedrabruja.cl/",
+    "reason": "A shop in Providencia, Santiago. Listed the NT-01 box at CLP 169,990, sold out. The page speaks only of delivery inside Chile.",
+    "reason_he": "חנות בפרובידנסיה, סנטיאגו. הציגה בוקס NT-01 ב-169,990 פסו צ'יליאני, אזל. בעמוד מוזכר רק משלוח בתוך צ'ילה.",
+    "next_step": "None unless it starts shipping abroad.",
+    "next_step_he": "אין, אלא אם תתחיל לשלוח לחו\"ל.",
+    "found_at": "2026-12-26T06:02:00Z"
   }
 ]
