@@ -10719,7 +10719,8 @@
     "caution": {
      "en": "Only six reviews, half with five stars and half with one. The text of the one star reviews could not be read.",
      "he": "רק שש ביקורות, חצי עם חמישה כוכבים וחצי עם כוכב אחד. את הטקסט של ביקורות הכוכב האחד לא ניתן היה לקרוא."
-    }
+    },
+    "one_star_percent": 50
    }
   ],
   "findings": [
