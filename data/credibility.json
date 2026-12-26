@@ -13099,5 +13099,40 @@
     "checked_at": "2026-12-26T07:41:52Z"
    }
   ]
+ },
+ {
+  "supplier": "card-noya-hk",
+  "checked_at": "2026-12-26T07:45:43Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/cardnoya.com",
+    "checked_at": "2026-12-26T07:45:43Z",
+    "kind": "third_party_report",
+    "text": "The address cardnoya.com was registered on 2024-12-22.",
+    "text_he": "הכתובת cardnoya.com נרשמה בתאריך 2024-12-22.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-12-22"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://cardnoya.com/en/pages/contact",
+    "checked_at": "2026-12-26T07:45:43Z",
+    "kind": "retailer_page",
+    "text": "The site gives an address, a phone number and an email, but no company name or registration number.",
+    "text_he": "באתר יש כתובת, טלפון ומייל, אבל אין שם חברה או מספר רישום.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T07:45:43Z"
+   }
+  ]
  }
 ]
