@@ -1637,5 +1637,27 @@
     "next_step": "None unless it starts shipping abroad.",
     "next_step_he": "אין, אלא אם תתחיל לשלוח לחו\"ל.",
     "found_at": "2026-12-26T06:02:00Z"
+  },
+  {
+    "id": "kabenzots-es",
+    "name": "Kabenzots",
+    "country": "ES",
+    "website": "https://kabenzots.com/",
+    "reason": "A shop in Girona, Spain. Listed the English NT-01 box at EUR 130 and the starter decks at EUR 22.50, all sold out. It mentions free shipping only to mainland Spain, and no shipping abroad was found.",
+    "reason_he": "חנות בז'ירונה, ספרד. הציגה בוקס NT-01 באנגלית ב-130 אירו וחפיסות פתיחה ב-22.50 אירו, הכול אזל. מוזכר בה משלוח חינם רק לספרד היבשתית, ולא נמצא משלוח לחו\"ל.",
+    "next_step": "Read its shipping page for countries abroad.",
+    "next_step_he": "לקרוא בעמוד המשלוחים אם יש מדינות בחו\"ל.",
+    "found_at": "2026-12-26T07:31:00Z"
+  },
+  {
+    "id": "zillerstore-it",
+    "name": "Zillerstore",
+    "country": "IT",
+    "website": "https://www.zillerstore.it/",
+    "reason": "An Italian comics shop with a page for the English NT-01 box, sold out, with a placeholder price of EUR 1. Its country selector shows only Italy.",
+    "reason_he": "חנות קומיקס איטלקית עם עמוד לבוקס NT-01 באנגלית, אזל, עם מחיר זמני של אירו אחד. ברשימת המדינות באתר מופיעה רק איטליה.",
+    "next_step": "Look again when it shows a real price.",
+    "next_step_he": "לבדוק שוב כשיופיע מחיר אמיתי.",
+    "found_at": "2026-12-26T07:31:00Z"
   }
 ]
