@@ -6135,7 +6135,7 @@
  },
  {
   "supplier": "brints",
-  "checked_at": "2026-12-24T13:20:00Z",
+  "checked_at": "2026-12-26T12:39:35Z",
   "reviews": [
    {
     "platform": "other",
@@ -6188,6 +6188,16 @@
     "text_he": "אתר שמעתיק את מרשם החברות של סינגפור מציג את BRINTS Pte. Ltd., 202646182Z, כפעילה, בכתובת שהחנות מציינת. היא נרשמה בתאריך 2026-10-06.",
     "topic": "registration",
     "direction": "supports"
+   },
+   {
+    "url": "https://recordowl.com/company/brints-co",
+    "checked_at": "2026-12-26T12:39:35Z",
+    "kind": "third_party_report",
+    "text": "A site that copies the Singapore register shows an earlier business, BRINTS.CO, at the same shop address. It was registered on 7 September 2023 and closed by 19 November 2026, after the new company opened.",
+    "text_he": "אתר שמעתיק את מרשם החברות של סינגפור מציג עסק קודם, BRINTS.CO, באותה כתובת של החנות. הוא נרשם ב-7 בספטמבר 2023 ונסגר עד 19 בנובמבר 2026, אחרי שנפתחה החברה החדשה.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-09-07"
    }
   ],
   "risks": [],
@@ -10649,7 +10659,7 @@
  },
  {
   "supplier": "master-of-games",
-  "checked_at": "2026-12-26T07:50:38Z",
+  "checked_at": "2026-12-26T12:39:35Z",
   "reviews": [
    {
     "platform": "other",
@@ -10678,6 +10688,37 @@
     "caution": {
      "en": "Rating as quoted by a local guide in August 2026, which says it does not check it. It is about the physical store. The complaints come from esopiniones.com.",
      "he": "דירוג כפי שמדריך מקומי ציטט באוגוסט 2026, והמדריך כותב שהוא לא בודק אותו. הוא על החנות הפיזית. התלונות לקוחות מ-esopiniones.com."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://es.trustpilot.com/review/masterofgames.es",
+    "rating": 3.3,
+    "scale": 5,
+    "count": 6,
+    "themes": [
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A buyer found the product 100 euros cheaper than at other sellers.",
+      "text_he": "קונה מצא את המוצר זול ב-100 אירו מאשר אצל מוכרים אחרים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A buyer says the product arrived well protected.",
+      "text_he": "קונה כותב שהמוצר הגיע מוגן היטב.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-26T12:39:35Z",
+    "as_of": "2026-12-26T12:39:35Z",
+    "caution": {
+     "en": "Only six reviews, half with five stars and half with one. The text of the one star reviews could not be read.",
+     "he": "רק שש ביקורות, חצי עם חמישה כוכבים וחצי עם כוכב אחד. את הטקסט של ביקורות הכוכב האחד לא ניתן היה לקרוא."
     }
    }
   ],

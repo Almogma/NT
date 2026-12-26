@@ -14141,6 +14141,24 @@
         "text_he": "ההקצאה לא מובטחת. מה שלא יסופק יוחזר במלואו.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://brintsco.com/policies/subscription-policy",
+        "checked_at": "2026-12-26T12:39:35Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled for a full refund until the shop confirms its allocation. After that it may refuse.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת בהחזר מלא עד שהחנות מאשרת את ההקצאה. אחרי זה היא רשאית לסרב.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://brintsco.com/policies/refund-policy",
+        "checked_at": "2026-12-26T12:39:35Z",
+        "kind": "retailer_page",
+        "text": "Approved refunds are normally sent within ten business days, to the original payment method.",
+        "text_he": "החזרים שאושרו נשלחים בדרך כלל בתוך עשרה ימי עסקים, לאמצעי התשלום המקורי.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-23T20:59:00Z",
