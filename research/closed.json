@@ -122,6 +122,6 @@
   {"host": "crystallotus.eu", "reason": "Its terms bar crawling and scraping."},
   {"host": "altairtcg.com", "reason": "Its terms bar robots and AI agents."},
   {"host": "carousell.sg", "reason": "Its terms bar robots or scraping."},
-  {"host": "zcgamestcg.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "kryptonitekollectibles.com", "reason": "Its terms bar crawling and scraping."}
+  {"host": "kryptonitekollectibles.com", "reason": "Its terms bar robots or scraping."},
+  {"host": "zcgamestcg.com", "reason": "Its terms bar robots or scraping."}
 ]

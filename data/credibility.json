@@ -7131,7 +7131,7 @@
  },
  {
   "supplier": "rgfk",
-  "checked_at": "2026-12-24T10:25:00Z",
+  "checked_at": "2026-12-26T18:23:45Z",
   "reviews": [
    {
     "platform": "google",
@@ -7155,6 +7155,20 @@
      "en": "Google's rating as quoted by a review site in June 2022. Very few reviews, and all are old.",
      "he": "הדירוג של Google כפי שצוטט באתר ביקורות ביוני 2022. מעט מאוד ביקורות, וכולן ישנות."
     }
+   },
+   {
+    "platform": "google",
+    "url": "https://www.top100.pl/company/4872467/rgfk-gry-fabularne-planszowe-karciane-zabawki",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 324,
+    "themes": [],
+    "checked_at": "2026-12-26T18:23:45Z",
+    "as_of": "2026-12-26T18:23:45Z",
+    "caution": {
+     "en": "Google rating as quoted by a Polish business ranking of 2026, which gives no date for it. It lists the shop at another address in Wrocław. No review text could be read, so nothing is known about paid pre-orders.",
+     "he": "דירוג Google כפי שמצוטט בדירוג עסקים פולני מ-2026, בלי תאריך. החנות מופיעה שם בכתובת אחרת בוורוצלב. לא ניתן היה לקרוא את הביקורות עצמן, ולכן לא ידוע איך היו הזמנות מוקדמות ששולמו."
+    }
    }
   ],
   "findings": [
@@ -7166,6 +7180,26 @@
     "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם עוסק יחיד ב-Opolska 13B, ורוצלב, הכתובת של החנות.",
     "topic": "registration",
     "direction": "supports"
+   },
+   {
+    "url": "https://nipgo.pl/firma/8971845968",
+    "checked_at": "2026-12-26T18:23:45Z",
+    "kind": "third_party_report",
+    "text": "A site that copies the Polish business register dates the business behind the shop to 2 October 2017 and shows it as active.",
+    "text_he": "אתר שמעתיק את מרשם העסקים הפולני מציג את העסק שמאחורי החנות כפעיל, מ-2 באוקטובר 2017.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2017-10-02"
+   },
+   {
+    "url": "https://rdap.dns.pl/domain/rgfk.pl",
+    "checked_at": "2026-12-26T18:23:45Z",
+    "kind": "third_party_report",
+    "text": "The address rgfk.pl was registered on 2019-12-02.",
+    "text_he": "הכתובת rgfk.pl נרשמה בתאריך 2019-12-02.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2019-12-02"
    }
   ],
   "risks": [],
@@ -15467,5 +15501,526 @@
     "checked_at": "2026-12-26T12:52:07Z"
    }
   ]
+ },
+ {
+  "supplier": "atomic-empire",
+  "checked_at": "2026-12-26T14:40:31Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://cardshophub.com/states/nc/durham/atomic-empire/",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 1661,
+    "as_of": "2026-12-01T00:00:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "The directory counts 257 reviews that mention friendly staff.",
+      "text_he": "המדריך סופר 257 ביקורות שמזכירות צוות אדיב."
+     }
+    ],
+    "checked_at": "2026-12-26T14:40:31Z",
+    "caution": {
+     "en": "A rating from public business data, as shown by a directory of card shops. It is mostly about the physical store.",
+     "he": "דירוג מנתוני עסקים ציבוריים, כפי שמופיע במדריך חנויות קלפים. הוא בעיקר על החנות הפיזית."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/atomicempire.com",
+    "rating": 2.2,
+    "scale": 5,
+    "count": 14,
+    "one_star_percent": 36,
+    "as_of": "2026-10-14T00:00:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers complain of orders that shipped one to two weeks late.",
+      "text_he": "קונים מתלוננים על הזמנות שנשלחו באיחור של שבוע עד שבועיים.",
+      "latest": "2026-07"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers say questions about late orders were not answered or did not help.",
+      "text_he": "קונים כותבים שפניות על הזמנות מאוחרות לא נענו או לא עזרו.",
+      "latest": "2026-07"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says an order of five boxes was cancelled over a limit, and the boxes were then listed at a higher price.",
+      "text_he": "קונה אחד כותב שהזמנה של חמישה בוקסים בוטלה בגלל מגבלת כמות, ואז הבוקסים הוצגו במחיר גבוה יותר.",
+      "latest": "2024-11"
+     }
+    ],
+    "checked_at": "2026-12-26T14:40:31Z",
+    "caution": {
+     "en": "Only 14 reviews, but they are about online orders.",
+     "he": "רק 14 ביקורות, אבל הן על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/us/nc/durham/profile/video-game-dealers/atomic-empire-0593-90053002",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau, a US consumer body, lists it as Sci-fi Genre LLC, formed in November 2008.",
+    "text_he": "Better Business Bureau, גוף צרכנות אמריקאי, מציג אותה כ-Sci-fi Genre LLC, שנוסדה בנובמבר 2008.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/us/nc/durham/profile/video-game-dealers/atomic-empire-0593-90053002",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists it at 3400 Westgate Dr, Durham.",
+    "text_he": "Better Business Bureau מציג אותה ב-3400 Westgate Dr, דורהאם.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/us/nc/durham/profile/video-game-dealers/atomic-empire-0593-90053002",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau dates the business to August 2002 and rates it A+. It is not an accredited member.",
+    "text_he": "לפי Better Business Bureau העסק פועל מאוגוסט 2002, והדירוג שלו A+. הוא לא חבר מוסמך.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2002-08-01"
+   },
+   {
+    "url": "https://www.bbb.org/us/nc/durham/profile/video-game-dealers/atomic-empire-0593-90053002",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau shows no complaint in the last three years.",
+    "text_he": "ב-Better Business Bureau אין תלונות בשלוש השנים האחרונות.",
+    "topic": "fulfilment",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/atomicempire.com",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The address atomicempire.com was registered on 2011-05-25.",
+    "text_he": "הכתובת atomicempire.com נרשמה בתאריך 2011-05-25.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2011-05-25"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "kryptonite-kollectibles",
+  "checked_at": "2026-12-26T14:40:31Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.keepupcards.com/shop/kryptonite-kollectibles-janesville-wi",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 484,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Visitors praise friendly and helpful staff.",
+      "text_he": "מבקרים משבחים צוות אדיב ועוזר.",
+      "latest": "2025-10"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One visitor says prices are above the list price.",
+      "text_he": "מבקר אחד כותב שהמחירים גבוהים מהמחיר המומלץ.",
+      "latest": "2025-10"
+     }
+    ],
+    "checked_at": "2026-12-26T14:40:31Z",
+    "as_of": "2026-12-26T14:40:31Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/us/wi/janesville/profile/collectibles/kryptonite-kollectibles-inc-0694-1008281",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau, a US consumer body, lists it as Kryptonite Kollectibles, Inc.",
+    "text_he": "Better Business Bureau, גוף צרכנות אמריקאי, מציג אותה כ-Kryptonite Kollectibles, Inc.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/us/wi/janesville/profile/collectibles/kryptonite-kollectibles-inc-0694-1008281",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists it at 1441 Plainfield Ave, Janesville.",
+    "text_he": "Better Business Bureau מציג אותה ב-1441 Plainfield Ave, ג'יינסוויל.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/us/wi/janesville/profile/collectibles/kryptonite-kollectibles-inc-0694-1008281",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau dates the company to February 1993 and rates it A+. It is not an accredited member.",
+    "text_he": "לפי Better Business Bureau החברה פועלת מפברואר 1993, והדירוג שלה A+. היא לא חברה מוסמכת.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1993-02-05"
+   },
+   {
+    "url": "https://www.bbb.org/us/wi/janesville/profile/collectibles/kryptonite-kollectibles-inc-0694-1008281",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau shows no complaint in the last three years.",
+    "text_he": "ב-Better Business Bureau אין תלונות בשלוש השנים האחרונות.",
+    "topic": "fulfilment",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kryptonitekollectibles.com",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The address kryptonitekollectibles.com was registered on 2002-09-19.",
+    "text_he": "הכתובת kryptonitekollectibles.com נרשמה בתאריך 2002-09-19.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2002-09-19"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T14:40:31Z"
+   }
+  ]
+ },
+ {
+  "supplier": "guubuu-hobby",
+  "checked_at": "2026-12-26T14:40:31Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.keepupcards.com/shop/guubuu-hobby-snellville-ga",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 248,
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Two buyers from its site say orders arrived well packed.",
+      "text_he": "שני קונים מהאתר כותבים שההזמנות הגיעו ארוזות היטב.",
+      "latest": "2025-10"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers call its Pokémon prices good, close to the list price.",
+      "text_he": "קונים כותבים שמחירי הפוקימון שלה טובים וקרובים למחיר המומלץ.",
+      "latest": "2025-10"
+     }
+    ],
+    "checked_at": "2026-12-26T14:40:31Z",
+    "as_of": "2026-12-26T14:40:31Z",
+    "caution": {
+     "en": "Google rating as quoted by a directory. Two of the three reviews we could read are about online orders.",
+     "he": "דירוג Google כפי שמדריך מצטט אותו. שתיים משלוש הביקורות שאפשר היה לקרוא עוסקות בהזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://search.sunbiz.org/Inquiry/corporationsearch/SearchResults?inquiryType=EntityName&searchTerm=GUUBUU",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "official_statement",
+    "text": "Florida's company register lists an active GUUBUU INC, P19000038324. The shop's site uses that name, but the shop is in Georgia, and we did not confirm that they are the same.",
+    "text_he": "מרשם החברות של פלורידה מציג חברה פעילה בשם GUUBUU INC, מספר P19000038324. האתר של החנות משתמש בשם הזה, אבל החנות בג'ורג'יה, ולא אימתנו שזו אותה חברה.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://cardshopsnearme.com/georgia/guubuu-hobby/",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists it at 3334 Stone Mountain Hwy, Suite E, Snellville, the address on its own site.",
+    "text_he": "מדריך חנויות קלפים מציג אותה ב-3334 Stone Mountain Hwy, Suite E, סנלוויל, הכתובת שבאתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/guubuu.com",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The address guubuu.com was registered on 2018-03-21.",
+    "text_he": "הכתובת guubuu.com נרשמה בתאריך 2018-03-21.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2018-03-21"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://guubuu.com/policies/refund-policy",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "retailer_page",
+    "text": "A cancellation or a return costs 6%, and a refund may follow a lower current price.",
+    "text_he": "ביטול או החזרה עולים 6%, וההחזר עשוי להיות לפי מחיר נוכחי נמוך יותר.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T14:40:31Z"
+   }
+  ]
+ },
+ {
+  "supplier": "zcgames",
+  "checked_at": "2026-12-26T14:40:31Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://cardshophub.com/states/ny/middletown/zcgames/",
+    "rating": 3.9,
+    "scale": 5,
+    "count": 114,
+    "as_of": "2026-12-01T00:00:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "The directory counts 33 reviews that mention knowledgeable staff.",
+      "text_he": "המדריך סופר 33 ביקורות שמזכירות צוות בעל ידע."
+     }
+    ],
+    "checked_at": "2026-12-26T14:40:31Z",
+    "caution": {
+     "en": "A rating from public business data, as shown by a directory of card shops. Other directories show 4.0 from 100 and 4.1 from 79. It is about the physical store.",
+     "he": "דירוג מנתוני עסקים ציבוריים, כפי שמופיע במדריך חנויות קלפים. מדריכים אחרים מציגים 4.0 מ-100 ו-4.1 מ-79. הוא על החנות הפיזית."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://cardshophub.com/states/ny/middletown/zcgames/",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists it at 65 Dolson Ave, Middletown.",
+    "text_he": "מדריך חנויות קלפים מציג אותה ב-65 Dolson Ave, מידלטאון.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/zcgamestcg.com",
+    "checked_at": "2026-12-26T14:40:31Z",
+    "kind": "third_party_report",
+    "text": "The address zcgamestcg.com was registered on 2020-08-24.",
+    "text_he": "הכתובת zcgamestcg.com נרשמה בתאריך 2020-08-24.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-08-24"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T14:40:31Z"
+   }
+  ]
+ },
+ {
+  "supplier": "adventurecardz-de",
+  "checked_at": "2026-12-26T15:09:23Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://at.trustpilot.com/review/adventurecardz.de",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 112,
+    "one_star_percent": 0,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast delivery.",
+      "text_he": "קונים משבחים משלוח מהיר.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers say sealed products arrive well packed and undamaged.",
+      "text_he": "קונים כותבים שמוצרים אטומים מגיעים ארוזים היטב ובלי נזק.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Two buyers say their pre-orders went smoothly.",
+      "text_he": "שני קונים כותבים שההזמנות המוקדמות שלהם עברו חלק.",
+      "latest": "2025-08"
+     },
+     {
+      "topic": "allocation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says pre-orders may be cancelled when the shop receives less than it ordered, and that it says so openly.",
+      "text_he": "קונה אחד כותב שהזמנות מוקדמות עלולות להתבטל כשהחנות מקבלת פחות ממה שהזמינה, ושהיא אומרת זאת בגלוי.",
+      "latest": "2026-05"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers complain of high prices, one after a price rise that followed the order. Others call the prices fair.",
+      "text_he": "שני קונים מתלוננים על מחירים גבוהים, אחד מהם אחרי העלאת מחיר שבאה לאחר ההזמנה. אחרים כותבים שהמחירים הוגנים.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-26T15:09:23Z",
+    "as_of": "2026-12-26T15:09:23Z",
+    "caution": {
+     "en": "The shop invites its customers to review it.",
+     "he": "החנות מזמינה את הלקוחות שלה לכתוב ביקורת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/343202614",
+    "checked_at": "2026-12-26T15:09:23Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's tax number as active. For Germany it does not show a name.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המס של החנות פעיל. בגרמניה הוא לא מציג שם.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://adventurecardz.de/policies/legal-notice",
+    "checked_at": "2026-12-26T15:09:23Z",
+    "kind": "retailer_page",
+    "text": "The legal notice names AdventureCards GbR, its address in Hamburg and VAT number DE343202614.",
+    "text_he": "ההודעה המשפטית מציינת את AdventureCards GbR, את הכתובת בהמבורג ואת מספר המע\"מ DE343202614.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_eu.pdf",
+    "checked_at": "2026-12-26T15:09:23Z",
+    "kind": "official_statement",
+    "text": "Bandai's European One Piece shop list gives the same company at the same address in Hamburg.",
+    "text_he": "רשימת חנויות One Piece של Bandai באירופה מציגה את אותה חברה באותה כתובת בהמבורג.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://at.trustpilot.com/review/adventurecardz.de?page=5",
+    "checked_at": "2026-12-26T15:09:23Z",
+    "kind": "third_party_report",
+    "text": "The oldest buyer review on Trustpilot is from 3 November 2024.",
+    "text_he": "ביקורת הקונה הישנה ביותר ב-Trustpilot היא מ-3 בנובמבר 2024.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-11-03"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "kawaiisenpai-boutique",
+  "checked_at": "2026-12-26T16:27:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/kawaiisenpaiboutique.com",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 8,
+    "one_star_percent": 13,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast delivery.",
+      "text_he": "קונים משבחים משלוח מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the careful packing.",
+      "text_he": "קונים משבחים את האריזה הקפדנית."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says a Pokémon pre-order was cancelled without a reason and that emails went unanswered.",
+      "text_he": "קונה אחד כותב שהזמנה מוקדמת של Pokémon בוטלה בלי הסבר ושלא ענו לו למיילים.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-26T16:27:00Z",
+    "as_of": "2026-12-26T16:27:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/kawaiisenpaiboutique.com",
+    "checked_at": "2026-12-26T16:27:00Z",
+    "kind": "third_party_report",
+    "text": "The address kawaiisenpaiboutique.com was registered on 2025-04-28.",
+    "text_he": "הכתובת kawaiisenpaiboutique.com נרשמה בתאריך 2025-04-28.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-04-28"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/08794411218",
+    "checked_at": "2026-12-26T16:27:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register does not confirm the shop's tax number. An Italian number can be valid at home without being in it, so this settles nothing.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי לא מאשר את מספר המס של החנות. מספר איטלקי יכול להיות תקף באיטליה גם בלי להופיע בו, ולכן זה לא מכריע.",
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
