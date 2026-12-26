@@ -2521,5 +2521,18 @@
     "url": "https://fridamstore.com/products/preorder-naruto-starter-deck-st-03-gaara-max-1-por-cliente",
     "checked_at": "2026-12-26T22:39:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "yumeinihon-de",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page does not say which language the cards are in.",
+    "url": "https://yumeinihon.de/products/naruto-nt-01-enter-naruto-uzumaki-booster-display",
+    "checked_at": "2026-12-26T22:45:00Z",
+    "status": "unverified"
   }
 ]
