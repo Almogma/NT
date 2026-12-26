@@ -37736,5 +37736,155 @@
       "insurance": null,
       "tracking": null
     }
+  },
+  {
+    "id": "arlytrading-nl",
+    "name": "ArlyToys (Arly Trading)",
+    "country": "NL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://arlytrading.nl/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "klantenservice@arlytrading.nl",
+        "source": {
+          "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
+          "checked_at": "2026-12-25T14:04:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
+        "checked_at": "2026-12-25T14:04:00Z",
+        "kind": "retailer_page",
+        "text": "Lists Bandai's NT-01 box with no price yet, sold out. A stock alert can be set, which is not a pre-order.",
+        "text_he": "מציגה את בוקס NT-01 של Bandai בלי מחיר בינתיים, אזל. אפשר להשאיר בקשה להתראה על מלאי, וזו לא הזמנה מוקדמת.",
+        "quote": null
+      },
+      {
+        "url": "https://arlytrading.nl/algemene-voorwaarden/",
+        "checked_at": "2026-12-26T12:02:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Arly Trading, Dutch chamber of commerce number 81693761.",
+        "text_he": "מציינת את החברה Arly Trading, מספר 81693761 בלשכת המסחר ההולנדית.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Lelystad",
+    "premises": [
+      {
+        "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
+        "checked_at": "2026-12-25T14:04:00Z",
+        "kind": "retailer_page",
+        "text": "Orders can be picked up in Lelystad.",
+        "text_he": "אפשר לאסוף הזמנות בלליסטאד.",
+        "quote": null,
+        "use": "store",
+        "country": "NL",
+        "city": "Lelystad"
+      }
+    ],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://arlytrading.nl/levertijd-en-verzendkosten/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://arlytrading.nl/levertijd-en-verzendkosten/",
+          "checked_at": "2026-12-26T12:02:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page gives prices only for the Netherlands. Israel and the US are not mentioned.",
+          "text_he": "בעמוד המשלוחים יש מחירים רק להולנד. ישראל וארה\"ב לא מוזכרות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
+          "checked_at": "2026-12-25T14:04:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among its payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שלה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
+          "checked_at": "2026-12-25T14:04:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
+          "checked_at": "2026-12-25T14:04:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Klarna.",
+          "text_he": "מקבלת Klarna.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://arlytrading.nl/algemene-voorwaarden/",
+        "checked_at": "2026-12-26T12:02:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order ships only when everything in the order is in stock. A late date gives no right to cancel or to claim damages.",
+        "text_he": "הזמנה מוקדמת נשלחת רק כשכל המוצרים בהזמנה במלאי. איחור לא נותן זכות לבטל או לדרוש פיצוי.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://arlytrading.nl/algemene-voorwaarden/",
+        "checked_at": "2026-12-26T12:02:00Z",
+        "kind": "retailer_page",
+        "text": "An online order can be returned within 14 days of getting it.",
+        "text_he": "אפשר להחזיר הזמנה מהאתר תוך 14 יום מקבלתה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-26T12:02:00Z",
+    "verified_at": "2026-12-26T12:02:00Z"
   }
 ]
