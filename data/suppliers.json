@@ -39160,5 +39160,211 @@
     ],
     "discovered_at": "2026-12-26T22:35:00Z",
     "verified_at": "2026-12-26T22:35:00Z"
+  },
+  {
+    "id": "game-room-lt",
+    "name": "Game Room",
+    "country": "LT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://gameroom.lt/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-33606",
+        "checked_at": "2026-12-26T22:39:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 booster display at EUR 163 as a pre-order.",
+        "text_he": "מציגה את הבוקס NT-01 באנגלית ב-163 אירו כהזמנה מוקדמת.",
+        "quote": null
+      },
+      {
+        "url": "https://gameroom.lt/en/content/3-terms-and-conditions-of-use",
+        "checked_at": "2026-12-26T22:39:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company UAB \"GAME ROOM\", code 304426107, VAT number LT100010637610.",
+        "text_he": "מציינת את החברה UAB \"GAME ROOM\", קוד 304426107, מספר מע\"מ LT100010637610.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Vilnius",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-33606"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://gameroom.lt/en/content/3-terms-and-conditions-of-use",
+          "checked_at": "2026-12-26T22:39:00Z",
+          "kind": "retailer_page",
+          "text": "Takes bank transfer and Lithuanian bank links.",
+          "text_he": "מקבלת העברה בנקאית ותשלום דרך בנקים ליטאיים.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://gameroom.lt/en/content/3-terms-and-conditions-of-use",
+        "checked_at": "2026-12-26T22:39:00Z",
+        "kind": "retailer_page",
+        "text": "If a paid product is not available, it offers another one or refunds within three business days.",
+        "text_he": "אם מוצר ששולם לא זמין, היא מציעה מוצר אחר או מחזירה את הכסף תוך שלושה ימי עסקים.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-26T22:39:00Z",
+    "verified_at": "2026-12-26T22:39:00Z"
+  },
+  {
+    "id": "fridam-store",
+    "name": "Fridam Store",
+    "country": "ES",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://fridamstore.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@fridamstore.com",
+        "source": {
+          "url": "https://fridamstore.com/policies/legal-notice",
+          "checked_at": "2026-12-26T22:39:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://fridamstore.com/collections/naruto-tcg",
+        "checked_at": "2026-12-26T22:39:00Z",
+        "kind": "retailer_page",
+        "text": "Listed NT-01 at EUR 164.90, the three starter decks and DP-01 in English, all sold out.",
+        "text_he": "הציגה את NT-01 ב-164.90 אירו, את שלוש חפיסות הפתיחה ואת DP-01 באנגלית, והכול אזל.",
+        "quote": null
+      },
+      {
+        "url": "https://fridamstore.com/policies/legal-notice",
+        "checked_at": "2026-12-26T22:39:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Fridam Store SL, tax number B88702626.",
+        "text_he": "מציינת את החברה Fridam Store SL, מספר מס B88702626.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": null,
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://fridamstore.com/collections/naruto-tcg"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://fridamstore.com/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://fridamstore.com/policies/shipping-policy",
+          "checked_at": "2026-12-26T22:39:00Z",
+          "kind": "retailer_page",
+          "text": "Its country list has 34 countries, with the US, Canada and Australia. Israel was not seen there.",
+          "text_he": "ברשימת המדינות שלה יש 34 מדינות, בהן ארה\"ב, קנדה ואוסטרליה. ישראל לא נראתה שם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://fridamstore.com/policies/shipping-policy",
+            "checked_at": "2026-12-26T22:39:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in its country list, and the policy has a section on US duties.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות, ובמדיניות יש סעיף על מכס בארה\"ב.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://fridamstore.com/policies/refund-policy",
+        "checked_at": "2026-12-26T22:39:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled for free within 48 hours. After that it refunds 85%.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת בחינם תוך 48 שעות. אחרי זה היא מחזירה 85%.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://fridamstore.com/policies/refund-policy",
+        "checked_at": "2026-12-26T22:39:00Z",
+        "kind": "retailer_page",
+        "text": "It may cancel or change any pre-order because of changes by the distributor.",
+        "text_he": "היא רשאית לבטל או לשנות כל הזמנה מוקדמת בגלל שינויים אצל המפיץ.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-26T22:39:00Z",
+    "verified_at": "2026-12-26T22:39:00Z"
   }
 ]
