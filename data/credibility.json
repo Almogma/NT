@@ -15399,5 +15399,73 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "cardboard-colosseum",
+  "checked_at": "2026-12-26T12:52:07Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://closo.co/tools/registry/places/p/trading-card-shops-nj-south-amboy-cardboard-colosseum",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 71,
+    "as_of": "2026-10-01T00:00:00Z",
+    "themes": [],
+    "checked_at": "2026-12-26T12:52:07Z",
+    "caution": {
+     "en": "A Google rating of the physical store, as quoted by a directory in October 2026. Three reviews could be read elsewhere, from September and October 2025. None is about an online order.",
+     "he": "דירוג Google של החנות הפיזית, כפי שצוטט במדריך באוקטובר 2026. במקום אחר ניתן היה לקרוא שלוש ביקורות, מספטמבר ואוקטובר 2025. אף אחת לא עוסקת בהזמנה באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.cardboardcolosseumnj.com/legal/terms",
+    "checked_at": "2026-12-26T12:52:07Z",
+    "kind": "retailer_page",
+    "text": "The terms name Nicky Donuts TCG LLC, trading as Cardboard Colosseum, and the shop's address. The state register was not checked.",
+    "text_he": "התקנון מציין את Nicky Donuts TCG LLC, שפועלת בשם Cardboard Colosseum, ואת כתובת החנות. מרשם החברות של המדינה לא נבדק.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.southamboynj.gov/pages/business-and-non-profit-directory",
+    "checked_at": "2026-12-26T12:52:07Z",
+    "kind": "official_statement",
+    "text": "The City of South Amboy lists the shop at 118 South Broadway in its business directory.",
+    "text_he": "עיריית סאות' אמבוי מציגה את החנות ב-118 South Broadway במדריך העסקים שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.keepupcards.com/shop/cardboard-colosseum-south-amboy-nj",
+    "checked_at": "2026-12-26T12:52:07Z",
+    "kind": "third_party_report",
+    "text": "The oldest customer review that could be read is from 21 September 2025.",
+    "text_he": "ביקורת הלקוח הישנה ביותר שניתן היה לקרוא היא מ-21 בספטמבר 2025.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-09-21"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/cardboardcolosseumnj.com",
+    "checked_at": "2026-12-26T12:52:07Z",
+    "kind": "third_party_report",
+    "text": "The address cardboardcolosseumnj.com was registered on 2025-09-10.",
+    "text_he": "הכתובת cardboardcolosseumnj.com נרשמה בתאריך 2025-09-10.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-09-10"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T12:52:07Z"
+   }
+  ]
  }
 ]
