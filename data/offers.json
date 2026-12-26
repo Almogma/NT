@@ -2374,5 +2374,18 @@
     "url": "https://rocketstcg.com/catalogo/naruto-uzumaki-booster-display",
     "checked_at": "2026-12-26T07:50:30Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "arlytrading-nl",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
+    "checked_at": "2026-12-25T14:04:00Z",
+    "status": "unverified"
   }
 ]
