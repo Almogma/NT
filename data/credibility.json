@@ -669,7 +669,7 @@
  },
  {
   "supplier": "blackfire",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-26T07:58:42Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -719,6 +719,15 @@
     "text": "Bandai also names it as an official distributor of the One Piece card game.",
     "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
     "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://business.blackfire.eu/imprint/",
+    "checked_at": "2026-12-26T07:58:42Z",
+    "kind": "supplier_document",
+    "text": "The imprint names ADC Blackfire Entertainment GmbH, Ratingen, register number HRB 107816 in Düsseldorf, VAT number DE285946291.",
+    "text_he": "דף הפרטים המשפטיים מציין את ADC Blackfire Entertainment GmbH, רטינגן, מספר רישום HRB 107816 בדיסלדורף ומספר מע\"מ DE285946291.",
+    "topic": "legal_notice",
     "direction": "supports"
    }
   ],
@@ -4006,8 +4015,23 @@
  },
  {
   "supplier": "southern-hobby",
-  "checked_at": "2026-12-24T12:55:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-26T07:58:42Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://reviews.birdeye.com/southern-hobby-supply-144476079711641",
+    "rating": 3.1,
+    "scale": 5,
+    "count": 32,
+    "as_of": "2026-12-26T00:00:00Z",
+    "themes": [],
+    "checked_at": "2026-12-26T07:58:42Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is a wholesaler, so the reviews come mostly from shops.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. זו חברה סיטונאית, ולכן רוב הביקורות הן של חנויות."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://en.onepiece-cardgame.com/forstore",
@@ -4039,7 +4063,17 @@
     "since": "1999-01-23"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://www.bbb.org/us/tn/nashville/profile/wholesale-hobby-supplies/southern-hobby-supply-0573-37067820",
+    "checked_at": "2026-12-26T07:58:42Z",
+    "kind": "third_party_report",
+    "text": "The US Better Business Bureau gives Southern Hobby Supply a D-, because it did not answer 2 complaints. It counts 6 complaints in three years, and a start in March 1991.",
+    "text_he": "ה-Better Business Bureau האמריקאי נותן ל-Southern Hobby Supply ציון D-, כי לא ענתה על 2 תלונות. נספרו 6 תלונות בשלוש שנים, והעסק פעיל ממרץ 1991.",
+    "rule": "complaints_unanswered",
+    "severity": 3
+   }
+  ],
   "searched": []
  },
  {
@@ -5159,7 +5193,7 @@
  },
  {
   "supplier": "ronin-tcg",
-  "checked_at": "2026-12-23T20:59:00Z",
+  "checked_at": "2026-12-26T07:58:42Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -5196,7 +5230,17 @@
     }
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://playlocaltcg.com/it/negozi/ronin-il-covo-dei-samurai",
+    "checked_at": "2026-12-26T07:58:42Z",
+    "kind": "third_party_report",
+    "text": "A tournament site lists weekly One Piece and Gundam tournaments at the shop, Via G. Sangalli 24, Treviglio.",
+    "text_he": "אתר טורנירים מציג טורנירי One Piece ו-Gundam שבועיים בחנות, Via G. Sangalli 24, טרוויליו.",
+    "topic": "community",
+    "direction": "supports"
+   }
+  ],
   "risks": [],
   "searched": []
  },
@@ -8093,7 +8137,7 @@
  },
  {
   "supplier": "fantasy-sphere",
-  "checked_at": "2026-12-24T11:29:00Z",
+  "checked_at": "2026-12-26T07:58:42Z",
   "reviews": [],
   "findings": [
    {
@@ -8132,6 +8176,15 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2016-01-13"
+   },
+   {
+    "url": "https://osakatoys.fr/fantasy-sphere/",
+    "checked_at": "2026-12-26T07:58:42Z",
+    "kind": "third_party_report",
+    "text": "A shop named Fantasy Sphere at 93 rue Pierre-Paul Riquet, Toulouse, had 4.5 of 5 from 449 Google reviews in June 2025. We do not know whether it is the same business as the one in Ramonville-Saint-Agne nearby, so it does not count in the score.",
+    "text_he": "לחנות בשם Fantasy Sphere ב-93 rue Pierre-Paul Riquet, טולוז, היה ביוני 2025 דירוג 4.5 מתוך 5 מ-449 ביקורות בגוגל. לא ידוע אם זה אותו עסק כמו החנות ב-Ramonville-Saint-Agne הסמוכה, ולכן זה לא נכלל בציון.",
+    "topic": "community",
+    "direction": "neutral"
    }
   ],
   "risks": [],
@@ -13337,5 +13390,258 @@
     "checked_at": "2026-12-26T07:50:38Z"
    }
   ]
+ },
+ {
+  "supplier": "carte-magic-it",
+  "checked_at": "2026-12-26T08:03:53Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/cartemagic.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 1265,
+    "as_of": "2026-11-01T08:34:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast shipping.",
+      "text_he": "קונים משבחים משלוח מהיר."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise good packing and the condition of the goods.",
+      "text_he": "קונים משבחים אריזה טובה ומוצרים במצב מושלם."
+     }
+    ],
+    "recent_count": 524,
+    "one_star_percent": 2,
+    "replies_percent": 78,
+    "invited": true,
+    "checked_at": "2026-12-26T08:03:53Z",
+    "caution": {
+     "en": "The shop invites its customers to review it.",
+     "he": "החנות מזמינה את הלקוחות שלה לכתוב ביקורות."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/04120510161",
+    "checked_at": "2026-12-26T08:03:53Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this number as active, for Barbieri Uniti S.r.l., the company the shop names. The address there is in Bergamo, not in Scanzorosciate nearby.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, על שם Barbieri Uniti S.r.l., החברה שהחנות מציינת. הכתובת במרשם היא בברגמו, ולא ב-Scanzorosciate הסמוכה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.cartemagic.com/",
+    "checked_at": "2026-12-26T08:03:53Z",
+    "kind": "retailer_page",
+    "text": "The site names Barbieri Uniti S.r.l., with its VAT number, company register number and share capital.",
+    "text_he": "האתר מציין את Barbieri Uniti S.r.l., עם מספר מע\"מ, מספר ברשם החברות והון מניות.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/cartemagic.com",
+    "checked_at": "2026-12-26T08:03:53Z",
+    "kind": "third_party_report",
+    "text": "The address cartemagic.com was registered on 2024-03-19.",
+    "text_he": "הכתובת cartemagic.com נרשמה בתאריך 2024-03-19.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-03-19"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "arcanum-fumetteria",
+  "checked_at": "2026-12-26T08:03:53Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/www.arcanumfumetteria.it",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 14,
+    "as_of": "2026-12-26T08:03:53Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast shipping and careful packing.",
+      "text_he": "קונים משבחים משלוח מהיר ואריזה קפדנית."
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers say pre-orders were handled well.",
+      "text_he": "קונים כותבים שההזמנות המוקדמות טופלו היטב."
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "text": "One buyer got a refund for a damaged box after returning it.",
+      "text_he": "קונה אחד קיבל החזר על קופסה פגומה אחרי שהחזיר אותה."
+     }
+    ],
+    "recent_count": 8,
+    "one_star_percent": 0,
+    "checked_at": "2026-12-26T08:03:53Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "victory-road-collections",
+  "checked_at": "2026-12-26T08:03:53Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.keepupcards.com/shop/victory-road-overland-park-ks",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 28,
+    "as_of": "2025-08-21T00:00:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Quoted visitors praise friendly staff and good prices.",
+      "text_he": "מבקרים מצוטטים משבחים צוות אדיב ומחירים טובים."
+     }
+    ],
+    "checked_at": "2026-12-26T08:03:53Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "gameshop360-it",
+  "checked_at": "2026-12-26T08:03:53Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/gameshop360.it",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 91,
+    "as_of": "2026-12-26T08:03:53Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast, well packed shipping.",
+      "text_he": "קונים משבחים משלוח מהיר וארוז היטב."
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "The main complaints are about pre-orders: delays and cut quantities.",
+      "text_he": "התלונות העיקריות הן על הזמנות מוקדמות: עיכובים וקיצוץ בכמויות."
+     }
+    ],
+    "recent_count": 57,
+    "one_star_percent": 4,
+    "replies_percent": 100,
+    "checked_at": "2026-12-26T08:03:53Z"
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tcg-market-it",
+  "checked_at": "2026-12-26T08:03:53Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/tcg-market.it",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 118,
+    "as_of": "2026-12-26T08:03:53Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers say paid orders never arrived, the newest in August 2026.",
+      "text_he": "כמה קונים כותבים שהזמנות ששולמו לא הגיעו, האחרונה באוגוסט 2026."
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers report late or partial refunds, and one needed a PayPal claim.",
+      "text_he": "קונים מדווחים על החזרים מאוחרים או חלקיים, ואחד נזקק לפנייה ל-PayPal."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers got no answer to their messages.",
+      "text_he": "כמה קונים לא קיבלו מענה לפניות שלהם."
+     }
+    ],
+    "recent_count": 43,
+    "one_star_percent": 23,
+    "checked_at": "2026-12-26T08:03:53Z",
+    "caution": {
+     "en": "Buyers disagree sharply: 74% give five stars and 23% give one.",
+     "he": "הקונים חלוקים מאוד: 74% נותנים חמישה כוכבים ו-23% נותנים כוכב אחד."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/02990780427",
+    "checked_at": "2026-12-26T08:03:53Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the number as active, for a sole trader named TCG Market in Maiolati Spontini, near Castelplanio.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, על שם עוסק יחיד בשם TCG Market ב-Maiolati Spontini, ליד Castelplanio.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://uk.trustpilot.com/review/tcg-market.it",
+    "checked_at": "2026-12-26T08:03:53Z",
+    "kind": "third_party_report",
+    "text": "Between June 2025 and August 2026, at least five buyers claimed that paid orders or pre-orders never arrived and that the shop stopped answering. These are the buyers' claims, and we could not confirm them.",
+    "text_he": "בין יוני 2025 לאוגוסט 2026 לפחות חמישה קונים טענו שהזמנות ששולמו לא הגיעו ושהחנות הפסיקה לענות. אלה טענות של הקונים, ולא יכולנו לאמת אותן.",
+    "rule": "undelivered_orders",
+    "severity": 4
+   }
+  ],
+  "searched": []
  }
 ]
