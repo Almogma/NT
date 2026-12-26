@@ -843,5 +843,91 @@
     "restrictions": [],
     "verified_at": "2026-12-23T10:53:00Z",
     "tariff": []
+  },
+  {
+    "id": "mailboxde",
+    "name": "Mailboxde",
+    "website": "https://www.mailboxde.com/",
+    "warehouses": [
+      "DE"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://www.mailboxde.com/israel.html",
+        "checked_at": "2026-12-26T22:35:00Z",
+        "kind": "retailer_page",
+        "text": "Gives an address in Germany and lists postage prices to Israel.",
+        "text_he": "נותנת כתובת בגרמניה ומפרסמת מחירי משלוח לישראל.",
+        "quote": null
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://www.mailboxde.com/israel.html",
+        "checked_at": "2026-12-26T22:35:00Z",
+        "kind": "retailer_page",
+        "text": "Postage to Israel for 1 kg: EUR 28.05 to 31.22 by Deutsche Post, EUR 22.04 by Czech Post.",
+        "text_he": "משלוח לישראל ל-1 ק\"ג: ‏28.05 עד 31.22 אירו ב-Deutsche Post, ‏22.04 אירו ב-Czech Post.",
+        "quote": null
+      },
+      {
+        "url": "https://www.mailboxde.com/pricelist.html",
+        "checked_at": "2026-12-26T22:35:00Z",
+        "kind": "retailer_page",
+        "text": "Handling, the customs declaration and the identity check cost extra.",
+        "text_he": "טיפול בחבילה, הצהרת מכס ואימות זהות עולים בנפרד.",
+        "quote": null
+      }
+    ],
+    "restrictions": [
+      {
+        "url": "https://www.mailboxde.com/israel.html",
+        "checked_at": "2026-12-26T22:35:00Z",
+        "kind": "retailer_page",
+        "text": "A shipment to Israel may be worth up to EUR 1,000. Deutsche Post parcels are insured up to EUR 500, Czech Post ones up to EUR 100.",
+        "text_he": "משלוח לישראל יכול להיות בשווי עד 1,000 אירו. ב-Deutsche Post יש ביטוח עד 500 אירו, וב-Czech Post עד 100 אירו.",
+        "quote": null
+      }
+    ],
+    "verified_at": "2026-12-26T22:35:00Z",
+    "tariff": []
+  },
+  {
+    "id": "colisexpat",
+    "name": "ColisExpat",
+    "website": "https://www.colisexpat.com/",
+    "warehouses": [
+      "DE",
+      "FR",
+      "GB",
+      "US",
+      "ES",
+      "IT"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://www.colisexpat.com/en/delivery-shipping/israel/",
+        "checked_at": "2026-12-26T22:35:00Z",
+        "kind": "retailer_page",
+        "text": "Forwards parcels to Israel from addresses in Germany, France, the UK, the US, Spain and Italy.",
+        "text_he": "מעבירה חבילות לישראל מכתובות בגרמניה, צרפת, בריטניה, ארה\"ב, ספרד ואיטליה.",
+        "quote": null
+      }
+    ],
+    "fees": [],
+    "restrictions": [
+      {
+        "url": "https://www.colisexpat.com/en/delivery-shipping/israel/",
+        "checked_at": "2026-12-26T22:35:00Z",
+        "kind": "retailer_page",
+        "text": "Parcels up to 30 kg. The page read gives no price to Israel.",
+        "text_he": "חבילות עד 30 ק\"ג. בדף שנקרא אין מחיר לישראל.",
+        "quote": null
+      }
+    ],
+    "verified_at": "2026-12-26T22:35:00Z",
+    "tariff": []
   }
 ]

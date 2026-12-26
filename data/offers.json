@@ -2392,5 +2392,21 @@
     "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
     "checked_at": "2026-12-25T14:04:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "tcg-zielona",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 499,
+      "currency": "PLN"
+    },
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Waiting list only. Pre-orders open one to two weeks before release.",
+    "url": "https://tcg-zielona.pl/product/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-eng/",
+    "checked_at": "2026-12-26T08:23:00Z",
+    "status": "unverified"
   }
 ]

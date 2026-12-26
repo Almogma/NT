@@ -39028,5 +39028,137 @@
     ],
     "discovered_at": "2026-12-26T21:04:00Z",
     "verified_at": "2026-12-26T21:04:00Z"
+  },
+  {
+    "id": "tcg-zielona",
+    "name": "TCG Zielona",
+    "country": "PL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://tcg-zielona.pl/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "sklep@tcg-zielona.pl",
+        "source": {
+          "url": "https://tcg-zielona.pl/marka/bandai/",
+          "checked_at": "2026-12-26T22:35:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://tcg-zielona.pl/product/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-eng/",
+        "checked_at": "2026-12-26T08:23:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at PLN 499, out of stock with a waiting list. It says pre-orders open one to two weeks before release.",
+        "text_he": "מציגה את הבוקס NT-01 באנגלית ב-499 זלוטי, אזל, עם רשימת המתנה. לפי הדף, ההזמנה המוקדמת נפתחת שבוע עד שבועיים לפני היציאה.",
+        "quote": null
+      },
+      {
+        "url": "https://tcg-zielona.pl/polityka-prywatnosci-i-regulamin/",
+        "checked_at": "2026-12-26T22:35:00Z",
+        "kind": "retailer_page",
+        "text": "Names the tax number 9730954076.",
+        "text_he": "מציינת מספר מס 9730954076.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Zielona Góra",
+    "premises": [
+      {
+        "url": "https://tcg-zielona.pl/marka/bandai/",
+        "checked_at": "2026-12-26T22:35:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Zielona Góra.",
+        "text_he": "יש לה חנות בזילונה גורה.",
+        "quote": null,
+        "use": "store",
+        "country": "PL",
+        "city": "Zielona Góra"
+      }
+    ],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://tcg-zielona.pl/product/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-eng/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://tcg-zielona.pl/polityka-prywatnosci-i-regulamin/"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://tcg-zielona.pl/polityka-prywatnosci-i-regulamin/",
+          "checked_at": "2026-12-26T22:35:00Z",
+          "kind": "retailer_page",
+          "text": "The terms say delivery is only within Poland, so not to Israel.",
+          "text_he": "בתנאים כתוב שהמשלוח רק בתוך פולין, ולכן לא לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://tcg-zielona.pl/polityka-prywatnosci-i-regulamin/",
+            "checked_at": "2026-12-26T22:35:00Z",
+            "kind": "retailer_page",
+            "text": "The terms say delivery is only within Poland.",
+            "text_he": "בתנאים כתוב שהמשלוח רק בתוך פולין.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://tcg-zielona.pl/polityka-prywatnosci-i-regulamin/",
+          "checked_at": "2026-12-26T22:35:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Autopay and BLIK, two Polish payment services.",
+          "text_he": "מקבלת Autopay ו-BLIK, שני שירותי תשלום פולניים.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://tcg-zielona.pl/polityka-prywatnosci-i-regulamin/",
+        "checked_at": "2026-12-26T22:35:00Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days of delivery, except for opened sealed products.",
+        "text_he": "אפשר לבטל עד 14 יום מהמסירה, חוץ ממוצרים אטומים שנפתחו.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-26T22:35:00Z",
+    "verified_at": "2026-12-26T22:35:00Z"
   }
 ]
