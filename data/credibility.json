@@ -12198,7 +12198,7 @@
       "direction": "negative",
       "reports": "one",
       "text": "A One Piece deck came with a slightly dented box.",
-      "text_he": "חפיסת וואן פיס הגיעה עם קופסה מעט מעוכה.",
+      "text_he": "חפיסת וואן פיס הגיעה באריזה מעט מעוכה.",
       "latest": "2026-12",
       "cards": true
      }
@@ -13493,7 +13493,7 @@
       "direction": "positive",
       "reports": "one",
       "text": "One buyer got a refund for a damaged box after returning it.",
-      "text_he": "קונה אחד קיבל החזר על קופסה פגומה אחרי שהחזיר אותה."
+      "text_he": "קונה אחד קיבל החזר על מוצר שאריזתו פגומה, אחרי שהחזיר אותו."
      }
     ],
     "recent_count": 8,
