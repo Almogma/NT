@@ -38586,5 +38586,149 @@
     ],
     "discovered_at": "2026-12-26T14:32:00Z",
     "verified_at": "2026-12-26T14:32:00Z"
+  },
+  {
+    "id": "adventurecardz-de",
+    "name": "AdventureCardz",
+    "country": "DE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://adventurecardz.de/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@adventurecardz.de",
+        "source": {
+          "url": "https://adventurecardz.de/policies/legal-notice",
+          "checked_at": "2026-12-26T15:02:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "0175 8920055",
+        "source": {
+          "url": "https://adventurecardz.de/policies/legal-notice",
+          "checked_at": "2026-12-26T15:02:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_eu.pdf",
+        "checked_at": "2026-12-26T15:02:00Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the One Piece Card Game tutorial events.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירועי ההדרכה של One Piece Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://adventurecardz.de/collections/naruto-card-game",
+        "checked_at": "2026-12-25T20:04:00Z",
+        "kind": "retailer_page",
+        "text": "Has a page for Bandai's Naruto game that names NT-01 and the three starter decks and plans English and Japanese editions. No product could be ordered yet.",
+        "text_he": "יש לה עמוד למשחק הנארוטו של Bandai, שמציין את NT-01 ואת שלוש חפיסות הפתיחה ומתכנן מהדורות באנגלית וביפנית. עוד אי אפשר להזמין שם מוצר.",
+        "quote": null
+      },
+      {
+        "url": "https://adventurecardz.de/policies/legal-notice",
+        "checked_at": "2026-12-26T15:02:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company AdventureCards GbR in Hamburg, VAT number DE343202614.",
+        "text_he": "מציינת את החברה AdventureCards GbR בהמבורג, מספר מע\"מ DE343202614.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Hamburg",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://adventurecardz.de/collections/naruto-card-game"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://adventurecardz.de/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://adventurecardz.de/policies/shipping-policy",
+          "checked_at": "2026-12-25T16:48:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page gives prices only for Germany and Austria. Israel and the US are not mentioned.",
+          "text_he": "בעמוד המשלוחים יש מחירים רק לגרמניה ולאוסטריה. ישראל וארה\"ב לא מוזכרות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://adventurecardz.de/collections/naruto-card-game",
+          "checked_at": "2026-12-25T20:04:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among its payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שלה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://adventurecardz.de/collections/naruto-card-game",
+          "checked_at": "2026-12-25T20:04:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa, Mastercard and American Express.",
+          "text_he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://adventurecardz.de/policies/terms-of-service",
+        "checked_at": "2026-12-26T15:02:00Z",
+        "kind": "retailer_page",
+        "text": "If its supplier cannot deliver, it may cancel the order, tells the buyer and refunds the payment.",
+        "text_he": "אם הספק שלה לא מצליח לספק, היא רשאית לבטל את ההזמנה, מודיעה לקונה ומחזירה את הכסף.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://adventurecardz.de/policies/refund-policy",
+        "checked_at": "2026-12-26T15:09:23Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days and is refunded within 14 days. The buyer pays the return postage.",
+        "text_he": "אפשר להתחרט בתוך 14 יום, וההחזר מגיע בתוך 14 יום. הקונה משלם על משלוח ההחזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-26T15:02:00Z",
+    "verified_at": "2026-12-26T15:02:00Z"
   }
 ]

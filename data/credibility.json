@@ -15822,5 +15822,108 @@
     "checked_at": "2026-12-26T14:40:31Z"
    }
   ]
+ },
+ {
+  "supplier": "adventurecardz-de",
+  "checked_at": "2026-12-26T15:09:23Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://at.trustpilot.com/review/adventurecardz.de",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 112,
+    "one_star_percent": 0,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast delivery.",
+      "text_he": "קונים משבחים משלוח מהיר.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers say sealed products arrive well packed and undamaged.",
+      "text_he": "קונים כותבים שמוצרים אטומים מגיעים ארוזים היטב ובלי נזק.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Two buyers say their pre-orders went smoothly.",
+      "text_he": "שני קונים כותבים שההזמנות המוקדמות שלהם עברו חלק.",
+      "latest": "2025-08"
+     },
+     {
+      "topic": "allocation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says pre-orders may be cancelled when the shop receives less than it ordered, and that it says so openly.",
+      "text_he": "קונה אחד כותב שהזמנות מוקדמות עלולות להתבטל כשהחנות מקבלת פחות ממה שהזמינה, ושהיא אומרת זאת בגלוי.",
+      "latest": "2026-05"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers complain of high prices, one after a price rise that followed the order. Others call the prices fair.",
+      "text_he": "שני קונים מתלוננים על מחירים גבוהים, אחד מהם אחרי העלאת מחיר שבאה לאחר ההזמנה. אחרים כותבים שהמחירים הוגנים.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-26T15:09:23Z",
+    "as_of": "2026-12-26T15:09:23Z",
+    "caution": {
+     "en": "The shop invites its customers to review it.",
+     "he": "החנות מזמינה את הלקוחות שלה לכתוב ביקורת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/343202614",
+    "checked_at": "2026-12-26T15:09:23Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's tax number as active. For Germany it does not show a name.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המס של החנות פעיל. בגרמניה הוא לא מציג שם.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://adventurecardz.de/policies/legal-notice",
+    "checked_at": "2026-12-26T15:09:23Z",
+    "kind": "retailer_page",
+    "text": "The legal notice names AdventureCards GbR, its address in Hamburg and VAT number DE343202614.",
+    "text_he": "ההודעה המשפטית מציינת את AdventureCards GbR, את הכתובת בהמבורג ואת מספר המע\"מ DE343202614.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_eu.pdf",
+    "checked_at": "2026-12-26T15:09:23Z",
+    "kind": "official_statement",
+    "text": "Bandai's European One Piece shop list gives the same company at the same address in Hamburg.",
+    "text_he": "רשימת חנויות One Piece של Bandai באירופה מציגה את אותה חברה באותה כתובת בהמבורג.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://at.trustpilot.com/review/adventurecardz.de?page=5",
+    "checked_at": "2026-12-26T15:09:23Z",
+    "kind": "third_party_report",
+    "text": "The oldest buyer review on Trustpilot is from 3 November 2024.",
+    "text_he": "ביקורת הקונה הישנה ביותר ב-Trustpilot היא מ-3 בנובמבר 2024.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-11-03"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
