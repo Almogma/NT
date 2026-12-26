@@ -16022,5 +16022,100 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "unicorn-cards-uk",
+  "checked_at": "2026-12-26T21:11:16Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://ie.trustpilot.com/review/unicorncards.co.uk",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 1193,
+    "one_star_percent": 4,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Most December 2026 reviews describe orders that arrived fast and as described.",
+      "text_he": "רוב הביקורות מדצמבר 2026 מתארות הזמנות שהגיעו מהר וכמתואר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several buyers praise the packing.",
+      "text_he": "כמה קונים משבחים את האריזה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "One buyer in November 2026 praises how a pre-order was handled and sent.",
+      "text_he": "קונה אחד מנובמבר 2026 משבח את הטיפול בהזמנה מוקדמת ואת המשלוח שלה.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Trustpilot's summary says some buyers mention parcels that came late or did not arrive in the expected time.",
+      "text_he": "הסיכום של Trustpilot מציין שחלק מהקונים כותבים על חבילות שהתעכבו או לא הגיעו בזמן הצפוי."
+     }
+    ],
+    "checked_at": "2026-12-26T21:11:16Z",
+    "as_of": "2026-12-26T21:11:16Z",
+    "caution": {
+     "en": "The profile was claimed in November 2019, before the present company existed, so part of the reviews are about an earlier company. We could not read the one-star reviews.",
+     "he": "הפרופיל נתבע בנובמבר 2019, לפני שהחברה הנוכחית הוקמה, ולכן חלק מהביקורות עוסקות בחברה קודמת. לא הצלחנו לקרוא את ביקורות הכוכב האחד."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/15821487",
+    "checked_at": "2026-12-26T21:11:16Z",
+    "kind": "official_statement",
+    "text": "UK Companies House lists UNICORN CARDS AND GAMES LTD, 15821487, as active since 5 July 2024, at Salts Mill in Saltaire, the address in the shop's terms.",
+    "text_he": "מרשם החברות הבריטי מציג את UNICORN CARDS AND GAMES LTD, ‏15821487, כחברה פעילה מאז 5 ביולי 2024, ב-Salts Mill בסולטייר, הכתובת שבתנאי החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/15821487",
+    "checked_at": "2026-12-26T21:11:16Z",
+    "kind": "official_statement",
+    "text": "The present company was formed on 5 July 2024. Only its own years are counted here, not those of the earlier companies.",
+    "text_he": "החברה הנוכחית הוקמה ב-5 ביולי 2024. כאן נספרות רק השנים שלה, ולא אלה של החברות הקודמות.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-07-05"
+   },
+   {
+    "url": "https://www.thegazette.co.uk/notice/2466634",
+    "checked_at": "2026-12-26T21:11:16Z",
+    "kind": "official_statement",
+    "text": "An official notice of January 2016 on Unicorn Cards Limited, a distributor of gaming cards that traded from Salts Mill. A liquidator was appointed on 21 January 2016.",
+    "text_he": "הודעה רשמית מינואר 2016 על Unicorn Cards Limited, מפיצה של קלפי משחק שפעלה מ-Salts Mill. מפרק מונה ב-21 בינואר 2016.",
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.thegazette.co.uk/notice/4893513",
+    "checked_at": "2026-12-26T21:11:16Z",
+    "kind": "official_statement",
+    "text": "Two earlier companies at the same address, with the same director in the UK company register, went into creditors' voluntary liquidation: Unicorn Cards Limited in January 2016 and Phoenix Cards Ltd in June 2025. We found no report that buyers lost money, and this is not a claim of fraud. Do not pay far ahead by bank transfer.",
+    "text_he": "שתי חברות קודמות באותה כתובת, עם אותו דירקטור במרשם החברות הבריטי, נכנסו לפירוק מרצון של נושים: Unicorn Cards Limited בינואר 2016 ו-Phoenix Cards Ltd ביוני 2025. לא מצאנו דיווח על קונים שהפסידו כסף, וזו אינה טענה להונאה. לא כדאי לשלם זמן רב מראש בהעברה בנקאית.",
+    "rule": "earlier_insolvency",
+    "severity": 3
+   }
+  ],
+  "searched": []
  }
 ]
