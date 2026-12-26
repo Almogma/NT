@@ -36182,5 +36182,637 @@
     ],
     "discovered_at": "2026-12-26T07:50:30Z",
     "verified_at": "2026-12-26T07:50:30Z"
+  },
+  {
+    "id": "najada-games",
+    "name": "Najáda",
+    "country": "CZ",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.najada.games/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@najada.cz",
+        "source": {
+          "url": "https://www.recenzer.cz/obchod/najada-games/",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+420 731 929 854",
+        "source": {
+          "url": "https://www.recenzer.cz/obchod/najada-games/",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_eu.pdf",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the One Piece Card Game tutorial events.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירועי ההדרכה של One Piece Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://www.najada.games/en/shopping/general-contest-terms",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Fantasy Cards s.r.o., number 24257478.",
+        "text_he": "מציינת את החברה Fantasy Cards s.r.o., מספר 24257478.",
+        "quote": null
+      },
+      {
+        "url": "https://www.najada.games/en/card-games/one-piece/collector-products",
+        "checked_at": "2026-12-01T11:24:00Z",
+        "kind": "retailer_page",
+        "text": "Sells One Piece and another Naruto game, Mythos. Bandai's Naruto game was not listed.",
+        "text_he": "מוכרת One Piece ומשחק נארוטו אחר, Mythos. המשחק של Bandai לא הופיע.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Prague",
+    "premises": [
+      {
+        "url": "https://www.najada.games/en/shopping/shipping",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Prague.",
+        "text_he": "יש לה חנות בפראג.",
+        "quote": null,
+        "use": "store",
+        "country": "CZ",
+        "city": "Prague"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.najada.games/en/shopping/shipping"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.najada.games/en/shopping/shipping",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the country list of its shipping page.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בעמוד המשלוחים שלה.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://www.najada.games/en/shopping/shipping",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "The exact price is calculated in the cart by weight and value.",
+        "text_he": "המחיר המדויק מחושב בסל לפי משקל וערך.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.najada.games/en/shopping/shipping",
+            "checked_at": "2026-12-26T08:52:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the country list of its shipping page, marked with an asterisk that is not explained.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בעמוד המשלוחים, עם כוכבית בלי הסבר.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-26T08:52:00Z",
+    "verified_at": "2026-12-26T08:52:00Z"
+  },
+  {
+    "id": "house-of-cards-and-figures",
+    "name": "House of Cards and Figures",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://cardsandfigures.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@cardsandfigures.com",
+        "source": {
+          "url": "https://cardsandfigures.com/cardgames/naruto-mythos-tcg/",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+30 2106525855",
+        "source": {
+          "url": "https://cardsandfigures.com/cardgames/naruto-mythos-tcg/",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_eu.pdf",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the One Piece Card Game tutorial events.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירועי ההדרכה של One Piece Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://cardsandfigures.com/cardgames/naruto-mythos-tcg/",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Sells another Naruto game, Mythos. Bandai's Naruto game is not listed.",
+        "text_he": "מוכרת משחק נארוטו אחר, Mythos. המשחק של Bandai לא מופיע.",
+        "quote": null
+      },
+      {
+        "url": "https://cardsandfigures.com/customer-support/oroi-hrisis/",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Names its registration number 156159601000 and tax number EL801407438.",
+        "text_he": "מציינת מספר רישום 156159601000 ומספר מס EL801407438.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Holargos",
+    "premises": [
+      {
+        "url": "https://cardsandfigures.com/cardgames/naruto-mythos-tcg/",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Holargos.",
+        "text_he": "יש לה חנות בחולרגוס.",
+        "quote": null,
+        "use": "store",
+        "country": "GR",
+        "city": "Holargos"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://cardsandfigures.com/customer-support/tropoi-apostolis-paralavis/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://cardsandfigures.com/customer-support/tropoi-apostolis-paralavis/",
+          "checked_at": "2026-11-06T10:36:00Z",
+          "kind": "retailer_page",
+          "text": "Asks buyers abroad to contact it before ordering. No countries are listed.",
+          "text_he": "מבקשת מקונים מחו\"ל ליצור קשר לפני הזמנה. אין רשימת מדינות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-26T08:52:00Z",
+    "verified_at": "2026-12-26T08:52:00Z"
+  },
+  {
+    "id": "gaming-galaxy-gr",
+    "name": "Gaming Galaxy",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://ggalaxy.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@ggalaxy.gr",
+        "source": {
+          "url": "https://www.skroutz.gr/shop/3940/G-Galaxy",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "211 800 8305",
+        "source": {
+          "url": "https://www.skroutz.gr/shop/3940/G-Galaxy",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_eu.pdf",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the One Piece Card Game tutorial events.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירועי ההדרכה של One Piece Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://ggalaxy.gr/naruto-tcg-first-set-booster-packs-24-ncg-narut-1-bx-b24-1735164293.html",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Sells another Naruto game, Mythos. Bandai's Naruto game is not listed.",
+        "text_he": "מוכרת משחק נארוטו אחר, Mythos. המשחק של Bandai לא מופיע.",
+        "quote": null
+      },
+      {
+        "url": "https://ggalaxy.gr/oroi-chrisis",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Galaxy Hellas E.E., tax number 800470153.",
+        "text_he": "מציינת את החברה Galaxy Hellas E.E., מספר מס 800470153.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Argyroupoli",
+    "premises": [
+      {
+        "url": "https://ggalaxy.gr/naruto-tcg-first-set-booster-packs-24-ncg-narut-1-bx-b24-1735164293.html",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Argyroupoli.",
+        "text_he": "יש לה חנות בארגירופולי.",
+        "quote": null,
+        "use": "store",
+        "country": "GR",
+        "city": "Argyroupoli"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://ggalaxy.gr/tropoi-apostolis"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://ggalaxy.gr/tropoi-apostolis",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page",
+          "text": "Delivers to Greece and Cyprus, so not to Israel or the US.",
+          "text_he": "שולחת ליוון ולקפריסין, ולכן לא לישראל ולא לארה\"ב.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://ggalaxy.gr/tropoi-apostolis",
+            "checked_at": "2026-12-26T08:52:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers to Greece and Cyprus only.",
+            "text_he": "שולחת רק ליוון ולקפריסין.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-26T08:52:00Z",
+    "verified_at": "2026-12-26T08:52:00Z"
+  },
+  {
+    "id": "crystal-lotus-gr",
+    "name": "Crystal Lotus",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://crystallotus.eu/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@crystallotus.eu",
+        "source": {
+          "url": "https://www.skroutz.eu/shop/7975/Crystal-Lotus",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+30 210 220 5731",
+        "source": {
+          "url": "https://www.skroutz.eu/shop/7975/Crystal-Lotus",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_eu.pdf",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the One Piece Card Game tutorial events.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירועי ההדרכה של One Piece Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://crystallotus.eu/en/policies/terms-of-service",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Lotus Group L.P., tax number EL802847454.",
+        "text_he": "מציינת את החברה Lotus Group L.P., מספר מס EL802847454.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Athens",
+    "premises": [
+      {
+        "url": "https://www.skroutz.eu/shop/7975/Crystal-Lotus",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Athens.",
+        "text_he": "יש לה חנות באתונה.",
+        "quote": null,
+        "use": "store",
+        "country": "GR",
+        "city": "Athens"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://crystallotus.eu/en/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://crystallotus.eu/en/policies/shipping-policy",
+          "checked_at": "2026-10-26T18:10:00Z",
+          "kind": "retailer_page",
+          "text": "Ships to any destination outside Greece at EUR 49.99. Israel is not named.",
+          "text_he": "שולחת לכל יעד מחוץ ליוון ב-49.99 אירו. ישראל לא מוזכרת בשם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-26T08:52:00Z",
+    "verified_at": "2026-12-26T08:52:00Z"
+  },
+  {
+    "id": "padis-es",
+    "name": "Padis",
+    "country": "ES",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.padis-store.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "padis@padisl5r.com",
+        "source": {
+          "url": "https://www.padis-store.com/en/451-naruto-ninja-tcg",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+34 914 46 76 60",
+        "source": {
+          "url": "https://www.padis-store.com/en/451-naruto-ninja-tcg",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_eu.pdf",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the One Piece Card Game tutorial events.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירועי ההדרכה של One Piece Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://www.padis-store.com/en/451-naruto-ninja-tcg",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Its menu has a \"Naruto Card Game\" category. Only the other Naruto game, Mythos, was seen on sale.",
+        "text_he": "בתפריט שלה יש קטגוריה \"Naruto Card Game\". במכירה נראה רק משחק הנארוטו האחר, Mythos.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Madrid",
+    "premises": [
+      {
+        "url": "https://www.padis-store.com/en/451-naruto-ninja-tcg",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Madrid.",
+        "text_he": "יש לה חנות במדריד.",
+        "quote": null,
+        "use": "store",
+        "country": "ES",
+        "city": "Madrid"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-26T08:52:00Z",
+    "verified_at": "2026-12-26T08:52:00Z"
+  },
+  {
+    "id": "kelz0r-dk",
+    "name": "Kelz0r",
+    "country": "DK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.kelz0r.dk/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "shop@kelz0r.dk",
+        "source": {
+          "url": "https://ie.trustpilot.com/review/www.kelz0r.dk",
+          "checked_at": "2026-12-26T08:52:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_eu.pdf",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the One Piece Card Game tutorial events.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירועי ההדרכה של One Piece Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://www.kelz0r.dk/magic/naruto-cards-c-229_167.html?language=en",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Sells another Naruto game, Mythos. Bandai's Naruto game is not listed.",
+        "text_he": "מוכרת משחק נארוטו אחר, Mythos. המשחק של Bandai לא מופיע.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Holbæk",
+    "premises": [
+      {
+        "url": "https://ie.trustpilot.com/review/www.kelz0r.dk",
+        "checked_at": "2026-12-26T08:52:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Holbæk.",
+        "text_he": "יש לה חנות בהולבק.",
+        "quote": null,
+        "use": "store",
+        "country": "DK",
+        "city": "Holbæk"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-26T08:52:00Z",
+    "verified_at": "2026-12-26T08:52:00Z"
   }
 ]
