@@ -14316,5 +14316,292 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "najada-games",
+  "checked_at": "2026-12-26T08:59:04Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://obchody.heureka.cz/najada-games/recenze/?f=4",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 1299,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery is what buyers praise most.",
+      "text_he": "משלוח מהיר הוא הדבר שקונים משבחים יותר מכול."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the communication.",
+      "text_he": "קונים משבחים את התקשורת."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the packing.",
+      "text_he": "קונים משבחים את האריזה."
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer writes that prices are higher than elsewhere.",
+      "text_he": "קונה אחד כותב שהמחירים גבוהים מאשר במקומות אחרים."
+     }
+    ],
+    "checked_at": "2026-12-26T08:59:04Z",
+    "as_of": "2026-12-26T08:59:04Z"
+   },
+   {
+    "platform": "google",
+    "url": "https://www.recenzer.cz/obchod/najada-games/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 381,
+    "themes": [],
+    "checked_at": "2026-12-26T08:59:04Z",
+    "as_of": "2026-12-26T08:59:04Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/24257478",
+    "checked_at": "2026-12-26T08:59:04Z",
+    "kind": "official_statement",
+    "text": "The Czech business register lists Fantasy Cards s.r.o. under the number on the shop's site, at the address of its Prague store.",
+    "text_he": "מרשם העסקים הצ'כי מציג את Fantasy Cards s.r.o. לפי המספר שבאתר החנות, בכתובת של החנות בפראג.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/24257478",
+    "checked_at": "2026-12-26T08:59:04Z",
+    "kind": "official_statement",
+    "text": "The company was founded on 2012-08-21.",
+    "text_he": "החברה הוקמה בתאריך 2012-08-21.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2012-08-21"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "house-of-cards-and-figures",
+  "checked_at": "2026-12-26T08:59:04Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/cardsandfigures.com",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 113,
+    "recent_count": 16,
+    "one_star_percent": 0,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers mention fast shipping and same-day dispatch.",
+      "text_he": "קונים מזכירים משלוח מהיר ושליחה באותו יום."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise careful packing.",
+      "text_he": "קונים משבחים אריזה קפדנית."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers call the shop friendly and quick to answer.",
+      "text_he": "קונים כותבים שהחנות אדיבה ועונה מהר."
+     }
+    ],
+    "checked_at": "2026-12-26T08:59:04Z",
+    "as_of": "2026-12-26T08:59:04Z"
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "gaming-galaxy-gr",
+  "checked_at": "2026-12-26T08:59:04Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.skroutz.gr/shop/3940/G-Galaxy",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 45,
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Nearly all ratings of packing and shipping are positive: 641 of 648 over the years.",
+      "text_he": "כמעט כל הדירוגים על אריזה ומשלוח חיוביים: 641 מתוך 648 לאורך השנים."
+     }
+    ],
+    "checked_at": "2026-12-26T08:59:04Z",
+    "as_of": "2026-12-26T08:59:04Z",
+    "caution": {
+     "en": "The rating is for orders through the Skroutz marketplace, not the shop's own site.",
+     "he": "הדירוג הוא על הזמנות דרך אתר Skroutz, לא דרך אתר החנות."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.skroutz.gr/shop/3940/G-Galaxy",
+    "checked_at": "2026-12-26T08:59:04Z",
+    "kind": "third_party_report",
+    "text": "The Skroutz marketplace lists the company at Alimou Avenue 127 in Argyroupoli, with its business register number.",
+    "text_he": "אתר Skroutz מציג את החברה ב-Alimou Avenue 127 בארגירופולי, עם מספר הרישום שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "crystal-lotus-gr",
+  "checked_at": "2026-12-26T08:59:04Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.skroutz.eu/shop/7975/Crystal-Lotus",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 31,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "In the last year all raters said that delivery was on time.",
+      "text_he": "בשנה האחרונה כל המדרגים כתבו שהמשלוח הגיע בזמן."
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "In the last year all raters said that packing was careful.",
+      "text_he": "בשנה האחרונה כל המדרגים כתבו שהאריזה הייתה קפדנית."
+     }
+    ],
+    "checked_at": "2026-12-26T08:59:04Z",
+    "as_of": "2026-12-26T08:59:04Z",
+    "caution": {
+     "en": "The rating is for orders through the Skroutz marketplace, not the shop's own site.",
+     "he": "הדירוג הוא על הזמנות דרך אתר Skroutz, לא דרך אתר החנות."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/802847454",
+    "checked_at": "2026-12-26T08:59:04Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the shop's tax number as active, for Lotus Group at Skouze 3 in Athens.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המס של החנות פעיל, על שם Lotus Group ב-Skouze 3 באתונה.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "kelz0r-dk",
+  "checked_at": "2026-12-26T08:59:04Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://ie.trustpilot.com/review/www.kelz0r.dk",
+    "rating": 3.6,
+    "scale": 5,
+    "count": 2584,
+    "recent_count": 329,
+    "one_star_percent": 12,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Many buyers praise fast shipping and good packing.",
+      "text_he": "קונים רבים משבחים משלוח מהיר ואריזה טובה."
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers write that items sold as available were later cancelled. The shop answers that it depends on outside suppliers and has no live stock count.",
+      "text_he": "כמה קונים כותבים שמוצרים שנמכרו כזמינים בוטלו אחר כך. החנות עונה שהיא תלויה בספקים חיצוניים ואין לה ספירת מלאי חיה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer writes that a pre-order from January was never supplied.",
+      "text_he": "קונה אחד כותב שהזמנה מוקדמת מינואר לא סופקה.",
+      "latest": "2026-08"
+     }
+    ],
+    "checked_at": "2026-12-26T08:59:04Z",
+    "as_of": "2026-12-26T08:59:04Z"
+   }
+  ],
+  "findings": [],
+  "risks": [
+   {
+    "url": "https://ie.trustpilot.com/review/www.kelz0r.dk",
+    "checked_at": "2026-12-26T08:59:04Z",
+    "kind": "third_party_report",
+    "text": "Several buyers wrote between August and December 2026 that paid orders were cancelled for lack of stock, one of them a pre-order. The shop rejects the claim that it cancels in order to sell for more.",
+    "text_he": "כמה קונים כתבו בין אוגוסט לדצמבר 2026 שהזמנות ששולמו בוטלו בגלל חוסר במלאי, ואחת מהן הזמנה מוקדמת. החנות דוחה את הטענה שהיא מבטלת כדי למכור ביותר.",
+    "rule": "preorders_cancelled",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "padis-es",
+  "checked_at": "2026-12-26T08:59:04Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://esopiniones.com/madrid/padis-86076",
+    "checked_at": "2026-12-26T08:59:04Z",
+    "kind": "third_party_report",
+    "text": "A Spanish directory with 54 written opinions lists the store at Blasco de Garay 36 in Madrid.",
+    "text_he": "מדריך עסקים ספרדי עם 54 חוות דעת מציג את החנות ב-Blasco de Garay 36 במדריד.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
