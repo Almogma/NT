@@ -32814,5 +32814,154 @@
       "insurance": null,
       "tracking": null
     }
+  },
+  {
+    "id": "card-noya-hk",
+    "name": "Card Noya",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://cardnoya.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "cardnoya852@gmail.com",
+        "source": {
+          "url": "https://cardnoya.com/en/policies/contact-information",
+          "checked_at": "2026-12-26T07:39:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+852 4422 5832",
+        "source": {
+          "url": "https://cardnoya.com/en/policies/contact-information",
+          "checked_at": "2026-12-26T07:39:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82",
+        "checked_at": "2026-12-26T07:39:00Z",
+        "kind": "retailer_page",
+        "text": "Lists an NT-01 box on pre-order at HKD 450, 24 packs of 12 cards, expected in late June to early July 2027. Supply is not guaranteed.",
+        "text_he": "מציגה בוקס NT-01 בהזמנה מוקדמת ב-450 דולר הונג קונגי, 24 חבילות של 12 קלפים, צפוי בסוף יוני עד תחילת יולי 2027. האספקה לא מובטחת.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Hong Kong",
+    "premises": [
+      {
+        "url": "https://cardnoya.com/en/policies/contact-information",
+        "checked_at": "2026-12-26T07:39:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop at 1/F, 30-30A Granville Road, Tsim Sha Tsui.",
+        "text_he": "יש לה חנות ב-Granville Road 30-30A, קומה 1, צים שה צוי.",
+        "quote": null,
+        "use": "store",
+        "country": "HK",
+        "city": "Hong Kong"
+      }
+    ],
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://cardnoya.com/en/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://cardnoya.com/en/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://cardnoya.com/en/policies/shipping-policy",
+          "checked_at": "2026-12-26T07:39:00Z",
+          "kind": "retailer_page",
+          "text": "Sends overseas orders by Hongkong Post for a separate fee, and asks buyers to write before ordering. Israel is not named.",
+          "text_he": "שולחת הזמנות לחו\"ל ב-Hongkong Post בתשלום נפרד, ומבקשת לפנות לפני ההזמנה. ישראל לא מוזכרת.",
+          "quote": null
+        },
+        {
+          "url": "https://cardnoya.com/meta.json",
+          "checked_at": "2026-12-26T07:39:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's checkout country list has only Hong Kong.",
+          "text_he": "ברשימת המדינות בקופה מופיעה רק הונג קונג.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Hongkong Post",
+        "SF Express"
+      ],
+      "cost": {
+        "url": "https://cardnoya.com/en/policies/shipping-policy",
+        "checked_at": "2026-12-26T07:39:00Z",
+        "kind": "retailer_page",
+        "text": "Worked out by weight, size and address after you write to the shop.",
+        "text_he": "מחושב לפי משקל, גודל וכתובת אחרי פנייה לחנות.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82",
+          "checked_at": "2026-12-26T07:39:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82",
+        "checked_at": "2026-12-26T07:39:00Z",
+        "kind": "retailer_page",
+        "text": "If its supply is cut and it cannot fill a pre-order, it refunds in full.",
+        "text_he": "אם מקצצים לה את האספקה והיא לא יכולה לספק הזמנה מוקדמת, היא מחזירה את מלוא הכסף.",
+        "quote": null,
+        "topic": "allocation"
+      },
+      {
+        "url": "https://cardnoya.com/en/policies/refund-policy",
+        "checked_at": "2026-12-26T07:39:00Z",
+        "kind": "retailer_page",
+        "text": "A damaged or wrong item can only be exchanged, not refunded, and the shop does not answer for parcels lost on the way.",
+        "text_he": "מוצר פגום או שגוי אפשר רק להחליף, בלי החזר כספי, והחנות לא אחראית לחבילות שאבדו בדרך.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-26T07:39:00Z",
+    "verified_at": "2026-12-26T07:39:00Z"
   }
 ]
