@@ -15148,5 +15148,82 @@
     "checked_at": "2026-12-26T09:44:07Z"
    }
   ]
+ },
+ {
+  "supplier": "gamers-empyrean",
+  "checked_at": "2026-12-26T10:40:11Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.keepupcards.com/shop/gamers-empyrean-orange-park-fl",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 69,
+    "as_of": "2025-09-19T00:00:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A visitor praises a clean, spacious store and very nice people.",
+      "text_he": "מבקר משבח חנות נקייה ומרווחת ואנשים נחמדים מאוד.",
+      "latest": "2025-09"
+     }
+    ],
+    "checked_at": "2026-12-26T10:40:11Z",
+    "caution": {
+     "en": "A Google rating of the physical store, as quoted by a card shop directory. Another directory shows 5.0 from 102. We could read only three reviews, from August and September 2025, and none is about an online order.",
+     "he": "דירוג Google של החנות הפיזית, כפי שצוטט במדריך חנויות קלפים. מדריך אחר מציג 5.0 מ-102. הצלחנו לקרוא רק שלוש ביקורות, מאוגוסט וספטמבר 2025, ואף אחת לא עוסקת בהזמנה באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://search.sunbiz.org/Inquiry/corporationsearch/SearchResults?inquiryType=EntityName&searchTerm=GAMERS+EMPYREAN",
+    "checked_at": "2026-12-26T10:40:11Z",
+    "kind": "official_statement",
+    "text": "Florida's company register lists GAMER'S EMPYREAN, LLC, L23000136394, as active.",
+    "text_he": "מרשם החברות של פלורידה מציג את GAMER'S EMPYREAN, LLC, מספר L23000136394, כפעילה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bizprofile.net/fl/orange-park/gamer-s-empyrean-llc",
+    "checked_at": "2026-12-26T10:40:11Z",
+    "kind": "third_party_report",
+    "text": "A copy of the state's company record gives 1101 Blanding Blvd Suite 119, Orange Park, the shop's own address.",
+    "text_he": "העתק של רישום החברה במדינה מציין את 1101 Blanding Blvd Suite 119, אורנג' פארק, כתובת החנות עצמה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bizprofile.net/fl/orange-park/gamer-s-empyrean-llc",
+    "checked_at": "2026-12-26T10:40:11Z",
+    "kind": "third_party_report",
+    "text": "The company was registered on 16 March 2023.",
+    "text_he": "החברה נרשמה ב-16 במרץ 2023.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-03-16"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/gamersempyrean.com",
+    "checked_at": "2026-12-26T10:40:11Z",
+    "kind": "third_party_report",
+    "text": "The address gamersempyrean.com was registered on 2022-11-14.",
+    "text_he": "הכתובת gamersempyrean.com נרשמה בתאריך 2022-11-14.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2022-11-14"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T10:40:11Z"
+   }
+  ]
  }
 ]
