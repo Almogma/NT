@@ -38020,5 +38020,521 @@
       "insurance": null,
       "tracking": null
     }
+  },
+  {
+    "id": "atomic-empire",
+    "name": "Atomic Empire",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.atomicempire.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "(919) 490-7900",
+        "source": {
+          "url": "https://www.atomicempire.com/Main/Help/PaymentOptions",
+          "checked_at": "2026-12-26T14:32:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_na.pdf",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the One Piece Card Game tutorial events.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירועי ההדרכה של One Piece Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://www.atomicempire.com/Item/125279",
+        "checked_at": "2026-11-02T14:50:00Z",
+        "kind": "retailer_page",
+        "text": "Its site still shows a box of Bandai's older Naruto card game, sold out.",
+        "text_he": "באתר שלה עדיין מופיע בוקס של משחק הקלפים הישן של נארוטו מ-Bandai, אזל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.atomicempire.com/Item/List?cat=7021",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "Has a One Piece category, which was empty when checked. No listing of the new Naruto game was found.",
+        "text_he": "יש לה קטגוריה של One Piece, שהייתה ריקה בזמן הבדיקה. משחק הנארוטו החדש לא נמצא אצלה.",
+        "quote": null
+      },
+      {
+        "url": "https://www.bbb.org/us/nc/durham/profile/video-game-dealers/atomic-empire-0593-90053002",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "third_party_report",
+        "text": "The Better Business Bureau says it has been in business since August 2002.",
+        "text_he": "לפי Better Business Bureau היא פועלת מאוגוסט 2002.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Durham",
+    "premises": [
+      {
+        "url": "https://cardshophub.com/states/nc/durham/atomic-empire/",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "third_party_report",
+        "text": "Has a shop in Durham.",
+        "text_he": "יש לה חנות בדורהאם.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Durham"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "other"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.atomicempire.com/Main/Help/?topic=ShippingInternational"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.atomicempire.com/Main/Help/?topic=ShippingInternational",
+          "checked_at": "2026-12-26T14:32:00Z",
+          "kind": "retailer_page",
+          "text": "Describes shipping outside the US by USPS and FedEx. No countries are listed, so Israel is not confirmed.",
+          "text_he": "מתארת משלוח מחוץ לארה\"ב ב-USPS וב-FedEx. אין רשימת מדינות, ולכן ישראל לא מאומתת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.atomicempire.com/Main/Help/?topic=ShippingInternational",
+            "checked_at": "2026-12-26T14:32:00Z",
+            "kind": "retailer_page",
+            "text": "A US shop, which treats orders outside the US as international.",
+            "text_he": "חנות אמריקאית, שמגדירה הזמנות מחוץ לארה\"ב כבינלאומיות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.atomicempire.com/Main/Help/PaymentOptions",
+          "checked_at": "2026-12-26T14:32:00Z",
+          "kind": "retailer_page",
+          "text": "Takes PayPal.",
+          "text_he": "מקבלת PayPal.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.atomicempire.com/Main/Help/PaymentOptions",
+          "checked_at": "2026-12-26T14:32:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa, MasterCard and American Express.",
+          "text_he": "מקבלת Visa, ‏MasterCard ו-American Express.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.atomicempire.com/Main/Help/PreOrders",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "When supply is cut, it fills pre-orders in the order they were placed, and may limit a product to one per customer.",
+        "text_he": "כשהאספקה מקוצצת היא ממלאת הזמנות מוקדמות לפי סדר ההזמנה, ועשויה להגביל מוצר ליחידה אחת ללקוח.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-26T14:32:00Z",
+    "verified_at": "2026-12-26T14:32:00Z"
+  },
+  {
+    "id": "guubuu-hobby",
+    "name": "GuuBuu Hobby",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://guubuu.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@guubuu.com",
+        "source": {
+          "url": "https://guubuu.com/policies/terms-of-service",
+          "checked_at": "2026-12-26T14:32:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_na.pdf",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the One Piece Card Game tutorial events.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירועי ההדרכה של One Piece Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://guubuu.com/collections/one-piece-sealed",
+        "checked_at": "2026-11-30T23:44:00Z",
+        "kind": "retailer_page",
+        "text": "Lists One Piece boxes and also sealed cases of boxes. The cases seen were sold out.",
+        "text_he": "מציגה בוקסים של One Piece וגם קייסים אטומים. הקייסים שנראו אזלו.",
+        "quote": null
+      },
+      {
+        "url": "https://guubuu.com/products/one-piece-tcg-op-14-the-azure-seas-seven-booster-box",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "Naruto is not in its menu.",
+        "text_he": "נארוטו לא מופיע בתפריט שלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Snellville",
+    "premises": [
+      {
+        "url": "https://www.keepupcards.com/shop/guubuu-hobby-snellville-ga",
+        "checked_at": "2026-11-09T11:45:00Z",
+        "kind": "third_party_report",
+        "text": "Has a shop in Snellville.",
+        "text_he": "יש לה חנות בסנלוויל.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Snellville"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://guubuu.com/collections/one-piece-sealed"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://guubuu.com/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://guubuu.com/policies/shipping-policy",
+          "checked_at": "2026-11-23T16:19:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy does not say which countries it ships to.",
+          "text_he": "מדיניות המשלוחים לא מציינת לאילו מדינות היא שולחת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://guubuu.com/policies/terms-of-service",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders for pickup are held 30 days from release, or 60 with an approved extension, and may then be cancelled or refunded.",
+        "text_he": "הזמנה מוקדמת לאיסוף נשמרת 30 יום מיום היציאה, או 60 בהארכה מאושרת, ואחר כך עשויה להתבטל או להיות מוחזרת בכסף.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-26T14:32:00Z",
+    "verified_at": "2026-12-26T14:32:00Z"
+  },
+  {
+    "id": "kryptonite-kollectibles",
+    "name": "Kryptonite Kollectibles",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://kryptonitekollectibles.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "orders@kryptonitekollectibles.com",
+        "source": {
+          "url": "https://kryptonitekollectibles.com/policies/shipping-policy",
+          "checked_at": "2026-12-26T14:32:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "(608) 758-2100",
+        "source": {
+          "url": "https://kryptonitekollectibles.com/policies/shipping-policy",
+          "checked_at": "2026-12-26T14:32:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_na.pdf",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the One Piece Card Game tutorial events.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירועי ההדרכה של One Piece Card Game.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Janesville",
+    "premises": [
+      {
+        "url": "https://kryptonitekollectibles.com/policies/shipping-policy",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Janesville.",
+        "text_he": "יש לה חנות בג'יינסוויל.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Janesville"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://kryptonitekollectibles.com/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://kryptonitekollectibles.com/policies/shipping-policy",
+          "checked_at": "2026-12-26T14:32:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy describes delivery inside the US only. Israel is not mentioned.",
+          "text_he": "מדיניות המשלוחים מתארת רק משלוח בתוך ארה\"ב. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://kryptonitekollectibles.com/policies/shipping-policy",
+            "checked_at": "2026-12-26T14:32:00Z",
+            "kind": "retailer_page",
+            "text": "Ships in the US by Priority Mail or UPS, free on orders over USD 99.",
+            "text_he": "שולחת בתוך ארה\"ב ב-Priority Mail או ב-UPS, חינם בהזמנה מעל 99 דולר.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-26T14:32:00Z",
+    "verified_at": "2026-12-26T14:32:00Z"
+  },
+  {
+    "id": "zcgames",
+    "name": "ZCGames",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://zcgamestcg.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "zcgames2019@gmail.com",
+        "source": {
+          "url": "https://zcgamestcg.com/products/wave-1-one-piece-booster-case-op19",
+          "checked_at": "2026-12-26T14:32:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "845-381-1028",
+        "source": {
+          "url": "https://zcgamestcg.com/products/wave-1-one-piece-booster-case-op19",
+          "checked_at": "2026-12-26T14:32:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://en.onepiece-cardgame.com/pdf/in_store_tutorial_na.pdf",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "official_statement",
+        "text": "Bandai names it in its shop list for the One Piece Card Game tutorial events.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירועי ההדרכה של One Piece Card Game.",
+        "quote": null
+      },
+      {
+        "url": "https://zcgamestcg.com/products/wave-1-one-piece-booster-case-op19",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "Lists a pre-order case of 12 One Piece OP-19 boxes at USD 2,500, sold out. Naruto is not in its menu.",
+        "text_he": "מציגה קייס של 12 בוקסים של One Piece OP-19 בהזמנה מוקדמת ב-2,500 דולר, אזל. נארוטו לא מופיע בתפריט שלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Middletown",
+    "premises": [
+      {
+        "url": "https://zcgamestcg.com/products/wave-1-one-piece-booster-case-op19",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Middletown.",
+        "text_he": "יש לה חנות במידלטאון.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Middletown"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://zcgamestcg.com/products/wave-1-one-piece-booster-case-op19"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://zcgamestcg.com/pages/shipping-information"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://zcgamestcg.com/pages/shipping-information",
+          "checked_at": "2026-12-26T14:32:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page covers only the continental US. Israel is not mentioned.",
+          "text_he": "עמוד המשלוחים עוסק רק בארה\"ב היבשתית. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://zcgamestcg.com/pages/shipping-information",
+            "checked_at": "2026-12-26T14:32:00Z",
+            "kind": "retailer_page",
+            "text": "Ships in the continental US, in 2 to 9 days.",
+            "text_he": "שולחת בארה\"ב היבשתית, תוך 2 עד 9 ימים.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://zcgamestcg.com/products/wave-1-one-piece-booster-case-op19",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be refunded on request up to two days before release.",
+        "text_he": "אפשר לקבל החזר על הזמנה מוקדמת בבקשה עד יומיים לפני יום היציאה.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://zcgamestcg.com/policies/terms-of-service",
+        "checked_at": "2026-12-26T14:32:00Z",
+        "kind": "retailer_page",
+        "text": "It may limit quantities, and may refuse orders that look like they come from resellers.",
+        "text_he": "היא רשאית להגביל כמויות, ולסרב להזמנות שנראות כאילו הגיעו ממוכרים.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-26T14:32:00Z",
+    "verified_at": "2026-12-26T14:32:00Z"
   }
 ]
