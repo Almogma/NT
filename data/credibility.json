@@ -6135,7 +6135,7 @@
  },
  {
   "supplier": "brints",
-  "checked_at": "2026-12-24T13:20:00Z",
+  "checked_at": "2026-12-26T12:39:35Z",
   "reviews": [
    {
     "platform": "other",
@@ -6188,6 +6188,16 @@
     "text_he": "אתר שמעתיק את מרשם החברות של סינגפור מציג את BRINTS Pte. Ltd., 202646182Z, כפעילה, בכתובת שהחנות מציינת. היא נרשמה בתאריך 2026-10-06.",
     "topic": "registration",
     "direction": "supports"
+   },
+   {
+    "url": "https://recordowl.com/company/brints-co",
+    "checked_at": "2026-12-26T12:39:35Z",
+    "kind": "third_party_report",
+    "text": "A site that copies the Singapore register shows an earlier business, BRINTS.CO, at the same shop address. It was registered on 7 September 2023 and closed by 19 November 2026, after the new company opened.",
+    "text_he": "אתר שמעתיק את מרשם החברות של סינגפור מציג עסק קודם, BRINTS.CO, באותה כתובת של החנות. הוא נרשם ב-7 בספטמבר 2023 ונסגר עד 19 בנובמבר 2026, אחרי שנפתחה החברה החדשה.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-09-07"
    }
   ],
   "risks": [],
@@ -10649,7 +10659,7 @@
  },
  {
   "supplier": "master-of-games",
-  "checked_at": "2026-12-26T07:50:38Z",
+  "checked_at": "2026-12-26T12:39:35Z",
   "reviews": [
    {
     "platform": "other",
@@ -10679,6 +10689,38 @@
      "en": "Rating as quoted by a local guide in August 2026, which says it does not check it. It is about the physical store. The complaints come from esopiniones.com.",
      "he": "דירוג כפי שמדריך מקומי ציטט באוגוסט 2026, והמדריך כותב שהוא לא בודק אותו. הוא על החנות הפיזית. התלונות לקוחות מ-esopiniones.com."
     }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://es.trustpilot.com/review/masterofgames.es",
+    "rating": 3.3,
+    "scale": 5,
+    "count": 6,
+    "themes": [
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A buyer found the product 100 euros cheaper than at other sellers.",
+      "text_he": "קונה מצא את המוצר זול ב-100 אירו מאשר אצל מוכרים אחרים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A buyer says the product arrived well protected.",
+      "text_he": "קונה כותב שהמוצר הגיע מוגן היטב.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-26T12:39:35Z",
+    "as_of": "2026-12-26T12:39:35Z",
+    "caution": {
+     "en": "Only six reviews, half with five stars and half with one. The text of the one star reviews could not be read.",
+     "he": "רק שש ביקורות, חצי עם חמישה כוכבים וחצי עם כוכב אחד. את הטקסט של ביקורות הכוכב האחד לא ניתן היה לקרוא."
+    },
+    "one_star_percent": 50
    }
   ],
   "findings": [
@@ -15357,5 +15399,73 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "cardboard-colosseum",
+  "checked_at": "2026-12-26T12:52:07Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://closo.co/tools/registry/places/p/trading-card-shops-nj-south-amboy-cardboard-colosseum",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 71,
+    "as_of": "2026-10-01T00:00:00Z",
+    "themes": [],
+    "checked_at": "2026-12-26T12:52:07Z",
+    "caution": {
+     "en": "A Google rating of the physical store, as quoted by a directory in October 2026. Three reviews could be read elsewhere, from September and October 2025. None is about an online order.",
+     "he": "דירוג Google של החנות הפיזית, כפי שצוטט במדריך באוקטובר 2026. במקום אחר ניתן היה לקרוא שלוש ביקורות, מספטמבר ואוקטובר 2025. אף אחת לא עוסקת בהזמנה באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.cardboardcolosseumnj.com/legal/terms",
+    "checked_at": "2026-12-26T12:52:07Z",
+    "kind": "retailer_page",
+    "text": "The terms name Nicky Donuts TCG LLC, trading as Cardboard Colosseum, and the shop's address. The state register was not checked.",
+    "text_he": "התקנון מציין את Nicky Donuts TCG LLC, שפועלת בשם Cardboard Colosseum, ואת כתובת החנות. מרשם החברות של המדינה לא נבדק.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.southamboynj.gov/pages/business-and-non-profit-directory",
+    "checked_at": "2026-12-26T12:52:07Z",
+    "kind": "official_statement",
+    "text": "The City of South Amboy lists the shop at 118 South Broadway in its business directory.",
+    "text_he": "עיריית סאות' אמבוי מציגה את החנות ב-118 South Broadway במדריך העסקים שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.keepupcards.com/shop/cardboard-colosseum-south-amboy-nj",
+    "checked_at": "2026-12-26T12:52:07Z",
+    "kind": "third_party_report",
+    "text": "The oldest customer review that could be read is from 21 September 2025.",
+    "text_he": "ביקורת הלקוח הישנה ביותר שניתן היה לקרוא היא מ-21 בספטמבר 2025.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-09-21"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/cardboardcolosseumnj.com",
+    "checked_at": "2026-12-26T12:52:07Z",
+    "kind": "third_party_report",
+    "text": "The address cardboardcolosseumnj.com was registered on 2025-09-10.",
+    "text_he": "הכתובת cardboardcolosseumnj.com נרשמה בתאריך 2025-09-10.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-09-10"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T12:52:07Z"
+   }
+  ]
  }
 ]

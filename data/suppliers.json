@@ -14141,6 +14141,24 @@
         "text_he": "ההקצאה לא מובטחת. מה שלא יסופק יוחזר במלואו.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://brintsco.com/policies/subscription-policy",
+        "checked_at": "2026-12-26T12:39:35Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled for a full refund until the shop confirms its allocation. After that it may refuse.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת בהחזר מלא עד שהחנות מאשרת את ההקצאה. אחרי זה היא רשאית לסרב.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://brintsco.com/policies/refund-policy",
+        "checked_at": "2026-12-26T12:39:35Z",
+        "kind": "retailer_page",
+        "text": "Approved refunds are normally sent within ten business days, to the original payment method.",
+        "text_he": "החזרים שאושרו נשלחים בדרך כלל בתוך עשרה ימי עסקים, לאמצעי התשלום המקורי.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-23T20:59:00Z",
@@ -37895,5 +37913,96 @@
     ],
     "discovered_at": "2026-12-26T12:02:00Z",
     "verified_at": "2026-12-26T12:02:00Z"
+  },
+  {
+    "id": "cardboard-colosseum",
+    "name": "Cardboard Colosseum",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.cardboardcolosseumnj.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+1 732 696 2060",
+        "source": {
+          "url": "https://www.cardboardcolosseumnj.com/legal/terms",
+          "checked_at": "2026-12-26T12:52:07Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.cardboardcolosseumnj.com/",
+        "checked_at": "2026-12-26T12:52:07Z",
+        "kind": "retailer_page",
+        "text": "Its Naruto category holds Kayou cards, not Bandai's Naruto Card Game. It also sells One Piece and Gundam.",
+        "text_he": "בקטגוריית נארוטו שלה יש קלפים של Kayou, ולא Naruto Card Game של Bandai. היא מוכרת גם One Piece ו-Gundam.",
+        "quote": null
+      },
+      {
+        "url": "https://www.cardboardcolosseumnj.com/",
+        "checked_at": "2026-12-26T12:52:07Z",
+        "kind": "retailer_page",
+        "text": "Online orders are shipped with tracking. The pages read do not say to which countries.",
+        "text_he": "הזמנות מהאתר נשלחות עם מספר מעקב. בעמודים שנקראו לא כתוב לאילו מדינות.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "South Amboy",
+    "premises": [
+      {
+        "url": "https://www.cardboardcolosseumnj.com/legal/terms",
+        "checked_at": "2026-12-26T12:52:07Z",
+        "kind": "retailer_page",
+        "text": "Has a shop at 118 S Broadway, South Amboy, New Jersey.",
+        "text_he": "יש לה חנות ב-118 S Broadway, סאות' אמבוי, ניו ג'רזי.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "South Amboy"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "gundam",
+      "union_arena"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.cardboardcolosseumnj.com/legal/refund",
+        "checked_at": "2026-12-26T12:52:07Z",
+        "kind": "retailer_page",
+        "text": "A return can be asked for within 10 days of delivery. Opened sealed products and single cards cannot be returned.",
+        "text_he": "אפשר לבקש החזרה בתוך 10 ימים מהמסירה. מוצרים אטומים שנפתחו וקלפים בודדים לא ניתנים להחזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-26T12:52:07Z",
+    "verified_at": "2026-12-26T12:52:07Z",
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    }
   }
 ]
