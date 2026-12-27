@@ -836,28 +836,6 @@
     "found_at": "2026-12-24T11:36:38Z"
   },
   {
-    "id": "coretcg",
-    "name": "CoreTCG",
-    "country": "US",
-    "website": "https://coretcg.com/",
-    "reason": "Bandai names it in its shop list for the Gundam trial event. It also organises official One Piece regionals. Its policy offers delivery abroad with PayPal, without a country list.",
-    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. היא גם מארגנת טורנירי One Piece רשמיים. המדיניות שלה מציעה משלוח לחו\"ל עם PayPal, בלי רשימת מדינות.",
-    "next_step": "Find out if Israel is included.",
-    "next_step_he": "לברר אם ישראל כלולה.",
-    "found_at": "2026-12-24T12:57:25Z"
-  },
-  {
-    "id": "top-cut-comics",
-    "name": "Top Cut Comics",
-    "country": "US",
-    "website": "https://topcutcomics.com/",
-    "reason": "Bandai names it in its shop list for the Gundam trial event. Its checkout lists the US, not Israel by name.",
-    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. בקופה שלה מופיעה ארה\"ב, וישראל לא מופיעה בשמה.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
-    "found_at": "2026-12-24T12:57:25Z"
-  },
-  {
     "id": "knight-and-day-games",
     "name": "Knight & Day Games",
     "country": "US",
