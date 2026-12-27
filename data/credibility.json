@@ -1446,15 +1446,9 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/fantasiacards.de",
-    "rating": 4.5,
     "scale": 5,
-    "count": 305,
-    "recent_count": 43,
-    "one_star_percent": 2,
     "invited": true,
     "replies_percent": 50,
-    "as_of": "2026-12-23T20:32:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -1501,7 +1495,13 @@
     "caution": {
      "en": "The store invites its customers to review, which tends to raise the rating.",
      "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
-    }
+    },
+    "as_of": "2026-12-27T10:27:00Z",
+    "checked_at": "2026-12-27T10:29:59Z",
+    "rating": 4.5,
+    "count": 305,
+    "recent_count": 43,
+    "one_star_percent": 2
    }
   ],
   "findings": [
@@ -14420,7 +14420,7 @@
  },
  {
   "supplier": "desk-monxter",
-  "checked_at": "2026-12-26T08:54:50Z",
+  "checked_at": "2026-12-27T10:29:00Z",
   "reviews": [],
   "findings": [
    {
@@ -14432,6 +14432,33 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2023-06-16"
+   },
+   {
+    "url": "https://www.kc-games.com/retailers.html",
+    "checked_at": "2026-12-27T10:29:00Z",
+    "kind": "third_party_report",
+    "text": "KC Games lists it among the authorised Riftbound shops in Malaysia, at the address on the shop's own site.",
+    "text_he": "KC Games מציגה אותה בין חנויות Riftbound המורשות במלזיה, בכתובת שמופיעה באתר של החנות.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://bawvault.com/card-shops/malaysia/kuala-lumpur/monxter-cheras/",
+    "checked_at": "2026-12-27T10:29:00Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory, checked in October 2026, says it runs Bandai's One Piece, Digimon, Gundam and Union Arena games.",
+    "text_he": "מדריך חנויות קלפים, שנבדק באוקטובר 2026, מציין שיש בה משחקים של Bandai: One Piece, Digimon, Gundam ו-Union Arena.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.deskmonxter.com/policies/contact-information",
+    "checked_at": "2026-12-25T01:36:00Z",
+    "kind": "supplier_document",
+    "text": "The shop names the company Monxter Lab Sdn. Bhd. with its number and address.",
+    "text_he": "החנות מציינת את החברה Monxter Lab Sdn. Bhd., עם המספר והכתובת שלה.",
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -15186,9 +15213,19 @@
  },
  {
   "supplier": "my-hobby-my",
-  "checked_at": "2026-12-26T09:44:07Z",
+  "checked_at": "2026-12-27T10:29:00Z",
   "reviews": [],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://david.my/best-pokemon-tcg-shops-in-kuala-lumpur-and-klang-valley/",
+    "checked_at": "2026-12-27T07:52:00Z",
+    "kind": "third_party_report",
+    "text": "A local guide to card shops lists a store named MY Hobby & Collectables on Jalan Radin Anum in Sri Petaling. It gives no web address.",
+    "text_he": "מדריך מקומי לחנויות קלפים מציג חנות בשם MY Hobby & Collectables ב-Jalan Radin Anum בסרי פטאלינג. הוא לא מציין כתובת אתר.",
+    "topic": "premises",
+    "direction": "neutral"
+   }
+  ],
   "risks": [],
   "searched": [
    {
@@ -16843,6 +16880,137 @@
     "text_he": "לפי המרשם, השליטה בחברה עברה לחברה אחרת במאי 2024, ושוב במאי 2025.",
     "topic": "registration",
     "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "otakumart-nz",
+  "checked_at": "2026-12-27T10:29:00Z",
+  "reviews": [
+   {
+    "platform": "judge_me",
+    "url": "https://judge.me/reviews/stores/otakumart",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 2109,
+    "invited": true,
+    "as_of": "2026-12-27T10:29:00Z",
+    "checked_at": "2026-12-27T10:29:00Z",
+    "themes": [],
+    "caution": {
+     "en": "A rating from Judge.me, which the shop uses to ask buyers for reviews. Only the rating and the number were readable.",
+     "he": "דירוג מ-Judge.me, שהחנות משתמשת בו כדי לבקש ביקורות מקונים. אפשר היה לקרוא רק את הדירוג ואת המספר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.companyhub.nz/companyDetails.cfm?nzbn=9429047080935",
+    "checked_at": "2026-12-27T10:29:00Z",
+    "kind": "third_party_report",
+    "text": "A copy of the New Zealand register shows Otakumart Limited as registered, in toy retailing, with this web address.",
+    "text_he": "העתק של מרשם החברות בניו זילנד מציג את Otakumart Limited כרשומה, בתחום מכירת צעצועים, עם כתובת האתר הזאת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.companyhub.nz/companyDetails.cfm?nzbn=9429047080935",
+    "checked_at": "2026-12-27T10:29:00Z",
+    "kind": "third_party_report",
+    "text": "The company was registered on 2018-10-15.",
+    "text_he": "החברה נרשמה בתאריך 2018-10-15.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2018-10-15"
+   },
+   {
+    "url": "https://www.pukekohe.org.nz/shop/retail",
+    "checked_at": "2026-12-27T10:29:00Z",
+    "kind": "third_party_report",
+    "text": "The Pukekohe business association lists the shop at 89 Manukau Road, with the same web address.",
+    "text_he": "איגוד העסקים של פוקקוהה מציג את החנות ב-89 Manukau Road, עם אותה כתובת אתר.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tcgshop-be",
+  "checked_at": "2026-12-27T10:29:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/tcgshop.eu",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 127,
+    "recent_count": 35,
+    "one_star_percent": 3,
+    "invited": true,
+    "replies_percent": 80,
+    "as_of": "2026-12-27T10:29:00Z",
+    "checked_at": "2026-12-27T10:29:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast and reliable shipping.",
+      "text_he": "משלוח מהיר ואמין."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly staff who know the games.",
+      "text_he": "צוות נחמד שמכיר את המשחקים."
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "latest": "2026-10",
+      "text": "Buyers praise how pre-orders were handled.",
+      "text_he": "קונים משבחים את הטיפול בהזמנות מוקדמות."
+     },
+     {
+      "topic": "allocation",
+      "direction": "negative",
+      "reports": "one",
+      "cards": true,
+      "latest": "2023-05",
+      "text": "A Bandai pre-order came about two months late, because the shop received fewer goods than it expected.",
+      "text_he": "הזמנה מוקדמת של מוצר Bandai הגיעה באיחור של כחודשיים, כי החנות קיבלה פחות סחורה מהצפוי."
+     }
+    ],
+    "caution": {
+     "en": "The store invites its customers to review, which tends to raise the rating.",
+     "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/BE/vat/0780445964",
+    "checked_at": "2026-12-27T10:29:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register shows the number in the terms as active, held by CommV MADE Creations, the name in the terms.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מציג את המספר שבתקנון כפעיל, על שם CommV MADE Creations, השם שבתקנון.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.tcgshop.eu/algemenevoorwaarden",
+    "checked_at": "2026-12-27T10:29:00Z",
+    "kind": "supplier_document",
+    "text": "The terms name the company, its address in Boom and its VAT number.",
+    "text_he": "התקנון מציין את החברה, את הכתובת שלה בבום ואת מספר המע\"מ.",
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],

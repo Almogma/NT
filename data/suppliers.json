@@ -35861,6 +35861,17 @@
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://blinkgiftstation.com/collections/trading-cards-1",
+          "checked_at": "2026-12-27T10:29:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among the payment methods the shop lists.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
     "terms": [],
@@ -36035,7 +36046,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "deskmonxter@gmail.com",
+        "source": {
+          "url": "https://www.deskmonxter.com/policies/contact-information",
+          "checked_at": "2026-12-25T01:36:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.deskmonxter.com/products/pre-order-naruto-card-game-nt-01-booster-box",
@@ -36052,11 +36073,31 @@
         "text": "Names the company Monxter Lab Sdn. Bhd.",
         "text_he": "מציינת את החברה Monxter Lab Sdn. Bhd.",
         "quote": null
+      },
+      {
+        "url": "https://www.deskmonxter.com/policies/contact-information",
+        "checked_at": "2026-12-25T01:36:00Z",
+        "kind": "retailer_page",
+        "text": "The contact page gives company number 202501009813.",
+        "text_he": "עמוד יצירת הקשר מציין מספר חברה 202501009813.",
+        "quote": null
       }
     ],
     "risks": [],
-    "city": null,
-    "premises": [],
+    "city": "Kuala Lumpur",
+    "premises": [
+      {
+        "url": "https://www.deskmonxter.com/pages/about-us",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Taman Connaught, Cheras, Kuala Lumpur.",
+        "text_he": "יש לה חנות ב-Taman Connaught, צ'ראס, קואלה לומפור.",
+        "quote": null,
+        "use": "store",
+        "country": "MY",
+        "city": "Kuala Lumpur"
+      }
+    ],
     "bandai_games": [],
     "naruto_languages": [
       "en"
@@ -36066,14 +36107,34 @@
       {
         "kind": "products",
         "url": "https://www.deskmonxter.com/products/pre-order-naruto-card-game-nt-01-booster-box"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.deskmonxter.com/policies/refund-policy"
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.deskmonxter.com/policies/refund-policy",
+          "checked_at": "2026-12-27T10:29:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping policy speaks only of West and East Malaysia. It does not mention other countries.",
+          "text_he": "מדיניות המשלוחים מדברת רק על מערב ומזרח מלזיה. מדינות אחרות לא מוזכרות.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://www.deskmonxter.com/policies/refund-policy",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "2 to 5 business days in West Malaysia, 7 to 15 in East Malaysia.",
+        "text_he": "2 עד 5 ימי עסקים במערב מלזיה, 7 עד 15 במזרח מלזיה.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -36089,6 +36150,15 @@
         "text_he": "המקדמה היא 50 רינגיט לבוקס.",
         "quote": null,
         "topic": "deposit"
+      },
+      {
+        "url": "https://www.deskmonxter.com/policies/refund-policy",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "Refunds only for damaged, faulty or lost goods or late delivery. A fault has to be reported within 14 days.",
+        "text_he": "החזר רק על מוצר פגום, מוצר שאבד או איחור במשלוח. על פגם צריך להודיע בתוך 14 יום.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-26T07:50:30Z",
@@ -40510,5 +40580,356 @@
     ],
     "discovered_at": "2026-12-27T06:03:00Z",
     "verified_at": "2026-12-27T06:03:00Z"
+  },
+  {
+    "id": "otakumart-nz",
+    "name": "Otakumart",
+    "country": "NZ",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://otakumart.co.nz/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "contact@otakumart.co.nz",
+        "source": {
+          "url": "https://otakumart.co.nz/collections/naruto-card-game",
+          "checked_at": "2026-12-27T10:29:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://otakumart.co.nz/collections/naruto-card-game",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 box, the three starter decks and the double pack, all sold out and without a price.",
+        "text_he": "מציגה את בוקס NT-01, את שלוש חפיסות הפתיחה ואת החבילה הכפולה. הכול אזל, ובלי מחיר.",
+        "quote": null
+      },
+      {
+        "url": "https://otakumart.co.nz/policies/terms-of-service",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "The terms name Otakumart Limited, business number 9429047080935. They bar scraping, so only a person should read the site from now on.",
+        "text_he": "התקנון מציין את החברה Otakumart Limited, מספר עסק 9429047080935. הוא אוסר איסוף אוטומטי, ולכן מעכשיו רק אדם צריך לקרוא את האתר.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Pukekohe",
+    "premises": [
+      {
+        "url": "https://otakumart.co.nz/collections/naruto-card-game",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop on Manukau Road in Pukekohe.",
+        "text_he": "יש לה חנות ב-Manukau Road בפוקקוהה.",
+        "quote": null,
+        "use": "store",
+        "country": "NZ",
+        "city": "Pukekohe"
+      }
+    ],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://otakumart.co.nz/collections/naruto-card-game"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://otakumart.co.nz/pages/shipping-information"
+      },
+      {
+        "kind": "payment_policy",
+        "url": "https://otakumart.co.nz/pages/payment-options"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://otakumart.co.nz/pages/returns-refunds-remedies"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://otakumart.co.nz/pages/shipping-information",
+          "checked_at": "2026-12-25T06:00:00Z",
+          "kind": "retailer_page",
+          "text": "The checkout covers New Zealand, Australia and Canada, and the US in part. Every other country has to ask for a quote. Israel is not named.",
+          "text_he": "הקופה מכסה את ניו זילנד, אוסטרליה וקנדה, ואת ארה\"ב באופן חלקי. כל מדינה אחרת צריכה לבקש הצעת מחיר. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "NZ Post"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://otakumart.co.nz/pages/shipping-information",
+        "checked_at": "2026-12-25T06:00:00Z",
+        "kind": "retailer_page",
+        "text": "Shipping to the US is limited: the buyer has to see whether the checkout offers it.",
+        "text_he": "המשלוח לארה\"ב מוגבל: צריך לראות אם הקופה מציעה אותו.",
+        "quote": null
+      },
+      "insurance": {
+        "url": "https://otakumart.co.nz/pages/shipping-information",
+        "checked_at": "2026-12-25T06:00:00Z",
+        "kind": "retailer_page",
+        "text": "Parcels abroad are insured up to NZD 2,000.",
+        "text_he": "חבילות לחו\"ל מבוטחות עד 2,000 דולר ניו זילנדי.",
+        "quote": null
+      },
+      "tracking": {
+        "url": "https://otakumart.co.nz/pages/shipping-information",
+        "checked_at": "2026-12-25T06:00:00Z",
+        "kind": "retailer_page",
+        "text": "Parcels abroad are tracked.",
+        "text_he": "לחבילות לחו\"ל יש מעקב.",
+        "quote": null
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://otakumart.co.nz/pages/payment-options",
+          "checked_at": "2026-12-27T10:29:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is accepted, with no extra fee.",
+          "text_he": "אפשר לשלם ב-PayPal, בלי תוספת.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://otakumart.co.nz/pages/payment-options",
+          "checked_at": "2026-12-27T10:29:00Z",
+          "kind": "retailer_page",
+          "text": "Cards are accepted at the checkout.",
+          "text_he": "אפשר לשלם בכרטיס אשראי בקופה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://otakumart.co.nz/pages/payment-options",
+          "checked_at": "2026-12-27T10:29:00Z",
+          "kind": "retailer_page",
+          "text": "A bank transfer is accepted.",
+          "text_he": "אפשר לשלם בהעברה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://otakumart.co.nz/pages/pre-order-information",
+        "checked_at": "2026-11-05T11:15:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are paid in full in most cases. If the maker sends less, orders are usually filled in the order they came, and stock may be rationed.",
+        "text_he": "הזמנה מוקדמת משולמת ברוב המקרים במלואה. אם היצרן שולח פחות, ההזמנות מסופקות בדרך כלל לפי הסדר, ולפעמים הכמות מחולקת.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://otakumart.co.nz/pages/returns-refunds-remedies",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "A buyer who cancels before dispatch pays 15%, or 30% above NZD 1,000. Up to NZD 1,000 there is no fee for store credit.",
+        "text_he": "קונה שמבטל לפני המשלוח משלם 15%, או 30% מעל 1,000 דולר ניו זילנדי. עד 1,000 דולר אין עמלה אם מקבלים זיכוי בחנות.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://otakumart.co.nz/pages/pre-order-information",
+        "checked_at": "2026-11-05T11:15:00Z",
+        "kind": "retailer_page",
+        "text": "If the maker cancels the product, the refund is full, shipping included.",
+        "text_he": "אם היצרן מבטל את המוצר, ההחזר מלא, כולל המשלוח.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-27T10:29:00Z",
+    "verified_at": "2026-12-27T10:29:00Z"
+  },
+  {
+    "id": "tcgshop-be",
+    "name": "TCGshop",
+    "country": "BE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://tcgshop.eu/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@tcgshop.eu",
+        "source": {
+          "url": "https://tcgshop.eu/",
+          "checked_at": "2026-12-27T10:29:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://tcgshop.eu/",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "Sells One Piece boxes, decks and pre-orders. Naruto is not listed yet.",
+        "text_he": "מוכרת בוקסים, חפיסות והזמנות מוקדמות של One Piece. נארוטו עוד לא מופיע.",
+        "quote": null
+      },
+      {
+        "url": "https://www.tcgshop.eu/algemenevoorwaarden",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "The terms name MADE Creations in Boom, Belgium, with VAT number BE0780.445.964.",
+        "text_he": "התקנון מציין את MADE Creations מבום שבבלגיה, עם מספר מע\"מ BE0780.445.964.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Boom",
+    "premises": [
+      {
+        "url": "https://tcgshop.eu/",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "Orders can be collected in Boom, by appointment.",
+        "text_he": "אפשר לאסוף הזמנות בבום, בתיאום מראש.",
+        "quote": null,
+        "use": "office",
+        "country": "BE",
+        "city": "Boom"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.tcgshop.eu/verzending"
+      },
+      {
+        "kind": "payment_policy",
+        "url": "https://www.tcgshop.eu/betalingen"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.tcgshop.eu/retourneren"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.tcgshop.eu/verzending",
+          "checked_at": "2026-12-27T10:29:00Z",
+          "kind": "retailer_page",
+          "text": "Rates differ by country and appear at the checkout. The page names no countries, so neither Israel nor the US.",
+          "text_he": "המחיר משתנה לפי מדינה ומופיע בקופה. העמוד לא מציין מדינות, ולכן גם לא את ישראל או ארה\"ב.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": {
+        "url": "https://www.tcgshop.eu/verzending",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "Goods in stock arrive in 1 to 5 working days. The page does not say where.",
+        "text_he": "מוצרים במלאי מגיעים בתוך 1 עד 5 ימי עבודה. העמוד לא מציין לאן.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.tcgshop.eu/betalingen",
+          "checked_at": "2026-12-27T10:29:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal only on request, and with an extra fee.",
+          "text_he": "PayPal רק לפי בקשה, ובתוספת תשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.tcgshop.eu/betalingen",
+          "checked_at": "2026-12-27T10:29:00Z",
+          "kind": "retailer_page",
+          "text": "A bank transfer only on request.",
+          "text_he": "העברה בנקאית רק לפי בקשה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://www.tcgshop.eu/betalingen",
+          "checked_at": "2026-12-27T10:29:00Z",
+          "kind": "retailer_page",
+          "text": "Bancontact, Sofort, iDEAL and Giropay.",
+          "text_he": "Bancontact, Sofort, iDEAL ו-Giropay.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.tcgshop.eu/algemenevoorwaarden",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid at the checkout and cannot be cancelled, unless the goods become unavailable.",
+        "text_he": "הזמנה מוקדמת משולמת בקופה ואי אפשר לבטל אותה, אלא אם המוצר הופך ללא זמין.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.tcgshop.eu/algemenevoorwaarden",
+        "checked_at": "2026-12-27T10:29:00Z",
+        "kind": "retailer_page",
+        "text": "Private buyers can withdraw within 14 days of receiving the goods, if the package is unopened.",
+        "text_he": "קונה פרטי יכול להתחרט בתוך 14 יום מקבלת המוצר, אם האריזה סגורה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-27T10:29:00Z",
+    "verified_at": "2026-12-27T10:29:00Z"
   }
 ]

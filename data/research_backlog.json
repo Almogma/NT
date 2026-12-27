@@ -312,10 +312,10 @@
     "name": "Hobby Games",
     "country": "BG",
     "website": "https://hobbygamesbg.com/",
-    "reason": "Search results show One Piece booster boxes on pre-order. The page did not open. Bandai names it in its shop list for the Gundam trial event.",
-    "reason_he": "בתוצאות החיפוש מופיעים בוקסים של One Piece בהזמנה מוקדמת. הדף לא נפתח. Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam.",
-    "next_step": "Read its shipping page and its Bandai products.",
-    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
+    "reason": "Sells One Piece and Gundam, and ships outside Bulgaria and Romania without naming countries. Its Naruto is Mythos, another game. Its terms bar extracting data from the site.",
+    "reason_he": "מוכרת One Piece ו-Gundam, ושולחת אל מחוץ לבולגריה ורומניה בלי לציין מדינות. הנארוטו שלה הוא Mythos, משחק אחר. התקנון שלה אוסר הוצאת נתונים מהאתר.",
+    "next_step": "Check by hand only.",
+    "next_step_he": "לבדוק ידנית בלבד.",
     "found_at": "2026-12-24T06:33:00Z"
   },
   {
@@ -658,17 +658,6 @@
     "next_step": "Open the shop's product and shipping pages.",
     "next_step_he": "לפתוח את עמודי המוצרים והמשלוחים של החנות.",
     "found_at": "2026-12-23T19:07:30Z"
-  },
-  {
-    "id": "tcgshop-be",
-    "name": "TCGshop",
-    "country": "BE",
-    "website": "https://tcgshop.eu/",
-    "reason": "A Belgian card shop rated 4.5 in 127 reviews. Its own site did not answer.",
-    "reason_he": "חנות קלפים בלגית עם ציון 4.5 ב-127 ביקורות. האתר שלה לא ענה.",
-    "next_step": "Read its shipping page and its Bandai products.",
-    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
-    "found_at": "2026-12-23T23:25:00Z"
   },
   {
     "id": "the-card-shop-th",
@@ -1593,5 +1582,27 @@
     "next_step": "Look again if it lists NT-01.",
     "next_step_he": "לבדוק שוב אם תציג NT-01.",
     "found_at": "2026-12-26T22:26:30Z"
+  },
+  {
+    "id": "breakaway-sports-ca",
+    "name": "Breakaway Sports Cards",
+    "country": "CA",
+    "website": "https://breakawaysc.com/",
+    "reason": "Lists the NT-01 box, the starter decks and the double pack, all sold out. It ships only within Canada and refuses forwarding companies.",
+    "reason_he": "מציגה את בוקס NT-01, את חפיסות הפתיחה ואת החבילה הכפולה, והכול אזל. שולחת רק בתוך קנדה ומסרבת לחברות שילוח.",
+    "next_step": "None unless it starts shipping abroad.",
+    "next_step_he": "אין, אלא אם תתחיל לשלוח לחו\"ל.",
+    "found_at": "2026-12-27T10:29:00Z"
+  },
+  {
+    "id": "monkey-cave-mx",
+    "name": "Monkey Cave",
+    "country": "MX",
+    "website": "https://monkeycave.com.mx/",
+    "reason": "Listed the English NT-01 box at an estimated MXN 2,400. The pre-order is full. It ships only within Mexico, and pre-orders are for collection only.",
+    "reason_he": "הציגה בוקס NT-01 באנגלית במחיר משוער של 2,400 פזו מקסיקני. ההזמנה המוקדמת מלאה. שולחת רק בתוך מקסיקו, והזמנות מוקדמות הן לאיסוף בלבד.",
+    "next_step": "None unless it starts shipping abroad.",
+    "next_step_he": "אין, אלא אם תתחיל לשלוח לחו\"ל.",
+    "found_at": "2026-12-27T10:29:00Z"
   }
 ]
