@@ -14,8 +14,9 @@ import { convert, formatPrice } from "../money";
 import { withinPremium } from "../msrp";
 import { premiumBadge } from "../premiums";
 import { research } from "../research";
+import { inStock } from "../stock";
 import { onShelf, SHELVES, type Shelf } from "../shelves";
-import { empty, header, layoutOf, link, params as current, resultBar, saveListButton, select, tabs, waiting, type View } from "../view";
+import { empty, header, layoutOf, link, params as current, resultBar, saveListButton, select, stockToggle, tabs, waiting, type View } from "../view";
 import { mountPrefs, prefsTab } from "./hotprefs";
 import { measured, opportunityCard, opportunityHash, opportunityName, tierTag } from "./oppcard";
 import { mountOpportunity, opportunityPage } from "./opportunity";
@@ -71,6 +72,7 @@ function wantedBy(params: URLSearchParams, items: Opportunity[]): Opportunity[] 
   const [product, country, lang, trust, limit, tier, show] = ["product", "country", "language", "trust", "premium", "tier", "show"].map((k) => params.get(k) ?? "");
   return items.filter((i) => (!product || i.product === product) && (!country || i.country === country) && (!lang || i.language === lang)
     && (!tier || i.tier === tier) && (!(SHELVES as readonly string[]).includes(show!) || onShelf[show as Shelf](i)) && (!params.has("mine") || fitsPrefs(i))
+    && (!params.has("instock") || (productById.has(i.product) && inStock({ state: i.state, checked_at: i.verified_at, product: i.product })))
     && (!params.has("israel") || i.route === "direct") && (!params.has("cases") || i.unit === "booster_case") && (!params.has("paypal") || i.paypal === true)
     && (!trust || (i.supplier !== null && supplierById.has(i.supplier) && passesBand(credibilityOf(i.supplier), trust))) && (!limit || withinPremium(overReference(i), Number(limit))));
 }
@@ -131,6 +133,7 @@ export const opportunitiesView: View = {
         ${select(t("filter.country"), "country", [any, ...places.map((c): [string, string] => [c, countryName(c)])], params)}
         ${select(t("cred.title"), "trust", bandOptions(), params)}
         ${select(t("hot.reference"), "premium", [any, ...(["0", "25", "50", "100"] as const).map((n): [string, string] => [n, t(`msrp.filter.${n}`)])], params)}
+        ${stockToggle(params)}
         <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("hot.route.direct")}</span></label>
         <label class="toggle"><input type="checkbox" name="cases" value="1" ${params.has("cases") && "checked"} /><span>${icon("box")}${t("opp.cases")}</span></label>
         <label class="toggle"><input type="checkbox" name="paypal" value="1" ${params.has("paypal") && "checked"} /><span>${icon("card")}${t("filter.paypal")}</span></label>

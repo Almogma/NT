@@ -1,6 +1,6 @@
 /** The numbers behind the analytics page. Each says what it rests on, and an unknown is never counted as a zero. */
 import type { Change } from "./agent";
-import { offers, productById, supplierById, suppliers, type Language, type Supplier } from "./data";
+import { offers, productById, supplierById, suppliers, type Language, type Offer, type Supplier } from "./data";
 import { shippingStatus } from "./stores";
 import { addDays, daysBetween } from "./dates";
 import { credibilityOf, type Band } from "./credibility";
@@ -49,11 +49,11 @@ export const availability = (language: Language): Availability => {
 };
 
 /** The middle asking price of one unit in every country that lists it. */
-export function pricesByCountry(product: string, unit: string, currency: string): { country: string; middle: number; listings: number }[] {
+export function pricesByCountry(product: string, unit: string, currency: string, wanted: (o: Offer) => boolean = isOpen): { country: string; middle: number; listings: number }[] {
   const found = new Map<string, number[]>();
   for (const o of offers) {
     const country = supplierById.get(o.supplier)?.country;
-    const price = o.product === product && o.unit === unit && o.price && isOpen(o) ? convert(o.price, currency) : null;
+    const price = o.product === product && o.unit === unit && o.price && wanted(o) ? convert(o.price, currency) : null;
     if (country && price !== null) found.set(country, [...(found.get(country) ?? []), price]);
   }
   return [...found].map(([country, all]) => ({ country, middle: median(all)!, listings: all.length })).toSorted((a, b) => a.middle - b.middle);

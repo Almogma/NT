@@ -6,7 +6,8 @@ import { html, type Html } from "../html";
 import { own, t, term } from "../i18n";
 import { icon } from "../icons";
 import { countryName, countryWords } from "../labels";
-import { empty, header, outside, section, select, sourceLink, type View } from "../view";
+import { storeHas } from "../stock";
+import { empty, header, outside, section, select, sourceLink, stockToggle, type View } from "../view";
 
 const claims = (items: Claim[]): Html =>
   html`<ul class="claims">${items.map((c) => html`<li>${own(c)}${c.quote && html`<blockquote dir="auto">${c.quote}</blockquote>`} ${sourceLink(c)}</li>`)}</ul>`;
@@ -54,13 +55,14 @@ export const accountsView: View = {
     const all = withAccounts();
     const kinds = [...new Set(all.flatMap((x) => x.access.benefits.map((b) => b.kind)))];
     const shown = all
-      .filter(({ store, access }) => words.every((w) => `${store.name} ${countryWords(store.country)}`.toLowerCase().includes(w)) && (!benefit || access.benefits.some((b) => b.kind === benefit)))
+      .filter(({ store, access }) => words.every((w) => `${store.name} ${countryWords(store.country)}`.toLowerCase().includes(w)) && (!params.has("instock") || storeHas(store.id)) && (!benefit || access.benefits.some((b) => b.kind === benefit)))
       .toSorted((a, b) => Number(b.store.naruto_listed) - Number(a.store.naruto_listed) || (credibilityOf(b.store.id).score ?? -1) - (credibilityOf(a.store.id).score ?? -1) || countryName(a.store.country).localeCompare(countryName(b.store.country)));
     return html`
       ${header(t("nav.accounts"), t("accounts.lead"))}
       <form class="filters" data-filters>
         <label class="grow">${t("filter.search")} <input type="search" name="q" value="${params.get("q")}" /></label>
         ${select(t("accounts.filter.benefit"), "benefit", [["", t("filter.all")], ...kinds.map((k): [string, string] => [k, term("benefit", k)])], params)}
+        ${stockToggle(params)}
         <output>${t("filter.count", { n: shown.length, total: all.length })}</output>
       </form>
       ${shown.length === 0 && empty(t("accounts.none"), { text: t("do.clear.filters"), hash: "#/accounts" })}

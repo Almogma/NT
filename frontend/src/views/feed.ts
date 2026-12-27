@@ -8,9 +8,10 @@ import { icon, platformIcon, type Icon } from "../icons";
 import { countryName, countryWords, flag, language, languageName, seal } from "../labels";
 import { live, liveSummary, type FeedItem } from "../live";
 import { itemPremium } from "../premiums";
+import { storeHas } from "../stock";
 import { channelById, isClosed, postCard } from "../posts";
 import { channels, type Channel, type Post } from "../social";
-import { empty, followButton, header, link, outside, params as current, saveListButton, select, sourceLink, tabs, type View } from "../view";
+import { empty, followButton, header, link, outside, params as current, saveListButton, select, sourceLink, stockToggle, tabs, type View } from "../view";
 
 const isOfficial = (item: { status: string }) => item.status === "verified";
 
@@ -54,14 +55,16 @@ function entries(params: URLSearchParams): Entry[] {
   const words = (params.get("q") ?? "").trim().toLowerCase();
   const since = when ? addDays(today(), -Number(when)) : "";
   const onlyOpen = params.has("open");
+  const ready = params.has("instock");
   const readings = live.feed.filter((i) =>
+    (!ready || storeHas(i.supplier, i.product ? [i.product] : [], i.unit)) &&
     readingMatches(i, kind!) && (!lang || i.language === lang) && (!platform || platform === "monitor") && (!country || i.country === country) &&
     (!product || i.product === product) && (!status || i.status === status) && i.discovered_at.slice(0, 10) >= since && !onlyOpen &&
     `${i.title.en} ${i.title.he} ${i.summary ?? ""}`.toLowerCase().includes(words));
   const shown = allPosts().filter((p) => {
     const channel = channelById.get(p.channel);
     const mine = findOf(p);
-    return postMatches(p, kind!) && (!lang || p.language === lang) && (!platform || (mine ? platform === "mine" : channel?.platform === platform)) &&
+    return (!ready || storeHas(channel?.supplier, p.products, p.unit)) && postMatches(p, kind!) && (!lang || p.language === lang) && (!platform || (mine ? platform === "mine" : channel?.platform === platform)) &&
       (!country || (mine ? mine.country : channel?.country) === country) && (!product || p.products.includes(product)) && (!status || p.status === status) &&
       (p.published_on ?? p.discovered_at).slice(0, 10) >= since && (!onlyOpen || (p.deadline !== null && !isClosed(p))) &&
       `${p.summary.en} ${p.summary.he} ${p.original} ${p.products.join(" ")} ${channel?.name ?? mine?.seller ?? ""}`.toLowerCase().includes(words);
@@ -92,6 +95,7 @@ function updates(params: URLSearchParams): Html {
       ${select(t("filter.show"), "kind", [["", t("feed.kind.all")], ...kinds.map((k): [string, string] => [k, t(`feed.kind.${k}`)])], params)}
       ${select(t("filter.language"), "language", [all, ...[...new Set(["en", "ja", ...everything.map((p) => p.language)])].map((l): [string, string] => [l, languageName(l)])], params)}
       ${select(t("filter.sort"), "sort", [["", t("feed.sort.new")], ["priority", t("feed.sort.priority")]], params)}
+      ${stockToggle(params)}
       <details class="more-filters" ${set > 0 && "open"}><summary>${t("feed.more")}${set > 0 && html` <span class="tab-count">${set}</span>`}</summary><div>
         ${select(t("channels.platform"), "platform", [all, ...(live.connected ? [["monitor", t("feed.platform.monitor")] as [string, string]] : []), ...(finds.length ? [["mine", t("feed.mine")] as [string, string]] : []), ...[...new Set(used.map((c) => c.platform))].map((p): [string, string] => [p, t(`platform.${p}`)])], params)}
         ${select(t("filter.country"), "country", [all, ...countries.map((c): [string, string] => [c, countryName(c)])], params)}
@@ -122,7 +126,7 @@ function directory(params: URLSearchParams): Html {
   const [platform, country, use] = ["platform", "country", "use"].map((k) => params.get(k) ?? "");
   const order = { official: 0, distributor: 1, community: 2, creator: 3, marketplace: 4, retailer: 5 };
   const shown = channels
-    .filter((c) => (!platform || c.platform === platform) && (!country || c.country === country) && (!use || (c.uses as string[]).includes(use)) && `${c.name} ${countryWords(c.country)} ${suppliers.find((s) => s.id === c.supplier)?.name ?? ""} ${c.note?.en ?? ""} ${c.note?.he ?? ""}`.toLowerCase().includes(words))
+    .filter((c) => (!params.has("instock") || storeHas(c.supplier)) && (!platform || c.platform === platform) && (!country || c.country === country) && (!use || (c.uses as string[]).includes(use)) && `${c.name} ${countryWords(c.country)} ${suppliers.find((s) => s.id === c.supplier)?.name ?? ""} ${c.note?.en ?? ""} ${c.note?.he ?? ""}`.toLowerCase().includes(words))
     .toSorted((a, b) => order[a.owner] - order[b.owner] || a.name.localeCompare(b.name));
   const all: [string, string] = ["", t("filter.all")];
   const countries = [...new Set(channels.map((c) => c.country).filter((c) => c !== null))];
@@ -134,6 +138,7 @@ function directory(params: URLSearchParams): Html {
       ${select(t("channels.platform"), "platform", [all, ...[...new Set(channels.map((c) => c.platform))].map((p): [string, string] => [p, t(`platform.${p}`)])], params)}
       ${select(t("filter.country"), "country", [all, ...countries.map((c): [string, string] => [c, countryName(c)])], params)}
       ${select(t("channels.use"), "use", [all, ...[...new Set(channels.flatMap((c) => c.uses))].map((u): [string, string] => [u, t(`use.${u}`)])], params)}
+      ${stockToggle(params)}
       <output>${t("filter.count", { n: shown.length, total: channels.length })}</output>
     </form>
     ${shown.length ? html`<ul class="channels">${shown.map(channelCard)}</ul>` : empty(t("channels.none"), { text: t("do.clear.filters"), hash: "#/feed?tab=channels" })}

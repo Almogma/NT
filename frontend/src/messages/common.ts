@@ -79,6 +79,7 @@ export const common = {
   "search.cmd.currency": ["Show prices in {code}", "הצגת מחירים ב-{code}"],
   "search.cmd.deal": ["Start a new deal", "פתיחת עסקה חדשה"],
   "search.cmd.backup": ["Back up your data", "גיבוי הנתונים שלך"],
+  "search.offers.all": ["Every listing for this search", "כל המודעות לחיפוש הזה"],
   "search.keys": ["Enter opens, arrows move, Esc closes", "‏Enter פותח, חצים מזיזים, Esc סוגר"],
 
   "date.range": ["{from} to {to}", "{from} עד {to}"],

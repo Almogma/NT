@@ -8,8 +8,9 @@ import { formatNumber, t, tn } from "../i18n";
 import { icon } from "../icons";
 import { newsSince, periodName, PERIODS, TOPICS, type News, type Period } from "../news";
 import { research } from "../research";
+import { storeHas } from "../stock";
 import { wanted } from "../watches";
-import { empty, header, layoutOf, link, resultBar, select, type View, waiting } from "../view";
+import { empty, header, layoutOf, link, resultBar, select, stockToggle, type View, waiting } from "../view";
 import { factsOf, newsCard, newsTable } from "./news";
 
 const localDay = (at: string): string => today(new Date(at));
@@ -24,7 +25,7 @@ export const changesView: View = {
     const words = (params.get("q") ?? "").toLowerCase().split(/\s+/).filter(Boolean);
     const all = newsSince(supplier || product ? "all" : period).map((n) => ({ n, facts: factsOf(n) })).filter((x) => x.facts !== null) as { n: News; facts: NonNullable<ReturnType<typeof factsOf>> }[];
     const pool = all.filter(({ n }) => (!supplier || n.supplier === supplier) && (!product || n.product === product));
-    const shown = pool.filter(({ n, facts }) => (!topic || n.topic === topic) && (!level || IMPORTANCES.indexOf(n.importance) <= IMPORTANCES.indexOf(level as News["importance"])) && (!params.has("mine") || wanted(n))
+    const shown = pool.filter(({ n, facts }) => (!topic || n.topic === topic) && (!level || IMPORTANCES.indexOf(n.importance) <= IMPORTANCES.indexOf(level as News["importance"])) && (!params.has("instock") || storeHas(n.supplier, n.product ? [n.product] : [])) && (!params.has("mine") || wanted(n))
       && words.every((w) => `${facts.title} ${facts.text}`.toLowerCase().includes(w)));
     const days = Object.entries(Object.groupBy(shown.slice(0, params.has("all") ? undefined : DAILY), ({ n }) => localDay(n.at)));
     const about = supplier ? supplierById.get(supplier)?.name : product ? productById.get(product)?.name : null;
@@ -39,6 +40,7 @@ export const changesView: View = {
         <label class="grow">${t("filter.search")} <input type="search" name="q" value="${params.get("q")}" /></label>
         ${select(t("news.topic"), "topic", [none, ...TOPICS.map((x): [string, string] => [x, t(`news.topic.${x}`)])], params)}
         ${select(t("news.level"), "level", [none, ...(["critical", "high", "medium"] as const).map((x): [string, string] => [x, x === "critical" ? t("news.level.critical") : t("news.level.min", { level: t(`news.level.${x}`) })])], params)}
+        ${stockToggle(params)}
         <label class="toggle"><input type="checkbox" name="mine" value="1" ${params.has("mine") && "checked"} /><span>${icon("star")}${t("news.only.mine")}</span></label>
       </form>
       ${resultBar("changes", shown.length, pool.length)}

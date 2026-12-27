@@ -7,7 +7,8 @@ import { countryName, flag, kindName, languageName, supplierStatusName } from ".
 import { formatAbout } from "../money";
 import { displayCurrency, isOpen, toLead, type Lead } from "../offers";
 import { known, offerPremium, premiumBadge } from "../premiums";
-import { empty, header, link, outside, section, select, sourceLink, tabs, type View } from "../view";
+import { empty, header, link, outside, section, select, sourceLink, stockToggle, tabs, type View } from "../view";
+import { storeHas } from "../stock";
 import { reachesIsrael } from "../stores";
 import { worldMap } from "../worldmap";
 import { bandOptions, passesBand } from "./report";
@@ -37,6 +38,7 @@ function stores(params: URLSearchParams): Html {
   const [product, status, kind, trust] = ["product", "status", "kind", "trust"].map((k) => params.get(k) ?? "");
   const chosen = shownSuppliers.filter((s) =>
     (!(layer in LAYERS) || LAYERS[layer as Layer](s)) && (!product || offers.some((o) => o.supplier === s.id && o.product === product)) &&
+    (!params.has("instock") || storeHas(s.id, product ? [product] : [])) &&
     (!status || s.status === status) && (!kind || s.kind === kind) && (!trust || passesBand(credibilityOf(s.id), trust)));
   const groups = Map.groupBy(chosen.filter((s) => s.country), (s) => s.country!);
   const counts = new Map([...groups].map(([code, group]) => [code, group.length]));
@@ -59,6 +61,7 @@ function stores(params: URLSearchParams): Html {
       ${select(t("filter.type"), "kind", [all, ...has("kind").map((k): [string, string] => [k, kindName(k)])], params)}
       ${select(t("cred.filter"), "trust", bandOptions(), params)}
       ${select(t("map.layer"), "layer", [["", t("filter.all")], ...(Object.keys(LAYERS) as Layer[]).map((k): [string, string] => [k, t(`map.layer.${k}`)])], params)}
+      ${stockToggle(params)}
       <output>${t("filter.count", { n: chosen.length, total: shownSuppliers.length })}</output></form>
     ${worldMap(counts, country, (code) => link("map", kept, { country: code }))}
     ${!chosen.length && html`<p class="quiet">${t("map.none")}</p>`}

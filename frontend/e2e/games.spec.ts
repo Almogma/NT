@@ -169,3 +169,9 @@ for (const path of ["", "one-piece/"]) {
     await expect(page).not.toHaveURL(/ready=1/);
   });
 }
+
+test("One Piece has the same search and switch", async ({ page }) => {
+  await page.goto("one-piece/#/hunter?q=OP15+boxes");
+  await expect(page.locator(".hunt-bar .stock-toggle")).toBeVisible();
+  await expect(page.locator(".order-what b").filter({ hasNotText: "OP-15" })).toHaveCount(0);
+});

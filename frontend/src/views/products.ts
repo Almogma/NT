@@ -18,7 +18,8 @@ import { formatAbout } from "../money";
 import { byPrice, displayCurrency, toLead } from "../offers";
 import { bestPremium, officialPrice, estimateTable, officialTable, premiumBadge } from "../premiums";
 import { allPosts } from "../finds";
-import { empty, followButton, header, layoutOf, link, outside, params as current, resultBar, saveListButton, section, select, sourceLink, tabs, type View } from "../view";
+import { empty, followButton, header, layoutOf, link, outside, params as current, resultBar, saveListButton, section, select, sourceLink, stockToggle, tabs, type View } from "../view";
+import { inStock } from "../stock";
 
 /** The same product in the other language shares an id apart from its ending. */
 const family = (p: Product): string => p.id.replace(/-(en|ja|fr)$/, "");
@@ -157,10 +158,12 @@ const table = (shown: Product[]): Html => html`<div class="table-wrap" tabindex=
     return html`<tr><td><a href="#/products?id=${p.id}">${p.code && `${p.code} `}<bdi>${p.name}</bdi></a></td><td>${language(p.language)}</td><td>${kindName(p.kind)}</td><td data-label="${t("event.release")}">${releaseText(p)}</td><td data-label="${t("product.msrp")}">${officialPrice(p)}</td><td data-label="${t("msrp.against")}">${best && premiumBadge(best)}</td><td>${n > 0 ? html`<a href="#/hunter?product=${p.id}&state=all">${tn("product.listings", n)}</a>` : t("product.nolistings")}</td></tr>`;
   })}</tbody></table></div>`;
 
+const onSale = (id: string): boolean => offers.some((o) => o.product === id && inStock(o));
+
 export function matchProducts(params: URLSearchParams): Product[] {
   const [lang, kind, view, code] = ["language", "kind", "view", "code"].map((k) => params.get(k));
   return products.filter(
-    (p) => (!lang || p.language === lang) && (!kind || p.kind === kind) && (!code || p.code === code) && (!params.has("listed") || offers.some((o) => o.product === p.id)) && (view !== "upcoming" || (p.release_date !== null && p.release_date >= today())),
+    (p) => (!lang || p.language === lang) && (!kind || p.kind === kind) && (!code || p.code === code) && (!params.has("instock") || onSale(p.id)) && (!params.has("listed") || offers.some((o) => o.product === p.id)) && (view !== "upcoming" || (p.release_date !== null && p.release_date >= today())),
   );
 }
 
@@ -176,7 +179,7 @@ export const productsView: View = {
     const shown = matchProducts(params);
     const ordered = mode === "upcoming" ? shown.toSorted((a, b) => a.release_date!.localeCompare(b.release_date!)) : shown;
     const kinds = [...new Set(products.map((p) => p.kind))];
-    const families = [...new Set(products.filter((p) => !kind || p.kind === kind).map(family))];
+    const families = [...new Set(products.filter((p) => (!kind || p.kind === kind) && (!params.has("instock") || onSale(p.id))).map(family))];
     const tab = (value: string, text: string) => ({ text, hash: link("products", params, { view: value }), on: mode === value });
     return html`
       ${header(t("nav.products"), t(products.some((p) => p.kind === "booster_pack" && p.msrp) ? "products.lead.priced" : "products.lead"))}
@@ -189,6 +192,7 @@ export const productsView: View = {
         ${mode === "compare" && html`<output>${t("filter.count", { n: families.length, total: new Set(products.map(family)).size })}</output>`}
         ${mode !== "compare" && html`${select(t("filter.code"), "code", [["", t("filter.all")], ...[...new Set(products.map((p) => p.code).filter((c) => c !== null))].map((c): [string, string] => [c, c])], params)}
         <label class="toggle"><input type="checkbox" name="listed" value="1" ${params.has("listed") && "checked"} /><span>${icon("store")}${t("product.listings.title")}</span></label>`}
+        ${stockToggle(params)}
         ${saveListButton()}
       </form>
       ${(mode === "" || mode === "upcoming") && resultBar("products", shown.length, products.length)}

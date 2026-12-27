@@ -14,6 +14,8 @@ export const countryName = (code: string | null): string =>
   code ? new Intl.DisplayNames([locale()], { type: "region" }).of(code)! : t("country.none");
 
 /** The country's English name too, so a search works in either language. */
+/** Each edition's name in every language it may be typed in. */
+export const EDITION_WORDS: Record<string, string> = { en: "english אנגלית 英語", ja: "japanese יפנית 日本語", fr: "french צרפתית フランス語" };
 export const countryWords = (code: string | null): string =>
   code ? ["en", "he"].map((l) => new Intl.DisplayNames([l], { type: "region" }).of(code)).join(" ") : "";
 
