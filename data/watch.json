@@ -1883,5 +1883,95 @@
     "terms_note": "The terms bar copying the shop's own material and do not mention programs. robots.txt allows product pages. Only price and availability are kept, never text or pictures.",
     "allowed": true,
     "status_reliable": true
+  },
+  {
+    "id": "shop-arlytrading-nl",
+    "name": "ArlyToys",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "arlytrading-nl",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://arlytrading.nl/algemene-voorwaarden/",
+    "terms_checked_at": "2026-12-27T09:06:00Z",
+    "terms_note": "The terms and the disclaimer say nothing against automated reading. robots.txt allows programs and refuses only named AI crawlers, which this is not. Only price and availability are kept, never text or pictures.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-az-card-games",
+    "name": "AZ Card & Games",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.azcardtrading.it/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "az-card-games",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.azcardtrading.it/pages/terms-conditions",
+    "terms_checked_at": "2026-12-27T09:06:00Z",
+    "terms_note": "The terms say nothing against automated reading. robots.txt allows product pages. Only price and availability are kept, never text or pictures.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-mazeek",
+    "name": "Mazeek",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://mazeek.it/products/naruto-card-game-nt-01-24-buste-eng",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "mazeek",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://mazeek.it/policies/terms-of-service",
+    "terms_checked_at": "2026-12-27T09:06:00Z",
+    "terms_note": "The terms say nothing against automated reading. robots.txt allows product pages. Only price and availability are kept, never text or pictures.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-victory-road-collections",
+    "name": "Victory Road Collections",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://victoryroadcollections.com/products/template-do-not-list-naruto-tcg-box-copy",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "victory-road-collections",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://victoryroadcollections.com/robots.txt",
+    "terms_checked_at": "2026-12-27T09:06:00Z",
+    "terms_note": "The shop links no terms of use. robots.txt allows product pages. Only price and availability are kept, never text or pictures.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-nin-nin-game",
+    "name": "Nin-Nin-Game",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "nin-nin-game",
+      "product": "pcc-00-ja",
+      "unit": "premium"
+    },
+    "terms_url": "https://www.nin-nin-game.com/en/content/3-terms-and-conditions-of-use",
+    "terms_checked_at": "2026-12-27T09:06:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only price and availability are kept, never text or pictures.",
+    "allowed": true,
+    "status_reliable": true
   }
 ]

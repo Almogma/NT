@@ -25,6 +25,7 @@ case $action in
     ;;
   save)
     cd "$directory"
+    rm -rf .git  # A pass may save twice.
     git init --quiet --initial-branch "$branch"
     # Naruto's files are at the top, and every other game has a folder with files of the same names.
     for game in . */; do

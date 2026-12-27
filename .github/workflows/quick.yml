@@ -1,7 +1,7 @@
 name: Quick check
 
 # Between two whole passes of monitor.yml, reads only a few pages: boxes, cases and blisters at
-# reliable shops, and first what is sold out there. The bot's Worker starts it every five minutes.
+# reliable shops, and first what is sold out there. The bot's Worker starts it every three minutes.
 # It starts nothing itself, so the chain of whole passes goes on as if it were not there.
 on:
   workflow_dispatch:
@@ -59,6 +59,11 @@ jobs:
           EMAIL_SMTP_HOST: ${{ secrets.EMAIL_SMTP_HOST }}
           WEB_PUSH: ${{ secrets.WEB_PUSH }}
         run: timeout 150 uv run --no-sync python -m ntintel.cloud "$RUNNER_TEMP/live"
+      # The bot reads what is published, so Naruto's news does not wait for the other games.
+      - name: Publish Naruto at once
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/live-data.sh save "$RUNNER_TEMP/live"
       - name: Check the awaited pages of the other games
         continue-on-error: true
         working-directory: backend

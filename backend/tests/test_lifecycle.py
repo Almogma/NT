@@ -222,7 +222,7 @@ def test_what_matters_now_is_read_more_often(days, data):
         ({"start": NOW.date() + timedelta(days=9)}, set()),
         ({"status": "corroborated"}, set()),  # a rumour does not raise the pace
         ({"kind": "event"}, set()),
-        ({"language": "ja"}, {"official", "shumiya"}),  # the shop that sells the Japanese edition
+        ({"language": "ja"}, {"official", "japanese"}),  # the shops that sell the Japanese edition
     ],
 )
 def test_pages_are_read_more_often_around_a_verified_opening(days, data, change, faster):
@@ -239,6 +239,10 @@ def test_pages_are_read_more_often_around_a_verified_opening(days, data, change,
     if "shops" in faster:
         assert {"nosolomerch", "universe-tcg"} <= names and "shumiya" not in names
         names = {"official", "shops"}
+    if "japanese" in faster:
+        sellers = {w.offer.supplier for w in data.watch if w.offer and "-ja" in w.offer.product}
+        assert "shumiya" in names and names - {"official"} <= sellers
+        names = {"official", "japanese"}
     assert names == faster
 
 
