@@ -52,7 +52,7 @@ from ntintel.dataset import (
     find_problems,
     read_dataset,
 )
-from ntintel.fetch import ANY_GAP, Fetcher, FetchError, Unchanged
+from ntintel.fetch import Fetcher, FetchError, Unchanged
 from ntintel.games import GAME, data_file
 from ntintel.history import Facts
 from ntintel.hot import CREDIBLE_SHOP, premium_of, refused
@@ -76,9 +76,10 @@ from ntintel.sites import Sites
 EARLY = timedelta(minutes=10)  # a pass may come a little early; do not skip a whole turn for it
 MAX_BACKOFF = timedelta(hours=24)
 # A short pass between two whole ones reads only a few pages, so it asks no shop for much.
-QUICK_PAGES = 10
+QUICK_PAGES = 16
 QUICK_OF_A_SHOP = 2
 QUICK_EARLY = timedelta(minutes=2)  # a whole pass in between must not cost a page its turn
+SHARED_MINUTES = 5  # Shopify counts all requests from GitHub together, so its shops are asked less
 QUICK_LASTS = timedelta(hours=1)  # without a short pass for so long, none is counted on
 FEED_SIZE = 300
 HISTORY_POINTS = 500
@@ -388,8 +389,12 @@ class Pass:
             key=lambda n: (rank[n], self.state.sources[n].last_attempt_at or first),
         ):
             source, watch = self.state.sources[name], watches[name]
-            later = source.next_run_at and source.next_run_at > self.now + QUICK_EARLY
-            if later and not self._was_refused(watch):
+            if self._was_refused(watch):
+                asked = source.last_attempt_at or first
+                later = self.now - asked < timedelta(minutes=SHARED_MINUTES - 1)
+            else:
+                later = source.next_run_at and source.next_run_at > self.now + QUICK_EARLY
+            if later:
                 continue
             if any(watch.url == w.url for w in due) or taken[watch.url.host] >= QUICK_OF_A_SHOP:
                 continue
@@ -524,7 +529,10 @@ class Pass:
     def minutes(self, watch: Watch, quick: bool = True) -> int:
         """How often a page should be read, by how much depends on it now. See `Intervals`."""
         if quick and self._is_quick(watch):
-            return min(self.intervals.quick, self.minutes(watch, quick=False))
+            soon = self.intervals.quick
+            if _shares_a_limit(watch):
+                soon = max(soon, SHARED_MINUTES)
+            return min(soon, self.minutes(watch, quick=False))
         usual, pace, want = watch.every_minutes, self._pace(watch), self.intervals
         if watch.kind not in ("official_site", "retailer"):
             return usual
@@ -1779,6 +1787,7 @@ def main() -> int:
         log.info("paused in data/agent.json: no page was read")
         return 0
     hosts = {w.url.host for w in data.watch if w.allowed and w.publish and w.url.host}
+    shared = {w.url.host for w in data.watch if w.url.host and _shares_a_limit(w)}
     problems: list[str] = []
     # The games are read one after another from one address. When the shops told one of them to slow
     # down, it leaves this file, and the next stops at the first refusal.
@@ -1790,7 +1799,7 @@ def main() -> int:
             data,
             live,
             state,
-            Fetcher(client, hosts, etags=state.etags, gap=ANY_GAP),
+            Fetcher(client, hosts, etags=state.etags, shared=shared),
             datetime.now(UTC),
             _rates_once(client),
             shop_pages=SHOP_PAGES,

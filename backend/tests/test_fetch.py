@@ -13,14 +13,16 @@ def fetcher(pages: dict[str, httpx.Response], waits: list[float] | None = None) 
     return Fetcher(client, {"shop.test"}, clock=lambda: 0.0, sleep=sleep)
 
 
-def test_leaves_a_gap_between_sites_too_when_asked():
+def test_only_shops_on_one_platform_wait_for_each_other():
     waits: list[float] = []
     client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(200)))
-    hosts = {"a.test", "b.test"}
-    fetcher = Fetcher(client, hosts, clock=lambda: 0.0, sleep=waits.append, gap=4)
+    hosts, shared = {"a.test", "b.test", "own.test"}, {"a.test", "b.test"}
+    fetcher = Fetcher(client, hosts, clock=lambda: 0.0, sleep=waits.append, shared=shared)
     fetcher.get("https://a.test/")
+    fetcher.get("https://own.test/")
+    assert waits == [5, 5]  # its own robots.txt first, then the page: nothing for the other site
     fetcher.get("https://b.test/")
-    assert waits == [5, 4, 5]  # robots.txt first, then the page
+    assert waits == [5, 5, 4, 5]
 
 
 def test_reads_a_page_and_leaves_a_gap_between_requests():

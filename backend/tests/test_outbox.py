@@ -404,8 +404,10 @@ def test_a_short_pass_reads_only_what_is_awaited(days, data):
     assert (run.live.ran_at, days.files.health.worker) == (ran, before)
     first = next(w for w in run.read if w.kind == "retailer")
     source = state.sources[first.id]
-    assert run.minutes(first) == 5
-    assert source.next_run_at == days.now + timedelta(minutes=5)
+    # Shopify counts all requests from GitHub together, so its shops are asked less often.
+    soon = 5 if cloud._shares_a_limit(first) else 3
+    assert run.minutes(first) == soon
+    assert source.next_run_at == days.now + timedelta(minutes=soon)
     # A shop that refuses is asked less and less, and its page goes back to its own pace.
     waits, now = [], days.now
     for _ in range(6):
@@ -417,7 +419,7 @@ def test_a_short_pass_reads_only_what_is_awaited(days, data):
         state.quick = [first.id]
         go(Answers(refuse=True), now)
         waits.append((source.next_run_at - now) / timedelta(minutes=1))
-    assert waits[0] == 10 and waits == sorted(waits)
+    assert waits[0] == 2 * soon and waits == sorted(waits)
     assert waits[-1] <= 2 * first.every_minutes
     # When the short passes stop, a page says its usual interval again.
     late = Pass(data, days.live, state, Answers(), now + 2 * HOUR, dict)
@@ -433,7 +435,9 @@ def test_when_shopify_answers_every_awaited_page_is_read(days, data):
     for source in state.sources.values():
         source.next_run_at = days.now + 9 * HOUR
     for name in state.quick:
-        state.sources[name].last_status, state.sources[name].failures = 429, 5
+        source = state.sources[name]
+        source.last_status, source.failures = 429, 5
+        source.last_attempt_at = days.now - timedelta(minutes=3)
 
     def go(refuse, patience):
         site = Answers(refuse)
@@ -441,8 +445,13 @@ def test_when_shopify_answers_every_awaited_page_is_read(days, data):
         Pass(*args, patience=patience, quick=True).run()
         return len(site.asked)
 
+    assert go(refuse=False, patience=1) == 0  # they refused a moment ago
+    for name in state.quick:
+        state.sources[name].last_attempt_at = days.now - timedelta(minutes=5)
     assert go(refuse=True, patience=1) == 1  # the machine is refused, whatever the page
     assert go(refuse=False, patience=0) == 0  # and the next game knows it already
+    for name in state.quick:
+        state.sources[name].last_attempt_at = days.now - timedelta(minutes=5)
     pages = {w.url for w in shops[:4]}
     assert go(refuse=False, patience=1) == len(pages)
 
