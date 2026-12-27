@@ -40417,5 +40417,98 @@
     ],
     "discovered_at": "2026-12-27T03:02:00Z",
     "verified_at": "2026-12-27T03:02:00Z"
+  },
+  {
+    "id": "titan-cards-uk",
+    "name": "Titan Cards",
+    "country": "GB",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://titancards.co.uk/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@titancards.co.uk",
+        "source": {
+          "url": "https://ca.trustpilot.com/review/www.titancards.co.uk",
+          "checked_at": "2026-12-27T06:03:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://titancards.co.uk/policies/terms-of-service",
+        "checked_at": "2026-12-27T06:03:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Titan Cards Ltd, number 11950585, VAT number 322655416.",
+        "text_he": "מציינת את החברה Titan Cards Ltd, מספר 11950585, מספר מע\"מ 322655416.",
+        "quote": null
+      },
+      {
+        "url": "https://titancards.co.uk/collections/tcg",
+        "checked_at": "2026-12-27T06:03:00Z",
+        "kind": "retailer_page",
+        "text": "Lists One Piece, Digimon and older Dragon Ball cards. Naruto was not listed.",
+        "text_he": "מציגה קלפי One Piece, ‏Digimon ו-Dragon Ball ישנים. נארוטו לא הופיע.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Sutton Coldfield",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "digimon",
+      "dragon_ball"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://titancards.co.uk/pages/delivery-information"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://titancards.co.uk/pages/delivery-information",
+          "checked_at": "2026-12-20T09:52:00Z",
+          "kind": "retailer_page",
+          "text": "Delivers to the UK, Europe and the rest of the world in 10 to 14 working days. Israel is not named.",
+          "text_he": "שולחת לבריטניה, לאירופה ולשאר העולם תוך 10 עד 14 ימי עסקים. ישראל לא מוזכרת בשם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://titancards.co.uk/policies/terms-of-service",
+        "checked_at": "2026-12-27T06:03:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled up to one month after it is placed.",
+        "text_he": "אפשר לבטל הזמנה עד חודש אחרי שבוצעה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-27T06:03:00Z",
+    "verified_at": "2026-12-27T06:03:00Z"
   }
 ]
