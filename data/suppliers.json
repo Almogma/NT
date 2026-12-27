@@ -39767,7 +39767,7 @@
         "value": "support@lacitedesnuages.be",
         "source": {
           "url": "https://www.lacitedesnuages.be/fr/a-propos.html",
-          "checked_at": "2026-12-27T00:03:00Z",
+          "checked_at": "2026-10-07T10:02:00Z",
           "kind": "retailer_page"
         }
       }
@@ -39803,7 +39803,7 @@
     "premises": [
       {
         "url": "https://www.lacitedesnuages.be/fr/a-propos.html",
-        "checked_at": "2026-12-27T00:03:00Z",
+        "checked_at": "2026-10-07T10:02:00Z",
         "kind": "retailer_page",
         "text": "Has a shop in Waterloo.",
         "text_he": "יש לה חנות בווטרלו.",
@@ -39945,5 +39945,190 @@
     ],
     "discovered_at": "2026-12-27T00:03:00Z",
     "verified_at": "2026-12-27T00:03:00Z"
+  },
+  {
+    "id": "gamers-guild-az",
+    "name": "Gamers Guild",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.gamersguildusa.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "customerservice@gamersguildusa.com",
+        "source": {
+          "url": "https://www.gamersguildusa.com/policies/terms-of-service",
+          "checked_at": "2026-12-27T03:02:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+1 602-618-2690",
+        "source": {
+          "url": "https://www.gamersguildusa.com/policies/terms-of-service",
+          "checked_at": "2026-12-27T03:10:16Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-case-nt-01",
+        "checked_at": "2026-12-27T03:02:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 at USD 119.76 a box and USD 1,437.12 a case. Both were out of stock, with a button for a stock notice.",
+        "text_he": "מציגה את NT-01 באנגלית ב-119.76 דולר לבוקס וב-1,437.12 דולר לקייס. שניהם אזלו, ויש כפתור להתראה על מלאי.",
+        "quote": null
+      },
+      {
+        "url": "https://www.gamersguildusa.com/policies/terms-of-service",
+        "checked_at": "2026-12-27T03:02:00Z",
+        "kind": "retailer_page",
+        "text": "Names the business Gamers Guild AZ, with stores in Tempe and North Phoenix.",
+        "text_he": "מציינת את העסק Gamers Guild AZ, עם חנויות בטמפה ובצפון פיניקס.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Tempe",
+    "premises": [
+      {
+        "url": "https://www.gamersguildusa.com/policies/terms-of-service",
+        "checked_at": "2026-12-27T03:02:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Tempe.",
+        "text_he": "יש לה חנות בטמפה.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Tempe"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "digimon",
+      "dragon_ball",
+      "gundam",
+      "union_arena"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.gamersguildusa.com/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+          "checked_at": "2026-12-21T23:19:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page covers the US and Canada. Israel is not mentioned.",
+          "text_he": "עמוד המשלוחים עוסק בארה\"ב ובקנדה. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+            "checked_at": "2026-12-21T23:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships within the contiguous US, free above USD 99.",
+            "text_he": "שולחת בתוך ארה\"ב היבשתית, חינם מעל 99 דולר.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+          "checked_at": "2026-12-21T23:19:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among its payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שלה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+          "checked_at": "2026-12-21T23:19:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa, Mastercard and American Express.",
+          "text_he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.gamersguildusa.com/policies/terms-of-service",
+        "checked_at": "2026-12-27T03:02:00Z",
+        "kind": "retailer_page",
+        "text": "When supply is uncertain, it opens pre-orders only one to two weeks before release, after the final allocation.",
+        "text_he": "כשהאספקה לא בטוחה, היא פותחת הזמנה מוקדמת רק שבוע עד שבועיים לפני היציאה, אחרי ההקצאה הסופית.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01",
+        "checked_at": "2026-12-27T03:02:00Z",
+        "kind": "retailer_page",
+        "text": "It accepts no returns of card games.",
+        "text_he": "היא לא מקבלת החזרות של משחקי קלפים.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.gamersguildusa.com/pages/member-product-allocation-pre-order-policy",
+        "checked_at": "2026-12-27T03:10:16Z",
+        "kind": "retailer_page",
+        "text": "Members come first: 1 or 2 units each when a product is in short supply. Some products, One Piece among them, may need three months of membership.",
+        "text_he": "חברי מועדון קודמים: יחידה או שתיים לכל אחד כשהמוצר בחוסר. לחלק מהמוצרים, ובהם One Piece, עשויים להידרש שלושה חודשי חברות.",
+        "quote": null,
+        "topic": "allocation"
+      },
+      {
+        "url": "https://www.gamersguildusa.com/pages/member-product-allocation-pre-order-policy",
+        "checked_at": "2026-12-27T03:10:16Z",
+        "kind": "retailer_page",
+        "text": "It may cancel general pre-orders when a product is in short supply.",
+        "text_he": "היא רשאית לבטל הזמנות מוקדמות רגילות כשמוצר נמצא בחוסר.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-27T03:02:00Z",
+    "verified_at": "2026-12-27T03:02:00Z"
   }
 ]

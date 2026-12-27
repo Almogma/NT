@@ -2582,5 +2582,37 @@
     "url": "https://www.lacitedesnuages.be/en/75414-naruto-card-game-double-pack-set-vol-1-dp-01-en.html",
     "checked_at": "2026-12-27T00:03:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "gamers-guild-az",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 119.76,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Out of stock. There is a stock notice button.",
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01",
+    "checked_at": "2026-12-27T03:02:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "gamers-guild-az",
+    "product": "nt-01-en",
+    "unit": "booster_case",
+    "price": {
+      "amount": 1437.12,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Out of stock. There is a stock notice button.",
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-case-nt-01",
+    "checked_at": "2026-12-27T03:02:00Z",
+    "status": "unverified"
   }
 ]

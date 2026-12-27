@@ -891,17 +891,6 @@
     "found_at": "2026-12-24T12:57:25Z"
   },
   {
-    "id": "gamers-guild-az",
-    "name": "Gamers Guild USA",
-    "country": "US",
-    "website": "https://www.gamersguildusa.com/",
-    "reason": "Bandai names it in its shop list for the Gundam trial event. Its checkout lists the US, not Israel by name.",
-    "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. בקופה שלה מופיעה ארה\"ב, וישראל לא מופיעה בשמה.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
-    "found_at": "2026-12-24T12:57:25Z"
-  },
-  {
     "id": "silver-goblin",
     "name": "Silver Goblin",
     "country": "CA",
