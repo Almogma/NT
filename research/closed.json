@@ -131,5 +131,7 @@
   {"host": "wargamesusa.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "vortexgame.store", "reason": "Its terms bar crawling and scraping."},
   {"host": "rappcollect.com", "reason": "Its terms bar spidering, crawling and scraping."},
-  {"host": "topcutcomics.com", "reason": "Its terms bar spidering, crawling and scraping."}
+  {"host": "topcutcomics.com", "reason": "Its terms bar spidering, crawling and scraping."},
+  {"host": "toysplanets.be", "reason": "Its robots.txt bars ClaudeBot by name."},
+  {"host": "exburst.dev", "reason": "Its robots.txt bars ClaudeBot by name."}
 ]
