@@ -66,6 +66,10 @@ list goes on.
    the result itself is public even where the page may not be read. What you know only from a search
    result is `unverified`.
 
+   For Naruto, also run `uv run python -m ntintel.finder` once. It asks a search service in several languages and
+   lists only sites that are not recorded yet. They are leads, some read weeks ago: open the shop's own page, where
+   its terms allow it, before you record anything, and do not copy the list into a file. If it is refused, go on.
+
    Then search in **each place the list names for this run**: a keyword that fits its countries and language, with
    the search limited to its sites where it has any. Where the list says "search results only", do not open a page
    of that place at all, not even once: use what the result shows, record an offer in `posts.json` with its link and

@@ -5875,7 +5875,7 @@
  },
  {
   "supplier": "stalozaidimai",
-  "checked_at": "2026-12-23T23:09:26Z",
+  "checked_at": "2026-12-26T22:48:36Z",
   "reviews": [],
   "findings": [
    {
@@ -5905,6 +5905,15 @@
     "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם UAB Novastela, החברה שהחנות מציינת. הכתובת שונה מזו שבאתר החנות.",
     "topic": "registration",
     "direction": "supports"
+   },
+   {
+    "url": "https://atsiliepimai.lt/p/wwwstalozaidimaieu-2177",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "third_party_report",
+    "text": "A Lithuanian review site has one review without a rating, from July 2025. The buyer says the advice was poor and that an unopened board game was not taken back.",
+    "text_he": "באתר ביקורות ליטאי יש ביקורת אחת בלי דירוג, מיולי 2025. הקונה כותב שקיבל ייעוץ לא טוב ושהחנות סירבה לקבל בחזרה משחק קופסה שלא נפתח.",
+    "topic": "community",
+    "direction": "against"
    }
   ],
   "risks": [],
@@ -16114,6 +16123,300 @@
     "text_he": "שתי חברות קודמות באותה כתובת, עם אותו דירקטור במרשם החברות הבריטי, נכנסו לפירוק מרצון של נושים: Unicorn Cards Limited בינואר 2016 ו-Phoenix Cards Ltd ביוני 2025. לא מצאנו דיווח על קונים שהפסידו כסף, וזו אינה טענה להונאה. לא כדאי לשלם זמן רב מראש בהעברה בנקאית.",
     "rule": "earlier_insolvency",
     "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "tcg-zielona",
+  "checked_at": "2026-12-26T22:48:36Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.top100.pl/company/17237245/tcg-zielona-karty-kolekcjonerskie",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 26,
+    "themes": [],
+    "checked_at": "2026-12-26T22:48:36Z",
+    "as_of": "2026-12-26T22:48:36Z",
+    "caution": {
+     "en": "Google rating as quoted by a Polish business ranking of 2026, which gives no date for it. No review text could be read, and we do not know how many are about online orders.",
+     "he": "דירוג Google כפי שמצוטט בדירוג עסקים פולני מ-2026, בלי תאריך. לא ניתן היה לקרוא את הביקורות עצמן, ולא ידוע כמה מהן על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/PL/vat/9730954076",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the tax number in the shop's terms as active, in Zielona Góra. It belongs to a sole trader, not to a company.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המס שבתנאי החנות פעיל, בזילונה גורה. הוא שייך לעוסק יחיד ולא לחברה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.top100.pl/company/17237245/tcg-zielona-karty-kolekcjonerskie",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "third_party_report",
+    "text": "A Polish business ranking lists the shop at Francuska 14a, Zielona Góra.",
+    "text_he": "דירוג עסקים פולני מציג את החנות ב-Francuska 14a, זילונה גורה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.dns.pl/domain/tcg-zielona.pl",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "third_party_report",
+    "text": "The address tcg-zielona.pl was registered on 2025-10-15.",
+    "text_he": "הכתובת tcg-zielona.pl נרשמה בתאריך 2025-10-15.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-10-15"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.dns.pl/domain/tcg-zielona.pl",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "third_party_report",
+    "text": "The address was registered in October 2025.",
+    "text_he": "הכתובת נרשמה באוקטובר 2025.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-26T22:48:36Z"
+   }
+  ]
+ },
+ {
+  "supplier": "game-room-lt",
+  "checked_at": "2026-12-26T22:48:36Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://ca.trustpilot.com/review/gameroom.lt",
+    "rating": 2.6,
+    "scale": 5,
+    "count": 4,
+    "recent_count": 0,
+    "one_star_percent": 100,
+    "replies_percent": 0,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers in June 2025 say pre-orders were late or postponed, and that a cancellation or a refund was not given.",
+      "text_he": "שני קונים מיוני 2025 כותבים שהזמנות מוקדמות התעכבו או נדחו, ושלא קיבלו ביטול או החזר.",
+      "latest": "2025-06"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says a paid order was cancelled as out of stock and the money was not returned.",
+      "text_he": "קונה אחד כותב שהזמנה ששולמה בוטלה כי המוצר לא היה זמין, והכסף לא הוחזר.",
+      "latest": "2025-05"
+     }
+    ],
+    "checked_at": "2026-12-26T22:48:36Z",
+    "as_of": "2026-12-26T22:48:36Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.kaina24.lt/www/gameroom/",
+    "rating": 3.8,
+    "scale": 5,
+    "count": 9,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Three older reviews, the latest from 2023, describe fast delivery.",
+      "text_he": "שלוש ביקורות ישנות, האחרונה מ-2023, מתארות משלוח מהיר.",
+      "latest": "2023-08",
+      "cards": false
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "One buyer in 2020 and one in 2025 complain about cancelled or late pre-orders.",
+      "text_he": "קונה אחד מ-2020 ואחד מ-2025 מתלוננים על הזמנות מוקדמות שבוטלו או התעכבו.",
+      "latest": "2025-06"
+     }
+    ],
+    "checked_at": "2026-12-26T22:48:36Z",
+    "as_of": "2026-12-26T22:48:36Z",
+    "caution": {
+     "en": "Few reviews over seven years on a Lithuanian price comparison site. The 2025 complaint may be the same as one on Trustpilot.",
+     "he": "מעט ביקורות לאורך שבע שנים באתר השוואת מחירים ליטאי. ייתכן שהתלונה מ-2025 היא אותה תלונה שמופיעה ב-Trustpilot."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/LT/vat/100010637610",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the number as active, for UAB Game Room at Naugarduko g. 41, Vilnius, the company and address in the shop's terms.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, על שם UAB Game Room ב-Naugarduko g. 41 בווילנה, החברה והכתובת שבתנאי החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://datreal.com/en/lt/company/304426107",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "third_party_report",
+    "text": "A site that republishes the Lithuanian register shows the company as active since 23 November 2016, with no tax debt.",
+    "text_he": "אתר שמפרסם את המרשם הליטאי מציג את החברה כפעילה מאז 23 בנובמבר 2016, בלי חובות מס.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2016-11-23"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://ca.trustpilot.com/review/gameroom.lt",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "third_party_report",
+    "text": "All four Trustpilot reviews are one star. Three from 2025 describe late or cancelled orders and money that was not returned.",
+    "text_he": "כל ארבע הביקורות ב-Trustpilot הן של כוכב אחד. שלוש מ-2025 מתארות הזמנות שהתעכבו או בוטלו וכסף שלא הוחזר.",
+    "rule": "preorders_cancelled",
+    "severity": 3
+   },
+   {
+    "url": "https://gameroom.lt/en/content/3-terms-and-conditions-of-use",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "retailer_page",
+    "text": "Its terms list only bank payments, which give little protection if a pre-order does not arrive.",
+    "text_he": "בתנאים מופיעים רק תשלומים דרך הבנק, והם נותנים מעט הגנה אם הזמנה מוקדמת לא מגיעה.",
+    "rule": "irreversible_payment_only",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "fridam-store",
+  "checked_at": "2026-12-26T22:48:36Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/fridamstore.com",
+    "rating": 3.1,
+    "scale": 5,
+    "count": 28,
+    "recent_count": 28,
+    "one_star_percent": 46,
+    "replies_percent": 84,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "At least nine buyers, most of them in November and December 2026, say pre-orders were cancelled or not supplied.",
+      "text_he": "לפחות תשעה קונים, רובם מנובמבר ומדצמבר 2026, כותבים שהזמנות מוקדמות בוטלו או לא סופקו.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers say the refund was slow.",
+      "text_he": "כמה קונים כותבים שההחזר התעכב.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several buyers, mostly from the summer of 2026, praise the packing.",
+      "text_he": "כמה קונים, רובם מקיץ 2026, משבחים את האריזה.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several buyers praise the service.",
+      "text_he": "כמה קונים משבחים את השירות.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-26T22:48:36Z",
+    "as_of": "2026-12-26T22:48:36Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/B88702626",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the tax number in the shop's legal notice as active. Spain does not show whose it is.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המס שבהודעה המשפטית של החנות פעיל. ספרד לא מציגה על שם מי הוא רשום.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://fridamstore.com/policies/legal-notice",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "retailer_page",
+    "text": "Its legal notice names the company Fridam Store SL and its tax number, but no address.",
+    "text_he": "ההודעה המשפטית מציינת את החברה Fridam Store SL ואת מספר המס שלה, אבל לא כתובת.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/fridamstore.com",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "third_party_report",
+    "text": "The address fridamstore.com was registered on 2025-12-29.",
+    "text_he": "הכתובת fridamstore.com נרשמה בתאריך 2025-12-29.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-12-29"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/fridamstore.com",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "third_party_report",
+    "text": "Most reviews from November and December 2026 say that pre-orders were cancelled or not supplied, and some that the refund was slow. The shop answers that its distributor cut its allocation.",
+    "text_he": "רוב הביקורות מנובמבר ומדצמבר 2026 מספרות על הזמנות מוקדמות שבוטלו או לא סופקו, וחלקן על החזר שהתעכב. החנות משיבה שהמפיץ קיצץ את ההקצאה שלה.",
+    "rule": "preorders_cancelled",
+    "severity": 4
+   },
+   {
+    "url": "https://fridamstore.com/policies/refund-policy",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "retailer_page",
+    "text": "It keeps 15% of a pre-order that the buyer cancels after 48 hours, while it may cancel or change any pre-order itself.",
+    "text_he": "היא שומרת 15% מהזמנה מוקדמת שהקונה מבטל אחרי 48 שעות, אבל רשאית לבטל או לשנות כל הזמנה כזו בעצמה.",
+    "rule": "cancellation_fee",
+    "severity": 3
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/fridamstore.com",
+    "checked_at": "2026-12-26T22:48:36Z",
+    "kind": "third_party_report",
+    "text": "The address was registered at the end of December 2025.",
+    "text_he": "הכתובת נרשמה בסוף דצמבר 2025.",
+    "rule": "new_domain",
+    "severity": 2
    }
   ],
   "searched": []
