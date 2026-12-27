@@ -1793,5 +1793,95 @@
     "terms_note": "Terms bar copying the content and say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
     "allowed": true,
     "status_reliable": true
+  },
+  {
+    "id": "shop-la-cite-des-nuages",
+    "name": "La Cité des Nuages",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.lacitedesnuages.be/en/75413-naruto-card-game-enter-naruto-uzumaki-boosters-display-nt-01-24-booster-en.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "la-cite-des-nuages",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.lacitedesnuages.be/en/general-sales-conditions.html",
+    "terms_checked_at": "2026-12-27T07:07:00Z",
+    "terms_note": "The sales conditions bar copying the site's documents and do not mention programs. robots.txt lets general programs read product pages and bars AI training bots. Only price and availability are kept, never text or pictures.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-la-cite-des-nuages-st-01",
+    "name": "La Cité des Nuages: ST-01",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.lacitedesnuages.be/en/75415-naruto-card-gamestarter-deck-naruto-uzumaki-st01-en.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "la-cite-des-nuages",
+      "product": "st-01-en",
+      "unit": "starter_deck"
+    },
+    "terms_url": "https://www.lacitedesnuages.be/en/general-sales-conditions.html",
+    "terms_checked_at": "2026-12-27T07:07:00Z",
+    "terms_note": "The sales conditions bar copying the site's documents and do not mention programs. robots.txt lets general programs read product pages and bars AI training bots. Only price and availability are kept, never text or pictures.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-la-cite-des-nuages-dp-01",
+    "name": "La Cité des Nuages: DP-01",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.lacitedesnuages.be/en/75414-naruto-card-game-double-pack-set-vol-1-dp-01-en.html",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "la-cite-des-nuages",
+      "product": "dp-01-en",
+      "unit": "double_pack"
+    },
+    "terms_url": "https://www.lacitedesnuages.be/en/general-sales-conditions.html",
+    "terms_checked_at": "2026-12-27T07:07:00Z",
+    "terms_note": "The sales conditions bar copying the site's documents and do not mention programs. robots.txt lets general programs read product pages and bars AI training bots. Only price and availability are kept, never text or pictures.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-gamers-guild-az",
+    "name": "Gamers Guild",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "gamers-guild-az",
+      "product": "nt-01-en",
+      "unit": "booster_box"
+    },
+    "terms_url": "https://www.gamersguildusa.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-27T07:07:00Z",
+    "terms_note": "The terms bar copying the shop's own material and do not mention programs. robots.txt allows product pages. Only price and availability are kept, never text or pictures.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-gamers-guild-az-nt-01-case",
+    "name": "Gamers Guild (NT-01 case)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-case-nt-01",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "gamers-guild-az",
+      "product": "nt-01-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.gamersguildusa.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-27T07:07:00Z",
+    "terms_note": "The terms bar copying the shop's own material and do not mention programs. robots.txt allows product pages. Only price and availability are kept, never text or pictures.",
+    "allowed": true,
+    "status_reliable": true
   }
 ]
