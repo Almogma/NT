@@ -47,6 +47,8 @@ export const common = {
   "nav.map": ["World map", "מפת עולם"],
   "nav.suppliers": ["Stores and suppliers", "חנויות וספקים"],
   "nav.suppliers.short": ["Stores", "חנויות"],
+  "nav.orders": ["My orders", "ההזמנות שלי"],
+  "nav.orders.note": ["Private page, opens only for its owner", "עמוד פרטי, נפתח רק לבעלים"],
   "nav.crm": ["Deals and allocations", "עסקאות והקצאות"],
   "nav.products": ["Products", "מוצרים"],
   "nav.prices": ["Price intelligence", "מודיעין מחירים"],

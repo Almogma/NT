@@ -175,3 +175,8 @@ test("One Piece has the same search and switch", async ({ page }) => {
   await expect(page.locator(".hunt-bar .stock-toggle")).toBeVisible();
   await expect(page.locator(".order-what b").filter({ hasNotText: "OP-15" })).toHaveCount(0);
 });
+
+test("my orders are in the menu of One Piece too", async ({ page }) => {
+  await page.goto("one-piece/#/command");
+  await expect(page.locator(".my-orders")).toHaveCount(2);
+});
