@@ -40961,8 +40961,16 @@
         "url": "https://www.boardgamebliss.com/collections/one-piece-preorder",
         "checked_at": "2026-12-27T12:02:00Z",
         "kind": "retailer_page",
-        "text": "Sells One Piece and Gundam booster boxes. Naruto was not found in a search of its pages.",
-        "text_he": "מוכרת בוקסים של One Piece ו-Gundam. נארוטו לא נמצא בחיפוש בעמודים שלה.",
+        "text": "One Piece and Gundam booster box pages of the shop appear in search results. No page for Bandai's Naruto game was found there.",
+        "text_he": "עמודים של בוקסים של One Piece ו-Gundam מהחנות מופיעים בתוצאות חיפוש. עמוד למשחק הנארוטו של Bandai לא נמצא שם.",
+        "quote": null
+      },
+      {
+        "url": "https://www.boardgamebliss.com/",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms bar automated reading, so only a person may check its pages.",
+        "text_he": "התנאים שלה אוסרים קריאה אוטומטית, ולכן רק אדם רשאי לבדוק את העמודים שלה.",
         "quote": null
       }
     ],
