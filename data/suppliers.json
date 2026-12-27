@@ -40438,7 +40438,7 @@
         "source": {
           "url": "https://ca.trustpilot.com/review/www.titancards.co.uk",
           "checked_at": "2026-12-27T06:03:00Z",
-          "kind": "retailer_page"
+          "kind": "third_party_report"
         }
       }
     ],
@@ -40502,8 +40502,8 @@
         "url": "https://titancards.co.uk/policies/terms-of-service",
         "checked_at": "2026-12-27T06:03:00Z",
         "kind": "retailer_page",
-        "text": "An order can be cancelled up to one month after it is placed.",
-        "text_he": "אפשר לבטל הזמנה עד חודש אחרי שבוצעה.",
+        "text": "The buyer can cancel an order up to one month after placing it.",
+        "text_he": "הקונה יכול לבטל הזמנה עד חודש אחרי שביצע אותה.",
         "quote": null,
         "topic": "cancellation"
       }
