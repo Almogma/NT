@@ -200,6 +200,14 @@
     "reason": null
   },
   {
+    "ref": "my-hobby-my",
+    "topic": "contact",
+    "attempted_at": "2026-12-27T04:29:34.671198Z",
+    "verified_at": "2026-12-27T04:29:34.671198Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "mypops-ca",
     "topic": "contact",
     "attempted_at": "2026-12-24T04:30:34.941272Z",
@@ -296,6 +304,22 @@
     "reason": "barred"
   },
   {
+    "ref": "pull-house-it",
+    "topic": "contact",
+    "attempted_at": "2026-12-27T04:29:35.424875Z",
+    "verified_at": "2026-12-27T04:29:35.424875Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "rainbow-collectibles-it",
+    "topic": "contact",
+    "attempted_at": "2026-12-27T04:29:37.153223Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "rotemz",
     "topic": "contact",
     "attempted_at": "2026-12-25T04:31:46.906510Z",
@@ -310,6 +334,14 @@
     "verified_at": null,
     "failures": 2,
     "reason": "unclear"
+  },
+  {
+    "ref": "team-samuringer",
+    "topic": "contact",
+    "attempted_at": "2026-12-27T04:29:36.391215Z",
+    "verified_at": "2026-12-27T04:29:36.391215Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "toywiz",
@@ -682,24 +714,24 @@
   {
     "ref": "offer:prime-game-it/st-01-en/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-25T16:28:26.127087Z",
-    "verified_at": "2026-12-25T16:28:26.127087Z",
+    "attempted_at": "2026-12-27T04:29:32.509715Z",
+    "verified_at": "2026-12-27T04:29:32.509715Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:prime-game-it/st-02-en/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-25T16:28:26.886606Z",
-    "verified_at": "2026-12-25T16:28:26.886606Z",
+    "attempted_at": "2026-12-27T04:29:33.230070Z",
+    "verified_at": "2026-12-27T04:29:33.230070Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:prime-game-it/st-03-en/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-25T16:28:27.653426Z",
-    "verified_at": "2026-12-25T16:28:27.653426Z",
+    "attempted_at": "2026-12-27T04:29:33.943633Z",
+    "verified_at": "2026-12-27T04:29:33.943633Z",
     "failures": 0,
     "reason": null
   },
@@ -1168,6 +1200,14 @@
     "reason": "unclear"
   },
   {
+    "ref": "shumiya",
+    "topic": "payments",
+    "attempted_at": "2026-12-27T04:29:40.987285Z",
+    "verified_at": "2026-12-27T04:29:40.987285Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "smartoys",
     "topic": "payments",
     "attempted_at": "2026-12-24T22:31:22.759364Z",
@@ -1178,9 +1218,9 @@
   {
     "ref": "southern-hobby",
     "topic": "payments",
-    "attempted_at": "2026-12-25T16:28:36.863198Z",
+    "attempted_at": "2026-12-27T04:29:41.708372Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -1362,9 +1402,9 @@
   {
     "ref": "shumiya",
     "topic": "reviews",
-    "attempted_at": "2026-12-25T16:28:44.323071Z",
+    "attempted_at": "2026-12-27T04:29:42.466567Z",
     "verified_at": null,
-    "failures": 3,
+    "failures": 4,
     "reason": "unclear"
   },
   {
@@ -1640,6 +1680,14 @@
     "reason": "unreachable"
   },
   {
+    "ref": "oasis-games-cl",
+    "topic": "shipping",
+    "attempted_at": "2026-12-27T04:29:37.888110Z",
+    "verified_at": "2026-12-27T04:29:37.888110Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "onytcg",
     "topic": "shipping",
     "attempted_at": "2026-12-24T04:30:34.941245Z",
@@ -1688,6 +1736,22 @@
     "reason": null
   },
   {
+    "ref": "pull-house-it",
+    "topic": "shipping",
+    "attempted_at": "2026-12-27T04:29:39.531709Z",
+    "verified_at": "2026-12-27T04:29:39.531709Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "rainbow-collectibles-it",
+    "topic": "shipping",
+    "attempted_at": "2026-12-27T04:29:40.259619Z",
+    "verified_at": "2026-12-27T04:29:40.259619Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "rgfk",
     "topic": "shipping",
     "attempted_at": "2026-12-25T04:31:46.997689Z",
@@ -1724,6 +1788,14 @@
     "topic": "shipping",
     "attempted_at": "2026-12-25T16:28:36.094241Z",
     "verified_at": "2026-12-25T16:28:36.094241Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "supermarket-del-fumetto",
+    "topic": "shipping",
+    "attempted_at": "2026-12-27T04:29:38.754915Z",
+    "verified_at": "2026-12-27T04:29:38.754915Z",
     "failures": 0,
     "reason": null
   },

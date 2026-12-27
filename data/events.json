@@ -211,10 +211,10 @@
     "kind": "deadline",
     "language": "ja",
     "status": "unverified",
-    "note": "Hong Kong shop, Japanese edition. Closes at 20:00 Hong Kong time.",
+    "note": "Hong Kong shop, Japanese edition. Closed at 20:00 Hong Kong time, and no longer takes orders.",
     "source": {
       "url": "https://www.pochacards.com/shop/box-nt-01",
-      "checked_at": "2026-12-24T16:27:22Z",
+      "checked_at": "2026-12-27T04:29:12Z",
       "kind": "retailer_page"
     },
     "closes_at": "2026-12-26T20:00:00+08:00",

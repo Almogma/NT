@@ -448,7 +448,19 @@
         ]
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://www.southernhobby.com/cpg8/customer-care/pg45/shipping-delivery/",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "supplier_document",
+          "text": "The delivery page has a USD 12.50 fee for cash on delivery orders. For trade customers.",
+          "text_he": "בדף המשלוחים יש עמלה של 12.50 דולר להזמנה בתשלום במסירה. ללקוחות עסקיים.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://www.southernhobby.com/",
@@ -17445,7 +17457,7 @@
     "status": "needs_verification",
     "naruto_listed": true,
     "ships_to_israel": false,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -17484,6 +17496,14 @@
         "text": "Pickup address: Shop UG25, 8 Hoi Yat Road, Hung Hom.",
         "text_he": "כתובת לאיסוף: 紅磡海逸道8號海逸坊UG25號舖.",
         "quote": "紅磡海逸道8號海逸坊UG25號舖"
+      },
+      {
+        "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+        "checked_at": "2026-12-27T04:29:12Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders for the Japanese NT-01 box are closed since 27 December 2026, 12:00.",
+        "text_he": "ההזמנות המוקדמות לבוקס NT-01 ביפנית סגורות מאז 27 בדצמבר 2026, 12:00.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -17547,7 +17567,52 @@
         ]
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://shumiya.com.hk/pages/shopping-notice",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods that the shop lists. The checkout shows which are open.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה. הקופה מראה מה זמין בפועל.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://shumiya.com.hk/pages/shopping-notice",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page",
+          "text": "Credit card is among the payment methods that the shop lists. The checkout shows which are open.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה. הקופה מראה מה זמין בפועל.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://shumiya.com.hk/pages/shopping-notice",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods that the shop lists. The checkout shows which are open.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה. הקופה מראה מה זמין בפועל.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://shumiya.com.hk/pages/shopping-notice",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page",
+          "text": "PayMe and FPS, two local payment services, are accepted. FPS gives 3% off.",
+          "text_he": "מתקבלים גם PayMe ו-FPS, שני שירותי תשלום מקומיים. בתשלום ב-FPS יש 3% הנחה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
@@ -17557,6 +17622,15 @@
         "text_he": "החזר מלא אם הספק לא מספק את המוצר. על עיכוב אין החזר.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://shumiya.com.hk/pages/shopping-notice",
+        "checked_at": "2026-12-27T04:29:12Z",
+        "kind": "retailer_page",
+        "text": "A confirmed order cannot be changed or returned.",
+        "text_he": "אי אפשר לשנות או להחזיר הזמנה שאושרה.",
+        "quote": null,
+        "topic": "cancellation"
       }
     ],
     "discovered_at": "2026-12-23T22:26:00Z",
@@ -33551,7 +33625,7 @@
     "website": "https://www.supermarketdelfumetto.it/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -33562,6 +33636,15 @@
         "source": {
           "url": "https://www.supermarketdelfumetto.it/prodotto/1028a6bf-4ab9-468c-85ff-366f103a53b2",
           "checked_at": "2026-12-26T07:50:30Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+39 0825 147 0889",
+        "source": {
+          "url": "https://www.supermarketdelfumetto.it/",
+          "checked_at": "2026-12-27T04:29:12Z",
           "kind": "retailer_page"
         }
       }
@@ -33603,15 +33686,44 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.supermarketdelfumetto.it/termini-di-servizio",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page",
+          "text": "The terms say that it ships only within Italy, so not to Israel.",
+          "text_he": "בתנאים כתוב שהיא שולחת רק בתוך איטליה, כלומר לא לישראל.",
+          "quote": null
+        }
+      ],
       "carriers": [],
-      "cost": null,
+      "cost": {
+        "url": "https://www.supermarketdelfumetto.it/termini-di-servizio",
+        "checked_at": "2026-12-27T04:29:12Z",
+        "kind": "retailer_page",
+        "text": "Delivery inside Italy costs EUR 6, and is free from EUR 35.",
+        "text_he": "משלוח בתוך איטליה עולה 6 אירו, וחינם החל מ-35 אירו.",
+        "quote": null
+      },
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://www.supermarketdelfumetto.it/termini-di-servizio",
+            "checked_at": "2026-12-27T04:29:12Z",
+            "kind": "retailer_page",
+            "text": "The terms say that it ships only within Italy, so not to Israel.",
+            "text_he": "בתנאים כתוב שהיא שולחת רק בתוך איטליה, כלומר לא לישראל.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -34044,11 +34156,30 @@
     "website": "https://www.pullhouse.it/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@pullhouse.it",
+        "source": {
+          "url": "https://www.pullhouse.it/policies/contact-information",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+39 351 546 8722",
+        "source": {
+          "url": "https://www.pullhouse.it/policies/contact-information",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.pullhouse.it/products/naruto-card-game-enter-nt01-eng-box-24-buste",
@@ -34057,10 +34188,18 @@
         "text": "Lists the English NT-01 box at EUR 150.00, sold out. At most 1 per customer.",
         "text_he": "מציגה בוקס NT-01 באנגלית ב-150.00 אירו, אזל. עד 1 ללקוח.",
         "quote": null
+      },
+      {
+        "url": "https://www.pullhouse.it/policies/contact-information",
+        "checked_at": "2026-12-27T04:29:12Z",
+        "kind": "retailer_page",
+        "text": "The contact page gives Via XX Settembre 40, Pavia, and VAT number 03020440180.",
+        "text_he": "בדף יצירת הקשר מופיעים הכתובת Via XX Settembre 40, Pavia ומספר המע\"מ 03020440180.",
+        "quote": null
       }
     ],
     "risks": [],
-    "city": null,
+    "city": "Pavia",
     "premises": [],
     "bandai_games": [],
     "naruto_languages": [
@@ -34074,7 +34213,7 @@
       }
     ],
     "shipping": {
-      "status": "inquiry",
+      "status": "no",
       "evidence": [
         {
           "url": "https://www.pullhouse.it/policies/shipping-policy",
@@ -34082,6 +34221,14 @@
           "kind": "retailer_page",
           "text": "The shipping policy prices only Italy. Israel is not mentioned.",
           "text_he": "במדיניות המשלוחים יש מחירים רק לאיטליה. ישראל לא מוזכרת.",
+          "quote": null
+        },
+        {
+          "url": "https://www.pullhouse.it/meta.json",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page",
+          "text": "Its checkout ships to 30 European countries, without Israel or the US.",
+          "text_he": "הקופה שלה שולחת ל-30 מדינות באירופה, בלי ישראל ובלי ארה\"ב.",
           "quote": null
         }
       ],
@@ -34091,7 +34238,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://www.pullhouse.it/meta.json",
+            "checked_at": "2026-12-27T04:29:12Z",
+            "kind": "retailer_page",
+            "text": "Its checkout ships to 30 European countries, without Israel or the US.",
+            "text_he": "הקופה שלה שולחת ל-30 מדינות באירופה, בלי ישראל ובלי ארה\"ב.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -34149,7 +34309,7 @@
     "website": "https://www.rainbowcollectibles.eu/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -34191,7 +34351,7 @@
       }
     ],
     "shipping": {
-      "status": "inquiry",
+      "status": "no",
       "evidence": [
         {
           "url": "https://www.rainbowcollectibles.eu/policies/shipping-policy",
@@ -34200,15 +34360,43 @@
           "text": "The shipping policy names Italian carriers and no countries. Israel is not mentioned.",
           "text_he": "מדיניות המשלוחים מציינת חברות שילוח איטלקיות ולא מדינות. ישראל לא מוזכרת.",
           "quote": null
+        },
+        {
+          "url": "https://www.rainbowcollectibles.eu/meta.json",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page",
+          "text": "Its checkout ships to 10 European countries, without Israel or the US.",
+          "text_he": "הקופה שלה שולחת ל-10 מדינות באירופה, בלי ישראל ובלי ארה\"ב.",
+          "quote": null
         }
       ],
       "carriers": [],
-      "cost": null,
+      "cost": {
+        "url": "https://www.rainbowcollectibles.eu/pages/spedizioni",
+        "checked_at": "2026-12-27T04:29:12Z",
+        "kind": "retailer_page",
+        "text": "Delivery inside Italy costs EUR 7, and is free above EUR 69. This page speaks only of Italy.",
+        "text_he": "משלוח בתוך איטליה עולה 7 אירו, וחינם מעל 69 אירו. הדף הזה מדבר רק על איטליה.",
+        "quote": null
+      },
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://www.rainbowcollectibles.eu/meta.json",
+            "checked_at": "2026-12-27T04:29:12Z",
+            "kind": "retailer_page",
+            "text": "Its checkout ships to 10 European countries, without Israel or the US.",
+            "text_he": "הקופה שלה שולחת ל-10 מדינות באירופה, בלי ישראל ובלי ארה\"ב.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -34500,7 +34688,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "TeamSamuringer@web.de",
+        "source": {
+          "url": "https://www.team-samuringer.com/policies/legal-notice",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.team-samuringer.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-eng-25-06-2027",
@@ -34530,7 +34728,7 @@
       "evidence": [
         {
           "url": "https://www.team-samuringer.com/meta.json",
-          "checked_at": "2026-12-25T16:28:07Z",
+          "checked_at": "2026-12-27T04:29:12Z",
           "kind": "retailer_page",
           "text": "Its checkout ships to 20 European countries, without Israel or the US.",
           "text_he": "הקופה שלה שולחת ל-20 מדינות באירופה, בלי ישראל ובלי ארה\"ב.",
@@ -34549,7 +34747,7 @@
         "evidence": [
           {
             "url": "https://www.team-samuringer.com/meta.json",
-            "checked_at": "2026-12-25T16:28:07Z",
+            "checked_at": "2026-12-27T04:29:12Z",
             "kind": "retailer_page",
             "text": "Its checkout ships to 20 European countries, without Israel or the US.",
             "text_he": "הקופה שלה שולחת ל-20 מדינות באירופה, בלי ישראל ובלי ארה\"ב.",
@@ -35682,7 +35880,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "whatsapp",
+        "value": "+60 14-975 4341",
+        "source": {
+          "url": "https://www.myhobby.com.my/",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.myhobby.com.my/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-",
@@ -35698,6 +35906,14 @@
         "kind": "retailer_page",
         "text": "Also lists a case at MYR 6,000, sold out. It takes only a bank transfer or a Malaysian QR payment.",
         "text_he": "מציגה גם קייס ב-6,000 רינגיט, אזל. היא מקבלת רק העברה בנקאית או תשלום QR מלזי.",
+        "quote": null
+      },
+      {
+        "url": "https://www.myhobby.com.my/",
+        "checked_at": "2026-12-27T04:29:12Z",
+        "kind": "retailer_page",
+        "text": "The site gives an address in Bandar Baru Sri Petaling, Kuala Lumpur, and no company number.",
+        "text_he": "באתר מופיעה כתובת ב-Bandar Baru Sri Petaling, קואלה לומפור, בלי מספר חברה.",
         "quote": null
       }
     ],
@@ -35725,6 +35941,10 @@
       {
         "kind": "products",
         "url": "https://www.myhobby.com.my/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.myhobby.com.my/pages/payment-and-shipping-policy"
       }
     ],
     "shipping": {
@@ -35736,6 +35956,14 @@
           "kind": "retailer_page",
           "text": "The page shows a \"worldwide shipping\" badge, with no list of countries.",
           "text_he": "בעמוד יש תווית \"משלוח לכל העולם\", בלי רשימת מדינות.",
+          "quote": null
+        },
+        {
+          "url": "https://www.myhobby.com.my/pages/payment-and-shipping-policy",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page",
+          "text": "The policy speaks of international delivery in 4 to 22 business days, and names no countries.",
+          "text_he": "המדיניות מדברת על משלוח בינלאומי בתוך 4 עד 22 ימי עסקים, ולא מציינת מדינות.",
           "quote": null
         }
       ],
@@ -35758,6 +35986,17 @@
           "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.myhobby.com.my/pages/payment-and-shipping-policy",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page",
+          "text": "Visa and Mastercard are among the payment methods in the policy.",
+          "text_he": "Visa ו-Mastercard מופיעים בין אמצעי התשלום במדיניות.",
+          "quote": null
+        }
       }
     ],
     "terms": [
@@ -35767,6 +36006,15 @@
         "kind": "retailer_page",
         "text": "The deposit is MYR 100 for a box and MYR 1,000 for a case.",
         "text_he": "המקדמה היא 100 רינגיט לבוקס ו-1,000 רינגיט לקייס.",
+        "quote": null,
+        "topic": "deposit"
+      },
+      {
+        "url": "https://www.myhobby.com.my/pages/payment-and-shipping-policy",
+        "checked_at": "2026-12-27T04:29:12Z",
+        "kind": "retailer_page",
+        "text": "The deposit is lost if the balance is not paid within 7 business days of the notice that the goods arrived.",
+        "text_he": "המקדמה אובדת אם היתרה לא משולמת בתוך 7 ימי עסקים מההודעה שהסחורה הגיעה.",
         "quote": null,
         "topic": "deposit"
       }
@@ -36428,7 +36676,7 @@
     "website": "https://www.oasisgames.cl/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -36439,6 +36687,15 @@
         "source": {
           "url": "https://www.oasisgames.cl/products/naruto-card-game-nt-01?variant=53577468903719",
           "checked_at": "2026-12-26T07:50:30Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+56 9 9965 9694",
+        "source": {
+          "url": "https://www.oasisgames.cl/policies/contact-information",
+          "checked_at": "2026-12-27T04:29:12Z",
           "kind": "retailer_page"
         }
       }
@@ -36477,18 +36734,48 @@
       {
         "kind": "products",
         "url": "https://www.oasisgames.cl/products/naruto-card-game-nt-01?variant=53577468903719"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.oasisgames.cl/policies/shipping-policy"
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
-      "carriers": [],
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.oasisgames.cl/meta.json",
+          "checked_at": "2026-12-27T04:29:12Z",
+          "kind": "retailer_page",
+          "text": "Its checkout ships only within Chile, so not to Israel.",
+          "text_he": "הקופה שלה שולחת רק בתוך צ'ילה, כלומר לא לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Chilexpress",
+        "Correos de Chile",
+        "Starken"
+      ],
       "cost": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://www.oasisgames.cl/meta.json",
+            "checked_at": "2026-12-27T04:29:12Z",
+            "kind": "retailer_page",
+            "text": "Its checkout ships only within Chile, so not to Israel.",
+            "text_he": "הקופה שלה שולחת רק בתוך צ'ילה, כלומר לא לישראל.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {

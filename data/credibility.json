@@ -14329,9 +14329,28 @@
  },
  {
   "supplier": "pull-house-it",
-  "checked_at": "2026-12-26T08:54:50Z",
+  "checked_at": "2026-12-27T04:29:12Z",
   "reviews": [],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://www.pullhouse.it/policies/contact-information",
+    "checked_at": "2026-12-27T04:29:12Z",
+    "kind": "retailer_page",
+    "text": "The shop publishes a VAT number, a business register number and an address in Pavia.",
+    "text_he": "החנות מפרסמת מספר מע\"מ, מספר במרשם העסקים וכתובת בפאביה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/03020440180",
+    "checked_at": "2026-12-27T04:29:12Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register shows the shop's number as active, for a Pavia company with another name (Nove S.r.l.s.) at another address.",
+    "text_he": "במרשם המע\"מ של האיחוד האירופי המספר של החנות פעיל, על שם חברה מפאביה בשם אחר (Nove S.r.l.s.) ובכתובת אחרת.",
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
   "risks": [
    {
     "url": "https://www.pullhouse.it/policies/refund-policy",
@@ -14426,7 +14445,7 @@
  },
  {
   "supplier": "oasis-games-cl",
-  "checked_at": "2026-12-26T08:54:50Z",
+  "checked_at": "2026-12-27T04:29:12Z",
   "reviews": [],
   "findings": [
    {
@@ -14436,6 +14455,15 @@
     "text": "A Chilean reviews site lists the store at Av. Apoquindo 4501, local 5, the address on the shop's site.",
     "text_he": "אתר ביקורות צ'יליאני מציג את החנות ב-Av. Apoquindo 4501, local 5, הכתובת שבאתר החנות.",
     "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.oasisgames.cl/policies/contact-information",
+    "checked_at": "2026-12-27T04:29:12Z",
+    "kind": "retailer_page",
+    "text": "The shop names the company behind it, Importadora y Comercializadora 3LP SpA, with its tax number and store address.",
+    "text_he": "החנות מציינת את החברה שמאחוריה, Importadora y Comercializadora 3LP SpA, עם מספר המס וכתובת החנות.",
+    "topic": "legal_notice",
     "direction": "supports"
    }
   ],
@@ -14742,7 +14770,7 @@
  },
  {
   "supplier": "kelz0r-dk",
-  "checked_at": "2026-12-26T08:59:04Z",
+  "checked_at": "2026-12-27T04:29:12Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -14781,7 +14809,17 @@
     "as_of": "2026-12-26T08:59:04Z"
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://danskcvrapi.dk/en/news/30226704-adresseskift-2025-07-01",
+    "checked_at": "2026-12-27T04:29:12Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Danish business register shows number 30226704, now called Kelzor. It carried the shop's name until 2022 and was at the shop's Holbæk address until July 2025.",
+    "text_he": "עותק של מרשם העסקים הדני מציג את מספר 30226704, שנקרא היום Kelzor. עד 2022 הוא נשא את שם החנות, ועד יולי 2025 היה בכתובת החנות בהולבק.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
   "risks": [
    {
     "url": "https://ie.trustpilot.com/review/www.kelz0r.dk",
