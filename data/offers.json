@@ -2521,5 +2521,66 @@
     "url": "https://fridamstore.com/products/preorder-naruto-starter-deck-st-03-gaara-max-1-por-cliente",
     "checked_at": "2026-12-26T22:39:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "yumeinihon-de",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page does not say which language the cards are in.",
+    "url": "https://yumeinihon.de/products/naruto-nt-01-enter-naruto-uzumaki-booster-display",
+    "checked_at": "2026-12-26T22:45:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "la-cite-des-nuages",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 149.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Pre-orders closed. There is a stock notice button.",
+    "url": "https://www.lacitedesnuages.be/en/75413-naruto-card-game-enter-naruto-uzumaki-boosters-display-nt-01-24-booster-en.html",
+    "checked_at": "2026-12-27T00:03:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "la-cite-des-nuages",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 21.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.lacitedesnuages.be/en/75415-naruto-card-gamestarter-deck-naruto-uzumaki-st01-en.html",
+    "checked_at": "2026-12-27T00:03:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "la-cite-des-nuages",
+    "product": "dp-01-en",
+    "unit": "double_pack",
+    "price": {
+      "amount": 14.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.lacitedesnuages.be/en/75414-naruto-card-game-double-pack-set-vol-1-dp-01-en.html",
+    "checked_at": "2026-12-27T00:03:00Z",
+    "status": "unverified"
   }
 ]

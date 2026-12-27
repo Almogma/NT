@@ -16420,5 +16420,151 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "la-cite-des-nuages",
+  "checked_at": "2026-12-27T00:12:10Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://fr.trustpilot.com/review/www.lacitedesnuages.be",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 3301,
+    "recent_count": 283,
+    "one_star_percent": 2,
+    "replies_percent": 77,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Many buyers describe fast delivery.",
+      "text_he": "קונים רבים מתארים משלוח מהיר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Many buyers praise the packing, mostly of figures.",
+      "text_he": "קונים רבים משבחים את האריזה, בעיקר של פסלונים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several buyers say their pre-orders arrived and that the shop kept them informed. Most wrote about figures.",
+      "text_he": "כמה קונים כותבים שההזמנות המוקדמות הגיעו ושהחנות עדכנה אותם. רובם כתבו על פסלונים.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some buyers say pre-orders came later than announced.",
+      "text_he": "חלק מהקונים כותבים שהזמנות מוקדמות הגיעו מאוחר מהמועד שפורסם.",
+      "latest": "2026-01"
+     },
+     {
+      "topic": "allocation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says that members come first and that it is unclear who gets limited products.",
+      "text_he": "קונה אחד כותב שחברי המועדון קודמים ושלא ברור מי מקבל מוצרים מוגבלים.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says orders were cancelled after a dispute over a review. The shop answers that it refunded everything and ended the relationship.",
+      "text_he": "קונה אחד כותב שהזמנות בוטלו אחרי ויכוח על ביקורת. החנות משיבה שהחזירה את כל הכסף והפסיקה למכור לו.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer got a pre-order deposit back only after insisting on the law.",
+      "text_he": "קונה אחד קיבל בחזרה מקדמה על הזמנה מוקדמת רק אחרי שעמד על זכותו לפי החוק.",
+      "latest": "2026-03"
+     }
+    ],
+    "checked_at": "2026-12-27T00:12:10Z",
+    "as_of": "2026-12-27T00:12:10Z",
+    "caution": {
+     "en": "Most reviews we read are about figures. None described a paid pre-order of a card box.",
+     "he": "רוב הביקורות שקראנו הן על פסלונים. באף אחת מהן לא תוארה הזמנה מוקדמת ששולמה של בוקס קלפים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/BE/vat/0866040843",
+    "checked_at": "2026-12-27T00:12:10Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the number as active, for SRL La Cité des Nuages in Waterloo, the company and address in the shop's terms.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, על שם SRL La Cité des Nuages בווטרלו, החברה והכתובת שבתנאי החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.companyweb.be/en/0866040843/la-cite-des-nuages",
+    "checked_at": "2026-12-27T00:12:10Z",
+    "kind": "third_party_report",
+    "text": "A Belgian company information site lists the company as active, founded on 29 June 2004, with a profit of about EUR 519,000 in 2025.",
+    "text_he": "אתר מידע עסקי בלגי מציג את החברה כפעילה, מ-29 ביוני 2004, עם רווח של כ-519 אלף אירו ב-2025.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2004-06-29"
+   },
+   {
+    "url": "https://www.dhnet.be/regions/brabant/2024/01/25/a-waterloo-la-cite-des-nuages-victime-de-la-faillite-dun-fournisseur-un-montant-de-plus-de-56-000-euros-perdu-ZMBOSXX7IRFXTAZIHBJ2Z5HMUQ/",
+    "checked_at": "2026-12-27T00:12:10Z",
+    "kind": "third_party_report",
+    "text": "A Belgian newspaper wrote about the shop in Waterloo in January 2024. A figure maker went bankrupt, and the shop said it would cover about 250 customer pre-orders itself, more than EUR 56,000, preferably with vouchers.",
+    "text_he": "עיתון בלגי כתב על החנות בווטרלו בינואר 2024. יצרן פסלונים פשט רגל, והחנות אמרה שתכסה בעצמה כ-250 הזמנות מוקדמות של לקוחות, יותר מ-56 אלף אירו, ועדיף בשוברים.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.lacitedesnuages.be/fr/faq?category_id=6",
+    "checked_at": "2026-12-27T00:12:10Z",
+    "kind": "retailer_page",
+    "text": "A customer who cancels a pre-order loses the deposit, usually about 10%.",
+    "text_he": "לקוח שמבטל הזמנה מוקדמת מאבד את המקדמה, בדרך כלל כ-10%.",
+    "rule": "cancellation_fee",
+    "severity": 1
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "yumeinihon-de",
+  "checked_at": "2026-12-27T00:12:10Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.yumeinihon.de/policies/legal-notice",
+    "checked_at": "2026-12-27T00:12:10Z",
+    "kind": "retailer_page",
+    "text": "Its legal notice names the business Futago, a sole proprietorship in Lünen, and gives a German VAT number.",
+    "text_he": "ההודעה המשפטית מציינת את העסק Futago, עסק יחיד בלינן, ונותנת מספר מע\"מ גרמני.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-27T00:12:10Z"
+   }
+  ]
  }
 ]
