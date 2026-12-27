@@ -9,6 +9,7 @@ import { icon } from "../icons";
 import { flag, kindName, language, languageName } from "../labels";
 import { balance, deals, newDeal, putDeal, removeDeal, STAGES, type Deal, type Stage } from "../mine";
 import { CURRENCIES, formatMoney } from "../money";
+import { MY_ORDERS, PRIVATE_PAGE } from "../privatepage";
 import { openSheet } from "../sheet";
 import { download, empty, header, kept, link, options, outside, params as current, rerender, tabs, toast, toCsv, type View } from "../view";
 
@@ -195,8 +196,8 @@ export const crmView: View = {
   render(params) {
     const view = params.get("view") ?? "";
     return html`
-      ${header(t("nav.crm"), t("crm.lead"), html`<a class="button primary" href="${link("crm", params, { new: "1" })}">${icon("plus")}${t("crm.new")}</a>`)}
-      <p class="fine">${t("crm.private")} ${outside("https://claude.ai/artifact/XLsLF5VCAaJdeH5b8UhBVF", t("crm.private.open"))}</p>
+      ${header(t("nav.crm"), t("crm.lead"), html`${outside(MY_ORDERS, html`${icon("lock")}${t("nav.orders")}`, "button")} <a class="button primary" href="${link("crm", params, { new: "1" })}">${icon("plus")}${t("crm.new")}</a>`)}
+      <p class="fine">${t("crm.private")} ${outside(PRIVATE_PAGE, t("crm.private.open"))}</p>
       ${deals.length
         ? html`${sums()}
           ${tabs(t("crm.tabs"), [

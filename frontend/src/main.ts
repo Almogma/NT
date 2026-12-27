@@ -18,6 +18,7 @@ import { CURRENCIES, rates, refreshRates } from "./money";
 import { displayCurrency } from "./offers";
 import { ON_BAR, pageAt, pages } from "./pages";
 import { mountPalette, openPalette } from "./palette";
+import { MY_ORDERS } from "./privatepage";
 import { load, save } from "./store";
 import { options, params, path, rerender, toast, waiting } from "./view";
 
@@ -26,6 +27,7 @@ function shell(): void {
   const groups = [...new Set(pages.map((p) => p.group))];
   const item = (p: (typeof pages)[number]) =>
     html`<a class="nav" href="#/${p.path}" data-path="${p.path}" title="${t(p.title)}">${icon(p.icon)}<span>${t(p.title)}</span></a>`;
+  const orders = html`<a class="nav my-orders" href="${MY_ORDERS}" target="_blank" rel="noopener noreferrer" title="${t("nav.orders")}. ${t("nav.orders.note")}">${icon("lock")}<span>${t("nav.orders")}<small>${t("nav.orders.note")}</small></span></a>`;
   const slim = load("railSlim", false);
   const mark = logo ? html`<img class="logo" src="${logo.src}" alt="${game.official_name}" width="${logo.width}" height="${logo.height}" />` : html`<img src="./icon.svg" alt="" width="36" height="36" />`;
   document.querySelector("#app")!.innerHTML = String(html`
@@ -33,6 +35,7 @@ function shell(): void {
     <nav class="rail" aria-label="${t("nav.main")}">
       <div class="rail-head"><a class="brand" href="#/command">${mark}<span>${t("app.short")}</span></a>
         <button type="button" class="icon-only fold" data-fold aria-expanded="${String(!slim)}" aria-label="${t(slim ? "nav.unfold" : "nav.fold")}" title="${t(slim ? "nav.unfold" : "nav.fold")}">${icon("sidebar")}</button></div>
+      ${orders}
       ${groups.map(
         (group) => html`<div class="nav-group">
           <h2>${t(group)}</h2>
@@ -64,6 +67,7 @@ function shell(): void {
     </nav>
     <dialog id="more" class="sheet" aria-label="${t("nav.all")}">
       <div class="sheet-head"><h2>${t("nav.all")}</h2><button type="button" class="icon-only" data-close aria-label="${t("do.close")}">${icon("cross")}</button></div>
+      ${orders}
       ${groups.map((group) => html`<div class="more-group"><h3>${t(group)}</h3><div class="more-grid">${pages.filter((p) => p.group === group).map(item)}</div></div>`)}
     </dialog>
     <dialog id="palette" aria-label="${t("search.title")}"></dialog>

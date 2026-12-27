@@ -3,7 +3,7 @@ import { events, products, supplierById, suppliers, type Money } from "../src/da
 import { formatDate, today } from "../src/dates";
 import { html, type Html } from "../src/html";
 import { lang, own, t as site, term } from "../src/i18n";
-import { formatMoney, type Rates } from "../src/money";
+import { formatMoney, formatPrice, type Rates } from "../src/money";
 import { assess, openRisks, recordOf } from "../src/credibility";
 import type { Scores, Sum } from "./calc";
 import { LIMITS, newOrder, NO_PLAN, type Instalment, type Limits, type Order, type Plan, type Quote, type Said, type SavedScenario, type Target } from "./model";
@@ -62,7 +62,7 @@ export const scores: Scores = (id) => {
 export const he = (): boolean => lang() === "he";
 export const say = (s: Said): string => own(s);
 export const ils = (n: number): string => formatMoney(Math.round(n), "ILS");
-export const cash = (n: number | null, currency: string): string => (n === null ? w("unknown") : formatMoney(n, currency));
+export const cash = (n: number | null, currency: string): string => (n === null ? w("unknown") : formatPrice({ amount: n, currency }));
 export const cashOf = (m: Money | null): string => (m ? cash(m.amount, m.currency) : w("unknown"));
 export const day = (iso: string): string => (iso ? formatDate(iso) : w("undated"));
 export const country = (code: string | null): string => {
