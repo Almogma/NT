@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:banana-games/nt-01-en/booster_case",
+ "title": {
+  "en": "NT-01 sealed case at Banana Games & Hobby",
+  "he": "NT-01 קייס סגור ב-Banana Games & Hobby"
+ },
+ "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+ "supplier": "banana-games",
+ "product": "nt-01-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-26T23:04:46.330290Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:13:37.849865Z",
+    "last_at": "2026-12-26T23:04:46.330290Z",
+    "times": 98,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51659407467.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 4,657.00",
+    "he": null,
+    "amount": {
+     "minor": 465700,
+     "currency": "USD"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:13:37.849865Z",
+    "last_at": "2026-12-26T23:04:46.330290Z",
+    "times": 98,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51659407467.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "c2876f7dc720df38"
+   },
+   {
+    "value": "USD 4,657.00",
+    "he": null,
+    "amount": {
+     "minor": 465700,
+     "currency": "USD"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "low",
+    "fingerprint": "c2876f7dc720df38"
+   }
+  ]
+ }
+}

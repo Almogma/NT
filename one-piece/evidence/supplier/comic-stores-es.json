@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "comic-stores-es",
+ "title": {
+  "en": "Comic Stores",
+  "he": "Comic Stores"
+ },
+ "url": "https://comicstores.es/",
+ "supplier": "comic-stores-es",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:50:38Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "The shop may cancel an order when goods or its supplier fail, and refunds within 30 days.",
+    "he": "החנות יכולה לבטל הזמנה אם המוצר חסר או שהספק לא סיפק, ומחזירה את הכסף תוך 30 יום.",
+    "amount": null,
+    "url": "https://comicstores.es/especial/condiciones-de-venta",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a422c53ca6bd6beb"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Goods can be returned within 15 days of delivery. The refund follows within 14 days, and the buyer pays for the return.",
+    "he": "אפשר להחזיר מוצר תוך 15 יום מהמסירה. ההחזר משולם תוך 14 יום, והקונה משלם על המשלוח חזרה.",
+    "amount": null,
+    "url": "https://comicstores.es/especial/condiciones-de-venta",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a81ad4302df0acbc"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://comicstores.es/especial/envios-internacionales/16/",
+    "excerpt": "Resto de asia, Oceania",
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "56cdbd520a0eab4a"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Correos",
+    "he": null,
+    "amount": null,
+    "url": "https://comicstores.es/especial/envios-internacionales/16/",
+    "excerpt": "Resto de asia, Oceania",
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "957993815bac81df"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "7 to 14 working days outside Europe.",
+    "he": "7 עד 14 ימי עבודה מחוץ לאירופה.",
+    "amount": null,
+    "url": "https://comicstores.es/especial/envios-internacionales/16/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3b699045cba3d440"
+   }
+  ],
+  "insurance": [
+   {
+    "value": "A 1% insurance charge, at least EUR 2.20, is added.",
+    "he": "נוספת עמלת ביטוח של 1%, לפחות 2.20 אירו.",
+    "amount": null,
+    "url": "https://comicstores.es/especial/envios-internacionales/16/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1554bbe370afa3d6"
+   }
+  ],
+  "reviews/trusted_shops": [
+   {
+    "value": "4.62 of 5, 1,141 reviews",
+    "he": "4.62 מתוך 5, 1,141 ביקורות",
+    "amount": null,
+    "url": "https://www.trustedshops.es/evaluacion/comicstores-es",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:38Z",
+    "last_at": "2026-12-26T07:50:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e85c68731523311b"
+   }
+  ],
+  "review_summary/trusted_shops": [
+   {
+    "value": "Some buyers report delays or parcels sent to the wrong post office. One buyer waited about two weeks with neither the product nor a refund.",
+    "he": "כמה קונים מדווחים על עיכובים או על חבילות שהגיעו לסניף דואר לא נכון. קונה אחד חיכה כשבועיים בלי המוצר ובלי החזר.",
+    "amount": null,
+    "url": "https://www.trustedshops.es/evaluacion/comicstores-es",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:38Z",
+    "last_at": "2026-12-26T07:50:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "5ab742c863f986ae"
+   }
+  ]
+ }
+}

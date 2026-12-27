@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:game-room-lt/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Game Room",
+  "he": "NT-01 בוקס בוסטרים ב-Game Room"
+ },
+ "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-33606",
+ "supplier": "game-room-lt",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T22:39:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-33606",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 163.00",
+    "he": null,
+    "amount": {
+     "minor": 16300,
+     "currency": "EUR"
+    },
+    "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-33606",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8c2f5cf7f30cc92b"
+   }
+  ]
+ }
+}

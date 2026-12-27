@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "ronin-tcg",
+ "title": {
+  "en": "Ronin il Covo dei Samurai",
+  "he": "Ronin il Covo dei Samurai"
+ },
+ "url": "https://ronintcg.it/",
+ "supplier": "ronin-tcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T20:59:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://ronintcg.it/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "BRT",
+    "he": null,
+    "amount": null,
+    "url": "https://ronintcg.it/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "85e11538a7c7a8c9"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Outside the EU from €29.99, quoted by email.",
+    "he": "מחוץ לאיחוד האירופי מ-29.99 אירו, לפי הצעה במייל.",
+    "amount": null,
+    "url": "https://ronintcg.it/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "51ec66fd831064f5"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "A tracking code is sent by email at dispatch.",
+    "he": "קוד מעקב נשלח במייל עם היציאה למשלוח.",
+    "amount": null,
+    "url": "https://ronintcg.it/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "7b2ef56a074861bc"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.1 of 5, 5 reviews",
+    "he": "4.1 מתוך 5, 5 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/ronintcg.it",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "46498a18f8d3db2a"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers mention fast shipping. Buyers mention careful packing.",
+    "he": "קונים מציינים משלוח מהיר. קונים מציינים אריזה מוקפדת.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/ronintcg.it",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "medium",
+    "fingerprint": "bb34ecf289c6ff8e"
+   }
+  ]
+ }
+}

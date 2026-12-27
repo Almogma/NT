@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:p-rex-hobby/op-20-en/booster_box",
+ "title": {
+  "en": "OP-20 booster box at P-Rex Hobby",
+  "he": "OP-20 בוקס בוסטרים ב-P-Rex Hobby"
+ },
+ "url": "https://www.prexhobby.com/products/one-piece-cg-op-20-booster",
+ "supplier": "p-rex-hobby",
+ "product": "op-20-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T15:03:25.178594Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/one-piece-cg-op-20-booster",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:03:25.178594Z",
+    "last_at": "2026-12-24T15:03:25.178594Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610340382.1",
+    "last_run": "github:51610340382.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/one-piece-cg-op-20-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 183.00",
+    "he": null,
+    "amount": {
+     "minor": 18300,
+     "currency": "CAD"
+    },
+    "url": "https://www.prexhobby.com/products/one-piece-cg-op-20-booster",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:03:25.178594Z",
+    "last_at": "2026-12-24T15:03:25.178594Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610340382.1",
+    "last_run": "github:51610340382.1",
+    "confidence": "medium",
+    "fingerprint": "0c322be4215c2194"
+   },
+   {
+    "value": "CAD 183.00",
+    "he": null,
+    "amount": {
+     "minor": 18300,
+     "currency": "CAD"
+    },
+    "url": "https://www.prexhobby.com/products/one-piece-cg-op-20-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0c322be4215c2194"
+   }
+  ],
+  "title": [
+   {
+    "value": "ONE PIECE CG OP-20 BOOSTER",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/one-piece-cg-op-20-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "f8cbcc7adc3edc83"
+   }
+  ]
+ }
+}

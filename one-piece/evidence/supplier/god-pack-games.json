@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "god-pack-games",
+ "title": {
+  "en": "God Pack Games",
+  "he": "God Pack Games"
+ },
+ "url": "https://godpackgames.ca/",
+ "supplier": "god-pack-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T19:50:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Cancelling a pre-order costs 10%, or nothing for store credit. In the last 7 days before release it cannot be cancelled.",
+    "he": "ביטול הזמנה מוקדמת עולה 10%, או בלי עלות תמורת זיכוי. ב-7 הימים שלפני ההשקה אי אפשר לבטל.",
+    "amount": null,
+    "url": "https://godpackgames.ca/products/one-piece-op-17-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:39:30Z",
+    "last_at": "2026-12-24T19:39:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d337b58a8787a7df"
+   }
+  ],
+  "refund": [
+   {
+    "value": "No returns, exchanges or refunds on card game products.",
+    "he": "אין החזרה, החלפה או החזר כספי על מוצרי משחקי קלפים.",
+    "amount": null,
+    "url": "https://godpackgames.ca/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:50:00Z",
+    "last_at": "2026-12-24T19:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48f8d013e04f5e8f"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://godpackgames.ca/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:38:30Z",
+    "last_at": "2026-12-24T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://godpackgames.ca/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:38:30Z",
+    "last_at": "2026-12-24T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

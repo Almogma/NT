@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:avacyn-tcg/op-19-en/booster_box",
+ "title": {
+  "en": "OP-19 booster box at Avacyn's TCG",
+  "he": "OP-19 בוקס בוסטרים ב-Avacyn's TCG"
+ },
+ "url": "https://www.avacynstcg.com/products/one-piece-tcg-title-tba-booster-box-op-19-pre-order",
+ "supplier": "avacyn-tcg",
+ "product": "op-19-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T15:03:25.178594Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.avacynstcg.com/products/one-piece-tcg-title-tba-booster-box-op-19-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:03:25.178594Z",
+    "last_at": "2026-12-24T15:03:25.178594Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610340382.1",
+    "last_run": "github:51610340382.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.avacynstcg.com/products/one-piece-tcg-title-tba-booster-box-op-19-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:44:47Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 149.99",
+    "he": null,
+    "amount": {
+     "minor": 14999,
+     "currency": "USD"
+    },
+    "url": "https://www.avacynstcg.com/products/one-piece-tcg-title-tba-booster-box-op-19-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:03:25.178594Z",
+    "last_at": "2026-12-24T15:03:25.178594Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610340382.1",
+    "last_run": "github:51610340382.1",
+    "confidence": "medium",
+    "fingerprint": "044664f26c4b1e8e"
+   },
+   {
+    "value": "USD 149.99",
+    "he": null,
+    "amount": {
+     "minor": 14999,
+     "currency": "USD"
+    },
+    "url": "https://www.avacynstcg.com/products/one-piece-tcg-title-tba-booster-box-op-19-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:44:47Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "044664f26c4b1e8e"
+   }
+  ],
+  "title": [
+   {
+    "value": "ONE PIECE TCG: (TITLE TBA) Booster Box OP-19) (Pre-Order)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.avacynstcg.com/products/one-piece-tcg-title-tba-booster-box-op-19-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:44:47Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "93b1dcab6b6c1386"
+   }
+  ]
+ }
+}

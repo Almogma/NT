@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "eb-01-en",
+ "title": {
+  "en": "EB-01 Extra Booster Memorial Collection",
+  "he": "EB-01 Extra Booster Memorial Collection"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/boosters/eb01.php",
+ "supplier": null,
+ "product": "eb-01-en",
+ "unit": null,
+ "updated_at": "2026-12-23T12:17:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "EB-01",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/eb01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "352076504295e115"
+   }
+  ],
+  "name": [
+   {
+    "value": "Extra Booster Memorial Collection",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/eb01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f3c5e2b41e527460"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2024-05-03",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/eb01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "685ad80ea1f901af"
+   }
+  ]
+ }
+}

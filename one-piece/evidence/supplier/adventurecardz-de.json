@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "adventurecardz-de",
+ "title": {
+  "en": "AdventureCardz",
+  "he": "AdventureCardz"
+ },
+ "url": "https://adventurecardz.de/",
+ "supplier": "adventurecardz-de",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T15:09:23Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 14 days and is refunded within 14 days. The buyer pays the return postage.",
+    "he": "אפשר להתחרט בתוך 14 יום, וההחזר מגיע בתוך 14 יום. הקונה משלם על משלוח ההחזרה.",
+    "amount": null,
+    "url": "https://adventurecardz.de/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T15:09:23Z",
+    "last_at": "2026-12-26T15:09:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fdf70a3a8fc7bf05"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://adventurecardz.de/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T16:48:00Z",
+    "last_at": "2026-12-25T16:48:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among its payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://adventurecardz.de/collections/naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-25T20:04:00Z",
+    "last_at": "2026-12-25T20:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84e79ba9e3dbf747"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa, Mastercard and American Express.",
+    "he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+    "amount": null,
+    "url": "https://adventurecardz.de/collections/naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-25T20:04:00Z",
+    "last_at": "2026-12-25T20:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2f28300a3a19351"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 112 reviews",
+    "he": "4.8 מתוך 5, 112 ביקורות",
+    "amount": null,
+    "url": "https://at.trustpilot.com/review/adventurecardz.de",
+    "excerpt": null,
+    "first_at": "2026-12-26T15:09:23Z",
+    "last_at": "2026-12-26T15:09:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7bba19310bc212a0"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise fast delivery. Buyers say sealed products arrive well packed and undamaged. Two buyers say their pre-orders went smoothly. One buyer says pre-orders may be cancelled when the shop receives less than it ordered, and that it says so openly. Two buyers complain of high prices, one after a price rise that followed the order. Others call the prices fair.",
+    "he": "קונים משבחים משלוח מהיר. קונים כותבים שמוצרים אטומים מגיעים ארוזים היטב ובלי נזק. שני קונים כותבים שההזמנות המוקדמות שלהם עברו חלק. קונה אחד כותב שהזמנות מוקדמות עלולות להתבטל כשהחנות מקבלת פחות ממה שהזמינה, ושהיא אומרת זאת בגלוי. שני קונים מתלוננים על מחירים גבוהים, אחד מהם אחרי העלאת מחיר שבאה לאחר ההזמנה. אחרים כותבים שהמחירים הוגנים.",
+    "amount": null,
+    "url": "https://at.trustpilot.com/review/adventurecardz.de",
+    "excerpt": null,
+    "first_at": "2026-12-26T15:09:23Z",
+    "last_at": "2026-12-26T15:09:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "7b66cb8da2d351a7"
+   }
+  ]
+ }
+}

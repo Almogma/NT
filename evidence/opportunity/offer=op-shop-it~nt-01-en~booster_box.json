@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:op-shop-it/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at OP SHOP",
+  "he": "NT-01 בוקס בוסטרים ב-OP SHOP"
+ },
+ "url": "https://opshop.it/en/products/naruto-card-game-bandai-nt-01-eng",
+ "supplier": "op-shop-it",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T15:19:38Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://opshop.it/en/products/naruto-card-game-bandai-nt-01-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:38Z",
+    "last_at": "2026-12-24T15:19:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://opshop.it/en/products/naruto-card-game-bandai-nt-01-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:38Z",
+    "last_at": "2026-12-24T15:19:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game – Booster Box ENTER: Naruto Uzumaki! [NT-01] (ENG)",
+    "he": null,
+    "amount": null,
+    "url": "https://opshop.it/en/products/naruto-card-game-bandai-nt-01-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:38Z",
+    "last_at": "2026-12-24T15:19:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ff1665eb2c666609"
+   }
+  ]
+ }
+}

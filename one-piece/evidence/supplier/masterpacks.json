@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "masterpacks",
+ "title": {
+  "en": "MasterPacks",
+  "he": "MasterPacks"
+ },
+ "url": "https://masterpacks.pt/",
+ "supplier": "masterpacks",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T22:27:49Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Payment is taken when the pre-order is placed. Shipping starts at release.",
+    "he": "התשלום נגבה בעת ההזמנה המוקדמת. המשלוח מתחיל עם היציאה.",
+    "amount": null,
+    "url": "https://masterpacks.pt/pt/produto/trading-card-games/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-bandai-3050",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d09842b57ad58312"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/pt/envios",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled before delivery or within 14 days after it, even if already paid.",
+    "he": "אפשר לבטל הזמנה מוקדמת לפני המסירה או תוך 14 יום אחריה, גם אם כבר שולמה.",
+    "amount": null,
+    "url": "https://masterpacks.pt/pt/politica-de-reembolso",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a9cdcb05c8f1513b"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Refunds are paid within 14 days to the same payment method, with no fee.",
+    "he": "ההחזר משולם תוך 14 יום לאותו אמצעי תשלום, בלי עמלה.",
+    "amount": null,
+    "url": "https://masterpacks.pt/pt/politica-de-reembolso",
+    "excerpt": "Reembolsamos pelo mesmo meio de pagamento, sem encargos",
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c99aa7465b29bef1"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.5 of 5, 36 reviews",
+    "he": "4.5 מתוך 5, 36 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/masterpacks.pt",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "334bb184a27c642f"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Items were packed well and securely. Some delays in sending products.",
+    "he": "הפריטים נארזו היטב. עיכובים מסוימים בשליחה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/masterpacks.pt",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "3f64fa8474a85791"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free to Portugal and Spain from EUR 200. Elsewhere the buyer always pays, and checkout shows the price.",
+    "he": "חינם לפורטוגל ולספרד מ-200 אירו. ליעדים אחרים הקונה תמיד משלם, והמחיר מופיע בקופה.",
+    "amount": null,
+    "url": "https://masterpacks.pt/pt/envios",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1d0ad90eb5ce2253"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "5 to 10 working days to other European destinations, 1 to 3 in mainland Portugal.",
+    "he": "5 עד 10 ימי עסקים ליעדים אחרים באירופה, 1 עד 3 בפורטוגל היבשתית.",
+    "amount": null,
+    "url": "https://masterpacks.pt/pt/envios",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c905bce98ccf14b3"
+   }
+  ]
+ }
+}

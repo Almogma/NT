@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "post:distributor-info/st-03-en",
+ "title": {
+  "en": "ST-03 at OrangeSamuraiD",
+  "he": "ST-03 ב-OrangeSamuraiD"
+ },
+ "url": "https://x.com/OrangeSamuraiD/status/2130506215495029082",
+ "supplier": null,
+ "product": "st-03-en",
+ "unit": null,
+ "updated_at": "2026-12-23T19:11:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://x.com/OrangeSamuraiD/status/2130506215495029082",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:11:00Z",
+    "last_at": "2026-12-23T19:11:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ]
+ }
+}

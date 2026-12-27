@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "card-dynasty",
+ "title": {
+  "en": "Card Dynasty",
+  "he": "Card Dynasty"
+ },
+ "url": "https://carddynasty.ca/",
+ "supplier": "card-dynasty",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T21:44:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Cancelling a pre-order costs 10%, or nothing when the money stays as store credit.",
+    "he": "ביטול הזמנה מוקדמת עולה 10%, או בלי עלות אם הכסף נשאר כזיכוי לחנות.",
+    "amount": null,
+    "url": "https://carddynasty.ca/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "72752ba6acf35f8f"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Sealed goods can be returned within 30 days. Cancelling an order of goods in stock costs 5%.",
+    "he": "מוצרים אטומים אפשר להחזיר בתוך 30 יום. ביטול הזמנה של מוצרים במלאי עולה 5%.",
+    "amount": null,
+    "url": "https://carddynasty.ca/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "742e19220f0db074"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://carddynasty.ca/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:32:40Z",
+    "last_at": "2026-12-24T21:32:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "A flat CAD 55 to the rest of the world, more for some countries and for heavy parcels.",
+    "he": "55 דולר קנדי במחיר אחיד לשאר העולם, ויותר לחלק מהמדינות ולחבילות כבדות.",
+    "amount": null,
+    "url": "https://carddynasty.ca/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:34:20Z",
+    "last_at": "2026-12-24T21:34:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5b519ecfe0bdad69"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays duties and taxes.",
+    "he": "הקונה משלם מכס ומיסים.",
+    "amount": null,
+    "url": "https://carddynasty.ca/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:34:20Z",
+    "last_at": "2026-12-24T21:34:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7d2105ead3c5a0b7"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://carddynasty.ca/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:32:40Z",
+    "last_at": "2026-12-24T21:32:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://carddynasty.ca/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.9 of 5, 1,827 reviews",
+    "he": "4.9 מתוך 5, 1,827 ביקורות",
+    "amount": null,
+    "url": "https://judge.me/reviews/stores/carddynasty.ca",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "23bc8f9352ed37d2"
+   }
+  ]
+ }
+}

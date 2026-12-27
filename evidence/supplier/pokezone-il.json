@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "pokezone-il",
+ "title": {
+  "en": "PokeZone (פוקיזון)",
+  "he": "PokeZone (פוקיזון)"
+ },
+ "url": "https://www.pokezone.co.il/",
+ "supplier": "pokezone-il",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T19:00:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-order delivery dates are estimates; items ship after arriving in Israel.",
+    "he": "מועדי אספקה בהזמנה מוקדמת הם משוערים; המוצר נשלח אחרי הגעתו לארץ.",
+    "amount": null,
+    "url": "https://www.pokezone.co.il/contract",
+    "excerpt": "משוער בלבד",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5c35738a47d55cd6"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Cancelling a pre-order costs ILS 50.",
+    "he": "ביטול הזמנה מוקדמת כרוך בתשלום של 50 ש\"ח.",
+    "amount": null,
+    "url": "https://www.pokezone.co.il/contract",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "91f24912c0b28e54"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "Cancelling a pre-order costs ILS 50.",
+    "he": "ביטול הזמנה מוקדמת כרוך בתשלום של 50 ש\"ח.",
+    "amount": null,
+    "url": "https://www.pokezone.co.il/contract",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "91f24912c0b28e54"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pokezone.co.il/contract",
+    "excerpt": "כתובת למשלוח המוצר בגבולות ישראל",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4b538d62529c5314"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free shipping on purchases over ILS 399.",
+    "he": "משלוח חינם ברכישה מעל 399 ש\"ח.",
+    "amount": null,
+    "url": "https://www.pokezone.co.il/contract",
+    "excerpt": "ברכישת מוצרים בסך של למעלה מ- 399 ₪ לא יגבו דמי משלוח",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cf34c6d0636e20b4"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The terms require an Israeli credit card.",
+    "he": "התקנון דורש כרטיס אשראי ישראלי.",
+    "amount": null,
+    "url": "https://www.pokezone.co.il/contract",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9bee6eff1bfe1ba8"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pokezone.co.il/contract",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ]
+ }
+}

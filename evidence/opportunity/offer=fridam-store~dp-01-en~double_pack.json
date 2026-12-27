@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fridam-store/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Fridam Store",
+  "he": "DP-01 חבילה כפולה ב-Fridam Store"
+ },
+ "url": "https://fridamstore.com/products/preorder-naruto-tcg-double-pack-dp-01-ingles-sellado-max-2-por-cliente",
+ "supplier": "fridam-store",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-26T22:39:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://fridamstore.com/products/preorder-naruto-tcg-double-pack-dp-01-ingles-sellado-max-2-por-cliente",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 21.90",
+    "he": null,
+    "amount": {
+     "minor": 2190,
+     "currency": "EUR"
+    },
+    "url": "https://fridamstore.com/products/preorder-naruto-tcg-double-pack-dp-01-ingles-sellado-max-2-por-cliente",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5b27af73e1a8ef6f"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "2",
+    "he": null,
+    "amount": null,
+    "url": "https://fridamstore.com/products/preorder-naruto-tcg-double-pack-dp-01-ingles-sellado-max-2-por-cliente",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "53c234e5e8472b6a"
+   }
+  ]
+ }
+}

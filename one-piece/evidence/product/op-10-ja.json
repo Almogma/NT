@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-10-ja",
+ "title": {
+  "en": "OP-10 Booster Pack Royal Blood",
+  "he": "OP-10 Booster Pack Royal Blood"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/boosters/op10.php",
+ "supplier": null,
+ "product": "op-10-ja",
+ "unit": null,
+ "updated_at": "2026-12-23T22:49:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-10",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op10.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d92418b2769ffc0c"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack Royal Blood",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op10.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5fe8e38b4e3ff730"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2024-11-30",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op10.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "baf0a171e0c91b36"
+   }
+  ]
+ }
+}

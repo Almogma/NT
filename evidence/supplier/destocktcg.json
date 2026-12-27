@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "destocktcg",
+ "title": {
+  "en": "DestockTCG",
+  "he": "DestockTCG"
+ },
+ "url": "https://www.destocktcg.fr/",
+ "supplier": "destocktcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T21:12:29Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.destocktcg.fr/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Colissimo",
+    "he": null,
+    "amount": null,
+    "url": "https://www.destocktcg.fr/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a617fefcebffa339"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.destocktcg.fr/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.destocktcg.fr/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.6 of 5, 258 reviews",
+    "he": "4.6 מתוך 5, 258 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/destocktcg.fr",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:12:29Z",
+    "last_at": "2026-12-24T21:12:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2256ba0de0a937d3"
+   },
+   {
+    "value": "4.6 of 5, 257 reviews",
+    "he": "4.6 מתוך 5, 257 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/destocktcg.fr",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c399409075f33aa3"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A business says two orders from 2023 never arrived and were not refunded. The store answers that it did not exist then. Neither side is confirmed.",
+    "he": "עסק אחד טוען ששתי הזמנות מ-2023 לא הגיעו ולא הוחזרו כספית. החנות עונה שהיא עוד לא הייתה קיימת אז. אף צד לא אומת.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/destocktcg.fr",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-24T21:12:29Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "6c2da0de51dafc65"
+   }
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "fpvfaster",
+ "title": {
+  "en": "FpvFaster",
+  "he": "FpvFaster"
+ },
+ "url": "https://www.fpvfaster.com.au/",
+ "supplier": "fpvfaster",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T10:27:26Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "An unopened item can be returned if the shop is told within 7 days. A refund to the card has 3% deducted; store credit is in full.",
+    "he": "אפשר להחזיר מוצר סגור אם מודיעים בתוך 7 ימים. מהחזר לכרטיס מנוכים 3%, וזיכוי בחנות הוא מלא.",
+    "amount": null,
+    "url": "https://www.fpvfaster.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d5a28a428048d51e"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.fpvfaster.com.au/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4 of 5, 4 reviews",
+    "he": "4 מתוך 5, 4 ביקורות",
+    "amount": null,
+    "url": "https://au.trustpilot.com/review/fpvfaster.com.au",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T10:27:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "60f9625dd5351e9c"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers mention fast dispatch and good packing. One buyer was allowed to cancel a pre-order.",
+    "he": "קונים מזכירים שליחה מהירה ואריזה טובה. לקונה אחד אפשרו לבטל הזמנה מוקדמת.",
+    "amount": null,
+    "url": "https://au.trustpilot.com/review/fpvfaster.com.au",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T10:27:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "6be5cdf52ddbce54"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fpvfaster.com.au/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-26T10:24:30Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fpvfaster.com.au/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-26T10:24:30Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:pochacards/nt-01-ja/booster_box",
+ "title": {
+  "en": "NT-01 booster box at PochaCards",
+  "he": "NT-01 בוקס בוסטרים ב-PochaCards"
+ },
+ "url": "https://www.pochacards.com/shop/box-nt-01",
+ "supplier": "pochacards",
+ "product": "nt-01-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T16:27:59.412128Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:59.412128Z",
+    "last_at": "2026-12-26T16:27:59.412128Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-1623",
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-25T22:27:54.325707Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "HKD 400.00",
+    "he": null,
+    "amount": {
+     "minor": 40000,
+     "currency": "HKD"
+    },
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-26T16:27:59.412128Z",
+    "times": 6,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "be9a43a38e0444a2"
+   }
+  ],
+  "title": [
+   {
+    "value": "NT-01 火影忍者咭牌遊戲 補充包第一彈 漩渦鳴人登場！（日版原盒／原箱）",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 6,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "bbf56821fd158479"
+   }
+  ]
+ }
+}

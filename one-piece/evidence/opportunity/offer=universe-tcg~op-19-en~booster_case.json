@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/op-19-en/booster_case",
+ "title": {
+  "en": "OP-19 sealed case at Universe TCG",
+  "he": "OP-19 קייס סגור ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-case-12-boxes-english",
+ "supplier": "universe-tcg",
+ "product": "op-19-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-24T12:53:54.134703Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:53:54.134703Z",
+    "last_at": "2026-12-24T12:53:54.134703Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51588883991.1",
+    "last_run": "github:51588883991.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 2,880.00",
+    "he": null,
+    "amount": {
+     "minor": 288000,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:53:54.134703Z",
+    "last_at": "2026-12-24T12:53:54.134703Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51588883991.1",
+    "last_run": "github:51588883991.1",
+    "confidence": "medium",
+    "fingerprint": "5ccfa6c7be295b46"
+   },
+   {
+    "value": "EUR 2,880.00",
+    "he": null,
+    "amount": {
+     "minor": 288000,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5ccfa6c7be295b46"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game OP-19 Booster Box Case (12 Boxes)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-19-booster-box-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "88094396e12edbcd"
+   }
+  ]
+ }
+}

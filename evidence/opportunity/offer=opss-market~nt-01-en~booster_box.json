@@ -1,0 +1,167 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:opss-market/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at OPSS Market",
+  "he": "NT-01 בוקס בוסטרים ב-OPSS Market"
+ },
+ "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+ "supplier": "opss-market",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T10:24:30Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:45:03.993707Z",
+    "last_at": "2026-12-25T04:35:08.391940Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51627527552.1",
+    "last_run": "github:51725339914.1",
+    "confidence": "medium",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:35:00Z",
+    "last_at": "2026-12-24T13:38:10Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 550.00",
+    "he": null,
+    "amount": {
+     "minor": 55000,
+     "currency": "EUR"
+    },
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:35:08.391940Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51725339914.1",
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "ced956d83b2a1b00"
+   },
+   {
+    "value": "EUR 350.00",
+    "he": null,
+    "amount": {
+     "minor": 35000,
+     "currency": "EUR"
+    },
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:45:03.993707Z",
+    "last_at": "2026-12-24T20:13:37.849865Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51627527552.1",
+    "last_run": "github:51659407467.1",
+    "confidence": "medium",
+    "fingerprint": "c292df7729da13f0"
+   },
+   {
+    "value": "EUR 350.00",
+    "he": null,
+    "amount": {
+     "minor": 35000,
+     "currency": "EUR"
+    },
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T13:38:10Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c292df7729da13f0"
+   }
+  ],
+  "title": [
+   {
+    "value": "NT01 ENTER Naruto Uzumaki Booster Box Naruto Card Game",
+    "he": null,
+    "amount": null,
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-1023",
+    "last_run": "research-20261226-1023",
+    "confidence": "low",
+    "fingerprint": "e855a544e8fd6987"
+   }
+  ]
+ }
+}

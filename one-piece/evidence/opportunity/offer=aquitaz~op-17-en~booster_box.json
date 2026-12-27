@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:aquitaz/op-17-en/booster_box",
+ "title": {
+  "en": "OP-17 booster box at Aquitaz",
+  "he": "OP-17 בוקס בוסטרים ב-Aquitaz"
+ },
+ "url": "https://aquitaz.se/en/products/one-piece-op-17-the-worlds-strongest-warrior-booster-display-24-pack-eng-one-per-person",
+ "supplier": "aquitaz",
+ "product": "op-17-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:41:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-17-the-worlds-strongest-warrior-booster-display-24-pack-eng-one-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:41:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "SEK 2,399.00",
+    "he": null,
+    "amount": {
+     "minor": 239900,
+     "currency": "SEK"
+    },
+    "url": "https://aquitaz.se/en/products/one-piece-op-17-the-worlds-strongest-warrior-booster-display-24-pack-eng-one-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:41:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "52345dc4d478aa6c"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-17-the-worlds-strongest-warrior-booster-display-24-pack-eng-one-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:41:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece: (OP 17) The World's Strongest Warrior Booster Display (24 Pack) (ENG) One per person",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-17-the-worlds-strongest-warrior-booster-display-24-pack-eng-one-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:41:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c41cdc007599e81a"
+   }
+  ]
+ }
+}

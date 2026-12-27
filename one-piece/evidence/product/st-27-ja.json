@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-27-ja",
+ "title": {
+  "en": "ST-27 Starter Deck Black Marshall.D.Teach",
+  "he": "ST-27 Starter Deck Black Marshall.D.Teach"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/decks/st27.php",
+ "supplier": null,
+ "product": "st-27-ja",
+ "unit": null,
+ "updated_at": "2026-12-23T12:15:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-27",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/decks/st27.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:15:00Z",
+    "last_at": "2026-12-23T12:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db1fdbdb846a31e0"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck Black Marshall.D.Teach",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/decks/st27.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:15:00Z",
+    "last_at": "2026-12-23T12:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e26847936d4eba7a"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2025-06-28",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/decks/st27.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:15:00Z",
+    "last_at": "2026-12-23T12:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f07b9dd255e3c8f5"
+   }
+  ]
+ }
+}

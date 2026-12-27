@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "otakura-it",
+ "title": {
+  "en": "Otakura",
+  "he": "Otakura"
+ },
+ "url": "https://otakura.com/",
+ "supplier": "otakura-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T23:49:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "An order can be cancelled within 12 hours, if it was not processed.",
+    "he": "אפשר לבטל הזמנה תוך 12 שעות, אם היא עוד לא טופלה.",
+    "amount": null,
+    "url": "https://otakura.com/en/pages/returns-and-refunds-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4961adf4a7b51260"
+   }
+  ],
+  "refund": [
+   {
+    "value": "EU buyers can withdraw after delivery, and the money is returned within 14 days of the notice.",
+    "he": "קונים באיחוד האירופי יכולים להתחרט אחרי המסירה, והכסף מוחזר בתוך 14 יום מההודעה.",
+    "amount": null,
+    "url": "https://otakura.com/en/pages/returns-and-refunds-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:49:00Z",
+    "last_at": "2026-12-24T23:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d6b75fa4f4461c20"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://otakura.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "FedEx",
+    "he": null,
+    "amount": null,
+    "url": "https://otakura.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "01f09722525092fd"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays duties and taxes.",
+    "he": "הקונה משלם מכס ומיסים.",
+    "amount": null,
+    "url": "https://otakura.com/en/pages/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:01:00Z",
+    "last_at": "2026-12-24T04:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7d2105ead3c5a0b7"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://otakura.com/en/pages/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:01:00Z",
+    "last_at": "2026-12-24T04:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://otakura.com/en",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://otakura.com/en",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 273 reviews",
+    "he": "4.8 מתוך 5, 273 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/otakura.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:49:00Z",
+    "last_at": "2026-12-24T23:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "87ffc7bbabf03e53"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery with tracking. Well packed, and products in good condition. Pre-orders came in full and on time. A One Piece deck came with a slightly dented box.",
+    "he": "משלוח מהיר עם מעקב. אריזה טובה ומוצרים במצב טוב. הזמנות מוקדמות הגיעו במלואן ובזמן. חפיסת וואן פיס הגיעה באריזה מעט מעוכה.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/otakura.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:49:00Z",
+    "last_at": "2026-12-24T23:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d95da7f941098d0c"
+   }
+  ]
+ }
+}

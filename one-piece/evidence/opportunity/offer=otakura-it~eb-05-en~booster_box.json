@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:otakura-it/eb-05-en/booster_box",
+ "title": {
+  "en": "EB-05 booster box at Otakura",
+  "he": "EB-05 בוקס בוסטרים ב-Otakura"
+ },
+ "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-extra-booster-box-da-24-bustine-one-piece-card-game-eng",
+ "supplier": "otakura-it",
+ "product": "eb-05-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T23:43:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-extra-booster-box-da-24-bustine-one-piece-card-game-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 164.90",
+    "he": null,
+    "amount": {
+     "minor": 16490,
+     "currency": "EUR"
+    },
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-extra-booster-box-da-24-bustine-one-piece-card-game-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "dc8dbd671c0ff114"
+   }
+  ],
+  "title": [
+   {
+    "value": "EB05 Heroines Edition Vol.2 Extra Booster Box da 24 bustine – One Piece Card Game (ENG)",
+    "he": null,
+    "amount": null,
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-extra-booster-box-da-24-bustine-one-piece-card-game-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0e642027ae1d9c99"
+   }
+  ]
+ }
+}

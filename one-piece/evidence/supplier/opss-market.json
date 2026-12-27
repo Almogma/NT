@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "opss-market",
+ "title": {
+  "en": "OPSS Market",
+  "he": "OPSS Market"
+ },
+ "url": "https://opssmarket.com/",
+ "supplier": "opss-market",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T10:25:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://opssmarket.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://opssmarket.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.6 of 5, 59 reviews",
+    "he": "4.6 מתוך 5, 59 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/onepikassaiyan.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:25:00Z",
+    "last_at": "2026-12-24T10:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5caadd5928d07c22"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast shipping and careful packing. Friendly and helpful staff. One buyer found folded cards inside One Piece packs. One buyer complained about a pre-order and its refund.",
+    "he": "משלוח מהיר ואריזה קפדנית. צוות אדיב ועוזר. קונה אחד מצא קלפים מקופלים בתוך חבילות One Piece. קונה אחד התלונן על הזמנה מוקדמת ועל ההחזר שלה.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/onepikassaiyan.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:25:00Z",
+    "last_at": "2026-12-24T10:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "6747437f196d7d44"
+   }
+  ]
+ }
+}

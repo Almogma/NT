@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasy-sphere/op-17-blister-fr/blister",
+ "title": {
+  "en": "OP-17 blister at Fantasy Sphere",
+  "he": "OP-17 בליסטר ב-Fantasy Sphere"
+ },
+ "url": "https://en.fantasysphere.net/product/booster-blister-op17-one-piece-cg-op-17-fr-10042442",
+ "supplier": "fantasy-sphere",
+ "product": "op-17-blister-fr",
+ "unit": "blister",
+ "updated_at": "2026-12-24T20:23:55.673602Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://en.fantasysphere.net/product/booster-blister-op17-one-piece-cg-op-17-fr-10042442",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:14:28.392339Z",
+    "last_at": "2026-12-24T20:23:55.673602Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51659407467.1",
+    "last_run": "github:51660865611.1",
+    "confidence": "medium",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://en.fantasysphere.net/product/booster-blister-op17-one-piece-cg-op-17-fr-10042442",
+    "excerpt": null,
+    "first_at": "2026-10-11T09:52:00Z",
+    "last_at": "2026-10-11T09:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 6.50",
+    "he": null,
+    "amount": {
+     "minor": 650,
+     "currency": "EUR"
+    },
+    "url": "https://en.fantasysphere.net/product/booster-blister-op17-one-piece-cg-op-17-fr-10042442",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:14:28.392339Z",
+    "last_at": "2026-12-24T20:23:55.673602Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51659407467.1",
+    "last_run": "github:51660865611.1",
+    "confidence": "medium",
+    "fingerprint": "0588ca58956943e2"
+   },
+   {
+    "value": "EUR 6.50",
+    "he": null,
+    "amount": {
+     "minor": 650,
+     "currency": "EUR"
+    },
+    "url": "https://en.fantasysphere.net/product/booster-blister-op17-one-piece-cg-op-17-fr-10042442",
+    "excerpt": null,
+    "first_at": "2026-10-11T09:52:00Z",
+    "last_at": "2026-10-11T09:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0588ca58956943e2"
+   }
+  ],
+  "title": [
+   {
+    "value": "Booster Blister - OP17 - One Piece CG - OP-17 - FR",
+    "he": null,
+    "amount": null,
+    "url": "https://en.fantasysphere.net/product/booster-blister-op17-one-piece-cg-op-17-fr-10042442",
+    "excerpt": null,
+    "first_at": "2026-10-11T09:52:00Z",
+    "last_at": "2026-10-11T09:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "12bb8bf3d85faaad"
+   }
+  ]
+ }
+}

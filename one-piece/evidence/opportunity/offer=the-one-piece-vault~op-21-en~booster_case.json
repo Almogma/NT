@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-one-piece-vault/op-21-en/booster_case",
+ "title": {
+  "en": "OP-21 sealed case at The One Piece Vault",
+  "he": "OP-21 קייס סגור ב-The One Piece Vault"
+ },
+ "url": "https://www.theonepiecevault.com/products/op-21-sealed-case-12-booster-boxes-english-pre-order",
+ "supplier": "the-one-piece-vault",
+ "product": "op-21-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-24T14:44:02.862208Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-21-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-21-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T02:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 2,464.00",
+    "he": null,
+    "amount": {
+     "minor": 246400,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-21-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "748875baaa49d8d0"
+   },
+   {
+    "value": "USD 2,511.00",
+    "he": null,
+    "amount": {
+     "minor": 251100,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-21-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T02:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "53868f6050adf107"
+   }
+  ],
+  "title": [
+   {
+    "value": "OP-21 - Sealed Case 12 Booster Boxes (English) - PRE-ORDER",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-21-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:42:20Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "461f8f03c25db4c4"
+   }
+  ]
+ }
+}

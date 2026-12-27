@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "guubuu-hobby",
+ "title": {
+  "en": "GuuBuu Hobby",
+  "he": "GuuBuu Hobby"
+ },
+ "url": "https://guubuu.com/",
+ "supplier": "guubuu-hobby",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T14:40:31Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders for pickup are held 30 days from release, or 60 with an approved extension, and may then be cancelled or refunded.",
+    "he": "הזמנה מוקדמת לאיסוף נשמרת 30 יום מיום היציאה, או 60 בהארכה מאושרת, ואחר כך עשויה להתבטל או להיות מוחזרת בכסף.",
+    "amount": null,
+    "url": "https://guubuu.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "51c457f86667687d"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order that has not shipped can be cancelled if the shop approves, less a 6% fee.",
+    "he": "אפשר לבטל הזמנה שעוד לא נשלחה אם החנות מאשרת, בניכוי עמלה של 6%.",
+    "amount": null,
+    "url": "https://guubuu.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "52471e9fe316296b"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns are accepted only for approved reasons, such as a wrong item, within 14 business days. A 6% fee is taken off.",
+    "he": "החזרה מתקבלת רק מסיבות מאושרות, כמו מוצר שגוי, בתוך 14 ימי עסקים. מההחזר יורדת עמלה של 6%.",
+    "amount": null,
+    "url": "https://guubuu.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5ba16583b089ed86"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://guubuu.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-11-23T16:19:00Z",
+    "last_at": "2026-11-23T16:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://guubuu.com/pages/frequently-asked-questions",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://guubuu.com/pages/frequently-asked-questions",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.4 of 5, 248 reviews",
+    "he": "4.4 מתוך 5, 248 ביקורות",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/guubuu-hobby-snellville-ga",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e3f7838959552bc2"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Two buyers from its site say orders arrived well packed. Buyers call its Pokémon prices good, close to the list price.",
+    "he": "שני קונים מהאתר כותבים שההזמנות הגיעו ארוזות היטב. קונים כותבים שמחירי הפוקימון שלה טובים וקרובים למחיר המומלץ.",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/guubuu-hobby-snellville-ga",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b08fda45429aa00c"
+   }
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:banana-games/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Banana Games & Hobby",
+  "he": "DP-01 חבילה כפולה ב-Banana Games & Hobby"
+ },
+ "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-dp01-double-pack-set-vol-1-2027-08-20",
+ "supplier": "banana-games",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-26T20:26:25.955954Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-dp01-double-pack-set-vol-1-2027-08-20",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:35:00Z",
+    "last_at": "2026-12-26T20:26:25.955954Z",
+    "times": 19,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": "github:52003847470.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-dp01-double-pack-set-vol-1-2027-08-20",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:35:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 65.00",
+    "he": null,
+    "amount": {
+     "minor": 6500,
+     "currency": "USD"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-dp01-double-pack-set-vol-1-2027-08-20",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-26T20:26:25.955954Z",
+    "times": 18,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:52003847470.1",
+    "confidence": "medium",
+    "fingerprint": "46038232b5f87596"
+   }
+  ]
+ }
+}

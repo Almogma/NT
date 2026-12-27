@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "game-academia",
+ "title": {
+  "en": "Game Academia Singapore",
+  "he": "Game Academia Singapore"
+ },
+ "url": "https://game-academia.com/",
+ "supplier": "game-academia",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "If stock falls short, a pre-order can be cancelled for a refund. A delay by the distributor is not refunded.",
+    "he": "אם המלאי לא מספיק, אפשר לבטל הזמנה מוקדמת ולקבל החזר. על עיכוב של המפיץ אין החזר.",
+    "amount": null,
+    "url": "https://game-academia.com/policies/refund-policy",
+    "excerpt": "there will be no refunds if a product is delayed by our distributors",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0461ca6e8c039d15"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://game-academia.com/collections/union-arena-tcg-pre-order-catalog/booster-box",
+    "excerpt": "We provide overseas shipping from Singapore.",
+    "first_at": "2026-12-23T19:04:10Z",
+    "last_at": "2026-12-23T19:04:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f0ea6a3078375281"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://game-academia.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "3.9 of 5, 75 reviews",
+    "he": "3.9 מתוך 5, 75 ביקורות",
+    "amount": null,
+    "url": "https://www.scam.sg/companies/53370036A/game-academia",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4d5bab525e8e5be2"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "If stock falls short, a pre-order can be cancelled for a refund. A delay by the distributor is not refunded.",
+    "he": "אם המלאי לא מספיק, אפשר לבטל הזמנה מוקדמת ולקבל החזר. על עיכוב של המפיץ אין החזר.",
+    "amount": null,
+    "url": "https://game-academia.com/policies/refund-policy",
+    "excerpt": "there will be no refunds if a product is delayed by our distributors",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0461ca6e8c039d15"
+   }
+  ]
+ }
+}

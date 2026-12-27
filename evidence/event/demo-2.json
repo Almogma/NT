@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "demo-2",
+ "title": {
+  "en": "Premier Demo Event, wave 2",
+  "he": "אירוע Premier Demo, סבב 2"
+ },
+ "url": "https://www.naruto-cardgame.com/en/news/premier-demo-deck-event.php",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T05:44:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-02-19",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/news/premier-demo-deck-event.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:40:00Z",
+    "last_at": "2026-12-26T05:44:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "181ef636455ebe9d"
+   }
+  ],
+  "end": [
+   {
+    "value": "2027-03-05",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/news/premier-demo-deck-event.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:40:00Z",
+    "last_at": "2026-12-26T05:44:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ed1b5a5dd90e31ed"
+   }
+  ]
+ }
+}

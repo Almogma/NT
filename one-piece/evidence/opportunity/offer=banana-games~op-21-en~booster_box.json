@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:banana-games/op-21-en/booster_box",
+ "title": {
+  "en": "OP-21 booster box at Banana Games & Hobby",
+  "he": "OP-21 בוקס בוסטרים ב-Banana Games & Hobby"
+ },
+ "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-english-pre-order",
+ "supplier": "banana-games",
+ "product": "op-21-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T15:04:55.259368Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:04:55.259368Z",
+    "last_at": "2026-12-24T15:04:55.259368Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610833839.1",
+    "last_run": "github:51610833839.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 499.95",
+    "he": null,
+    "amount": {
+     "minor": 49995,
+     "currency": "CAD"
+    },
+    "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:04:55.259368Z",
+    "last_at": "2026-12-24T15:04:55.259368Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610833839.1",
+    "last_run": "github:51610833839.1",
+    "confidence": "medium",
+    "fingerprint": "49ae969a9c06e93c"
+   },
+   {
+    "value": "CAD 499.95",
+    "he": null,
+    "amount": {
+     "minor": 49995,
+     "currency": "CAD"
+    },
+    "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "49ae969a9c06e93c"
+   }
+  ],
+  "title": [
+   {
+    "value": "[PREORDER] One Piece Card Game - OP-21 - Booster Box (English) - 2027-08-20",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5460c117807c6598"
+   }
+  ]
+ }
+}

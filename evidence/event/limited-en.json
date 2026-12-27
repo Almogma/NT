@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "limited-en",
+ "title": {
+  "en": "Limited Starter Set release",
+  "he": "השקת ערכת ההתחלה המוגבלת"
+ },
+ "url": "https://www.naruto-cardgame.com/en/products/",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T22:34:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-04-09",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-25T22:34:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5a6f88ae825b2382"
+   }
+  ]
+ }
+}

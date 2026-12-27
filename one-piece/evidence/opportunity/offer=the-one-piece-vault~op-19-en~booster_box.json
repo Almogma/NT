@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-one-piece-vault/op-19-en/booster_box",
+ "title": {
+  "en": "OP-19 booster box at The One Piece Vault",
+  "he": "OP-19 בוקס בוסטרים ב-The One Piece Vault"
+ },
+ "url": "https://www.theonepiecevault.com/products/op-19-booster-box-display-english-pre-order",
+ "supplier": "the-one-piece-vault",
+ "product": "op-19-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T14:11:45.057784Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-19-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:11:45.057784Z",
+    "last_at": "2026-12-24T14:11:45.057784Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51601638996.1",
+    "last_run": "github:51601638996.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-19-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T02:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 203.00",
+    "he": null,
+    "amount": {
+     "minor": 20300,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-19-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:11:45.057784Z",
+    "last_at": "2026-12-24T14:11:45.057784Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51601638996.1",
+    "last_run": "github:51601638996.1",
+    "confidence": "medium",
+    "fingerprint": "b1fac7a7103250a5"
+   },
+   {
+    "value": "USD 206.00",
+    "he": null,
+    "amount": {
+     "minor": 20600,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-19-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T02:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "3193653628afb456"
+   }
+  ],
+  "title": [
+   {
+    "value": "OP-19 Booster Box Display (ENGLISH) - PRE-ORDER",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-19-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:45:37Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e40319c1b0568a5b"
+   }
+  ]
+ }
+}

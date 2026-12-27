@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "japandco",
+ "title": {
+  "en": "JapandCo",
+  "he": "JapandCo"
+ },
+ "url": "https://japandco.net/",
+ "supplier": "japandco",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T08:10:51Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A pre-order is paid in full when placed and cannot be cancelled for personal reasons. A delay by the maker is not a reason to cancel either.",
+    "he": "הזמנה מוקדמת משולמת במלואה מראש, ואי אפשר לבטל אותה מסיבה אישית. גם עיכוב של היצרן אינו עילה לביטול.",
+    "amount": null,
+    "url": "https://japandco.net/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "04628cd99742b509"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://japandco.net/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "FedEx",
+    "he": null,
+    "amount": null,
+    "url": "https://japandco.net/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "01f09722525092fd"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://japandco.net/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://japandco.net/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://japandco.net/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "refund": [
+   {
+    "value": "An unopened item can be returned if asked within 14 days of delivery. The buyer pays the postage, and up to 20% may be kept on orders sent from outside the EU.",
+    "he": "אפשר להחזיר מוצר סגור אם מבקשים בתוך 14 יום מהמסירה. הקונה משלם את המשלוח, ובהזמנה שנשלחה מחוץ לאיחוד האירופי אפשר שינוכו עד 20%.",
+    "amount": null,
+    "url": "https://japandco.net/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7e48a5902b514984"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.2 of 5, 69 reviews",
+    "he": "4.2 מתוך 5, 69 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/japandco.net",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e24eb96fd1fec992"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery and items in perfect condition. The buyers who name an item mostly write about figures. A buyer says two One Piece OP-17 boxes came without seals and with no valuable cards. No reply from the shop is shown. Two buyers say the shop cancelled their pre-order, one of them two days before shipping. The shop blamed a supplier shortage.",
+    "he": "משלוח מהיר ומוצרים במצב מושלם. קונים שמציינים מה קנו כותבים בעיקר על פסלונים. קונה טוען ששני בוקסים של One Piece OP-17 הגיעו בלי אטימה ובלי קלפים יקרים. לא מופיעה תשובה של החנות. שני קונים מספרים שהחנות ביטלה הזמנה מוקדמת, אחת מהן יומיים לפני המשלוח. החנות הסבירה זאת במחסור אצל הספק.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/japandco.net",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "74efe61873a17199"
+   }
+  ]
+ }
+}

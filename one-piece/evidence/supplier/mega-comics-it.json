@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mega-comics-it",
+ "title": {
+  "en": "Mega Comics",
+  "he": "Mega Comics"
+ },
+ "url": "https://megacomics.eu/",
+ "supplier": "mega-comics-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:54:50Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 30 days of receiving the last item. Shipping is not refunded.",
+    "he": "אפשר להתחרט בתוך 30 יום מקבלת המוצר האחרון. דמי המשלוח לא מוחזרים.",
+    "amount": null,
+    "url": "https://megacomics.eu/termini-e-condizioni-di-vendita-del-servizio-di-vendita-on-line/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0151c55824e41fe1"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://megacomics.eu/termini-e-condizioni-di-vendita-del-servizio-di-vendita-on-line/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://megacomics.eu/termini-e-condizioni-di-vendita-del-servizio-di-vendita-on-line/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ]
+ }
+}

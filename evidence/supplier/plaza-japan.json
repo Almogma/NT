@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "plaza-japan",
+ "title": {
+  "en": "Plaza Japan",
+  "he": "Plaza Japan"
+ },
+ "url": "https://www.plazajapan.com/",
+ "supplier": "plaza-japan",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T09:16:15Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Cancellation is decided case by case. A refund to the payment method costs 5%, store credit has no fee.",
+    "he": "ביטול נבחן לגופו. החזר לאמצעי התשלום עולה 5%, וזיכוי לחנות בלי עמלה.",
+    "amount": null,
+    "url": "https://www.plazajapan.com/ordering-information/",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4115901f63bfd963"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A return needs approval and must be asked for within a week of delivery. Compensation is usually store credit.",
+    "he": "החזרה דורשת אישור, ויש לבקש אותה בתוך שבוע מהמסירה. הפיצוי הוא בדרך כלל זיכוי לחנות.",
+    "amount": null,
+    "url": "https://www.plazajapan.com/ordering-information/",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:16:15Z",
+    "last_at": "2026-12-25T09:16:15Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ad3e9b4e5a6f2ef3"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.plazajapan.com/ordering-information/",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, FedEx, Japan Post, Sagawa, UPS",
+    "he": null,
+    "amount": null,
+    "url": "https://www.plazajapan.com/ordering-information/",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "889a8ea0537cd745"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.plazajapan.com/ordering-information/",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal, charged in yen.",
+    "he": "מקבלת PayPal, בחיוב בין.",
+    "amount": null,
+    "url": "https://www.plazajapan.com/ordering-information/",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ff5cb7a0d55ec4a4"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit and debit cards.",
+    "he": "מקבלת כרטיסי אשראי וחיוב.",
+    "amount": null,
+    "url": "https://www.plazajapan.com/ordering-information/",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "175a422cd2fc01f7"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 7,969 reviews",
+    "he": "4.8 מתוך 5, 7,969 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.plazajapan.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:16:15Z",
+    "last_at": "2026-12-25T09:16:15Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55bf68a720b72fdb"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast and well packed deliveries, to Australia, the UK and Slovakia among others. Quick answers and good communication. Late parcels before Christmas 2026. One buyer had paid for express shipping.",
+    "he": "משלוחים מהירים וארוזים היטב, בין השאר לאוסטרליה, לבריטניה ולסלובקיה. תשובות מהירות ותקשורת טובה. חבילות שהתעכבו לפני חג המולד 2026. קונה אחד שילם על משלוח מהיר.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.plazajapan.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:16:15Z",
+    "last_at": "2026-12-25T09:16:15Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "dad618fc69a68228"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "3.7 of 5, 130 reviews",
+    "he": "3.7 מתוך 5, 130 ביקורות",
+    "amount": null,
+    "url": "https://ratingfacts.com/reviews/plazajapan.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:16:15Z",
+    "last_at": "2026-12-25T09:16:15Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b33bdc5df18789bc"
+   }
+  ]
+ }
+}

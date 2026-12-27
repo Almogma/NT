@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-37-en",
+ "title": {
+  "en": "ST-37 Starter Deck The Desert Princess and the Pirates",
+  "he": "ST-37 Starter Deck The Desert Princess and the Pirates"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/st37.html",
+ "supplier": null,
+ "product": "st-37-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:10:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-37",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st37.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9c0f600988e17f3c"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck The Desert Princess and the Pirates",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st37.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c98e8cb7f12c92c2"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-12-18",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st37.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a14d4987f5cb7f81"
+   }
+  ]
+ }
+}

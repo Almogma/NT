@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "jumanji",
+ "title": {
+  "en": "Jumanji Games",
+  "he": "Jumanji Games"
+ },
+ "url": "https://www.jumanjigames.it/",
+ "supplier": "jumanji",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T12:55:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "Maximum 3 boxes per person. Waiting list through WhatsApp, no deposit.",
+    "he": "מקסימום 3 בוקסים לאדם. רשימת המתנה דרך WhatsApp, בלי מקדמה.",
+    "amount": null,
+    "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5c2a0655796d86bf"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.jumanjigames.it/page/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "€5 within Italy, free from €30.",
+    "he": "5 אירו בתוך איטליה, חינם מ-30 אירו.",
+    "amount": null,
+    "url": "https://www.jumanjigames.it/page/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cb4717bbd3e64698"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Accepts PayPal.",
+    "he": "מקבלים PayPal.",
+    "amount": null,
+    "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
+    "excerpt": "Acquista con Carta di Credito o Paypal.",
+    "first_at": "2026-12-23T19:21:40Z",
+    "last_at": "2026-12-23T19:21:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b695f715a3432920"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Accepts credit cards.",
+    "he": "מקבלים כרטיס אשראי.",
+    "amount": null,
+    "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
+    "excerpt": "Acquista con Carta di Credito o Paypal.",
+    "first_at": "2026-12-23T19:21:40Z",
+    "last_at": "2026-12-23T19:21:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "36a9ea2c8f3ad3c3"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Full refund within 14 days for an item returned still sealed. An opened item loses 20% to 60%.",
+    "he": "החזר מלא תוך 14 יום על מוצר שהוחזר סגור. על מוצר שנפתח יורדים 20% עד 60%.",
+    "amount": null,
+    "url": "https://www.jumanjigames.it/page/return-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db6c52a6f6706953"
+   },
+   {
+    "value": "Full refund within 14 days for an item returned still sealed. An opened item loses 20% to 60%.",
+    "he": "החזר מלא תוך 14 יום על מוצר שהוחזר סגור. על מוצר שנפתח יורדים 20% עד 60%.",
+    "amount": null,
+    "url": "http://www.jumanjigames.it/page/return-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db6c52a6f6706953"
+   }
+  ]
+ }
+}

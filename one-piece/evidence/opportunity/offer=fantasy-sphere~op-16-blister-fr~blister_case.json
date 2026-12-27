@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasy-sphere/op-16-blister-fr/blister_case",
+ "title": {
+  "en": "OP-16 case of blisters at Fantasy Sphere",
+  "he": "OP-16 קייס בליסטרים ב-Fantasy Sphere"
+ },
+ "url": "https://www.fantasysphere.net/product/carton-de-24-boosters-blister-op16-one-piece-cg-op-16-fr-10040809",
+ "supplier": "fantasy-sphere",
+ "product": "op-16-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-26T23:42:33.719757Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fantasysphere.net/product/carton-de-24-boosters-blister-op16-one-piece-cg-op-16-fr-10040809",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 40,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "medium",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fantasysphere.net/product/carton-de-24-boosters-blister-op16-one-piece-cg-op-16-fr-10040809",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 156.00",
+    "he": null,
+    "amount": {
+     "minor": 15600,
+     "currency": "EUR"
+    },
+    "url": "https://www.fantasysphere.net/product/carton-de-24-boosters-blister-op16-one-piece-cg-op-16-fr-10040809",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 40,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "medium",
+    "fingerprint": "0a87de20b88fa6e8"
+   },
+   {
+    "value": "EUR 156.00",
+    "he": null,
+    "amount": {
+     "minor": 15600,
+     "currency": "EUR"
+    },
+    "url": "https://www.fantasysphere.net/product/carton-de-24-boosters-blister-op16-one-piece-cg-op-16-fr-10040809",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0a87de20b88fa6e8"
+   }
+  ],
+  "title": [
+   {
+    "value": "Carton de 24 Boosters Blister - OP16 - One Piece CG - OP-16 - FR",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fantasysphere.net/product/carton-de-24-boosters-blister-op16-one-piece-cg-op-16-fr-10040809",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "48dee3f0afad60d1"
+   }
+  ]
+ }
+}

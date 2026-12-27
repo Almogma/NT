@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "sakuraplay-sg",
+ "title": {
+  "en": "SakuraPlay",
+  "he": "SakuraPlay"
+ },
+ "url": "https://www.sakuraplay.sg/",
+ "supplier": "sakuraplay-sg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T19:07:45Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.sakuraplay.sg/shipping-policy",
+    "excerpt": "We do not currently ship to the United Kingdom.",
+    "first_at": "2026-12-23T19:07:45Z",
+    "last_at": "2026-12-23T19:07:45Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5c27fd54d848e3b0"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "FedEx",
+    "he": null,
+    "amount": null,
+    "url": "https://www.sakuraplay.sg/shipping-policy",
+    "excerpt": "We do not currently ship to the United Kingdom.",
+    "first_at": "2026-12-23T19:07:45Z",
+    "last_at": "2026-12-23T19:07:45Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "91624bf6a1506d9a"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "FedEx price and delivery time show at checkout; import duties and taxes are not included.",
+    "he": "מחיר FedEx וזמן המשלוח מוצגים בקופה; מכס ומסי יבוא אינם כלולים.",
+    "amount": null,
+    "url": "https://www.sakuraplay.sg/",
+    "excerpt": "Import duties and taxes are not included: you pay them to FedEx on delivery.",
+    "first_at": "2026-12-23T11:36:00Z",
+    "last_at": "2026-12-23T11:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4a6a67ff657f98c5"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The site lists Visa and Mastercard.",
+    "he": "באתר מופיעים Visa ו-Mastercard.",
+    "amount": null,
+    "url": "https://www.sakuraplay.sg/",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:36:00Z",
+    "last_at": "2026-12-23T11:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bd62e2b4cd43b850"
+   }
+  ]
+ }
+}

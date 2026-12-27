@@ -1,0 +1,128 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcgisrael",
+ "title": {
+  "en": "TCGisrael",
+  "he": "TCGisrael"
+ },
+ "url": "https://tcgisrael.co.il/",
+ "supplier": "tcgisrael",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T11:36:38Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Full refund if cancelled before shipping; unopened items returnable within 14 days, minus shipping.",
+    "he": "החזר מלא בביטול לפני משלוח; מוצרים סגורים ניתנים להחזרה תוך 14 יום, בניכוי משלוח.",
+    "amount": null,
+    "url": "https://tcgisrael.co.il/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7c6610ad18408e1f"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:36:38Z",
+    "last_at": "2026-12-24T11:36:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   },
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/policies/shipping-policy",
+    "excerpt": "עד 14 ימי עסקים מיום ביצוע ההזמנה",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d8659ad2bd17d806"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Card payment (Visa, Mastercard, Isracard, Amex) through Tranzila.",
+    "he": "תשלום בכרטיס אשראי (Visa, Mastercard, Isracard, Amex) דרך Tranzila.",
+    "amount": null,
+    "url": "https://tcgisrael.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1?page=2",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a4601ec7371a02fa"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "ILS 35, free over ILS 500. Pickup in Givat Shmuel is free.",
+    "he": "35 ש\"ח, חינם מעל 500 ש\"ח. איסוף עצמי בגבעת שמואל בחינם.",
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/op-14-the-azure-seas-seven-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:36:05Z",
+    "last_at": "2026-12-24T11:36:05Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cc8402de311481c3"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "In-stock items are sent within one business day. The policy allows up to 14.",
+    "he": "מוצר שבמלאי נשלח תוך יום עסקים אחד. המדיניות מאפשרת עד 14.",
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/op-14-the-azure-seas-seven-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:36:05Z",
+    "last_at": "2026-12-24T11:36:05Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "15d6d83d60f2980e"
+   }
+  ]
+ }
+}

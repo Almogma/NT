@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "stalozaidimai",
+ "title": {
+  "en": "Stalozaidimai.EU",
+  "he": "Stalozaidimai.EU"
+ },
+ "url": "https://www.stalozaidimai.eu/",
+ "supplier": "stalozaidimai",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:48:36Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "Orders may be filled in part or cancelled, depending on the allocation.",
+    "he": "הזמנות עשויות להתמלא חלקית או להתבטל, לפי ההקצאה.",
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:23:00Z",
+    "last_at": "2026-12-23T12:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c29991fe14042fe7"
+   }
+  ],
+  "allocation_terms/basis": [
+   {
+    "value": "Orders may be filled in part or cancelled, depending on the allocation.",
+    "he": "הזמנות עשויות להתמלא חלקית או להתבטל, לפי ההקצאה.",
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:23:00Z",
+    "last_at": "2026-12-25T15:41:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c29991fe14042fe7"
+   }
+  ],
+  "allocation_terms/reducible": [
+   {
+    "value": "Orders may be filled in part or cancelled, depending on the allocation.",
+    "he": "הזמנות עשויות להתמלא חלקית או להתבטל, לפי ההקצאה.",
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:23:00Z",
+    "last_at": "2026-12-25T15:41:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c29991fe14042fe7"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/delivery",
+    "excerpt": "We do not ship to other countries.",
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "26bfe186695ecdc1"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:23:00Z",
+    "last_at": "2026-12-23T12:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/delivery",
+    "excerpt": "We do not ship to other countries.",
+    "first_at": "2026-12-24T00:43:00Z",
+    "last_at": "2026-12-24T00:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "26bfe186695ecdc1"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A buyer may withdraw within 14 days of delivery.",
+    "he": "קונה יכול לבטל תוך 14 יום מהמסירה.",
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/returning-the-goods",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fb30ce2d10b244ad"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Refunds go to the original payment method within 10 working days of the return.",
+    "he": "ההחזר ניתן לאמצעי התשלום המקורי תוך 10 ימי עסקים מההחזרה.",
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/returning-the-goods",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "88174ba4bb726614"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/terms",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:48:36Z",
+    "last_at": "2026-12-26T22:48:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ]
+ }
+}

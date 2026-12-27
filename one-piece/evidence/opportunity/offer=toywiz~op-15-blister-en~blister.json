@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:toywiz/op-15-blister-en/blister",
+ "title": {
+  "en": "OP-15 blister at ToyWiz",
+  "he": "OP-15 בליסטר ב-ToyWiz"
+ },
+ "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+ "supplier": "toywiz",
+ "product": "op-15-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-24T19:43:10Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 16.99",
+    "he": null,
+    "amount": {
+     "minor": 1699,
+     "currency": "USD"
+    },
+    "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5769a56f7c32f4f7"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Trading Card Game Adventure on KAMI's Island SLEEVED Booster Pack OP-15 [ENGLISH, 12 Cards]",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bd133a317ad38754"
+   }
+  ]
+ }
+}

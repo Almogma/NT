@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:aquitaz/op-14-en/booster_box",
+ "title": {
+  "en": "OP-14 booster box at Aquitaz",
+  "he": "OP-14 בוקס בוסטרים ב-Aquitaz"
+ },
+ "url": "https://aquitaz.se/en/products/one-piece-the-azure-seas-seven-op-14-booster-display-24-pack-eng",
+ "supplier": "aquitaz",
+ "product": "op-14-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:10:14Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-the-azure-seas-seven-op-14-booster-display-24-pack-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:10:14Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "SEK 2,699.00",
+    "he": null,
+    "amount": {
+     "minor": 269900,
+     "currency": "SEK"
+    },
+    "url": "https://aquitaz.se/en/products/one-piece-the-azure-seas-seven-op-14-booster-display-24-pack-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:10:14Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "68db4a9f5dae4a0a"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece: (OP 14) The Azure Sea's Seven Booster Display (24 Pack) (ENG)",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-the-azure-seas-seven-op-14-booster-display-24-pack-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:10:14Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c57ffc58833d5ca6"
+   }
+  ]
+ }
+}

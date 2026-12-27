@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "skyfox",
+ "title": {
+  "en": "Skyfox Games",
+  "he": "Skyfox Games"
+ },
+ "url": "https://skyfoxgames.com/",
+ "supplier": "skyfox",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T10:25:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "The shop may limit or cancel pre-order quantities according to final availability.",
+    "he": "החנות רשאית להגביל או לבטל כמויות בהזמנה מוקדמת לפי הזמינות הסופית.",
+    "amount": null,
+    "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "excerpt": "reserves the right to limit or cancel preorder quantities as necessary based on final product availability",
+    "first_at": "2026-12-23T05:40:00Z",
+    "last_at": "2026-12-23T05:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0254fc7b977b5d0e"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Final allocations are not confirmed. Buyers who miss out get a full refund.",
+    "he": "ההקצאות הסופיות עוד לא אושרו. מי שלא יקבל מוצר יקבל החזר מלא.",
+    "amount": null,
+    "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:40:00Z",
+    "last_at": "2026-12-23T05:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fef26226df2702d1"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://skyfoxgames.com/meta.json",
+    "excerpt": "[\"*\",\"CA\",\"US\"]",
+    "first_at": "2026-12-23T19:53:06Z",
+    "last_at": "2026-12-23T19:53:06Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e0ce4c76aaedd910"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://skyfoxgames.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is in the product page's payment list.",
+    "he": "PayPal מופיע ברשימת אמצעי התשלום בעמוד המוצר.",
+    "amount": null,
+    "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "excerpt": "PayPal",
+    "first_at": "2026-12-23T05:40:00Z",
+    "last_at": "2026-12-23T05:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1753c53562fa2ba1"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The product page lists Visa, Mastercard, American Express, Diners Club and Discover.",
+    "he": "בעמוד המוצר מופיעים Visa, Mastercard, American Express, Diners Club ו-Discover.",
+    "amount": null,
+    "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:40:00Z",
+    "last_at": "2026-12-23T05:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ff781a28904febb5"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.2 of 5, 6 reviews",
+    "he": "4.2 מתוך 5, 6 ביקורות",
+    "amount": null,
+    "url": "https://ca.trustpilot.com/review/skyfoxgames.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0d2588b75316aced"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Good packing and fast shipping. Professional staff and quick answers. Extra card charges were only partly refunded. Early reviews complain about markups and manner.",
+    "he": "אריזה טובה ומשלוח מהיר. צוות מקצועי ותשובות מהירות. חיובי אשראי נוספים הוחזרו רק בחלקם. ביקורות מוקדמות מתלוננות על תמחור ויחס.",
+    "amount": null,
+    "url": "https://ca.trustpilot.com/review/skyfoxgames.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "365f13eaf1ae55b6"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 2,434 reviews",
+    "he": "4.7 מתוך 5, 2,434 ביקורות",
+    "amount": null,
+    "url": "https://sportscardsnearme.ca/ontario/oshawa/",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:25:00Z",
+    "last_at": "2026-12-24T10:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e69d72d4c80df91f"
+   }
+  ]
+ }
+}

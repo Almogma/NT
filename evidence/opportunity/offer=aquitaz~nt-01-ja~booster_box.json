@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:aquitaz/nt-01-ja/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Aquitaz",
+  "he": "NT-01 בוקס בוסטרים ב-Aquitaz"
+ },
+ "url": "https://aquitaz.se/en/collections/naruto-card-game-booster-box/products/naruto-card-game-naruto-booster-box-jp",
+ "supplier": "aquitaz",
+ "product": "nt-01-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T10:24:30Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/collections/naruto-card-game-booster-box/products/naruto-card-game-naruto-booster-box-jp",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261226-1023",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "price": [
+   {
+    "value": "SEK 1,337.00",
+    "he": null,
+    "amount": {
+     "minor": 133700,
+     "currency": "SEK"
+    },
+    "url": "https://aquitaz.se/en/collections/naruto-card-game-booster-box/products/naruto-card-game-naruto-booster-box-jp",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261226-1023",
+    "confidence": "low",
+    "fingerprint": "b5908a5733cfc75b"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game: Naruto Booster Box (JP)",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/collections/naruto-card-game-booster-box/products/naruto-card-game-naruto-booster-box-jp",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261226-1023",
+    "confidence": "low",
+    "fingerprint": "7282f6c3105a148b"
+   }
+  ]
+ }
+}

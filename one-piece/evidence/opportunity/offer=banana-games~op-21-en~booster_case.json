@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:banana-games/op-21-en/booster_case",
+ "title": {
+  "en": "OP-21 sealed case at Banana Games & Hobby",
+  "he": "OP-21 קייס סגור ב-Banana Games & Hobby"
+ },
+ "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-case-english-pre-order",
+ "supplier": "banana-games",
+ "product": "op-21-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-24T10:22:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-case-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "title": [
+   {
+    "value": "[PREORDER] One Piece Card Game - OP-21 - Booster Box Case (English) - 2027-08-20",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/one-piece-card-game-op21-booster-box-case-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9f1412869affa97f"
+   }
+  ]
+ }
+}

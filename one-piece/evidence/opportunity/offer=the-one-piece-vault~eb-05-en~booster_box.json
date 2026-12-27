@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-one-piece-vault/eb-05-en/booster_box",
+ "title": {
+  "en": "EB-05 booster box at The One Piece Vault",
+  "he": "EB-05 בוקס בוסטרים ב-The One Piece Vault"
+ },
+ "url": "https://www.theonepiecevault.com/products/eb05-booster-box-display-english",
+ "supplier": "the-one-piece-vault",
+ "product": "eb-05-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:45:23Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/eb05-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:45:23Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 193.00",
+    "he": null,
+    "amount": {
+     "minor": 19300,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/eb05-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:45:23Z",
+    "last_at": "2026-12-24T13:45:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7706d777e9f1cd7c"
+   },
+   {
+    "value": "USD 197.00",
+    "he": null,
+    "amount": {
+     "minor": 19700,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/eb05-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T02:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "31bd44b94be19b2e"
+   }
+  ],
+  "title": [
+   {
+    "value": "EB05 Booster Box Display (ENGLISH)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/eb05-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:45:23Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ad73465284fc5694"
+   }
+  ]
+ }
+}

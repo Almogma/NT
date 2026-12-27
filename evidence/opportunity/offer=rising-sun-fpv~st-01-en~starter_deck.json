@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:rising-sun-fpv/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Rising Sun FPV",
+  "he": "ST-01 חפיסת התחלה ב-Rising Sun FPV"
+ },
+ "url": "https://risingsunfpv.com/products/naruto-card-game-starter-deck-naruto-uzumaki-st-01",
+ "supplier": "rising-sun-fpv",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-25T13:57:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://risingsunfpv.com/products/naruto-card-game-starter-deck-naruto-uzumaki-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-25T13:57:00Z",
+    "last_at": "2026-12-25T13:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game ST-01 Naruto Uzumaki Starter Deck",
+    "he": null,
+    "amount": null,
+    "url": "https://risingsunfpv.com/products/naruto-card-game-starter-deck-naruto-uzumaki-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-25T13:57:00Z",
+    "last_at": "2026-12-25T13:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "f85efbec115da1ad"
+   }
+  ]
+ }
+}

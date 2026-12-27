@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:kantgame21/nt-01-ja/booster_box",
+ "title": {
+  "en": "NT-01 booster box at KantGame21",
+  "he": "NT-01 בוקס בוסטרים ב-KantGame21"
+ },
+ "url": "https://www.kantgame21.com/prodotto/naruto-card-game/",
+ "supplier": "kantgame21",
+ "product": "nt-01-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T10:24:30Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kantgame21.com/prodotto/naruto-card-game/",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 6,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 93.00",
+    "he": null,
+    "amount": {
+     "minor": 9300,
+     "currency": "USD"
+    },
+    "url": "https://www.kantgame21.com/prodotto/naruto-card-game/",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 6,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1023",
+    "confidence": "low",
+    "fingerprint": "19a9c57e3f64ae38"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto card game booster box JAP (PRE-ORDER)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kantgame21.com/prodotto/naruto-card-game/",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261226-1023",
+    "confidence": "low",
+    "fingerprint": "da41e8569a4ab67b"
+   },
+   {
+    "value": "NARUTO CARD GAME – PRE-ORDER (jap)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kantgame21.com/prodotto/naruto-card-game/",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bb8eafbd69b80255"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "163",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kantgame21.com/prodotto/naruto-card-game/",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:44.570614Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261226-1023",
+    "confidence": "low",
+    "fingerprint": "a0712feefe5a1f6d"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:p-rex-hobby/op-18-en/booster_box",
+ "title": {
+  "en": "OP-18 booster box at P-Rex Hobby",
+  "he": "OP-18 קופסת בוסטרים ב-P-Rex Hobby"
+ },
+ "url": "https://www.prexhobby.com/products/one-piece-cg-op-18-booster",
+ "supplier": "p-rex-hobby",
+ "product": "op-18-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-23T13:04:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/one-piece-cg-op-18-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 181.00",
+    "he": null,
+    "amount": {
+     "minor": 18100,
+     "currency": "CAD"
+    },
+    "url": "https://www.prexhobby.com/products/one-piece-cg-op-18-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4e29f54fe312ee52"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece CG OP-18 Booster",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/one-piece-cg-op-18-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "adebdbbfe941b879"
+   }
+  ]
+ }
+}

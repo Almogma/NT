@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "my-hobby-my",
+ "title": {
+  "en": "MY HOBBY",
+  "he": "MY HOBBY"
+ },
+ "url": "https://www.myhobby.com.my/",
+ "supplier": "my-hobby-my",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T09:44:07Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "The deposit is MYR 100 for a box and MYR 1,000 for a case.",
+    "he": "המקדמה היא 100 רינגיט לבוקס ו-1,000 רינגיט לקייס.",
+    "amount": null,
+    "url": "https://www.myhobby.com.my/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "11907b287431a53f"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.myhobby.com.my/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.myhobby.com.my/",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:44:07Z",
+    "last_at": "2026-12-26T09:44:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ]
+ }
+}

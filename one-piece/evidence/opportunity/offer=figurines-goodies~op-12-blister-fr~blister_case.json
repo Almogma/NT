@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:figurines-goodies/op-12-blister-fr/blister_case",
+ "title": {
+  "en": "OP-12 case of blisters at Figurines-Goodies",
+  "he": "OP-12 קייס בליסטרים ב-Figurines-Goodies"
+ },
+ "url": "https://www.figurines-goodies.com/10508-carton-de-24-boosters-sous-blisters-one-piece-op-12-l-heritage-du-maitre-carte-vf.html",
+ "supplier": "figurines-goodies",
+ "product": "op-12-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-26T23:12:45.146227Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/10508-carton-de-24-boosters-sous-blisters-one-piece-op-12-l-heritage-du-maitre-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-26T23:12:45.146227Z",
+    "times": 40,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52022816571.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/10508-carton-de-24-boosters-sous-blisters-one-piece-op-12-l-heritage-du-maitre-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:35Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 199.90",
+    "he": null,
+    "amount": {
+     "minor": 19990,
+     "currency": "EUR"
+    },
+    "url": "https://www.figurines-goodies.com/10508-carton-de-24-boosters-sous-blisters-one-piece-op-12-l-heritage-du-maitre-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-26T23:12:45.146227Z",
+    "times": 40,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52022816571.1",
+    "confidence": "medium",
+    "fingerprint": "ab7a3881fcce4c18"
+   },
+   {
+    "value": "EUR 199.90",
+    "he": null,
+    "amount": {
+     "minor": 19990,
+     "currency": "EUR"
+    },
+    "url": "https://www.figurines-goodies.com/10508-carton-de-24-boosters-sous-blisters-one-piece-op-12-l-heritage-du-maitre-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:35Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ab7a3881fcce4c18"
+   }
+  ],
+  "title": [
+   {
+    "value": "Carton De 24 Boosters Sous Blister One Piece OP-12 L'Héritage Du Maitre / VF",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/10508-carton-de-24-boosters-sous-blisters-one-piece-op-12-l-heritage-du-maitre-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:35Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "43045124f74f51db"
+   }
+  ]
+ }
+}

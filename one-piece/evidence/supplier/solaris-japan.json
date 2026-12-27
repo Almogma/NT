@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "solaris-japan",
+ "title": {
+  "en": "Solaris Japan",
+  "he": "Solaris Japan"
+ },
+ "url": "https://solarisjapan.com/",
+ "supplier": "solaris-japan",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T12:55:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://solarisjapan.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:07:30Z",
+    "last_at": "2026-12-23T19:07:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://solarisjapan.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.6 of 5, 5,349 reviews",
+    "he": "4.6 מתוך 5, 5,349 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/solarisjapan.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ac12e6760b0d3c98"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Items arrived fast and undamaged. A pre-order was delayed, with notice given in advance. Slow packing, even with express shipping paid. A damaged outer box with cut seals. Tariffs raised shipping costs sharply.",
+    "he": "פריטים הגיעו מהר ובלי נזק. הזמנה מוקדמת התעכבה, עם הודעה מראש. אריזה איטית, גם כששולם משלוח מהיר. אריזה חיצונית פגומה עם מדבקות חתוכות. מכסים העלו מאוד את עלות המשלוח.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/solarisjapan.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "9e9b6390accc9ab7"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled for a 10% fee up to 7 days before release, and 15% after that.",
+    "he": "אפשר לבטל הזמנה מוקדמת בעמלה של 10% עד 7 ימים לפני היציאה, ו-15% אחרי כן.",
+    "amount": null,
+    "url": "https://solarisjapan.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "57e3f6602299e9e2"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened items can be returned within 7 days with approval, for a 15% fee.",
+    "he": "אפשר להחזיר מוצר סגור תוך 7 ימים באישור מראש, בעמלה של 15%.",
+    "amount": null,
+    "url": "https://solarisjapan.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7ef91cf6a54f1d8b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://solarisjapan.com/pages/tokuteishotorihikiho",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://solarisjapan.com/pages/tokuteishotorihikiho",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://solarisjapan.com/pages/tokuteishotorihikiho",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "payments/crypto": [
+   {
+    "value": "Crypto is among the payment methods the shop lists.",
+    "he": "מטבעות דיגיטליים מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://solarisjapan.com/pages/tokuteishotorihikiho",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b41145aad7de6fd9"
+   }
+  ]
+ }
+}

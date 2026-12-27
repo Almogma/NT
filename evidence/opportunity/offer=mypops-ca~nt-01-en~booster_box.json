@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:mypops-ca/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at MyPops",
+  "he": "NT-01 קופסת בוסטרים ב-MyPops"
+ },
+ "url": "https://www.mypops.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-preorder",
+ "supplier": "mypops-ca",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T09:35:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mypops.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-preorder",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 349.99",
+    "he": null,
+    "amount": {
+     "minor": 34999,
+     "currency": "CAD"
+    },
+    "url": "https://www.mypops.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-preorder",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "2793cb63fce5716e"
+   }
+  ]
+ }
+}

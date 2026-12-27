@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "anime-market-il",
+ "title": {
+  "en": "Anime Market",
+  "he": "Anime Market"
+ },
+ "url": "https://anime-market.co.il/",
+ "supplier": "anime-market-il",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T19:00:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Cancellation without a defect costs up to 5% of the price or ILS 100, whichever is lower.",
+    "he": "ביטול שלא עקב פגם כרוך בדמי ביטול של עד 5% מהמחיר או 100 ש\"ח, הנמוך מביניהם.",
+    "amount": null,
+    "url": "https://anime-market.co.il/policies/refund-policy",
+    "excerpt": "בניכוי דמי ביטול בשיעור שלא יעלה על 5% ממחיר המוצר או 100 ש\"ח",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "61b3c482172c43e0"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://anime-market.co.il/meta.json",
+    "excerpt": null,
+    "first_at": "2026-10-19T07:28:00Z",
+    "last_at": "2026-10-19T07:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Express home delivery is listed at ILS 40 (the collection page also shows ILS 35).",
+    "he": "משלוח אקספרס עד הבית מופיע ב-40 ש\"ח (בעמוד הקולקציה מופיע גם 35 ש\"ח).",
+    "amount": null,
+    "url": "https://anime-market.co.il/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-09-29T23:57:00Z",
+    "last_at": "2026-09-29T23:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "03ab40b54b898463"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://anime-market.co.il/meta.json",
+    "excerpt": null,
+    "first_at": "2026-10-19T07:28:00Z",
+    "last_at": "2026-10-19T07:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ]
+ }
+}

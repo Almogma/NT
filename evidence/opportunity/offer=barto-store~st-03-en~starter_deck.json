@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:barto-store/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Barto Store",
+  "he": "ST-03 חפיסת התחלה ב-Barto Store"
+ },
+ "url": "https://bartostore.es/producto/naruto-card-game-st-03-%C2%B7-mazo-de-inicio-gaara-ingles/",
+ "supplier": "barto-store",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-24T16:29:29Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bartostore.es/producto/naruto-card-game-st-03-%C2%B7-mazo-de-inicio-gaara-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 24.00",
+    "he": null,
+    "amount": {
+     "minor": 2400,
+     "currency": "EUR"
+    },
+    "url": "https://bartostore.es/producto/naruto-card-game-st-03-%C2%B7-mazo-de-inicio-gaara-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "low",
+    "fingerprint": "5e6358a2d53a551a"
+   }
+  ]
+ }
+}

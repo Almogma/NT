@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "il-covo-del-nerd",
+ "title": {
+  "en": "Il Covo del Nerd",
+  "he": "Il Covo del Nerd"
+ },
+ "url": "https://www.ilcovodelnerd.com/",
+ "supplier": "il-covo-del-nerd",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T15:26:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:25Z",
+    "last_at": "2026-12-24T15:19:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "EUR 24.90 to Europe with DHL Express.",
+    "he": "24.90 אירו לאירופה עם DHL Express.",
+    "amount": null,
+    "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:25Z",
+    "last_at": "2026-12-24T15:19:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "23b6971ebe2c2eb6"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "The buyer can withdraw within 30 days of delivery, by registered letter or certified email.",
+    "he": "הקונה יכול לבטל תוך 30 יום מהמסירה, בדואר רשום או במייל מאושר.",
+    "amount": null,
+    "url": "https://www.ilcovodelnerd.com/termini-e-condizioni-di-vendita/",
+    "excerpt": "entro il termine di 30 giorni dalla consegna della merce",
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7f9cfdd39fb52e9a"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Refunds are made within 30 days of receiving the goods back.",
+    "he": "ההחזר מתבצע תוך 30 יום מקבלת המוצרים בחזרה.",
+    "amount": null,
+    "url": "https://www.ilcovodelnerd.com/termini-e-condizioni-di-vendita/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "de149cac246fd375"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.ilcovodelnerd.com/termini-e-condizioni-di-vendita/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.ilcovodelnerd.com/termini-e-condizioni-di-vendita/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.ilcovodelnerd.com/termini-e-condizioni-di-vendita/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.6 of 5, 2,851 reviews",
+    "he": "4.6 מתוך 5, 2,851 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/ilcovodelnerd.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e529a76d1e26c09c"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast shipping and secure packaging. Quick, helpful support. Orders delayed before Christmas. The shop answered that the carrier and the season were the cause. A pre-order was late and the shop said little about it.",
+    "he": "משלוח מהיר ואריזה בטוחה. שירות מהיר ועוזר. הזמנות התעכבו לפני חג המולד. החנות ענתה שהסיבה היא חברת השליחות והעונה. הזמנה מוקדמת התעכבה, והחנות כמעט לא עדכנה.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/ilcovodelnerd.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b2aedf615d758bf8"
+   }
+  ]
+ }
+}

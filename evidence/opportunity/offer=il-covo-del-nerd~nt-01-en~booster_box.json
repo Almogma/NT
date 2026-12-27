@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:il-covo-del-nerd/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Il Covo del Nerd",
+  "he": "NT-01 בוקס בוסטרים ב-Il Covo del Nerd"
+ },
+ "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+ "supplier": "il-covo-del-nerd",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T22:28:04.313409Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:25Z",
+    "last_at": "2026-12-26T22:28:04.313409Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-2223",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "title": [
+   {
+    "value": "Box Naruto Card Game NT-01 Enter: Naruto Uzumaki ENG",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:25Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-2223",
+    "confidence": "low",
+    "fingerprint": "37291b9e1b0b4287"
+   }
+  ]
+ }
+}

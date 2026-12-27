@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:s-games/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at S-Games",
+  "he": "NT-01 בוקס בוסטרים ב-S-Games"
+ },
+ "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
+ "supplier": "s-games",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T14:26:30.226421Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:30:59.733098Z",
+    "last_at": "2026-12-26T14:26:30.226421Z",
+    "times": 10,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51625226431.1",
+    "last_run": "github:51960957498.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:48:00Z",
+    "last_at": "2026-12-24T13:01:18Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 140.00",
+    "he": null,
+    "amount": {
+     "minor": 14000,
+     "currency": "EUR"
+    },
+    "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:30:59.733098Z",
+    "last_at": "2026-12-26T14:26:30.226421Z",
+    "times": 10,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51625226431.1",
+    "last_run": "github:51960957498.1",
+    "confidence": "medium",
+    "fingerprint": "824e48257a028b97"
+   },
+   {
+    "value": "EUR 140.00",
+    "he": null,
+    "amount": {
+     "minor": 14000,
+     "currency": "EUR"
+    },
+    "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:48:00Z",
+    "last_at": "2026-12-24T13:01:18Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "824e48257a028b97"
+   }
+  ]
+ }
+}

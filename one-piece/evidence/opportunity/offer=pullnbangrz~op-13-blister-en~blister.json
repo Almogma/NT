@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:pullnbangrz/op-13-blister-en/blister",
+ "title": {
+  "en": "OP-13 blister at PullNBangrz",
+  "he": "OP-13 בליסטר ב-PullNBangrz"
+ },
+ "url": "https://www.pullnbangrz.com/products/op",
+ "supplier": "pullnbangrz",
+ "product": "op-13-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-24T19:41:25Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pullnbangrz.com/products/op",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 22.99",
+    "he": null,
+    "amount": {
+     "minor": 2299,
+     "currency": "USD"
+    },
+    "url": "https://www.pullnbangrz.com/products/op",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5faf13df1a68d683"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece TCG OP-13 Carrying On His Will Sleeved Booster Pack",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pullnbangrz.com/products/op",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "abe31369c215dfa7"
+   }
+  ]
+ }
+}

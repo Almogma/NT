@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:isle-of-games/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Isle of Games",
+  "he": "ST-01 חפיסת התחלה ב-Isle of Games"
+ },
+ "url": "https://isleofgamesaz.com/products/naruto-tcg-starter-deck?variant=67949139263543",
+ "supplier": "isle-of-games",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T07:50:30Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://isleofgamesaz.com/products/naruto-tcg-starter-deck?variant=67949139263543",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 29.99",
+    "he": null,
+    "amount": {
+     "minor": 2999,
+     "currency": "USD"
+    },
+    "url": "https://isleofgamesaz.com/products/naruto-tcg-starter-deck?variant=67949139263543",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "943c2d2ec9cb632a"
+   }
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "japan-figure",
+ "title": {
+  "en": "Japan Figure Store",
+  "he": "Japan Figure Store"
+ },
+ "url": "https://japan-figure.com/",
+ "supplier": "japan-figure",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://japan-figure.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://japan-figure.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears in the payment list.",
+    "he": "PayPal מופיע ברשימת אמצעי התשלום.",
+    "amount": null,
+    "url": "https://japan-figure.com/products/bandai-digimon-card-game-abyss-of-x-bt-28-japanese-booster-box-24-packs",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9cf919ebffbe9afa"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Visa, Mastercard, JCB and American Express are listed.",
+    "he": "Visa, Mastercard, JCB ו-American Express מופיעים ברשימה.",
+    "amount": null,
+    "url": "https://japan-figure.com/products/bandai-digimon-card-game-abyss-of-x-bt-28-japanese-booster-box-24-packs",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b260ad849b3336bb"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is listed.",
+    "he": "Apple Pay מופיע ברשימה.",
+    "amount": null,
+    "url": "https://japan-figure.com/products/bandai-digimon-card-game-abyss-of-x-bt-28-japanese-booster-box-24-packs",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4332d2326ecc7d9a"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is listed.",
+    "he": "Google Pay מופיע ברשימה.",
+    "amount": null,
+    "url": "https://japan-figure.com/products/bandai-digimon-card-game-abyss-of-x-bt-28-japanese-booster-box-24-packs",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ca3805c8216973e0"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.5 of 5, 1,271 reviews",
+    "he": "4.5 מתוך 5, 1,271 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/japan-figure.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "326afe8d1ec8793b"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery and secure packing, including to New Zealand and the UK. Delays were resolved well once the buyer followed up. Orders were cancelled after payment, booster boxes included, with the store citing pricing errors. A booster box pre-order had no dispatch update for weeks after release, until the buyer asked. A 10% fee was taken for cancelling a pre-order months ahead. Shipping abroad is called expensive.",
+    "he": "משלוח מהיר ואריזה בטוחה, גם לניו זילנד ולבריטניה. עיכובים נפתרו היטב אחרי שהקונה פנה. הזמנות בוטלו אחרי התשלום, כולל בוסטר בוקסים, והחנות הסבירה זאת בטעויות מחיר. בהזמנה מוקדמת של בוסטר בוקס לא היה עדכון משלוח שבועות אחרי היציאה, עד שהקונה פנה. נגבתה עמלה של 10% על ביטול הזמנה מוקדמת חודשים מראש. המשלוח לחו״ל מתואר כיקר.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/japan-figure.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "6e33f4ad727ca5ac"
+   }
+  ]
+ }
+}

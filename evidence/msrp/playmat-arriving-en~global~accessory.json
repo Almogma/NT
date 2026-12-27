@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "playmat-arriving-en/global/accessory",
+ "title": {
+  "en": "Official price of Official Playmat -Arriving in 2027- accessory (global)",
+  "he": "המחיר הרשמי של Official Playmat -Arriving in 2027- accessory (global)"
+ },
+ "url": "https://www.naruto-cardgame.com/en/news/nycc-2026.php",
+ "supplier": null,
+ "product": "playmat-arriving-en",
+ "unit": "accessory",
+ "updated_at": "2026-12-26T04:28:08.400868Z",
+ "facts": {
+  "state": [
+   {
+    "value": "published",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/news/nycc-2026.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-26T04:28:08.400868Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-0423",
+    "confidence": "high",
+    "fingerprint": "e41adfc0670b4e17"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 35.00",
+    "he": null,
+    "amount": {
+     "minor": 3500,
+     "currency": "USD"
+    },
+    "url": "https://www.naruto-cardgame.com/en/news/nycc-2026.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-26T04:28:08.400868Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-0423",
+    "confidence": "high",
+    "fingerprint": "a530d1a30c296f3b"
+   }
+  ]
+ }
+}

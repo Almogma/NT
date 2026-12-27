@@ -1,0 +1,335 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "aquitaz",
+ "title": {
+  "en": "Aquitaz",
+  "he": "Aquitaz"
+ },
+ "url": "https://aquitaz.se/",
+ "supplier": "aquitaz",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T22:27:49Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Aquitaz takes B2B account applications from shops and resellers, including international enquiries subject to shipping and import rules.",
+    "he": "Aquitaz מקבלת בקשות לחשבון B2B מחנויות ומשווקים, כולל פניות בינלאומיות בכפוף לאפשרויות המשלוח ולדרישות הייבוא.",
+    "amount": null,
+    "url": "https://aquitaz.se/en/pages/b2b-page",
+    "excerpt": "International wholesale enquiries are also welcome, subject to shipping availability and applicable import requirements.",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "535e84e24ef34470"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order is binding, but can be cancelled free of charge before it is sent.",
+    "he": "הזמנה מוקדמת מחייבת, אבל אפשר לבטל אותה בלי עלות לפני המשלוח.",
+    "amount": null,
+    "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+    "excerpt": "Pre-orders are binding.",
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "38c1c94ab5b7df79"
+   },
+   {
+    "value": "The shop may reduce or cancel orders if the maker or distributor cannot supply enough.",
+    "he": "החנות רשאית להקטין כמויות או לבטל הזמנות אם היצרן או המפיץ לא יספקו מספיק.",
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3388a26fceae0780"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The shop's page lists PayPal as a payment method.",
+    "he": "בדף החנות PayPal מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d3ed92bd27b32559"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.9 of 5, 111 reviews",
+    "he": "2.9 מתוך 5, 111 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/aquitaz.se?page=2",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4b7c010081b44d58"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Two buyers report paid orders that never came, one a One Piece box. The store says it found no matching order. Orders were cancelled after the buyer asked to keep them. Mocking or combative replies. Others praise fast shipping and good packing. Good support during a late delivery. A pre-ordered product did not arrive, and the store blamed a parcel lost on the way from its supplier.",
+    "he": "שני קונים מדווחים על הזמנות ששולמו ולא הגיעו, אחת מהן בוקס One Piece. החנות אומרת שלא מצאה הזמנה מתאימה. הזמנות בוטלו אחרי שהקונה ביקש להשאיר אותן. תשובות לועגות או מתנצחות. אחרים משבחים משלוח מהיר ואריזה טובה. תמיכה טובה בזמן משלוח שהתעכב. מוצר בהזמנה מוקדמת לא הגיע, והחנות תלתה זאת בחבילה שאבדה בדרך מהספק.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/aquitaz.se?page=2",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b8c9393df255e564"
+   },
+   {
+    "value": "Two buyers report paid orders that never came, one a One Piece box. The store says it found no matching order. Orders were cancelled after the buyer asked to keep them. Mocking or combative replies. Others praise fast shipping and good packing. Good support during a late delivery.",
+    "he": "שני קונים מדווחים על הזמנות ששולמו ולא הגיעו, אחת מהן בוקס One Piece. החנות אומרת שלא מצאה הזמנה מתאימה. הזמנות בוטלו אחרי שהקונה ביקש להשאיר אותן. תשובות לועגות או מתנצחות. אחרים משבחים משלוח מהיר ואריזה טובה. תמיכה טובה בזמן משלוח שהתעכב.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/aquitaz.se?page=2",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "0888148ba1f581b5"
+   }
+  ],
+  "allocation_terms/basis": [
+   {
+    "value": "The shop may adjust quantities or cancel orders if the maker or its distributors cannot deliver enough.",
+    "he": "החנות רשאית לשנות כמויות או לבטל הזמנות אם היצרן או המפיצים שלה לא יספקו מספיק.",
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+    "excerpt": "reserve the right to adjust ordered quantities or cancel orders",
+    "first_at": "2026-12-24T10:27:00Z",
+    "last_at": "2026-12-24T10:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f8b7706bd69cc87e"
+   }
+  ],
+  "allocation_terms/reducible": [
+   {
+    "value": "The shop may adjust quantities or cancel orders if the maker or its distributors cannot deliver enough.",
+    "he": "החנות רשאית לשנות כמויות או לבטל הזמנות אם היצרן או המפיצים שלה לא יספקו מספיק.",
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+    "excerpt": "reserve the right to adjust ordered quantities or cancel orders",
+    "first_at": "2026-12-24T10:27:00Z",
+    "last_at": "2026-12-24T10:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f8b7706bd69cc87e"
+   }
+  ],
+  "allocation": [
+   {
+    "value": "The shop may limit the quantity for each buyer, and may refuse or cancel an order, pre-orders included.",
+    "he": "החנות רשאית להגביל כמות לכל קונה, ולסרב להזמנה או לבטל אותה, גם הזמנה מוקדמת.",
+    "amount": null,
+    "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "97fc0dae722be4d4"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened goods can be returned within 14 days, and the buyer pays the postage. The refund follows within 14 days.",
+    "he": "אפשר להחזיר מוצר שלא נפתח בתוך 14 יום, והקונה משלם על המשלוח. ההחזר בתוך 14 יום.",
+    "amount": null,
+    "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d8c296d73876532c"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, PostNord",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ba180c6f22882750"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Shipping abroad is priced at checkout. The buyer pays duties and taxes.",
+    "he": "מחיר המשלוח לחו\"ל מופיע בקופה. הקונה משלם מכס ומיסים.",
+    "amount": null,
+    "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3efd3614107ad6f9"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are accepted.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5dbe25f7385048e5"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna is accepted.",
+    "he": "מקבלת תשלום ב-Klarna.",
+    "amount": null,
+    "url": "https://aquitaz.se/en/pages/general-terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "807b50d901dc5605"
+   }
+  ]
+ }
+}

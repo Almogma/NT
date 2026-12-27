@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "toywiz",
+ "title": {
+  "en": "ToyWiz",
+  "he": "ToyWiz"
+ },
+ "url": "https://toywiz.com/",
+ "supplier": "toywiz",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T19:51:54Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "The page says unopened products can be returned within 30 days for a full refund.",
+    "he": "לפי הדף, אפשר להחזיר מוצרים שלא נפתחו תוך 30 יום ולקבל החזר מלא.",
+    "amount": null,
+    "url": "https://toywiz.com/enter-naruto-uzumaki-booster-box-nt-01-24-packs/",
+    "excerpt": null,
+    "first_at": "2026-12-23T18:59:30Z",
+    "last_at": "2026-12-23T18:59:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f39b9524007ebd41"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/shipping-returns/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Some products cannot be shipped abroad. The page does not say which.",
+    "he": "חלק מהמוצרים לא נשלחים לחו\"ל. הדף לא מציין אילו.",
+    "amount": null,
+    "url": "https://toywiz.com/shipping-returns/",
+    "excerpt": "some products cannot be shipped to international destinations",
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "18725eac699cfade"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.3 of 5, 1,471 reviews",
+    "he": "3.3 מתוך 5, 1,471 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/toywiz.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-24T19:51:54Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "99674910263ea18a"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Pre-orders were cancelled after months or never came. Items never received, or received almost a year after release. A damaged item with no solution. Others report quick delivery and careful packing.",
+    "he": "הזמנות מוקדמות בוטלו אחרי חודשים או לא הגיעו. פריטים שלא התקבלו, או שהתקבלו כמעט שנה אחרי היציאה. פריט פגום בלי פתרון. אחרים מדווחים על משלוח מהיר ואריזה קפדנית.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/toywiz.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-24T19:51:54Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "82c64c8145eaf0b3"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "UPS, USPS",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/international-orders/",
+    "excerpt": null,
+    "first_at": "2026-10-19T15:51:00Z",
+    "last_at": "2026-10-19T15:51:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "234d6051cf62634f"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/shipping-info/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:42:20Z",
+    "last_at": "2026-12-24T19:42:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "3.9 of 5, 687 reviews",
+    "he": "3.9 מתוך 5, 687 ביקורות",
+    "amount": null,
+    "url": "https://cardshophub.com/states/ny/nanuet/toywiz/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:50:00Z",
+    "last_at": "2026-12-24T19:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a7db6abbed0c9cf4"
+   }
+  ]
+ }
+}

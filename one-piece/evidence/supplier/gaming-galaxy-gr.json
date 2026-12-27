@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gaming-galaxy-gr",
+ "title": {
+  "en": "Gaming Galaxy",
+  "he": "Gaming Galaxy"
+ },
+ "url": "https://ggalaxy.gr/",
+ "supplier": "gaming-galaxy-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T09:31:19Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://ggalaxy.gr/tropoi-apostolis",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:52:00Z",
+    "last_at": "2026-12-26T08:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://ggalaxy.gr/tropoi-apostolis",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:52:00Z",
+    "last_at": "2026-12-26T08:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "5 of 5, 45 reviews",
+    "he": "5 מתוך 5, 45 ביקורות",
+    "amount": null,
+    "url": "https://www.skroutz.gr/shop/3940/G-Galaxy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "910b435756e4808b"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Nearly all ratings of packing and shipping are positive: 641 of 648 over the years.",
+    "he": "כמעט כל הדירוגים על אריזה ומשלוח חיוביים: 641 מתוך 648 לאורך השנים.",
+    "amount": null,
+    "url": "https://www.skroutz.gr/shop/3940/G-Galaxy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f0aa4cc9da8edeab"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be cancelled by phone before it ships.",
+    "he": "אפשר לבטל הזמנה בטלפון לפני שהיא נשלחת.",
+    "amount": null,
+    "url": "https://ggalaxy.gr/epistrofes",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2548f5bedfddee93"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns are accepted within 14 days of delivery, unopened and unused.",
+    "he": "אפשר להחזיר מוצר סגור שלא נעשה בו שימוש בתוך 14 יום מהמסירה.",
+    "amount": null,
+    "url": "https://ggalaxy.gr/epistrofes",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d67a14b8b41a83a5"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://ggalaxy.gr/",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ]
+ }
+}

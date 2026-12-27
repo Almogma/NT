@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-13-blister-fr",
+ "title": {
+  "en": "OP-13 Blister Successeurs",
+  "he": "OP-13 Blister Successeurs"
+ },
+ "url": "https://playshop.fr/collections/one-piece-blister",
+ "supplier": null,
+ "product": "op-13-blister-fr",
+ "unit": null,
+ "updated_at": "2026-12-24T11:14:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-13",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "82b9dc5744e91c23"
+   }
+  ],
+  "name": [
+   {
+    "value": "Blister Successeurs",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f03638e9e5752eed"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2025-11-07",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "057cd3c8b2a7c802"
+   }
+  ],
+  "packaging/blister_case": [
+   {
+    "value": "24 × blister",
+    "he": "24 × בליסטר",
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-case-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "159f93da9617f6bb"
+   }
+  ],
+  "barcode/blister_case": [
+   {
+    "value": "4582769865619",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/10971-carton-de-24-boosters-sous-blisters-one-piece-op-13-successeurs-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "94a2f445c06af55a"
+   }
+  ]
+ }
+}

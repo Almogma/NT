@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "omotenashi-tcg",
+ "title": {
+  "en": "Omotenashi TCG",
+  "he": "Omotenashi TCG"
+ },
+ "url": "https://omotenashitcg.com/",
+ "supplier": "omotenashi-tcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T08:10:51Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "An order can be cancelled within 24 hours if it has not been sent.",
+    "he": "אפשר לבטל הזמנה תוך 24 שעות אם היא עוד לא נשלחה.",
+    "amount": null,
+    "url": "https://omotenashitcg.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ad413b22868470f9"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://omotenashitcg.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://omotenashitcg.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://omotenashitcg.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://omotenashitcg.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns are accepted only for faulty or wrong items, within 14 days of delivery.",
+    "he": "החזרה אפשרית רק במוצר פגום או שגוי, בתוך 14 יום מהמסירה.",
+    "amount": null,
+    "url": "https://omotenashitcg.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "360196e5274b5e31"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.1 of 5, 55 reviews",
+    "he": "4.1 מתוך 5, 55 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/omotenashitcg.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0497c7f0248d9d83"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery and careful packing. Genuine cards at good prices. Several buyers say a parcel did not arrive or was weeks late. One got the money back only through PayPal. Several buyers were refused a refund, for a late pre-order, a parcel sent back by customs or a price they thought too high.",
+    "he": "משלוח מהיר ואריזה קפדנית. קלפים מקוריים במחירים טובים. כמה קונים מספרים שחבילה לא הגיעה או איחרה בשבועות. אחד קיבל את הכסף חזרה רק דרך PayPal. כמה קונים קיבלו סירוב להחזר כספי: על הזמנה מוקדמת שהתעכבה, על חבילה שהוחזרה מהמכס ועל מחיר שנראה להם גבוה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/omotenashitcg.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c18c9206a06e6d63"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.8 of 5, 1,322 reviews",
+    "he": "4.8 מתוך 5, 1,322 ביקורות",
+    "amount": null,
+    "url": "https://judge.me/reviews/stores/omotenashitcg.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ea7043257d469399"
+   }
+  ]
+ }
+}

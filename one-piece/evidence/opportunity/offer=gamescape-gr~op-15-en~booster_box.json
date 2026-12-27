@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gamescape-gr/op-15-en/booster_box",
+ "title": {
+  "en": "OP-15 booster box at Gamescape",
+  "he": "OP-15 בוקס בוסטרים ב-Gamescape"
+ },
+ "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op15-booster-box-24-boosters-en/",
+ "supplier": "gamescape-gr",
+ "product": "op-15-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:59:10Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op15-booster-box-24-boosters-en/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:59:10Z",
+    "last_at": "2026-12-24T13:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 280.00",
+    "he": null,
+    "amount": {
+     "minor": 28000,
+     "currency": "EUR"
+    },
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op15-booster-box-24-boosters-en/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:59:10Z",
+    "last_at": "2026-12-24T13:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "67304318916365de"
+   }
+  ],
+  "title": [
+   {
+    "value": "ONE PIECE CARD GAME - OP15 Booster Box (24 boosters) - EN",
+    "he": null,
+    "amount": null,
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op15-booster-box-24-boosters-en/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:59:10Z",
+    "last_at": "2026-12-24T13:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "627580b8923eb977"
+   }
+  ]
+ }
+}

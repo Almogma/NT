@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "manga-comics-market",
+ "title": {
+  "en": "Manga Comics Market",
+  "he": "Manga Comics Market"
+ },
+ "url": "https://www.mangacomicsmarket.it/",
+ "supplier": "manga-comics-market",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T15:26:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mangacomicsmarket.it/faq",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:00Z",
+    "last_at": "2026-12-24T15:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://www.mangacomicsmarket.it/faq",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:00Z",
+    "last_at": "2026-12-24T15:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55e8168770782ecc"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.mangacomicsmarket.it/faq",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:00Z",
+    "last_at": "2026-12-24T15:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.8 of 5, 33 reviews",
+    "he": "3.8 מתוך 5, 33 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/mangacomicsmarket.it",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0df1472b15e77bc9"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast shipping and good packaging. Paid orders were cancelled because items were not available. Refunds came late, and some buyers used PayPal to get their money back. One buyer reports comics that never arrived and no answer from the seller.",
+    "he": "משלוח מהיר ואריזה טובה. הזמנות ששולמו בוטלו כי המוצרים לא היו זמינים. ההחזרים התעכבו, וחלק מהקונים נעזרו ב-PayPal כדי לקבל את הכסף. קונה אחד מדווח על קומיקס שלא הגיע ועל מוכר שלא ענה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/mangacomicsmarket.it",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "ea2be811f330add6"
+   }
+  ]
+ }
+}

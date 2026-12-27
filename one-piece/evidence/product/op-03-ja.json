@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-03-ja",
+ "title": {
+  "en": "OP-03 Booster Pack Pillars of Strength",
+  "he": "OP-03 Booster Pack Pillars of Strength"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/boosters/op03.php",
+ "supplier": null,
+ "product": "op-03-ja",
+ "unit": null,
+ "updated_at": "2026-12-23T22:49:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-03",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op03.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b4d26a17ac15a8ab"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack Pillars of Strength",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op03.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1561d9ac2571719c"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2023-02-11",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op03.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b4405c8690f8b799"
+   }
+  ]
+ }
+}

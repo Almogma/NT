@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:awesome-card-shop/op-17-blister-en/blister",
+ "title": {
+  "en": "OP-17 blister at The Awesome Card Shop",
+  "he": "OP-17 בליסטר ב-The Awesome Card Shop"
+ },
+ "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+ "supplier": "awesome-card-shop",
+ "product": "op-17-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-26T23:06:18.218311Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:54:50.127333Z",
+    "last_at": "2026-12-26T23:06:18.218311Z",
+    "times": 75,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51665123526.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 14.75",
+    "he": null,
+    "amount": {
+     "minor": 1475,
+     "currency": "USD"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:54:50.127333Z",
+    "last_at": "2026-12-26T23:06:18.218311Z",
+    "times": 75,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51665123526.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "5d22328fe223e80e"
+   },
+   {
+    "value": "USD 14.75",
+    "he": null,
+    "amount": {
+     "minor": 1475,
+     "currency": "USD"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5d22328fe223e80e"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece The World's Strongest Warriors (OP-17) Sleeved Booster Pack",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5c146b00853ad30c"
+   }
+  ]
+ }
+}

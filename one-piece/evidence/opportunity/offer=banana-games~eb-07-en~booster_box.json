@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:banana-games/eb-07-en/booster_box",
+ "title": {
+  "en": "EB-07 booster box at Banana Games & Hobby",
+  "he": "EB-07 בוקס בוסטרים ב-Banana Games & Hobby"
+ },
+ "url": "https://bananagames.ca/products/preorder-one-piece-card-game-eb-07-booster-box-english-2027-07-23",
+ "supplier": "banana-games",
+ "product": "eb-07-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T19:33:39.260879Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-eb-07-booster-box-english-2027-07-23",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:04:55.259368Z",
+    "last_at": "2026-12-24T19:33:39.260879Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610833839.1",
+    "last_run": "github:51653226609.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-eb-07-booster-box-english-2027-07-23",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 249.95",
+    "he": null,
+    "amount": {
+     "minor": 24995,
+     "currency": "CAD"
+    },
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-eb-07-booster-box-english-2027-07-23",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:04:55.259368Z",
+    "last_at": "2026-12-24T19:33:39.260879Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610833839.1",
+    "last_run": "github:51653226609.1",
+    "confidence": "medium",
+    "fingerprint": "e794a344798b468f"
+   },
+   {
+    "value": "CAD 249.95",
+    "he": null,
+    "amount": {
+     "minor": 24995,
+     "currency": "CAD"
+    },
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-eb-07-booster-box-english-2027-07-23",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e794a344798b468f"
+   }
+  ],
+  "title": [
+   {
+    "value": "[PREORDER] One Piece Card Game - EB-07 - Booster Box (English) - 2027-07-23",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-eb-07-booster-box-english-2027-07-23",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7492fa74223a902a"
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-08-ja",
+ "title": {
+  "en": "OP-08 Booster Pack Two Legends",
+  "he": "OP-08 Booster Pack Two Legends"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/boosters/op08.php",
+ "supplier": null,
+ "product": "op-08-ja",
+ "unit": null,
+ "updated_at": "2026-12-23T22:49:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-08",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op08.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8edc04f9ee8447b7"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack Two Legends",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op08.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8b130cd337677989"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2024-05-25",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op08.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1e9cc57cc32ec7da"
+   }
+  ]
+ }
+}

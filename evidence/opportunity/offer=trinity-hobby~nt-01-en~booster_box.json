@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:trinity-hobby/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Trinity Hobby",
+  "he": "NT-01 קופסת בוסטרים ב-Trinity Hobby"
+ },
+ "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+ "supplier": "trinity-hobby",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-23T02:57:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 269.99",
+    "he": null,
+    "amount": {
+     "minor": 26999,
+     "currency": "CAD"
+    },
+    "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "2b4a68d90c8e21d3"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "efantasy-gr",
+ "title": {
+  "en": "eFantasy",
+  "he": "eFantasy"
+ },
+ "url": "https://www.efantasy.gr/",
+ "supplier": "efantasy-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T06:40:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders must be paid in full in advance and cannot be returned.",
+    "he": "הזמנה מוקדמת משולמת מראש במלואה ואי אפשר להחזיר אותה.",
+    "amount": null,
+    "url": "https://www.efantasy.gr/en/faq",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6526eb0e0593a736"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.efantasy.gr/en/faq",
+    "excerpt": "ship worldwide using DHL courier service",
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a55810d948b9c25b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL",
+    "he": null,
+    "amount": null,
+    "url": "https://www.efantasy.gr/en/faq",
+    "excerpt": "ship worldwide using DHL courier service",
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "54cb51032edd5804"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.efantasy.gr/en/faq",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.efantasy.gr/en/faq",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer appears among the payment methods.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.efantasy.gr/en/faq",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "17d2d06bd03b8785"
+   }
+  ],
+  "risks/cancelled_preorder": [
+   {
+    "value": "Several Trustpilot reviewers from different countries say card pre-orders were cancelled after months, citing allocation limits. 52% of 52 reviews give one star.",
+    "he": "כמה מבקרים ממדינות שונות כותבים ב-Trustpilot שהזמנות מוקדמות של קלפים בוטלו אחרי חודשים בגלל הקצאה. 52% מתוך 52 ביקורות הן של כוכב אחד.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/efantasy.gr",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:40:00Z",
+    "last_at": "2026-12-24T06:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "aec966f8493d8c3a"
+   }
+  ],
+  "risks/refund_not_paid": [
+   {
+    "value": "At least eight reviewers say a refund for a cancelled pre-order did not arrive. Some opened payment disputes. We could not confirm the reports.",
+    "he": "לפחות שמונה מבקרים כותבים שהחזר על הזמנה מוקדמת שבוטלה לא הגיע. חלקם פתחו מחלוקת על התשלום. לא הצלחנו לאמת את הדיווחים.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/efantasy.gr",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:40:00Z",
+    "last_at": "2026-12-24T06:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "852963c6b1368844"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2 of 5, 52 reviews",
+    "he": "2 מתוך 5, 52 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/efantasy.gr",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:40:00Z",
+    "last_at": "2026-12-24T06:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ff69323ce5e6c63f"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "At least eight buyers wrote between June and December 2026 that a refund for a cancelled pre-order had not arrived. Some opened payment disputes. Card pre-orders were cancelled after months of waiting, often because of allocations. Emails about orders were not answered. Goods in stock arrived quickly, also outside Greece.",
+    "he": "לפחות שמונה קונים כתבו בין יוני לדצמבר 2026 שהחזר על הזמנה מוקדמת שבוטלה לא הגיע. חלקם פתחו מחלוקת על התשלום. הזמנות מוקדמות של קלפים בוטלו אחרי חודשים של המתנה, הרבה פעמים בגלל הקצאות. מיילים על הזמנות נשארו בלי מענה. מוצרים שהיו במלאי הגיעו מהר, גם מחוץ ליוון.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/efantasy.gr",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:40:00Z",
+    "last_at": "2026-12-24T06:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b0374787212b289d"
+   }
+  ]
+ }
+}

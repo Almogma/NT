@@ -1,0 +1,261 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "magic-island-cy",
+ "title": {
+  "en": "Magic Island",
+  "he": "Magic Island"
+ },
+ "url": "https://magicisland.store/",
+ "supplier": "magic-island-cy",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T14:03:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders ship once the product is released. If an item cannot be supplied, the payment is refunded in full.",
+    "he": "הזמנה מוקדמת נשלחת אחרי שהמוצר יוצא. אם אי אפשר לספק פריט, התשלום מוחזר במלואו.",
+    "amount": null,
+    "url": "https://magicisland.store/terms-and-conditions/",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3b727fd723237e98"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened goods can be returned within 14 days of delivery. The buyer pays for the return, and damage must be reported within 48 hours.",
+    "he": "אפשר להחזיר מוצרים סגורים תוך 14 יום מהמסירה. הקונה משלם על ההחזרה, ועל נזק צריך להודיע תוך 48 שעות.",
+    "amount": null,
+    "url": "https://magicisland.store/refund_returns/",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f2da5eeedc1a83cb"
+   },
+   {
+    "value": "Has a 14-day return policy.",
+    "he": "אפשר להחזיר תוך 14 יום.",
+    "amount": null,
+    "url": "https://magicisland.store/product-category/trading-card-games/one-piece-card-game/",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "aa1f16bd3bf736ed"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "Pre-orders ship once the product is released. If an item cannot be supplied, the payment is refunded in full.",
+    "he": "הזמנה מוקדמת נשלחת אחרי שהמוצר יוצא. אם אי אפשר לספק פריט, התשלום מוחזר במלואו.",
+    "amount": null,
+    "url": "https://magicisland.store/terms-and-conditions/",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3b727fd723237e98"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://magicisland.store/shipping-policy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Cyprus Post",
+    "he": null,
+    "amount": null,
+    "url": "https://magicisland.store/shipping-policy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "00fe5509d874c2f2"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Calculated at checkout.",
+    "he": "מחושב בקופה.",
+    "amount": null,
+    "url": "https://magicisland.store/shipping-policy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9ef82a3e4e71b3e0"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "7 to 21 business days for international orders.",
+    "he": "7 עד 21 ימי עסקים להזמנות בינלאומיות.",
+    "amount": null,
+    "url": "https://magicisland.store/shipping-policy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "30ae7895e20a8dd4"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays import taxes and customs fees.",
+    "he": "הקונה משלם מסי יבוא ומכס.",
+    "amount": null,
+    "url": "https://magicisland.store/shipping-policy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7ac17650e67e2329"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "A tracking number is sent by email.",
+    "he": "מספר מעקב נשלח במייל.",
+    "amount": null,
+    "url": "https://magicisland.store/shipping-policy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4820c9ef3c74293b"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.6 of 5, 10 reviews",
+    "he": "4.6 מתוך 5, 10 ביקורות",
+    "amount": null,
+    "url": "https://www.tripadvisor.com/Attraction_Review-g190379-d28564966-Reviews-Magic_Island-Larnaca_Larnaka_District.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:40:00Z",
+    "last_at": "2026-12-24T06:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "28a693fe9bb983cc"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Friendly and helpful staff. One visitor found the staff rude.",
+    "he": "צוות ידידותי ועוזר. מבקר אחד כתב שהצוות היה גס.",
+    "amount": null,
+    "url": "https://www.tripadvisor.com/Attraction_Review-g190379-d28564966-Reviews-Magic_Island-Larnaca_Larnaka_District.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:40:00Z",
+    "last_at": "2026-12-24T06:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c11861d971be6256"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "If the shop cannot supply an item it may cancel, with a full refund to the original payment method. Cancelling by the buyer is not mentioned.",
+    "he": "אם החנות לא יכולה לספק מוצר היא רשאית לבטל, עם החזר מלא לאמצעי התשלום המקורי. ביטול מצד הקונה לא מוזכר.",
+    "amount": null,
+    "url": "https://magicisland.store/terms-and-conditions/",
+    "excerpt": "a full refund will be issued to the original payment method",
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e2a219e2a9ecef46"
+   }
+  ]
+ }
+}

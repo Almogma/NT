@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "deckdynastie",
+ "title": {
+  "en": "DeckDynastie",
+  "he": "DeckDynastie"
+ },
+ "url": "https://deckdynastie.com/",
+ "supplier": "deckdynastie",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T22:28:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Payment is due at once when ordering. If the maker moves the release date, the delivery date moves with it.",
+    "he": "התשלום מיידי בעת ההזמנה. אם היצרן דוחה את ההשקה, גם מועד המשלוח נדחה.",
+    "amount": null,
+    "url": "https://deckdynastie.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6f505c809a7d0e42"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Consumers can withdraw within 14 days. Boxes whose seal is broken are not taken back.",
+    "he": "צרכנים יכולים לבטל תוך 14 יום. בוקסים שהאטימה שלהם נפתחה לא מוחזרים.",
+    "amount": null,
+    "url": "https://deckdynastie.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "59570e5a9818b830"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://deckdynastie.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL",
+    "he": null,
+    "amount": null,
+    "url": "https://deckdynastie.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "de3000939bef391a"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free in Germany from EUR 150. Other prices appear only at checkout.",
+    "he": "חינם בגרמניה מ-150 אירו. שאר המחירים מופיעים רק בקופה.",
+    "amount": null,
+    "url": "https://deckdynastie.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b266eaa92dd28f0e"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "1 to 3 working days in Germany.",
+    "he": "1 עד 3 ימי עבודה בגרמניה.",
+    "amount": null,
+    "url": "https://deckdynastie.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ccc9cc4a4a6c41bd"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The terms speak of Germany and the EU countries shown at checkout, while the checkout list also has the USA. So delivery to the USA is not settled.",
+    "he": "התקנון מדבר על גרמניה ועל מדינות האיחוד האירופי שמופיעות בקופה, אבל ברשימת הקופה יש גם את ארצות הברית. לכן המשלוח לארצות הברית לא ברור.",
+    "amount": null,
+    "url": "https://deckdynastie.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "449d19368b436a0b"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The terms name PayPal.",
+    "he": "התקנון מציין PayPal.",
+    "amount": null,
+    "url": "https://deckdynastie.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b73bc1b2e8986b9a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The terms name credit and debit cards.",
+    "he": "התקנון מציין כרטיסי אשראי וחיוב.",
+    "amount": null,
+    "url": "https://deckdynastie.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "32aa43541a4ca981"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "The terms name Apple Pay.",
+    "he": "התקנון מציין Apple Pay.",
+    "amount": null,
+    "url": "https://deckdynastie.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b3eb00d14688db8b"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "The terms name Google Pay.",
+    "he": "התקנון מציין Google Pay.",
+    "amount": null,
+    "url": "https://deckdynastie.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6f5cfecce1d130af"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.2 of 5, 17 reviews",
+    "he": "4.2 מתוך 5, 17 ביקורות",
+    "amount": null,
+    "url": "https://de.trustpilot.com/review/deckdynastie.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c3f0de58d21341dd"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery. Boxes came well packed and in their original seal.",
+    "he": "משלוח מהיר. הבוקסים הגיעו ארוזים היטב ובאטימה המקורית.",
+    "amount": null,
+    "url": "https://de.trustpilot.com/review/deckdynastie.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "ba4f6c056839a448"
+   }
+  ]
+ }
+}

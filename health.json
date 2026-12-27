@@ -1,0 +1,64 @@
+{
+ "version": 1,
+ "worker": {
+  "status": "ok",
+  "last_ok_at": "2026-12-26T23:58:40.665373Z",
+  "next_at": "2026-12-27T00:28:40.665373Z",
+  "down_since": null
+ },
+ "stopped_after_minutes": 75,
+ "due_at": "2026-12-27T00:24:47.207891Z",
+ "queue": {
+  "waiting": 0,
+  "retrying": 0,
+  "dead": 0,
+  "oldest_at": null
+ },
+ "delivery": [
+  {
+   "channel": "telegram",
+   "sent_24h": 0,
+   "failed_24h": 0,
+   "last_error": null
+  },
+  {
+   "channel": "discord",
+   "sent_24h": 11,
+   "failed_24h": 0,
+   "last_error": null
+  }
+ ],
+ "latency_minutes": {
+  "median": 89,
+  "p90": 2624
+ },
+ "usage": [
+  {
+   "name": "passes",
+   "used": 52,
+   "limit": null,
+   "period": "day"
+  },
+  {
+   "name": "pages_read",
+   "used": 1456,
+   "limit": null,
+   "period": "day"
+  },
+  {
+   "name": "monitor_minutes",
+   "used": 173,
+   "limit": null,
+   "period": "day"
+  }
+ ],
+ "counts": {
+  "stores": 34,
+  "products": 7,
+  "sources_ok": 64,
+  "sources_failing": 32,
+  "sources_waiting": 0,
+  "pending_verification": 57
+ },
+ "incidents": []
+}

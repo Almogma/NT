@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:kantgame21/eb-06-ja/booster_box",
+ "title": {
+  "en": "EB-06 booster box at KantGame21",
+  "he": "EB-06 בוקס בוסטרים ב-KantGame21"
+ },
+ "url": "https://www.kantgame21.com/prodotto/one-piece-card-game-eb-06-booster-box-jap-pre-order/",
+ "supplier": "kantgame21",
+ "product": "eb-06-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T23:43:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kantgame21.com/prodotto/one-piece-card-game-eb-06-booster-box-jap-pre-order/",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 140.00",
+    "he": null,
+    "amount": {
+     "minor": 14000,
+     "currency": "USD"
+    },
+    "url": "https://www.kantgame21.com/prodotto/one-piece-card-game-eb-06-booster-box-jap-pre-order/",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5d28de5fc744303f"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game EB-06 Booster Box (JAP) Pre-order",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kantgame21.com/prodotto/one-piece-card-game-eb-06-booster-box-jap-pre-order/",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4bd09434b90e7e30"
+   }
+  ]
+ }
+}

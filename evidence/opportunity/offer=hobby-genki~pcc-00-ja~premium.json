@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:hobby-genki/pcc-00-ja/premium",
+ "title": {
+  "en": "Premium Card Collection vol.00 -CHAKRA set- premium at Hobby-Genki",
+  "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-Hobby-Genki"
+ },
+ "url": "https://hobby-genki.com/en/210-naruto-series",
+ "supplier": "hobby-genki",
+ "product": "pcc-00-ja",
+ "unit": "premium",
+ "updated_at": "2026-12-25T09:09:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://hobby-genki.com/en/210-naruto-series",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "JPY 2,200",
+    "he": null,
+    "amount": {
+     "minor": 2200,
+     "currency": "JPY"
+    },
+    "url": "https://hobby-genki.com/en/210-naruto-series",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "01068c5810f7c27f"
+   }
+  ],
+  "title": [
+   {
+    "value": "NARUTO Card Game Premium Card Collection Chakra Set vol00",
+    "he": null,
+    "amount": null,
+    "url": "https://hobby-genki.com/en/210-naruto-series",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c12276caac7c152c"
+   }
+  ]
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "blue-mist-collectibles",
+ "title": {
+  "en": "Blue Mist Collectibles",
+  "he": "Blue Mist Collectibles"
+ },
+ "url": "https://bluemistcollectibles.com/",
+ "supplier": "blue-mist-collectibles",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T15:16:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://bluemistcollectibles.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://bluemistcollectibles.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "shipmycards": [
+   {
+    "value": "unsupported",
+    "he": null,
+    "amount": null,
+    "url": "https://bluemistcollectibles.com/policies/shipping-policy",
+    "excerpt": "We will not be shipping to third-party address forwarding companies at this time.",
+    "first_at": "2026-12-24T07:51:00Z",
+    "last_at": "2026-12-24T07:51:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "deb35bf435334fef"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "5 of 5, 836 reviews",
+    "he": "5 מתוך 5, 836 ביקורות",
+    "amount": null,
+    "url": "https://judge.me/reviews/stores/bluemistcollectibles.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "25897dae815ab3ed"
+   },
+   {
+    "value": "5 of 5, 14 reviews",
+    "he": "5 מתוך 5, 14 ביקורות",
+    "amount": null,
+    "url": "https://cardshophub.com/states/ut/payson/blue-mist-collectibles/",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "011d688860464f64"
+   }
+  ]
+ }
+}

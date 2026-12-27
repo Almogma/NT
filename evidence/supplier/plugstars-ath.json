@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "plugstars-ath",
+ "title": {
+  "en": "Plugstars ath",
+  "he": "Plugstars ath"
+ },
+ "url": "https://plugstarsath.com/",
+ "supplier": "plugstars-ath",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://plugstarsath.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:19:30Z",
+    "last_at": "2026-12-23T19:19:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://plugstarsath.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ]
+ }
+}

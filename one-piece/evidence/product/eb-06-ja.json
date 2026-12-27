@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "eb-06-ja",
+ "title": {
+  "en": "EB-06 Extra Booster East Blue",
+  "he": "EB-06 Extra Booster East Blue"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+ "supplier": null,
+ "product": "eb-06-ja",
+ "unit": null,
+ "updated_at": "2026-12-24T01:40:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "EB-06",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "81209e88bc4b72ba"
+   }
+  ],
+  "name": [
+   {
+    "value": "Extra Booster East Blue",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b4cd4ad43fa1c4f4"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-01-30",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3cd9062533923d94"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/blogs/news/eb-06-east-blue-pre-order-guide-japan-one-piece",
+    "excerpt": null,
+    "first_at": "2026-12-24T01:40:00Z",
+    "last_at": "2026-12-24T01:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ]
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasiacards/op-06-en/booster_box",
+ "title": {
+  "en": "OP-06 booster box at FantasiaCards",
+  "he": "OP-06 בוקס בוסטרים ב-FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/products/one-piece-card-game-op-06-booster-display-englisch",
+ "supplier": "fantasiacards",
+ "product": "op-06-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T18:17:33.560404Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op-06-booster-display-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:36:10.236905Z",
+    "last_at": "2026-12-24T18:17:33.560404Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51615738633.1",
+    "last_run": "github:51641764764.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op-06-booster-display-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:43:57Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 379.99",
+    "he": null,
+    "amount": {
+     "minor": 37999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op-06-booster-display-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:36:10.236905Z",
+    "last_at": "2026-12-24T18:17:33.560404Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51615738633.1",
+    "last_run": "github:51641764764.1",
+    "confidence": "medium",
+    "fingerprint": "0bf8b8553d94e55e"
+   },
+   {
+    "value": "EUR 379.99",
+    "he": null,
+    "amount": {
+     "minor": 37999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op-06-booster-display-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:43:57Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0bf8b8553d94e55e"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - OP06 - Wings of the Captain - Display [ENG]",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op-06-booster-display-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:43:57Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0d66071d31a5c120"
+   }
+  ]
+ }
+}

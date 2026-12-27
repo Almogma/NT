@@ -1,0 +1,204 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "ilan-tcg-belgium",
+ "title": {
+  "en": "Ilan TCG Belgium",
+  "he": "Ilan TCG Belgium"
+ },
+ "url": "https://ilantcgbelgium.com/",
+ "supplier": "ilan-tcg-belgium",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T22:21:55Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled only until it is confirmed with the supplier, or if the release is postponed.",
+    "he": "אפשר לבטל הזמנה מוקדמת רק עד שהיא מאושרת מול הספק, או אם ההשקה נדחית.",
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/en/politique-remboursement/",
+    "excerpt": "cancellation by mutual agreement is no longer possible",
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "880b56855664022d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If the supplier does not deliver, the buyer gets a voucher, or a refund within 14 days on request.",
+    "he": "אם הספק לא מספק, הקונה מקבל שובר, או החזר תוך 14 יום אם ביקש.",
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/en/politique-remboursement/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bca16ac9bdf4c185"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Lists bank cards as a payment method.",
+    "he": "כרטיס אשראי מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/en/conditions-generales/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4f21cd6b2f66f665"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Lists Apple Pay as a payment method.",
+    "he": "Apple Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/en/conditions-generales/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "38dd670b7897c8f1"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Lists Google Pay as a payment method.",
+    "he": "Google Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/en/conditions-generales/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "331ea151e7ee214b"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Lists Klarna as a payment method.",
+    "he": "Klarna מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/en/conditions-generales/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6bee07232050beec"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.9 of 5, 115 reviews",
+    "he": "4.9 מתוך 5, 115 ביקורות",
+    "amount": null,
+    "url": "https://fr-be.trustpilot.com/review/ilantcgbelgium.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T22:21:55Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0e97b2703877743a"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast and well protected delivery. Good communication, and repeat buyers are satisfied. A display opened on the way was made good with other products of the same value. A sealing defect on one product, which the shop answered.",
+    "he": "משלוח מהיר ומוגן היטב. תקשורת טובה, וקונים חוזרים מרוצים. בוקס שנפתח בדרך פוצה במוצרים אחרים באותו ערך. פגם באיטום של מוצר אחד, והחנות ענתה.",
+    "amount": null,
+    "url": "https://fr-be.trustpilot.com/review/ilantcgbelgium.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:21:55Z",
+    "last_at": "2026-12-24T22:21:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8e34066b47645987"
+   },
+   {
+    "value": "Fast and well protected delivery. Good communication, and repeat buyers are satisfied. A display opened on the way was made good with other products of the same value.",
+    "he": "משלוח מהיר ומוגן היטב. תקשורת טובה, וקונים חוזרים מרוצים. בוקס שנפתח בדרך פוצה במוצרים אחרים באותו ערך.",
+    "amount": null,
+    "url": "https://fr-be.trustpilot.com/review/ilantcgbelgium.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8de98b879347c452"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "If a release is postponed, the buyer has 14 days to cancel for a full refund. If the product cannot be delivered, the buyer may ask for the money back.",
+    "he": "אם ההשקה נדחית, לקונה יש 14 יום לבטל ולקבל החזר מלא. אם אי אפשר לספק את המוצר, הקונה יכול לבקש את הכסף בחזרה.",
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/conditions-generales",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:29:00Z",
+    "last_at": "2026-12-24T21:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2a9c94ded59a2aaa"
+   }
+  ]
+ }
+}

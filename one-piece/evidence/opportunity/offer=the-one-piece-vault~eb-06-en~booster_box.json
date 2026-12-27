@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-one-piece-vault/eb-06-en/booster_box",
+ "title": {
+  "en": "EB-06 booster box at The One Piece Vault",
+  "he": "EB-06 בוקס בוסטרים ב-The One Piece Vault"
+ },
+ "url": "https://www.theonepiecevault.com/products/eb06-booster-box-display-english-pre-order",
+ "supplier": "the-one-piece-vault",
+ "product": "eb-06-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T14:44:02.862208Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/eb06-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/eb06-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T02:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 261.00",
+    "he": null,
+    "amount": {
+     "minor": 26100,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/eb06-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "6d0626ab1d9ee997"
+   },
+   {
+    "value": "USD 266.00",
+    "he": null,
+    "amount": {
+     "minor": 26600,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/eb06-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T02:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "caaddcebd4c55b44"
+   }
+  ],
+  "title": [
+   {
+    "value": "EB06 Booster Box Display (ENGLISH) - PRE-ORDER",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/eb06-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:45:28Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d0ffeacf980990fa"
+   }
+  ]
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "brints",
+ "title": {
+  "en": "Brints Collectibles",
+  "he": "Brints Collectibles"
+ },
+ "url": "https://brintsco.com/",
+ "supplier": "brints",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T12:39:35Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "Allocation is not guaranteed. What cannot be supplied is refunded in full.",
+    "he": "ההקצאה לא מובטחת. מה שלא יסופק יוחזר במלואו.",
+    "amount": null,
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f19d1150db337133"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Pre-orders are paid in full at checkout and close on 28 December 2026.",
+    "he": "הזמנה מוקדמת משולמת במלואה בקופה, ונסגרת ב-28 בדצמבר 2026.",
+    "amount": null,
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7ab6a2a08534ed39"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://brintsco.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://brintsco.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.96 of 5, 386 reviews",
+    "he": "4.96 מתוך 5, 386 ביקורות",
+    "amount": null,
+    "url": "https://carousell.sg/u/brints.co/reviews",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:12:29Z",
+    "last_at": "2026-12-24T21:12:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f93d39a02631461e"
+   },
+   {
+    "value": "4.96 of 5, 385 reviews",
+    "he": "4.96 מתוך 5, 385 ביקורות",
+    "amount": null,
+    "url": "https://carousell.sg/u/brints.co/reviews",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:20:00Z",
+    "last_at": "2026-12-24T13:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2690095c4719218f"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled for a full refund until the shop confirms its allocation. After that it may refuse.",
+    "he": "אפשר לבטל הזמנה מוקדמת בהחזר מלא עד שהחנות מאשרת את ההקצאה. אחרי זה היא רשאית לסרב.",
+    "amount": null,
+    "url": "https://brintsco.com/policies/subscription-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:39:35Z",
+    "last_at": "2026-12-26T12:39:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "221c0d6cc7acce35"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Approved refunds are normally sent within ten business days, to the original payment method.",
+    "he": "החזרים שאושרו נשלחים בדרך כלל בתוך עשרה ימי עסקים, לאמצעי התשלום המקורי.",
+    "amount": null,
+    "url": "https://brintsco.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:39:35Z",
+    "last_at": "2026-12-26T12:39:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d2ef6dbc0a64aa91"
+   }
+  ]
+ }
+}

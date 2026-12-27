@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcg-market-it",
+ "title": {
+  "en": "TCG Market",
+  "he": "TCG Market"
+ },
+ "url": "https://www.tcg-market.it/",
+ "supplier": "tcg-market-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:26:30Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.tcg-market.it/products/naruto-card-game-naruto-uzumaki-st-01-beginners-deck-en/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4 of 5, 118 reviews",
+    "he": "4 מתוך 5, 118 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/tcg-market.it",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:03:53Z",
+    "last_at": "2026-12-26T08:03:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0a43aceef05daca0"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Several buyers say paid orders never arrived, the newest in August 2026. Buyers report late or partial refunds, and one needed a PayPal claim. Several buyers got no answer to their messages.",
+    "he": "כמה קונים כותבים שהזמנות ששולמו לא הגיעו, האחרונה באוגוסט 2026. קונים מדווחים על החזרים מאוחרים או חלקיים, ואחד נזקק לפנייה ל-PayPal. כמה קונים לא קיבלו מענה לפניות שלהם.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/tcg-market.it",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:03:53Z",
+    "last_at": "2026-12-26T08:03:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "60ba60f81a69edca"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order binds the buyer at checkout, while its date and quantity may change or the item may not be produced. These changes do not count as defects.",
+    "he": "הזמנה מוקדמת מחייבת את הקונה כבר בקופה, אבל התאריך והכמות יכולים להשתנות, וייתכן שהמוצר לא ייוצר. שינויים כאלה לא נחשבים פגם.",
+    "amount": null,
+    "url": "https://www.tcg-market.it/terms-and-conditions/",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "530585310a5bd78d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A consumer can withdraw within 14 days of getting the goods. The refund includes standard delivery and is paid within 14 days of the notice; the buyer pays for the return.",
+    "he": "לקוח פרטי יכול להתחרט בתוך 14 יום מקבלת המוצר. ההחזר כולל את המשלוח הרגיל ומשולם בתוך 14 יום מההודעה, והקונה משלם על ההחזרה.",
+    "amount": null,
+    "url": "https://www.tcg-market.it/terms-and-conditions/",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d66263e597011ebe"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The home page lists PayPal among its payment methods.",
+    "he": "בעמוד הבית PayPal בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcg-market.it/",
+    "excerpt": null,
+    "first_at": "2026-12-26T05:44:00Z",
+    "last_at": "2026-12-26T05:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "eacd097095662f1f"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The home page lists Visa, Mastercard and American Express among its payment methods.",
+    "he": "בעמוד הבית Visa, ‏Mastercard ו-American Express בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcg-market.it/",
+    "excerpt": null,
+    "first_at": "2026-12-26T05:44:00Z",
+    "last_at": "2026-12-26T05:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6d89cd50a4039db0"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "The home page lists Apple Pay among its payment methods.",
+    "he": "בעמוד הבית Apple Pay בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcg-market.it/",
+    "excerpt": null,
+    "first_at": "2026-12-26T05:44:00Z",
+    "last_at": "2026-12-26T05:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "81f89a3693d21c4b"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "The home page lists Google Pay among its payment methods.",
+    "he": "בעמוד הבית Google Pay בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcg-market.it/",
+    "excerpt": null,
+    "first_at": "2026-12-26T05:44:00Z",
+    "last_at": "2026-12-26T05:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "42490b4d96861a54"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "The home page lists bank transfer among its payment methods.",
+    "he": "בעמוד הבית העברה בנקאית בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcg-market.it/",
+    "excerpt": null,
+    "first_at": "2026-12-26T05:44:00Z",
+    "last_at": "2026-12-26T05:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bf85c62fdb2f7bba"
+   }
+  ]
+ }
+}

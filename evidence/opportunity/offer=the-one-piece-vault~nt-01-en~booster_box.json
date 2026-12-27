@@ -1,0 +1,134 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-one-piece-vault/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at The One Piece Vault",
+  "he": "NT-01 בוקס בוסטרים ב-The One Piece Vault"
+ },
+ "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+ "supplier": "the-one-piece-vault",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-25T04:35:08.391940Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-25T04:35:08.391940Z",
+    "times": 6,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:51725339914.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 230.00",
+    "he": null,
+    "amount": {
+     "minor": 23000,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-25T04:35:08.391940Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51678207667.1",
+    "last_run": "github:51725339914.1",
+    "confidence": "medium",
+    "fingerprint": "7404a5afbb4f309a"
+   },
+   {
+    "value": "USD 231.00",
+    "he": null,
+    "amount": {
+     "minor": 23100,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:32:31.673083Z",
+    "last_at": "2026-12-24T18:32:31.673083Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51644507629.1",
+    "last_run": "github:51644507629.1",
+    "confidence": "medium",
+    "fingerprint": "6d3084caa9fa5c03"
+   },
+   {
+    "value": "USD 230.00",
+    "he": null,
+    "amount": {
+     "minor": 23000,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-24T14:10:22.388921Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:51601638996.1",
+    "confidence": "medium",
+    "fingerprint": "7404a5afbb4f309a"
+   },
+   {
+    "value": "USD 234.00",
+    "he": null,
+    "amount": {
+     "minor": 23400,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "low",
+    "fingerprint": "7c6fbc85dd80a436"
+   }
+  ]
+ }
+}

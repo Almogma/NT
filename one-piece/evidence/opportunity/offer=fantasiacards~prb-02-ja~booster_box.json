@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasiacards/prb-02-ja/booster_box",
+ "title": {
+  "en": "PRB-02 booster box at FantasiaCards",
+  "he": "PRB-02 בוקס בוסטרים ב-FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/products/one-piece-card-game-prb-02-the-best-booster-display-jp",
+ "supplier": "fantasiacards",
+ "product": "prb-02-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T18:17:33.560404Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-prb-02-the-best-booster-display-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:34:23.575760Z",
+    "last_at": "2026-12-24T18:17:33.560404Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51625226431.1",
+    "last_run": "github:51641764764.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-prb-02-the-best-booster-display-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:10:24Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 99.99",
+    "he": null,
+    "amount": {
+     "minor": 9999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-prb-02-the-best-booster-display-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:34:23.575760Z",
+    "last_at": "2026-12-24T18:17:33.560404Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51625226431.1",
+    "last_run": "github:51641764764.1",
+    "confidence": "medium",
+    "fingerprint": "505692000bd818be"
+   },
+   {
+    "value": "EUR 99.99",
+    "he": null,
+    "amount": {
+     "minor": 9999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-prb-02-the-best-booster-display-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:10:24Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "505692000bd818be"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - PRB02 - The Best Vol.2 - Display [JP]",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-prb-02-the-best-booster-display-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:10:24Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d6a66879728d1d50"
+   }
+  ]
+ }
+}

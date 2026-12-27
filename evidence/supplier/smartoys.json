@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "smartoys",
+ "title": {
+  "en": "Smartoys",
+  "he": "Smartoys"
+ },
+ "url": "https://www.smartoys.be/",
+ "supplier": "smartoys",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T04:27:50Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "1.9 of 5, 21 reviews",
+    "he": "1.9 מתוך 5, 21 ביקורות",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/www.smartoys.be",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3d43a2fbd6a5559a"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Paid pre-orders came late or not at all, and messages went unanswered. Paid orders were cancelled as out of stock or wrongly priced. Refunds were partial, refused or slow. Good staff and selection in two of the shops.",
+    "he": "הזמנות מוקדמות ששולמו איחרו או לא הגיעו, והודעות נשארו בלי מענה. הזמנות ששולמו בוטלו כי אזל המלאי או בגלל טעות במחיר. החזרים היו חלקיים, איטיים או סורבו. צוות ומבחר טובים בשתי חנויות.",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/www.smartoys.be",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "2041ea7414eccb9d"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.smartoys.be/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:31:21.580697Z",
+    "last_at": "2026-12-24T22:31:21.580697Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free in Belgium on orders from EUR 40.",
+    "he": "חינם בבלגיה בהזמנה מ-40 אירו.",
+    "amount": null,
+    "url": "https://www.smartoys.be/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:31:21.580697Z",
+    "last_at": "2026-12-24T22:31:21.580697Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "bbf7b8c9299051e9"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "2 to 4 days to a home in Belgium.",
+    "he": "2 עד 4 ימים לבית בבלגיה.",
+    "amount": null,
+    "url": "https://www.smartoys.be/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:31:21.580697Z",
+    "last_at": "2026-12-24T22:31:21.580697Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "ede46b8d9d76867f"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The foot of the home page says it takes credit cards.",
+    "he": "בתחתית עמוד הבית כתוב שמתקבלים כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.smartoys.be/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:31:22.759364Z",
+    "last_at": "2026-12-24T22:31:22.759364Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "e21d06eb465572b5"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "The terms list bank transfer.",
+    "he": "התנאים מציינים העברה בנקאית.",
+    "amount": null,
+    "url": "https://www.smartoys.be/catalog/conditions-generales-n-2082.html",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-0423",
+    "last_run": "research-20261226-0423",
+    "confidence": "high",
+    "fingerprint": "4c86009b76fcf7b9"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "The terms list cash on delivery.",
+    "he": "התנאים מציינים תשלום במזומן בעת המסירה.",
+    "amount": null,
+    "url": "https://www.smartoys.be/catalog/conditions-generales-n-2082.html",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-0423",
+    "last_run": "research-20261226-0423",
+    "confidence": "high",
+    "fingerprint": "a6dafe9cf49cb3fb"
+   }
+  ]
+ }
+}

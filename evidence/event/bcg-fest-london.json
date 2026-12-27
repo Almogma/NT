@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "bcg-fest-london",
+ "title": {
+  "en": "BANDAI CARD GAMES Fest, London",
+  "he": "BANDAI CARD GAMES Fest, לונדון"
+ },
+ "url": "https://www.naruto-cardgame.com/en/news/bcgfes26-27-london.php",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T22:27:49Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-01-15",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/news/bcgfes26-27-london.php",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "f05abd3c1976c328"
+   }
+  ],
+  "end": [
+   {
+    "value": "2027-01-17",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/news/bcgfes26-27-london.php",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "41dd7f40c7b8602d"
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:toywiz/op-19-en/booster_box",
+ "title": {
+  "en": "OP-19 booster box at ToyWiz",
+  "he": "OP-19 קופסת בוסטרים ב-ToyWiz"
+ },
+ "url": "https://toywiz.com/one-piece-trading-card-game-tbd-booster-box-op-19-english-24-packs-1/",
+ "supplier": "toywiz",
+ "product": "op-19-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:23:46.675981Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-tbd-booster-box-op-19-english-24-packs-1/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:23:46.675981Z",
+    "last_at": "2026-12-24T13:23:46.675981Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51593508057.1",
+    "last_run": "github:51593508057.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-tbd-booster-box-op-19-english-24-packs-1/",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:29:00Z",
+    "last_at": "2026-12-24T09:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 269.99",
+    "he": null,
+    "amount": {
+     "minor": 26999,
+     "currency": "USD"
+    },
+    "url": "https://toywiz.com/one-piece-trading-card-game-tbd-booster-box-op-19-english-24-packs-1/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:23:46.675981Z",
+    "last_at": "2026-12-24T13:23:46.675981Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51593508057.1",
+    "last_run": "github:51593508057.1",
+    "confidence": "medium",
+    "fingerprint": "7c49dcb174b1a7ad"
+   },
+   {
+    "value": "USD 269.99",
+    "he": null,
+    "amount": {
+     "minor": 26999,
+     "currency": "USD"
+    },
+    "url": "https://toywiz.com/one-piece-trading-card-game-tbd-booster-box-op-19-english-24-packs-1/",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:29:00Z",
+    "last_at": "2026-12-24T09:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7c49dcb174b1a7ad"
+   }
+  ]
+ }
+}

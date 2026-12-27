@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "athens-collectibles",
+ "title": {
+  "en": "Athens Collectibles",
+  "he": "Athens Collectibles"
+ },
+ "url": "https://www.athenscollectibles.gr/",
+ "supplier": "athens-collectibles",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T23:25:00Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Does not sell wholesale. Orders above its limits may be cancelled without notice.",
+    "he": "לא מוכרת בסיטונאות. הזמנה מעל המגבלות שלה עשויה להתבטל בלי הודעה.",
+    "amount": null,
+    "url": "https://www.athenscollectibles.gr/en/oroi-xrisis",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3e98ac2742c89cc4"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Pre-orders need an account.",
+    "he": "להזמנה מוקדמת צריך חשבון באתר.",
+    "amount": null,
+    "url": "https://www.athenscollectibles.gr/en/oroi-xrisis",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e49e7f2d816b0e4d"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled only within 24 hours. After that, the shop may keep the payment.",
+    "he": "אפשר לבטל הזמנה מוקדמת רק תוך 24 שעות. אחרי זה החנות רשאית להשאיר אצלה את התשלום.",
+    "amount": null,
+    "url": "https://www.athenscollectibles.gr/en/oroi-xrisis",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7b5e497081b3820a"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer appears among the payment methods.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "17d2d06bd03b8785"
+   }
+  ],
+  "risks/one_sided_cancellation": [
+   {
+    "value": "After 24 hours, a pre-order cannot be cancelled and the shop may keep the payment.",
+    "he": "אחרי 24 שעות אי אפשר לבטל הזמנה מוקדמת, והחנות רשאית להשאיר אצלה את התשלום.",
+    "amount": null,
+    "url": "https://www.athenscollectibles.gr/en/oroi-xrisis",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "26e36d7576d2a319"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "A pre-order can be cancelled only within 24 hours. After that, the shop may keep the payment.",
+    "he": "אפשר לבטל הזמנה מוקדמת רק תוך 24 שעות. אחרי זה החנות רשאית להשאיר אצלה את התשלום.",
+    "amount": null,
+    "url": "https://www.athenscollectibles.gr/en/oroi-xrisis",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7b5e497081b3820a"
+   }
+  ]
+ }
+}

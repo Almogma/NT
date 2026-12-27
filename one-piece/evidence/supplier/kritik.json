@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kritik",
+ "title": {
+  "en": "Llibreria Kritik",
+  "he": "Llibreria Kritik"
+ },
+ "url": "https://www.llibreriakritik.com/",
+ "supplier": "kritik",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:50:38Z",
+ "facts": {
+  "reviews/other": [
+   {
+    "value": "4.7 of 5, 149 reviews",
+    "he": "4.7 מתוך 5, 149 ביקורות",
+    "amount": null,
+    "url": "https://gopapelerias.es/barcelona/vic/libreria",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:38Z",
+    "last_at": "2026-12-26T07:50:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c8c187dedfb48797"
+   }
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:miniature-market/op-19-en/booster_box",
+ "title": {
+  "en": "OP-19 booster box at Miniature Market",
+  "he": "OP-19 בוקס בוסטרים ב-Miniature Market"
+ },
+ "url": "https://www.miniaturemarket.com/One-Piece-TCG-Come-In-World-OP-19-Booster-Box-24-Preorder/BAN2884797-BOX",
+ "supplier": "miniature-market",
+ "product": "op-19-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T17:57:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Come-In-World-OP-19-Booster-Box-24-Preorder/BAN2884797-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T17:57:00Z",
+    "last_at": "2026-12-24T17:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 119.99",
+    "he": null,
+    "amount": {
+     "minor": 11999,
+     "currency": "USD"
+    },
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Come-In-World-OP-19-Booster-Box-24-Preorder/BAN2884797-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T17:57:00Z",
+    "last_at": "2026-12-24T17:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e7de135003618919"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "6",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Come-In-World-OP-19-Booster-Box-24-Preorder/BAN2884797-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T17:57:00Z",
+    "last_at": "2026-12-24T17:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "06e9d52c1720fca4"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece TCG: Come In, World [OP-19] - Booster Box (24) (Preorder)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Come-In-World-OP-19-Booster-Box-24-Preorder/BAN2884797-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T17:57:00Z",
+    "last_at": "2026-12-24T17:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "53b9325aa6646893"
+   }
+  ]
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasiacards/op-09-en/booster_box",
+ "title": {
+  "en": "OP-09 booster box at FantasiaCards",
+  "he": "OP-09 בוקס בוסטרים ב-FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
+ "supplier": "fantasiacards",
+ "product": "op-09-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T22:51:46.286154Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:36:10.236905Z",
+    "last_at": "2026-12-24T22:51:46.286154Z",
+    "times": 7,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51615738633.1",
+    "last_run": "github:51680942665.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:45:57Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 549.99",
+    "he": null,
+    "amount": {
+     "minor": 54999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:36:10.236905Z",
+    "last_at": "2026-12-24T22:51:46.286154Z",
+    "times": 7,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51615738633.1",
+    "last_run": "github:51680942665.1",
+    "confidence": "medium",
+    "fingerprint": "acfbb0702bcda1a5"
+   },
+   {
+    "value": "EUR 549.99",
+    "he": null,
+    "amount": {
+     "minor": 54999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:45:57Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "acfbb0702bcda1a5"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - OP09 - Emperors in the New World - Display [ENG]",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:45:57Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7d5609569685ab2c"
+   }
+  ]
+ }
+}

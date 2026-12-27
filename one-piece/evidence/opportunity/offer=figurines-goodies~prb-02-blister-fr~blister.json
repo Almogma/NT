@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:figurines-goodies/prb-02-blister-fr/blister",
+ "title": {
+  "en": "PRB-02 blister at Figurines-Goodies",
+  "he": "PRB-02 בליסטר ב-Figurines-Goodies"
+ },
+ "url": "https://www.figurines-goodies.com/10749-boosters-blisters-one-piece-the-best-2-prb-02-carte-vf.html",
+ "supplier": "figurines-goodies",
+ "product": "prb-02-blister-fr",
+ "unit": "blister",
+ "updated_at": "2026-12-26T23:12:45.146227Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/10749-boosters-blisters-one-piece-the-best-2-prb-02-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:00:06.784911Z",
+    "last_at": "2026-12-26T23:12:45.146227Z",
+    "times": 40,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51656788351.1",
+    "last_run": "github:52022816571.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/10749-boosters-blisters-one-piece-the-best-2-prb-02-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:31Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 7.90",
+    "he": null,
+    "amount": {
+     "minor": 790,
+     "currency": "EUR"
+    },
+    "url": "https://www.figurines-goodies.com/10749-boosters-blisters-one-piece-the-best-2-prb-02-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:00:06.784911Z",
+    "last_at": "2026-12-26T23:12:45.146227Z",
+    "times": 40,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51656788351.1",
+    "last_run": "github:52022816571.1",
+    "confidence": "medium",
+    "fingerprint": "5d339d7b69267708"
+   },
+   {
+    "value": "EUR 7.90",
+    "he": null,
+    "amount": {
+     "minor": 790,
+     "currency": "EUR"
+    },
+    "url": "https://www.figurines-goodies.com/10749-boosters-blisters-one-piece-the-best-2-prb-02-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:31Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5d339d7b69267708"
+   }
+  ],
+  "title": [
+   {
+    "value": "Boosters sous Blister One Piece : The Best 2 (PRB-02) - VF",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/10749-boosters-blisters-one-piece-the-best-2-prb-02-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:31Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "007a1fa6e1466f44"
+   }
+  ]
+ }
+}

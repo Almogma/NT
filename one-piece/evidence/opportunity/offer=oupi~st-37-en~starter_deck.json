@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:oupi/st-37-en/starter_deck",
+ "title": {
+  "en": "ST-37 starter deck at Oupi",
+  "he": "ST-37 חפיסת התחלה ב-Oupi"
+ },
+ "url": "https://oupi.eu/en/starter-deck-one-piece/8395-starter-deck-the-desert-princess-and-the-pirates-st-37-english-one-piece-card-game.html",
+ "supplier": "oupi",
+ "product": "st-37-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T23:42:33.719757Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8395-starter-deck-the-desert-princess-and-the-pirates-st-37-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 51,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51620487977.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8395-starter-deck-the-desert-princess-and-the-pirates-st-37-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:41Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 19.99",
+    "he": null,
+    "amount": {
+     "minor": 1999,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8395-starter-deck-the-desert-princess-and-the-pirates-st-37-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 51,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51620487977.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "medium",
+    "fingerprint": "b3185c5a2d260b10"
+   },
+   {
+    "value": "EUR 19.99",
+    "he": null,
+    "amount": {
+     "minor": 1999,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8395-starter-deck-the-desert-princess-and-the-pirates-st-37-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:41Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b3185c5a2d260b10"
+   }
+  ],
+  "title": [
+   {
+    "value": "Starter Deck The Desert Princess and the Pirates ST-37 (English) - One Piece Card Game",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8395-starter-deck-the-desert-princess-and-the-pirates-st-37-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:41Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "803820da7b1281df"
+   }
+  ]
+ }
+}

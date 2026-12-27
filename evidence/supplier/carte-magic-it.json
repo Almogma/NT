@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "carte-magic-it",
+ "title": {
+  "en": "CarteMagic",
+  "he": "CarteMagic"
+ },
+ "url": "https://www.cartemagic.com/",
+ "supplier": "carte-magic-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:03:53Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "A pre-order can be placed with a 50% deposit. The balance is due within 7 days of being asked.",
+    "he": "אפשר להזמין מראש במקדמה של 50%. את היתרה משלמים תוך 7 ימים מהבקשה.",
+    "amount": null,
+    "url": "https://www.cartemagic.com/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-24-bustine-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:41:00Z",
+    "last_at": "2026-12-25T14:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "99a66b80f804764c"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.cartemagic.com/costi-di-spedizioni/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.cartemagic.com/costi-di-spedizioni/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 14 days of delivery and send the goods back within another 14.",
+    "he": "אפשר להתחרט בתוך 14 יום מהמסירה, ולהחזיר את המוצר בתוך 14 יום נוספים.",
+    "amount": null,
+    "url": "https://www.cartemagic.com/ordini-resi-e-garanzia-legale/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:03:53Z",
+    "last_at": "2026-12-26T08:03:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f76f35b2bc47615b"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.cartemagic.com/ordini-resi-e-garanzia-legale/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:03:53Z",
+    "last_at": "2026-12-26T08:03:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Cash on delivery is among the payment methods the shop lists.",
+    "he": "תשלום במסירה מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.cartemagic.com/ordini-resi-e-garanzia-legale/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:03:53Z",
+    "last_at": "2026-12-26T08:03:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "22c8c4ac1cadf380"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 1,265 reviews",
+    "he": "4.8 מתוך 5, 1,265 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/cartemagic.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:03:53Z",
+    "last_at": "2026-12-26T08:03:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "267869fd974e5491"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise fast shipping. Buyers praise good packing and the condition of the goods.",
+    "he": "קונים משבחים משלוח מהיר. קונים משבחים אריזה טובה ומוצרים במצב מושלם.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/cartemagic.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:03:53Z",
+    "last_at": "2026-12-26T08:03:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "43efec1b1ae8af09"
+   }
+  ]
+ }
+}

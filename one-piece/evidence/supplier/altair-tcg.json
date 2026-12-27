@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "altair-tcg",
+ "title": {
+  "en": "Altair TCG",
+  "he": "Altair TCG"
+ },
+ "url": "https://altairtcg.com/",
+ "supplier": "altair-tcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:50:30Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://altairtcg.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ]
+ }
+}

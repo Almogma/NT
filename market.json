@@ -1,0 +1,3737 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-27T00:19:47.207891Z",
+ "currency": "USD",
+ "since": "2026-12-22T19:41:00Z",
+ "all": {
+  "offers": 159,
+  "open": 31,
+  "upcoming": 32,
+  "sold_out": 87,
+  "unknown": 9,
+  "low_over": 0.5,
+  "median_over": 75.4,
+  "trends": {
+   "day": {
+    "status": "ready",
+    "compared": 55,
+    "up": 0,
+    "down": 0,
+    "same": 55,
+    "percent": 0.0,
+    "ready_on": null
+   },
+   "week": {
+    "status": "collecting",
+    "compared": 0,
+    "up": 0,
+    "down": 0,
+    "same": 0,
+    "percent": null,
+    "ready_on": "2026-12-30"
+   },
+   "month": {
+    "status": "collecting",
+    "compared": 0,
+    "up": 0,
+    "down": 0,
+    "same": 0,
+    "percent": null,
+    "ready_on": "2027-01-22"
+   }
+  }
+ },
+ "units": {
+  "booster_box": {
+   "offers": 99,
+   "open": 17,
+   "upcoming": 17,
+   "sold_out": 57,
+   "unknown": 8,
+   "low_over": 3.9,
+   "median_over": 85.2,
+   "trends": {
+    "day": {
+     "status": "ready",
+     "compared": 26,
+     "up": 0,
+     "down": 0,
+     "same": 26,
+     "percent": 0.0,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-30"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-22"
+    }
+   }
+  },
+  "booster_case": {
+   "offers": 8,
+   "open": 5,
+   "upcoming": 0,
+   "sold_out": 3,
+   "unknown": 0,
+   "low_over": 0.5,
+   "median_over": 48.7,
+   "trends": {
+    "day": {
+     "status": "ready",
+     "compared": 5,
+     "up": 0,
+     "down": 0,
+     "same": 5,
+     "percent": 0.0,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   }
+  }
+ },
+ "groups": [
+  {
+   "offers": 1,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "dp-01-en",
+   "unit": "display",
+   "language": "en",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 8,
+   "open": 1,
+   "upcoming": 3,
+   "sold_out": 4,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "ready",
+     "compared": 6,
+     "up": 0,
+     "down": 0,
+     "same": 6,
+     "percent": 0.0,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "dp-01-en",
+   "unit": "double_pack",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 1605,
+    "median": 1605,
+    "high": 1605
+   },
+   "reference": null
+  },
+  {
+   "offers": 91,
+   "open": 14,
+   "upcoming": 15,
+   "sold_out": 55,
+   "unknown": 7,
+   "low_over": 3.9,
+   "median_over": 85.3,
+   "trends": {
+    "day": {
+     "status": "ready",
+     "compared": 25,
+     "up": 0,
+     "down": 0,
+     "same": 25,
+     "percent": 0.0,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-30"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-22"
+    }
+   },
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 12,
+    "low": 12020,
+    "median": 21429,
+    "high": 58822
+   },
+   "reference": {
+    "minor": 11564,
+    "currency": "USD",
+    "kind": "estimate"
+   }
+  },
+  {
+   "offers": 5,
+   "open": 3,
+   "upcoming": 0,
+   "sold_out": 2,
+   "unknown": 0,
+   "low_over": 0.5,
+   "median_over": 19.8,
+   "trends": {
+    "day": {
+     "status": "ready",
+     "compared": 4,
+     "up": 0,
+     "down": 0,
+     "same": 4,
+     "percent": 0.0,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "nt-01-en",
+   "unit": "booster_case",
+   "language": "en",
+   "prices": {
+    "count": 3,
+    "low": 139433,
+    "median": 166219,
+    "high": 462017
+   },
+   "reference": {
+    "minor": 138773,
+    "currency": "USD",
+    "kind": "estimate"
+   }
+  },
+  {
+   "offers": 8,
+   "open": 3,
+   "upcoming": 2,
+   "sold_out": 2,
+   "unknown": 1,
+   "low_over": 81.4,
+   "median_over": 85.2,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "nt-01-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 2,
+    "low": 6119,
+    "median": 6246,
+    "high": 6374
+   },
+   "reference": {
+    "minor": 5465,
+    "currency": "JPY",
+    "kind": "estimate"
+   }
+  },
+  {
+   "offers": 3,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": 77.6,
+   "median_over": 77.6,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "nt-01-ja",
+   "unit": "booster_case",
+   "language": "ja",
+   "prices": {
+    "count": 1,
+    "low": 71900,
+    "median": 71900,
+    "high": 71900
+   },
+   "reference": {
+    "minor": 65578,
+    "currency": "JPY",
+    "kind": "estimate"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "nt-01-ja",
+   "unit": "booster_pack",
+   "language": "ja",
+   "prices": null,
+   "reference": {
+    "minor": 228,
+    "currency": "JPY",
+    "kind": "estimate"
+   }
+  },
+  {
+   "offers": 3,
+   "open": 0,
+   "upcoming": 2,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "pcc-00-ja",
+   "unit": "premium",
+   "language": "ja",
+   "prices": null,
+   "reference": {
+    "minor": 1650,
+    "currency": "JPY",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 14,
+   "open": 2,
+   "upcoming": 3,
+   "sold_out": 8,
+   "unknown": 1,
+   "low_over": 49.1,
+   "median_over": 52.0,
+   "trends": {
+    "day": {
+     "status": "ready",
+     "compared": 4,
+     "up": 0,
+     "down": 0,
+     "same": 4,
+     "percent": 0.0,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 2057,
+    "median": 2098,
+    "high": 2138
+   },
+   "reference": {
+    "minor": 1379,
+    "currency": "USD",
+    "kind": "estimate"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 66.4,
+   "median_over": 66.4,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-01-en",
+   "unit": "starter_display",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 13764,
+    "median": 13764,
+    "high": 13764
+   },
+   "reference": {
+    "minor": 8273,
+    "currency": "USD",
+    "kind": "estimate"
+   }
+  },
+  {
+   "offers": 4,
+   "open": 2,
+   "upcoming": 1,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": 81.1,
+   "median_over": 81.2,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "st-01-ja",
+   "unit": "starter_deck",
+   "language": "ja",
+   "prices": {
+    "count": 2,
+    "low": 1274,
+    "median": 1274,
+    "high": 1275
+   },
+   "reference": {
+    "minor": 1139,
+    "currency": "JPY",
+    "kind": "estimate"
+   }
+  },
+  {
+   "offers": 9,
+   "open": 1,
+   "upcoming": 3,
+   "sold_out": 5,
+   "unknown": 0,
+   "low_over": 49.1,
+   "median_over": 49.1,
+   "trends": {
+    "day": {
+     "status": "ready",
+     "compared": 4,
+     "up": 0,
+     "down": 0,
+     "same": 4,
+     "percent": 0.0,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 2057,
+    "median": 2057,
+    "high": 2057
+   },
+   "reference": {
+    "minor": 1379,
+    "currency": "USD",
+    "kind": "estimate"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-02-ja",
+   "unit": "starter_deck",
+   "language": "ja",
+   "prices": null,
+   "reference": {
+    "minor": 1139,
+    "currency": "JPY",
+    "kind": "estimate"
+   }
+  },
+  {
+   "offers": 9,
+   "open": 1,
+   "upcoming": 3,
+   "sold_out": 5,
+   "unknown": 0,
+   "low_over": 49.1,
+   "median_over": 49.1,
+   "trends": {
+    "day": {
+     "status": "ready",
+     "compared": 4,
+     "up": 0,
+     "down": 0,
+     "same": 4,
+     "percent": 0.0,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "st-03-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 2057,
+    "median": 2057,
+    "high": 2057
+   },
+   "reference": {
+    "minor": 1379,
+    "currency": "USD",
+    "kind": "estimate"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-03-ja",
+   "unit": "starter_deck",
+   "language": "ja",
+   "prices": null,
+   "reference": {
+    "minor": 1139,
+    "currency": "JPY",
+    "kind": "estimate"
+   }
+  }
+ ],
+ "moves": [
+  {
+   "offer": "offer:kantgame21/nt-01-ja/booster_case",
+   "supplier": "kantgame21",
+   "product": "nt-01-ja",
+   "unit": "booster_case",
+   "currency": "USD",
+   "before_minor": 98700,
+   "after_minor": 98600,
+   "percent": -0.1,
+   "before_at": "2026-12-25T22:27:51.214116Z",
+   "at": "2026-12-26T10:24:30Z",
+   "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/"
+  },
+  {
+   "offer": "offer:tcghaven/nt-01-en/booster_box",
+   "supplier": "tcghaven",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "currency": "EUR",
+   "before_minor": 14595,
+   "after_minor": 15795,
+   "percent": 8.2,
+   "before_at": "2026-12-24T13:34:30Z",
+   "at": "2026-12-25T16:28:23.007721Z",
+   "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order"
+  },
+  {
+   "offer": "offer:ita-casa/nt-01-en/booster_box",
+   "supplier": "ita-casa",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "currency": "EUR",
+   "before_minor": 35000,
+   "after_minor": 55000,
+   "percent": 57.1,
+   "before_at": "2026-12-24T09:35:00Z",
+   "at": "2026-12-25T10:28:59Z",
+   "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game"
+  },
+  {
+   "offer": "offer:opss-market/nt-01-en/booster_box",
+   "supplier": "opss-market",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "currency": "EUR",
+   "before_minor": 35000,
+   "after_minor": 55000,
+   "percent": 57.1,
+   "before_at": "2026-12-24T20:13:37.849865Z",
+   "at": "2026-12-25T04:35:08.391940Z",
+   "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/nt-01-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "currency": "USD",
+   "before_minor": 23100,
+   "after_minor": 23000,
+   "percent": -0.4,
+   "before_at": "2026-12-24T18:32:31.673083Z",
+   "at": "2026-12-24T22:28:00Z",
+   "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/nt-01-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "currency": "USD",
+   "before_minor": 23000,
+   "after_minor": 23100,
+   "percent": 0.4,
+   "before_at": "2026-12-24T14:10:22.388921Z",
+   "at": "2026-12-24T18:32:31.673083Z",
+   "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order"
+  }
+ ],
+ "openings": [
+  {
+   "offer": "offer:pochacards/nt-01-ja/booster_box",
+   "supplier": "pochacards",
+   "product": "nt-01-ja",
+   "unit": "booster_box",
+   "before": "preorder",
+   "after": "sold_out",
+   "at": "2026-12-26T16:27:59.412128Z",
+   "url": "https://www.pochacards.com/shop/box-nt-01"
+  },
+  {
+   "offer": "offer:pochacards/st-03-ja/starter_deck",
+   "supplier": "pochacards",
+   "product": "st-03-ja",
+   "unit": "starter_deck",
+   "before": "preorder",
+   "after": "sold_out",
+   "at": "2026-12-26T16:27:00Z",
+   "url": "https://www.pochacards.com/shop/deck-st-03"
+  },
+  {
+   "offer": "offer:pochacards/st-02-ja/starter_deck",
+   "supplier": "pochacards",
+   "product": "st-02-ja",
+   "unit": "starter_deck",
+   "before": "preorder",
+   "after": "sold_out",
+   "at": "2026-12-26T16:27:00Z",
+   "url": "https://www.pochacards.com/shop/deck-st-02"
+  },
+  {
+   "offer": "offer:pochacards/st-01-ja/starter_deck",
+   "supplier": "pochacards",
+   "product": "st-01-ja",
+   "unit": "starter_deck",
+   "before": "preorder",
+   "after": "sold_out",
+   "at": "2026-12-26T16:27:00Z",
+   "url": "https://www.pochacards.com/shop/deck-st-01"
+  },
+  {
+   "offer": "offer:p-rex-hobby/nt-01-en/booster_box",
+   "supplier": "p-rex-hobby",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "before": "preorder",
+   "after": "sold_out",
+   "at": "2026-12-24T14:39:34.861499Z",
+   "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster"
+  },
+  {
+   "offer": "offer:tcg-europe/nt-01-en/booster_box",
+   "supplier": "tcg-europe",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "before": "preorder",
+   "after": "sold_out",
+   "at": "2026-12-24T10:23:01.510542Z",
+   "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en"
+  }
+ ],
+ "deals": [
+  {
+   "offer": "offer:deckoutden/nt-01-en/booster_case",
+   "unit": "booster_case",
+   "percent": 0.5,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:deckoutden/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 3.9,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:darkwing-boardgames/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 12.8,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:brints/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 19.8,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:brints/nt-01-en/booster_case",
+   "unit": "booster_case",
+   "percent": 19.8,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:nosolomerch/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 29.5,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:tcghaven/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 46.1,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:rgfk/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 75.4,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:acardtcg/nt-01-ja/booster_case",
+   "unit": "booster_case",
+   "percent": 77.6,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:shumiya/nt-01-ja/booster_box",
+   "unit": "booster_box",
+   "percent": 81.4,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:acardtcg/nt-01-ja/booster_box",
+   "unit": "booster_box",
+   "percent": 88.9,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:decks-y-mazos/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 95.2,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 98.9,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:skyfox/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 201.2,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:arcane/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 210.7,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:universe-tcg/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 232.9,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:universe-tcg/nt-01-en/booster_case",
+   "unit": "booster_case",
+   "percent": 232.9,
+   "reference": "estimate"
+  },
+  {
+   "offer": "offer:opss-market/nt-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 408.7,
+   "reference": "estimate"
+  }
+ ],
+ "series": [
+  {
+   "offer": "offer:brints/nt-01-en/booster_case",
+   "supplier": "brints",
+   "product": "nt-01-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-26T23:04:46.330290Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "preorder",
+     "price_minor": 216000,
+     "currency": "SGD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T20:13:37.849865Z",
+     "state": "preorder",
+     "price_minor": 216000,
+     "currency": "SGD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:brints/nt-01-en/booster_box",
+   "supplier": "brints",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T23:04:46.330290Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "preorder",
+     "price_minor": 18000,
+     "currency": "SGD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:45:03.993707Z",
+     "state": "preorder",
+     "price_minor": 18000,
+     "currency": "SGD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:kantgame21/nt-01-ja/booster_case",
+   "supplier": "kantgame21",
+   "product": "nt-01-ja",
+   "unit": "booster_case",
+   "checked_at": "2026-12-26T22:28:07.517233Z",
+   "points": [
+    {
+     "at": "2026-12-24T23:42:00Z",
+     "state": "preorder",
+     "price_minor": 98700,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-26T10:24:30Z",
+     "state": "preorder",
+     "price_minor": 98600,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:kantgame21/nt-01-ja/booster_box",
+   "supplier": "kantgame21",
+   "product": "nt-01-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T10:24:30Z",
+   "points": [
+    {
+     "at": "2026-12-24T23:43:00Z",
+     "state": "preorder",
+     "price_minor": 9300,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:pokebox-au/nt-01-en/booster_box",
+   "supplier": "pokebox-au",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T22:28:05.904430Z",
+   "points": [
+    {
+     "at": "2026-12-25T21:59:00Z",
+     "state": "announced",
+     "price_minor": 21999,
+     "currency": "AUD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:manga-comics-market/nt-01-en/booster_box",
+   "supplier": "manga-comics-market",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T22:28:03.498066Z",
+   "points": [
+    {
+     "at": "2026-12-24T15:18:30Z",
+     "state": "announced",
+     "price_minor": 12000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:skyfox/nt-01-en/booster_box",
+   "supplier": "skyfox",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T05:40:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T05:40:00Z",
+     "state": "preorder",
+     "price_minor": 49999,
+     "currency": "CAD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:rgfk/nt-01-en/booster_box",
+   "supplier": "rgfk",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T22:39:46.637755Z",
+   "points": [
+    {
+     "at": "2026-12-24T04:30:02Z",
+     "state": "preorder",
+     "price_minor": 84000,
+     "currency": "PLN",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-25T15:14:48.619502Z",
+     "state": "preorder",
+     "price_minor": 84000,
+     "currency": "PLN",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:rgfk/st-01-en/starter_display",
+   "supplier": "rgfk",
+   "product": "st-01-en",
+   "unit": "starter_display",
+   "checked_at": "2026-12-26T23:04:46.330290Z",
+   "points": [
+    {
+     "at": "2026-12-24T04:30:02Z",
+     "state": "preorder",
+     "price_minor": 57000,
+     "currency": "PLN",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-25T15:24:48.483980Z",
+     "state": "preorder",
+     "price_minor": 57000,
+     "currency": "PLN",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:nin-nin-game/pcc-00-ja/premium",
+   "supplier": "nin-nin-game",
+   "product": "pcc-00-ja",
+   "unit": "premium",
+   "checked_at": "2026-12-26T16:27:50.027971Z",
+   "points": [
+    {
+     "at": "2026-12-23T19:07:30Z",
+     "state": "announced",
+     "price_minor": 2251,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:dracoon/nt-01-en/booster_box",
+   "supplier": "dracoon",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T16:27:51.823024Z",
+   "points": [
+    {
+     "at": "2026-12-23T19:00:00Z",
+     "state": "announced",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-26T16:27:51.823024Z",
+     "state": "announced",
+     "price_minor": 13999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:lorenzone/nt-01-en/booster_box",
+   "supplier": "lorenzone",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T01:05:02.427674Z",
+   "points": [
+    {
+     "at": "2026-12-23T19:19:00Z",
+     "state": "interest_list",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:44:52Z",
+     "state": "interest_list",
+     "price_minor": 11878,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:45:03.993707Z",
+     "state": "interest_list",
+     "price_minor": 11878,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:aquitaz/nt-01-ja/booster_box",
+   "supplier": "aquitaz",
+   "product": "nt-01-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T10:24:30Z",
+   "points": [
+    {
+     "at": "2026-12-25T04:31:42Z",
+     "state": "announced",
+     "price_minor": 133700,
+     "currency": "SEK",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasy-sphere/dp-01-en/double_pack",
+   "supplier": "fantasy-sphere",
+   "product": "dp-01-en",
+   "unit": "double_pack",
+   "checked_at": "2026-12-26T04:27:53.706198Z",
+   "points": [
+    {
+     "at": "2026-12-24T22:28:00Z",
+     "state": "announced",
+     "price_minor": 1490,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:opss-market/nt-01-en/booster_box",
+   "supplier": "opss-market",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T10:24:30Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "unknown",
+     "price_minor": 35000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T09:35:00Z",
+     "state": "preorder",
+     "price_minor": 35000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:45:03.993707Z",
+     "state": "unknown",
+     "price_minor": 35000,
+     "currency": "EUR",
+     "method": "monitoring"
+    },
+    {
+     "at": "2026-12-25T04:35:08.391940Z",
+     "state": "unknown",
+     "price_minor": 55000,
+     "currency": "EUR",
+     "method": "monitoring"
+    },
+    {
+     "at": "2026-12-25T10:28:59Z",
+     "state": "preorder",
+     "price_minor": 55000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:lorenzone/dp-01-en/double_pack",
+   "supplier": "lorenzone",
+   "product": "dp-01-en",
+   "unit": "double_pack",
+   "checked_at": "2026-12-26T17:43:45.352690Z",
+   "points": [
+    {
+     "at": "2026-12-23T18:25:00Z",
+     "state": "interest_list",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "interest_list",
+     "price_minor": 1189,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:chococards/nt-01-en/booster_box",
+   "supplier": "chococards",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T16:27:50.921841Z",
+   "points": [
+    {
+     "at": "2026-12-23T19:00:00Z",
+     "state": "announced",
+     "price_minor": 14000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:prime-game-it/nt-01-en/booster_box",
+   "supplier": "prime-game-it",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:01:20Z",
+   "points": [
+    {
+     "at": "2026-12-24T14:01:20Z",
+     "state": "announced",
+     "price_minor": 16000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:lorenzone/st-01-en/starter_deck",
+   "supplier": "lorenzone",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T03:49:15.761820Z",
+   "points": [
+    {
+     "at": "2026-12-23T18:25:00Z",
+     "state": "interest_list",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:44:20Z",
+     "state": "interest_list",
+     "price_minor": 1784,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T17:13:10.821199Z",
+     "state": "interest_list",
+     "price_minor": 1784,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:lorenzone/st-02-en/starter_deck",
+   "supplier": "lorenzone",
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T08:54:46.899330Z",
+   "points": [
+    {
+     "at": "2026-12-23T18:25:00Z",
+     "state": "interest_list",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:40:48Z",
+     "state": "interest_list",
+     "price_minor": 1784,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T17:13:10.821199Z",
+     "state": "interest_list",
+     "price_minor": 1784,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:lorenzone/st-03-en/starter_deck",
+   "supplier": "lorenzone",
+   "product": "st-03-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T08:54:46.899330Z",
+   "points": [
+    {
+     "at": "2026-12-23T18:25:00Z",
+     "state": "interest_list",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:46:20Z",
+     "state": "interest_list",
+     "price_minor": 1784,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:prime-game-it/st-01-en/starter_deck",
+   "supplier": "prime-game-it",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-25T16:28:26.127087Z",
+   "points": [
+    {
+     "at": "2026-12-24T14:01:00Z",
+     "state": "announced",
+     "price_minor": 2500,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:prime-game-it/st-02-en/starter_deck",
+   "supplier": "prime-game-it",
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-25T16:28:26.886606Z",
+   "points": [
+    {
+     "at": "2026-12-24T14:01:00Z",
+     "state": "announced",
+     "price_minor": 2500,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:prime-game-it/st-03-en/starter_deck",
+   "supplier": "prime-game-it",
+   "product": "st-03-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-25T16:28:27.653426Z",
+   "points": [
+    {
+     "at": "2026-12-24T14:01:00Z",
+     "state": "announced",
+     "price_minor": 2500,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:deckoutden/nt-01-en/booster_case",
+   "supplier": "deckoutden",
+   "product": "nt-01-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T11:29:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:29:00Z",
+     "state": "preorder",
+     "price_minor": 580000,
+     "currency": "MYR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:deckoutden/nt-01-en/booster_box",
+   "supplier": "deckoutden",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:29:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:29:00Z",
+     "state": "preorder",
+     "price_minor": 50000,
+     "currency": "MYR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:cardboard-collectible/nt-01-en/booster_box",
+   "supplier": "cardboard-collectible",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T21:25:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T21:25:00Z",
+     "state": "unknown",
+     "price_minor": 20000,
+     "currency": "SGD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:kritik/nt-01-en/booster_box",
+   "supplier": "kritik",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:34:28Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "preorder",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:34:28Z",
+     "state": "unknown",
+     "price_minor": 13000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:turol/nt-01-en/booster_box",
+   "supplier": "turol",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T16:38:26.845551Z",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "unknown",
+     "price_minor": 12000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcg-market-it/st-01-en/starter_deck",
+   "supplier": "tcg-market-it",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "preorder",
+     "price_minor": 1999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:nosolomerch/nt-01-en/booster_box",
+   "supplier": "nosolomerch",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T20:57:20.108473Z",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "preorder",
+     "price_minor": 14000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:darkwing-boardgames/nt-01-en/booster_box",
+   "supplier": "darkwing-boardgames",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T16:27:54.462218Z",
+   "points": [
+    {
+     "at": "2026-12-25T14:25:14Z",
+     "state": "preorder",
+     "price_minor": 260000,
+     "currency": "MXN",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/nt-01-en/booster_case",
+   "supplier": "universe-tcg",
+   "product": "nt-01-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-26T13:18:53.078009Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "preorder",
+     "price_minor": 432000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:20:42.673293Z",
+     "state": "preorder",
+     "price_minor": 432000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcg-zielona/nt-01-en/booster_box",
+   "supplier": "tcg-zielona",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T08:23:00Z",
+   "points": [
+    {
+     "at": "2026-12-26T08:23:00Z",
+     "state": "interest_list",
+     "price_minor": 49900,
+     "currency": "PLN",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/nt-01-en/booster_box",
+   "supplier": "universe-tcg",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T02:38:00.438285Z",
+   "points": [
+    {
+     "at": "2026-12-22T19:41:00Z",
+     "state": "preorder",
+     "price_minor": 36000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:stalozaidimai/nt-01-en/booster_box",
+   "supplier": "stalozaidimai",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T16:27:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T12:23:00Z",
+     "state": "unknown",
+     "price_minor": 14900,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:acardtcg/nt-01-ja/booster_case",
+   "supplier": "acardtcg",
+   "product": "nt-01-ja",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T09:35:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T22:26:00Z",
+     "state": "preorder",
+     "price_minor": 564000,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:arcane/nt-01-en/booster_box",
+   "supplier": "arcane",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T04:30:34.941194Z",
+   "points": [
+    {
+     "at": "2026-12-24T04:30:34.941194Z",
+     "state": "preorder",
+     "price_minor": 35928,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/nt-01-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T04:35:08.391940Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "preorder",
+     "price_minor": 23400,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "preorder",
+     "price_minor": 23000,
+     "currency": "USD",
+     "method": "monitoring"
+    },
+    {
+     "at": "2026-12-24T18:32:31.673083Z",
+     "state": "preorder",
+     "price_minor": 23100,
+     "currency": "USD",
+     "method": "monitoring"
+    },
+    {
+     "at": "2026-12-24T22:28:00Z",
+     "state": "preorder",
+     "price_minor": 23000,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:acardtcg/nt-01-ja/booster_box",
+   "supplier": "acardtcg",
+   "product": "nt-01-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T09:35:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T22:26:00Z",
+     "state": "preorder",
+     "price_minor": 50000,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:acardtcg/st-01-ja/starter_deck",
+   "supplier": "acardtcg",
+   "product": "st-01-ja",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-23T22:26:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T22:26:00Z",
+     "state": "preorder",
+     "price_minor": 10000,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/dp-01-en/double_pack",
+   "supplier": "universe-tcg",
+   "product": "dp-01-en",
+   "unit": "double_pack",
+   "checked_at": "2026-12-26T03:49:15.761820Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "announced",
+     "price_minor": 3490,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "announced",
+     "price_minor": 3490,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/st-01-en/starter_deck",
+   "supplier": "universe-tcg",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-25T01:05:02.427674Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "announced",
+     "price_minor": 2490,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "announced",
+     "price_minor": 2490,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/st-02-en/starter_deck",
+   "supplier": "universe-tcg",
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-25T04:35:08.391940Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "announced",
+     "price_minor": 2490,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:20:42.673293Z",
+     "state": "announced",
+     "price_minor": 2490,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/st-03-en/starter_deck",
+   "supplier": "universe-tcg",
+   "product": "st-03-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-25T04:35:08.391940Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "announced",
+     "price_minor": 2490,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:30:59.733098Z",
+     "state": "announced",
+     "price_minor": 2490,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:game-room-lt/nt-01-en/booster_box",
+   "supplier": "game-room-lt",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T22:39:00Z",
+   "points": [
+    {
+     "at": "2026-12-26T22:39:00Z",
+     "state": "unknown",
+     "price_minor": 16300,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:game-room-lt/st-01-en/starter_deck",
+   "supplier": "game-room-lt",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T22:39:00Z",
+   "points": [
+    {
+     "at": "2026-12-26T22:39:00Z",
+     "state": "unknown",
+     "price_minor": 2100,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:brickznmore/nt-01-en/booster_box",
+   "supplier": "brickznmore",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T11:05:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T04:30:34.941178Z",
+     "state": "unknown",
+     "price_minor": 30000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "preorder",
+     "price_minor": 30000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:decks-y-mazos/nt-01-en/booster_box",
+   "supplier": "decks-y-mazos",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T04:27:50Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "preorder",
+     "price_minor": 450000,
+     "currency": "MXN",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "preorder",
+     "price_minor": 450000,
+     "currency": "MXN",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:darkwing-boardgames/st-01-en/starter_deck",
+   "supplier": "darkwing-boardgames",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T16:27:55.330700Z",
+   "points": [
+    {
+     "at": "2026-12-25T14:25:14Z",
+     "state": "preorder",
+     "price_minor": 41000,
+     "currency": "MXN",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:darkwing-boardgames/st-02-en/starter_deck",
+   "supplier": "darkwing-boardgames",
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T16:27:56.289999Z",
+   "points": [
+    {
+     "at": "2026-12-25T14:25:14Z",
+     "state": "preorder",
+     "price_minor": 41000,
+     "currency": "MXN",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:darkwing-boardgames/st-03-en/starter_deck",
+   "supplier": "darkwing-boardgames",
+   "product": "st-03-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T16:27:57.450160Z",
+   "points": [
+    {
+     "at": "2026-12-25T14:25:14Z",
+     "state": "preorder",
+     "price_minor": 41000,
+     "currency": "MXN",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:darkwing-boardgames/dp-01-en/double_pack",
+   "supplier": "darkwing-boardgames",
+   "product": "dp-01-en",
+   "unit": "double_pack",
+   "checked_at": "2026-12-26T16:27:53.639800Z",
+   "points": [
+    {
+     "at": "2026-12-25T14:25:14Z",
+     "state": "preorder",
+     "price_minor": 32000,
+     "currency": "MXN",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:ronin-tcg/nt-01-en/booster_box",
+   "supplier": "ronin-tcg",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T20:59:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "unknown",
+     "price_minor": 24999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcghaven/nt-01-en/booster_box",
+   "supplier": "tcghaven",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:46:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T04:30:34.941162Z",
+     "state": "preorder",
+     "price_minor": 14595,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-25T16:28:23.007721Z",
+     "state": "preorder",
+     "price_minor": 15795,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:shumiya/nt-01-ja/booster_box",
+   "supplier": "shumiya",
+   "product": "nt-01-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T10:28:59Z",
+   "points": [
+    {
+     "at": "2026-12-23T22:26:00Z",
+     "state": "preorder",
+     "price_minor": 48000,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:shumiya/st-01-ja/starter_deck",
+   "supplier": "shumiya",
+   "product": "st-01-ja",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-23T22:26:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T22:26:00Z",
+     "state": "preorder",
+     "price_minor": 9990,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:ita-casa/nt-01-en/booster_box",
+   "supplier": "ita-casa",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T16:27:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "unknown",
+     "price_minor": 35000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-25T10:28:59Z",
+     "state": "unknown",
+     "price_minor": 55000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:card-noya-hk/nt-01-ja/booster_box",
+   "supplier": "card-noya-hk",
+   "product": "nt-01-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:39:00Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:39:00Z",
+     "state": "unknown",
+     "price_minor": 45000,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/dp-01-en/double_pack",
+   "supplier": "oupi",
+   "product": "dp-01-en",
+   "unit": "double_pack",
+   "checked_at": "2026-12-26T23:58:40.665373Z",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "sold_out",
+     "price_minor": 1625,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 1625,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:many-realms/nt-01-en/booster_box",
+   "supplier": "many-realms",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T17:43:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "sold_out",
+     "price_minor": 9999,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:rgfk/dp-01-en/display",
+   "supplier": "rgfk",
+   "product": "dp-01-en",
+   "unit": "display",
+   "checked_at": "2026-12-27T00:19:47.207891Z",
+   "points": [
+    {
+     "at": "2026-12-24T04:30:02Z",
+     "state": "sold_out",
+     "price_minor": 55200,
+     "currency": "PLN",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-25T15:14:48.619502Z",
+     "state": "sold_out",
+     "price_minor": 55200,
+     "currency": "PLN",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/nt-01-en/booster_case",
+   "supplier": "oupi",
+   "product": "nt-01-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-27T00:19:47.207891Z",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "sold_out",
+     "price_minor": 167988,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 167988,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:banana-games/dp-01-en/double_pack",
+   "supplier": "banana-games",
+   "product": "dp-01-en",
+   "unit": "double_pack",
+   "checked_at": "2026-12-26T20:26:25.955954Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:35:00Z",
+     "state": "sold_out",
+     "price_minor": null,
+     "currency": null,
+     "method": "monitoring"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 6500,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/nt-01-en/booster_box",
+   "supplier": "oupi",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-27T00:19:47.207891Z",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "sold_out",
+     "price_minor": 13999,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 13999,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-uncommon-shop/nt-01-en/booster_box",
+   "supplier": "the-uncommon-shop",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-27T00:19:47.207891Z",
+   "points": [
+    {
+     "at": "2026-12-23T19:00:00Z",
+     "state": "sold_out",
+     "price_minor": 12995,
+     "currency": "CHF",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 12995,
+     "currency": "CHF",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:p-rex-hobby/nt-01-en/booster_box",
+   "supplier": "p-rex-hobby",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T23:04:46.330290Z",
+   "points": [
+    {
+     "at": "2026-12-24T04:30:34.941188Z",
+     "state": "unknown",
+     "price_minor": 18300,
+     "currency": "CAD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T09:35:00Z",
+     "state": "preorder",
+     "price_minor": 18300,
+     "currency": "CAD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:39:34.861499Z",
+     "state": "sold_out",
+     "price_minor": 18300,
+     "currency": "CAD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:a-jogar/nt-01-en/booster_box",
+   "supplier": "a-jogar",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T20:26:25.955954Z",
+   "points": [
+    {
+     "at": "2026-12-23T06:55:00Z",
+     "state": "sold_out",
+     "price_minor": 13499,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T21:26:41.082963Z",
+     "state": "sold_out",
+     "price_minor": 13499,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:dragon-eye-gaming/nt-01-en/booster_box",
+   "supplier": "dragon-eye-gaming",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T21:12:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T21:12:00Z",
+     "state": "sold_out",
+     "price_minor": 15000,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:hobby-genki/pcc-00-ja/premium",
+   "supplier": "hobby-genki",
+   "product": "pcc-00-ja",
+   "unit": "premium",
+   "checked_at": "2026-12-25T09:09:00Z",
+   "points": [
+    {
+     "at": "2026-12-25T09:09:00Z",
+     "state": "sold_out",
+     "price_minor": 2200,
+     "currency": "JPY",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:my-hobby-my/nt-01-en/booster_box",
+   "supplier": "my-hobby-my",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 50000,
+     "currency": "MYR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:mi-dulce-japon/nt-01-en/booster_box",
+   "supplier": "mi-dulce-japon",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 260000,
+     "currency": "MXN",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/st-01-en/starter_deck",
+   "supplier": "oupi",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T23:58:40.665373Z",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "sold_out",
+     "price_minor": 2333,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 2333,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/st-02-en/starter_deck",
+   "supplier": "oupi",
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T23:58:40.665373Z",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "sold_out",
+     "price_minor": 2333,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 2333,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/st-03-en/starter_deck",
+   "supplier": "oupi",
+   "product": "st-03-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T23:58:40.665373Z",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "sold_out",
+     "price_minor": 2333,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 2333,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:punkouter-games/nt-01-en/booster_box",
+   "supplier": "punkouter-games",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T23:39:46.473994Z",
+   "points": [
+    {
+     "at": "2026-12-23T21:12:00Z",
+     "state": "sold_out",
+     "price_minor": 17999,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:39:34.861499Z",
+     "state": "sold_out",
+     "price_minor": 17999,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:barto-store/nt-01-en/booster_box",
+   "supplier": "barto-store",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T16:29:29Z",
+   "points": [
+    {
+     "at": "2026-12-24T16:29:29Z",
+     "state": "sold_out",
+     "price_minor": 11000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:gametraders-modbury/nt-01-en/booster_box",
+   "supplier": "gametraders-modbury",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 21999,
+     "currency": "AUD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:desk-monxter/nt-01-en/booster_box",
+   "supplier": "desk-monxter",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 55000,
+     "currency": "MYR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:az-card-games/nt-01-en/booster_box",
+   "supplier": "az-card-games",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T00:40:00Z",
+   "points": [
+    {
+     "at": "2026-12-25T00:40:00Z",
+     "state": "sold_out",
+     "price_minor": 14000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:trinity-hobby/nt-01-en/booster_box",
+   "supplier": "trinity-hobby",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T02:57:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T02:57:00Z",
+     "state": "sold_out",
+     "price_minor": 26999,
+     "currency": "CAD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:alphaspel/nt-01-en/booster_box",
+   "supplier": "alphaspel",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T23:58:40.665373Z",
+   "points": [
+    {
+     "at": "2026-12-23T19:00:00Z",
+     "state": "sold_out",
+     "price_minor": 129900,
+     "currency": "SEK",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-25T13:33:21.980521Z",
+     "state": "sold_out",
+     "price_minor": 129900,
+     "currency": "SEK",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:blue-mist-collectibles/nt-01-en/booster_box",
+   "supplier": "blue-mist-collectibles",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T17:43:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "sold_out",
+     "price_minor": 13999,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/nt-01-en/booster_box",
+   "supplier": "masterpacks",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-27T00:19:47.207891Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "sold_out",
+     "price_minor": 13990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 13990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:banana-games/nt-01-en/booster_case",
+   "supplier": "banana-games",
+   "product": "nt-01-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-26T23:04:46.330290Z",
+   "points": [
+    {
+     "at": "2026-12-24T16:27:22Z",
+     "state": "sold_out",
+     "price_minor": 465700,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T20:13:37.849865Z",
+     "state": "sold_out",
+     "price_minor": 465700,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:onytcg/nt-01-en/booster_box",
+   "supplier": "onytcg",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-27T00:19:47.207891Z",
+   "points": [
+    {
+     "at": "2026-12-24T04:30:34.941201Z",
+     "state": "sold_out",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-25T08:15:05.328489Z",
+     "state": "sold_out",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:kabenzots-es/nt-01-en/booster_box",
+   "supplier": "kabenzots-es",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 13000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:s-games/nt-01-en/booster_box",
+   "supplier": "s-games",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T14:26:30.226421Z",
+   "points": [
+    {
+     "at": "2026-12-22T21:48:00Z",
+     "state": "sold_out",
+     "price_minor": 14000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:30:59.733098Z",
+     "state": "sold_out",
+     "price_minor": 14000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:mazeek/nt-01-en/booster_box",
+   "supplier": "mazeek",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 24990,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:banana-games/nt-01-en/booster_box",
+   "supplier": "banana-games",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T23:04:46.330290Z",
+   "points": [
+    {
+     "at": "2026-12-23T02:52:00Z",
+     "state": "sold_out",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:20:42.673293Z",
+     "state": "sold_out",
+     "price_minor": 38900,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:banana-games/st-01-en/starter_deck",
+   "supplier": "banana-games",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T22:45:08.646402Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:35:00Z",
+     "state": "sold_out",
+     "price_minor": null,
+     "currency": null,
+     "method": "monitoring"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 6500,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:banana-games/st-02-en/starter_deck",
+   "supplier": "banana-games",
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T22:50:05.995522Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:35:00Z",
+     "state": "sold_out",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:39:34.861499Z",
+     "state": "sold_out",
+     "price_minor": 6500,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:banana-games/st-03-en/starter_deck",
+   "supplier": "banana-games",
+   "product": "st-03-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T23:00:04.820022Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:35:00Z",
+     "state": "sold_out",
+     "price_minor": null,
+     "currency": null,
+     "method": "monitoring"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 6500,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fpvfaster/nt-01-en/booster_box",
+   "supplier": "fpvfaster",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 21499,
+     "currency": "AUD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:aquitaz/nt-01-en/booster_box",
+   "supplier": "aquitaz",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T13:18:53.078009Z",
+   "points": [
+    {
+     "at": "2026-12-23T19:00:00Z",
+     "state": "sold_out",
+     "price_minor": 149900,
+     "currency": "SEK",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:30:59.733098Z",
+     "state": "sold_out",
+     "price_minor": 149900,
+     "currency": "SEK",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:hobbytown-my/nt-01-en/booster_box",
+   "supplier": "hobbytown-my",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T04:27:50Z",
+   "points": [
+    {
+     "at": "2026-12-26T04:27:50Z",
+     "state": "sold_out",
+     "price_minor": 49995,
+     "currency": "MYR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:isle-of-games/st-01-en/starter_deck",
+   "supplier": "isle-of-games",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 2999,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:everson-emporium/nt-01-en/booster_box",
+   "supplier": "everson-emporium",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T21:59:00Z",
+   "points": [
+    {
+     "at": "2026-12-25T21:59:00Z",
+     "state": "sold_out",
+     "price_minor": 21500,
+     "currency": "AUD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:carte-magic-it/nt-01-en/booster_box",
+   "supplier": "carte-magic-it",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T14:41:00Z",
+   "points": [
+    {
+     "at": "2026-12-25T14:41:00Z",
+     "state": "sold_out",
+     "price_minor": 14995,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:barto-store/dp-01-en/double_pack",
+   "supplier": "barto-store",
+   "product": "dp-01-en",
+   "unit": "double_pack",
+   "checked_at": "2026-12-24T16:29:29Z",
+   "points": [
+    {
+     "at": "2026-12-24T16:29:29Z",
+     "state": "sold_out",
+     "price_minor": 3400,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:gamers-room-au/nt-01-en/booster_box",
+   "supplier": "gamers-room-au",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 21600,
+     "currency": "AUD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:gold-sliver-cl/nt-01-en/booster_box",
+   "supplier": "gold-sliver-cl",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 14599000,
+     "currency": "CLP",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:losers-club-es/nt-01-en/booster_box",
+   "supplier": "losers-club-es",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T22:27:56.718306Z",
+   "points": [
+    {
+     "at": "2026-12-24T22:28:00Z",
+     "state": "sold_out",
+     "price_minor": 13499,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:mega-comics-it/nt-01-en/booster_box",
+   "supplier": "mega-comics-it",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 14000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:victory-road-collections/nt-01-en/booster_box",
+   "supplier": "victory-road-collections",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 17999,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:avacyn-tcg/nt-01-en/booster_box",
+   "supplier": "avacyn-tcg",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T01:05:02.427674Z",
+   "points": [
+    {
+     "at": "2026-12-23T21:12:00Z",
+     "state": "sold_out",
+     "price_minor": 15999,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 15999,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:gamersphere-nz/nt-01-en/booster_box",
+   "supplier": "gamersphere-nz",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 26999,
+     "currency": "NZD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:altair-tcg/nt-01-en/booster_box",
+   "supplier": "altair-tcg",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 13999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fridam-store/dp-01-en/double_pack",
+   "supplier": "fridam-store",
+   "product": "dp-01-en",
+   "unit": "double_pack",
+   "checked_at": "2026-12-26T22:39:00Z",
+   "points": [
+    {
+     "at": "2026-12-26T22:39:00Z",
+     "state": "sold_out",
+     "price_minor": 2190,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:barto-store/st-01-en/starter_deck",
+   "supplier": "barto-store",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T16:29:29Z",
+   "points": [
+    {
+     "at": "2026-12-24T16:29:29Z",
+     "state": "sold_out",
+     "price_minor": 2400,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:barto-store/st-02-en/starter_deck",
+   "supplier": "barto-store",
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T16:29:29Z",
+   "points": [
+    {
+     "at": "2026-12-24T16:29:29Z",
+     "state": "sold_out",
+     "price_minor": 2400,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:barto-store/st-03-en/starter_deck",
+   "supplier": "barto-store",
+   "product": "st-03-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T16:29:29Z",
+   "points": [
+    {
+     "at": "2026-12-24T16:29:29Z",
+     "state": "sold_out",
+     "price_minor": 2400,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:pull-house-it/nt-01-en/booster_box",
+   "supplier": "pull-house-it",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 15000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:hobbytown-my/st-01-en/starter_deck",
+   "supplier": "hobbytown-my",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T04:27:50Z",
+   "points": [
+    {
+     "at": "2026-12-26T04:27:50Z",
+     "state": "sold_out",
+     "price_minor": 6995,
+     "currency": "MYR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:hobbytown-my/st-02-en/starter_deck",
+   "supplier": "hobbytown-my",
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T04:27:50Z",
+   "points": [
+    {
+     "at": "2026-12-26T04:27:50Z",
+     "state": "sold_out",
+     "price_minor": 6995,
+     "currency": "MYR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:hobbytown-my/st-03-en/starter_deck",
+   "supplier": "hobbytown-my",
+   "product": "st-03-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T04:27:50Z",
+   "points": [
+    {
+     "at": "2026-12-26T04:27:50Z",
+     "state": "sold_out",
+     "price_minor": 6995,
+     "currency": "MYR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:dyskeu-cl/nt-01-en/booster_box",
+   "supplier": "dyskeu-cl",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 15999000,
+     "currency": "CLP",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:up-next-hk/nt-01-ja/booster_box",
+   "supplier": "up-next-hk",
+   "product": "nt-01-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T22:26:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T22:26:00Z",
+     "state": "sold_out",
+     "price_minor": 40800,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:mypops-ca/nt-01-en/booster_box",
+   "supplier": "mypops-ca",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T09:35:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T02:57:00Z",
+     "state": "sold_out",
+     "price_minor": 34999,
+     "currency": "CAD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcg-europe/nt-01-en/booster_box",
+   "supplier": "tcg-europe",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T04:35:08.391940Z",
+   "points": [
+    {
+     "at": "2026-12-23T20:59:00Z",
+     "state": "preorder",
+     "price_minor": 19990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T10:23:01.510542Z",
+     "state": "sold_out",
+     "price_minor": 19990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:thesix-tcgs-markham/nt-01-en/booster_box",
+   "supplier": "thesix-tcgs-markham",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T02:57:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T02:57:00Z",
+     "state": "sold_out",
+     "price_minor": 25999,
+     "currency": "CAD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:teostore/nt-01-en/booster_box",
+   "supplier": "teostore",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T17:43:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T17:43:00Z",
+     "state": "sold_out",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oasis-games-cl/nt-01-en/booster_box",
+   "supplier": "oasis-games-cl",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 15999000,
+     "currency": "CLP",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:rainbow-collectibles-it/st-01-en/starter_deck",
+   "supplier": "rainbow-collectibles-it",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 2990,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:team-samuringer/nt-01-en/booster_box",
+   "supplier": "team-samuringer",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T21:53:00Z",
+   "points": [
+    {
+     "at": "2026-12-25T21:53:00Z",
+     "state": "sold_out",
+     "price_minor": 14999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fridam-store/nt-01-en/booster_box",
+   "supplier": "fridam-store",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T22:39:00Z",
+   "points": [
+    {
+     "at": "2026-12-26T22:39:00Z",
+     "state": "sold_out",
+     "price_minor": 16490,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fridam-store/st-01-en/starter_deck",
+   "supplier": "fridam-store",
+   "product": "st-01-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T22:39:00Z",
+   "points": [
+    {
+     "at": "2026-12-26T22:39:00Z",
+     "state": "sold_out",
+     "price_minor": 2540,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fridam-store/st-02-en/starter_deck",
+   "supplier": "fridam-store",
+   "product": "st-02-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T22:39:00Z",
+   "points": [
+    {
+     "at": "2026-12-26T22:39:00Z",
+     "state": "sold_out",
+     "price_minor": 2540,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fridam-store/st-03-en/starter_deck",
+   "supplier": "fridam-store",
+   "product": "st-03-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T22:39:00Z",
+   "points": [
+    {
+     "at": "2026-12-26T22:39:00Z",
+     "state": "sold_out",
+     "price_minor": 2540,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:pochacards/nt-01-ja/booster_case",
+   "supplier": "pochacards",
+   "product": "nt-01-ja",
+   "unit": "booster_case",
+   "checked_at": "2026-12-26T16:27:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:35:00Z",
+     "state": "sold_out",
+     "price_minor": 480000,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:supermarket-del-fumetto/nt-01-en/booster_box",
+   "supplier": "supermarket-del-fumetto",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 20000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:pochacards/nt-01-ja/booster_box",
+   "supplier": "pochacards",
+   "product": "nt-01-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T16:27:59.412128Z",
+   "points": [
+    {
+     "at": "2026-12-23T22:26:00Z",
+     "state": "preorder",
+     "price_minor": 40000,
+     "currency": "HKD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-26T16:27:59.412128Z",
+     "state": "sold_out",
+     "price_minor": 40000,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:pochacards/st-01-ja/starter_deck",
+   "supplier": "pochacards",
+   "product": "st-01-ja",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T16:27:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T22:26:00Z",
+     "state": "preorder",
+     "price_minor": 8500,
+     "currency": "HKD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-26T16:27:00Z",
+     "state": "sold_out",
+     "price_minor": 8500,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:pochacards/st-02-ja/starter_deck",
+   "supplier": "pochacards",
+   "product": "st-02-ja",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T16:27:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T22:26:00Z",
+     "state": "preorder",
+     "price_minor": 8500,
+     "currency": "HKD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-26T16:27:00Z",
+     "state": "sold_out",
+     "price_minor": 8500,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:pochacards/st-03-ja/starter_deck",
+   "supplier": "pochacards",
+   "product": "st-03-ja",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T16:27:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T22:26:00Z",
+     "state": "preorder",
+     "price_minor": 8500,
+     "currency": "HKD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-26T16:27:00Z",
+     "state": "sold_out",
+     "price_minor": 8500,
+     "currency": "HKD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:kawaiisenpai-boutique/nt-01-en/booster_box",
+   "supplier": "kawaiisenpai-boutique",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T07:50:30Z",
+   "points": [
+    {
+     "at": "2026-12-26T07:50:30Z",
+     "state": "sold_out",
+     "price_minor": 16000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:blink-gift-station/nt-01-en/booster_box",
+   "supplier": "blink-gift-station",
+   "product": "nt-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T21:59:00Z",
+   "points": [
+    {
+     "at": "2026-12-25T21:59:00Z",
+     "state": "sold_out",
+     "price_minor": 29999,
+     "currency": "AUD",
+     "method": "research"
+    }
+   ]
+  }
+ ]
+}

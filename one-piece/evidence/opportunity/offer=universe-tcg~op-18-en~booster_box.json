@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/op-18-en/booster_box",
+ "title": {
+  "en": "OP-18 booster box at Universe TCG",
+  "he": "OP-18 קופסת בוסטרים ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-24-packs-english",
+ "supplier": "universe-tcg",
+ "product": "op-18-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T09:09:18Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 240.00",
+    "he": null,
+    "amount": {
+     "minor": 24000,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7df58ea1e86b3101"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game OP-18 Booster Box (24 Packs)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b5336474b1eddc4a"
+   }
+  ]
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "nosolomerch",
+ "title": {
+  "en": "NoSoloMerch",
+  "he": "NoSoloMerch"
+ },
+ "url": "https://nosolomerch.com/",
+ "supplier": "nosolomerch",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T10:25:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "Buying 12 boxes gets a sealed case. Limit of one case per customer.",
+    "he": "בקניית 12 בוקסים מקבלים קייס אטום. מוגבל לקייס אחד ללקוח.",
+    "amount": null,
+    "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b690fdff09a73f74"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "excerpt": "Los envíos se realizarán únicamente a territorio español",
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "80703edcfd0f8dbf"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "UPS",
+    "he": null,
+    "amount": null,
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "excerpt": "Los envíos se realizarán únicamente a territorio español",
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6b8e1adca5800286"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "€5 within Spain, free from €99.",
+    "he": "5 אירו בתוך ספרד, חינם מ-99 אירו.",
+    "amount": null,
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8feaa2bd8cbf8dad"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "excerpt": "Los envíos se realizarán únicamente a territorio español (excluidas Canarias, Baleares y Ceuta y Melilla).",
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "156a5744d7ebca5e"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer appears among the payment methods.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "17d2d06bd03b8785"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4 of 5, 4 reviews",
+    "he": "4 מתוך 5, 4 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/nosolomerch.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "60f9625dd5351e9c"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Two buyers in Italy describe pre-orders at good, fixed prices. On time and in perfect condition.",
+    "he": "שני קונים מאיטליה מתארים הזמנות מוקדמות במחירים טובים וקבועים. בזמן ובמצב מושלם.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/nosolomerch.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "ea2fa75fab599a5d"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "1 of 5, 4 reviews",
+    "he": "1 מתוך 5, 4 ביקורות",
+    "amount": null,
+    "url": "https://www.opinamos.io/nosolomerch",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:25:00Z",
+    "last_at": "2026-12-24T10:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "133cfbf5d627556a"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Three buyers wrote in February and March 2025 that paid pre-orders never shipped, One Piece boxes among them, and that messages went unanswered. A buyer who asked to cancel got no answer for a week. The store cancelled only after the bank opened a dispute.",
+    "he": "שלושה קונים כתבו בפברואר ובמרץ 2025 שהזמנות מוקדמות ששולמו לא נשלחו, גם של בוקסים של One Piece, ושהודעות נשארו בלי מענה. קונה שביקש לבטל לא קיבל מענה במשך שבוע. החנות ביטלה רק אחרי שהבנק פתח מחלוקת.",
+    "amount": null,
+    "url": "https://www.opinamos.io/nosolomerch",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:25:00Z",
+    "last_at": "2026-12-24T10:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "01bd43242a3b16ba"
+   }
+  ]
+ }
+}

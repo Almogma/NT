@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/op-12-blister-fr/blister_case",
+ "title": {
+  "en": "OP-12 case of blisters at PlayShop",
+  "he": "OP-12 קייס בליסטרים ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/one-piece-case-blister-l-heritage-du-maitre-op-12",
+ "supplier": "playshop",
+ "product": "op-12-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-24T19:33:39.260879Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-l-heritage-du-maitre-op-12",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:33:39.260879Z",
+    "last_at": "2026-12-24T19:33:39.260879Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51653226609.1",
+    "last_run": "github:51653226609.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-l-heritage-du-maitre-op-12",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:41:31Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 187.00",
+    "he": null,
+    "amount": {
+     "minor": 18700,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-l-heritage-du-maitre-op-12",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:33:39.260879Z",
+    "last_at": "2026-12-24T19:33:39.260879Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51653226609.1",
+    "last_run": "github:51653226609.1",
+    "confidence": "medium",
+    "fingerprint": "5d298d2f754cbb68"
+   },
+   {
+    "value": "EUR 187.00",
+    "he": null,
+    "amount": {
+     "minor": 18700,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-l-heritage-du-maitre-op-12",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:41:31Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5d298d2f754cbb68"
+   }
+  ],
+  "title": [
+   {
+    "value": "Case Blister - L'Héritage du Maître / OP-12",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-l-heritage-du-maitre-op-12",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:41:31Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "fe896bfcd7439933"
+   }
+  ]
+ }
+}

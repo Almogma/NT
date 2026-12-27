@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "pochacards-deadline",
+ "title": {
+  "en": "PochaCards pre-order deadline for NT-01",
+  "he": "המועד האחרון להזמנה מוקדמת של NT-01 ב-PochaCards"
+ },
+ "url": "https://www.pochacards.com/shop/box-nt-01",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T16:27:22Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2026-12-26",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "low",
+    "fingerprint": "be779645f21fd871"
+   }
+  ]
+ }
+}

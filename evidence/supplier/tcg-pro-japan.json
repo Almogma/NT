@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcg-pro-japan",
+ "title": {
+  "en": "TCG Pro (Treka Pro)",
+  "he": "TCG Pro (Treka Pro)"
+ },
+ "url": "https://tcgprojp.com/",
+ "supplier": "tcg-pro-japan",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T13:24:00Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Wholesale tiers give 10%, 15% or 20% off, with a USD 300 minimum first order.",
+    "he": "דרגות סיטונאות נותנות 10%, 15% או 20% הנחה, עם מינימום 300 דולר להזמנה ראשונה.",
+    "amount": null,
+    "url": "https://tcgprojp.com/",
+    "excerpt": "Bronze 10% off, Silver 15% off, Gold 20% off",
+    "first_at": "2026-12-23T19:28:10Z",
+    "last_at": "2026-12-23T19:28:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f6e0dd2e9af4c913"
+   }
+  ],
+  "bulk_discount": [
+   {
+    "value": "Volume discounts go up to 25%; sealed cases are sold.",
+    "he": "הנחות כמות עד 25%; נמכרים גם מארזים אטומים.",
+    "amount": null,
+    "url": "https://tcgprojp.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:28:10Z",
+    "last_at": "2026-12-23T19:28:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fd41542e2e03451c"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgprojp.com/",
+    "excerpt": "Tracked worldwide by DHL Express or Japan Post, in 2–10 business days.",
+    "first_at": "2026-12-23T19:28:10Z",
+    "last_at": "2026-12-23T19:28:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "51136a59ca73ca7d"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL Express, Japan Post",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgprojp.com/",
+    "excerpt": "Tracked worldwide by DHL Express or Japan Post, in 2–10 business days.",
+    "first_at": "2026-12-23T19:28:10Z",
+    "last_at": "2026-12-23T19:28:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "66c8171076242177"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened sealed products can be returned within 30 days of delivery.",
+    "he": "אפשר להחזיר מוצר אטום שלא נפתח תוך 30 יום מהמסירה.",
+    "amount": null,
+    "url": "https://tcgprojp.com/policies/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1023",
+    "last_run": "research-20261224-1023",
+    "confidence": "high",
+    "fingerprint": "8a5db475ca9f5e88"
+   }
+  ],
+  "payments/crypto": [
+   {
+    "value": "Cryptocurrency is its main payment method. It gives the buyer no way to reverse a payment.",
+    "he": "קריפטו הוא אמצעי התשלום העיקרי שלה. בתשלום כזה הקונה לא יכול לבטל את החיוב.",
+    "amount": null,
+    "url": "https://tcgprojp.com/policies/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1023",
+    "last_run": "research-20261224-1023",
+    "confidence": "high",
+    "fingerprint": "964a0058977b9317"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards through Stripe, only where the shop offers it.",
+    "he": "כרטיסי אשראי דרך Stripe, רק היכן שהחנות מציעה.",
+    "amount": null,
+    "url": "https://tcgprojp.com/policies/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1023",
+    "last_run": "research-20261224-1023",
+    "confidence": "high",
+    "fingerprint": "57e60a8703305bf7"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay through Stripe, only where the shop offers it.",
+    "he": "Apple Pay דרך Stripe, רק היכן שהחנות מציעה.",
+    "amount": null,
+    "url": "https://tcgprojp.com/policies/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1023",
+    "last_run": "research-20261224-1023",
+    "confidence": "high",
+    "fingerprint": "98b921d2a3c4d040"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay through Stripe, only where the shop offers it.",
+    "he": "Google Pay דרך Stripe, רק היכן שהחנות מציעה.",
+    "amount": null,
+    "url": "https://tcgprojp.com/policies/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1023",
+    "last_run": "research-20261224-1023",
+    "confidence": "high",
+    "fingerprint": "2aac6beecbdbcb51"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer against an invoice, for wholesale partners.",
+    "he": "העברה בנקאית מול חשבונית, לשותפים סיטונאיים.",
+    "amount": null,
+    "url": "https://tcgprojp.com/policies/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1023",
+    "last_run": "research-20261224-1023",
+    "confidence": "high",
+    "fingerprint": "b0a930bf7866de7c"
+   }
+  ],
+  "risks/identity_not_confirmed": [
+   {
+    "value": "The site gives the name, number and former address of a Tokyo company, トレカプロ株式会社. That company's own wholesale page sends overseas buyers to shop.tcgprojapan.com and does not mention tcgprojp.com, which was registered on 2026-11-27 and asks mainly for crypto. This is a suspicion and not proof: it may also be a new site of the same company.",
+    "he": "האתר מציג את השם, המספר והכתובת הקודמת של חברה מטוקיו, トレカプロ株式会社. עמוד הסיטונאות של החברה עצמה מפנה קונים מחו\"ל ל-shop.tcgprojapan.com ולא מזכיר את tcgprojp.com, שנרשם ב-2026-11-27 ומבקש בעיקר קריפטו. זה חשד ולא הוכחה: ייתכן שזה אתר חדש של אותה חברה.",
+    "amount": null,
+    "url": "https://tcgpro.co.jp/wholesale/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:24:00Z",
+    "last_at": "2026-12-24T13:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0cde1ddc8e1f1c9d"
+   }
+  ]
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasiacards/op-12-ja/booster_box",
+ "title": {
+  "en": "OP-12 booster box at FantasiaCards",
+  "he": "OP-12 בוקס בוסטרים ב-FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/products/one-piece-card-game-op12-bonds-of-master-and-disciple-display-jp-1",
+ "supplier": "fantasiacards",
+ "product": "op-12-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T17:45:10.990305Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op12-bonds-of-master-and-disciple-display-jp-1",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:34:23.575760Z",
+    "last_at": "2026-12-24T17:45:10.990305Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51625226431.1",
+    "last_run": "github:51636695312.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op12-bonds-of-master-and-disciple-display-jp-1",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:43:22Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 139.99",
+    "he": null,
+    "amount": {
+     "minor": 13999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op12-bonds-of-master-and-disciple-display-jp-1",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:34:23.575760Z",
+    "last_at": "2026-12-24T17:45:10.990305Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51625226431.1",
+    "last_run": "github:51636695312.1",
+    "confidence": "medium",
+    "fingerprint": "99c3ac8cb62bcc54"
+   },
+   {
+    "value": "EUR 139.99",
+    "he": null,
+    "amount": {
+     "minor": 13999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op12-bonds-of-master-and-disciple-display-jp-1",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:43:22Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "99c3ac8cb62bcc54"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - OP12 - Bonds of Master and Disciple - Display [JP]",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op12-bonds-of-master-and-disciple-display-jp-1",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:43:22Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f256f3ff6eb4580"
+   }
+  ]
+ }
+}

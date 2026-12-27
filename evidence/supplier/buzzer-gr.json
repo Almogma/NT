@@ -1,0 +1,299 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "buzzer-gr",
+ "title": {
+  "en": "Buzzer",
+  "he": "Buzzer"
+ },
+ "url": "https://buzzer.gr/",
+ "supplier": "buzzer-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:21:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders need an account.",
+    "he": "הזמנה מוקדמת דורשת חשבון.",
+    "amount": null,
+    "url": "https://buzzer.gr/epikoinonia/",
+    "excerpt": "Οι προπαραγγελίες ολοκληρώνονται μόνο με λογαριασμό",
+    "first_at": "2026-12-24T07:17:00Z",
+    "last_at": "2026-12-24T07:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ddb5288955369d72"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "If a paid item runs out, the store refunds it or offers another item in stock.",
+    "he": "אם פריט ששולם אזל, החנות מחזירה את הכסף או מציעה פריט אחר מהמלאי.",
+    "amount": null,
+    "url": "https://buzzer.gr/oroi-chrisis/",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:17:00Z",
+    "last_at": "2026-12-24T07:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "eb2d2c53c77c9575"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened products can be returned within 14 days of delivery.",
+    "he": "אפשר להחזיר מוצר סגור תוך 14 יום מהמסירה.",
+    "amount": null,
+    "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "66c2d534496c3553"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "If a paid item runs out, the store refunds it or offers another item in stock.",
+    "he": "אם פריט ששולם אזל, החנות מחזירה את הכסף או מציעה פריט אחר מהמלאי.",
+    "amount": null,
+    "url": "https://buzzer.gr/oroi-chrisis/",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:17:00Z",
+    "last_at": "2026-12-24T07:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "eb2d2c53c77c9575"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://buzzer.gr/tropoi-exoda-apostolis/",
+    "excerpt": "Υπόλοιπες χώρες",
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "44277440b5a861f0"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL Express",
+    "he": null,
+    "amount": null,
+    "url": "https://buzzer.gr/tropoi-exoda-apostolis/",
+    "excerpt": "Υπόλοιπες χώρες",
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b3967168cab03a51"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "For countries outside Europe, the cost is calculated at checkout by country and weight.",
+    "he": "למדינות מחוץ לאירופה העלות מחושבת בקופה לפי מדינה ומשקל.",
+    "amount": null,
+    "url": "https://buzzer.gr/tropoi-exoda-apostolis/",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a4ab4857a0afa17d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Cash on delivery is offered.",
+    "he": "אפשר לשלם במזומן בעת המסירה.",
+    "amount": null,
+    "url": "https://buzzer.gr/en/product-category/paichnidia/geniki-katigoria/trading-card-games/one-piece/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3f6c7f21f7fe4987"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.9 of 5, 11 reviews",
+    "he": "4.9 מתוך 5, 11 ביקורות",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/13583/buzzer.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:17:00Z",
+    "last_at": "2026-12-24T07:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d77f455bd0a0e344"
+   },
+   {
+    "value": "4.9 of 5, 54 reviews",
+    "he": "4.9 מתוך 5, 54 ביקורות",
+    "amount": null,
+    "url": "https://www.skroutz.gr/shop/23546/Buzzer",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:17:00Z",
+    "last_at": "2026-12-24T07:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ac7584e7b92f1e41"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Careful packaging: 93% were satisfied with it over the last year. 90% say that the order came on time. One buyer did not get what they expected.",
+    "he": "אריזה קפדנית: 93% היו מרוצים ממנה בשנה האחרונה. 90% כותבים שההזמנה הגיעה בזמן. קונה אחד לא קיבל את מה שציפה לו.",
+    "amount": null,
+    "url": "https://www.skroutz.gr/shop/23546/Buzzer",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:17:00Z",
+    "last_at": "2026-12-24T07:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d6f517f50058deec"
+   }
+  ]
+ }
+}

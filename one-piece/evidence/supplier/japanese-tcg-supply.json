@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "japanese-tcg-supply",
+ "title": {
+  "en": "Japanese TCG Supply",
+  "he": "Japanese TCG Supply"
+ },
+ "url": "https://japanesetcgsupply.co.uk/",
+ "supplier": "japanese-tcg-supply",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:53:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://japanesetcgsupply.co.uk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://japanesetcgsupply.co.uk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "origin": [
+   {
+    "value": "GB",
+    "he": null,
+    "amount": null,
+    "url": "https://japanesetcgsupply.co.uk/policies/shipping-policy",
+    "excerpt": "We ship from the UK to the United Kingdom and to the countries listed under International Shipping below.",
+    "first_at": "2026-12-24T07:53:00Z",
+    "last_at": "2026-12-24T07:53:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b8bca22b8b405df2"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://japanesetcgsupply.co.uk/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://japanesetcgsupply.co.uk/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://japanesetcgsupply.co.uk/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "payments/crypto": [
+   {
+    "value": "USDC appears among the payment methods.",
+    "he": "USDC מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://japanesetcgsupply.co.uk/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2a49257daf9e9e02"
+   }
+  ]
+ }
+}

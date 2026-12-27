@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "post:sg-box-190",
+ "title": {
+  "en": "NT-01 booster box at Carousell Singapore, Naruto TCG",
+  "he": "NT-01 קופסת בוסטרים ב-Carousell Singapore, Naruto TCG"
+ },
+ "url": "https://www.carousell.sg/p/po-en-bandai-naruto-card-game-booster-box-nt-01-1480535421/",
+ "supplier": null,
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-23T19:11:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.carousell.sg/p/po-en-bandai-naruto-card-game-booster-box-nt-01-1480535421/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:11:00Z",
+    "last_at": "2026-12-23T19:11:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "SGD 190.00",
+    "he": null,
+    "amount": {
+     "minor": 19000,
+     "currency": "SGD"
+    },
+    "url": "https://www.carousell.sg/p/po-en-bandai-naruto-card-game-booster-box-nt-01-1480535421/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:11:00Z",
+    "last_at": "2026-12-23T19:11:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0063c02f5550398a"
+   }
+  ]
+ }
+}

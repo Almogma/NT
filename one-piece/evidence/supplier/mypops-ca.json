@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mypops-ca",
+ "title": {
+  "en": "MyPops",
+  "he": "MyPops"
+ },
+ "url": "https://www.mypops.ca/",
+ "supplier": "mypops-ca",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T08:22:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mypops.ca/policies/shipping-policy",
+    "excerpt": "we ship to Canada and United States only.",
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e4d4c30ec435cc09"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mypops.ca/policies/shipping-policy",
+    "excerpt": "we ship to Canada and United States only.",
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "010c6b79f5539ff6"
+   }
+  ],
+  "origin": [
+   {
+    "value": "CA, US",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mypops.ca/policies/shipping-policy",
+    "excerpt": "Canada orders will be shipped from our Canada warehouse.",
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7831e32257ef5098"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods on the product page.",
+    "he": "PayPal מופיע בין אמצעי התשלום בדף המוצר.",
+    "amount": null,
+    "url": "https://www.mypops.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-preorder",
+    "excerpt": "PayPal",
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "058beda537f34839"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Visa and Mastercard appear among the payment methods.",
+    "he": "Visa ו-Mastercard מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.mypops.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-preorder",
+    "excerpt": "Mastercard",
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8ea195e421fcb72b"
+   }
+  ]
+ }
+}

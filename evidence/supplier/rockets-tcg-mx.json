@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "rockets-tcg-mx",
+ "title": {
+  "en": "ROCKETS Cardshop & Coffee",
+  "he": "ROCKETS Cardshop & Coffee"
+ },
+ "url": "https://rocketstcg.com/",
+ "supplier": "rockets-tcg-mx",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T16:28:05.345019Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "The deposit is 50 pesos for a box and is not refunded.",
+    "he": "המקדמה היא 50 פזו לבוקס ואינה מוחזרת.",
+    "amount": null,
+    "url": "https://rocketstcg.com/catalogo/naruto-uzumaki-booster-display",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7fceb7aae25d39f5"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A refund of a paid order is decided case by case, by the stock and the state of the delivery.",
+    "he": "החזר על הזמנה ששולמה נשקל בכל מקרה לגופו, לפי המלאי ומצב המשלוח.",
+    "amount": null,
+    "url": "https://rocketstcg.com/politicas/pago-y-envio",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-1623",
+    "last_run": "research-20261226-1623",
+    "confidence": "high",
+    "fingerprint": "0965db0bb7e9def9"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://rocketstcg.com/politicas/pago-y-envio",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:28:04.080161Z",
+    "last_at": "2026-12-26T16:28:04.080161Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-1623",
+    "last_run": "research-20261226-1623",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "MXN 250 an order inside Mexico.",
+    "he": "250 פזו מקסיקני להזמנה בתוך מקסיקו.",
+    "amount": null,
+    "url": "https://rocketstcg.com/politicas/pago-y-envio",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:28:04.080161Z",
+    "last_at": "2026-12-26T16:28:04.080161Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-1623",
+    "last_run": "research-20261226-1623",
+    "confidence": "high",
+    "fingerprint": "7293570dc870964d"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "3 to 7 working days inside Mexico.",
+    "he": "3 עד 7 ימי עבודה בתוך מקסיקו.",
+    "amount": null,
+    "url": "https://rocketstcg.com/politicas/pago-y-envio",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:28:04.080161Z",
+    "last_at": "2026-12-26T16:28:04.080161Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-1623",
+    "last_run": "research-20261226-1623",
+    "confidence": "high",
+    "fingerprint": "be6cf6e102750c0d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit and debit cards through Mercado Pago.",
+    "he": "מקבלת כרטיסי אשראי וחיוב דרך Mercado Pago.",
+    "amount": null,
+    "url": "https://rocketstcg.com/politicas/pago-y-envio",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:28:05.345019Z",
+    "last_at": "2026-12-26T16:28:05.345019Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-1623",
+    "last_run": "research-20261226-1623",
+    "confidence": "high",
+    "fingerprint": "de08ad9d0871f547"
+   }
+  ]
+ }
+}

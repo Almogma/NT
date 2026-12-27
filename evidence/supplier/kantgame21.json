@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kantgame21",
+ "title": {
+  "en": "KantGame21",
+  "he": "KantGame21"
+ },
+ "url": "https://www.kantgame21.com/",
+ "supplier": "kantgame21",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T22:27:49Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A cancelled pre-order may lose its deposit or be charged the costs already incurred.",
+    "he": "ביטול הזמנה מוקדמת עלול לעלות במקדמה או בהוצאות שכבר היו.",
+    "amount": null,
+    "url": "https://www.kantgame21.com/refund-policy/",
+    "excerpt": null,
+    "first_at": "2026-10-21T17:09:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "7176fbf5c8c909a1"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns only when the product differs from the order, reported within 48 hours of delivery with photos.",
+    "he": "החזרה רק אם המוצר שונה ממה שהוזמן, בדיווח בתוך 48 שעות מהמסירה ועם תמונות.",
+    "amount": null,
+    "url": "https://www.kantgame21.com/refund-policy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:49:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "4bb8e13a36473098"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kantgame21.com/",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays duties and taxes.",
+    "he": "הקונה משלם מכס ומיסים.",
+    "amount": null,
+    "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:42:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "7d2105ead3c5a0b7"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 38 reviews",
+    "he": "4.8 מתוך 5, 38 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/kantgame21.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:49:00Z",
+    "last_at": "2026-12-24T23:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f46245fa8e0a77b5"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast and well packed delivery. Good communication and friendly staff. Good prices.",
+    "he": "משלוח מהיר וארוז היטב. תקשורת טובה וצוות אדיב. מחירים טובים.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/kantgame21.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:49:00Z",
+    "last_at": "2026-12-24T23:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "becd35addca0d624"
+   }
+  ]
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/peb-01-en/booster_case",
+ "title": {
+  "en": "PEB-01 sealed case at Universe TCG",
+  "he": "PEB-01 קייס סגור ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-case-12-boxes-english",
+ "supplier": "universe-tcg",
+ "product": "peb-01-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-24T12:53:54.134703Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:53:54.134703Z",
+    "last_at": "2026-12-24T12:53:54.134703Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51588883991.1",
+    "last_run": "github:51588883991.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 3,456.00",
+    "he": null,
+    "amount": {
+     "minor": 345600,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:53:54.134703Z",
+    "last_at": "2026-12-24T12:53:54.134703Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51588883991.1",
+    "last_run": "github:51588883991.1",
+    "confidence": "medium",
+    "fingerprint": "134eda88051ac371"
+   },
+   {
+    "value": "EUR 3,456.00",
+    "he": null,
+    "amount": {
+     "minor": 345600,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "134eda88051ac371"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game [PEB-01] Premium Extra Booster Case (12 Boxes)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "346d5647d1b1dc01"
+   }
+  ]
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:figurines-goodies/op-14-blister-fr/blister_case",
+ "title": {
+  "en": "OP-14 case of blisters at Figurines-Goodies",
+  "he": "OP-14 קייס בליסטרים ב-Figurines-Goodies"
+ },
+ "url": "https://www.figurines-goodies.com/11203-carton-de-24-boosters-sous-blisters-one-piece-op-14-les-sept-de-la-mer-d-azur-carte-vf.html",
+ "supplier": "figurines-goodies",
+ "product": "op-14-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-27T00:00:36.457870Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/11203-carton-de-24-boosters-sous-blisters-one-piece-op-14-les-sept-de-la-mer-d-azur-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-27T00:00:36.457870Z",
+    "times": 42,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52028275772.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/11203-carton-de-24-boosters-sous-blisters-one-piece-op-14-les-sept-de-la-mer-d-azur-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:21Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 179.90",
+    "he": null,
+    "amount": {
+     "minor": 17990,
+     "currency": "EUR"
+    },
+    "url": "https://www.figurines-goodies.com/11203-carton-de-24-boosters-sous-blisters-one-piece-op-14-les-sept-de-la-mer-d-azur-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-27T00:00:36.457870Z",
+    "times": 42,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52028275772.1",
+    "confidence": "medium",
+    "fingerprint": "7b5dd443195a2c11"
+   },
+   {
+    "value": "EUR 179.90",
+    "he": null,
+    "amount": {
+     "minor": 17990,
+     "currency": "EUR"
+    },
+    "url": "https://www.figurines-goodies.com/11203-carton-de-24-boosters-sous-blisters-one-piece-op-14-les-sept-de-la-mer-d-azur-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:21Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7b5dd443195a2c11"
+   }
+  ],
+  "title": [
+   {
+    "value": "Carton De 24 Boosters Sous Blister One Piece OP-14 Les Sept De La Mer D'Azur / VF",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/11203-carton-de-24-boosters-sous-blisters-one-piece-op-14-les-sept-de-la-mer-d-azur-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:21Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "60e265cfc6afed9a"
+   }
+  ]
+ }
+}

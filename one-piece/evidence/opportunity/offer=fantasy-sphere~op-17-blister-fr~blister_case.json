@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasy-sphere/op-17-blister-fr/blister_case",
+ "title": {
+  "en": "OP-17 case of blisters at Fantasy Sphere",
+  "he": "OP-17 קייס בליסטרים ב-Fantasy Sphere"
+ },
+ "url": "https://en.fantasysphere.net/product/carton-de-24-boosters-blister-op17-one-piece-cg-op-17-fr-10042443",
+ "supplier": "fantasy-sphere",
+ "product": "op-17-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-26T23:42:33.719757Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://en.fantasysphere.net/product/carton-de-24-boosters-blister-op17-one-piece-cg-op-17-fr-10042443",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 39,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "medium",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://en.fantasysphere.net/product/carton-de-24-boosters-blister-op17-one-piece-cg-op-17-fr-10042443",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "title": [
+   {
+    "value": "Box of 24 Blisters One Piece OP-17 (FR) - Case",
+    "he": null,
+    "amount": null,
+    "url": "https://en.fantasysphere.net/product/carton-de-24-boosters-blister-op17-one-piece-cg-op-17-fr-10042443",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "72c10727e6e49d6c"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 6.50",
+    "he": null,
+    "amount": {
+     "minor": 650,
+     "currency": "EUR"
+    },
+    "url": "https://en.fantasysphere.net/product/carton-de-24-boosters-blister-op17-one-piece-cg-op-17-fr-10042443",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 39,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "medium",
+    "fingerprint": "0588ca58956943e2"
+   }
+  ]
+ }
+}

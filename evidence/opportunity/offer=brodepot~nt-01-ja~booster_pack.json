@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:brodepot/nt-01-ja/booster_pack",
+ "title": {
+  "en": "NT-01 booster pack at Brodepot Official Outlet (eBay)",
+  "he": "NT-01 חבילת בוסטר ב-Brodepot Official Outlet (eBay)"
+ },
+ "url": "https://www.ebay.com/itm/801059201802",
+ "supplier": "brodepot",
+ "product": "nt-01-ja",
+ "unit": "booster_pack",
+ "updated_at": "2026-12-21T01:57:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ebay.com/itm/801059201802",
+    "excerpt": null,
+    "first_at": "2026-12-21T01:57:00Z",
+    "last_at": "2026-12-21T01:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "10",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ebay.com/itm/801059201802",
+    "excerpt": null,
+    "first_at": "2026-12-21T01:57:00Z",
+    "last_at": "2026-12-21T01:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "917df3320d778ddb"
+   }
+  ]
+ }
+}

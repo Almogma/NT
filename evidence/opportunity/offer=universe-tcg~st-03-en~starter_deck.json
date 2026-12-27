@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Universe TCG",
+  "he": "ST-03 חפיסת התחלה ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-03-pre-order-english",
+ "supplier": "universe-tcg",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-25T04:35:08.391940Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-03-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:30:59.733098Z",
+    "last_at": "2026-12-25T04:35:08.391940Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51625226431.1",
+    "last_run": "github:51725339914.1",
+    "confidence": "medium",
+    "fingerprint": "bc0262a1f933d1af"
+   },
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-03-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 24.90",
+    "he": null,
+    "amount": {
+     "minor": 2490,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-03-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:30:59.733098Z",
+    "last_at": "2026-12-25T04:35:08.391940Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51625226431.1",
+    "last_run": "github:51725339914.1",
+    "confidence": "medium",
+    "fingerprint": "a111bf003be0a1d1"
+   },
+   {
+    "value": "EUR 24.90",
+    "he": null,
+    "amount": {
+     "minor": 2490,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/naruto-card-game-beginners-deck-st-03-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a111bf003be0a1d1"
+   }
+  ]
+ }
+}

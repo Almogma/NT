@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:alphaspel/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Alphaspel",
+  "he": "NT-01 בוקס בוסטרים ב-Alphaspel"
+ },
+ "url": "https://alphaspel.se/3153-digimon-card-game/366172-naruto-card-game-naruto-uzumaki-nt-01-booster-display-24",
+ "supplier": "alphaspel",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T23:58:40.665373Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://alphaspel.se/3153-digimon-card-game/366172-naruto-card-game-naruto-uzumaki-nt-01-booster-display-24",
+    "excerpt": null,
+    "first_at": "2026-12-25T13:33:21.980521Z",
+    "last_at": "2026-12-26T23:58:40.665373Z",
+    "times": 60,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51792985492.1",
+    "last_run": "github:52028275772.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://alphaspel.se/3153-digimon-card-game/366172-naruto-card-game-naruto-uzumaki-nt-01-booster-display-24",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "SEK 1,299.00",
+    "he": null,
+    "amount": {
+     "minor": 129900,
+     "currency": "SEK"
+    },
+    "url": "https://alphaspel.se/3153-digimon-card-game/366172-naruto-card-game-naruto-uzumaki-nt-01-booster-display-24",
+    "excerpt": null,
+    "first_at": "2026-12-25T13:33:21.980521Z",
+    "last_at": "2026-12-26T23:58:40.665373Z",
+    "times": 60,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51792985492.1",
+    "last_run": "github:52028275772.1",
+    "confidence": "medium",
+    "fingerprint": "9b85988b5c0d16f5"
+   },
+   {
+    "value": "SEK 1,299.00",
+    "he": null,
+    "amount": {
+     "minor": 129900,
+     "currency": "SEK"
+    },
+    "url": "https://alphaspel.se/3153-digimon-card-game/366172-naruto-card-game-naruto-uzumaki-nt-01-booster-display-24",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9b85988b5c0d16f5"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://alphaspel.se/3153-digimon-card-game/366172-naruto-card-game-naruto-uzumaki-nt-01-booster-display-24",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-0423",
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ]
+ }
+}

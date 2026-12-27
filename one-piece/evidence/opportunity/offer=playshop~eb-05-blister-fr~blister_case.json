@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/eb-05-blister-fr/blister_case",
+ "title": {
+  "en": "EB-05 case of blisters at PlayShop",
+  "he": "EB-05 קייס בליסטרים ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/one-piece-case-blister-heroines-edition-vol-2-eb-05",
+ "supplier": "playshop",
+ "product": "eb-05-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-25T01:07:58.822252Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-heroines-edition-vol-2-eb-05",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:35:21.761983Z",
+    "last_at": "2026-12-25T01:07:58.822252Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51644507629.1",
+    "last_run": "github:51698745393.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-heroines-edition-vol-2-eb-05",
+    "excerpt": null,
+    "first_at": "2026-10-27T10:37:00Z",
+    "last_at": "2026-10-27T10:37:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-heroines-edition-vol-2-eb-05",
+    "excerpt": null,
+    "first_at": "2026-10-27T10:37:00Z",
+    "last_at": "2026-10-27T10:37:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ],
+  "title": [
+   {
+    "value": "Case Blister - Heroines Edition Vol.2 / EB-05",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-heroines-edition-vol-2-eb-05",
+    "excerpt": null,
+    "first_at": "2026-10-27T10:37:00Z",
+    "last_at": "2026-10-27T10:37:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "473958bae30a7df8"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 164.00",
+    "he": null,
+    "amount": {
+     "minor": 16400,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-heroines-edition-vol-2-eb-05",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:35:21.761983Z",
+    "last_at": "2026-12-25T01:07:58.822252Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51644507629.1",
+    "last_run": "github:51698745393.1",
+    "confidence": "medium",
+    "fingerprint": "da38c747ea9240b5"
+   }
+  ]
+ }
+}

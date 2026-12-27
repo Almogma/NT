@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mazeek",
+ "title": {
+  "en": "Mazeek",
+  "he": "Mazeek"
+ },
+ "url": "https://mazeek.it/",
+ "supplier": "mazeek",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:54:50Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://mazeek.it/pages/spedizioni",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://mazeek.it/products/naruto-card-game-nt-01-24-buste-eng",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns are accepted within 14 days of delivery, after the shop approves them. Shipping costs are deducted.",
+    "he": "אפשר להחזיר בתוך 14 יום מהמסירה, אחרי אישור של החנות. דמי המשלוח מנוכים מההחזר.",
+    "amount": null,
+    "url": "https://mazeek.it/pages/spedizioni",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3c210e25e8cb62d0"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://mazeek.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "5 of 5, 219 reviews",
+    "he": "5 מתוך 5, 219 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/mazeek.it",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "42c91227064c57e8"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise fast shipping. Buyers describe careful packing. Two parcels were damaged in transit, and both buyers say the shop handled it well. One buyer writes that no pre-order was cancelled. Buyers call the staff friendly and helpful.",
+    "he": "קונים משבחים משלוח מהיר. קונים מתארים אריזה קפדנית. שתי חבילות ניזוקו בדרך, ושני הקונים כותבים שהחנות טיפלה בזה היטב. קונה אחד כותב ששום הזמנה מוקדמת לא בוטלה. קונים כותבים שהצוות אדיב ועוזר.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/mazeek.it",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "00acd91917ce4814"
+   }
+  ]
+ }
+}

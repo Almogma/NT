@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "oasis-trading-jp",
+ "title": {
+  "en": "Oasis Trading",
+  "he": "Oasis Trading"
+ },
+ "url": "https://eeyan.jp/",
+ "supplier": "oasis-trading-jp",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T22:12:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Refunds in full or exchanges if an item proves counterfeit. Damage must be reported within 7 days with an opening video.",
+    "he": "החזר מלא או החלפה אם מתגלה זיוף. על נזק מדווחים תוך 7 ימים עם סרטון פתיחה.",
+    "amount": null,
+    "url": "https://eeyan.jp/service/trading/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "67bc3513c5b67c0d"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://eeyan.jp/tcg-sealed/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, Japan Post, UPS",
+    "he": null,
+    "amount": null,
+    "url": "https://eeyan.jp/tcg-sealed/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fd728f186b32b0a2"
+   }
+  ],
+  "insurance": [
+   {
+    "value": "All parcels are tracked and insured.",
+    "he": "כל החבילות במעקב ובביטוח.",
+    "amount": null,
+    "url": "https://eeyan.jp/tcg-sealed/one-piece-sealed/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fa77d2652f03d1ce"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://eeyan.jp/tcg-sealed/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal, with a 5% fee.",
+    "he": "מקבלת PayPal, בתוספת עמלה של 5%.",
+    "amount": null,
+    "url": "https://eeyan.jp/service/trading/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "22c0666b0177026e"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes Wise and bank transfer.",
+    "he": "מקבלת Wise והעברה בנקאית.",
+    "amount": null,
+    "url": "https://eeyan.jp/service/trading/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f9515029015e6aa0"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order cannot be cancelled after payment.",
+    "he": "אי אפשר לבטל הזמנה מוקדמת אחרי התשלום.",
+    "amount": null,
+    "url": "https://eeyan.jp/service/trading/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a81c8b384b2cd709"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4 of 5, 4 reviews",
+    "he": "4 מתוך 5, 4 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/eeyan.jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "60f9625dd5351e9c"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery from Japan with tracking. Sealed Pokémon boxes were received.",
+    "he": "משלוח מהיר מיפן עם מעקב. בוקסים אטומים של פוקימון התקבלו.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/eeyan.jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "72ab18540f88d875"
+   }
+  ]
+ }
+}

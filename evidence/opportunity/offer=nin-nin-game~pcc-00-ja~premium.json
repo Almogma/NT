@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:nin-nin-game/pcc-00-ja/premium",
+ "title": {
+  "en": "Premium Card Collection vol.00 -CHAKRA set- premium at Nin-Nin-Game",
+  "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-Nin-Nin-Game"
+ },
+ "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+ "supplier": "nin-nin-game",
+ "product": "pcc-00-ja",
+ "unit": "premium",
+ "updated_at": "2026-12-26T16:27:50.027971Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:07:30Z",
+    "last_at": "2026-12-26T16:27:50.027971Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:07:30Z",
+    "last_at": "2026-12-26T16:27:50.027971Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   }
+  ]
+ }
+}

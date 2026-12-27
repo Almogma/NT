@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:brickznmore/eb-05-en/booster_box",
+ "title": {
+  "en": "EB-05 booster box at Brickznmore",
+  "he": "EB-05 בוקס בוסטרים ב-Brickznmore"
+ },
+ "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-eb-05-extra-booster-display-24-booster-en-vorbestellung",
+ "supplier": "brickznmore",
+ "product": "eb-05-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:41:18Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-eb-05-extra-booster-display-24-booster-en-vorbestellung",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:41:18Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 180.00",
+    "he": null,
+    "amount": {
+     "minor": 18000,
+     "currency": "EUR"
+    },
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-eb-05-extra-booster-display-24-booster-en-vorbestellung",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:41:18Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "1a26574466a5e8d5"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - EB05 Extra Booster Display (24 Booster) - EN",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-eb-05-extra-booster-display-24-booster-en-vorbestellung",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:41:18Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d965e69df4f09a12"
+   }
+  ]
+ }
+}

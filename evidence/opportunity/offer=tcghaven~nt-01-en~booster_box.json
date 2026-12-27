@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tcghaven/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at TCG Haven",
+  "he": "NT-01 בוקס בוסטרים ב-TCG Haven"
+ },
+ "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+ "supplier": "tcghaven",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T07:46:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941162Z",
+    "last_at": "2026-12-26T07:46:00Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 157.95",
+    "he": null,
+    "amount": {
+     "minor": 15795,
+     "currency": "EUR"
+    },
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-25T16:28:23.007721Z",
+    "last_at": "2026-12-26T07:46:00Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-1623",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "03d746162d5a0921"
+   },
+   {
+    "value": "EUR 145.95",
+    "he": null,
+    "amount": {
+     "minor": 14595,
+     "currency": "EUR"
+    },
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941162Z",
+    "last_at": "2026-12-24T13:34:30Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "54761ddff22e1c42"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "59",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-25T18:24:00Z",
+    "last_at": "2026-12-26T07:46:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "be4ba010e48e7d5c"
+   },
+   {
+    "value": "62",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-25T16:28:23.007721Z",
+    "last_at": "2026-12-25T16:28:23.007721Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-1623",
+    "last_run": "research-20261225-1623",
+    "confidence": "low",
+    "fingerprint": "606b7d0891b4db74"
+   },
+   {
+    "value": "70",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941162Z",
+    "last_at": "2026-12-24T13:34:30Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6442bc26a7c562f5"
+   }
+  ]
+ }
+}

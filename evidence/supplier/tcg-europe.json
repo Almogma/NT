@@ -1,0 +1,204 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcg-europe",
+ "title": {
+  "en": "TCG Europe",
+  "he": "TCG Europe"
+ },
+ "url": "https://tcgeurope.it/",
+ "supplier": "tcg-europe",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T16:27:40.840733Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgeurope.it/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   },
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgeurope.it/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T16:27:40.840733Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T16:27:40.840733Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T16:27:40.840733Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T16:27:40.840733Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://tcgeurope.it/products/naruto-card-game-nt-01-enter-naruto-uzumaki-box-da-24-buste-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T16:27:40.840733Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgeurope.it/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order cannot be cancelled or changed after payment. A return may be possible once the goods arrive.",
+    "he": "אי אפשר לבטל או לשנות הזמנה מוקדמת אחרי התשלום. ייתכן שאפשר להחזיר אחרי שהסחורה מגיעה.",
+    "amount": null,
+    "url": "https://tcgeurope.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "7369d47814cfc4ba"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Refunds normally arrive within 4 weeks of sending the goods back, at the buyer's expense.",
+    "he": "ההחזר מגיע בדרך כלל תוך 4 שבועות משליחת הסחורה בחזרה, על חשבון הקונה.",
+    "amount": null,
+    "url": "https://tcgeurope.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "f9d66c993c9f97a9"
+   }
+  ]
+ }
+}

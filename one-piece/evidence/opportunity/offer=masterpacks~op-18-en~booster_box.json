@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:masterpacks/op-18-en/booster_box",
+ "title": {
+  "en": "OP-18 booster box at MasterPacks",
+  "he": "OP-18 בוקס בוסטרים ב-MasterPacks"
+ },
+ "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/2nd-wave-one-piece-card-game-booster-box-the-dominance-of-god-op-18-bandai-3000",
+ "supplier": "masterpacks",
+ "product": "op-18-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:01:29Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/2nd-wave-one-piece-card-game-booster-box-the-dominance-of-god-op-18-bandai-3000",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:29Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 149.90",
+    "he": null,
+    "amount": {
+     "minor": 14990,
+     "currency": "EUR"
+    },
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/2nd-wave-one-piece-card-game-booster-box-the-dominance-of-god-op-18-bandai-3000",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:29Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d77ea43038655971"
+   }
+  ],
+  "title": [
+   {
+    "value": "2nd WAVE One Piece Card Game Booster Box The Dominance of God OP-18 Bandai",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/2nd-wave-one-piece-card-game-booster-box-the-dominance-of-god-op-18-bandai-3000",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:29Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e0553cf6438e5e74"
+   }
+  ]
+ }
+}

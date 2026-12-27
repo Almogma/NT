@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:s-games/op-19-en/booster_box",
+ "title": {
+  "en": "OP-19 booster box at S-Games",
+  "he": "OP-19 בוקס בוסטרים ב-S-Games"
+ },
+ "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op19",
+ "supplier": "s-games",
+ "product": "op-19-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T14:44:02.862208Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op19",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op19",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 189.00",
+    "he": null,
+    "amount": {
+     "minor": 18900,
+     "currency": "EUR"
+    },
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op19",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "46b82d4ab85f8d5d"
+   },
+   {
+    "value": "EUR 189.00",
+    "he": null,
+    "amount": {
+     "minor": 18900,
+     "currency": "EUR"
+    },
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op19",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "46b82d4ab85f8d5d"
+   }
+  ],
+  "title": [
+   {
+    "value": "Preorder - TCG Box One Piece Card Game [OP19]",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op19",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:42:24Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "daa0ad10da7b90c7"
+   }
+  ]
+ }
+}

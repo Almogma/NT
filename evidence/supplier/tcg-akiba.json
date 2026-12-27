@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcg-akiba",
+ "title": {
+  "en": "TCG AKIBA",
+  "he": "TCG AKIBA"
+ },
+ "url": "https://tcg-akiba.com/",
+ "supplier": "tcg-akiba",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:23:00Z",
+ "facts": {
+  "bulk_discount": [
+   {
+    "value": "Volume discounts start at USD 2,500.",
+    "he": "הנחות כמות מתחילות מ-2,500 דולר.",
+    "amount": null,
+    "url": "https://tcg-akiba.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:38:30Z",
+    "last_at": "2026-12-23T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "81403e0d74d8cad5"
+   }
+  ],
+  "minimum_quantity": [
+   {
+    "value": "No minimum for first-time customers; most orders start at USD 300 to 800.",
+    "he": "אין מינימום ללקוח חדש; רוב ההזמנות מתחילות ב-300 עד 800 דולר.",
+    "amount": null,
+    "url": "https://tcg-akiba.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:38:30Z",
+    "last_at": "2026-12-23T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "188a6ef3f491df89"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://tcg-akiba.com/",
+    "excerpt": "World wide Ship",
+    "first_at": "2026-12-23T19:38:30Z",
+    "last_at": "2026-12-23T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "33ce369e75cac87f"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Accepts PayPal for international orders.",
+    "he": "מקבלת PayPal בהזמנות מחו\"ל.",
+    "amount": null,
+    "url": "https://tcg-akiba.com/",
+    "excerpt": "We accept multiple secure payment methods including PayPal and WISE for international transactions.",
+    "first_at": "2026-12-23T19:38:30Z",
+    "last_at": "2026-12-23T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "754740c9f2b1d3a0"
+   }
+  ],
+  "payments/wise": [
+   {
+    "value": "Accepts Wise, recommended for orders above USD 5,000.",
+    "he": "מקבלת Wise, מומלץ להזמנות מעל 5,000 דולר.",
+    "amount": null,
+    "url": "https://tcg-akiba.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:38:30Z",
+    "last_at": "2026-12-23T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "25d51302540635c2"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://tcg-akiba.com/",
+    "excerpt": "For the United States and Canada, typical delivery is 2-5 business days via DHL Express.",
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-24T07:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e9197185210e5d01"
+   }
+  ],
+  "origin": [
+   {
+    "value": "JP (Tokyo)",
+    "he": null,
+    "amount": null,
+    "url": "https://tcg-akiba.com/",
+    "excerpt": "Full visibility from Tokyo to your door.",
+    "first_at": "2026-12-24T06:39:00Z",
+    "last_at": "2026-12-24T06:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "98c57466fe2d765b"
+   }
+  ]
+ }
+}

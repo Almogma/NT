@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:miniature-market/op-20-en/booster_box",
+ "title": {
+  "en": "OP-20 booster box at Miniature Market",
+  "he": "OP-20 בוקס בוסטרים ב-Miniature Market"
+ },
+ "url": "https://www.miniaturemarket.com/One-Piece-TCG-Set-20-OP-20-Booster-Box-24-Preorder/BAN2909762-BOX",
+ "supplier": "miniature-market",
+ "product": "op-20-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T14:38:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Set-20-OP-20-Booster-Box-24-Preorder/BAN2909762-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:38:00Z",
+    "last_at": "2026-12-24T14:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 119.99",
+    "he": null,
+    "amount": {
+     "minor": 11999,
+     "currency": "USD"
+    },
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Set-20-OP-20-Booster-Box-24-Preorder/BAN2909762-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:38:00Z",
+    "last_at": "2026-12-24T14:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e7de135003618919"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "6",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Set-20-OP-20-Booster-Box-24-Preorder/BAN2909762-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:38:00Z",
+    "last_at": "2026-12-24T14:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "06e9d52c1720fca4"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece TCG: Set 20 [OP-20] - Booster Box (24) (Preorder)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-Set-20-OP-20-Booster-Box-24-Preorder/BAN2909762-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:38:00Z",
+    "last_at": "2026-12-24T14:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7d8045200395b0be"
+   }
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "bcg-fest-orlando",
+ "title": {
+  "en": "BANDAI CARD GAMES Fest, Orlando",
+  "he": "BANDAI CARD GAMES Fest, אורלנדו"
+ },
+ "url": "https://www.naruto-cardgame.com/en/news/bcgfes26-27-orlando.php",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T13:00:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-01-07",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/news/bcgfes26-27-orlando.php",
+    "excerpt": null,
+    "first_at": "2026-12-25T13:00:00Z",
+    "last_at": "2026-12-25T13:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "27e57fe9cc07ec48"
+   }
+  ],
+  "end": [
+   {
+    "value": "2027-01-10",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/news/bcgfes26-27-orlando.php",
+    "excerpt": null,
+    "first_at": "2026-12-25T13:00:00Z",
+    "last_at": "2026-12-25T13:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ef7971b611fba27c"
+   }
+  ]
+ }
+}

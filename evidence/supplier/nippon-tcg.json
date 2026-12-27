@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "nippon-tcg",
+ "title": {
+  "en": "Nippon TCG",
+  "he": "Nippon TCG"
+ },
+ "url": "https://nippontcg.com/",
+ "supplier": "nippon-tcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T20:32:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://nippontcg.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:34:00Z",
+    "last_at": "2026-12-23T05:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Accepts only bank transfer and cryptocurrency, with a discount for crypto. Neither has buyer protection.",
+    "he": "מקבלים רק העברה בנקאית ומטבעות קריפטוגרפיים, עם הנחה בקריפטו. באף אחד מהם אין הגנת קונה.",
+    "amount": null,
+    "url": "https://nippontcg.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:34:00Z",
+    "last_at": "2026-12-23T05:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "776c42eb68b6d0a6"
+   }
+  ],
+  "payments/crypto": [
+   {
+    "value": "Accepts only bank transfer and cryptocurrency, with a discount for crypto. Neither has buyer protection.",
+    "he": "מקבלים רק העברה בנקאית ומטבעות קריפטוגרפיים, עם הנחה בקריפטו. באף אחד מהם אין הגנת קונה.",
+    "amount": null,
+    "url": "https://nippontcg.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:34:00Z",
+    "last_at": "2026-12-23T05:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "776c42eb68b6d0a6"
+   }
+  ],
+  "risks/irreversible_payment_only": [
+   {
+    "value": "Accepts only bank transfer and cryptocurrency, with a discount for crypto. Neither has buyer protection.",
+    "he": "מקבלים רק העברה בנקאית ומטבעות קריפטוגרפיים, עם הנחה בקריפטו. באף אחד מהם אין הגנת קונה.",
+    "amount": null,
+    "url": "https://nippontcg.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:34:00Z",
+    "last_at": "2026-12-23T05:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "776c42eb68b6d0a6"
+   }
+  ],
+  "risks/no_legal_identity": [
+   {
+    "value": "No company name or street address on the home page.",
+    "he": "בדף הבית אין שם חברה או כתובת.",
+    "amount": null,
+    "url": "https://nippontcg.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:34:00Z",
+    "last_at": "2026-12-23T05:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9351a816feb4f06c"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.2 of 5, 1 reviews",
+    "he": "3.2 מתוך 5, 1 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/nippontcg.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1bdcf3b8f7dfbcc"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A buyer says the paid goods never came, and that a courier and customs charges were fake.",
+    "he": "קונה טוען שסחורה ששולמה לא הגיעה, ושחברת השילוח וחיובי המכס היו מזויפים.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/nippontcg.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "00c567a5848cffa0"
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "blink-gift-station",
+ "title": {
+  "en": "Blink Gift Station",
+  "he": "Blink Gift Station"
+ },
+ "url": "https://blinkgiftstation.com/",
+ "supplier": "blink-gift-station",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:28:11.628570Z",
+ "facts": {
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://blinkgiftstation.com/",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:44:07Z",
+    "last_at": "2026-12-26T09:44:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://blinkgiftstation.com/meta.json",
+    "excerpt": "[\"AU\"]",
+    "first_at": "2026-12-26T22:28:11.628570Z",
+    "last_at": "2026-12-26T22:28:11.628570Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-2223",
+    "last_run": "research-20261226-2223",
+    "confidence": "high",
+    "fingerprint": "49406800bdac0ba7"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://blinkgiftstation.com/meta.json",
+    "excerpt": "[\"AU\"]",
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-2223",
+    "last_run": "research-20261226-2223",
+    "confidence": "high",
+    "fingerprint": "49406800bdac0ba7"
+   }
+  ]
+ }
+}

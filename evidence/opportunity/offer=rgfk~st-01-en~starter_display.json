@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:rgfk/st-01-en/starter_display",
+ "title": {
+  "en": "ST-01 starter deck display at RGFK",
+  "he": "ST-01 מארז חפיסות התחלה ב-RGFK"
+ },
+ "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+ "supplier": "rgfk",
+ "product": "st-01-en",
+ "unit": "starter_display",
+ "updated_at": "2026-12-26T23:04:46.330290Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:24:48.483980Z",
+    "last_at": "2026-12-26T23:04:46.330290Z",
+    "times": 72,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51806673764.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "PLN 570.00",
+    "he": null,
+    "amount": {
+     "minor": 57000,
+     "currency": "PLN"
+    },
+    "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:24:48.483980Z",
+    "last_at": "2026-12-26T23:04:46.330290Z",
+    "times": 72,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51806673764.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "d6ebc7ded31ee2dc"
+   },
+   {
+    "value": "PLN 570.00",
+    "he": null,
+    "amount": {
+     "minor": 57000,
+     "currency": "PLN"
+    },
+    "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "low",
+    "fingerprint": "d6ebc7ded31ee2dc"
+   }
+  ],
+  "title": [
+   {
+    "value": "NARUTO CARD GAME BANDAI - NARUTO UZUMAKI ST-01 BEGINNERS DECK DISPLAY (6)",
+    "he": null,
+    "amount": null,
+    "url": "https://rgfk.pl/naruto-card-game-bandai-naruto-uzumaki-st-01-beginners-deck-display-6/68952.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "low",
+    "fingerprint": "46f0f16e638cddfb"
+   }
+  ]
+ }
+}

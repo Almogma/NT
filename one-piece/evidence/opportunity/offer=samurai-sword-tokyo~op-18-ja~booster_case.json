@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:samurai-sword-tokyo/op-18-ja/booster_case",
+ "title": {
+  "en": "OP-18 sealed case at Samurai Sword Tokyo",
+  "he": "OP-18 קייס סגור ב-Samurai Sword Tokyo"
+ },
+ "url": "https://samuraiswordtokyo.com/products/op-18-the-dominance-of-god-japanese-one-piece-booster-box-carton",
+ "supplier": "samurai-sword-tokyo",
+ "product": "op-18-ja",
+ "unit": "booster_case",
+ "updated_at": "2026-12-24T09:10:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/products/op-18-the-dominance-of-god-japanese-one-piece-booster-box-carton",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "JPY 131,869",
+    "he": null,
+    "amount": {
+     "minor": 131869,
+     "currency": "JPY"
+    },
+    "url": "https://samuraiswordtokyo.com/products/op-18-the-dominance-of-god-japanese-one-piece-booster-box-carton",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "2fb550f6c130ca5f"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "36",
+    "he": null,
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/products/op-18-the-dominance-of-god-japanese-one-piece-booster-box-carton",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a4b2c5db15348c29"
+   }
+  ]
+ }
+}

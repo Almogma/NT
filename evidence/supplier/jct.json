@@ -1,0 +1,320 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "jct",
+ "title": {
+  "en": "JCT Store",
+  "he": "JCT Store"
+ },
+ "url": "https://jctstore.jp/en",
+ "supplier": "jct",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:51:00Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Wholesale from one box. Deposit and balance terms possible after a first completed order.",
+    "he": "סיטונאות החל מבוקס אחד. אחרי הזמנה ראשונה שהושלמה אפשר לשלם במקדמה ויתרה.",
+    "amount": null,
+    "url": "https://jctstore.jp/wholesale",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a0b30d7f91837e12"
+   }
+  ],
+  "minimum_quantity": [
+   {
+    "value": "The wholesale page states no fixed minimum order.",
+    "he": "בעמוד הסיטונאות מצוין שאין כמות הזמנה מינימלית קבועה.",
+    "amount": null,
+    "url": "https://jctstore.jp/wholesale",
+    "excerpt": "No fixed minimum, and size does not change how you are treated.",
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6d2f462d406fe5b4"
+   }
+  ],
+  "deposit": [
+   {
+    "value": "Wholesale from one box. Deposit and balance terms possible after a first completed order.",
+    "he": "סיטונאות החל מבוקס אחד. אחרי הזמנה ראשונה שהושלמה אפשר לשלם במקדמה ויתרה.",
+    "amount": null,
+    "url": "https://jctstore.jp/wholesale",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a0b30d7f91837e12"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A paid order cannot be cancelled, and it is not refunded on request.",
+    "he": "אי אפשר לבטל הזמנה ששולמה, ואין החזר לפי בקשה.",
+    "amount": null,
+    "url": "https://jctstore.jp/en/box/naruto-card-game-booster-nt-01-box",
+    "excerpt": "A paid order cannot be cancelled and is not refundable on request.",
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "high",
+    "fingerprint": "fcd7064bfad7409e"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "A paid order cannot be cancelled, and it is not refunded on request.",
+    "he": "אי אפשר לבטל הזמנה ששולמה, ואין החזר לפי בקשה.",
+    "amount": null,
+    "url": "https://jctstore.jp/en/box/naruto-card-game-booster-nt-01-box",
+    "excerpt": "A paid order cannot be cancelled and is not refundable on request.",
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "high",
+    "fingerprint": "fcd7064bfad7409e"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://jctstore.jp/en",
+    "excerpt": null,
+    "first_at": "2026-12-23T03:07:00Z",
+    "last_at": "2026-12-23T03:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Air Packet, EMS",
+    "he": null,
+    "amount": null,
+    "url": "https://jctstore.jp/en",
+    "excerpt": null,
+    "first_at": "2026-12-23T03:07:00Z",
+    "last_at": "2026-12-23T03:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "853daede2b025e18"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free tracked shipping on orders over ¥10,000. Israel is not named.",
+    "he": "משלוח חינם עם מעקב בהזמנה מעל 10,000 ין. ישראל לא מוזכרת.",
+    "amount": null,
+    "url": "https://jctstore.jp/en",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "high",
+    "fingerprint": "32c2b4bc92328ed3"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "Parcels are sent tracked by EMS or Air Packet.",
+    "he": "החבילות נשלחות עם מעקב ב-EMS או ב-Air Packet.",
+    "amount": null,
+    "url": "https://jctstore.jp/wholesale",
+    "excerpt": "EMS or Air Packet, both tracked, every parcel double-boxed.",
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e01d142d94ca21c1"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The wholesale page accepts card payment.",
+    "he": "בעמוד הסיטונאות אפשר לשלם ב: כרטיס אשראי.",
+    "amount": null,
+    "url": "https://jctstore.jp/wholesale",
+    "excerpt": "Card, Wise or bank transfer.",
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2ec03da0e3d1552a"
+   }
+  ],
+  "payments/wise": [
+   {
+    "value": "The wholesale page accepts Wise.",
+    "he": "בעמוד הסיטונאות אפשר לשלם ב: Wise.",
+    "amount": null,
+    "url": "https://jctstore.jp/wholesale",
+    "excerpt": "Card, Wise or bank transfer.",
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bcb34644a267731a"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "The wholesale page accepts bank transfer.",
+    "he": "בעמוד הסיטונאות אפשר לשלם ב: העברה בנקאית.",
+    "amount": null,
+    "url": "https://jctstore.jp/wholesale",
+    "excerpt": "Card, Wise or bank transfer.",
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fc4921df31d2df29"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4 of 5, 4 reviews",
+    "he": "4 מתוך 5, 4 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/jctstore.jp",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "60f9625dd5351e9c"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers in the Netherlands, Sweden and Australia describe fast, well packed orders. Good communication and regular updates.",
+    "he": "קונים בהולנד, בשוודיה ובאוסטרליה מתארים הזמנות מהירות וארוזות היטב. תקשורת טובה ועדכונים שוטפים.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/jctstore.jp",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "76c931e95e3eec13"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://jctstore.jp/en",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "origin": [
+   {
+    "value": "JP (Osaka)",
+    "he": null,
+    "amount": null,
+    "url": "https://jctstore.jp/en/ship-to-usa",
+    "excerpt": "Every order ships direct from Osaka with a tracking number.",
+    "first_at": "2026-12-24T07:51:00Z",
+    "last_at": "2026-12-24T07:51:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d5414e99e6b813b2"
+   }
+  ]
+ }
+}

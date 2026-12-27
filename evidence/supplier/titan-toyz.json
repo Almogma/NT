@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "titan-toyz",
+ "title": {
+  "en": "Titan Toyz",
+  "he": "Titan Toyz"
+ },
+ "url": "https://titantoyz.com/",
+ "supplier": "titan-toyz",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T21:44:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If the manufacturer cuts the quantity, the buyer is offered another option or a full refund.",
+    "he": "אם היצרן מקטין את הכמות, הקונה מקבל הצעה חלופית או החזר מלא.",
+    "amount": null,
+    "url": "https://titantoyz.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bd8d561998ce9f5"
+   }
+  ],
+  "deposit": [
+   {
+    "value": "Deposits are not returned.",
+    "he": "מקדמות לא מוחזרות.",
+    "amount": null,
+    "url": "https://titantoyz.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "152371a292f110b5"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "On cancellation the shop gives a full refund, store credit, or a refund less 15%.",
+    "he": "בביטול החנות נותנת החזר מלא, זיכוי לחנות או החזר בניכוי 15%.",
+    "amount": null,
+    "url": "https://titantoyz.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f2dc5913164a3a10"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://titantoyz.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:32:40Z",
+    "last_at": "2026-12-24T21:32:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "insurance": [
+   {
+    "value": "Parcels are not insured.",
+    "he": "החבילות לא מבוטחות.",
+    "amount": null,
+    "url": "https://titantoyz.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:35:50Z",
+    "last_at": "2026-12-24T21:35:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8267855c7763963a"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://titantoyz.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:32:40Z",
+    "last_at": "2026-12-24T21:32:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://titantoyz.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://titantoyz.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.3 of 5, 25 reviews",
+    "he": "3.3 מתוך 5, 25 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/titantoyz.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7d34583f7ccce8b1"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "An order was cancelled after the goods had been shown as in stock. A Pokémon pre-order was not sent and was cancelled. The shop says the buyer agreed to another solution. In 2024 a buyer said the refund came only after a dispute with the bank. Unclear tracking, and import duties that buyers did not expect. Earlier reviews praise the packing.",
+    "he": "הזמנה בוטלה אחרי שהמוצרים הוצגו כבמלאי. הזמנה מוקדמת של פוקימון לא נשלחה ובוטלה. החנות אומרת שהקונה הסכים לפתרון אחר. ב-2024 קונה סיפר שההחזר הגיע רק אחרי פנייה לבנק. מעקב לא ברור, ומיסי יבוא שהקונים לא ציפו להם. ביקורות ישנות יותר משבחות את האריזה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/titantoyz.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "9c967c65e923bd95"
+   }
+  ]
+ }
+}

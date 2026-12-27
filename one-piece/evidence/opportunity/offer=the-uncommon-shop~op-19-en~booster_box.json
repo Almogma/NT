@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-uncommon-shop/op-19-en/booster_box",
+ "title": {
+  "en": "OP-19 booster box at The Uncommon Shop",
+  "he": "OP-19 בוקס בוסטרים ב-The Uncommon Shop"
+ },
+ "url": "https://theuncommonshop.ch/en/product/one-piece-come-in-world-op19-booster-display/",
+ "supplier": "the-uncommon-shop",
+ "product": "op-19-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T14:44:02.862208Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://theuncommonshop.ch/en/product/one-piece-come-in-world-op19-booster-display/",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://theuncommonshop.ch/en/product/one-piece-come-in-world-op19-booster-display/",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "CHF 129.95",
+    "he": null,
+    "amount": {
+     "minor": 12995,
+     "currency": "CHF"
+    },
+    "url": "https://theuncommonshop.ch/en/product/one-piece-come-in-world-op19-booster-display/",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "7c623e1c5582001d"
+   },
+   {
+    "value": "CHF 129.95",
+    "he": null,
+    "amount": {
+     "minor": 12995,
+     "currency": "CHF"
+    },
+    "url": "https://theuncommonshop.ch/en/product/one-piece-come-in-world-op19-booster-display/",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7c623e1c5582001d"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece – Come In, World (OP19) – Booster Display",
+    "he": null,
+    "amount": null,
+    "url": "https://theuncommonshop.ch/en/product/one-piece-come-in-world-op19-booster-display/",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "47cb2a040212da97"
+   }
+  ]
+ }
+}

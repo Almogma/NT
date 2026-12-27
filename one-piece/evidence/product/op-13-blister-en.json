@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-13-blister-en",
+ "title": {
+  "en": "OP-13 Sleeved Booster Pack Carrying on His Will",
+  "he": "OP-13 Sleeved Booster Pack Carrying on His Will"
+ },
+ "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+ "supplier": null,
+ "product": "op-13-blister-en",
+ "unit": null,
+ "updated_at": "2026-12-24T19:41:25Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-13",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "82b9dc5744e91c23"
+   }
+  ],
+  "name": [
+   {
+    "value": "Sleeved Booster Pack Carrying on His Will",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "3cd5a1ed4bb2e742"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2025-11-07",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "057cd3c8b2a7c802"
+   }
+  ]
+ }
+}

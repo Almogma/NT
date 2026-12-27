@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "st-02-en/global/starter_deck",
+ "title": {
+  "en": "Official price of ST-02 starter deck (global)",
+  "he": "המחיר הרשמי של ST-02 חפיסת התחלה (global)"
+ },
+ "url": "https://www.naruto-cardgame.com/en/products/decks/st02.php",
+ "supplier": null,
+ "product": "st-02-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-23T19:15:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "coming_soon",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st02.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-23T19:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d112f005d4659e0f"
+   }
+  ]
+ }
+}

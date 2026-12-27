@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "arcane",
+ "title": {
+  "en": "Arcane Maid Café",
+  "he": "Arcane Maid Café"
+ },
+ "url": "https://arcanecafe.com/",
+ "supplier": "arcane",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "The refund and returns policy applies to orders placed within the United States.",
+    "he": "מדיניות ההחזרים חלה על הזמנות מתוך ארה\"ב.",
+    "amount": null,
+    "url": "https://arcanecafe.com/shipping-refund-and-returns-information/",
+    "excerpt": "applies to orders placed within the United States",
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4854b4ff65293da3"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://arcanecafe.com/shipping-refund-and-returns-information/",
+    "excerpt": "2-4 weeks after processing",
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a99f11e9c460ae1b"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Shipping rates are $14 to $50, varying by destination and weight.",
+    "he": "דמי המשלוח 14 עד 50 דולר, לפי יעד ומשקל.",
+    "amount": null,
+    "url": "https://arcanecafe.com/shipping-refund-and-returns-information/",
+    "excerpt": "$14–$50 (varies by destination and weight)",
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ad39d347c92ff05b"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://arcanecafe.com/shipping-refund-and-returns-information/",
+    "excerpt": "United States: 3-10 business days after processing",
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "160b2516276b85a0"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.5 of 5, 73 reviews",
+    "he": "4.5 מתוך 5, 73 ביקורות",
+    "amount": null,
+    "url": "https://startpage.mapquest.com/us/california/arcane-maid-cafe-649710786",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a9a49e0f1d0c0a42"
+   }
+  ]
+ }
+}

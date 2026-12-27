@@ -1,0 +1,318 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "brickznmore",
+ "title": {
+  "en": "Brickznmore",
+  "he": "Brickznmore"
+ },
+ "url": "https://brickznmore.myshopify.com/",
+ "supplier": "brickznmore",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T22:27:49Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "The shop takes NT-01 preorders without a confirmed allocation and may cancel them with a refund if supply is short.",
+    "he": "החנות מקבלת הזמנות מוקדמות ל-NT-01 ללא הקצאה מאושרת, ועשויה לבטל אותן ולהחזיר את הכסף אם לא תקבל מספיק מלאי.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:55:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "893b51bad7970ff0"
+   }
+  ],
+  "allocation_terms/basis": [
+   {
+    "value": "The shop says it has no binding allocation yet, and takes pre-orders only subject to its supplier's delivery.",
+    "he": "החנות כותבת שעדיין אין לה הקצאה מחייבת, ושההזמנות מותנות באספקה מהספק שלה.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": "noch keine verbindliche Zuteilungsmenge",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "9adc9f5a9481da55"
+   }
+  ],
+  "allocation_terms/guaranteed": [
+   {
+    "value": "The shop says it has no binding allocation yet, and takes pre-orders only subject to its supplier's delivery.",
+    "he": "החנות כותבת שעדיין אין לה הקצאה מחייבת, ושההזמנות מותנות באספקה מהספק שלה.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": "noch keine verbindliche Zuteilungsmenge",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "9adc9f5a9481da55"
+   }
+  ],
+  "allocation_terms/reducible": [
+   {
+    "value": "If the allocation is too small, pre-orders may be cancelled in full or in part.",
+    "he": "אם ההקצאה קטנה מדי, הזמנות עלולות להתבטל כולן או חלקן.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "697bfa7be5b35b27"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "Payments for what cannot be supplied are returned without delay.",
+    "he": "תשלום על מה שלא יסופק מוחזר בלי עיכוב.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": "erstatten bereits geleistete Zahlungen unverzüglich zurück",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "44b3d19bea0a97bd"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-25T18:14:48.816098Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "shipping_countries",
+    "run": null,
+    "last_run": "github:51827540121.1",
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   },
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The shop's page lists PayPal as a payment method.",
+    "he": "בדף החנות PayPal מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:55:00Z",
+    "last_at": "2026-12-22T21:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d3ed92bd27b32559"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The shop's page lists card as a payment method.",
+    "he": "בדף החנות card מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:55:00Z",
+    "last_at": "2026-12-22T21:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "075a1738adb31209"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "The shop's page lists Klarna as a payment method.",
+    "he": "בדף החנות Klarna מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:55:00Z",
+    "last_at": "2026-12-22T21:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2fc01cc8b77d9c6f"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "The shop's page lists Apple Pay as a payment method.",
+    "he": "בדף החנות Apple Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:55:00Z",
+    "last_at": "2026-12-22T21:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b557326b11a4b8e1"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "The shop's page lists Google Pay as a payment method.",
+    "he": "בדף החנות Google Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:55:00Z",
+    "last_at": "2026-12-22T21:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db8e57c35501fc34"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-25T18:14:48.816098Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "shipping_countries",
+    "run": null,
+    "last_run": "github:51827540121.1",
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DPD",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-25T18:14:48.816098Z",
+    "last_at": "2026-12-25T18:14:48.816098Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84ef2ab2de09a154"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "EUR 5.99 inside Germany, free over EUR 150.",
+    "he": "5.99 אירו בתוך גרמניה, חינם מעל 150 אירו.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "7cef7cb88d5faa97"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Usually within 3 working days inside Germany.",
+    "he": "בדרך כלל בתוך 3 ימי עסקים בגרמניה.",
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "67827ed8aace3754"
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "card-master",
+ "title": {
+  "en": "Card Master",
+  "he": "Card Master"
+ },
+ "url": "https://www.cardmaster.co.il/",
+ "supplier": "card-master",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T18:59:20Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.cardmaster.co.il/",
+    "excerpt": "משלוחים חינם בקניה מעל 399 ש\"ח",
+    "first_at": "2026-12-23T18:59:20Z",
+    "last_at": "2026-12-23T18:59:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "56476f59a257aefd"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free delivery on orders over 399 ILS.",
+    "he": "משלוח חינם בקנייה מעל 399 ש\"ח.",
+    "amount": null,
+    "url": "https://www.cardmaster.co.il/",
+    "excerpt": "משלוחים חינם בקניה מעל 399 ש\"ח",
+    "first_at": "2026-12-23T18:59:20Z",
+    "last_at": "2026-12-23T18:59:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9f472c15f935a2bb"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The home page shows Visa, Mastercard and Isracard logos.",
+    "he": "בדף הבית מופיעים הלוגואים של Visa, Mastercard ו-Isracard.",
+    "amount": null,
+    "url": "https://www.cardmaster.co.il/",
+    "excerpt": null,
+    "first_at": "2026-12-23T18:59:20Z",
+    "last_at": "2026-12-23T18:59:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6e75f38b855789d8"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:s-games/op-18-en/booster_box",
+ "title": {
+  "en": "OP-18 booster box at S-Games",
+  "he": "OP-18 בוקס בוסטרים ב-S-Games"
+ },
+ "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op18",
+ "supplier": "s-games",
+ "product": "op-18-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:47:27Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op18",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:47:27Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 149.00",
+    "he": null,
+    "amount": {
+     "minor": 14900,
+     "currency": "EUR"
+    },
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op18",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:47:27Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "588d72bae9575ff2"
+   }
+  ],
+  "title": [
+   {
+    "value": "Adventangebot 20 - TCG Box One Piece Card Game [OP18]",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-op18",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:47:27Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "51c0723c2d9d3dea"
+   }
+  ]
+ }
+}

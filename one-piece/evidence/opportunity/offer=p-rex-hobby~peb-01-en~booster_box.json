@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:p-rex-hobby/peb-01-en/booster_box",
+ "title": {
+  "en": "PEB-01 booster box at P-Rex Hobby",
+  "he": "PEB-01 בוקס בוסטרים ב-P-Rex Hobby"
+ },
+ "url": "https://www.prexhobby.com/products/one-piece-cg-peb-01-premium-extra-booster",
+ "supplier": "p-rex-hobby",
+ "product": "peb-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T15:04:55.259368Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/one-piece-cg-peb-01-premium-extra-booster",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:04:55.259368Z",
+    "last_at": "2026-12-24T15:04:55.259368Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610833839.1",
+    "last_run": "github:51610833839.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/one-piece-cg-peb-01-premium-extra-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 155.00",
+    "he": null,
+    "amount": {
+     "minor": 15500,
+     "currency": "CAD"
+    },
+    "url": "https://www.prexhobby.com/products/one-piece-cg-peb-01-premium-extra-booster",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:04:55.259368Z",
+    "last_at": "2026-12-24T15:04:55.259368Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610833839.1",
+    "last_run": "github:51610833839.1",
+    "confidence": "medium",
+    "fingerprint": "ccbab3513c77a28f"
+   },
+   {
+    "value": "CAD 155.00",
+    "he": null,
+    "amount": {
+     "minor": 15500,
+     "currency": "CAD"
+    },
+    "url": "https://www.prexhobby.com/products/one-piece-cg-peb-01-premium-extra-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ccbab3513c77a28f"
+   }
+  ],
+  "title": [
+   {
+    "value": "ONE PIECE CG PEB-01 PREMIUM EXTRA BOOSTER",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/one-piece-cg-peb-01-premium-extra-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b657ab64588e6090"
+   }
+  ]
+ }
+}

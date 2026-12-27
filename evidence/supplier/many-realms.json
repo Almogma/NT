@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "many-realms",
+ "title": {
+  "en": "Many Realms",
+  "he": "Many Realms"
+ },
+ "url": "https://manyrealms.com/",
+ "supplier": "many-realms",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:50:38Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A pre-order cancelled more than 30 days before release is refunded in full. Some limited items are final sale.",
+    "he": "הזמנה מוקדמת שמבוטלת יותר מ-30 יום לפני ההשקה מוחזרת במלואה. חלק מהפריטים המוגבלים הם מכירה סופית.",
+    "amount": null,
+    "url": "https://manyrealms.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:56:00Z",
+    "last_at": "2026-12-23T17:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ffc75a85d00b4933"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "A pre-order cancelled more than 30 days before release is refunded in full. Some limited items are final sale.",
+    "he": "הזמנה מוקדמת שמבוטלת יותר מ-30 יום לפני ההשקה מוחזרת במלואה. חלק מהפריטים המוגבלים הם מכירה סופית.",
+    "amount": null,
+    "url": "https://manyrealms.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:56:00Z",
+    "last_at": "2026-12-23T17:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ffc75a85d00b4933"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://manyrealms.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://manyrealms.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.1 of 5, 2 reviews",
+    "he": "3.1 מתוך 5, 2 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/manyrealms.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2490864ff307b334"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "The product shipped fine. Prices were called too high for a game shop. A visitor to its events says refunds came only as store credit.",
+    "he": "המוצר נשלח בלי בעיות. המחירים תוארו כגבוהים מדי לחנות משחקים. משתתף באירועים שלה טוען שהחזרים ניתנו רק כזיכוי בחנות.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/manyrealms.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "6ba1b07d0a26fb47"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.9 of 5, 267 reviews",
+    "he": "4.9 מתוך 5, 267 ביקורות",
+    "amount": null,
+    "url": "https://tcgshopfinder.com/tcgshop/united-states/nv/las-vegas/many-realms/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:38Z",
+    "last_at": "2026-12-26T07:50:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "08b0c1793c34d968"
+   }
+  ]
+ }
+}

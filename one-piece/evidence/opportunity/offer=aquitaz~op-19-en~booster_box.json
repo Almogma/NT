@@ -1,0 +1,132 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:aquitaz/op-19-en/booster_box",
+ "title": {
+  "en": "OP-19 booster box at Aquitaz",
+  "he": "OP-19 בוקס בוסטרים ב-Aquitaz"
+ },
+ "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+ "supplier": "aquitaz",
+ "product": "op-19-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:43:13.100485Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2026-12-24T13:43:13.100485Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51596957924.1",
+    "last_run": "github:51596957924.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "SEK 2,299.00",
+    "he": null,
+    "amount": {
+     "minor": 229900,
+     "currency": "SEK"
+    },
+    "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2026-12-24T13:43:13.100485Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51596957924.1",
+    "last_run": "github:51596957924.1",
+    "confidence": "medium",
+    "fingerprint": "0624c9b66c59b8f1"
+   },
+   {
+    "value": "SEK 2,299.00",
+    "he": null,
+    "amount": {
+     "minor": 229900,
+     "currency": "SEK"
+    },
+    "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0624c9b66c59b8f1"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:41:27Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece: (OP 19) Come In, World Booster Display (24 Pack) (ENG) Max 1 per person",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:41:27Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "14249cee6504f761"
+   }
+  ]
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "onytcg",
+ "title": {
+  "en": "ONYTCG",
+  "he": "ONYTCG"
+ },
+ "url": "https://www.onytcg.it/",
+ "supplier": "onytcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T14:52:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Maximum 2 boxes per customer.",
+    "he": "מקסימום 2 תיבות ללקוח.",
+    "amount": null,
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-box-eng-24-buste",
+    "excerpt": "Maximum 2 pieces per customer",
+    "first_at": "2026-12-23T19:19:00Z",
+    "last_at": "2026-12-23T19:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "71b5a99ccc551128"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onytcg.it/en/spedizioni",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941245Z",
+    "last_at": "2026-12-24T14:52:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is listed as a payment method.",
+    "he": "PayPal מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-box-eng-24-buste",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:19:00Z",
+    "last_at": "2026-12-23T19:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2388c55e295f9cc0"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Visa / Mastercard / American Express is listed as a payment method.",
+    "he": "Visa / Mastercard / American Express מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-box-eng-24-buste",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:19:00Z",
+    "last_at": "2026-12-23T19:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a18b9a4bc29e5f89"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onytcg.it/en/spedizioni",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:52:00Z",
+    "last_at": "2026-12-24T14:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   },
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onytcg.it/en/spedizioni",
+    "excerpt": "We ship to the United States and Canada.",
+    "first_at": "2026-10-21T19:25:00Z",
+    "last_at": "2026-10-21T19:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "635223e38d88919e"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled any time before it ships. If allocations are cut, the shop may cancel the missing part and refund it.",
+    "he": "אפשר לבטל הזמנה מוקדמת בכל זמן לפני המשלוח. אם ההקצאה מצטמצמת, החנות יכולה לבטל את החלק החסר ולהחזיר עליו כסף.",
+    "amount": null,
+    "url": "https://www.onytcg.it/en/termini-e-condizioni",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "101eae361299db11"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Refunds are paid within 14 days to the original payment method.",
+    "he": "ההחזר משולם תוך 14 יום לאמצעי התשלום המקורי.",
+    "amount": null,
+    "url": "https://www.onytcg.it/en/termini-e-condizioni",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "89f20c932bfe69fb"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.6 of 5, 23 reviews",
+    "he": "4.6 מתוך 5, 23 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/onytcg.it",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c81e9fbb19cde6f2"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast shipping and quick replies. Secure packaging. A pre-order was refunded on request, although it had already gone to the supplier.",
+    "he": "משלוח מהיר ותשובות מהירות. אריזה בטוחה. הזמנה מוקדמת הוחזרה לבקשת הקונה, אף שכבר הועברה לספק.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/onytcg.it",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "be96a1d377dfa17d"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/op-13-blister-fr/blister_case",
+ "title": {
+  "en": "OP-13 case of blisters at PlayShop",
+  "he": "OP-13 קייס בליסטרים ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/one-piece-case-blister-successeurs-op-13",
+ "supplier": "playshop",
+ "product": "op-13-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-24T13:42:50Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-successeurs-op-13",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:42:50Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 307.00",
+    "he": null,
+    "amount": {
+     "minor": 30700,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-successeurs-op-13",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:42:50Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "157bf5f78993c640"
+   }
+  ],
+  "title": [
+   {
+    "value": "Case Blister - Successeurs / OP-13",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-successeurs-op-13",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:42:50Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b3e8a8a09bf7b567"
+   }
+  ]
+ }
+}

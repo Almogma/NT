@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "master-of-games",
+ "title": {
+  "en": "Master of Games",
+  "he": "Master of Games"
+ },
+ "url": "https://masterofgames.es/",
+ "supplier": "master-of-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T12:39:35Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order cannot be withdrawn, and a deposit is not returned.",
+    "he": "אי אפשר לבטל הזמנה מוקדמת, ומקדמה לא מוחזרת.",
+    "amount": null,
+    "url": "https://masterofgames.es/es/content/3-condiciones-generales-de-venta",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5675518c16d87080"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Other goods can be returned within 14 days, and the buyer pays the postage.",
+    "he": "מוצרים אחרים אפשר להחזיר בתוך 14 יום, והקונה משלם על המשלוח.",
+    "amount": null,
+    "url": "https://masterofgames.es/es/content/3-condiciones-generales-de-venta",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c84d461d8fcd5514"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://masterofgames.es/es/content/3-condiciones-generales-de-venta",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://masterofgames.es/es/content/3-condiciones-generales-de-venta",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "3.9 of 5, 280 reviews",
+    "he": "3.9 מתוך 5, 280 ביקורות",
+    "amount": null,
+    "url": "https://bilbao10.es/juegos-de-mesa-bilbao/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:38Z",
+    "last_at": "2026-12-26T07:50:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0888a375c91ba5d0"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Several reviews of 2021 to 2023, on another site, complain of slow or dismissive answers and high prices for sealed goods. One buyer says an order was never shipped, and the money came back only after a long wait.",
+    "he": "כמה ביקורות מ-2021 עד 2023, באתר אחר, מתלוננות על מענה איטי או מזלזל ועל מחירים גבוהים למוצרים סגורים. קונה אחד כותב שהזמנה לא נשלחה, ושהכסף חזר רק אחרי המתנה ארוכה.",
+    "amount": null,
+    "url": "https://bilbao10.es/juegos-de-mesa-bilbao/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:38Z",
+    "last_at": "2026-12-26T07:50:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "dfcf61ed987ea30b"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.3 of 5, 6 reviews",
+    "he": "3.3 מתוך 5, 6 ביקורות",
+    "amount": null,
+    "url": "https://es.trustpilot.com/review/masterofgames.es",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:39:35Z",
+    "last_at": "2026-12-26T12:39:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "088316c602e01039"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A buyer found the product 100 euros cheaper than at other sellers. A buyer says the product arrived well protected.",
+    "he": "קונה מצא את המוצר זול ב-100 אירו מאשר אצל מוכרים אחרים. קונה כותב שהמוצר הגיע מוגן היטב.",
+    "amount": null,
+    "url": "https://es.trustpilot.com/review/masterofgames.es",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:39:35Z",
+    "last_at": "2026-12-26T12:39:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "95b09d21a6278040"
+   }
+  ]
+ }
+}

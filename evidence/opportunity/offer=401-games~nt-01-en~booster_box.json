@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:401-games/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at 401 Games",
+  "he": "NT-01 קופסת בוסטרים ב-401 Games"
+ },
+ "url": "https://store.401games.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box",
+ "supplier": "401-games",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-23T01:20:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://store.401games.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-23T01:20:00Z",
+    "last_at": "2026-12-23T01:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ]
+ }
+}

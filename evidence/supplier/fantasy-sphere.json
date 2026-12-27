@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "fantasy-sphere",
+ "title": {
+  "en": "Fantasy Sphere",
+  "he": "Fantasy Sphere"
+ },
+ "url": "https://www.fantasysphere.net/",
+ "supplier": "fantasy-sphere",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T22:28:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Returns are accepted within 14 days of delivery, but not of opened boosters or single cards.",
+    "he": "אפשר להחזיר תוך 14 יום מהמסירה, אבל לא חבילות שנפתחו או קלפים בודדים.",
+    "amount": null,
+    "url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8df4a3b01d9b7ce4"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Lists PayPal as a payment method.",
+    "he": "PayPal מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f9d5ad186c88d394"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Lists bank cards as a payment method.",
+    "he": "כרטיס אשראי מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4f21cd6b2f66f665"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Lists bank transfer as a payment method.",
+    "he": "העברה בנקאית מופיעה כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1410b7763a8beff2"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Colissimo",
+    "he": null,
+    "amount": null,
+    "url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a617fefcebffa339"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free from EUR 100. No other price is given.",
+    "he": "חינם מ-100 אירו. לא מצוין מחיר אחר.",
+    "amount": null,
+    "url": "https://en.fantasysphere.net/page/livraisons",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "341886987860c06b"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "48 to 72 hours after it is sent.",
+    "he": "48 עד 72 שעות אחרי השליחה.",
+    "amount": null,
+    "url": "https://en.fantasysphere.net/page/livraisons",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "9afe20cf3c07c99b"
+   }
+  ],
+  "payments/crypto": [
+   {
+    "value": "The terms speak of refunds for crypto payments, in euros or USDT as the shop chooses.",
+    "he": "התקנון מתייחס להחזרים על תשלום בקריפטו, באירו או ב-USDT לפי בחירת החנות.",
+    "amount": null,
+    "url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "9e36fbee1279f5da"
+   }
+  ]
+ }
+}

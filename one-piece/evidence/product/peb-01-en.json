@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "peb-01-en",
+ "title": {
+  "en": "PEB-01 Premium Extra Booster The Drawing of Your Dreams",
+  "he": "PEB-01 Premium Extra Booster The Drawing of Your Dreams"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/peb01.html",
+ "supplier": null,
+ "product": "peb-01-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:09:18Z",
+ "facts": {
+  "code": [
+   {
+    "value": "PEB-01",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/peb01.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cb69ec483f459ba9"
+   }
+  ],
+  "name": [
+   {
+    "value": "Premium Extra Booster The Drawing of Your Dreams",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/peb01.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d3bac2af32f1212e"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-04-23",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/peb01.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3e4389874937aed8"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "12 × booster pack",
+    "he": "12 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-box-12-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "dc4f4c172711aa89"
+   }
+  ],
+  "packaging/booster_case": [
+   {
+    "value": "12 × booster box",
+    "he": "12 × בוקס בוסטרים",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "407f927ea389a6b6"
+   }
+  ]
+ }
+}

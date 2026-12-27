@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Universe TCG",
+  "he": "DP-01 חבילה כפולה ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/naruto-card-game-double-pack-set-vol-1-dp-01-pre-order-english",
+ "supplier": "universe-tcg",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-26T03:49:15.761820Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-double-pack-set-vol-1-dp-01-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-26T03:49:15.761820Z",
+    "times": 5,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:51892611787.1",
+    "confidence": "medium",
+    "fingerprint": "bc0262a1f933d1af"
+   },
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-double-pack-set-vol-1-dp-01-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 34.90",
+    "he": null,
+    "amount": {
+     "minor": 3490,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/naruto-card-game-double-pack-set-vol-1-dp-01-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-26T03:49:15.761820Z",
+    "times": 5,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:51892611787.1",
+    "confidence": "medium",
+    "fingerprint": "0a579ad4f3a9fa77"
+   },
+   {
+    "value": "EUR 34.90",
+    "he": null,
+    "amount": {
+     "minor": 3490,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/naruto-card-game-double-pack-set-vol-1-dp-01-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "low",
+    "fingerprint": "0a579ad4f3a9fa77"
+   }
+  ]
+ }
+}

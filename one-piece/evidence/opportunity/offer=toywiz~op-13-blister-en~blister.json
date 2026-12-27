@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:toywiz/op-13-blister-en/blister",
+ "title": {
+  "en": "OP-13 blister at ToyWiz",
+  "he": "OP-13 בליסטר ב-ToyWiz"
+ },
+ "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+ "supplier": "toywiz",
+ "product": "op-13-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-24T19:40:40Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:40:40Z",
+    "last_at": "2026-12-24T19:40:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 39.99",
+    "he": null,
+    "amount": {
+     "minor": 3999,
+     "currency": "USD"
+    },
+    "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:40:40Z",
+    "last_at": "2026-12-24T19:40:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "035f651f3854a077"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Trading Card Game Carrying on His Will SLEEVED Booster Pack OP-13 [ENGLISH, 12 Cards]",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-carrying-on-his-will-sleeved-booster-pack-op-13-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:40:40Z",
+    "last_at": "2026-12-24T19:40:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ed89fa8615debf32"
+   }
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "figurines-goodies",
+ "title": {
+  "en": "Figurines-Goodies",
+  "he": "Figurines-Goodies"
+ },
+ "url": "https://www.figurines-goodies.com/",
+ "supplier": "figurines-goodies",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T19:57:17Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "3.4 of 5, 17 reviews",
+    "he": "3.4 מתוך 5, 17 ביקורות",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/figurines-goodies.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "107c2cc736fe7f60"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery and good packing. Card prices above the market. One buyer says all the boosters in an order arrived already opened, and that a refund was refused. One buyer had trouble returning damaged sets.",
+    "he": "משלוח מהיר ואריזה טובה. מחירי קלפים גבוהים מהשוק. קונה אחד כותב שכל החבילות בהזמנה הגיעו פתוחות, ושסירבו להחזיר כסף. קונה אחד התקשה להחזיר ערכות פגומות.",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/figurines-goodies.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "438c6f61c519ba2d"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/12413-case-de-24-blisters-one-piece-op-18-la-domination-de-dieu-carte-vf.html",
+    "excerpt": "403 Forbidden",
+    "first_at": "2026-12-24T19:57:17Z",
+    "last_at": "2026-12-24T19:57:17Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "105e6773c32b4919"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Colissimo, Mondial Relay",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/12413-case-de-24-blisters-one-piece-op-18-la-domination-de-dieu-carte-vf.html",
+    "excerpt": "403 Forbidden",
+    "first_at": "2026-12-24T19:57:17Z",
+    "last_at": "2026-12-24T19:57:17Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4507a0fa98d442e4"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "EUR 5.90 to a pickup point and EUR 7.90 to a home in France. Pickup points are free from EUR 79.",
+    "he": "5.90 אירו לנקודת איסוף ו-7.90 אירו עד הבית בצרפת. לנקודת איסוף חינם מ-79 אירו.",
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/content/1-livraison",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:42:20Z",
+    "last_at": "2026-12-24T19:42:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6aa66279aee7b000"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/content/1-livraison",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:42:20Z",
+    "last_at": "2026-12-24T19:42:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ]
+ }
+}

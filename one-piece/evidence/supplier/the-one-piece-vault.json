@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "the-one-piece-vault",
+ "title": {
+  "en": "The One Piece Vault",
+  "he": "The One Piece Vault"
+ },
+ "url": "https://www.theonepiecevault.com/",
+ "supplier": "the-one-piece-vault",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T12:55:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "Pre-orders depend on allocation. If it is cut, the buyer gets a full refund.",
+    "he": "ההזמנות המוקדמות תלויות בהקצאה. אם היא מקוצצת, הקונה מקבל החזר מלא.",
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/policies/refund-policy",
+    "excerpt": "If we cannot fulfill your pre-order due to reduced allocations, you will receive a full refund.",
+    "first_at": "2026-12-23T17:42:00Z",
+    "last_at": "2026-12-23T17:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "516affdeb247bc25"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Pre-orders are paid in full.",
+    "he": "הזמנה מוקדמת משולמת במלואה.",
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4009bdeb03efb863"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Pre-orders can be cancelled up to 48 hours before shipment, with a full refund.",
+    "he": "אפשר לבטל הזמנה מוקדמת עד 48 שעות לפני המשלוח, עם החזר מלא.",
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/policies/refund-policy",
+    "excerpt": "Pre-orders may be cancelled or modified up to 48 hours before shipment",
+    "first_at": "2026-12-23T17:42:00Z",
+    "last_at": "2026-12-23T17:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "676cae96f9ad8f3c"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Calculated at checkout. Import duties are included in the total.",
+    "he": "מחושבת בקופה. מסי יבוא כלולים בסכום.",
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6a3d58d7f0fdc02d"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "7 to 21 business days outside Europe, by its own estimate.",
+    "he": "7 עד 21 ימי עסקים מחוץ לאירופה, לפי הערכתה.",
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "be15bcce1aa3a487"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "Tracking details are sent by email.",
+    "he": "פרטי מעקב נשלחים במייל.",
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1fb49fb3bbb16168"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.7 of 5, 1 reviews",
+    "he": "3.7 מתוך 5, 1 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/theonepiecevault.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fdb5fb0310666261"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "One buyer says the order arrived within a week, well packed.",
+    "he": "קונה אחד מספר שההזמנה הגיעה תוך שבוע, ארוזה היטב.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/theonepiecevault.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "da85bbce7346211f"
+   }
+  ],
+  "allocation_terms/basis": [
+   {
+    "value": "Pre-orders are filled in the order they were placed, from the final allocation. If it is cut and the order cannot be filled, the buyer gets a full refund.",
+    "he": "ההזמנות המוקדמות מסופקות לפי סדר ההזמנה, מתוך ההקצאה הסופית. אם היא מקוצצת ואי אפשר לספק, הקונה מקבל החזר מלא.",
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-20-booster-box-display-english-pre-order",
+    "excerpt": "If our allocation is reduced and we are unable to fulfil your order, you will be notified and issued a full refund.",
+    "first_at": "2026-12-24T10:27:00Z",
+    "last_at": "2026-12-24T10:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c7c09c58c501ca94"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "Pre-orders are filled in the order they were placed, from the final allocation. If it is cut and the order cannot be filled, the buyer gets a full refund.",
+    "he": "ההזמנות המוקדמות מסופקות לפי סדר ההזמנה, מתוך ההקצאה הסופית. אם היא מקוצצת ואי אפשר לספק, הקונה מקבל החזר מלא.",
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-20-booster-box-display-english-pre-order",
+    "excerpt": "If our allocation is reduced and we are unable to fulfil your order, you will be notified and issued a full refund.",
+    "first_at": "2026-12-24T10:27:00Z",
+    "last_at": "2026-12-24T10:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c7c09c58c501ca94"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "Pre-orders can be cancelled up to 48 hours before shipment, with a full refund.",
+    "he": "אפשר לבטל הזמנה מוקדמת עד 48 שעות לפני המשלוח, עם החזר מלא.",
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/policies/refund-policy",
+    "excerpt": "Pre-orders may be cancelled or modified up to 48 hours before shipment",
+    "first_at": "2026-12-23T17:42:00Z",
+    "last_at": "2026-12-23T17:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "676cae96f9ad8f3c"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If a pre-order cannot be filled because of allocations or a supplier, the shop promises a full refund.",
+    "he": "אם אי אפשר לספק הזמנה מוקדמת בגלל הקצאות או ספק, החנות מבטיחה החזר מלא.",
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "excerpt": "a full refund will be issued",
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "771317f716d9638d"
+   }
+  ]
+ }
+}

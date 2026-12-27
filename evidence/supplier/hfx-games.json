@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "hfx-games",
+ "title": {
+  "en": "HFX Games",
+  "he": "HFX Games"
+ },
+ "url": "https://hfxgames.com/",
+ "supplier": "hfx-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T13:03:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://hfxgames.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:57:00Z",
+    "last_at": "2026-12-24T12:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://hfxgames.com/",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:57:25Z",
+    "last_at": "2026-12-24T12:57:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Card games cannot be returned or exchanged. Other unused items can, within 30 days.",
+    "he": "אי אפשר להחזיר או להחליף משחקי קלפים. מוצרים אחרים שלא נעשה בהם שימוש אפשר להחזיר תוך 30 יום.",
+    "amount": null,
+    "url": "https://hfxgames.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "718ebc66135495d7"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 287 reviews",
+    "he": "4.7 מתוך 5, 287 ביקורות",
+    "amount": null,
+    "url": "https://reviews.birdeye.com/hfx-games-collectibles-167540402074710",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6544198b059ccb05"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Knowledgeable staff and quick replies. An online order shipped quickly. It was packed with care.",
+    "he": "צוות שמבין בתחום ועונה מהר. הזמנה מהאתר נשלחה מהר. היא נארזה בקפידה.",
+    "amount": null,
+    "url": "https://reviews.birdeye.com/hfx-games-collectibles-167540402074710",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "9bc04158dbeb59d8"
+   }
+  ]
+ }
+}

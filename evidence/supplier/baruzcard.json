@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "baruzcard",
+ "title": {
+  "en": "BaruZcard Tcg & Accessori",
+  "he": "BaruZcard Tcg & Accessori"
+ },
+ "url": "https://baruzcard.it/",
+ "supplier": "baruzcard",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "The 10% whitelist deposit is refundable. A pre-order that cannot be supplied is refunded in full.",
+    "he": "מקדמת הרשימה, 10%, ניתנת להחזר. הזמנה מוקדמת שלא ניתן לספק מוחזרת במלואה.",
+    "amount": null,
+    "url": "https://baruzcard.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c92cdfbf6031e66d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Buyers may withdraw within 14 days of delivery. Refunds are paid within 14 days of the notice.",
+    "he": "אפשר לבטל תוך 14 יום מהמסירה. ההחזר משולם תוך 14 יום מההודעה.",
+    "amount": null,
+    "url": "https://baruzcard.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8824b9d8690ba3bd"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "The 10% whitelist deposit is refundable. A pre-order that cannot be supplied is refunded in full.",
+    "he": "מקדמת הרשימה, 10%, ניתנת להחזר. הזמנה מוקדמת שלא ניתן לספק מוחזרת במלואה.",
+    "amount": null,
+    "url": "https://baruzcard.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c92cdfbf6031e66d"
+   }
+  ],
+  "allocation_terms/deposit": [
+   {
+    "value": "The 10% whitelist deposit is refundable. A pre-order that cannot be supplied is refunded in full.",
+    "he": "מקדמת הרשימה, 10%, ניתנת להחזר. הזמנה מוקדמת שלא ניתן לספק מוחזרת במלואה.",
+    "amount": null,
+    "url": "https://baruzcard.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c92cdfbf6031e66d"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://baruzcard.it/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:12:00Z",
+    "last_at": "2026-12-23T19:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://baruzcard.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "5 of 5, 1,582 reviews",
+    "he": "5 מתוך 5, 1,582 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/baruzcard.it",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "99edcfb4f94c7d83"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Orders arrived in very good condition. Fast delivery. A repeat buyer in Germany calls the seller honest. Helpful, courteous staff.",
+    "he": "הזמנות הגיעו במצב טוב מאוד. משלוח מהיר. קונה חוזר מגרמניה מתאר את המוכר כהוגן. צוות אדיב ועוזר.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/baruzcard.it",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f9ddcbcefa02a9b0"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://baruzcard.it/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

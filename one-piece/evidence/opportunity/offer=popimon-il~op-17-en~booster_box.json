@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:popimon-il/op-17-en/booster_box",
+ "title": {
+  "en": "OP-17 booster box at Popimon (פופימון)",
+  "he": "OP-17 קופסת בוסטרים ב-Popimon (פופימון)"
+ },
+ "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%91%D7%95%D7%A7%D7%A1-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-op-17-the-worlds-strongest-warriors-booster-box-the-worlds-strongest",
+ "supplier": "popimon-il",
+ "product": "op-17-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T11:35:08Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%91%D7%95%D7%A7%D7%A1-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-op-17-the-worlds-strongest-warriors-booster-box-the-worlds-strongest",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:08Z",
+    "last_at": "2026-12-24T11:35:08Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 1,299.00",
+    "he": null,
+    "amount": {
+     "minor": 129900,
+     "currency": "ILS"
+    },
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%91%D7%95%D7%A7%D7%A1-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-op-17-the-worlds-strongest-warriors-booster-box-the-worlds-strongest",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:08Z",
+    "last_at": "2026-12-24T11:35:08Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "02162ed233eecf55"
+   }
+  ],
+  "title": [
+   {
+    "value": "קלפי וואן פיס בוסטר בוקס וואן פיס OP-17 The World's Strongest Warriors Booster Box - The World's Strongest",
+    "he": null,
+    "amount": null,
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%91%D7%95%D7%A7%D7%A1-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-op-17-the-worlds-strongest-warriors-booster-box-the-worlds-strongest",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:08Z",
+    "last_at": "2026-12-24T11:35:08Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "3b026a24167572dc"
+   }
+  ]
+ }
+}

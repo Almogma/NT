@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:masterpacks/eb-06-en/booster_box",
+ "title": {
+  "en": "EB-06 booster box at MasterPacks",
+  "he": "EB-06 בוקס בוסטרים ב-MasterPacks"
+ },
+ "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-extra-booster-box-eb-06-bandai-1309",
+ "supplier": "masterpacks",
+ "product": "eb-06-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:43:13.100485Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-extra-booster-box-eb-06-bandai-1309",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2026-12-24T13:43:13.100485Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51596957924.1",
+    "last_run": "github:51596957924.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-extra-booster-box-eb-06-bandai-1309",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 169.90",
+    "he": null,
+    "amount": {
+     "minor": 16990,
+     "currency": "EUR"
+    },
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-extra-booster-box-eb-06-bandai-1309",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2026-12-24T13:43:13.100485Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51596957924.1",
+    "last_run": "github:51596957924.1",
+    "confidence": "medium",
+    "fingerprint": "3a99908dd37605bd"
+   },
+   {
+    "value": "EUR 169.90",
+    "he": null,
+    "amount": {
+     "minor": 16990,
+     "currency": "EUR"
+    },
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-extra-booster-box-eb-06-bandai-1309",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "3a99908dd37605bd"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game Extra Booster Box EB-06 Bandai",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-extra-booster-box-eb-06-bandai-1309",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:00:47Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "433e5cd15a759e60"
+   }
+  ]
+ }
+}

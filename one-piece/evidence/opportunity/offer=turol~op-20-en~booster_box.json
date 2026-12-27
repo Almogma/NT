@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:turol/op-20-en/booster_box",
+ "title": {
+  "en": "OP-20 booster box at Turol Games",
+  "he": "OP-20 בוקס בוסטרים ב-Turol Games"
+ },
+ "url": "https://www.turolgames.com/en/one-piece-tcg/135885-one-piece-card-game-booster-display-op-20-24-packs-english",
+ "supplier": "turol",
+ "product": "op-20-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T12:53:33Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/one-piece-tcg/135885-one-piece-card-game-booster-display-op-20-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T12:53:33Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/one-piece-tcg/135885-one-piece-card-game-booster-display-op-20-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T09:08:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 150.00",
+    "he": null,
+    "amount": {
+     "minor": 15000,
+     "currency": "EUR"
+    },
+    "url": "https://www.turolgames.com/en/one-piece-tcg/135885-one-piece-card-game-booster-display-op-20-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T12:53:33Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b03cf2e1255a9d37"
+   },
+   {
+    "value": "EUR 150.00",
+    "he": null,
+    "amount": {
+     "minor": 15000,
+     "currency": "EUR"
+    },
+    "url": "https://www.turolgames.com/en/one-piece-tcg/135885-one-piece-card-game-booster-display-op-20-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T09:08:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b03cf2e1255a9d37"
+   }
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "pcc-00-en",
+ "title": {
+  "en": "Premium Card Collection vol.00 -CHAKRA set-",
+  "he": "Premium Card Collection vol.00 -CHAKRA set-"
+ },
+ "url": "https://www.naruto-cardgame.com/en/products/accessories/premium-card-collection.php",
+ "supplier": null,
+ "product": "pcc-00-en",
+ "unit": null,
+ "updated_at": "2026-12-23T11:00:00Z",
+ "facts": {
+  "name": [
+   {
+    "value": "Premium Card Collection vol.00 -CHAKRA set-",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/accessories/premium-card-collection.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "12fadf94917d067d"
+   }
+  ],
+  "sold_in/global": [
+   {
+    "value": "global",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bde69edbbd1e37f2"
+   }
+  ]
+ }
+}

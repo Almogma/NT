@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-03-en",
+ "title": {
+  "en": "ST-03 Starter Deck Gaara",
+  "he": "ST-03 Starter Deck Gaara"
+ },
+ "url": "https://www.naruto-cardgame.com/en/products/decks/st03.php",
+ "supplier": null,
+ "product": "st-03-en",
+ "unit": null,
+ "updated_at": "2026-12-24T06:43:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-03",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st03.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c13b220087d8e868"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck Gaara",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st03.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bb2f924076ceb745"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-06-25",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st03.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fc5299f60b8b56ff"
+   }
+  ],
+  "packaging/starter_display": [
+   {
+    "value": "6 × starter deck",
+    "he": "6 × חפיסת התחלה",
+    "amount": null,
+    "url": "https://www.gametrade.it/Product/149358/Display_6x_Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG_(Max_3x_Store)",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f66c39b8f3b378ed"
+   }
+  ],
+  "packaging/starter_case": [
+   {
+    "value": "8 × starter deck display",
+    "he": "8 × מארז חפיסות התחלה",
+    "amount": null,
+    "url": "https://www.gametrade.it/Product/149358/Display_6x_Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG_(Max_3x_Store)",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d08d86e6ad820b20"
+   }
+  ],
+  "barcode/starter_display": [
+   {
+    "value": "810233920460",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gametrade.it/Product/149358/Display_6x_Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG_(Max_3x_Store)",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "24603b7bc77661c0"
+   }
+  ],
+  "barcode/starter_deck": [
+   {
+    "value": "810233920453",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgfactory.com/es/distribucion/beginners-deck-gaara-6-mazos-st-03-ingles-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "20719d85c2836bd7"
+   }
+  ],
+  "sold_in/global": [
+   {
+    "value": "global",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bde69edbbd1e37f2"
+   }
+  ],
+  "sold_in/asia": [
+   {
+    "value": "ID, MY, PH, SG, TH",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+    "excerpt": null,
+    "first_at": "2026-12-24T01:12:00Z",
+    "last_at": "2026-12-24T01:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cb83756727e2b48"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tcgisrael/op-15-ja/booster_box",
+ "title": {
+  "en": "OP-15 booster box at TCGisrael",
+  "he": "OP-15 קופסת בוסטרים ב-TCGisrael"
+ },
+ "url": "https://tcgisrael.co.il/products/op-15-adventure-on-kamis-island-booster-box-japanese",
+ "supplier": "tcgisrael",
+ "product": "op-15-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T11:34:40Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/op-15-adventure-on-kamis-island-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 299.00",
+    "he": null,
+    "amount": {
+     "minor": 29900,
+     "currency": "ILS"
+    },
+    "url": "https://tcgisrael.co.il/products/op-15-adventure-on-kamis-island-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "54dbfef27fb51d6c"
+   }
+  ],
+  "title": [
+   {
+    "value": "Adventure on Kami's Island בוסטר בוקס",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/op-15-adventure-on-kamis-island-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "1cc911a71f398486"
+   }
+  ]
+ }
+}

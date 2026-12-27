@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:barto-store/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Barto Store",
+  "he": "DP-01 חבילה כפולה ב-Barto Store"
+ },
+ "url": "https://bartostore.es/producto/naruto-card-game-dp-01-%C2%B7-double-pack-set-vol-1-ingles/",
+ "supplier": "barto-store",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-24T16:29:29Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bartostore.es/producto/naruto-card-game-dp-01-%C2%B7-double-pack-set-vol-1-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 34.00",
+    "he": null,
+    "amount": {
+     "minor": 3400,
+     "currency": "EUR"
+    },
+    "url": "https://bartostore.es/producto/naruto-card-game-dp-01-%C2%B7-double-pack-set-vol-1-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "low",
+    "fingerprint": "74d332873032a832"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "3",
+    "he": null,
+    "amount": null,
+    "url": "https://bartostore.es/producto/naruto-card-game-dp-01-%C2%B7-double-pack-set-vol-1-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "low",
+    "fingerprint": "1121cfccd5913f0a"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game DP-01 · Double Pack Set Vol.1 (inglés)",
+    "he": null,
+    "amount": null,
+    "url": "https://bartostore.es/producto/naruto-card-game-dp-01-%C2%B7-double-pack-set-vol-1-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "low",
+    "fingerprint": "2f80bbe72288f470"
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-32-en",
+ "title": {
+  "en": "ST-32 Starter Deck Green Roronoa Zoro",
+  "he": "ST-32 Starter Deck Green Roronoa Zoro"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/st32.html",
+ "supplier": null,
+ "product": "st-32-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:10:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-32",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st32.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a8efab0c3234e990"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck Green Roronoa Zoro",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st32.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0e80505434746d6c"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-07-31",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st32.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fc11dbb2f6df8914"
+   }
+  ]
+ }
+}

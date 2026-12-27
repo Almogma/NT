@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:masterpacks/st-42-en/starter_deck",
+ "title": {
+  "en": "ST-42 starter deck at MasterPacks",
+  "he": "ST-42 חפיסת התחלה ב-MasterPacks"
+ },
+ "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-42-english-bandai-2020",
+ "supplier": "masterpacks",
+ "product": "st-42-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T23:42:33.719757Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-42-english-bandai-2020",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:11:45.057784Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 57,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51601638996.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-42-english-bandai-2020",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 19.90",
+    "he": null,
+    "amount": {
+     "minor": 1990,
+     "currency": "EUR"
+    },
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-42-english-bandai-2020",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:11:45.057784Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 57,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51601638996.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "medium",
+    "fingerprint": "2a2eead1d448436e"
+   },
+   {
+    "value": "EUR 19.90",
+    "he": null,
+    "amount": {
+     "minor": 1990,
+     "currency": "EUR"
+    },
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-42-english-bandai-2020",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "2a2eead1d448436e"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game Starter Deck ST-42 English Bandai",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/decks/one-piece-card-game-starter-deck-st-42-english-bandai-2020",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:13Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d3883c258db99754"
+   }
+  ]
+ }
+}

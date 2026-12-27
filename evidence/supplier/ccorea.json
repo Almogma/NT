@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "ccorea",
+ "title": {
+  "en": "CCOREA",
+  "he": "CCOREA"
+ },
+ "url": "https://ccorea.com/",
+ "supplier": "ccorea",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T12:55:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://ccorea.com/pages/shipping-countries-rates",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://ccorea.com/pages/shipping-countries-rates",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.9 of 5, 3 reviews",
+    "he": "2.9 מתוך 5, 3 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/ccorea.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1f6fbd0924e49538"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Two buyers say parcels were declared above the price paid, which raised their customs charges.",
+    "he": "שני קונים טוענים שהחבילות הוצהרו בערך גבוה מהמחיר ששולם, וזה הגדיל את תשלומי המכס.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/ccorea.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "89c7eae5e0b53bd8"
+   }
+  ]
+ }
+}

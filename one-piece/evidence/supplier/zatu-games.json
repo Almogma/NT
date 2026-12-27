@@ -1,0 +1,318 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "zatu-games",
+ "title": {
+  "en": "Zatu Games",
+  "he": "Zatu Games"
+ },
+ "url": "https://zatu.com/",
+ "supplier": "zatu-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T17:00:29Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order is paid in full up front. It can be cancelled for a full refund until it is sent.",
+    "he": "הזמנה מוקדמת משולמת במלואה מראש. אפשר לבטל ולקבל החזר מלא עד המשלוח.",
+    "amount": null,
+    "url": "https://zatu.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "677addfa2c38de2e"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Orders can be cancelled within 14 days of receipt, unless the packaging was opened.",
+    "he": "אפשר לבטל תוך 14 יום מקבלת ההזמנה, אם האריזה לא נפתחה.",
+    "amount": null,
+    "url": "https://zatu.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "933415a14659797e"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://zatu.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-10-26T11:35:00Z",
+    "last_at": "2026-10-26T11:35:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DPD, Evri, FedEx",
+    "he": null,
+    "amount": null,
+    "url": "https://zatu.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-10-26T11:35:00Z",
+    "last_at": "2026-10-26T11:35:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3db9793ceb00c217"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Calculated at checkout.",
+    "he": "מחושב בקופה.",
+    "amount": null,
+    "url": "https://zatu.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9ef82a3e4e71b3e0"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "3 to 7 working days to Israel.",
+    "he": "3 עד 7 ימי עבודה לישראל.",
+    "amount": null,
+    "url": "https://zatu.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "703c90af7bf95b82"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://zatu.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods.",
+    "he": "PayPal בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://zatu.com/products/one-piece-card-game-extra-booster-box-eb-05",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:54:00Z",
+    "last_at": "2026-12-24T08:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "18485960e2520d58"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods.",
+    "he": "כרטיסי אשראי בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://zatu.com/products/one-piece-card-game-extra-booster-box-eb-05",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:54:00Z",
+    "last_at": "2026-12-24T08:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "677a929e1fe2b69c"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods.",
+    "he": "Apple Pay בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://zatu.com/products/one-piece-card-game-extra-booster-box-eb-05",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:54:00Z",
+    "last_at": "2026-12-24T08:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f8306f8445696e56"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among the payment methods.",
+    "he": "Google Pay בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://zatu.com/products/one-piece-card-game-extra-booster-box-eb-05",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:54:00Z",
+    "last_at": "2026-12-24T08:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a15471b95225042f"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.4 of 5, 9,961 reviews",
+    "he": "4.4 מתוך 5, 9,961 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.board-game.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dd002e42e43230be"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Competitive prices and a wide range. Items arrive well packed. Late orders and parcels lost by the courier. Some refunds took a long time. Some pre-orders arrived late.",
+    "he": "מחירים תחרותיים ומגוון רחב. הפריטים מגיעים ארוזים היטב. הזמנות שמאחרות וחבילות שאבדו אצל חברת השליחויות. חלק מההחזרים התעכבו זמן רב. חלק מההזמנות המוקדמות הגיעו באיחור.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.board-game.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "dc13b991bdc54a7b"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.8 of 5, 50,486 reviews",
+    "he": "4.8 מתוך 5, 50,486 ביקורות",
+    "amount": null,
+    "url": "https://www.reviews.co.uk/company-reviews/store/zatu-games/j23",
+    "excerpt": null,
+    "first_at": "2026-12-24T17:00:29Z",
+    "last_at": "2026-12-24T17:00:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cfcf8785ba461269"
+   },
+   {
+    "value": "4.8 of 5, 46,881 reviews",
+    "he": "4.8 מתוך 5, 46,881 ביקורות",
+    "amount": null,
+    "url": "https://www.reviews.co.uk/company-reviews/store/zatu-games/j23",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "89bb8b0beff7403c"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Fast delivery. Some items arrived damaged, also abroad. Customs held up an order abroad.",
+    "he": "משלוח מהיר. חלק מהפריטים הגיעו פגומים, גם בחו״ל. הזמנה לחו״ל התעכבה במכס.",
+    "amount": null,
+    "url": "https://www.reviews.co.uk/company-reviews/store/zatu-games/j23",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T17:00:29Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "7ec352e9f2f1e09b"
+   }
+  ]
+ }
+}

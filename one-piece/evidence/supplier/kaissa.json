@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kaissa",
+ "title": {
+  "en": "Kaissa",
+  "he": "Kaissa"
+ },
+ "url": "https://kaissagames.com/",
+ "supplier": "kaissa",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:41:52Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "An order can be cancelled by email within 24 hours of placing it.",
+    "he": "אפשר לבטל הזמנה במייל בתוך 24 שעות מרגע ההזמנה.",
+    "amount": null,
+    "url": "https://kaissagames.com/b2c_gr/terms-of-use",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:41:52Z",
+    "last_at": "2026-12-26T07:41:52Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d8eba9b618747048"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Products can be returned within 14 days in their original packaging, with the receipt. The buyer pays the postage.",
+    "he": "אפשר להחזיר מוצר בתוך 14 יום באריזה המקורית, עם הקבלה. הקונה משלם על המשלוח.",
+    "amount": null,
+    "url": "https://kaissagames.com/b2c_gr/terms-of-use",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:41:52Z",
+    "last_at": "2026-12-26T07:41:52Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "41ac26b323de7c5a"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://kaissagames.com/b2c_gr/shipping_cost",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:41:52Z",
+    "last_at": "2026-12-26T07:41:52Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "ELTA Courier, Porta Porta",
+    "he": null,
+    "amount": null,
+    "url": "https://kaissagames.com/b2c_gr/shipping_cost",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:41:52Z",
+    "last_at": "2026-12-26T07:41:52Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "004bea09ca331c2c"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://kaissagames.com/b2c_gr/payments",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:41:52Z",
+    "last_at": "2026-12-26T07:41:52Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://kaissagames.com/b2c_gr/payments",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:41:52Z",
+    "last_at": "2026-12-26T07:41:52Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Cash on delivery is among the payment methods the shop lists.",
+    "he": "תשלום במסירה מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://kaissagames.com/b2c_gr/payments",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:41:52Z",
+    "last_at": "2026-12-26T07:41:52Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "22c8c4ac1cadf380"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.8 of 5, 451 reviews",
+    "he": "4.8 מתוך 5, 451 ביקורות",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/kaissa-of-kallidromiou-athina",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:41:52Z",
+    "last_at": "2026-12-26T07:41:52Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "911cb61eb3b574e6"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "The quoted reviews from June and July 2025 praise helpful and kind staff.",
+    "he": "הביקורות המצוטטות מיוני ויולי 2025 משבחות צוות אדיב ועוזר.",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/kaissa-of-kallidromiou-athina",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:41:52Z",
+    "last_at": "2026-12-26T07:41:52Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "53cd06bb1aaa5d09"
+   }
+  ]
+ }
+}

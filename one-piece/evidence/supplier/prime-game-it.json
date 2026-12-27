@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "prime-game-it",
+ "title": {
+  "en": "Prime Game",
+  "he": "Prime Game"
+ },
+ "url": "https://www.primegame.it/",
+ "supplier": "prime-game-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T15:16:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.primegame.it/termini",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:01:00Z",
+    "last_at": "2026-12-24T14:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Worked out from weight, size and method. It includes packing.",
+    "he": "מחושב לפי משקל, גודל ושיטת המשלוח, וכולל אריזה.",
+    "amount": null,
+    "url": "https://www.primegame.it/termini",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:01:00Z",
+    "last_at": "2026-12-24T14:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "534c22841a772967"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Sent within 24 working hours of payment.",
+    "he": "נשלח תוך 24 שעות עבודה מהתשלום.",
+    "amount": null,
+    "url": "https://www.primegame.it/termini",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:01:00Z",
+    "last_at": "2026-12-24T14:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e4557e73f40f8d2a"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "Every parcel can be tracked.",
+    "he": "אפשר לעקוב אחרי כל חבילה.",
+    "amount": null,
+    "url": "https://www.primegame.it/termini",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:01:00Z",
+    "last_at": "2026-12-24T14:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "910be1381687b0d0"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://www.primegame.it/termini",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:01:00Z",
+    "last_at": "2026-12-24T14:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55e8168770782ecc"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes bank transfers.",
+    "he": "מקבלת העברות בנקאיות.",
+    "amount": null,
+    "url": "https://www.primegame.it/termini",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:01:00Z",
+    "last_at": "2026-12-24T14:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bb54b65fadee9ea1"
+   }
+  ],
+  "refund": [
+   {
+    "value": "The shop replaces goods or refunds their price at the customer's request. The terms do not say how long the buyer has.",
+    "he": "החנות מחליפה מוצרים או מחזירה את מחירם לפי בקשת הלקוח. בתקנון לא כתוב כמה זמן יש לקונה.",
+    "amount": null,
+    "url": "https://www.primegame.it/termini",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1a01100a27985fa4"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "3 of 5, 1 reviews",
+    "he": "3 מתוך 5, 1 ביקורות",
+    "amount": null,
+    "url": "https://www.cylex-italia.it/ancona/prime-game-15808819.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "51b0edd70b52ebf4"
+   }
+  ]
+ }
+}

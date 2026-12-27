@@ -1,0 +1,261 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "chaos-cards",
+ "title": {
+  "en": "Chaos Cards",
+  "he": "Chaos Cards"
+ },
+ "url": "https://www.chaoscards.co.uk/",
+ "supplier": "chaos-cards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T12:55:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.chaoscards.co.uk/worldwide-shipping",
+    "excerpt": "Magic: the Gathering products can only be shipped to the following countries:",
+    "first_at": "2026-12-24T07:41:00Z",
+    "last_at": "2026-12-24T07:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "015908b553191ebf"
+   },
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.chaoscards.co.uk/delivery",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "International parcels cost from £9.95.",
+    "he": "חבילה לחו\"ל עולה החל מ-9.95 ליש\"ט.",
+    "amount": null,
+    "url": "https://www.chaoscards.co.uk/delivery",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c652b95b1bb6acb0"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Some products are limited to certain zones by their manufacturers. Bandai is not named.",
+    "he": "חלק מהמוצרים מוגבלים לאזורים מסוימים לפי דרישת היצרן. Bandai לא מוזכרת.",
+    "amount": null,
+    "url": "https://www.chaoscards.co.uk/prod/one-piece-card-game-sealed-products/one-piece-card-game-extra-booster-memorial-collection-booster-display-eb01-24-packs",
+    "excerpt": "restricted to different zones by the manufacturers",
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "05889e636fd0d0f2"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.6 of 5, 32,696 reviews",
+    "he": "3.6 מתוך 5, 32,696 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.chaoscards.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:50:00Z",
+    "last_at": "2026-12-23T20:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a822353ac78270a5"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery, some within a day. Pre-orders arrived on release day. Friendly staff who fix problems quickly. One buyer reports an order that was never sent or refunded, another a parcel sent to a wrong address. Limited drops need high past spending, and invites did not arrive. A won drop order was cancelled over a postcode error.",
+    "he": "משלוח מהיר, לפעמים תוך יום. הזמנות מוקדמות הגיעו ביום היציאה. צוות אדיב שפותר בעיות מהר. קונה אחד מדווח על הזמנה שלא נשלחה ולא הוחזר עליה כסף, ואחר על חבילה שנשלחה לכתובת שגויה. מכירות מוגבלות דורשות סכום קנייה גבוה בעבר, וההזמנות אליהן לא הגיעו. הזמנה שזכתה במכירה מוגבלת בוטלה בגלל טעות במיקוד.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.chaoscards.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:50:00Z",
+    "last_at": "2026-12-23T20:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d5397f0ac15f76e4"
+   }
+  ],
+  "allocation": [
+   {
+    "value": "The shop may limit how many each customer, household or address can buy.",
+    "he": "החנות יכולה להגביל כמה כל לקוח, משק בית או כתובת יכולים לקנות.",
+    "amount": null,
+    "url": "https://www.chaoscards.co.uk/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "636c6c79db43eda4"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Pre-orders are paid in full when placed.",
+    "he": "הזמנה מוקדמת משולמת במלואה בזמן ההזמנה.",
+    "amount": null,
+    "url": "https://www.chaoscards.co.uk/terms-and-conditions",
+    "excerpt": "payment is taken at the time the order is placed in order to reserve stock",
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9d5b6ce70981d23f"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled for a full refund until it is dispatched. The shop may also cancel over pricing errors or stock.",
+    "he": "אפשר לבטל הזמנה מוקדמת ולקבל החזר מלא עד שהיא נשלחת. גם החנות יכולה לבטל בגלל טעות במחיר או במלאי.",
+    "amount": null,
+    "url": "https://www.chaoscards.co.uk/terms-and-conditions",
+    "excerpt": "may cancel a preorder for a full refund at any point before dispatch",
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fa5c3426a1a061e0"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.chaoscards.co.uk/payment-methods",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.chaoscards.co.uk/payment-methods",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.9 of 5, 37,015 reviews",
+    "he": "4.9 מתוך 5, 37,015 ביקורות",
+    "amount": null,
+    "url": "https://www.feefo.com/en-GB/reviews/ftk-gaming-network-ltd-ta-chaos-cards",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bb9dc7f36b677336"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Fast delivery, one the next day. Items arrive well packed. A hard to find pre-order arrived before Christmas, as promised. Reward tiers and stock levels make ordering harder.",
+    "he": "משלוח מהיר, פעם אחת כבר למחרת. הפריטים מגיעים ארוזים היטב. הזמנה מוקדמת של משחק קשה להשגה הגיעה לפני חג המולד, כמו שהובטח. דרגות החברות ורמת המלאי מקשות על ההזמנה.",
+    "amount": null,
+    "url": "https://www.feefo.com/en-GB/reviews/ftk-gaming-network-ltd-ta-chaos-cards",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "4479fb14434cbe10"
+   }
+  ]
+ }
+}

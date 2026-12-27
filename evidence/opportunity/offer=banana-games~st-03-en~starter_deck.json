@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:banana-games/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Banana Games & Hobby",
+  "he": "ST-03 חפיסת התחלה ב-Banana Games & Hobby"
+ },
+ "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st03-gaara-starter-deck-2027-06-25",
+ "supplier": "banana-games",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T23:00:04.820022Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st03-gaara-starter-deck-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:35:00Z",
+    "last_at": "2026-12-26T23:00:04.820022Z",
+    "times": 23,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": "github:52021643977.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st03-gaara-starter-deck-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:35:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 65.00",
+    "he": null,
+    "amount": {
+     "minor": 6500,
+     "currency": "USD"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st03-gaara-starter-deck-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-26T23:00:04.820022Z",
+    "times": 22,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:52021643977.1",
+    "confidence": "medium",
+    "fingerprint": "46038232b5f87596"
+   }
+  ]
+ }
+}

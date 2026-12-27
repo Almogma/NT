@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "pizzacards-il",
+ "title": {
+  "en": "PizzaCards",
+  "he": "PizzaCards"
+ },
+ "url": "https://pizzacards.co.il/",
+ "supplier": "pizzacards-il",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T04:31:42Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Unused items in original condition can be returned. Opened packs cannot.",
+    "he": "אפשר להחזיר מוצר שלא נעשה בו שימוש ובמצבו המקורי. חבילות שנפתחו לא.",
+    "amount": null,
+    "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7f538794732928c8"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Delivery is charged separately. The terms give no price.",
+    "he": "המשלוח בתשלום נפרד. בתקנון לא כתוב מחיר.",
+    "amount": null,
+    "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b540fbdbb0278272"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Up to 3 business days.",
+    "he": "עד 3 ימי עסקים.",
+    "amount": null,
+    "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7f6f3ab003b1be88"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order is cancelled under the Israeli consumer protection law. Items marked final cannot be returned.",
+    "he": "ביטול עסקה הוא לפי חוק הגנת הצרכן. מוצרים שסומנו כסופיים אי אפשר להחזיר.",
+    "amount": null,
+    "url": "https://pizzacards.co.il/%d7%aa%d7%a7%d7%a0%d7%95%d7%9f-%d7%90%d7%aa%d7%a8/",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5e12223b03f02f05"
+   }
+  ]
+ }
+}

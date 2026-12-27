@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:turol/st-41-en/starter_deck",
+ "title": {
+  "en": "ST-41 starter deck at Turol Games",
+  "he": "ST-41 חפיסת התחלה ב-Turol Games"
+ },
+ "url": "https://www.turolgames.com/en/one-piece-tcg/134386-one-piece-card-game-st-41-starter-deck-1-decks-english",
+ "supplier": "turol",
+ "product": "st-41-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-24T13:23:46.675981Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134386-one-piece-card-game-st-41-starter-deck-1-decks-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:23:46.675981Z",
+    "last_at": "2026-12-24T13:23:46.675981Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51593508057.1",
+    "last_run": "github:51593508057.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134386-one-piece-card-game-st-41-starter-deck-1-decks-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T09:08:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 20.00",
+    "he": null,
+    "amount": {
+     "minor": 2000,
+     "currency": "EUR"
+    },
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134386-one-piece-card-game-st-41-starter-deck-1-decks-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:23:46.675981Z",
+    "last_at": "2026-12-24T13:23:46.675981Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51593508057.1",
+    "last_run": "github:51593508057.1",
+    "confidence": "medium",
+    "fingerprint": "d7dc660d02ab58af"
+   },
+   {
+    "value": "EUR 20.00",
+    "he": null,
+    "amount": {
+     "minor": 2000,
+     "currency": "EUR"
+    },
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134386-one-piece-card-game-st-41-starter-deck-1-decks-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T09:08:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d7dc660d02ab58af"
+   }
+  ]
+ }
+}

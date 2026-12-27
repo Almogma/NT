@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasiacards/op-08-en/booster_box",
+ "title": {
+  "en": "OP-08 booster box at FantasiaCards",
+  "he": "OP-08 בוקס בוסטרים ב-FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/products/one-piece-card-game-op08-two-legends-display-eng",
+ "supplier": "fantasiacards",
+ "product": "op-08-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T18:17:33.560404Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op08-two-legends-display-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:36:10.236905Z",
+    "last_at": "2026-12-24T18:17:33.560404Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51615738633.1",
+    "last_run": "github:51641764764.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op08-two-legends-display-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:46:56Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 239.99",
+    "he": null,
+    "amount": {
+     "minor": 23999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op08-two-legends-display-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:36:10.236905Z",
+    "last_at": "2026-12-24T18:17:33.560404Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51615738633.1",
+    "last_run": "github:51641764764.1",
+    "confidence": "medium",
+    "fingerprint": "dcca66100d759179"
+   },
+   {
+    "value": "EUR 239.99",
+    "he": null,
+    "amount": {
+     "minor": 23999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op08-two-legends-display-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:46:56Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "dcca66100d759179"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - OP08 - Two Legends - Display [ENG]",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op08-two-legends-display-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:46:56Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "963f569d5c82d00b"
+   }
+  ]
+ }
+}

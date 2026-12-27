@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "queenscards",
+ "title": {
+  "en": "QueensCards",
+  "he": "QueensCards"
+ },
+ "url": "https://www.queenscards.com/",
+ "supplier": "queenscards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T22:26:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "An order can be cancelled within 14 days of receipt.",
+    "he": "אפשר לבטל עסקה תוך 14 יום מקבלת המוצר.",
+    "amount": null,
+    "url": "https://www.queenscards.com/page/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1f0ca463d9ccb0e4"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.queenscards.com/page/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Up to 7 business days.",
+    "he": "עד 7 ימי עסקים.",
+    "amount": null,
+    "url": "https://www.queenscards.com/page/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f71267bb86e5f212"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.queenscards.com/page/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The page lists PayPal among payment methods.",
+    "he": "PayPal מופיע באמצעי התשלום בעמוד.",
+    "amount": null,
+    "url": "https://www.queenscards.com/c/%D7%95%D7%95%D7%90%D7%9F_%D7%A4%D7%99%D7%A1_-__One_Piece",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7aecd2dbe7301534"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Accepts Mastercard, Visa and Isracard.",
+    "he": "מקבלים Mastercard, Visa ו-Isracard.",
+    "amount": null,
+    "url": "https://www.queenscards.com/c/%D7%95%D7%95%D7%90%D7%9F_%D7%A4%D7%99%D7%A1_-__One_Piece",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f546cb417d32306e"
+   }
+  ]
+ }
+}

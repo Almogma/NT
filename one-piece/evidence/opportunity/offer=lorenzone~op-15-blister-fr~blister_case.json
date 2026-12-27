@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:lorenzone/op-15-blister-fr/blister_case",
+ "title": {
+  "en": "OP-15 case of blisters at LorenZone",
+  "he": "OP-15 קייס בליסטרים ב-LorenZone"
+ },
+ "url": "https://lorenzone.fr/products/case-blister-aventure-sur-lile-de-dieu-op15-eb04",
+ "supplier": "lorenzone",
+ "product": "op-15-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-25T01:07:58.822252Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/case-blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:35:21.761983Z",
+    "last_at": "2026-12-25T01:07:58.822252Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51644507629.1",
+    "last_run": "github:51698745393.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/case-blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-20T12:33:00Z",
+    "last_at": "2026-12-24T13:45:32Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 149.90",
+    "he": null,
+    "amount": {
+     "minor": 14990,
+     "currency": "EUR"
+    },
+    "url": "https://lorenzone.fr/products/case-blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:35:21.761983Z",
+    "last_at": "2026-12-25T01:07:58.822252Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51644507629.1",
+    "last_run": "github:51698745393.1",
+    "confidence": "medium",
+    "fingerprint": "d77ea43038655971"
+   },
+   {
+    "value": "EUR 149.90",
+    "he": null,
+    "amount": {
+     "minor": 14990,
+     "currency": "EUR"
+    },
+    "url": "https://lorenzone.fr/products/case-blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-20T12:33:00Z",
+    "last_at": "2026-12-24T13:45:32Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d77ea43038655971"
+   }
+  ],
+  "title": [
+   {
+    "value": "Case Blister - Aventure Sur L'Ile De Dieu / OP15-EB04",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/case-blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-20T12:33:00Z",
+    "last_at": "2026-12-24T13:45:32Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "80fca28759c92bde"
+   }
+  ]
+ }
+}

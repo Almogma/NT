@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasy-sphere/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Fantasy Sphere",
+  "he": "DP-01 חבילה כפולה ב-Fantasy Sphere"
+ },
+ "url": "https://en.fantasysphere.net/product/double-pack-set-vol-1-naruto-cg-dp-01-en-10046013",
+ "supplier": "fantasy-sphere",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-26T04:27:53.706198Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://en.fantasysphere.net/product/double-pack-set-vol-1-naruto-cg-dp-01-en-10046013",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-26T04:27:53.706198Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261226-0423",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 14.90",
+    "he": null,
+    "amount": {
+     "minor": 1490,
+     "currency": "EUR"
+    },
+    "url": "https://en.fantasysphere.net/product/double-pack-set-vol-1-naruto-cg-dp-01-en-10046013",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-26T04:27:53.706198Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261226-0423",
+    "confidence": "low",
+    "fingerprint": "1c57e09983ff5852"
+   }
+  ],
+  "title": [
+   {
+    "value": "Double Pack - Set Vol.1 - Naruto CG - DP-01 - EN",
+    "he": null,
+    "amount": null,
+    "url": "https://en.fantasysphere.net/product/double-pack-set-vol-1-naruto-cg-dp-01-en-10046013",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261226-0423",
+    "confidence": "low",
+    "fingerprint": "044d708ae8f43c93"
+   }
+  ]
+ }
+}

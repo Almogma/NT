@@ -1,0 +1,377 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "steel-city-collectibles",
+ "title": {
+  "en": "Steel City Collectibles",
+  "he": "Steel City Collectibles"
+ },
+ "url": "https://www.steelcitycollectibles.com/",
+ "supplier": "steel-city-collectibles",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T20:03:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "It may limit how many one person or address can order, and may cancel an order after payment.",
+    "he": "היא רשאית להגביל כמה אדם או כתובת יכולים להזמין, ולבטל הזמנה גם אחרי תשלום.",
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-19T09:51:00Z",
+    "last_at": "2026-12-19T09:51:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1ccb119a8962dbf9"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/international-buyers",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:58:40Z",
+    "last_at": "2026-12-24T19:58:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "UPS, USPS",
+    "he": null,
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/international-buyers",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:58:40Z",
+    "last_at": "2026-12-24T19:58:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "234d6051cf62634f"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Depends on the country and the carrier.",
+    "he": "תלוי במדינה ובחברת המשלוחים.",
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/international-buyers",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:58:40Z",
+    "last_at": "2026-12-24T19:58:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e44a80a5670e9ddf"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Most orders leave in 1 to 2 business days.",
+    "he": "רוב ההזמנות יוצאות תוך יום עד שני ימי עסקים.",
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:31:00Z",
+    "last_at": "2026-12-24T16:31:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "a11c0bbe29ecb6bc"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays duties and taxes. For a large order from abroad it may ask for another way to pay, and suggests writing first.",
+    "he": "הקונה משלם מכס ומיסים. בהזמנה גדולה מחו\"ל היא עשויה לבקש אמצעי תשלום אחר, ומציעה לכתוב לה קודם.",
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/international-buyers",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:58:40Z",
+    "last_at": "2026-12-24T19:58:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ac5b29390fbb9623"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:31:00Z",
+    "last_at": "2026-12-24T16:31:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "The full price is charged when a pre-order is placed, and it stays fixed until delivery.",
+    "he": "המחיר המלא נגבה בעת ההזמנה המוקדמת, והוא לא משתנה עד המשלוח.",
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/presale-information",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8dc91461ee522286"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Cancelling a pre-order is up to the shop and may cost 10%. After 180 days it may return site credit instead of money.",
+    "he": "ביטול הזמנה מוקדמת תלוי בהסכמת החנות ועשוי לעלות 10%. אחרי 180 יום היא רשאית להחזיר זיכוי באתר במקום כסף.",
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/presale-information",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4cfc7e52369eb35b"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Sales of cards, boxes and cases are final. A return may be considered only if asked for on the day of delivery, with the seal intact.",
+    "he": "המכירה של קלפים, בוקסים וקייסים סופית. החזרה תישקל רק אם מבקשים אותה ביום המסירה והאטימה שלמה.",
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/returns-and-exchanges",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4a1378a5c8b27755"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.9 of 5, 4,521 reviews",
+    "he": "4.9 מתוך 5, 4,521 ביקורות",
+    "amount": null,
+    "url": "https://reviews.birdeye.com/steel-city-collectibles-164855119801913",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c1768ac94d478dc8"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Helpful staff and fair prices. A well packed order that arrived quickly.",
+    "he": "צוות עוזר ומחירים הוגנים. הזמנה ארוזה היטב שהגיעה מהר.",
+    "amount": null,
+    "url": "https://reviews.birdeye.com/steel-city-collectibles-164855119801913",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b4e3bd5d8fc8013e"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.3 of 5, 3 reviews",
+    "he": "3.3 מתוך 5, 3 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/steelcitycollectibles.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "024822a2591ae705"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A buyer suspects that a box was opened and sealed again. An order to the United Kingdom arrived, with updates at every stage.",
+    "he": "קונה חושד שבוקס נפתח ונאטם מחדש. הזמנה לבריטניה הגיעה, עם עדכונים בכל שלב.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/steelcitycollectibles.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "faa32f4692506bb5"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "2 of 5, 7 reviews",
+    "he": "2 מתוך 5, 7 ביקורות",
+    "amount": null,
+    "url": "https://www.complaintsboard.com/steel-city-collectibles-b147720",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dd8c3dc42763a02d"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Orders that came late or not at all. Cancelled orders with only part of the money returned.",
+    "he": "הזמנות שהגיעו באיחור או לא הגיעו. הזמנות שבוטלו והוחזר עליהן רק חלק מהכסף.",
+    "amount": null,
+    "url": "https://www.complaintsboard.com/steel-city-collectibles-b147720",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:03:00Z",
+    "last_at": "2026-12-24T20:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "63bae5a23cf05d42"
+   }
+  ]
+ }
+}

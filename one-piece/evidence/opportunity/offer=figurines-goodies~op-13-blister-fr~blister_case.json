@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:figurines-goodies/op-13-blister-fr/blister_case",
+ "title": {
+  "en": "OP-13 case of blisters at Figurines-Goodies",
+  "he": "OP-13 קייס בליסטרים ב-Figurines-Goodies"
+ },
+ "url": "https://www.figurines-goodies.com/10971-carton-de-24-boosters-sous-blisters-one-piece-op-13-successeurs-carte-vf.html",
+ "supplier": "figurines-goodies",
+ "product": "op-13-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-27T00:00:36.457870Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/10971-carton-de-24-boosters-sous-blisters-one-piece-op-13-successeurs-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-27T00:00:36.457870Z",
+    "times": 42,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52028275772.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/10971-carton-de-24-boosters-sous-blisters-one-piece-op-13-successeurs-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 239.90",
+    "he": null,
+    "amount": {
+     "minor": 23990,
+     "currency": "EUR"
+    },
+    "url": "https://www.figurines-goodies.com/10971-carton-de-24-boosters-sous-blisters-one-piece-op-13-successeurs-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-27T00:00:36.457870Z",
+    "times": 42,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52028275772.1",
+    "confidence": "medium",
+    "fingerprint": "9ddb465f6db1b7fb"
+   },
+   {
+    "value": "EUR 239.90",
+    "he": null,
+    "amount": {
+     "minor": 23990,
+     "currency": "EUR"
+    },
+    "url": "https://www.figurines-goodies.com/10971-carton-de-24-boosters-sous-blisters-one-piece-op-13-successeurs-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9ddb465f6db1b7fb"
+   }
+  ],
+  "title": [
+   {
+    "value": "Carton De 24 Boosters Sous Blister One Piece OP-13 Successeurs / VF",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/10971-carton-de-24-boosters-sous-blisters-one-piece-op-13-successeurs-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:00:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c5e979c8dbce7627"
+   }
+  ]
+ }
+}

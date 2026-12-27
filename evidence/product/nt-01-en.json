@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "nt-01-en",
+ "title": {
+  "en": "NT-01 Booster Pack ENTER: Naruto Uzumaki",
+  "he": "NT-01 Booster Pack ENTER: Naruto Uzumaki"
+ },
+ "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
+ "supplier": null,
+ "product": "nt-01-en",
+ "unit": null,
+ "updated_at": "2026-12-24T01:12:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "NT-01",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7e94cf77bf535df1"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack ENTER: Naruto Uzumaki",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "87f650a1da9ea9d3"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-06-25",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/boosters/nt01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fc5299f60b8b56ff"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)",
+    "excerpt": null,
+    "first_at": "2026-12-23T07:11:00Z",
+    "last_at": "2026-12-23T07:11:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ],
+  "packaging/booster_case": [
+   {
+    "value": "12 × booster box",
+    "he": "12 × בוקס בוסטרים",
+    "amount": null,
+    "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "407f927ea389a6b6"
+   }
+  ],
+  "barcode/booster_box": [
+   {
+    "value": "810233920491",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:24:00Z",
+    "last_at": "2026-12-23T12:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "95cf1d3931e064c3"
+   }
+  ],
+  "barcode/booster_pack": [
+   {
+    "value": "810233920484",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:24:00Z",
+    "last_at": "2026-12-23T12:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "2e4015154886fd41"
+   }
+  ],
+  "sold_in/global": [
+   {
+    "value": "global",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bde69edbbd1e37f2"
+   }
+  ],
+  "sold_in/asia": [
+   {
+    "value": "ID, MY, PH, SG, TH",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+    "excerpt": null,
+    "first_at": "2026-12-24T01:12:00Z",
+    "last_at": "2026-12-24T01:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cb83756727e2b48"
+   }
+  ]
+ }
+}

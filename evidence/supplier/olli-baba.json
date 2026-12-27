@@ -1,0 +1,318 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "olli-baba",
+ "title": {
+  "en": "Olli-Baba Sammelkarten",
+  "he": "Olli-Baba Sammelkarten"
+ },
+ "url": "https://www.olli-baba.de/",
+ "supplier": "olli-baba",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T17:11:38.773536Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Sells only for private use and may cancel orders that look like resale.",
+    "he": "מוכרת רק לשימוש פרטי, ועשויה לבטל הזמנה שנראית כמו קנייה למכירה חוזרת.",
+    "amount": null,
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "excerpt": "ausschließlich für private Zwecke bestimmt",
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f77df288ced6ddde"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Pre-orders are paid at once. They may be reduced or cancelled, and paying gives no right to delivery.",
+    "he": "הזמנה מוקדמת משולמת מיד. היא עשויה להצטמצם או להתבטל, והתשלום לא מבטיח אספקה.",
+    "amount": null,
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3acbb8ced31c864a"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Orders can be cancelled within 14 days of receipt.",
+    "he": "אפשר לבטל הזמנה תוך 14 יום מקבלת הסחורה.",
+    "amount": null,
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bf61ad13e82c3bed"
+   }
+  ],
+  "allocation_terms/guaranteed": [
+   {
+    "value": "Pre-orders are paid at once. They may be reduced or cancelled, and paying gives no right to delivery.",
+    "he": "הזמנה מוקדמת משולמת מיד. היא עשויה להצטמצם או להתבטל, והתשלום לא מבטיח אספקה.",
+    "amount": null,
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3acbb8ced31c864a"
+   }
+  ],
+  "allocation_terms/reducible": [
+   {
+    "value": "Pre-orders are paid at once. They may be reduced or cancelled, and paying gives no right to delivery.",
+    "he": "הזמנה מוקדמת משולמת מיד. היא עשויה להצטמצם או להתבטל, והתשלום לא מבטיח אספקה.",
+    "amount": null,
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3acbb8ced31c864a"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.olli-baba.de/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-26T17:11:38.773536Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "shipping_countries",
+    "run": null,
+    "last_run": "github:51980564561.1",
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   },
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.olli-baba.de/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Shown at checkout.",
+    "he": "מוצג בקופה.",
+    "amount": null,
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "168108902cc1ab6e"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna appears among the payment methods.",
+    "he": "Klarna מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.olli-baba.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ccaf8e5f27102d36"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.7 of 5, 187 reviews",
+    "he": "4.7 מתוך 5, 187 ביקורות",
+    "amount": null,
+    "url": "https://www.reviewhero.io/olli-baba-maxstrasse-45-essen-1fff",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:40:00Z",
+    "last_at": "2026-12-24T06:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4bba9685315c7f6b"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Large selection, and friendly staff who know the games. Some pre-orders were cancelled. Customer support is hard to reach.",
+    "he": "מבחר גדול וצוות ידידותי שמכיר את המשחקים. חלק מההזמנות המוקדמות בוטלו. קשה להשיג את שירות הלקוחות.",
+    "amount": null,
+    "url": "https://www.reviewhero.io/olli-baba-maxstrasse-45-essen-1fff",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:40:00Z",
+    "last_at": "2026-12-24T06:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "ae298b4cbc74d478"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.olli-baba.de/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-26T17:11:38.773536Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "shipping_countries",
+    "run": null,
+    "last_run": "github:51980564561.1",
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

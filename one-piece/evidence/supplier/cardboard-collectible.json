@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "cardboard-collectible",
+ "title": {
+  "en": "Cardboard Collectible",
+  "he": "Cardboard Collectible"
+ },
+ "url": "https://cardboardcollectible.com/",
+ "supplier": "cardboard-collectible",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T21:32:40Z",
+ "facts": {
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://cardboardcollectible.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://cardboardcollectible.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.4 of 5, 126 reviews",
+    "he": "4.4 מתוך 5, 126 ביקורות",
+    "amount": null,
+    "url": "https://thesmartlocal.com/read/cardboard-collectible-orchard/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7abe1add652f2e5e"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://cardboardcollectible.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:32:40Z",
+    "last_at": "2026-12-24T21:32:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://cardboardcollectible.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:32:40Z",
+    "last_at": "2026-12-24T21:32:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fnac/op-18-blister-fr/blister",
+ "title": {
+  "en": "OP-18 blister at Fnac",
+  "he": "OP-18 בליסטר ב-Fnac"
+ },
+ "url": "https://www.fnac.com/Cartes-a-collectionner-One-Piece-OP18-Booster-Blister/a23540948/w-4",
+ "supplier": "fnac",
+ "product": "op-18-blister-fr",
+ "unit": "blister",
+ "updated_at": "2026-12-24T12:20:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fnac.com/Cartes-a-collectionner-One-Piece-OP18-Booster-Blister/a23540948/w-4",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:20:00Z",
+    "last_at": "2026-12-24T12:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fnac.com/Cartes-a-collectionner-One-Piece-OP18-Booster-Blister/a23540948/w-4",
+    "excerpt": null,
+    "first_at": "2026-12-21T06:42:00Z",
+    "last_at": "2026-12-21T06:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 5.99",
+    "he": null,
+    "amount": {
+     "minor": 599,
+     "currency": "EUR"
+    },
+    "url": "https://www.fnac.com/Cartes-a-collectionner-One-Piece-OP18-Booster-Blister/a23540948/w-4",
+    "excerpt": null,
+    "first_at": "2026-12-21T06:42:00Z",
+    "last_at": "2026-12-24T12:20:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "82d9f512052113a9"
+   }
+  ],
+  "title": [
+   {
+    "value": "Cartes à collectionner One Piece OP18 Booster Blister",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fnac.com/Cartes-a-collectionner-One-Piece-OP18-Booster-Blister/a23540948/w-4",
+    "excerpt": null,
+    "first_at": "2026-12-21T06:42:00Z",
+    "last_at": "2026-12-24T12:20:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0bb0e706bd7656b0"
+   }
+  ]
+ }
+}

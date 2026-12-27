@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "cards-hive-gr",
+ "title": {
+  "en": "Cards Hive",
+  "he": "Cards Hive"
+ },
+ "url": "https://www.cardshive.gr/",
+ "supplier": "cards-hive-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T06:33:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.cardshive.gr/shipping-methods",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "ELTA Courier",
+    "he": null,
+    "amount": null,
+    "url": "https://www.cardshive.gr/shipping-methods",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "153a9e04ed7c3f43"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Outside the EU: €17 up to 500 grams, plus €8 for each further 500 grams.",
+    "he": "מחוץ לאיחוד: 17 אירו עד 500 גרם, ועוד 8 אירו לכל 500 גרם נוספים.",
+    "amount": null,
+    "url": "https://www.cardshive.gr/shipping-methods",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0451e61615a07956"
+   }
+  ]
+ }
+}

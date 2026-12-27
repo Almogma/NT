@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "release-op-19-ja",
+ "title": {
+  "en": "OP-19 release, Japanese",
+  "he": "השקת OP-19 ביפנית"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/op19.html",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T22:49:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-02-27",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/op19.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5be305e4bb4f0e77"
+   }
+  ]
+ }
+}

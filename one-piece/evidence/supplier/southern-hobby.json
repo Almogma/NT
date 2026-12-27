@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "southern-hobby",
+ "title": {
+  "en": "Southern Hobby Distribution",
+  "he": "Southern Hobby Distribution"
+ },
+ "url": "https://www.southernhobby.com/",
+ "supplier": "southern-hobby",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:58:42Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "The site has an account registration page. Who qualifies was not checked.",
+    "he": "באתר יש עמוד הרשמה לחשבון. תנאי הזכאות לא נבדקו.",
+    "amount": null,
+    "url": "https://www.southernhobby.com/",
+    "excerpt": "Account Registration",
+    "first_at": "2026-12-23T18:59:55Z",
+    "last_at": "2026-12-23T18:59:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "821ea5bb5e5e4019"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.southernhobby.com/",
+    "excerpt": "Four Distribution Centers Servicing 95% of the Continental U.S. in Two Days or Less!",
+    "first_at": "2026-12-24T07:41:00Z",
+    "last_at": "2026-12-24T07:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "13eb608208f9dbb4"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free freight over $500 from the main warehouse, with $7.50 handling per order. The page dates from May 2022 and covers only the continental US.",
+    "he": "משלוח חינם מעל $500 מהמחסן הראשי, ודמי טיפול של $7.50 להזמנה. העמוד ממאי 2022 ועוסק רק בארה\"ב היבשתית.",
+    "amount": null,
+    "url": "https://www.southernhobby.com/cpg8/customer-care/pg45/shipping-delivery/",
+    "excerpt": null,
+    "first_at": "2026-12-25T16:28:07Z",
+    "last_at": "2026-12-25T16:28:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2c0546833f29b811"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "3.1 of 5, 32 reviews",
+    "he": "3.1 מתוך 5, 32 ביקורות",
+    "amount": null,
+    "url": "https://reviews.birdeye.com/southern-hobby-supply-144476079711641",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:58:42Z",
+    "last_at": "2026-12-26T07:58:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a276b14871035d0b"
+   }
+  ]
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "metamorph-center",
+ "title": {
+  "en": "Metamorph Center",
+  "he": "Metamorph Center"
+ },
+ "url": "https://metamorphcenter.com/",
+ "supplier": "metamorph-center",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T18:21:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://metamorphcenter.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:12:00Z",
+    "last_at": "2026-12-23T19:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "origin": [
+   {
+    "value": "ES (Barcelona)",
+    "he": null,
+    "amount": null,
+    "url": "https://metamorphcenter.com/policies/shipping-policy",
+    "excerpt": "envío 24-72 h desde Barcelona.",
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1e29e32f488100d4"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://metamorphcenter.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:52:00Z",
+    "last_at": "2026-12-24T14:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be cancelled before it ships, but the shop does not promise it once the order is packed.",
+    "he": "אפשר לבטל הזמנה לפני המשלוח, אבל החנות לא מתחייבת לכך אחרי שההזמנה נארזה.",
+    "amount": null,
+    "url": "https://metamorphcenter.com/policies/refund-policy",
+    "excerpt": "Puedes cancelar tu pedido antes del envío.",
+    "first_at": "2026-12-24T18:21:00Z",
+    "last_at": "2026-12-24T18:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "32dd48d286667f9f"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Sealed, unused items can be returned within 14 days for a refund to the original payment method.",
+    "he": "אפשר להחזיר מוצרים אטומים תוך 14 יום, וההחזר הוא לאמצעי התשלום המקורי.",
+    "amount": null,
+    "url": "https://metamorphcenter.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:21:00Z",
+    "last_at": "2026-12-24T18:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6d8ce4a098cbb423"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://metamorphcenter.com/en/pages/sobre-nosotros",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:21:00Z",
+    "last_at": "2026-12-24T18:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://metamorphcenter.com/en/pages/sobre-nosotros",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:21:00Z",
+    "last_at": "2026-12-24T18:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ]
+ }
+}

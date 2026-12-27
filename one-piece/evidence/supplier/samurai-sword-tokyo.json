@@ -1,0 +1,301 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "samurai-sword-tokyo",
+ "title": {
+  "en": "Samurai Sword Tokyo",
+  "he": "Samurai Sword Tokyo"
+ },
+ "url": "https://samuraiswordtokyo.com/",
+ "supplier": "samurai-sword-tokyo",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:23:00Z",
+ "facts": {
+  "bulk_discount": [
+   {
+    "value": "Automatic discounts of 0.2% from JPY 100,000 and 0.5% from JPY 500,000; price negotiation from JPY 500,000.",
+    "he": "הנחה אוטומטית של 0.2% מ-100,000 ין ו-0.5% מ-500,000 ין; משא ומתן על מחיר מ-500,000 ין.",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cafe5b217c458db2"
+   }
+  ],
+  "minimum_quantity": [
+   {
+    "value": "The online store has no minimum order.",
+    "he": "אין בחנות המקוונת מינימום הזמנה.",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "excerpt": "Our online store has no minimum order value and no minimum order quantity.",
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "442a8652301b3b70"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Paid orders can be cancelled only before shipping, with a 10% fee (30% for pre-orders).",
+    "he": "אפשר לבטל הזמנה ששולמה רק לפני המשלוח, בעמלה של 10% (30% בהזמנה מוקדמת).",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c08d8d0b07334e22"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns only for pre-shipping defects or seller mistakes; damage must be reported within 7 days with an unboxing video.",
+    "he": "החזרות רק על פגם שקדם למשלוח או טעות של המוכר; נזק מדווחים תוך 7 ימים עם סרטון פתיחה.",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b6ba048a319247b7"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "FedEx",
+    "he": null,
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "01f09722525092fd"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Shipping is calculated at checkout; import taxes are not included outside the US.",
+    "he": "דמי המשלוח מחושבים בקופה; מחוץ לארה\"ב מסי יבוא אינם כלולים.",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/policies/shipping-policy",
+    "excerpt": "Calculated automatically at checkout based on your delivery address.",
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ec3de6f0f1dc1a9f"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "FedEx transit is usually 2 to 7 business days after dispatch.",
+    "he": "זמן המשלוח ב-FedEx הוא לרוב 2 עד 7 ימי עסקים מרגע השליחה.",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/policies/shipping-policy",
+    "excerpt": "usually 3-7 business days",
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1ae3b4f8bc692dd4"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "excerpt": "United States (and US territories): duties and taxes are already included at checkout.",
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-24T07:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "31cdd5b69c2044c0"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Accepts PayPal, with a 5% processing fee.",
+    "he": "מקבלת PayPal, בתוספת עמלת עיבוד של 5%.",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "excerpt": "pay instantly with your PayPal balance or the funding sources linked to your account.",
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cf592dfde70bfba0"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Card payments are processed through PayPal, with a 5% fee.",
+    "he": "תשלום בכרטיס עובר דרך PayPal, בתוספת עמלה של 5%.",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b59573b19cb61a78"
+   }
+  ],
+  "payments/wise": [
+   {
+    "value": "Wise bank transfer has no processing fee.",
+    "he": "העברה בנקאית דרך Wise ללא עמלת עיבוד.",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "32bba9ad9a634114"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.1 of 5, 46 reviews",
+    "he": "4.1 מתוך 5, 46 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/samuraiswordtokyo.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c6b9789f648658de"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery and good packing. One parcel arrived opened, with contents missing. One box arrived damaged. An import fee of about $55 came as a surprise. Prices above market and higher shipping costs.",
+    "he": "משלוח מהיר ואריזה טובה. חבילה אחת הגיעה פתוחה ועם תוכן חסר. בוקס אחד הגיע פגום. עמלת יבוא של כ-55 דולר הגיעה בהפתעה. מחירים מעל השוק ועלויות משלוח גבוהות.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/samuraiswordtokyo.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "da484534efbd3d17"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "Paid orders can be cancelled only before shipping, with a 10% fee (30% for pre-orders).",
+    "he": "אפשר לבטל הזמנה ששולמה רק לפני המשלוח, בעמלה של 10% (30% בהזמנה מוקדמת).",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:02:00Z",
+    "last_at": "2026-12-23T19:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c08d8d0b07334e22"
+   }
+  ]
+ }
+}

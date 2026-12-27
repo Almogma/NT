@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gold-sliver-cl",
+ "title": {
+  "en": "Gold Sliver",
+  "he": "Gold Sliver"
+ },
+ "url": "https://www.goldsliver.cl/",
+ "supplier": "gold-sliver-cl",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:26:30Z",
+ "facts": {
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.goldsliver.cl/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-nt-01-24-packs",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.goldsliver.cl/",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:44:07Z",
+    "last_at": "2026-12-26T09:44:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.goldsliver.cl/",
+    "excerpt": "Envío a todo chile",
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9dd6938986083a25"
+   }
+  ]
+ }
+}

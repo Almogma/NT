@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:masterpacks/eb-07-en/booster_box",
+ "title": {
+  "en": "EB-07 booster box at MasterPacks",
+  "he": "EB-07 בוקס בוסטרים ב-MasterPacks"
+ },
+ "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-eb-07-extra-booster-display-24-boosters-en-3057",
+ "supplier": "masterpacks",
+ "product": "eb-07-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T23:42:33.719757Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-eb-07-extra-booster-display-24-boosters-en-3057",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 61,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51596957924.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-eb-07-extra-booster-display-24-boosters-en-3057",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 149.90",
+    "he": null,
+    "amount": {
+     "minor": 14990,
+     "currency": "EUR"
+    },
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-eb-07-extra-booster-display-24-boosters-en-3057",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 61,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51596957924.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "medium",
+    "fingerprint": "d77ea43038655971"
+   },
+   {
+    "value": "EUR 149.90",
+    "he": null,
+    "amount": {
+     "minor": 14990,
+     "currency": "EUR"
+    },
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-eb-07-extra-booster-display-24-boosters-en-3057",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d77ea43038655971"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - EB-07 Extra Booster Display (24 Boosters) - EN",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-eb-07-extra-booster-display-24-boosters-en-3057",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:00:42Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "eabe47cefd039d45"
+   }
+  ]
+ }
+}

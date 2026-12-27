@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:turol/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Turol Games",
+  "he": "NT-01 בוקס בוסטרים ב-Turol Games"
+ },
+ "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+ "supplier": "turol",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T16:38:26.845551Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-26T16:38:26.845551Z",
+    "times": 42,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": "github:51976571790.1",
+    "confidence": "medium",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 120.00",
+    "he": null,
+    "amount": {
+     "minor": 12000,
+     "currency": "EUR"
+    },
+    "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-26T16:38:26.845551Z",
+    "times": 42,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": "github:51976571790.1",
+    "confidence": "medium",
+    "fingerprint": "6e2ff4cf97bc877b"
+   },
+   {
+    "value": "EUR 120.00",
+    "he": null,
+    "amount": {
+     "minor": 12000,
+     "currency": "EUR"
+    },
+    "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6e2ff4cf97bc877b"
+   }
+  ],
+  "checkout/add_to_cart": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": "PENDIENTE DE REPOSICIÓN",
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": "page",
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2ba31c2a96993e9f"
+   }
+  ]
+ }
+}

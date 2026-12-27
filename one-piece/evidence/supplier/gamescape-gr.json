@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gamescape-gr",
+ "title": {
+  "en": "Gamescape",
+  "he": "Gamescape"
+ },
+ "url": "https://gamescape.gr/",
+ "supplier": "gamescape-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T15:16:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "An order can be cancelled until it ships.",
+    "he": "אפשר לבטל הזמנה עד שהיא נשלחת.",
+    "amount": null,
+    "url": "https://gamescape.gr/en/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:59:10Z",
+    "last_at": "2026-12-24T13:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c9fe2f823adbf1c8"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://gamescape.gr/en/shipping-methods/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:59:10Z",
+    "last_at": "2026-12-24T13:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Goods can be returned within 14 days of delivery. The page gives two refund times, 7 and 14 business days.",
+    "he": "אפשר להחזיר מוצרים תוך 14 יום מהמסירה. בעמוד מופיעים שני זמנים להחזר הכסף, 7 ו-14 ימי עסקים.",
+    "amount": null,
+    "url": "https://gamescape.gr/en/product-return-policy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b2a46a3aa3d26296"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://gamescape.gr/en/payment-methods/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://gamescape.gr/en/payment-methods/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Cash on delivery is among the payment methods the shop lists.",
+    "he": "תשלום במסירה מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://gamescape.gr/en/payment-methods/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "22c8c4ac1cadf380"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.7 of 5, 70 reviews",
+    "he": "4.7 מתוך 5, 70 ביקורות",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/gamescape-tcg-store-agios-dimitrios",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9ab3edd54edcd07c"
+   }
+  ]
+ }
+}

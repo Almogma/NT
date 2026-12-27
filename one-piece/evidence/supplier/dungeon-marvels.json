@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "dungeon-marvels",
+ "title": {
+  "en": "Dungeon Marvels",
+  "he": "Dungeon Marvels"
+ },
+ "url": "https://dungeonmarvels.com/",
+ "supplier": "dungeon-marvels",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T21:25:00Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "2.9 of 5, 41 reviews",
+    "he": "2.9 מתוך 5, 41 ביקורות",
+    "amount": null,
+    "url": "https://es.trustpilot.com/review/dungeonmarvels.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "356b937148bbf096"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Pre-orders that kept being postponed or never came. Refunds that came late or were refused. Orders cancelled because the stock shown was wrong. Products that looked opened and sealed again. Others report quick orders and good prices.",
+    "he": "הזמנות מוקדמות שנדחו שוב ושוב או לא הגיעו. החזרים שהתעכבו או סורבו. הזמנות שבוטלו כי המלאי שהוצג היה שגוי. מוצרים שנראו כאילו נפתחו ונאטמו מחדש. אחרים מספרים על הזמנות מהירות ומחירים טובים.",
+    "amount": null,
+    "url": "https://es.trustpilot.com/review/dungeonmarvels.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "fca3617d4411d9c2"
+   }
+  ]
+ }
+}

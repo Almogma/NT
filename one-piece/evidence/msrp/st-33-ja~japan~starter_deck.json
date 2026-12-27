@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "st-33-ja/japan/starter_deck",
+ "title": {
+  "en": "Official price of ST-33 starter deck (japan)",
+  "he": "המחיר הרשמי של ST-33 חפיסת התחלה (japan)"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/st33.html",
+ "supplier": null,
+ "product": "st-33-ja",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-23T12:15:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "published",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/st33.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:15:00Z",
+    "last_at": "2026-12-23T12:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e41adfc0670b4e17"
+   }
+  ],
+  "price": [
+   {
+    "value": "JPY 550",
+    "he": null,
+    "amount": {
+     "minor": 550,
+     "currency": "JPY"
+    },
+    "url": "https://www.onepiece-cardgame.com/products/st33.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:15:00Z",
+    "last_at": "2026-12-23T12:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fe60ca9811efc8bf"
+   }
+  ]
+ }
+}

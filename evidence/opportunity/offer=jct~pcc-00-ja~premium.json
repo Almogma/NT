@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:jct/pcc-00-ja/premium",
+ "title": {
+  "en": "Premium Card Collection vol.00 -CHAKRA set- premium at JCT Store",
+  "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-JCT Store"
+ },
+ "url": "https://jctstore.jp/en/box/naruto-card-game-premium-card-collection-vol-00-chakra-set",
+ "supplier": "jct",
+ "product": "pcc-00-ja",
+ "unit": "premium",
+ "updated_at": "2026-12-26T16:27:48.365322Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://jctstore.jp/en/box/naruto-card-game-premium-card-collection-vol-00-chakra-set",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941206Z",
+    "last_at": "2026-12-26T16:27:48.365322Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ]
+ }
+}

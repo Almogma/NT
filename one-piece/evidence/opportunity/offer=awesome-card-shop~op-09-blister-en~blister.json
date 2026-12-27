@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:awesome-card-shop/op-09-blister-en/blister",
+ "title": {
+  "en": "OP-09 blister at The Awesome Card Shop",
+  "he": "OP-09 בליסטר ב-The Awesome Card Shop"
+ },
+ "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+ "supplier": "awesome-card-shop",
+ "product": "op-09-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-26T23:06:18.218311Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:54:50.127333Z",
+    "last_at": "2026-12-26T23:06:18.218311Z",
+    "times": 47,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51665123526.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:55Z",
+    "last_at": "2026-12-24T19:41:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 39.75",
+    "he": null,
+    "amount": {
+     "minor": 3975,
+     "currency": "USD"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T20:54:50.127333Z",
+    "last_at": "2026-12-26T23:06:18.218311Z",
+    "times": 47,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51665123526.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "4e19d650cc7ff870"
+   },
+   {
+    "value": "USD 39.75",
+    "he": null,
+    "amount": {
+     "minor": 3975,
+     "currency": "USD"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:55Z",
+    "last_at": "2026-12-24T19:41:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4e19d650cc7ff870"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Emperors in the New World (OP-09) Sleeved Booster Pack",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:55Z",
+    "last_at": "2026-12-24T19:41:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "350a0d95e57c3a5b"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/prb-02-blister-fr/blister",
+ "title": {
+  "en": "PRB-02 blister at PlayShop",
+  "he": "PRB-02 בליסטר ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/one-piece-blister-premium-booster-the-best-vol-2-prb-02",
+ "supplier": "playshop",
+ "product": "prb-02-blister-fr",
+ "unit": "blister",
+ "updated_at": "2026-12-24T13:40:14Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-blister-premium-booster-the-best-vol-2-prb-02",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:40:14Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 15.00",
+    "he": null,
+    "amount": {
+     "minor": 1500,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-blister-premium-booster-the-best-vol-2-prb-02",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:40:14Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "20eb4e540556c537"
+   }
+  ],
+  "title": [
+   {
+    "value": "Blister - The Best Vol.2 / PRB-02",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-blister-premium-booster-the-best-vol-2-prb-02",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:40:14Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "81144a6db90197a5"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tcgisrael/op-18-ja/booster_box",
+ "title": {
+  "en": "OP-18 booster box at TCGisrael",
+  "he": "OP-18 בוקס בוסטרים ב-TCGisrael"
+ },
+ "url": "https://tcgisrael.co.il/products/one-piece-op-18-the-dominance-of-god-booster-box-japanese",
+ "supplier": "tcgisrael",
+ "product": "op-18-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:04:26Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-op-18-the-dominance-of-god-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T13:04:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 249.00",
+    "he": null,
+    "amount": {
+     "minor": 24900,
+     "currency": "ILS"
+    },
+    "url": "https://tcgisrael.co.il/products/one-piece-op-18-the-dominance-of-god-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T13:04:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0d595b1569a86217"
+   }
+  ],
+  "title": [
+   {
+    "value": "The Dominance of God בוסטר בוקס",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-op-18-the-dominance-of-god-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T13:04:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7baf31616905a14d"
+   }
+  ]
+ }
+}

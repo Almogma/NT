@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "hobbiesville",
+ "title": {
+  "en": "Hobbiesville",
+  "he": "Hobbiesville"
+ },
+ "url": "https://www.hobbiesville.com/",
+ "supplier": "hobbiesville",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T13:03:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If its supply is cut, it refunds the affected item in full.",
+    "he": "אם מקצצים לה את האספקה, היא מחזירה את מלוא הכסף על המוצר.",
+    "amount": null,
+    "url": "https://www.hobbiesville.com/products/one-piece-cg-op-18-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:57:00Z",
+    "last_at": "2026-12-24T12:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c319d59ea07f34eb"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Cancelling a pre-order costs 10%. From 7 days before release it cannot be cancelled.",
+    "he": "ביטול הזמנה מוקדמת עולה 10%. מ-7 ימים לפני ההשקה אי אפשר לבטל.",
+    "amount": null,
+    "url": "https://www.hobbiesville.com/pages/assistance-page",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:56:40Z",
+    "last_at": "2026-12-24T12:56:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "09b1763e7dc38dbe"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hobbiesville.com/pages/shipping-information",
+    "excerpt": "Worldwide",
+    "first_at": "2026-12-24T12:58:00Z",
+    "last_at": "2026-12-24T12:58:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "784128fa3cab35e6"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Calculated at checkout. Free shipping over CAD 175 is only for Canada and the US.",
+    "he": "מחושב בקופה. המשלוח החינם מעל 175 דולר קנדי הוא רק לקנדה ולארה\"ב.",
+    "amount": null,
+    "url": "https://www.hobbiesville.com/pages/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:58:00Z",
+    "last_at": "2026-12-24T12:58:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9f79c4c2662bf52d"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Orders are prepared in 1 to 3 business days, up to 5 in the holidays. Transit time is shown at checkout.",
+    "he": "הכנת ההזמנה אורכת 1 עד 3 ימי עסקים, ועד 5 בחגים. זמן המשלוח מוצג בקופה.",
+    "amount": null,
+    "url": "https://www.hobbiesville.com/pages/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:58:00Z",
+    "last_at": "2026-12-24T12:58:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "767abc0cfd8ea9ad"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays duties and taxes.",
+    "he": "הקונה משלם מכס ומיסים.",
+    "amount": null,
+    "url": "https://www.hobbiesville.com/pages/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:58:00Z",
+    "last_at": "2026-12-24T12:58:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7d2105ead3c5a0b7"
+   }
+  ],
+  "insurance": [
+   {
+    "value": "Stolen parcels are covered only when its order protection is added at checkout.",
+    "he": "חבילה שנגנבה מכוסה רק אם הוספתם בקופה את הגנת ההזמנה שלה.",
+    "amount": null,
+    "url": "https://www.hobbiesville.com/pages/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:58:00Z",
+    "last_at": "2026-12-24T12:58:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fd07018bffa6713f"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://hobbiesville.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:56:20Z",
+    "last_at": "2026-12-24T12:56:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.hobbiesville.com/pages/assistance-page",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:56:40Z",
+    "last_at": "2026-12-24T12:56:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.hobbiesville.com/pages/assistance-page",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:56:40Z",
+    "last_at": "2026-12-24T12:56:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "refund": [
+   {
+    "value": "No returns on card games, and no refund once an order has shipped.",
+    "he": "אין החזרות על משחקי קלפים, ואין החזר אחרי שההזמנה נשלחה.",
+    "amount": null,
+    "url": "https://www.hobbiesville.com/pages/assistance-page/return-cancellation-policy",
+    "excerpt": "Once an order has been shipped, it is no longer eligible for a refund.",
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "25aed8fabb7d95fd"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.7 of 5, 710 reviews",
+    "he": "3.7 מתוך 5, 710 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/hobbiesville.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ae74bca207526f6a"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Several buyers praise fast shipping. Good packaging. Slow shipping even when express was paid, and a missing parcel whose claim was not looked into. Refunds were partial or refused. Orders were cancelled by the shop, once after a fraud alert. Damaged boxes. Emails went unanswered.",
+    "he": "כמה קונים משבחים משלוח מהיר. אריזה טובה. משלוח איטי גם כששולם משלוח מהיר, וחבילה שנעלמה והתלונה עליה לא נבדקה. החזרים ניתנו חלקית או נדחו. החנות ביטלה הזמנות, פעם אחת אחרי התרעת הונאה. בוקסים פגומים. מיילים נשארו בלי מענה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/hobbiesville.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "ebd43b8baa5d6953"
+   }
+  ]
+ }
+}

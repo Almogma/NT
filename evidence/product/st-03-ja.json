@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-03-ja",
+ "title": {
+  "en": "ST-03 Starter Deck Gaara",
+  "he": "ST-03 Starter Deck Gaara"
+ },
+ "url": "https://www.naruto-cardgame.com/jp/products/decks/st03.php",
+ "supplier": null,
+ "product": "st-03-ja",
+ "unit": null,
+ "updated_at": "2026-12-24T06:43:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-03",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/st03.php",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c13b220087d8e868"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck Gaara",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/st03.php",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bb2f924076ceb745"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-06-26",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/st03.php",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "52e879ac2a919d08"
+   }
+  ],
+  "barcode/starter_deck": [
+   {
+    "value": "4582770182507",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-03-hcd-18250",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "421c481e3d2e44d6"
+   }
+  ],
+  "sold_in/japan": [
+   {
+    "value": "JP",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e7b93c2e1441e829"
+   }
+  ],
+  "sold_in/asia": [
+   {
+    "value": "HK, KR, TW",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+    "excerpt": null,
+    "first_at": "2026-12-24T01:12:00Z",
+    "last_at": "2026-12-24T01:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bcb3f5bd4de1ef66"
+   }
+  ]
+ }
+}

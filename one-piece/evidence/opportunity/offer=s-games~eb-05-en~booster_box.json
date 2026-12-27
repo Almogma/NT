@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:s-games/eb-05-en/booster_box",
+ "title": {
+  "en": "EB-05 booster box at S-Games",
+  "he": "EB-05 בוקס בוסטרים ב-S-Games"
+ },
+ "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-extra-booster-eb-05",
+ "supplier": "s-games",
+ "product": "eb-05-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:40:27Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-extra-booster-eb-05",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:27Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 160.00",
+    "he": null,
+    "amount": {
+     "minor": 16000,
+     "currency": "EUR"
+    },
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-extra-booster-eb-05",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:27Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ad2f26cf71946024"
+   }
+  ],
+  "title": [
+   {
+    "value": "Adventangebot 20 - TCG Box One Piece Card Game Extra Booster Display EB-05",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-tcg-box-one-piece-card-game-extra-booster-eb-05",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:27Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6e8ce3615291f839"
+   }
+  ]
+ }
+}

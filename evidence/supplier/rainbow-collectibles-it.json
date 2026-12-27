@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "rainbow-collectibles-it",
+ "title": {
+  "en": "Rainbow Collectibles",
+  "he": "Rainbow Collectibles"
+ },
+ "url": "https://www.rainbowcollectibles.eu/",
+ "supplier": "rainbow-collectibles-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:54:50Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.rainbowcollectibles.eu/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.rainbowcollectibles.eu/products/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unused, unopened items can be returned within 14 days of purchase. The refund is paid within 5 working days.",
+    "he": "אפשר להחזיר מוצר סגור שלא נעשה בו שימוש בתוך 14 יום מהקנייה. ההחזר משולם בתוך 5 ימי עבודה.",
+    "amount": null,
+    "url": "https://www.rainbowcollectibles.eu/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "aa762deb56d27336"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.rainbowcollectibles.eu/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4 of 5, 3 reviews",
+    "he": "4 מתוך 5, 3 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/rainbowcollectibles.eu",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "18c07485fc56b680"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise very fast shipping and sturdy packing.",
+    "he": "קונים משבחים משלוח מהיר מאוד ואריזה חזקה.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/rainbowcollectibles.eu",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "441ea697d5e46e67"
+   }
+  ]
+ }
+}

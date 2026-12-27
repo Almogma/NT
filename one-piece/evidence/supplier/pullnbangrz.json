@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "pullnbangrz",
+ "title": {
+  "en": "PullNBangrz",
+  "he": "PullNBangrz"
+ },
+ "url": "https://www.pullnbangrz.com/",
+ "supplier": "pullnbangrz",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T19:50:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Returns within 7 days of delivery, for a 10% fee, and the buyer pays the postage. Opened products are not taken back.",
+    "he": "החזרה בתוך 7 ימים מהמסירה, בעמלה של 10%, והקונה משלם על המשלוח. מוצר שנפתח לא מוחזר.",
+    "amount": null,
+    "url": "https://www.pullnbangrz.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:50:00Z",
+    "last_at": "2026-12-24T19:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2fd062d0ae03870c"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pullnbangrz.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:05Z",
+    "last_at": "2026-12-24T19:41:05Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pullnbangrz.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:05Z",
+    "last_at": "2026-12-24T19:41:05Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.pullnbangrz.com/products/op",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:50:00Z",
+    "last_at": "2026-12-24T19:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.pullnbangrz.com/products/op",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:50:00Z",
+    "last_at": "2026-12-24T19:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ]
+ }
+}

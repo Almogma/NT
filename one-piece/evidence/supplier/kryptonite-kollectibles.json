@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kryptonite-kollectibles",
+ "title": {
+  "en": "Kryptonite Kollectibles",
+  "he": "Kryptonite Kollectibles"
+ },
+ "url": "https://kryptonitekollectibles.com/",
+ "supplier": "kryptonite-kollectibles",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T14:40:31Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://kryptonitekollectibles.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://kryptonitekollectibles.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.6 of 5, 484 reviews",
+    "he": "4.6 מתוך 5, 484 ביקורות",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/kryptonite-kollectibles-janesville-wi",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e6dec9cb5fc8c44b"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Visitors praise friendly and helpful staff. One visitor says prices are above the list price.",
+    "he": "מבקרים משבחים צוות אדיב ועוזר. מבקר אחד כותב שהמחירים גבוהים מהמחיר המומלץ.",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/kryptonite-kollectibles-janesville-wi",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "47fd7f0d2e45b5db"
+   }
+  ]
+ }
+}

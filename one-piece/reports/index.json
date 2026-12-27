@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "reports": [
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-25T06:04:21.448514Z",
+   "generated_at": "2026-12-26T06:01:20.671192Z",
+   "counts": {
+    "top": 10,
+    "new_suppliers": 10,
+    "verified_suppliers": 6,
+    "preorders": 1,
+    "cases": 0,
+    "products": 0,
+    "price_drops": 0,
+    "price_rises": 0,
+    "restocks": 0,
+    "expired": 0,
+    "updated": 6,
+    "recheck": 0,
+    "credibility": 12,
+    "israel": 2,
+    "policies": 31,
+    "official": 0,
+    "deadlines": 0,
+    "issues": 4
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-24T11:07:09.094309Z",
+   "generated_at": "2026-12-25T06:04:21.448514Z",
+   "counts": {
+    "top": 10,
+    "new_suppliers": 67,
+    "verified_suppliers": 48,
+    "preorders": 72,
+    "cases": 10,
+    "products": 24,
+    "price_drops": 8,
+    "price_rises": 1,
+    "restocks": 4,
+    "expired": 4,
+    "updated": 38,
+    "recheck": 5,
+    "credibility": 72,
+    "israel": 11,
+    "policies": 144,
+    "official": 5,
+    "deadlines": 0,
+    "issues": 7
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-23T11:07:09.094309Z",
+   "generated_at": "2026-12-24T11:07:09.094309Z",
+   "counts": {
+    "top": 10,
+    "new_suppliers": 0,
+    "verified_suppliers": 4,
+    "preorders": 0,
+    "cases": 0,
+    "products": 0,
+    "price_drops": 0,
+    "price_rises": 0,
+    "restocks": 0,
+    "expired": 0,
+    "updated": 1,
+    "recheck": 0,
+    "credibility": 5,
+    "israel": 0,
+    "policies": 0,
+    "official": 0,
+    "deadlines": 0,
+    "issues": 0
+   }
+  }
+ ],
+ "weekly": []
+}

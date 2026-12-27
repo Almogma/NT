@@ -1,0 +1,221 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "hobbylink-japan",
+ "title": {
+  "en": "HobbyLink Japan",
+  "he": "HobbyLink Japan"
+ },
+ "url": "https://www.hlj.com/",
+ "supplier": "hobbylink-japan",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T04:31:45.367575Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://support.hlj.com/hc/en-us/articles/55637357228825-Temporary-Suspension-of-Shipments-to-the-Middle-East-March-3-2026",
+    "excerpt": "We will resume shipping as soon as carriers confirm that services have restarted.",
+    "first_at": "2026-12-23T19:18:00Z",
+    "last_at": "2026-12-23T19:18:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5d86c2c0d6d75fed"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "HLJ suspended shipments to Israel and other Middle East countries from March 2026; the page gives no resumption date.",
+    "he": "HLJ השעתה משלוחים לישראל ולמדינות נוספות במזרח התיכון ממרץ 2026; בעמוד אין תאריך חידוש.",
+    "amount": null,
+    "url": "https://support.hlj.com/hc/en-us/articles/55637357228825-Temporary-Suspension-of-Shipments-to-the-Middle-East-March-3-2026",
+    "excerpt": "We will resume shipping as soon as carriers confirm that services have restarted.",
+    "first_at": "2026-12-23T19:18:00Z",
+    "last_at": "2026-12-23T19:18:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "59cc6bce62588292"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.2 of 5, 179 reviews",
+    "he": "3.2 מתוך 5, 179 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.hlj.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:45.367575Z",
+    "last_at": "2026-12-25T04:31:45.367575Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261225-0423",
+    "confidence": "high",
+    "fingerprint": "b9a79b0ea6eba0c1"
+   },
+   {
+    "value": "3.2 of 5, 178 reviews",
+    "he": "3.2 מתוך 5, 178 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.hlj.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:12:29Z",
+    "last_at": "2026-12-24T21:12:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8ad249f51f91c4ce"
+   },
+   {
+    "value": "3.1 of 5, 176 reviews",
+    "he": "3.1 מתוך 5, 176 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.hlj.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0949c5344233a706"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Good packing and free storage for months. Unfulfilled orders, one 15 months old, and high shipping charges. A delayed pre-order was followed by storage fees. A cancellation was accepted during a sale.",
+    "he": "אריזה טובה ואחסון חינם לחודשים. הזמנות שלא סופקו, אחת מהן בת 15 חודשים, וחיובי משלוח גבוהים. אחרי עיכוב בהזמנה מוקדמת נגבו דמי אחסון. ביטול התקבל במהלך מבצע.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.hlj.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-25T04:31:43Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-0423",
+    "confidence": "medium",
+    "fingerprint": "22cff851bca8e5e5"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order does not guarantee the goods. The shop charges only when they arrive.",
+    "he": "הזמנה מוקדמת לא מבטיחה את המוצר. החנות מחייבת רק כשהוא מגיע.",
+    "amount": null,
+    "url": "https://support.hlj.com/hc/en-us/articles/115001722094-Terms-Conditions-of-Use",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261225-0423",
+    "confidence": "high",
+    "fingerprint": "3d1589ef7c9a2f2d"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be cancelled only before the cut-off date on the product page. Costly pre-orders paid in advance usually cannot be cancelled.",
+    "he": "אפשר לבטל רק לפני המועד האחרון שבעמוד המוצר. הזמנות מוקדמות יקרות ששולמו מראש בדרך כלל אי אפשר לבטל.",
+    "amount": null,
+    "url": "https://support.hlj.com/hc/en-us/articles/115001722094-Terms-Conditions-of-Use",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261225-0423",
+    "confidence": "high",
+    "fingerprint": "5680d81e4a4db686"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Only damaged or faulty goods can be returned, when reported within 10 days of delivery.",
+    "he": "אפשר להחזיר רק מוצר פגום, בדיווח בתוך 10 ימים מהמסירה.",
+    "amount": null,
+    "url": "https://support.hlj.com/hc/en-us/articles/115001722094-Terms-Conditions-of-Use",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261225-0423",
+    "confidence": "high",
+    "fingerprint": "c04e64439e874dc7"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is accepted. The order is charged once the goods are available.",
+    "he": "PayPal מתקבל. החיוב נעשה כשהמוצר זמין.",
+    "amount": null,
+    "url": "https://support.hlj.com/hc/en-us/articles/115000489633-Accepted-Payment-Methods",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:45.122870Z",
+    "last_at": "2026-12-25T04:31:45.122870Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261225-0423",
+    "confidence": "high",
+    "fingerprint": "96184eea6fea0567"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards are accepted through the payment company Reach.",
+    "he": "כרטיסי אשראי מתקבלים דרך חברת הסליקה Reach.",
+    "amount": null,
+    "url": "https://support.hlj.com/hc/en-us/articles/115000489633-Accepted-Payment-Methods",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:45.122870Z",
+    "last_at": "2026-12-25T04:31:45.122870Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261225-0423",
+    "confidence": "high",
+    "fingerprint": "a7d3e3e2bc69132d"
+   }
+  ]
+ }
+}

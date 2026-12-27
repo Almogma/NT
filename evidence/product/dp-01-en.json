@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "dp-01-en",
+ "title": {
+  "en": "DP-01 Double Pack Set Vol.1",
+  "he": "DP-01 Double Pack Set Vol.1"
+ },
+ "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+ "supplier": null,
+ "product": "dp-01-en",
+ "unit": null,
+ "updated_at": "2026-12-26T16:28:12.198065Z",
+ "facts": {
+  "code": [
+   {
+    "value": "DP-01",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941252Z",
+    "last_at": "2026-12-26T16:28:12.198065Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261226-1623",
+    "confidence": "medium",
+    "fingerprint": "a98bb519a4f5773b"
+   }
+  ],
+  "name": [
+   {
+    "value": "Double Pack Set Vol.1",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941252Z",
+    "last_at": "2026-12-26T16:28:12.198065Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261226-1623",
+    "confidence": "medium",
+    "fingerprint": "c74d0871276a0817"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-08-20",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941252Z",
+    "last_at": "2026-12-26T16:28:12.198065Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261226-1623",
+    "confidence": "medium",
+    "fingerprint": "85a97649007af131"
+   }
+  ],
+  "packaging/display": [
+   {
+    "value": "8 × double pack",
+    "he": "8 × חבילה כפולה",
+    "amount": null,
+    "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+    "excerpt": null,
+    "first_at": "2026-12-25T07:42:00Z",
+    "last_at": "2026-12-26T07:49:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "0c7559510bdc76d1"
+   },
+   {
+    "value": "8 × double pack",
+    "he": "8 × חבילה כפולה",
+    "amount": null,
+    "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "medium",
+    "fingerprint": "0c7559510bdc76d1"
+   }
+  ],
+  "packaging/double_case": [
+   {
+    "value": "6 × double pack display",
+    "he": "6 × מארז חבילות כפולות",
+    "amount": null,
+    "url": "https://www.gametrade.it/Product/149359/Display_8x_Naruto_Card_Game_Double_Pack_Set_Vol_1_DP-01_ENG_(TCG_only)",
+    "excerpt": null,
+    "first_at": "2026-12-09T17:59:00Z",
+    "last_at": "2026-12-09T17:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "96d0248cdef62d3a"
+   }
+  ],
+  "barcode/display": [
+   {
+    "value": "810233920712",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgfactory.com/es/distribucion/double-pack-display-vol1-8-mazos-ingles-nt-01-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-21T07:57:00Z",
+    "last_at": "2026-12-21T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "e1e26b87063039bc"
+   }
+  ],
+  "barcode/double_pack": [
+   {
+    "value": "810233920705",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgfactory.com/es/distribucion/double-pack-display-vol1-8-mazos-ingles-nt-01-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-21T07:57:00Z",
+    "last_at": "2026-12-21T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ac28606c45d85029"
+   }
+  ],
+  "sold_in/global": [
+   {
+    "value": "global",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+    "excerpt": null,
+    "first_at": "2026-12-22T22:07:00Z",
+    "last_at": "2026-12-25T07:42:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bde69edbbd1e37f2"
+   }
+  ]
+ }
+}

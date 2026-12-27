@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kawaiisenpai-boutique",
+ "title": {
+  "en": "KawaiiSenpaiBoutique",
+  "he": "KawaiiSenpaiBoutique"
+ },
+ "url": "https://kawaiisenpaiboutique.com/",
+ "supplier": "kawaiisenpai-boutique",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T16:27:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled only within 24 hours of the confirmation email.",
+    "he": "אפשר לבטל הזמנה מוקדמת רק תוך 24 שעות ממייל האישור.",
+    "amount": null,
+    "url": "https://kawaiisenpaiboutique.com/products/naruto-bandai-nc01-booster-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "30fbbf66be349b41"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://kawaiisenpaiboutique.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://kawaiisenpaiboutique.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Goods can be returned within 14 days if they are as new; the buyer pays the return. A pre-order can be cancelled only when the shop cannot supply it.",
+    "he": "אפשר להחזיר סחורה תוך 14 יום אם היא במצב חדש, והקונה משלם על ההחזרה. הזמנה מוקדמת אפשר לבטל רק אם החנות לא יכולה לספק אותה.",
+    "amount": null,
+    "url": "https://kawaiisenpaiboutique.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "caf3d74f1d872336"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4 of 5, 8 reviews",
+    "he": "4 מתוך 5, 8 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/kawaiisenpaiboutique.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8f299f59f018c96e"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise fast delivery. Buyers praise the careful packing. One buyer says a Pokémon pre-order was cancelled without a reason and that emails went unanswered.",
+    "he": "קונים משבחים משלוח מהיר. קונים משבחים את האריזה הקפדנית. קונה אחד כותב שהזמנה מוקדמת של Pokémon בוטלה בלי הסבר ושלא ענו לו למיילים.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/kawaiisenpaiboutique.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d8ec5ae62d68a34e"
+   }
+  ]
+ }
+}

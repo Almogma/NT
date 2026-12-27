@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "everson-emporium",
+ "title": {
+  "en": "Everson Emporium",
+  "he": "Everson Emporium"
+ },
+ "url": "https://eetcg.com.au/",
+ "supplier": "everson-emporium",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:54:50Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://eetcg.com.au/products/naruto-card-game-booster-box-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-25T21:59:00Z",
+    "last_at": "2026-12-25T21:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://eetcg.com.au/products/naruto-card-game-booster-box-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-25T21:59:00Z",
+    "last_at": "2026-12-25T21:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A refund for a change of mind may be offered within 15 days, with proof of purchase.",
+    "he": "החזר על חרטה אפשרי בתוך 15 יום, עם הוכחת קנייה.",
+    "amount": null,
+    "url": "https://eetcg.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6cdb800d8ba09638"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://eetcg.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ]
+ }
+}

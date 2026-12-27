@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "prb-02-ja",
+ "title": {
+  "en": "PRB-02 Premium Booster One Piece Card The Best vol.2",
+  "he": "PRB-02 Premium Booster One Piece Card The Best vol.2"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/boosters/prb02.php",
+ "supplier": null,
+ "product": "prb-02-ja",
+ "unit": null,
+ "updated_at": "2026-12-24T09:07:38Z",
+ "facts": {
+  "code": [
+   {
+    "value": "PRB-02",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/prb02.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4cd5548894f5276d"
+   }
+  ],
+  "name": [
+   {
+    "value": "Premium Booster One Piece Card The Best vol.2",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/prb02.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f3c9b6916b948e63"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2025-07-26",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/prb02.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "20745301663242c1"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "10 × booster pack",
+    "he": "10 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-prb-02-the-best-booster-display-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T09:07:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "cab853acac147ac0"
+   }
+  ]
+ }
+}

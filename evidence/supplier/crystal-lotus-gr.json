@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "crystal-lotus-gr",
+ "title": {
+  "en": "Crystal Lotus",
+  "he": "Crystal Lotus"
+ },
+ "url": "https://crystallotus.eu/",
+ "supplier": "crystal-lotus-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:59:04Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://crystallotus.eu/en/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-10-26T18:10:00Z",
+    "last_at": "2026-10-26T18:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.9 of 5, 31 reviews",
+    "he": "4.9 מתוך 5, 31 ביקורות",
+    "amount": null,
+    "url": "https://www.skroutz.eu/shop/7975/Crystal-Lotus",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d70cfa3847487e4c"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "In the last year all raters said that delivery was on time. In the last year all raters said that packing was careful.",
+    "he": "בשנה האחרונה כל המדרגים כתבו שהמשלוח הגיע בזמן. בשנה האחרונה כל המדרגים כתבו שהאריזה הייתה קפדנית.",
+    "amount": null,
+    "url": "https://www.skroutz.eu/shop/7975/Crystal-Lotus",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "bd36971887c8cffb"
+   }
+  ]
+ }
+}

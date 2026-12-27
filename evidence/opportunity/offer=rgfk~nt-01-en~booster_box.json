@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:rgfk/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at RGFK",
+  "he": "NT-01 בוקס בוסטרים ב-RGFK"
+ },
+ "url": "https://rgfk.pl/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24/68951.html",
+ "supplier": "rgfk",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T22:39:46.637755Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://rgfk.pl/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24/68951.html",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:14:48.619502Z",
+    "last_at": "2026-12-26T22:39:46.637755Z",
+    "times": 85,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51805413094.1",
+    "last_run": "github:52019428863.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://rgfk.pl/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24/68951.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "PLN 840.00",
+    "he": null,
+    "amount": {
+     "minor": 84000,
+     "currency": "PLN"
+    },
+    "url": "https://rgfk.pl/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24/68951.html",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:14:48.619502Z",
+    "last_at": "2026-12-26T22:39:46.637755Z",
+    "times": 85,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51805413094.1",
+    "last_run": "github:52019428863.1",
+    "confidence": "medium",
+    "fingerprint": "fb9d6e9ce8e126d8"
+   },
+   {
+    "value": "PLN 840.00",
+    "he": null,
+    "amount": {
+     "minor": 84000,
+     "currency": "PLN"
+    },
+    "url": "https://rgfk.pl/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24/68951.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "low",
+    "fingerprint": "fb9d6e9ce8e126d8"
+   }
+  ]
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "jumpichiban",
+ "title": {
+  "en": "JumpIchiban",
+  "he": "JumpIchiban"
+ },
+ "url": "https://jumpichiban.com/",
+ "supplier": "jumpichiban",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:53:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders are paid in full.",
+    "he": "הזמנה מוקדמת משולמת במלואה.",
+    "amount": null,
+    "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+    "excerpt": "We require full payment for a pre-order.",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "86ac708b605ff2b4"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Cancelling carries a 20% penalty, or a full refund as store credit.",
+    "he": "ביטול כרוך בקנס של 20%, או החזר מלא כזיכוי בחנות.",
+    "amount": null,
+    "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+    "excerpt": "a penalty of 20% on the price of the order will be applied",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "61cf2f1a2937a5e3"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "Cancelling carries a 20% penalty, or a full refund as store credit.",
+    "he": "ביטול כרוך בקנס של 20%, או החזר מלא כזיכוי בחנות.",
+    "amount": null,
+    "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+    "excerpt": "a penalty of 20% on the price of the order will be applied",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "61cf2f1a2937a5e3"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://jumpichiban.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:07:30Z",
+    "last_at": "2026-12-23T19:07:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, FedEx",
+    "he": null,
+    "amount": null,
+    "url": "https://jumpichiban.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:07:30Z",
+    "last_at": "2026-12-23T19:07:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "df6cc106ff69b5c0"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Express transit is 3 to 5 business days after dispatch to Europe and the Americas.",
+    "he": "משלוח אקספרס אורך 3 עד 5 ימי עסקים לאירופה ולאמריקה.",
+    "amount": null,
+    "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+    "excerpt": "Express transit with FedEx or DHL: 3–5 business days after dispatch to Europe / the Americas.",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a2f6699e10c7a841"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Accepts PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+    "excerpt": "We accept payment by credit/debit card, PayPal, Amex, Apple Pay, Amazon Pay and Google Pay.",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c78e93669d8b1395"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Accepts credit and debit cards.",
+    "he": "מקבלת כרטיסי אשראי וחיוב.",
+    "amount": null,
+    "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+    "excerpt": "We accept payment by credit/debit card, PayPal, Amex, Apple Pay, Amazon Pay and Google Pay.",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "935052f2cb6230a3"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Accepts Apple Pay.",
+    "he": "מקבלת Apple Pay.",
+    "amount": null,
+    "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+    "excerpt": "We accept payment by credit/debit card, PayPal, Amex, Apple Pay, Amazon Pay and Google Pay.",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "47505ee1b2130929"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Accepts Google Pay.",
+    "he": "מקבלת Google Pay.",
+    "amount": null,
+    "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+    "excerpt": "We accept payment by credit/debit card, PayPal, Amex, Apple Pay, Amazon Pay and Google Pay.",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "aa5d4f725ac36e61"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.7 of 5, 201 reviews",
+    "he": "4.7 מתוך 5, 201 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/jumpichiban.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "06a946aa877878a4"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Pre-orders were honoured, once even after the price had risen sharply. Fast shipping, including to Europe and the US. Good packing, no damage. Postage abroad is called expensive, sometimes nearly doubling the order. A parcel to Brazil was returned after an address problem, at a loss the buyer put at about €200. Support later offered a solution. A defective figure was answered with €12 store credit and no refund.",
+    "he": "הזמנות מוקדמות כובדו, פעם אחת גם אחרי שהמחיר עלה בחדות. משלוח מהיר, גם לאירופה ולארה״ב. אריזה טובה, ללא נזקים. המשלוח לחו״ל מתואר כיקר, ולפעמים כמעט מכפיל את מחיר ההזמנה. חבילה לברזיל הוחזרה בגלל בעיה בכתובת, בהפסד של כ-200 אירו לדברי הקונה. התמיכה הציעה פתרון מאוחר יותר. על דמות פגומה הוצע זיכוי של 12 אירו לחנות, בלי החזר כספי.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/jumpichiban.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "3d1621e7ed44a69c"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://jumpichiban.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "origin": [
+   {
+    "value": "JP",
+    "he": null,
+    "amount": null,
+    "url": "https://jumpichiban.com/en-us/pages/new-customer-guide",
+    "excerpt": "Shipped from Japan",
+    "first_at": "2026-12-24T07:53:00Z",
+    "last_at": "2026-12-24T07:53:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f6d54197cec69153"
+   }
+  ]
+ }
+}

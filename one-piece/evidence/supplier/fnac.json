@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "fnac",
+ "title": {
+  "en": "Fnac",
+  "he": "Fnac"
+ },
+ "url": "https://www.fnac.com/",
+ "supplier": "fnac",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T11:29:00Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "4 of 5, 30,362 reviews",
+    "he": "4 מתוך 5, 30,362 ביקורות",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/www.fnac.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "66780abfec0cd4f2"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Parcels arrived quickly. A duplicate order was refunded easily. A pre-ordered film arrived after a restock.",
+    "he": "חבילות הגיעו מהר. הזמנה כפולה הוחזרה בקלות. סרט בהזמנה מוקדמת הגיע אחרי חידוש המלאי.",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/www.fnac.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "769a08bd2017b91e"
+   }
+  ]
+ }
+}

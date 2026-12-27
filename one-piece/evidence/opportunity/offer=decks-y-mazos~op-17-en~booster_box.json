@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:decks-y-mazos/op-17-en/booster_box",
+ "title": {
+  "en": "OP-17 booster box at Decks y Mazos",
+  "he": "OP-17 קופסת בוסטרים ב-Decks y Mazos"
+ },
+ "url": "https://decksymazos.com/products/one-piece-booster-display-op-17-ing",
+ "supplier": "decks-y-mazos",
+ "product": "op-17-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T10:22:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://decksymazos.com/products/one-piece-booster-display-op-17-ing",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "MXN 5,500.00",
+    "he": null,
+    "amount": {
+     "minor": 550000,
+     "currency": "MXN"
+    },
+    "url": "https://decksymazos.com/products/one-piece-booster-display-op-17-ing",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "75d6aa55df0dead7"
+   }
+  ],
+  "title": [
+   {
+    "value": "Booster Display (OP-17) ING",
+    "he": null,
+    "amount": null,
+    "url": "https://decksymazos.com/products/one-piece-booster-display-op-17-ing",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6a2bb650364b8505"
+   }
+  ]
+ }
+}

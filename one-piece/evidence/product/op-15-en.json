@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-15-en",
+ "title": {
+  "en": "OP-15 Booster Pack Adventure on Kami's Island (OP15-EB04)",
+  "he": "OP-15 Booster Pack Adventure on Kami's Island (OP15-EB04)"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/boosters/op15-eb04.php",
+ "supplier": null,
+ "product": "op-15-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:09:18Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-15",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op15-eb04.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "95e5672434ff2b88"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack Adventure on Kami's Island (OP15-EB04)",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op15-eb04.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "32834d99aa6869c3"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-04-03",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op15-eb04.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "df8dc701db3fb7ae"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-op15-eb04-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ],
+  "packaging/booster_case": [
+   {
+    "value": "12 × booster box",
+    "he": "12 × בוקס בוסטרים",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-op15-eb04-booster-box-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "407f927ea389a6b6"
+   }
+  ]
+ }
+}

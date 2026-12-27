@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "playmat-001-en/asia/accessory",
+ "title": {
+  "en": "Official price of Official Playmat -NARUTO vs. SASUKE- accessory (asia)",
+  "he": "המחיר הרשמי של Official Playmat -NARUTO vs. SASUKE- accessory (asia)"
+ },
+ "url": "https://www.naruto-cardgame.com/asia-en/products/accessories/playmat001.php",
+ "supplier": null,
+ "product": "playmat-001-en",
+ "unit": "accessory",
+ "updated_at": "2026-12-23T19:15:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "not_shown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/asia-en/products/accessories/playmat001.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-23T19:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "adb30c33c3fb9f91"
+   }
+  ]
+ }
+}

@@ -1,0 +1,301 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "barto-store",
+ "title": {
+  "en": "Barto Store",
+  "he": "Barto Store"
+ },
+ "url": "https://bartostore.es/",
+ "supplier": "barto-store",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T18:21:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If the distributor sends fewer units, orders are filled by date and the rest get a full refund.",
+    "he": "אם המפיץ שולח פחות יחידות, ההזמנות מסופקות לפי התאריך והשאר מקבלים החזר מלא.",
+    "amount": null,
+    "url": "https://bartostore.es/terminos-y-condiciones/",
+    "excerpt": "servimos por orden de reserva",
+    "first_at": "2026-12-22T08:14:00Z",
+    "last_at": "2026-12-22T08:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c5bec505f87489a6"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled at any time before shipping, with a full refund.",
+    "he": "אפשר לבטל הזמנה מוקדמת בכל זמן לפני המשלוח, בהחזר מלא.",
+    "amount": null,
+    "url": "https://bartostore.es/terminos-y-condiciones/",
+    "excerpt": "Puedes cancelar una preventa en cualquier momento antes del envío",
+    "first_at": "2026-12-22T08:14:00Z",
+    "last_at": "2026-12-22T08:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8517f781abacd5fa"
+   }
+  ],
+  "refund": [
+   {
+    "value": "14 days to return sealed goods. Refunds go to the original payment method within 2 to 5 business days.",
+    "he": "14 יום להחזרת מוצר אטום. ההחזר לאמצעי התשלום המקורי תוך 2 עד 5 ימי עסקים.",
+    "amount": null,
+    "url": "https://bartostore.es/envios-y-devoluciones/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b55415c55da43caf"
+   }
+  ],
+  "allocation_terms/basis": [
+   {
+    "value": "If the distributor sends fewer units, orders are filled by date and the rest get a full refund.",
+    "he": "אם המפיץ שולח פחות יחידות, ההזמנות מסופקות לפי התאריך והשאר מקבלים החזר מלא.",
+    "amount": null,
+    "url": "https://bartostore.es/terminos-y-condiciones/",
+    "excerpt": "servimos por orden de reserva",
+    "first_at": "2026-12-22T08:14:00Z",
+    "last_at": "2026-12-22T08:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c5bec505f87489a6"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "If the distributor sends fewer units, orders are filled by date and the rest get a full refund.",
+    "he": "אם המפיץ שולח פחות יחידות, ההזמנות מסופקות לפי התאריך והשאר מקבלים החזר מלא.",
+    "amount": null,
+    "url": "https://bartostore.es/terminos-y-condiciones/",
+    "excerpt": "servimos por orden de reserva",
+    "first_at": "2026-12-22T08:14:00Z",
+    "last_at": "2026-12-22T08:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c5bec505f87489a6"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "A pre-order can be cancelled at any time before shipping, with a full refund.",
+    "he": "אפשר לבטל הזמנה מוקדמת בכל זמן לפני המשלוח, בהחזר מלא.",
+    "amount": null,
+    "url": "https://bartostore.es/terminos-y-condiciones/",
+    "excerpt": "Puedes cancelar una preventa en cualquier momento antes del envío",
+    "first_at": "2026-12-22T08:14:00Z",
+    "last_at": "2026-12-22T08:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8517f781abacd5fa"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://bartostore.es/envios-y-devoluciones/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "A tracking number is sent by email when the order leaves.",
+    "he": "מספר מעקב נשלח במייל כשההזמנה יוצאת.",
+    "amount": null,
+    "url": "https://bartostore.es/envios-y-devoluciones/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e8ddfb2b20e18913"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://bartostore.es/envios-y-devoluciones/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://bartostore.es/en",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Card is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://bartostore.es/en",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "752a62b7e7d90eb3"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods the shop lists.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://bartostore.es/en",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cb82471c2ba370fd"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among the payment methods the shop lists.",
+    "he": "Google Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://bartostore.es/en",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:29:29Z",
+    "last_at": "2026-12-24T16:29:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "05e17556473e23e9"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.5 of 5, 46 reviews",
+    "he": "2.5 מתוך 5, 46 ביקורות",
+    "amount": null,
+    "url": "https://es.trustpilot.com/review/bartostore.es",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:21:00Z",
+    "last_at": "2026-12-24T18:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cfdb33d742e51a86"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "About eleven of the 20 newest reviews say that paid pre-orders did not arrive, or that a refund is missing. Some got their money back only after a dispute through PayPal or their bank. Emails and messages went unanswered. Others received their orders and praise the price.",
+    "he": "כאחת עשרה מתוך 20 הביקורות האחרונות מספרות על הזמנות מוקדמות ששולמו ולא הגיעו, או על החזר כספי שלא התקבל. חלק קיבלו את הכסף רק אחרי מחלוקת דרך PayPal או הבנק. מיילים והודעות נשארו בלי מענה. אחרים קיבלו את ההזמנות ומשבחים את המחיר.",
+    "amount": null,
+    "url": "https://es.trustpilot.com/review/bartostore.es",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:21:00Z",
+    "last_at": "2026-12-24T18:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "07b110c0934d3b4d"
+   }
+  ]
+ }
+}

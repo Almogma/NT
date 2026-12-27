@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gamescape-gr/op-18-en/booster_box",
+ "title": {
+  "en": "OP-18 booster box at Gamescape",
+  "he": "OP-18 בוקס בוסטרים ב-Gamescape"
+ },
+ "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op18-the-dominance-of-god-4th-anniversary-booster-box-24-packs-en-pre-order/",
+ "supplier": "gamescape-gr",
+ "product": "op-18-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T14:00:50Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op18-the-dominance-of-god-4th-anniversary-booster-box-24-packs-en-pre-order/",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:50Z",
+    "last_at": "2026-12-24T14:00:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 138.00",
+    "he": null,
+    "amount": {
+     "minor": 13800,
+     "currency": "EUR"
+    },
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op18-the-dominance-of-god-4th-anniversary-booster-box-24-packs-en-pre-order/",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:50Z",
+    "last_at": "2026-12-24T14:00:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9da3e051ff1d6268"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game – OP18 The Dominance of God 4th Anniversary Booster Box (24 Packs) – EN",
+    "he": null,
+    "amount": null,
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op18-the-dominance-of-god-4th-anniversary-booster-box-24-packs-en-pre-order/",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:50Z",
+    "last_at": "2026-12-24T14:00:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "139e2c9acfd27179"
+   }
+  ]
+ }
+}

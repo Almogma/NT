@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "green-gate-hobbies",
+ "title": {
+  "en": "Green Gate Hobbies",
+  "he": "Green Gate Hobbies"
+ },
+ "url": "https://shop.greengatehobbies.com/",
+ "supplier": "green-gate-hobbies",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T10:24:30Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://shop.greengatehobbies.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-26T10:24:30Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://shop.greengatehobbies.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-26T10:24:30Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ]
+ }
+}

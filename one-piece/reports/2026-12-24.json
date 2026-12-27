@@ -1,0 +1,346 @@
+{
+ "version": 1,
+ "date": "2026-12-24",
+ "since": "2026-12-23T11:07:09.094309Z",
+ "generated_at": "2026-12-24T11:07:09.094309Z",
+ "runs": {
+  "monitor": 1,
+  "research": 0,
+  "failed": 0
+ },
+ "sections": {
+  "top": [
+   {
+    "title": {
+     "en": "EB-03 booster box at FantasiaCards, EUR 159.99",
+     "he": "EB-03 קופסת בוסטרים ב-FantasiaCards, EUR 159.99"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb03-heroines-edition-display-jp-kopie",
+    "change": null,
+    "importance": null,
+    "supplier": "fantasiacards",
+    "product": "eb-03-ja",
+    "opportunity": "offer:fantasiacards/eb-03-ja/booster_box"
+   },
+   {
+    "title": {
+     "en": "EB-04 booster box at FantasiaCards, EUR 129.99",
+     "he": "EB-04 קופסת בוסטרים ב-FantasiaCards, EUR 129.99"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb04-egghead-crisis-display-jp",
+    "change": null,
+    "importance": null,
+    "supplier": "fantasiacards",
+    "product": "eb-04-ja",
+    "opportunity": "offer:fantasiacards/eb-04-ja/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-03 booster box at FantasiaCards, EUR 499.99",
+     "he": "OP-03 קופסת בוסטרים ב-FantasiaCards, EUR 499.99"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op03-pillars-of-strength-display-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "fantasiacards",
+    "product": "op-03-en",
+    "opportunity": "offer:fantasiacards/op-03-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-05 booster box at FantasiaCards, EUR 899.99",
+     "he": "OP-05 קופסת בוסטרים ב-FantasiaCards, EUR 899.99"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op05-awakening-of-the-new-era-display-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "fantasiacards",
+    "product": "op-05-en",
+    "opportunity": "offer:fantasiacards/op-05-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-06 booster box at FantasiaCards, EUR 379.99",
+     "he": "OP-06 קופסת בוסטרים ב-FantasiaCards, EUR 379.99"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op-06-booster-display-englisch",
+    "change": null,
+    "importance": null,
+    "supplier": "fantasiacards",
+    "product": "op-06-en",
+    "opportunity": "offer:fantasiacards/op-06-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-07 booster box at FantasiaCards, EUR 299.99",
+     "he": "OP-07 קופסת בוסטרים ב-FantasiaCards, EUR 299.99"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-op-07-booster-display-englisch",
+    "change": null,
+    "importance": null,
+    "supplier": "fantasiacards",
+    "product": "op-07-en",
+    "opportunity": "offer:fantasiacards/op-07-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-08 booster box at FantasiaCards, EUR 239.99",
+     "he": "OP-08 קופסת בוסטרים ב-FantasiaCards, EUR 239.99"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op08-two-legends-display-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "fantasiacards",
+    "product": "op-08-en",
+    "opportunity": "offer:fantasiacards/op-08-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-09 booster box at FantasiaCards, EUR 549.99",
+     "he": "OP-09 קופסת בוסטרים ב-FantasiaCards, EUR 549.99"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "fantasiacards",
+    "product": "op-09-en",
+    "opportunity": "offer:fantasiacards/op-09-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-12 booster box at FantasiaCards, EUR 139.99",
+     "he": "OP-12 קופסת בוסטרים ב-FantasiaCards, EUR 139.99"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op12-bonds-of-master-and-disciple-display-jp-1",
+    "change": null,
+    "importance": null,
+    "supplier": "fantasiacards",
+    "product": "op-12-ja",
+    "opportunity": "offer:fantasiacards/op-12-ja/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-15 booster box at FantasiaCards, EUR 229.99",
+     "he": "OP-15 קופסת בוסטרים ב-FantasiaCards, EUR 229.99"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op15-adventure-on-kamis-island-display-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "fantasiacards",
+    "product": "op-15-en",
+    "opportunity": "offer:fantasiacards/op-15-en/booster_box"
+   }
+  ],
+  "new_suppliers": [],
+  "verified_suppliers": [
+   {
+    "title": {
+     "en": "Skyfox Games",
+     "he": "Skyfox Games"
+    },
+    "url": "https://skyfoxgames.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "84",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "skyfox",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "OPSS Market",
+     "he": "OPSS Market"
+    },
+    "url": "https://opssmarket.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "80",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "opss-market",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "P-Rex Hobby",
+     "he": "P-Rex Hobby"
+    },
+    "url": "https://www.prexhobby.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "75",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "p-rex-hobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "RGFK",
+     "he": "RGFK"
+    },
+    "url": "https://rgfk.pl/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "rgfk",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "preorders": [],
+  "cases": [],
+  "products": [],
+  "price_drops": [],
+  "price_rises": [],
+  "restocks": [],
+  "expired": [],
+  "updated": [
+   {
+    "title": {
+     "en": "P-Rex Hobby",
+     "he": "P-Rex Hobby"
+    },
+    "url": "https://www.prexhobby.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "phone: +1 604 418 0906",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "p-rex-hobby",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "recheck": [],
+  "credibility": [
+   {
+    "title": {
+     "en": "NoSoloMerch",
+     "he": "NoSoloMerch"
+    },
+    "url": "https://nosolomerch.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "52",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "nosolomerch",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Skyfox Games",
+     "he": "Skyfox Games"
+    },
+    "url": "https://skyfoxgames.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "84",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "skyfox",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "OPSS Market",
+     "he": "OPSS Market"
+    },
+    "url": "https://opssmarket.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "80",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "opss-market",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "P-Rex Hobby",
+     "he": "P-Rex Hobby"
+    },
+    "url": "https://www.prexhobby.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "75",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "p-rex-hobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "RGFK",
+     "he": "RGFK"
+    },
+    "url": "https://rgfk.pl/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "rgfk",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "israel": [],
+  "policies": [],
+  "official": [],
+  "deadlines": [],
+  "issues": []
+ },
+ "coverage": {}
+}

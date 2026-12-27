@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:s-games/st-37-en/starter_deck",
+ "title": {
+  "en": "ST-37 starter deck at S-Games",
+  "he": "ST-37 חפיסת התחלה ב-S-Games"
+ },
+ "url": "https://s-games.at/products/preorder-one-piece-card-game-starter-deck-st-37-tcg",
+ "supplier": "s-games",
+ "product": "st-37-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-24T13:40:23Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-one-piece-card-game-starter-deck-st-37-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:23Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 24.00",
+    "he": null,
+    "amount": {
+     "minor": 2400,
+     "currency": "EUR"
+    },
+    "url": "https://s-games.at/products/preorder-one-piece-card-game-starter-deck-st-37-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:23Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5e6358a2d53a551a"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game Starter Deck [ST-37] TCG",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-one-piece-card-game-starter-deck-st-37-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:23Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ebb19d91a67f30bb"
+   }
+  ]
+ }
+}

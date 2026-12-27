@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "pokioh",
+ "title": {
+  "en": "Pokioh",
+  "he": "Pokioh"
+ },
+ "url": "https://pokioh.shop/",
+ "supplier": "pokioh",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://pokioh.shop/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:05:00Z",
+    "last_at": "2026-12-23T19:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://pokioh.shop/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/wise": [
+   {
+    "value": "Gives a 5% discount for payment by Wise or wire transfer.",
+    "he": "נותנת 5% הנחה על תשלום ב-Wise או בהעברה בנקאית.",
+    "amount": null,
+    "url": "https://pokioh.shop/",
+    "excerpt": "5% Special discount for Wise/Wire Transfer Payment",
+    "first_at": "2026-12-22T21:36:00Z",
+    "last_at": "2026-12-22T21:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bca8b265a4df8a57"
+   }
+  ]
+ }
+}

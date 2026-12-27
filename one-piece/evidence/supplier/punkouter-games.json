@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "punkouter-games",
+ "title": {
+  "en": "PunkOuter Games",
+  "he": "PunkOuter Games"
+ },
+ "url": "https://punkouter.com/",
+ "supplier": "punkouter-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T03:21:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Cancellations and returns may carry a restocking fee.",
+    "he": "על ביטול או החזרה עשויה לחול עמלה.",
+    "amount": null,
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "excerpt": "including any restocking fee for cancellations and returns",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ed843bcd44cec097"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://punkouter.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "USPS",
+    "he": null,
+    "amount": null,
+    "url": "https://punkouter.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a7482670024da054"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Economy shipping has no tracking, and delivery is not guaranteed.",
+    "he": "למשלוח החסכוני אין מעקב, והמסירה לא מובטחת.",
+    "amount": null,
+    "url": "https://punkouter.com/policies/shipping-policy",
+    "excerpt": "We will not guarantee delivery for any order where economy shipping is selected",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6f82b19d44e8504e"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://punkouter.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "payments/crypto": [
+   {
+    "value": "USDC appears among the payment methods.",
+    "he": "USDC מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2a49257daf9e9e02"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 171 reviews",
+    "he": "4.7 מתוך 5, 171 ביקורות",
+    "amount": null,
+    "url": "https://thecardshopfinder.com/fl/gainesville/punkouter-games/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:21:00Z",
+    "last_at": "2026-12-25T03:21:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a6ac20a46235e1c3"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Most sealed goods can be returned within 30 days, and the shop may keep up to 10%. Paid goods not claimed within two weeks count as abandoned, with no refund.",
+    "he": "רוב המוצרים האטומים אפשר להחזיר בתוך 30 יום, והחנות יכולה לנכות עד 10%. מוצרים ששולמו ולא נאספו בתוך שבועיים נחשבים נטושים, בלי החזר.",
+    "amount": null,
+    "url": "https://punkouter.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T03:21:00Z",
+    "last_at": "2026-12-25T03:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebc0dd7dcb6feebc"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Friendly and helpful staff, and a large selection. Prices that follow the resale market rather than the recommended price, above all for Pokémon.",
+    "he": "צוות אדיב ומועיל ומבחר גדול. מחירים לפי שוק היד השנייה ולא לפי המחיר המומלץ, בעיקר בפוקימון.",
+    "amount": null,
+    "url": "https://thecardshopfinder.com/fl/gainesville/punkouter-games/",
+    "excerpt": null,
+    "first_at": "2026-12-25T03:21:00Z",
+    "last_at": "2026-12-25T03:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "12f920097e8b2756"
+   }
+  ]
+ }
+}

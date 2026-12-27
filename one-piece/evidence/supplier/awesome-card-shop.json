@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "awesome-card-shop",
+ "title": {
+  "en": "The Awesome Card Shop",
+  "he": "The Awesome Card Shop"
+ },
+ "url": "https://theawesomecardshop.com/",
+ "supplier": "awesome-card-shop",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T19:50:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "All sales are final, except when the shop made a mistake or the parcel was damaged or lost.",
+    "he": "כל המכירות סופיות, חוץ מטעות של החנות או חבילה שניזוקה או אבדה.",
+    "amount": null,
+    "url": "https://theawesomecardshop.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:50:00Z",
+    "last_at": "2026-12-24T19:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d1e1ff35325ad8c9"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:50:00Z",
+    "last_at": "2026-12-24T19:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:50:00Z",
+    "last_at": "2026-12-24T19:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 192 reviews",
+    "he": "4.7 מתוך 5, 192 ביקורות",
+    "amount": null,
+    "url": "https://thecardshopfinder.com/nv/las-vegas/the-awesome-card-shop/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:50:00Z",
+    "last_at": "2026-12-24T19:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "73573678e236ce1d"
+   }
+  ]
+ }
+}

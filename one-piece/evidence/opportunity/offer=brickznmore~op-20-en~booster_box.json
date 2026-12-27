@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:brickznmore/op-20-en/booster_box",
+ "title": {
+  "en": "OP-20 booster box at Brickznmore",
+  "he": "OP-20 בוקס בוסטרים ב-Brickznmore"
+ },
+ "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op20-24-packs-en-vorbestellung",
+ "supplier": "brickznmore",
+ "product": "op-20-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:40:35Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op20-24-packs-en-vorbestellung",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:35Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 200.00",
+    "he": null,
+    "amount": {
+     "minor": 20000,
+     "currency": "EUR"
+    },
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op20-24-packs-en-vorbestellung",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:35Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "03dca94625e6fa85"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game Booster Display OP20 (24 Packs) - EN - *VORBESTELLUNG*",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op20-24-packs-en-vorbestellung",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:35Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "14a928a727bc7cab"
+   }
+  ]
+ }
+}

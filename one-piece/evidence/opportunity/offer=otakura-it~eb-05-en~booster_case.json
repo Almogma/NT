@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:otakura-it/eb-05-en/booster_case",
+ "title": {
+  "en": "EB-05 sealed case at Otakura",
+  "he": "EB-05 קייס סגור ב-Otakura"
+ },
+ "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-case-da-12-box-one-piece-card-game-eng",
+ "supplier": "otakura-it",
+ "product": "eb-05-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-24T23:43:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-case-da-12-box-one-piece-card-game-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 2,199.90",
+    "he": null,
+    "amount": {
+     "minor": 219990,
+     "currency": "EUR"
+    },
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-case-da-12-box-one-piece-card-game-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c413d03c845d282b"
+   }
+  ],
+  "title": [
+   {
+    "value": "EB05 Heroines Edition Vol.2 – Case da 12 Box – One Piece Card Game (ENG)",
+    "he": null,
+    "amount": null,
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-case-da-12-box-one-piece-card-game-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "caa0ec33e794fd0d"
+   }
+  ]
+ }
+}

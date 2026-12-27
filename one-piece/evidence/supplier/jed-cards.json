@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "jed-cards",
+ "title": {
+  "en": "JED Cards",
+  "he": "JED Cards"
+ },
+ "url": "https://www.jedcards.com/",
+ "supplier": "jed-cards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T11:34:40Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Sealed items can be returned within 14 days for a refund to the original payment method.",
+    "he": "אפשר להחזיר מוצר סגור תוך 14 יום ולקבל החזר לאמצעי התשלום המקורי.",
+    "amount": null,
+    "url": "https://www.jedcards.com/refund_returns/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d11206d4e52197ab"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.jedcards.com/policy/",
+    "excerpt": "משלוחים לכל הארץ",
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "682cdcf31c4bb84e"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Sent by courier within 1 to 7 business days.",
+    "he": "נשלח עם שליח תוך 1 עד 7 ימי עסקים.",
+    "amount": null,
+    "url": "https://www.jedcards.com/refund_returns/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6701bbfad3b7812b"
+   }
+  ]
+ }
+}

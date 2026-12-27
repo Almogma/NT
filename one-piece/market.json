@@ -1,0 +1,8581 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-27T00:20:52.276401Z",
+ "currency": "USD",
+ "since": "2026-12-24T09:07:38Z",
+ "all": {
+  "offers": 215,
+  "open": 135,
+  "upcoming": 1,
+  "sold_out": 66,
+  "unknown": 13,
+  "low_over": 23.2,
+  "median_over": 90.8,
+  "trends": {
+   "day": {
+    "status": "ready",
+    "compared": 25,
+    "up": 0,
+    "down": 0,
+    "same": 25,
+    "percent": 0.0,
+    "ready_on": null
+   },
+   "week": {
+    "status": "collecting",
+    "compared": 1,
+    "up": 0,
+    "down": 0,
+    "same": 0,
+    "percent": null,
+    "ready_on": "2026-12-30"
+   },
+   "month": {
+    "status": "collecting",
+    "compared": 1,
+    "up": 0,
+    "down": 0,
+    "same": 0,
+    "percent": null,
+    "ready_on": "2027-01-22"
+   }
+  }
+ },
+ "units": {
+  "booster_box": {
+   "offers": 122,
+   "open": 88,
+   "upcoming": 1,
+   "sold_out": 30,
+   "unknown": 3,
+   "low_over": 23.2,
+   "median_over": 103.6,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 2,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-30"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-22"
+    }
+   }
+  },
+  "booster_case": {
+   "offers": 20,
+   "open": 15,
+   "upcoming": 0,
+   "sold_out": 5,
+   "unknown": 0,
+   "low_over": 69.9,
+   "median_over": 102.5,
+   "trends": {
+    "day": {
+     "status": "ready",
+     "compared": 5,
+     "up": 0,
+     "down": 0,
+     "same": 5,
+     "percent": 0.0,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   }
+  }
+ },
+ "groups": [
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "eb-03-blister-en",
+   "unit": "blister",
+   "language": "en",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 3,
+   "open": 3,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "eb-03-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 2,
+    "low": 16635,
+    "median": 16873,
+    "high": 17111
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "eb-04-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 1,
+    "low": 13902,
+    "median": 13902,
+    "high": 13902
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 1,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "eb-05-blister-fr",
+   "unit": "blister",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "eb-05-blister-fr",
+   "unit": "blister_case",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 9,
+   "open": 5,
+   "upcoming": 0,
+   "sold_out": 4,
+   "unknown": 0,
+   "low_over": 33.9,
+   "median_over": 76.3,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "eb-05-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 4,
+    "low": 16032,
+    "median": 21116,
+    "high": 36291
+   },
+   "reference": {
+    "minor": 11976,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "eb-05-en",
+   "unit": "booster_case",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 235276,
+    "median": 235276,
+    "high": 235276
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 265.7,
+   "median_over": 293.4,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "eb-05-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 2,
+    "low": 13005,
+    "median": 13988,
+    "high": 14972
+   },
+   "reference": {
+    "minor": 5760,
+    "currency": "JPY",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 6,
+   "open": 4,
+   "upcoming": 0,
+   "sold_out": 2,
+   "unknown": 0,
+   "low_over": 69.7,
+   "median_over": 103.6,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "eb-06-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 3,
+    "low": 20320,
+    "median": 24378,
+    "high": 30801
+   },
+   "reference": {
+    "minor": 11976,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 3,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": 157.2,
+   "median_over": 157.2,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "eb-06-en",
+   "unit": "booster_case",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 369614,
+    "median": 369614,
+    "high": 369614
+   },
+   "reference": {
+    "minor": 143712,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "eb-06-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 2,
+    "low": 10588,
+    "median": 12294,
+    "high": 14000
+   },
+   "reference": null
+  },
+  {
+   "offers": 7,
+   "open": 6,
+   "upcoming": 1,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "eb-07-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 6,
+    "low": 11764,
+    "median": 15984,
+    "high": 25668
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "eb-07-en",
+   "unit": "booster_case",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 308011,
+    "median": 308011,
+    "high": 308011
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-02-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-03-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 53473,
+    "median": 53473,
+    "high": 53473
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-05-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 96252,
+    "median": 96252,
+    "high": 96252
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-06-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 40639,
+    "median": 40639,
+    "high": 40639
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-07-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 30400,
+    "median": 31242,
+    "high": 32083
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-08-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 25667,
+    "median": 25667,
+    "high": 25667
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-09-blister-en",
+   "unit": "blister",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 3975,
+    "median": 3975,
+    "high": 3975
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-09-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 58821,
+    "median": 58821,
+    "high": 58821
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 2,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-12-blister-fr",
+   "unit": "blister_case",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-12-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 1,
+    "low": 14972,
+    "median": 14972,
+    "high": 14972
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 2,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-13-blister-en",
+   "unit": "blister",
+   "language": "en",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 2,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-13-blister-fr",
+   "unit": "blister_case",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-13-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 2,
+    "low": 17512,
+    "median": 20098,
+    "high": 22684
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-14-blister-fr",
+   "unit": "blister_case",
+   "language": "fr",
+   "prices": {
+    "count": 1,
+    "low": 29935,
+    "median": 29935,
+    "high": 29935
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-14-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 25691,
+    "median": 25698,
+    "high": 25705
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 1,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-14-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 1,
+    "low": 15122,
+    "median": 15122,
+    "high": 15122
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-15-blister-en",
+   "unit": "blister",
+   "language": "en",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 1,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-15-blister-fr",
+   "unit": "blister",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 2,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-15-blister-fr",
+   "unit": "blister_case",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-15-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 24597,
+    "median": 27272,
+    "high": 29946
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 1,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-15-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 1,
+    "low": 15122,
+    "median": 15122,
+    "high": 15122
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-16-blister-en",
+   "unit": "blister",
+   "language": "en",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 3,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 2,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "op-16-blister-fr",
+   "unit": "blister",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 3,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 2,
+   "unknown": 1,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "op-16-blister-fr",
+   "unit": "blister_case",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 5,
+   "open": 4,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": 47.0,
+   "median_over": 114.4,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "op-16-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 4,
+    "low": 17600,
+    "median": 25679,
+    "high": 25705
+   },
+   "reference": {
+    "minor": 11976,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-16-en",
+   "unit": "booster_case",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 266836,
+    "median": 287424,
+    "high": 308011
+   },
+   "reference": null
+  },
+  {
+   "offers": 3,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 1,
+   "low_over": 129.9,
+   "median_over": 178.9,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-16-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 2,
+    "low": 7495,
+    "median": 9094,
+    "high": 10694
+   },
+   "reference": {
+    "minor": 5280,
+    "currency": "JPY",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 4,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 2,
+   "unknown": 1,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "op-17-blister-en",
+   "unit": "blister",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 1795,
+    "median": 1795,
+    "high": 1795
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-17-blister-en",
+   "unit": "blister_case",
+   "language": "en",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 1,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-17-blister-fr",
+   "unit": "blister",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 3,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 2,
+   "unknown": 1,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 2,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "op-17-blister-fr",
+   "unit": "blister_case",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 8,
+   "open": 4,
+   "upcoming": 0,
+   "sold_out": 4,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "op-17-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 4,
+    "low": 27590,
+    "median": 38360,
+    "high": 42340
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-17-en",
+   "unit": "booster_case",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 277959,
+    "median": 277959,
+    "high": 277959
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-17-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 1,
+    "low": 9090,
+    "median": 9090,
+    "high": 9090
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-18-blister-en",
+   "unit": "blister",
+   "language": "en",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 4,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 2,
+   "unknown": 2,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "op-18-blister-fr",
+   "unit": "blister",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-18-blister-fr",
+   "unit": "blister_case",
+   "language": "fr",
+   "prices": {
+    "count": 1,
+    "low": 18171,
+    "median": 18171,
+    "high": 18171
+   },
+   "reference": null
+  },
+  {
+   "offers": 12,
+   "open": 8,
+   "upcoming": 0,
+   "sold_out": 4,
+   "unknown": 0,
+   "low_over": 23.2,
+   "median_over": 53.0,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 8,
+    "low": 14759,
+    "median": 18320,
+    "high": 25668
+   },
+   "reference": {
+    "minor": 11976,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 3,
+   "open": 3,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-01"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-24"
+    }
+   },
+   "product": "op-18-en",
+   "unit": "booster_case",
+   "language": "en",
+   "prices": {
+    "count": 3,
+    "low": 192496,
+    "median": 266938,
+    "high": 308011
+   },
+   "reference": null
+  },
+  {
+   "offers": 4,
+   "open": 4,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 47.4,
+   "median_over": 95.4,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-01"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-24"
+    }
+   },
+   "product": "op-18-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 3,
+    "low": 5242,
+    "median": 6951,
+    "high": 10586
+   },
+   "reference": {
+    "minor": 5760,
+    "currency": "JPY",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 90.8,
+   "median_over": 90.8,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-18-ja",
+   "unit": "booster_case",
+   "language": "ja",
+   "prices": {
+    "count": 1,
+    "low": 81417,
+    "median": 81417,
+    "high": 81417
+   },
+   "reference": {
+    "minor": 69120,
+    "currency": "JPY",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 11,
+   "open": 5,
+   "upcoming": 0,
+   "sold_out": 6,
+   "unknown": 0,
+   "low_over": 51.7,
+   "median_over": 78.6,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 5,
+    "low": 18171,
+    "median": 21390,
+    "high": 26999
+   },
+   "reference": {
+    "minor": 11976,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 69.9,
+   "median_over": 92.1,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-19-en",
+   "unit": "booster_case",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 244200,
+    "median": 276106,
+    "high": 308011
+   },
+   "reference": {
+    "minor": 143712,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 197.7,
+   "median_over": 229.2,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-19-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 2,
+    "low": 10588,
+    "median": 11710,
+    "high": 12833
+   },
+   "reference": {
+    "minor": 5760,
+    "currency": "JPY",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 11,
+   "open": 7,
+   "upcoming": 0,
+   "sold_out": 4,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 7,
+    "low": 15935,
+    "median": 19700,
+    "high": 25668
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-20-en",
+   "unit": "booster_case",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 308011,
+    "median": 308011,
+    "high": 308011
+   },
+   "reference": null
+  },
+  {
+   "offers": 3,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "op-21-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 21100,
+    "median": 27964,
+    "high": 34827
+   },
+   "reference": null
+  },
+  {
+   "offers": 3,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 3,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "op-21-en",
+   "unit": "booster_case",
+   "language": "en",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 6,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 4,
+   "unknown": 0,
+   "low_over": 67.3,
+   "median_over": 144.2,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "peb-01-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 16042,
+    "median": 23422,
+    "high": 30801
+   },
+   "reference": {
+    "minor": 9588,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "peb-01-en",
+   "unit": "booster_case",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 369614,
+    "median": 369614,
+    "high": 369614
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "prb-02-blister-en",
+   "unit": "blister",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 3299,
+    "median": 3299,
+    "high": 3299
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 2,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "prb-02-blister-fr",
+   "unit": "blister",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 0,
+   "upcoming": 0,
+   "sold_out": 1,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "prb-02-blister-fr",
+   "unit": "blister_case",
+   "language": "fr",
+   "prices": null,
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "prb-02-en",
+   "unit": "booster_box",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 33239,
+    "median": 33239,
+    "high": 33239
+   },
+   "reference": null
+  },
+  {
+   "offers": 3,
+   "open": 3,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "prb-02-ja",
+   "unit": "booster_box",
+   "language": "ja",
+   "prices": {
+    "count": 2,
+    "low": 10694,
+    "median": 12152,
+    "high": 13610
+   },
+   "reference": null
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 71.2,
+   "median_over": 71.2,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "sd-01-en",
+   "unit": "starter_set",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 4278,
+    "median": 4278,
+    "high": 4278
+   },
+   "reference": {
+    "minor": 2499,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 122.9,
+   "median_over": 127.0,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-31-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 2673,
+    "median": 2722,
+    "high": 2770
+   },
+   "reference": {
+    "minor": 1199,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 122.9,
+   "median_over": 122.9,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-32-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 2673,
+    "median": 2673,
+    "high": 2673
+   },
+   "reference": {
+    "minor": 1199,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 33.7,
+   "median_over": 33.7,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-33-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 1603,
+    "median": 1603,
+    "high": 1603
+   },
+   "reference": {
+    "minor": 1199,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 33.7,
+   "median_over": 33.7,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-34-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 1603,
+    "median": 1603,
+    "high": 1603
+   },
+   "reference": {
+    "minor": 1199,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 33.7,
+   "median_over": 33.7,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-35-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 1603,
+    "median": 1603,
+    "high": 1603
+   },
+   "reference": {
+    "minor": 1199,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 1,
+   "open": 1,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 33.7,
+   "median_over": 33.7,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-36-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 1,
+    "low": 1603,
+    "median": 1603,
+    "high": 1603
+   },
+   "reference": {
+    "minor": 1199,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 3,
+   "open": 3,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 25.8,
+   "median_over": 51.1,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "st-37-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 3,
+    "low": 2138,
+    "median": 2567,
+    "high": 3732
+   },
+   "reference": {
+    "minor": 1699,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 3,
+   "open": 3,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": 25.8,
+   "median_over": 51.1,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2026-12-31"
+    },
+    "month": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-01-23"
+    }
+   },
+   "product": "st-38-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 3,
+    "low": 2138,
+    "median": 2567,
+    "high": 3732
+   },
+   "reference": {
+    "minor": 1699,
+    "currency": "USD",
+    "kind": "official"
+   }
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-39-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 2128,
+    "median": 2134,
+    "high": 2139
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-40-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 2128,
+    "median": 2134,
+    "high": 2139
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-41-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 2128,
+    "median": 2134,
+    "high": 2139
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-42-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 2128,
+    "median": 2134,
+    "high": 2139
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-43-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 2128,
+    "median": 2134,
+    "high": 2139
+   },
+   "reference": null
+  },
+  {
+   "offers": 2,
+   "open": 2,
+   "upcoming": 0,
+   "sold_out": 0,
+   "unknown": 0,
+   "low_over": null,
+   "median_over": null,
+   "trends": {
+    "day": {
+     "status": "too_few",
+     "compared": 1,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "week": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    },
+    "month": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
+    }
+   },
+   "product": "st-44-en",
+   "unit": "starter_deck",
+   "language": "en",
+   "prices": {
+    "count": 2,
+    "low": 2128,
+    "median": 2134,
+    "high": 2139
+   },
+   "reference": null
+  }
+ ],
+ "moves": [
+  {
+   "offer": "offer:the-one-piece-vault/op-07-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "op-07-en",
+   "unit": "booster_box",
+   "currency": "USD",
+   "before_minor": 31000,
+   "after_minor": 30400,
+   "percent": -1.9,
+   "before_at": "2026-12-24T02:33:00Z",
+   "at": "2026-12-24T13:47:05Z",
+   "url": "https://www.theonepiecevault.com/products/op-07-500-years-into-the-future-booster-box-display-english"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-21-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "op-21-en",
+   "unit": "booster_box",
+   "currency": "USD",
+   "before_minor": 21500,
+   "after_minor": 21100,
+   "percent": -1.9,
+   "before_at": "2026-12-24T02:33:00Z",
+   "at": "2026-12-24T13:46:02Z",
+   "url": "https://www.theonepiecevault.com/products/op-21-booster-box-display-english-pre-order"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/eb-05-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "eb-05-en",
+   "unit": "booster_box",
+   "currency": "USD",
+   "before_minor": 19700,
+   "after_minor": 19300,
+   "percent": -2.0,
+   "before_at": "2026-12-24T02:33:00Z",
+   "at": "2026-12-24T13:45:23Z",
+   "url": "https://www.theonepiecevault.com/products/eb05-booster-box-display-english"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/eb-06-en/booster_case",
+   "supplier": "the-one-piece-vault",
+   "product": "eb-06-en",
+   "unit": "booster_case",
+   "currency": "USD",
+   "before_minor": 306200,
+   "after_minor": 300400,
+   "percent": -1.9,
+   "before_at": "2026-12-24T02:33:00Z",
+   "at": "2026-12-24T13:44:56Z",
+   "url": "https://www.theonepiecevault.com/products/one-piece-card-game-eb06-sealed-case-12-booster-boxes-english-pre-order"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-18-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "currency": "USD",
+   "before_minor": 19300,
+   "after_minor": 18900,
+   "percent": -2.1,
+   "before_at": "2026-12-24T02:33:00Z",
+   "at": "2026-12-24T13:42:15Z",
+   "url": "https://www.theonepiecevault.com/products/one-piece-card-game-op-18-booster-box-display-english"
+  },
+  {
+   "offer": "offer:playshop/op-17-blister-fr/blister",
+   "supplier": "playshop",
+   "product": "op-17-blister-fr",
+   "unit": "blister",
+   "currency": "EUR",
+   "before_minor": 690,
+   "after_minor": 950,
+   "percent": 37.7,
+   "before_at": "2026-10-10T08:52:00Z",
+   "at": "2026-12-24T13:42:11Z",
+   "url": "https://playshop.fr/products/blister-les-guerriers-les-plus-puissants-op-17"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-16-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "op-16-en",
+   "unit": "booster_box",
+   "currency": "USD",
+   "before_minor": 18000,
+   "after_minor": 17600,
+   "percent": -2.2,
+   "before_at": "2026-12-24T02:33:00Z",
+   "at": "2026-12-24T13:41:49Z",
+   "url": "https://www.theonepiecevault.com/products/op-16-the-time-of-battle-booster-box-display-english"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-19-en/booster_case",
+   "supplier": "the-one-piece-vault",
+   "product": "op-19-en",
+   "unit": "booster_case",
+   "currency": "USD",
+   "before_minor": 248700,
+   "after_minor": 244200,
+   "percent": -1.8,
+   "before_at": "2026-12-24T00:17:00Z",
+   "at": "2026-12-24T13:41:22Z",
+   "url": "https://www.theonepiecevault.com/products/op-19-sealed-case-12-booster-boxes-english-pre-order"
+  }
+ ],
+ "openings": [
+  {
+   "offer": "offer:masterpacks/peb-01-en/booster_box",
+   "supplier": "masterpacks",
+   "product": "peb-01-en",
+   "unit": "booster_box",
+   "before": "preorder",
+   "after": "sold_out",
+   "at": "2026-12-24T13:43:13.100485Z",
+   "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-premium-booster-the-best-peb-01-box-bandai-12-boosters-2310"
+  },
+  {
+   "offer": "offer:masterpacks/eb-06-en/booster_box",
+   "supplier": "masterpacks",
+   "product": "eb-06-en",
+   "unit": "booster_box",
+   "before": "preorder",
+   "after": "sold_out",
+   "at": "2026-12-24T13:43:13.100485Z",
+   "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-extra-booster-box-eb-06-bandai-1309"
+  },
+  {
+   "offer": "offer:aquitaz/op-19-en/booster_box",
+   "supplier": "aquitaz",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "before": "preorder",
+   "after": "sold_out",
+   "at": "2026-12-24T13:43:13.100485Z",
+   "url": "https://aquitaz.se/en/products/one-piece-op-19-come-in-world-booster-display-24-pack-eng-max-1-per-person"
+  },
+  {
+   "offer": "offer:fnac/op-18-blister-fr/blister",
+   "supplier": "fnac",
+   "product": "op-18-blister-fr",
+   "unit": "blister",
+   "before": "in_stock",
+   "after": "sold_out",
+   "at": "2026-12-24T12:20:00Z",
+   "url": "https://www.fnac.com/Cartes-a-collectionner-One-Piece-OP18-Booster-Blister/a23540948/w-4"
+  }
+ ],
+ "deals": [
+  {
+   "offer": "offer:gamescape-gr/op-18-en/booster_box",
+   "unit": "booster_box",
+   "percent": 23.2,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:miniature-market/op-18-en/booster_box",
+   "unit": "booster_box",
+   "percent": 33.6,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:masterpacks/eb-05-en/booster_box",
+   "unit": "booster_box",
+   "percent": 33.9,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:masterpacks/op-18-en/booster_box",
+   "unit": "booster_box",
+   "percent": 33.9,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-16-en/booster_box",
+   "unit": "booster_box",
+   "percent": 47.0,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:otakura-it/eb-05-en/booster_box",
+   "unit": "booster_box",
+   "percent": 47.3,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:hobby-genki/op-18-ja/booster_box",
+   "unit": "booster_box",
+   "percent": 47.4,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:masterpacks/op-19-en/booster_box",
+   "unit": "booster_box",
+   "percent": 51.7,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:brickznmore/op-18-en/booster_box",
+   "unit": "booster_box",
+   "percent": 51.8,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:decks-y-mazos/op-18-en/booster_box",
+   "unit": "booster_box",
+   "percent": 54.1,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-18-en/booster_box",
+   "unit": "booster_box",
+   "percent": 57.8,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:fantasiacards/op-18-en/booster_box",
+   "unit": "booster_box",
+   "percent": 60.7,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:turol/peb-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 67.3,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-19-en/booster_box",
+   "unit": "booster_box",
+   "percent": 69.5,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:s-games/eb-06-en/booster_box",
+   "unit": "booster_box",
+   "percent": 69.7,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-19-en/booster_case",
+   "unit": "booster_case",
+   "percent": 69.9,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:brickznmore/op-19-en/booster_box",
+   "unit": "booster_box",
+   "percent": 78.6,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:samurai-sword-tokyo/op-18-ja/booster_case",
+   "unit": "booster_case",
+   "percent": 90.8,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:fantasiacards/op-18-ja/booster_box",
+   "unit": "booster_box",
+   "percent": 95.4,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:banana-games/eb-06-en/booster_box",
+   "unit": "booster_box",
+   "percent": 103.6,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:fantasiacards/eb-05-en/booster_box",
+   "unit": "booster_box",
+   "percent": 105.4,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:fantasiacards/op-16-en/booster_box",
+   "unit": "booster_box",
+   "percent": 114.3,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:universe-tcg/op-18-en/booster_box",
+   "unit": "booster_box",
+   "percent": 114.3,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:universe-tcg/op-19-en/booster_box",
+   "unit": "booster_box",
+   "percent": 114.3,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:universe-tcg/op-19-en/booster_case",
+   "unit": "booster_case",
+   "percent": 114.3,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:aquitaz/op-16-en/booster_box",
+   "unit": "booster_box",
+   "percent": 114.5,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:jed-cards/op-16-en/booster_box",
+   "unit": "booster_box",
+   "percent": 114.6,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:toywiz/op-19-en/booster_box",
+   "unit": "booster_box",
+   "percent": 125.4,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:brints/op-16-ja/booster_box",
+   "unit": "booster_box",
+   "percent": 129.9,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:universe-tcg/eb-06-en/booster_box",
+   "unit": "booster_box",
+   "percent": 157.2,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:universe-tcg/eb-06-en/booster_case",
+   "unit": "booster_case",
+   "percent": 157.2,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:popimon-il/op-18-ja/booster_box",
+   "unit": "booster_box",
+   "percent": 197.7,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:tcg-europe/op-19-ja/booster_box",
+   "unit": "booster_box",
+   "percent": 197.7,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:jed-cards/eb-05-en/booster_box",
+   "unit": "booster_box",
+   "percent": 203.0,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:universe-tcg/peb-01-en/booster_box",
+   "unit": "booster_box",
+   "percent": 221.2,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:fantasiacards/op-16-ja/booster_box",
+   "unit": "booster_box",
+   "percent": 228.0,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:fantasiacards/op-19-ja/booster_box",
+   "unit": "booster_box",
+   "percent": 260.8,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:tcgisrael/eb-05-ja/booster_box",
+   "unit": "booster_box",
+   "percent": 265.7,
+   "reference": "official"
+  },
+  {
+   "offer": "offer:fantasiacards/eb-05-ja/booster_box",
+   "unit": "booster_box",
+   "percent": 321.0,
+   "reference": "official"
+  }
+ ],
+ "series": [
+  {
+   "offer": "offer:oupi/op-16-en/booster_case",
+   "supplier": "oupi",
+   "product": "op-16-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-26T23:42:33.719757Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 249500,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:04:01.781761Z",
+     "state": "in_stock",
+     "price_minor": 249500,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/op-17-en/booster_case",
+   "supplier": "oupi",
+   "product": "op-17-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-26T23:42:33.719757Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 259900,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:04:01.781761Z",
+     "state": "in_stock",
+     "price_minor": 259900,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/op-18-en/booster_case",
+   "supplier": "oupi",
+   "product": "op-18-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-26T23:12:45.146227Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 249595,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:04:01.781761Z",
+     "state": "in_stock",
+     "price_minor": 249595,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:otakura-it/eb-05-en/booster_case",
+   "supplier": "otakura-it",
+   "product": "eb-05-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T23:43:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T23:43:00Z",
+     "state": "in_stock",
+     "price_minor": 219990,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:otakura-it/op-18-en/booster_case",
+   "supplier": "otakura-it",
+   "product": "op-18-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T23:43:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T23:43:00Z",
+     "state": "in_stock",
+     "price_minor": 179990,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:awesome-card-shop/op-09-blister-en/blister",
+   "supplier": "awesome-card-shop",
+   "product": "op-09-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-26T23:06:18.218311Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:41:55Z",
+     "state": "in_stock",
+     "price_minor": 3975,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T20:54:50.127333Z",
+     "state": "in_stock",
+     "price_minor": 3975,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:steel-city-collectibles/eb-03-blister-en/blister",
+   "supplier": "steel-city-collectibles",
+   "product": "eb-03-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-24T19:59:10Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:59:10Z",
+     "state": "in_stock",
+     "price_minor": 2495,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:steel-city-collectibles/op-17-blister-en/blister",
+   "supplier": "steel-city-collectibles",
+   "product": "op-17-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-24T19:59:10Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:59:10Z",
+     "state": "in_stock",
+     "price_minor": 1795,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:kaboom-il/eb-03-ja/booster_box",
+   "supplier": "kaboom-il",
+   "product": "eb-03-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:34:40Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 55000,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:gamescape-gr/op-15-en/booster_box",
+   "supplier": "gamescape-gr",
+   "product": "op-15-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:59:10Z",
+   "points": [
+    {
+     "at": "2026-12-24T13:59:10Z",
+     "state": "in_stock",
+     "price_minor": 28000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:gamescape-gr/op-17-en/booster_box",
+   "supplier": "gamescape-gr",
+   "product": "op-17-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:59:10Z",
+   "points": [
+    {
+     "at": "2026-12-24T13:59:10Z",
+     "state": "in_stock",
+     "price_minor": 35000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/st-37-en/starter_deck",
+   "supplier": "oupi",
+   "product": "st-37-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T23:42:33.719757Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 1999,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:04:01.781761Z",
+     "state": "in_stock",
+     "price_minor": 1999,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/st-38-en/starter_deck",
+   "supplier": "oupi",
+   "product": "st-38-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T23:12:45.146227Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 1999,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:04:01.781761Z",
+     "state": "in_stock",
+     "price_minor": 1999,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/eb-03-ja/booster_box",
+   "supplier": "fantasiacards",
+   "product": "eb-03-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T18:17:33.560404Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 15999,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:34:23.575760Z",
+     "state": "in_stock",
+     "price_minor": 15999,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/eb-04-ja/booster_box",
+   "supplier": "fantasiacards",
+   "product": "eb-04-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:43:13Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 12999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-03-en/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-03-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:47:14Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 49999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-05-en/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-05-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:39:58Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 89999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-06-en/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-06-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T18:17:33.560404Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 37999,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:36:10.236905Z",
+     "state": "in_stock",
+     "price_minor": 37999,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-07-en/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-07-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T18:17:33.560404Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 29999,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:36:10.236905Z",
+     "state": "in_stock",
+     "price_minor": 29999,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-08-en/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-08-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T18:17:33.560404Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 23999,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:36:10.236905Z",
+     "state": "in_stock",
+     "price_minor": 23999,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-09-en/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-09-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T22:51:46.286154Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 54999,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:36:10.236905Z",
+     "state": "in_stock",
+     "price_minor": 54999,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-12-ja/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-12-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T17:45:10.990305Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 13999,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:34:23.575760Z",
+     "state": "in_stock",
+     "price_minor": 13999,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-15-en/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-15-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:44:34Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 22999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-17-ja/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-17-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T16:46:25.141185Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 8499,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:04:01.781761Z",
+     "state": "in_stock",
+     "price_minor": 8499,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/prb-02-ja/booster_box",
+   "supplier": "fantasiacards",
+   "product": "prb-02-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T18:17:33.560404Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 9999,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T16:34:23.575760Z",
+     "state": "in_stock",
+     "price_minor": 9999,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:banana-games/eb-07-en/booster_box",
+   "supplier": "banana-games",
+   "product": "eb-07-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T19:33:39.260879Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 24995,
+     "currency": "CAD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:04:55.259368Z",
+     "state": "preorder",
+     "price_minor": 24995,
+     "currency": "CAD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:banana-games/op-21-en/booster_box",
+   "supplier": "banana-games",
+   "product": "op-21-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T15:04:55.259368Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 49995,
+     "currency": "CAD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:04:55.259368Z",
+     "state": "preorder",
+     "price_minor": 49995,
+     "currency": "CAD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/eb-07-en/booster_box",
+   "supplier": "masterpacks",
+   "product": "eb-07-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T23:42:33.719757Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:43:13.100485Z",
+     "state": "preorder",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/op-20-en/booster_box",
+   "supplier": "masterpacks",
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-26T23:42:33.719757Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:43:13.100485Z",
+     "state": "preorder",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/st-39-en/starter_deck",
+   "supplier": "masterpacks",
+   "product": "st-39-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-27T00:00:36.457870Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:11:45.057784Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/st-40-en/starter_deck",
+   "supplier": "masterpacks",
+   "product": "st-40-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-27T00:00:36.457870Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:11:45.057784Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/st-41-en/starter_deck",
+   "supplier": "masterpacks",
+   "product": "st-41-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T23:42:33.719757Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:11:45.057784Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/st-42-en/starter_deck",
+   "supplier": "masterpacks",
+   "product": "st-42-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T23:42:33.719757Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:11:45.057784Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/st-43-en/starter_deck",
+   "supplier": "masterpacks",
+   "product": "st-43-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-27T00:00:36.457870Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:11:45.057784Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/st-44-en/starter_deck",
+   "supplier": "masterpacks",
+   "product": "st-44-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-26T23:12:45.146227Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:11:45.057784Z",
+     "state": "preorder",
+     "price_minor": 1990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:miniature-market/op-18-en/booster_box",
+   "supplier": "miniature-market",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T16:44:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T16:44:00Z",
+     "state": "in_stock",
+     "price_minor": 15999,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:gamescape-gr/op-18-en/booster_box",
+   "supplier": "gamescape-gr",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:00:50Z",
+   "points": [
+    {
+     "at": "2026-12-24T14:00:50Z",
+     "state": "in_stock",
+     "price_minor": 13800,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:otakura-it/eb-05-en/booster_box",
+   "supplier": "otakura-it",
+   "product": "eb-05-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T23:43:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T23:43:00Z",
+     "state": "in_stock",
+     "price_minor": 16490,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:aquitaz/op-14-en/booster_box",
+   "supplier": "aquitaz",
+   "product": "op-14-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:10:14Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 269900,
+     "currency": "SEK",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/op-14-blister-fr/blister_case",
+   "supplier": "playshop",
+   "product": "op-14-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-24T13:42:41Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "unknown",
+     "price_minor": 27990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:42:41Z",
+     "state": "in_stock",
+     "price_minor": 27990,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:hobby-genki/op-18-ja/booster_box",
+   "supplier": "hobby-genki",
+   "product": "op-18-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-25T09:09:00Z",
+   "points": [
+    {
+     "at": "2026-12-25T09:09:00Z",
+     "state": "in_stock",
+     "price_minor": 8490,
+     "currency": "JPY",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/st-33-en/starter_deck",
+   "supplier": "fantasiacards",
+   "product": "st-33-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:41:40Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 1499,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/st-34-en/starter_deck",
+   "supplier": "fantasiacards",
+   "product": "st-34-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:43:52Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 1499,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/st-35-en/starter_deck",
+   "supplier": "fantasiacards",
+   "product": "st-35-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:47:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 1499,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/st-36-en/starter_deck",
+   "supplier": "fantasiacards",
+   "product": "st-36-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:45:06Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 1499,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:figurines-goodies/op-18-blister-fr/blister_case",
+   "supplier": "figurines-goodies",
+   "product": "op-18-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-26T23:42:33.719757Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "unknown",
+     "price_minor": 16990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:00:12Z",
+     "state": "in_stock",
+     "price_minor": 16990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T19:03:35.360725Z",
+     "state": "in_stock",
+     "price_minor": 16990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:samurai-sword-tokyo/op-18-ja/booster_case",
+   "supplier": "samurai-sword-tokyo",
+   "product": "op-18-ja",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T09:10:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:10:00Z",
+     "state": "in_stock",
+     "price_minor": 131869,
+     "currency": "JPY",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:brints/op-16-ja/booster_box",
+   "supplier": "brints",
+   "product": "op-16-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T10:22:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 7495,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/eb-05-en/booster_box",
+   "supplier": "fantasiacards",
+   "product": "eb-05-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:08:41Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 22999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/eb-05-ja/booster_box",
+   "supplier": "fantasiacards",
+   "product": "eb-05-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:08:25Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 13999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-16-en/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-16-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:09:14Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 23999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-16-ja/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-16-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:09:30Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 9999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-18-en/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:08:09Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 17999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-18-ja/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-18-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:07:52Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 6499,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/st-31-en/starter_deck",
+   "supplier": "fantasiacards",
+   "product": "st-31-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:46:29Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 2499,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/st-32-en/starter_deck",
+   "supplier": "fantasiacards",
+   "product": "st-32-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:42:46Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "in_stock",
+     "price_minor": 2499,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:s-games/st-37-en/starter_deck",
+   "supplier": "s-games",
+   "product": "st-37-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:40:23Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 2400,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:s-games/st-38-en/starter_deck",
+   "supplier": "s-games",
+   "product": "st-38-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:41:58Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 2400,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:aquitaz/op-16-en/booster_box",
+   "supplier": "aquitaz",
+   "product": "op-16-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:46:11Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 269900,
+     "currency": "SEK",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:s-games/eb-07-en/booster_box",
+   "supplier": "s-games",
+   "product": "eb-07-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:44:02.862208Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 14900,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:44:02.862208Z",
+     "state": "preorder",
+     "price_minor": 14900,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:s-games/op-20-en/booster_box",
+   "supplier": "s-games",
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:44:02.862208Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 14900,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:44:02.862208Z",
+     "state": "preorder",
+     "price_minor": 14900,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:kantgame21/eb-06-ja/booster_box",
+   "supplier": "kantgame21",
+   "product": "eb-06-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T23:43:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T23:43:00Z",
+     "state": "preorder",
+     "price_minor": 14000,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/eb-05-en/booster_box",
+   "supplier": "masterpacks",
+   "product": "eb-05-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:01:33Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/op-18-en/booster_box",
+   "supplier": "masterpacks",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:01:29Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:p-rex-hobby/eb-07-en/booster_box",
+   "supplier": "p-rex-hobby",
+   "product": "eb-07-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T13:04:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T13:04:00Z",
+     "state": "interest_list",
+     "price_minor": 19000,
+     "currency": "CAD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:banana-games/eb-06-en/booster_box",
+   "supplier": "banana-games",
+   "product": "eb-06-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:43:13.100485Z",
+   "points": [
+    {
+     "at": "2026-12-24T00:06:00Z",
+     "state": "preorder",
+     "price_minor": 34995,
+     "currency": "CAD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:43:13.100485Z",
+     "state": "preorder",
+     "price_minor": 34995,
+     "currency": "CAD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-19-ja/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-19-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:06:58Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "preorder",
+     "price_minor": 11999,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/op-19-en/booster_box",
+   "supplier": "masterpacks",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:43:13.100485Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 16990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:43:13.100485Z",
+     "state": "preorder",
+     "price_minor": 16990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:s-games/eb-06-en/booster_box",
+   "supplier": "s-games",
+   "product": "eb-06-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:44:02.862208Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 19000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:44:02.862208Z",
+     "state": "preorder",
+     "price_minor": 19000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:toywiz/prb-02-blister-en/blister",
+   "supplier": "toywiz",
+   "product": "prb-02-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-24T19:43:10Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:43:10Z",
+     "state": "in_stock",
+     "price_minor": 3299,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:toywiz/op-19-en/booster_box",
+   "supplier": "toywiz",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:23:46.675981Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:29:00Z",
+     "state": "preorder",
+     "price_minor": 26999,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:23:46.675981Z",
+     "state": "preorder",
+     "price_minor": 26999,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:toywiz/op-20-en/booster_box",
+   "supplier": "toywiz",
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T15:03:25.178594Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 23999,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:03:25.178594Z",
+     "state": "preorder",
+     "price_minor": 23999,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:turol/eb-07-en/booster_box",
+   "supplier": "turol",
+   "product": "eb-07-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T12:53:54.134703Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:08:23Z",
+     "state": "preorder",
+     "price_minor": 14000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T12:53:54.134703Z",
+     "state": "preorder",
+     "price_minor": 14000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:turol/op-20-en/booster_box",
+   "supplier": "turol",
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T12:53:33Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:08:23Z",
+     "state": "preorder",
+     "price_minor": 15000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:turol/peb-01-en/booster_box",
+   "supplier": "turol",
+   "product": "peb-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T12:53:54.134703Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:08:23Z",
+     "state": "preorder",
+     "price_minor": 15000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T12:53:54.134703Z",
+     "state": "preorder",
+     "price_minor": 15000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:turol/st-39-en/starter_deck",
+   "supplier": "turol",
+   "product": "st-39-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T12:54:05Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:08:23Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T12:53:54.134703Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:turol/st-40-en/starter_deck",
+   "supplier": "turol",
+   "product": "st-40-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:23:46.675981Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:08:23Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:23:46.675981Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:turol/st-41-en/starter_deck",
+   "supplier": "turol",
+   "product": "st-41-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:23:46.675981Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:08:23Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:23:46.675981Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:turol/st-42-en/starter_deck",
+   "supplier": "turol",
+   "product": "st-42-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:23:46.675981Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:08:23Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:23:46.675981Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:turol/st-43-en/starter_deck",
+   "supplier": "turol",
+   "product": "st-43-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:23:46.675981Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:08:23Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:23:46.675981Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:turol/st-44-en/starter_deck",
+   "supplier": "turol",
+   "product": "st-44-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T13:23:46.675981Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:08:23Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:23:46.675981Z",
+     "state": "preorder",
+     "price_minor": 2000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/op-16-en/booster_case",
+   "supplier": "universe-tcg",
+   "product": "op-16-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "in_stock",
+     "price_minor": 288000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/op-18-en/booster_case",
+   "supplier": "universe-tcg",
+   "product": "op-18-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "in_stock",
+     "price_minor": 288000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/eb-07-en/booster_case",
+   "supplier": "universe-tcg",
+   "product": "eb-07-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T12:53:54.134703Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "preorder",
+     "price_minor": 288000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T12:53:54.134703Z",
+     "state": "preorder",
+     "price_minor": 288000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/op-20-en/booster_case",
+   "supplier": "universe-tcg",
+   "product": "op-20-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T12:53:54.134703Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "preorder",
+     "price_minor": 288000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T12:53:54.134703Z",
+     "state": "preorder",
+     "price_minor": 288000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/peb-01-en/booster_case",
+   "supplier": "universe-tcg",
+   "product": "peb-01-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T12:53:54.134703Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "preorder",
+     "price_minor": 345600,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T12:53:54.134703Z",
+     "state": "preorder",
+     "price_minor": 345600,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/eb-06-en/booster_case",
+   "supplier": "universe-tcg",
+   "product": "eb-06-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T12:53:54.134703Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "preorder",
+     "price_minor": 345600,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T12:53:54.134703Z",
+     "state": "preorder",
+     "price_minor": 345600,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/op-19-en/booster_case",
+   "supplier": "universe-tcg",
+   "product": "op-19-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T12:53:54.134703Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "preorder",
+     "price_minor": 288000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T12:53:54.134703Z",
+     "state": "preorder",
+     "price_minor": 288000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:nosolomerch/eb-07-en/booster_box",
+   "supplier": "nosolomerch",
+   "product": "eb-07-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T10:37:34.986216Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:22Z",
+     "state": "preorder",
+     "price_minor": 11000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/eb-06-en/booster_case",
+   "supplier": "the-one-piece-vault",
+   "product": "eb-06-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T13:44:56Z",
+   "points": [
+    {
+     "at": "2026-12-24T02:33:00Z",
+     "state": "preorder",
+     "price_minor": 306200,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:44:56Z",
+     "state": "preorder",
+     "price_minor": 300400,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-19-en/booster_case",
+   "supplier": "the-one-piece-vault",
+   "product": "op-19-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T13:41:22Z",
+   "points": [
+    {
+     "at": "2026-12-24T00:17:00Z",
+     "state": "preorder",
+     "price_minor": 248700,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:41:22Z",
+     "state": "preorder",
+     "price_minor": 244200,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/op-18-en/booster_box",
+   "supplier": "universe-tcg",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "in_stock",
+     "price_minor": 24000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/sd-01-en/starter_set",
+   "supplier": "universe-tcg",
+   "product": "sd-01-en",
+   "unit": "starter_set",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "in_stock",
+     "price_minor": 4000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/st-31-en/starter_deck",
+   "supplier": "universe-tcg",
+   "product": "st-31-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "in_stock",
+     "price_minor": 2590,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/st-37-en/starter_deck",
+   "supplier": "universe-tcg",
+   "product": "st-37-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "in_stock",
+     "price_minor": 3490,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/st-38-en/starter_deck",
+   "supplier": "universe-tcg",
+   "product": "st-38-en",
+   "unit": "starter_deck",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "in_stock",
+     "price_minor": 3490,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/eb-06-en/booster_box",
+   "supplier": "universe-tcg",
+   "product": "eb-06-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T10:37:34.986216Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "preorder",
+     "price_minor": 28800,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/eb-07-en/booster_box",
+   "supplier": "universe-tcg",
+   "product": "eb-07-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "preorder",
+     "price_minor": 24000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/op-19-en/booster_box",
+   "supplier": "universe-tcg",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T10:37:34.986216Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "preorder",
+     "price_minor": 24000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/op-20-en/booster_box",
+   "supplier": "universe-tcg",
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T12:53:54.134703Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "preorder",
+     "price_minor": 24000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T12:53:54.134703Z",
+     "state": "preorder",
+     "price_minor": 24000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/peb-01-en/booster_box",
+   "supplier": "universe-tcg",
+   "product": "peb-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "preorder",
+     "price_minor": 28800,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasy-sphere/op-16-blister-fr/blister",
+   "supplier": "fantasy-sphere",
+   "product": "op-16-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T20:16:27.323435Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 650,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T20:16:27.323435Z",
+     "state": "unknown",
+     "price_minor": 650,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasy-sphere/op-16-blister-fr/blister_case",
+   "supplier": "fantasy-sphere",
+   "product": "op-16-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-26T23:42:33.719757Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 15600,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T19:03:35.360725Z",
+     "state": "unknown",
+     "price_minor": 15600,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasy-sphere/op-17-blister-fr/blister",
+   "supplier": "fantasy-sphere",
+   "product": "op-17-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T20:23:55.673602Z",
+   "points": [
+    {
+     "at": "2026-10-11T09:52:00Z",
+     "state": "sold_out",
+     "price_minor": 650,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T20:14:28.392339Z",
+     "state": "unknown",
+     "price_minor": 650,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasy-sphere/op-17-blister-fr/blister_case",
+   "supplier": "fantasy-sphere",
+   "product": "op-17-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-26T23:42:33.719757Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T19:03:35.360725Z",
+     "state": "unknown",
+     "price_minor": 650,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasy-sphere/op-18-blister-fr/blister",
+   "supplier": "fantasy-sphere",
+   "product": "op-18-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T20:23:55.673602Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 650,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T20:14:28.392339Z",
+     "state": "unknown",
+     "price_minor": 650,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-16-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "op-16-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:41:49Z",
+   "points": [
+    {
+     "at": "2026-12-24T02:33:00Z",
+     "state": "in_stock",
+     "price_minor": 18000,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:41:49Z",
+     "state": "in_stock",
+     "price_minor": 17600,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:lorenzone/eb-05-blister-fr/blister",
+   "supplier": "lorenzone",
+   "product": "eb-05-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T11:13:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "unknown",
+     "price_minor": 990,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:lorenzone/op-15-blister-fr/blister",
+   "supplier": "lorenzone",
+   "product": "op-15-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T11:13:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "unknown",
+     "price_minor": 990,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:pizzacards-il/prb-02-ja/booster_box",
+   "supplier": "pizzacards-il",
+   "product": "prb-02-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:36:38Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:36:38Z",
+     "state": "in_stock",
+     "price_minor": 45000,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-18-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:42:15Z",
+   "points": [
+    {
+     "at": "2026-12-24T02:33:00Z",
+     "state": "in_stock",
+     "price_minor": 19300,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:42:15Z",
+     "state": "in_stock",
+     "price_minor": 18900,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/eb-05-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "eb-05-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:45:23Z",
+   "points": [
+    {
+     "at": "2026-12-24T02:33:00Z",
+     "state": "in_stock",
+     "price_minor": 19700,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:45:23Z",
+     "state": "in_stock",
+     "price_minor": 19300,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-07-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "op-07-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:47:05Z",
+   "points": [
+    {
+     "at": "2026-12-24T02:33:00Z",
+     "state": "in_stock",
+     "price_minor": 31000,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:47:05Z",
+     "state": "in_stock",
+     "price_minor": 30400,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/op-02-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "op-02-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:05:05Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:35:08Z",
+     "state": "in_stock",
+     "price_minor": 74900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/op-13-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "op-13-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:04:21Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:36:05Z",
+     "state": "in_stock",
+     "price_minor": 57900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/prb-02-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "prb-02-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:04:57Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 35900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/eb-06-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "eb-06-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:44:02.862208Z",
+   "points": [
+    {
+     "at": "2026-12-24T02:33:00Z",
+     "state": "preorder",
+     "price_minor": 26600,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:44:02.862208Z",
+     "state": "preorder",
+     "price_minor": 26100,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-20-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:11:45.057784Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:27:00Z",
+     "state": "preorder",
+     "price_minor": 19700,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:11:45.057784Z",
+     "state": "preorder",
+     "price_minor": 19700,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-21-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "op-21-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:46:02Z",
+   "points": [
+    {
+     "at": "2026-12-24T02:33:00Z",
+     "state": "preorder",
+     "price_minor": 21500,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:46:02Z",
+     "state": "preorder",
+     "price_minor": 21100,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-19-en/booster_box",
+   "supplier": "the-one-piece-vault",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:11:45.057784Z",
+   "points": [
+    {
+     "at": "2026-12-24T02:33:00Z",
+     "state": "preorder",
+     "price_minor": 20600,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:11:45.057784Z",
+     "state": "preorder",
+     "price_minor": 20300,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:jed-cards/op-14-en/booster_box",
+   "supplier": "jed-cards",
+   "product": "op-14-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:00:39Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:35:08Z",
+     "state": "unknown",
+     "price_minor": 84990,
+     "currency": "ILS",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:00:39Z",
+     "state": "in_stock",
+     "price_minor": 84990,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:jed-cards/op-17-en/booster_box",
+   "supplier": "jed-cards",
+   "product": "op-17-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:00:45Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:35:08Z",
+     "state": "in_stock",
+     "price_minor": 139990,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:pizzacards-il/op-13-ja/booster_box",
+   "supplier": "pizzacards-il",
+   "product": "op-13-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:35:32Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:35:32Z",
+     "state": "in_stock",
+     "price_minor": 75000,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:popimon-il/op-14-ja/booster_box",
+   "supplier": "popimon-il",
+   "product": "op-14-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:34:40Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 50000,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:popimon-il/op-15-ja/booster_box",
+   "supplier": "popimon-il",
+   "product": "op-15-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:34:40Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 50000,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:popimon-il/op-17-en/booster_box",
+   "supplier": "popimon-il",
+   "product": "op-17-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:35:08Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:35:08Z",
+     "state": "in_stock",
+     "price_minor": 129900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:popimon-il/prb-02-en/booster_box",
+   "supplier": "popimon-il",
+   "product": "prb-02-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:34:40Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 109900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:smartoys/op-16-blister-fr/blister",
+   "supplier": "smartoys",
+   "product": "op-16-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T11:13:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "unknown",
+     "price_minor": 699,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:smartoys/op-18-blister-fr/blister",
+   "supplier": "smartoys",
+   "product": "op-18-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T11:13:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "unknown",
+     "price_minor": 899,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/eb-03-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "eb-03-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:04:52Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 40900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/eb-04-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "eb-04-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:04:48Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 45900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/op-12-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "op-12-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:05:01Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 46900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/op-17-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "op-17-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:04:35Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 31900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/op-18-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "op-18-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:04:26Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 24900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:jed-cards/eb-05-en/booster_box",
+   "supplier": "jed-cards",
+   "product": "eb-05-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:00:51Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:35:32Z",
+     "state": "in_stock",
+     "price_minor": 119990,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:jed-cards/op-16-en/booster_box",
+   "supplier": "jed-cards",
+   "product": "op-16-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:00:57Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:35:08Z",
+     "state": "unknown",
+     "price_minor": 84990,
+     "currency": "ILS",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T11:48:37Z",
+     "state": "in_stock",
+     "price_minor": 84990,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:popimon-il/op-18-ja/booster_box",
+   "supplier": "popimon-il",
+   "product": "op-18-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:34:40Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 35000,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/eb-05-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "eb-05-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:04:30Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "in_stock",
+     "price_minor": 43000,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcg-europe/eb-06-ja/booster_box",
+   "supplier": "tcg-europe",
+   "product": "eb-06-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T15:03:25.178594Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 9900,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:03:25.178594Z",
+     "state": "preorder",
+     "price_minor": 9900,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcg-europe/op-19-ja/booster_box",
+   "supplier": "tcg-europe",
+   "product": "op-19-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T15:03:25.178594Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 9900,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:03:25.178594Z",
+     "state": "preorder",
+     "price_minor": 9900,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:brickznmore/op-18-en/booster_box",
+   "supplier": "brickznmore",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:43:48Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 17000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:decks-y-mazos/op-17-en/booster_box",
+   "supplier": "decks-y-mazos",
+   "product": "op-17-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T10:22:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 550000,
+     "currency": "MXN",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:decks-y-mazos/op-18-en/booster_box",
+   "supplier": "decks-y-mazos",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T10:22:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "in_stock",
+     "price_minor": 368000,
+     "currency": "MXN",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:brickznmore/op-20-en/booster_box",
+   "supplier": "brickznmore",
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:40:35Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 20000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:brickznmore/op-19-en/booster_box",
+   "supplier": "brickznmore",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T15:03:25.178594Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 20000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:03:25.178594Z",
+     "state": "preorder",
+     "price_minor": 20000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/op-14-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "op-14-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:36:05Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:36:05Z",
+     "state": "unknown",
+     "price_minor": 29900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/op-15-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "op-15-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:34:40Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "unknown",
+     "price_minor": 29900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:tcgisrael/op-16-ja/booster_box",
+   "supplier": "tcgisrael",
+   "product": "op-16-ja",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T11:34:40Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:34:40Z",
+     "state": "unknown",
+     "price_minor": 27900,
+     "currency": "ILS",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:god-pack-games/op-17-blister-en/blister",
+   "supplier": "god-pack-games",
+   "product": "op-17-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-24T19:42:35Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:42:35Z",
+     "state": "unknown",
+     "price_minor": 3000,
+     "currency": "CAD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/op-20-en/booster_case",
+   "supplier": "oupi",
+   "product": "op-20-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-27T00:00:36.457870Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 142890,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:43:13.100485Z",
+     "state": "sold_out",
+     "price_minor": 142890,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/op-21-en/booster_case",
+   "supplier": "oupi",
+   "product": "op-21-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-27T00:00:36.457870Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 142890,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:43:13.100485Z",
+     "state": "sold_out",
+     "price_minor": 142890,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:ilan-tcg-belgium/op-17-blister-fr/blister_case",
+   "supplier": "ilan-tcg-belgium",
+   "product": "op-17-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-27T00:20:52.276401Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 17995,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T19:03:35.360725Z",
+     "state": "sold_out",
+     "price_minor": 17995,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/op-20-en/booster_box",
+   "supplier": "oupi",
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:23:46.675981Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 11976,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:23:46.675981Z",
+     "state": "sold_out",
+     "price_minor": 11976,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:oupi/op-21-en/booster_box",
+   "supplier": "oupi",
+   "product": "op-21-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:43:13.100485Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 11976,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:43:13.100485Z",
+     "state": "sold_out",
+     "price_minor": 11976,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fnac/op-18-blister-fr/blister",
+   "supplier": "fnac",
+   "product": "op-18-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T12:20:00Z",
+   "points": [
+    {
+     "at": "2026-12-21T06:42:00Z",
+     "state": "in_stock",
+     "price_minor": 599,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T12:20:00Z",
+     "state": "sold_out",
+     "price_minor": 599,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:miniature-market/op-19-en/booster_box",
+   "supplier": "miniature-market",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T17:57:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T17:57:00Z",
+     "state": "sold_out",
+     "price_minor": 11999,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:miniature-market/op-20-en/booster_box",
+   "supplier": "miniature-market",
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:38:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T14:38:00Z",
+     "state": "sold_out",
+     "price_minor": 11999,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:kebabjabs-card-cave/op-16-blister-en/blister",
+   "supplier": "kebabjabs-card-cave",
+   "product": "op-16-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-24T19:41:25Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:41:25Z",
+     "state": "sold_out",
+     "price_minor": 1800,
+     "currency": "AUD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/op-17-en/booster_box",
+   "supplier": "universe-tcg",
+   "product": "op-17-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "sold_out",
+     "price_minor": 12000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-uncommon-shop/op-20-en/booster_box",
+   "supplier": "the-uncommon-shop",
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:44:02.862208Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 12995,
+     "currency": "CHF",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:44:02.862208Z",
+     "state": "sold_out",
+     "price_minor": 12995,
+     "currency": "CHF",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:awesome-card-shop/op-17-blister-en/blister",
+   "supplier": "awesome-card-shop",
+   "product": "op-17-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-26T23:06:18.218311Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:41:25Z",
+     "state": "sold_out",
+     "price_minor": 1475,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T20:54:50.127333Z",
+     "state": "sold_out",
+     "price_minor": 1475,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:avacyn-tcg/eb-06-en/booster_box",
+   "supplier": "avacyn-tcg",
+   "product": "eb-06-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:45:19Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 15999,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-uncommon-shop/op-19-en/booster_box",
+   "supplier": "the-uncommon-shop",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:44:02.862208Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 12995,
+     "currency": "CHF",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:44:02.862208Z",
+     "state": "sold_out",
+     "price_minor": 12995,
+     "currency": "CHF",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:p-rex-hobby/eb-05-en/booster_box",
+   "supplier": "p-rex-hobby",
+   "product": "eb-05-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T13:04:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T13:04:00Z",
+     "state": "sold_out",
+     "price_minor": 18100,
+     "currency": "CAD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:p-rex-hobby/op-18-en/booster_box",
+   "supplier": "p-rex-hobby",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T13:04:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T13:04:00Z",
+     "state": "sold_out",
+     "price_minor": 18100,
+     "currency": "CAD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:p-rex-hobby/op-19-en/booster_box",
+   "supplier": "p-rex-hobby",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-23T13:04:00Z",
+   "points": [
+    {
+     "at": "2026-12-23T13:04:00Z",
+     "state": "sold_out",
+     "price_minor": 18100,
+     "currency": "CAD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:fantasiacards/op-17-en/booster_box",
+   "supplier": "fantasiacards",
+   "product": "op-17-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:46:38Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:07:38Z",
+     "state": "sold_out",
+     "price_minor": 26999,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:p-rex-hobby/op-20-en/booster_box",
+   "supplier": "p-rex-hobby",
+   "product": "op-20-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T15:03:25.178594Z",
+   "points": [
+    {
+     "at": "2026-12-23T13:04:00Z",
+     "state": "sold_out",
+     "price_minor": 18300,
+     "currency": "CAD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:03:25.178594Z",
+     "state": "sold_out",
+     "price_minor": 18300,
+     "currency": "CAD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:p-rex-hobby/peb-01-en/booster_box",
+   "supplier": "p-rex-hobby",
+   "product": "peb-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T15:04:55.259368Z",
+   "points": [
+    {
+     "at": "2026-12-23T13:04:00Z",
+     "state": "sold_out",
+     "price_minor": 15500,
+     "currency": "CAD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:04:55.259368Z",
+     "state": "sold_out",
+     "price_minor": 15500,
+     "currency": "CAD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-one-piece-vault/op-21-en/booster_case",
+   "supplier": "the-one-piece-vault",
+   "product": "op-21-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T14:44:02.862208Z",
+   "points": [
+    {
+     "at": "2026-12-24T02:33:00Z",
+     "state": "sold_out",
+     "price_minor": 251100,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:44:02.862208Z",
+     "state": "sold_out",
+     "price_minor": 246400,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:pullnbangrz/op-13-blister-en/blister",
+   "supplier": "pullnbangrz",
+   "product": "op-13-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-24T19:41:25Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:41:25Z",
+     "state": "sold_out",
+     "price_minor": 2299,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:banana-games/eb-06-en/booster_case",
+   "supplier": "banana-games",
+   "product": "eb-06-en",
+   "unit": "booster_case",
+   "checked_at": "2026-12-24T00:06:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T00:06:00Z",
+     "state": "sold_out",
+     "price_minor": 419995,
+     "currency": "CAD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:aquitaz/op-17-en/booster_box",
+   "supplier": "aquitaz",
+   "product": "op-17-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:41:00Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 239900,
+     "currency": "SEK",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:the-uncommon-shop/peb-01-en/booster_box",
+   "supplier": "the-uncommon-shop",
+   "product": "peb-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T15:00:17.314973Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 12995,
+     "currency": "CHF",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:00:17.314973Z",
+     "state": "sold_out",
+     "price_minor": 12995,
+     "currency": "CHF",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/eb-05-blister-fr/blister",
+   "supplier": "playshop",
+   "product": "eb-05-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T22:51:46.286154Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 1000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T21:30:38.388143Z",
+     "state": "sold_out",
+     "price_minor": 1000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/eb-05-blister-fr/blister_case",
+   "supplier": "playshop",
+   "product": "eb-05-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-25T01:07:58.822252Z",
+   "points": [
+    {
+     "at": "2026-10-27T10:37:00Z",
+     "state": "sold_out",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T18:35:21.761983Z",
+     "state": "sold_out",
+     "price_minor": 16400,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/op-12-blister-fr/blister_case",
+   "supplier": "playshop",
+   "product": "op-12-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-24T19:33:39.260879Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 18700,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T19:33:39.260879Z",
+     "state": "sold_out",
+     "price_minor": 18700,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/op-13-blister-fr/blister_case",
+   "supplier": "playshop",
+   "product": "op-13-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-24T13:42:50Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 30700,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/op-15-blister-fr/blister",
+   "supplier": "playshop",
+   "product": "op-15-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T21:30:38.388143Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 1200,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T21:30:38.388143Z",
+     "state": "sold_out",
+     "price_minor": 1200,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/op-15-blister-fr/blister_case",
+   "supplier": "playshop",
+   "product": "op-15-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-24T13:40:39Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 17600,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/op-16-blister-fr/blister",
+   "supplier": "playshop",
+   "product": "op-16-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T22:51:46.286154Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 900,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T21:30:38.388143Z",
+     "state": "sold_out",
+     "price_minor": 900,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/op-16-blister-fr/blister_case",
+   "supplier": "playshop",
+   "product": "op-16-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-24T21:30:38.388143Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 17100,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T18:35:21.761983Z",
+     "state": "sold_out",
+     "price_minor": 17100,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/op-17-blister-fr/blister",
+   "supplier": "playshop",
+   "product": "op-17-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T13:42:11Z",
+   "points": [
+    {
+     "at": "2026-10-10T08:52:00Z",
+     "state": "sold_out",
+     "price_minor": 690,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:42:11Z",
+     "state": "sold_out",
+     "price_minor": 950,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/op-17-blister-fr/blister_case",
+   "supplier": "playshop",
+   "product": "op-17-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-24T18:35:21.761983Z",
+   "points": [
+    {
+     "at": "2026-11-14T22:49:00Z",
+     "state": "sold_out",
+     "price_minor": 25400,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:44:25Z",
+     "state": "sold_out",
+     "price_minor": 20400,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T18:35:21.761983Z",
+     "state": "sold_out",
+     "price_minor": 20400,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/op-18-blister-fr/blister",
+   "supplier": "playshop",
+   "product": "op-18-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T20:14:28.392339Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T20:14:28.392339Z",
+     "state": "sold_out",
+     "price_minor": 250,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/op-18-blister-fr/blister_case",
+   "supplier": "playshop",
+   "product": "op-18-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-24T18:35:21.761983Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": null,
+     "currency": null,
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T18:35:21.761983Z",
+     "state": "sold_out",
+     "price_minor": 13800,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/prb-02-blister-fr/blister",
+   "supplier": "playshop",
+   "product": "prb-02-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-24T13:40:14Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 1500,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:playshop/prb-02-blister-fr/blister_case",
+   "supplier": "playshop",
+   "product": "prb-02-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-24T13:46:16Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 23500,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:avacyn-tcg/op-19-en/booster_box",
+   "supplier": "avacyn-tcg",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T15:03:25.178594Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 14999,
+     "currency": "USD",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T15:03:25.178594Z",
+     "state": "sold_out",
+     "price_minor": 14999,
+     "currency": "USD",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:s-games/op-18-en/booster_box",
+   "supplier": "s-games",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:47:27Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 14900,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:figurines-goodies/op-12-blister-fr/blister_case",
+   "supplier": "figurines-goodies",
+   "product": "op-12-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-26T23:12:45.146227Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 19990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T19:03:35.360725Z",
+     "state": "sold_out",
+     "price_minor": 19990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:figurines-goodies/op-13-blister-fr/blister_case",
+   "supplier": "figurines-goodies",
+   "product": "op-13-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-27T00:00:36.457870Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 23990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T19:03:35.360725Z",
+     "state": "sold_out",
+     "price_minor": 23990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:figurines-goodies/op-14-blister-fr/blister_case",
+   "supplier": "figurines-goodies",
+   "product": "op-14-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-27T00:00:36.457870Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 17990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T19:03:35.360725Z",
+     "state": "sold_out",
+     "price_minor": 17990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:figurines-goodies/prb-02-blister-fr/blister",
+   "supplier": "figurines-goodies",
+   "product": "prb-02-blister-fr",
+   "unit": "blister",
+   "checked_at": "2026-12-26T23:12:45.146227Z",
+   "points": [
+    {
+     "at": "2026-12-24T11:13:00Z",
+     "state": "sold_out",
+     "price_minor": 790,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T20:00:06.784911Z",
+     "state": "sold_out",
+     "price_minor": 790,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:toywiz/op-09-blister-en/blister",
+   "supplier": "toywiz",
+   "product": "op-09-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-24T19:40:40Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:40:40Z",
+     "state": "sold_out",
+     "price_minor": 1199,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:toywiz/op-13-blister-en/blister",
+   "supplier": "toywiz",
+   "product": "op-13-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-24T19:40:40Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:40:40Z",
+     "state": "sold_out",
+     "price_minor": 3999,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:toywiz/op-15-blister-en/blister",
+   "supplier": "toywiz",
+   "product": "op-15-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-24T19:43:10Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:43:10Z",
+     "state": "sold_out",
+     "price_minor": 1699,
+     "currency": "USD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:s-games/eb-05-en/booster_box",
+   "supplier": "s-games",
+   "product": "eb-05-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:40:27Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 16000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:lorenzone/op-15-blister-fr/blister_case",
+   "supplier": "lorenzone",
+   "product": "op-15-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-25T01:07:58.822252Z",
+   "points": [
+    {
+     "at": "2026-12-20T12:33:00Z",
+     "state": "sold_out",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T18:35:21.761983Z",
+     "state": "sold_out",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:lorenzone/op-16-blister-fr/blister_case",
+   "supplier": "lorenzone",
+   "product": "op-16-blister-fr",
+   "unit": "blister_case",
+   "checked_at": "2026-12-24T19:33:39.260879Z",
+   "points": [
+    {
+     "at": "2026-10-15T22:56:00Z",
+     "state": "sold_out",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T19:33:39.260879Z",
+     "state": "sold_out",
+     "price_minor": 14990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/eb-06-en/booster_box",
+   "supplier": "masterpacks",
+   "product": "eb-06-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:43:13.100485Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 16990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:43:13.100485Z",
+     "state": "sold_out",
+     "price_minor": 16990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:masterpacks/peb-01-en/booster_box",
+   "supplier": "masterpacks",
+   "product": "peb-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:43:13.100485Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 17990,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:43:13.100485Z",
+     "state": "sold_out",
+     "price_minor": 17990,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:chase-station/op-17-blister-en/blister",
+   "supplier": "chase-station",
+   "product": "op-17-blister-en",
+   "unit": "blister",
+   "checked_at": "2026-12-24T19:41:55Z",
+   "points": [
+    {
+     "at": "2026-12-24T19:41:55Z",
+     "state": "sold_out",
+     "price_minor": 3000,
+     "currency": "CAD",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:s-games/op-19-en/booster_box",
+   "supplier": "s-games",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:44:02.862208Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 18900,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:44:02.862208Z",
+     "state": "sold_out",
+     "price_minor": 18900,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:s-games/peb-01-en/booster_box",
+   "supplier": "s-games",
+   "product": "peb-01-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T14:44:02.862208Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 23000,
+     "currency": "EUR",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T14:44:02.862208Z",
+     "state": "sold_out",
+     "price_minor": 23000,
+     "currency": "EUR",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:aquitaz/op-18-en/booster_box",
+   "supplier": "aquitaz",
+   "product": "op-18-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:40:56Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 239900,
+     "currency": "SEK",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:aquitaz/op-19-en/booster_box",
+   "supplier": "aquitaz",
+   "product": "op-19-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:43:13.100485Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "preorder",
+     "price_minor": 229900,
+     "currency": "SEK",
+     "method": "research"
+    },
+    {
+     "at": "2026-12-24T13:43:13.100485Z",
+     "state": "sold_out",
+     "price_minor": 229900,
+     "currency": "SEK",
+     "method": "monitoring"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/eb-05-en/booster_box",
+   "supplier": "universe-tcg",
+   "product": "eb-05-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "sold_out",
+     "price_minor": 19800,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:universe-tcg/op-16-en/booster_box",
+   "supplier": "universe-tcg",
+   "product": "op-16-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T09:09:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T09:09:18Z",
+     "state": "sold_out",
+     "price_minor": 24000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:brickznmore/op-17-en/booster_box",
+   "supplier": "brickznmore",
+   "product": "op-17-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:43:27Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 15000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  },
+  {
+   "offer": "offer:brickznmore/eb-05-en/booster_box",
+   "supplier": "brickznmore",
+   "product": "eb-05-en",
+   "unit": "booster_box",
+   "checked_at": "2026-12-24T13:41:18Z",
+   "points": [
+    {
+     "at": "2026-12-24T10:22:00Z",
+     "state": "sold_out",
+     "price_minor": 18000,
+     "currency": "EUR",
+     "method": "research"
+    }
+   ]
+  }
+ ]
+}

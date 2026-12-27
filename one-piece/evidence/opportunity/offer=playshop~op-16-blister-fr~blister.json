@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/op-16-blister-fr/blister",
+ "title": {
+  "en": "OP-16 blister at PlayShop",
+  "he": "OP-16 בליסטר ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/one-piece-blister-l-heure-de-la-bataille-decisive-op-16",
+ "supplier": "playshop",
+ "product": "op-16-blister-fr",
+ "unit": "blister",
+ "updated_at": "2026-12-24T22:51:46.286154Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-blister-l-heure-de-la-bataille-decisive-op-16",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:30:38.388143Z",
+    "last_at": "2026-12-24T22:51:46.286154Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51669855506.1",
+    "last_run": "github:51680942665.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-blister-l-heure-de-la-bataille-decisive-op-16",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:43:18Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 9.00",
+    "he": null,
+    "amount": {
+     "minor": 900,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-blister-l-heure-de-la-bataille-decisive-op-16",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:30:38.388143Z",
+    "last_at": "2026-12-24T22:51:46.286154Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51669855506.1",
+    "last_run": "github:51680942665.1",
+    "confidence": "medium",
+    "fingerprint": "bb870bf432262a74"
+   },
+   {
+    "value": "EUR 9.00",
+    "he": null,
+    "amount": {
+     "minor": 900,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-blister-l-heure-de-la-bataille-decisive-op-16",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:43:18Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bb870bf432262a74"
+   }
+  ],
+  "title": [
+   {
+    "value": "Blister - L'Heure de la Bataille Décisive / OP-16",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-blister-l-heure-de-la-bataille-decisive-op-16",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:43:18Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "fa807e49c81902ff"
+   }
+  ]
+ }
+}

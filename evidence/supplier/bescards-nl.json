@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "bescards-nl",
+ "title": {
+  "en": "BesCards",
+  "he": "BesCards"
+ },
+ "url": "https://www.bescards.com/",
+ "supplier": "bescards-nl",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T09:31:19Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "Pre-order dates and prices can change. When stock is short it may be shared out, and it tells the buyers.",
+    "he": "תאריכים ומחירים בהזמנה מוקדמת יכולים להשתנות. כשהמלאי קטן ייתכן שהוא יחולק, והיא מודיעה לקונים.",
+    "amount": null,
+    "url": "https://www.bescards.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:23:00Z",
+    "last_at": "2026-12-26T09:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8bf99fb2d4d73f61"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Private buyers may return an order within 14 days of getting it. A sealed product whose seal was broken cannot be returned.",
+    "he": "לקוח פרטי יכול להחזיר הזמנה תוך 14 יום מקבלתה. אי אפשר להחזיר מוצר סגור שהאריזה שלו נפתחה.",
+    "amount": null,
+    "url": "https://www.bescards.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:23:00Z",
+    "last_at": "2026-12-26T09:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "738cb7fcb8c6bc90"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.bescards.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:33:00Z",
+    "last_at": "2026-12-25T22:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "The price is calculated at checkout, with duties and taxes collected there.",
+    "he": "המחיר מחושב בקופה, והמכס והמיסים נגבים שם.",
+    "amount": null,
+    "url": "https://www.bescards.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:33:00Z",
+    "last_at": "2026-12-25T22:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "232e65e89c4100e2"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among its payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://www.bescards.com/",
+    "excerpt": null,
+    "first_at": "2026-12-26T05:12:00Z",
+    "last_at": "2026-12-26T05:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84e79ba9e3dbf747"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa, Mastercard and American Express.",
+    "he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+    "amount": null,
+    "url": "https://www.bescards.com/",
+    "excerpt": null,
+    "first_at": "2026-12-26T05:12:00Z",
+    "last_at": "2026-12-26T05:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2f28300a3a19351"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.4 of 5, 6,125 reviews",
+    "he": "4.4 מתוך 5, 6,125 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/bescards.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5328921157d06bf7"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise fast shipping. One buyer writes that an order was never sent. Buyers praise good packing. Some buyers received dented or squashed boxes.",
+    "he": "קונים משבחים משלוח מהיר. קונה אחד כותב שהזמנה מעולם לא נשלחה. קונים משבחים אריזה טובה. חלק מהקונים קיבלו בוקסים מעוכים.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/bescards.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b28466bfcffb03dd"
+   }
+  ]
+ }
+}

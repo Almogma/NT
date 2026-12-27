@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:p-rex-hobby/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at P-Rex Hobby",
+  "he": "NT-01 בוקס בוסטרים ב-P-Rex Hobby"
+ },
+ "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+ "supplier": "p-rex-hobby",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T23:04:46.330290Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:39:34.861499Z",
+    "last_at": "2026-12-26T23:04:46.330290Z",
+    "times": 97,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:35:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941188Z",
+    "last_at": "2026-12-24T04:30:34.941188Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 183.00",
+    "he": null,
+    "amount": {
+     "minor": 18300,
+     "currency": "CAD"
+    },
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:39:34.861499Z",
+    "last_at": "2026-12-26T23:04:46.330290Z",
+    "times": 97,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "0c322be4215c2194"
+   },
+   {
+    "value": "CAD 183.00",
+    "he": null,
+    "amount": {
+     "minor": 18300,
+     "currency": "CAD"
+    },
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941188Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0c322be4215c2194"
+   }
+  ],
+  "title": [
+   {
+    "value": "NARUTO CG NT-01 ENTER: NARUTO UZUMAKI BOOSTER",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T13:39:21Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0914d02bdf335d04"
+   }
+  ]
+ }
+}

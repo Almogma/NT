@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gamers-empyrean",
+ "title": {
+  "en": "Gamer's Empyrean",
+  "he": "Gamer's Empyrean"
+ },
+ "url": "https://gamersempyrean.com/",
+ "supplier": "gamers-empyrean",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T10:40:11Z",
+ "facts": {
+  "reviews/google": [
+   {
+    "value": "5 of 5, 69 reviews",
+    "he": "5 מתוך 5, 69 ביקורות",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/gamers-empyrean-orange-park-fl",
+    "excerpt": null,
+    "first_at": "2026-12-26T10:40:11Z",
+    "last_at": "2026-12-26T10:40:11Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "98b069809fb883f7"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "A visitor praises a clean, spacious store and very nice people.",
+    "he": "מבקר משבח חנות נקייה ומרווחת ואנשים נחמדים מאוד.",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/gamers-empyrean-orange-park-fl",
+    "excerpt": null,
+    "first_at": "2026-12-26T10:40:11Z",
+    "last_at": "2026-12-26T10:40:11Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "49b0632e5b4d578a"
+   }
+  ]
+ }
+}

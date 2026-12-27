@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:stalozaidimai/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Stalozaidimai.EU",
+  "he": "NT-01 בוקס בוסטרים ב-Stalozaidimai.EU"
+ },
+ "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+ "supplier": "stalozaidimai",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T16:27:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:23:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 149.00",
+    "he": null,
+    "amount": {
+     "minor": 14900,
+     "currency": "EUR"
+    },
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:23:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "588d72bae9575ff2"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "3",
+    "he": null,
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:23:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "1121cfccd5913f0a"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game ENTER: Naruto Uzumaki NT-01 Booster Display (24 Packs) - EN",
+    "he": null,
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:41:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "0b343d5c639f65ec"
+   }
+  ]
+ }
+}

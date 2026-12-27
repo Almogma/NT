@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "jp-general-2",
+ "title": {
+  "en": "Premium Bandai general post-event sale",
+  "he": "מכירה כללית ב-Premium Bandai אחרי האירוע"
+ },
+ "url": "https://www.bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T10:24:30Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-03-15",
+    "he": null,
+    "amount": null,
+    "url": "https://www.bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T09:54:00Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1023",
+    "confidence": "high",
+    "fingerprint": "2f726fe557cf08ef"
+   }
+  ],
+  "end": [
+   {
+    "value": "2027-04-04",
+    "he": null,
+    "amount": null,
+    "url": "https://www.bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T09:54:00Z",
+    "last_at": "2026-12-26T10:24:30Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1023",
+    "confidence": "high",
+    "fingerprint": "5cadd253195b481c"
+   }
+  ]
+ }
+}

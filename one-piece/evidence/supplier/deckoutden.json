@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "deckoutden",
+ "title": {
+  "en": "DeckOutDen",
+  "he": "DeckOutDen"
+ },
+ "url": "https://linktr.ee/deckoutden",
+ "supplier": "deckoutden",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T11:31:00Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "The deposit is RM50 a box or RM300 a carton.",
+    "he": "המקדמה היא RM50 לבוקס או RM300 לקייס.",
+    "amount": null,
+    "url": "https://www.facebook.com/deckoutden/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:31:00Z",
+    "last_at": "2026-12-24T11:31:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "275c45d9e662903b"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Boosters are sold only to buyers of a Starter Deck. The post does not say how many or at what price.",
+    "he": "בוקסים נמכרים רק למי שקונה חפיסת Starter. בפוסט לא כתוב כמה ובאיזה מחיר.",
+    "amount": null,
+    "url": "https://www.facebook.com/deckoutden/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:31:00Z",
+    "last_at": "2026-12-24T11:31:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c55c03be6178a86d"
+   }
+  ]
+ }
+}

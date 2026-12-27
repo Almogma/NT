@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tak-games-au",
+ "title": {
+  "en": "TAK Games",
+  "he": "TAK Games"
+ },
+ "url": "https://store.tak-games.com.au/",
+ "supplier": "tak-games-au",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T13:03:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://store.tak-games.com.au/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:53:00Z",
+    "last_at": "2026-12-24T12:53:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://store.tak-games.com.au/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:53:00Z",
+    "last_at": "2026-12-24T12:53:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An accepted order may not be possible to cancel. The shop may cancel if its supplier cannot deliver.",
+    "he": "ייתכן שלא יהיה אפשר לבטל הזמנה שאושרה. החנות יכולה לבטל אם הספק שלה לא מספק.",
+    "amount": null,
+    "url": "https://store.tak-games.com.au/pages/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a7670a97defcd6e5"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened items can be returned within 30 days for a full refund.",
+    "he": "אפשר להחזיר מוצר סגור תוך 30 יום ולקבל החזר מלא.",
+    "amount": null,
+    "url": "https://store.tak-games.com.au/pages/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "94d0b2df0e09cfcb"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://store.tak-games.com.au/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://store.tak-games.com.au/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.1 of 5, 2 reviews",
+    "he": "3.1 מתוך 5, 2 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.tak-games.com.au",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2490864ff307b334"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "An order did not arrive and messages went unanswered. A buyer says three paid booster boxes were cancelled without a refund.",
+    "he": "הזמנה לא הגיעה והודעות נשארו בלי מענה. קונה טוען ששלושה בוקסים ששולמו בוטלו בלי החזר.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.tak-games.com.au",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "3524548c189a9f71"
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:dracoon/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Dracoon",
+  "he": "NT-01 בוקס בוסטרים ב-Dracoon"
+ },
+ "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
+ "supplier": "dracoon",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T16:27:51.823024Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-26T16:27:51.823024Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 139.99",
+    "he": null,
+    "amount": {
+     "minor": 13999,
+     "currency": "EUR"
+    },
+    "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:51.823024Z",
+    "last_at": "2026-12-26T16:27:51.823024Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-1623",
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "99c3ac8cb62bcc54"
+   }
+  ]
+ }
+}

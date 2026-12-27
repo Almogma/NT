@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcghaven",
+ "title": {
+  "en": "TCG Haven",
+  "he": "TCG Haven"
+ },
+ "url": "https://tcghaven.nl/",
+ "supplier": "tcghaven",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T16:27:22Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Delivery expected 4 to 12 weeks after release. Cancelling is generally not possible until 12 weeks after release.",
+    "he": "אספקה צפויה 4 עד 12 שבועות אחרי ההשקה. ככלל אי אפשר לבטל עד 12 שבועות אחרי ההשקה.",
+    "amount": null,
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T01:20:00Z",
+    "last_at": "2026-12-23T01:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f3cba682ab76faf1"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "risks/long_lockup": [
+   {
+    "value": "Payment can be locked for up to 12 weeks after release, and a later refund may be at market price.",
+    "he": "הכסף עלול להיות נעול עד 12 שבועות אחרי ההשקה, והחזר מאוחר עשוי להיות לפי מחיר השוק.",
+    "amount": null,
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T01:20:00Z",
+    "last_at": "2026-12-23T01:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0a7c2b90378706d8"
+   }
+  ],
+  "allocation": [
+   {
+    "value": "Pre-orders are not guaranteed. If the supplier delivers less, the order may be changed or cancelled.",
+    "he": "ההזמנות המוקדמות לא מובטחות. אם הספק מספק פחות, ההזמנה עלולה להשתנות או להתבטל.",
+    "amount": null,
+    "url": "https://tcghaven.nl/pages/pre-order-terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "05de4a4227f43a0a"
+   }
+  ],
+  "refund": [
+   {
+    "value": "The full amount is returned when the supplier cuts the allocation.",
+    "he": "הסכום מוחזר במלואו אם הספק מקצץ את ההקצאה.",
+    "amount": null,
+    "url": "https://tcghaven.nl/pages/pre-order-terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "32200357efb8712f"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are the payment methods the shop lists.",
+    "he": "כרטיסי אשראי וחיוב הם אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://tcghaven.nl/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bb5c39def8b03ab7"
+   }
+  ]
+ }
+}

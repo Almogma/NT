@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:prime-game-it/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Prime Game",
+  "he": "ST-03 חפיסת התחלה ב-Prime Game"
+ },
+ "url": "https://www.primegame.it/Product/149616/Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG",
+ "supplier": "prime-game-it",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-25T16:28:27.653426Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://www.primegame.it/Product/149616/Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:01:00Z",
+    "last_at": "2026-12-25T16:28:27.653426Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-1623",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 25.00",
+    "he": null,
+    "amount": {
+     "minor": 2500,
+     "currency": "EUR"
+    },
+    "url": "https://www.primegame.it/Product/149616/Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:01:00Z",
+    "last_at": "2026-12-25T16:28:27.653426Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-1623",
+    "confidence": "low",
+    "fingerprint": "a0c3a4d98fdfce80"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game Beginners Deck Gaara [ST-03] ENG",
+    "he": null,
+    "amount": null,
+    "url": "https://www.primegame.it/Product/149616/Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:01:00Z",
+    "last_at": "2026-12-25T16:28:07Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-1623",
+    "confidence": "low",
+    "fingerprint": "201d067bec016617"
+   }
+  ]
+ }
+}

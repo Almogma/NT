@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "limited-set-ja",
+ "title": {
+  "en": "Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha",
+  "he": "Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha"
+ },
+ "url": "https://www.naruto-cardgame.com/jp/products/decks/starter-set.php",
+ "supplier": null,
+ "product": "limited-set-ja",
+ "unit": null,
+ "updated_at": "2026-12-22T21:09:00Z",
+ "facts": {
+  "name": [
+   {
+    "value": "Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/starter-set.php",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "576a506c55bdb4d1"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-04-10",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/starter-set.php",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "670d69ef95527863"
+   }
+  ],
+  "sold_in/japan": [
+   {
+    "value": "JP",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e7b93c2e1441e829"
+   }
+  ]
+ }
+}

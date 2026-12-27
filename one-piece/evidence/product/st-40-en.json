@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-40-en",
+ "title": {
+  "en": "ST-40 Starter Deck ST-40",
+  "he": "ST-40 Starter Deck ST-40"
+ },
+ "url": "https://www.turolgames.com/en/one-piece-tcg/134385-one-piece-card-game-st-40-starter-deck-1-decks-english",
+ "supplier": null,
+ "product": "st-40-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:08:23Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-40",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134385-one-piece-card-game-st-40-starter-deck-1-decks-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T09:08:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "2c5772600497ce4a"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck ST-40",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134385-one-piece-card-game-st-40-starter-deck-1-decks-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T09:08:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "feb6a619b2ad37bc"
+   }
+  ]
+ }
+}

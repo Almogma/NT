@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "jazeel",
+ "title": {
+  "en": "Jazeel",
+  "he": "Jazeel"
+ },
+ "url": "https://jazeelme.com/",
+ "supplier": "jazeel",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T16:28:07Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Business partners apply through a form that asks for company name, business type and country.",
+    "he": "שותפים עסקיים פונים בטופס שמבקש שם חברה, סוג עסק ומדינה.",
+    "amount": null,
+    "url": "https://jazeelme.com/pages/be-a-business-partner",
+    "excerpt": "Become Our Partner",
+    "first_at": "2026-12-23T18:59:36Z",
+    "last_at": "2026-12-23T18:59:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "32fab28cead31279"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa and Mastercard, in UAE dirhams.",
+    "he": "מקבל Visa ו-Mastercard, בדירהם של איחוד האמירויות.",
+    "amount": null,
+    "url": "https://jazeelme.com/pages/terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-25T16:28:07Z",
+    "last_at": "2026-12-25T16:28:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e04254918952ffab"
+   }
+  ]
+ }
+}

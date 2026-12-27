@@ -1,0 +1,301 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "up-next-hk",
+ "title": {
+  "en": "Up Next",
+  "he": "Up Next"
+ },
+ "url": "https://zh.up-next.com.hk/",
+ "supplier": "up-next-hk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If supply falls short, the deposit is returned.",
+    "he": "אם האספקה לא מספיקה, המקדמה מוחזרת.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e52fc772e78510c9"
+   }
+  ],
+  "deposit": [
+   {
+    "value": "A pre-order takes a deposit and cannot be cancelled, changed or refunded once confirmed.",
+    "he": "הזמנה מוקדמת דורשת מקדמה, ואחרי אישור אי אפשר לבטל, לשנות או לקבל החזר.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bfbd9755fffcb033"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Other cancellations may cost HK$100 or 5% of the order, whichever is higher. Returns are accepted within 7 days of delivery.",
+    "he": "ביטול הזמנה אחרת עשוי לעלות HK$100 או 5% מההזמנה, הגבוה מביניהם. החזרות מתקבלות עד 7 ימים מהמסירה.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/pages/return-policy",
+    "excerpt": "an admin charge (100HKD or 5% of the total of the order, whichever is higher) may apply",
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "24f6ac0183cfebe8"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "If supply falls short, the deposit is returned.",
+    "he": "אם האספקה לא מספיקה, המקדמה מוחזרת.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e52fc772e78510c9"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "A pre-order takes a deposit and cannot be cancelled, changed or refunded once confirmed.",
+    "he": "הזמנה מוקדמת דורשת מקדמה, ואחרי אישור אי אפשר לבטל, לשנות או לקבל החזר.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bfbd9755fffcb033"
+   }
+  ],
+  "allocation_terms/deposit": [
+   {
+    "value": "If supply falls short, the deposit is returned.",
+    "he": "אם האספקה לא מספיקה, המקדמה מוחזרת.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e52fc772e78510c9"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/pages/delivery-shipping",
+    "excerpt": "國際運輸送貨",
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1a4db348a75114fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, FedEx, SF Express, UPS",
+    "he": null,
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/pages/delivery-shipping",
+    "excerpt": "國際運輸送貨",
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c67fc84e60787a8e"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "International delivery costs HK$500, or HK$1,000 for large or heavy items such as a case.",
+    "he": "משלוח בינלאומי עולה HK$500, או HK$1,000 לפריט גדול או כבד כמו קייס.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/pages/delivery-shipping",
+    "excerpt": "國際運輸送貨 (大件、過重產品)",
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b580a2a2e89da4f0"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "The couriers it uses include tracking.",
+    "he": "השליחים שהיא עובדת איתם כוללים מעקב.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/pages/delivery-shipping",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9946a44e996dae3f"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "risks/one_sided_cancellation": [
+   {
+    "value": "Pre-orders cannot be cancelled or refunded, unless the shop cannot supply them.",
+    "he": "אי אפשר לבטל הזמנה מוקדמת או לקבל עליה החזר, אלא אם החנות לא מצליחה לספק.",
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0e91751381bb7b08"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://zh.up-next.com.hk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasiacards/eb-04-ja/booster_box",
+ "title": {
+  "en": "EB-04 booster box at FantasiaCards",
+  "he": "EB-04 בוקס בוסטרים ב-FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/products/one-piece-card-game-eb04-egghead-crisis-display-jp",
+ "supplier": "fantasiacards",
+ "product": "eb-04-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:43:13Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb04-egghead-crisis-display-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:43:13Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 129.99",
+    "he": null,
+    "amount": {
+     "minor": 12999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb04-egghead-crisis-display-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:43:13Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "097ed862c93d8156"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - EB04 - Egghead Crisis - Display [JP]",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb04-egghead-crisis-display-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:43:13Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "17ab98f4cf7fc7a0"
+   }
+  ]
+ }
+}

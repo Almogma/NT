@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "hobbytown-my",
+ "title": {
+  "en": "Hobby Town Malaysia",
+  "he": "Hobby Town Malaysia"
+ },
+ "url": "https://hobbytown.com.my/",
+ "supplier": "hobbytown-my",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T04:27:50Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://hobbytown.com.my/meta.json",
+    "excerpt": "[\"MY\"]",
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "957e5196cbeade25"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://hobbytown.com.my/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-24T07:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://hobbytown.com.my/",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:21:00Z",
+    "last_at": "2026-12-24T18:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Cancelling within 24 hours costs MYR 5. Later, 30% of the product amount and MYR 5 are deducted. Pre-orders have their own rules, which the page does not give.",
+    "he": "ביטול תוך 24 שעות עולה 5 רינגיט. אחר כך מנוכים 30% ממחיר המוצר ועוד 5 רינגיט. להזמנות מוקדמות יש כללים אחרים, שהדף לא מפרט.",
+    "amount": null,
+    "url": "https://hobbytown.com.my/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-0423",
+    "last_run": "research-20261226-0423",
+    "confidence": "high",
+    "fingerprint": "984f63270a1e6074"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened items can be returned within 7 days of delivery. Damaged goods are exchanged, not refunded.",
+    "he": "אפשר להחזיר מוצר סגור תוך 7 ימים מהקבלה. מוצר פגום מוחלף, בלי החזר כספי.",
+    "amount": null,
+    "url": "https://hobbytown.com.my/policies/refund-policy",
+    "excerpt": "exchange only (no refunds)",
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-0423",
+    "last_run": "research-20261226-0423",
+    "confidence": "high",
+    "fingerprint": "3a07b1c6c5857042"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods the shop shows.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://hobbytown.com.my/",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-0423",
+    "last_run": "research-20261226-0423",
+    "confidence": "high",
+    "fingerprint": "122ea79236ec1502"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among the payment methods the shop shows.",
+    "he": "Google Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://hobbytown.com.my/",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-0423",
+    "last_run": "research-20261226-0423",
+    "confidence": "high",
+    "fingerprint": "4a2dff18d6a36e16"
+   }
+  ]
+ }
+}

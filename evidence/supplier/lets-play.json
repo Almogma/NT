@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "lets-play",
+ "title": {
+  "en": "Let's Play Games Distribution",
+  "he": "Let's Play Games Distribution"
+ },
+ "url": "https://letsplaygames.com.au/",
+ "supplier": "lets-play",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T18:59:55Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Has a route to become a wholesale customer. Requirements and served countries are not stated on the home page.",
+    "he": "יש מסלול להצטרפות כלקוח סיטונאי. בדף הבית לא מצוינים דרישות או מדינות שירות.",
+    "amount": null,
+    "url": "https://letsplaygames.com.au/",
+    "excerpt": "Click here to become a wholesale customer",
+    "first_at": "2026-12-23T18:59:55Z",
+    "last_at": "2026-12-23T18:59:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9eee34d02ac4336a"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "All dispatches are charged $8 flat freight.",
+    "he": "כל משלוח מחויב בתעריף קבוע של 8 דולר.",
+    "amount": null,
+    "url": "https://letsplaygames.com.au/",
+    "excerpt": "All dispatches charged $8 flat freight.",
+    "first_at": "2026-12-23T18:59:55Z",
+    "last_at": "2026-12-23T18:59:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fadf23ce82e30ea2"
+   }
+  ]
+ }
+}

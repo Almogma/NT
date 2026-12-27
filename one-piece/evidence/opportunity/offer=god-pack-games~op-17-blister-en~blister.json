@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:god-pack-games/op-17-blister-en/blister",
+ "title": {
+  "en": "OP-17 blister at God Pack Games",
+  "he": "OP-17 בליסטר ב-God Pack Games"
+ },
+ "url": "https://godpackgames.ca/products/one-piece-op-17-blister-pack",
+ "supplier": "god-pack-games",
+ "product": "op-17-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-24T19:42:35Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://godpackgames.ca/products/one-piece-op-17-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:42:35Z",
+    "last_at": "2026-12-24T19:42:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 30.00",
+    "he": null,
+    "amount": {
+     "minor": 3000,
+     "currency": "CAD"
+    },
+    "url": "https://godpackgames.ca/products/one-piece-op-17-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:42:35Z",
+    "last_at": "2026-12-24T19:42:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6bd3f57a4ad9af5d"
+   }
+  ],
+  "title": [
+   {
+    "value": "Preorders - One Piece OP-17 Blister Pack - Pre-Order",
+    "he": null,
+    "amount": null,
+    "url": "https://godpackgames.ca/products/one-piece-op-17-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:42:35Z",
+    "last_at": "2026-12-24T19:42:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "543f98ca539d1976"
+   }
+  ]
+ }
+}

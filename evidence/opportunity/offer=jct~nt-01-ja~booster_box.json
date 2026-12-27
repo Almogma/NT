@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:jct/nt-01-ja/booster_box",
+ "title": {
+  "en": "NT-01 booster box at JCT Store",
+  "he": "NT-01 בוקס בוסטרים ב-JCT Store"
+ },
+ "url": "https://jctstore.jp/en/box/naruto-card-game-booster-nt-01-box",
+ "supplier": "jct",
+ "product": "nt-01-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T16:27:49.202886Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://jctstore.jp/en/box/naruto-card-game-booster-nt-01-box",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-26T16:27:49.202886Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "title": [
+   {
+    "value": "NARUTO CARD GAME Booster Pack ENTER: Naruto Uzumaki! [NT-01] Box (Japanese Ver.)",
+    "he": null,
+    "amount": null,
+    "url": "https://jctstore.jp/en/box/naruto-card-game-booster-nt-01-box",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "3dbd0ccb325edc88"
+   }
+  ]
+ }
+}

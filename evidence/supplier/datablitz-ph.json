@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "datablitz-ph",
+ "title": {
+  "en": "DataBlitz",
+  "he": "DataBlitz"
+ },
+ "url": "https://ecommerce.datablitz.com.ph/",
+ "supplier": "datablitz-ph",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T12:55:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://ecommerce.datablitz.com.ph/meta.json",
+    "excerpt": "[\"PH\"]",
+    "first_at": "2026-12-23T19:04:10Z",
+    "last_at": "2026-12-23T19:04:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bab934c82cc4d1a4"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2 of 5, 35 reviews",
+    "he": "2 מתוך 5, 35 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/datablitz.com.ph?page=2",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b78bcd3b43b87068"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Refunds were late or refused. Late orders, some without an answer from support. Some online orders arrived fast. One buyer praised its pre-order notices.",
+    "he": "החזרים התעכבו או נדחו. הזמנות מאוחרות, חלקן בלי מענה מהתמיכה. חלק מההזמנות באתר הגיעו מהר. קונה אחד שיבח את ההודעות על הזמנות מוקדמות.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/datablitz.com.ph?page=2",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "02c15cfc1cf713c3"
+   },
+   {
+    "value": "Refund requests went unanswered. Late orders and faulty electronics. One buyer praised its pre-order notices.",
+    "he": "בקשות להחזר נותרו בלי מענה. הזמנות מאוחרות ומוצרי אלקטרוניקה תקולים. קונה אחד שיבח את ההודעות על הזמנות מוקדמות.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/datablitz.com.ph?page=2",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "a6e8bbf07d3686b1"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://ecommerce.datablitz.com.ph/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-24T07:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://ecommerce.datablitz.com.ph/pages/payment-methods",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Cash on delivery is among the payment methods the shop lists.",
+    "he": "תשלום במסירה מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://ecommerce.datablitz.com.ph/pages/payment-methods",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "22c8c4ac1cadf380"
+   }
+  ]
+ }
+}

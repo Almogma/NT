@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "hope-club",
+ "title": {
+  "en": "Hope Club",
+  "he": "Hope Club"
+ },
+ "url": "https://hopeclubshop.ca/",
+ "supplier": "hope-club",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T13:20:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://hopeclubshop.ca/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://hopeclubshop.ca/products/naruto-cg-nt-01-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "5 of 5, 577 reviews",
+    "he": "5 מתוך 5, 577 ביקורות",
+    "amount": null,
+    "url": "https://sportscardsnearme.ca/ontario/toronto/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:20:00Z",
+    "last_at": "2026-12-24T13:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a9a3e29af2d7ddd9"
+   }
+  ]
+ }
+}

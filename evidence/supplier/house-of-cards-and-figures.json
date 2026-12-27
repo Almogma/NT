@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "house-of-cards-and-figures",
+ "title": {
+  "en": "House of Cards and Figures",
+  "he": "House of Cards and Figures"
+ },
+ "url": "https://cardsandfigures.com/",
+ "supplier": "house-of-cards-and-figures",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:59:04Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://cardsandfigures.com/customer-support/tropoi-apostolis-paralavis/",
+    "excerpt": null,
+    "first_at": "2026-11-06T10:36:00Z",
+    "last_at": "2026-11-06T10:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.9 of 5, 113 reviews",
+    "he": "4.9 מתוך 5, 113 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/cardsandfigures.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ccf1fef80a08e7cc"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers mention fast shipping and same-day dispatch. Buyers praise careful packing. Buyers call the shop friendly and quick to answer.",
+    "he": "קונים מזכירים משלוח מהיר ושליחה באותו יום. קונים משבחים אריזה קפדנית. קונים כותבים שהחנות אדיבה ועונה מהר.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/cardsandfigures.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f5bec526678c85ec"
+   }
+  ]
+ }
+}

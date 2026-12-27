@@ -1,0 +1,209 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "player1-il",
+ "title": {
+  "en": "Player1",
+  "he": "Player1"
+ },
+ "url": "https://player1.co.il/",
+ "supplier": "player1-il",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T04:30:02Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order can be charged up to 5 days after it is placed. If supply is badly delayed, it can be cancelled without a fee.",
+    "he": "החיוב על הזמנה מוקדמת יכול להתבצע עד 5 ימים אחרי ההזמנה. אם יש עיכוב משמעותי באספקה, אפשר לבטל בלי דמי ביטול.",
+    "amount": null,
+    "url": "https://player1.co.il/terms/",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d21f138cf58c27dd"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Cancelling costs 5% or ILS 100, whichever is lower.",
+    "he": "ביטול עולה 5% או 100 ש\"ח, הנמוך מביניהם.",
+    "amount": null,
+    "url": "https://player1.co.il/terms/",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b7f3faafa7e015c9"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://player1.co.il/shipping/",
+    "excerpt": null,
+    "first_at": "2026-12-07T16:33:00Z",
+    "last_at": "2026-12-07T16:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "A courier costs ILS 30, or ILS 60 to Eilat.",
+    "he": "שליח עולה 30 ש\"ח, או 60 ש\"ח לאילת.",
+    "amount": null,
+    "url": "https://player1.co.il/shipping/",
+    "excerpt": null,
+    "first_at": "2026-12-07T16:33:00Z",
+    "last_at": "2026-12-07T16:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1e24629e3ad81a7f"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Up to 7 business days.",
+    "he": "עד 7 ימי עסקים.",
+    "amount": null,
+    "url": "https://player1.co.il/shipping/",
+    "excerpt": null,
+    "first_at": "2026-12-07T16:33:00Z",
+    "last_at": "2026-12-07T16:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f71267bb86e5f212"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://player1.co.il/shipping/",
+    "excerpt": null,
+    "first_at": "2026-12-07T16:33:00Z",
+    "last_at": "2026-12-07T16:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "israel_rate": [
+   {
+    "value": "ILS 30.00",
+    "he": null,
+    "amount": {
+     "minor": 3000,
+     "currency": "ILS"
+    },
+    "url": "https://player1.co.il/shipping/",
+    "excerpt": null,
+    "first_at": "2026-12-07T16:33:00Z",
+    "last_at": "2026-12-07T16:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e1f382a8d8929ca0"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Visa, Mastercard and American Express.",
+    "he": "Visa, ‏Mastercard ו-American Express.",
+    "amount": null,
+    "url": "https://player1.co.il/terms/",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9e698f1f3d884576"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer. The order goes out once the money arrives.",
+    "he": "העברה בנקאית. ההזמנה יוצאת אחרי שהכסף מתקבל.",
+    "amount": null,
+    "url": "https://player1.co.il/terms/",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c77c78a0edf1afc1"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "Cancelling costs 5% or ILS 100, whichever is lower.",
+    "he": "ביטול עולה 5% או 100 ש\"ח, הנמוך מביניהם.",
+    "amount": null,
+    "url": "https://player1.co.il/terms/",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b7f3faafa7e015c9"
+   }
+  ]
+ }
+}

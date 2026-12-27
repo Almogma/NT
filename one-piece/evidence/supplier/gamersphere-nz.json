@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gamersphere-nz",
+ "title": {
+  "en": "Gamersphere",
+  "he": "Gamersphere"
+ },
+ "url": "https://gamersphere.nz/",
+ "supplier": "gamersphere-nz",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:26:30Z",
+ "facts": {
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://gamersphere.nz/products/naruto-card-game-booster-display-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be cancelled within one hour.",
+    "he": "אפשר לבטל הזמנה בתוך שעה.",
+    "amount": null,
+    "url": "https://gamersphere.nz/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "13ae61af209482d8"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://gamersphere.nz/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://gamersphere.nz/meta.json",
+    "excerpt": "[\"NZ\"]",
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3946fd43c1af6b5e"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://gamersphere.nz/meta.json",
+    "excerpt": "[\"NZ\"]",
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3946fd43c1af6b5e"
+   }
+  ]
+ }
+}

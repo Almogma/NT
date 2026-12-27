@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "flagship-games-sg",
+ "title": {
+  "en": "Flagship Games",
+  "he": "Flagship Games"
+ },
+ "url": "https://www.flagshipgames.sg/",
+ "supplier": "flagship-games-sg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T19:04:10Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.flagshipgames.sg/meta.json",
+    "excerpt": "[\"*\",\"SG\"]",
+    "first_at": "2026-12-23T19:04:10Z",
+    "last_at": "2026-12-23T19:04:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "620d989a863e80bb"
+   }
+  ]
+ }
+}

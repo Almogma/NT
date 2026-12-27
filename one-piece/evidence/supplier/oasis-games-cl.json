@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "oasis-games-cl",
+ "title": {
+  "en": "Oasis Games",
+  "he": "Oasis Games"
+ },
+ "url": "https://www.oasisgames.cl/",
+ "supplier": "oasis-games-cl",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:54:50Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders cannot be cancelled, and a delay by the maker is not a reason for a refund.",
+    "he": "אי אפשר לבטל הזמנה מוקדמת, ועיכוב אצל היצרן לא מזכה בהחזר.",
+    "amount": null,
+    "url": "https://www.oasisgames.cl/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fe60d27662405dbe"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Sealed items bought online can be returned within 10 days. Pre-orders, single cards and booster packs cannot.",
+    "he": "אפשר להחזיר מוצר סגור שנקנה באתר בתוך 10 ימים, אבל לא הזמנות מוקדמות, קלפים בודדים וחבילות בוסטר.",
+    "amount": null,
+    "url": "https://www.oasisgames.cl/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d0e9c32a2d2e9e59"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.oasisgames.cl/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ]
+ }
+}

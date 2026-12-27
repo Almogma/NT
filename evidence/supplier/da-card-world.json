@@ -1,0 +1,259 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "da-card-world",
+ "title": {
+  "en": "Dave & Adam's Card World",
+  "he": "Dave & Adam's Card World"
+ },
+ "url": "https://www.dacardworld.com/",
+ "supplier": "da-card-world",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T18:23:39Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://help.dacardworld.com/en/articles/880704",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "UPS, USPS",
+    "he": null,
+    "amount": null,
+    "url": "https://help.dacardworld.com/en/articles/880704",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "234d6051cf62634f"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Customs, duties and brokerage are not included in the shipping price.",
+    "he": "מכס, מסים ועמלות שחרור לא כלולים במחיר המשלוח.",
+    "amount": null,
+    "url": "https://help.dacardworld.com/en/articles/880704",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "high",
+    "fingerprint": "4ee5133bee274d8e"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.1 of 5, 95 reviews",
+    "he": "2.1 מתוך 5, 95 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/dacardworld.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:23:39Z",
+    "last_at": "2026-12-24T18:23:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b3c70149639b2b12"
+   },
+   {
+    "value": "2.2 of 5, 91 reviews",
+    "he": "2.2 מתוך 5, 91 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/dacardworld.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:30:00Z",
+    "last_at": "2026-12-23T22:30:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0f317cf928986657"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "After ordering by card or PayPal, buyers were asked for a bank transfer instead, three of them in November 2026 alone. Some orders were cancelled or returned. A pre-order was cancelled and listed again at a higher price. Two buyers report orders that were not sent. One buyer believes packs were opened and sealed again. Prices raised while an item was on sale, or seen as too high. Good shipping and packing. Helpful staff and quick answers. A buyer got boxes without their original packaging and says the shop blamed the carrier.",
+    "he": "אחרי הזמנה בכרטיס או ב-PayPal, קונים התבקשו לשלם בהעברה בנקאית, שלושה מהם בנובמבר 2026 לבדו. חלק מההזמנות בוטלו או הוחזרו. הזמנה מוקדמת בוטלה והמוצר פורסם שוב במחיר גבוה יותר. שני קונים מדווחים על הזמנות שלא נשלחו. קונה אחד סבור שחבילות נפתחו ונאטמו מחדש. מחירים שעלו בזמן המכירה, או נחשבו גבוהים מדי. משלוח ואריזה טובים. צוות עוזר ומענה מהיר. קונה קיבל בוקסים בלי האריזה המקורית, ולדבריו החנות האשימה את חברת השילוח.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/dacardworld.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:23:39Z",
+    "last_at": "2026-12-24T18:23:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c6454344d9877575"
+   },
+   {
+    "value": "After paying by card, buyers were asked for a bank transfer or another method. Some orders were cancelled or returned. A pre-order was cancelled and listed again at a higher price. Two buyers report orders that were not sent. One buyer believes packs were opened and sealed again. Prices raised while an item was on sale, or seen as too high. Good shipping and packing. Helpful staff and quick answers.",
+    "he": "אחרי תשלום בכרטיס, קונים התבקשו לשלם בהעברה בנקאית או בדרך אחרת. חלק מההזמנות בוטלו או הוחזרו. הזמנה מוקדמת בוטלה והמוצר פורסם שוב במחיר גבוה יותר. שני קונים מדווחים על הזמנות שלא נשלחו. קונה אחד סבור שחבילות נפתחו ונאטמו מחדש. מחירים שעלו בזמן המכירה, או נחשבו גבוהים מדי. משלוח ואריזה טובים. צוות עוזר ומענה מהיר.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/dacardworld.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:30:00Z",
+    "last_at": "2026-12-23T22:30:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "305952510bda3bc1"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://help.dacardworld.com/en/articles/880704",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:41:00Z",
+    "last_at": "2026-12-24T07:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "arizona": [
+   {
+    "value": "policy",
+    "he": null,
+    "amount": null,
+    "url": "https://help.dacardworld.com/en/articles/880704",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:41:00Z",
+    "last_at": "2026-12-24T07:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c82fc52c78bf8154"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.3 of 5, 1,608 reviews",
+    "he": "4.3 מתוך 5, 1,608 ביקורות",
+    "amount": null,
+    "url": "https://reviews.birdeye.com/dave-adams-card-world-149132705136880",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:23:00Z",
+    "last_at": "2026-12-24T18:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "452a2031bd1eaefc"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Good prices and selection in the physical store. A first online order was not delivered and could not be redirected.",
+    "he": "מחירים ומבחר טובים בחנות הפיזית. הזמנה ראשונה באתר לא נמסרה, ואי אפשר היה להפנות אותה לנקודת איסוף.",
+    "amount": null,
+    "url": "https://reviews.birdeye.com/dave-adams-card-world-149132705136880",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:23:00Z",
+    "last_at": "2026-12-24T18:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "1da9bdbce4b0de65"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "1 of 5, 5 reviews",
+    "he": "1 מתוך 5, 5 ביקורות",
+    "amount": null,
+    "url": "https://www.bbb.org/us/ny/buffalo/profile/collectibles/dave-and-adams-card-world-llc-0041-17000924/customer-reviews",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:23:00Z",
+    "last_at": "2026-12-24T18:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4937950c447abe51"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Buyers were asked for a bank transfer after their card was charged. The shop answers that this is a check on first orders. Disputes over refunds for damaged or lost parcels.",
+    "he": "קונים התבקשו להעביר כסף בהעברה בנקאית אחרי חיוב הכרטיס. החנות עונה שזו בדיקה של הזמנות ראשונות. מחלוקות על החזר כספי בגין חבילות שניזוקו או אבדו.",
+    "amount": null,
+    "url": "https://www.bbb.org/us/ny/buffalo/profile/collectibles/dave-and-adams-card-world-llc-0041-17000924/customer-reviews",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:23:00Z",
+    "last_at": "2026-12-24T18:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "113ee81c2c265c97"
+   }
+  ]
+ }
+}

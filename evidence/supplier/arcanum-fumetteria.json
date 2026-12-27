@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "arcanum-fumetteria",
+ "title": {
+  "en": "Arcanum Fumetteria",
+  "he": "Arcanum Fumetteria"
+ },
+ "url": "https://www.arcanumfumetteria.it/",
+ "supplier": "arcanum-fumetteria",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:03:53Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "4.5 of 5, 14 reviews",
+    "he": "4.5 מתוך 5, 14 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/www.arcanumfumetteria.it",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:03:53Z",
+    "last_at": "2026-12-26T08:03:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "24eaa093e1f5742b"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise fast shipping and careful packing. Buyers say pre-orders were handled well. One buyer got a refund for a damaged box after returning it.",
+    "he": "קונים משבחים משלוח מהיר ואריזה קפדנית. קונים כותבים שההזמנות המוקדמות טופלו היטב. קונה אחד קיבל החזר על מוצר שאריזתו פגומה, אחרי שהחזיר אותו.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/www.arcanumfumetteria.it",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:03:53Z",
+    "last_at": "2026-12-26T08:03:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "6b65b0e7adc0ac70"
+   }
+  ]
+ }
+}

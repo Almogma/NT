@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "eb-06-ja/japan/booster_pack",
+ "title": {
+  "en": "Official price of EB-06 booster pack (japan)",
+  "he": "המחיר הרשמי של EB-06 חבילת בוסטר (japan)"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+ "supplier": null,
+ "product": "eb-06-ja",
+ "unit": "booster_pack",
+ "updated_at": "2026-12-26T23:42:33.719757Z",
+ "facts": {
+  "state": [
+   {
+    "value": "published",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:11:45.057784Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 109,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "official_page",
+    "run": "github:51601638996.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "high",
+    "fingerprint": "e41adfc0670b4e17"
+   },
+   {
+    "value": "published",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e41adfc0670b4e17"
+   }
+  ],
+  "price": [
+   {
+    "value": "JPY 240",
+    "he": null,
+    "amount": {
+     "minor": 240,
+     "currency": "JPY"
+    },
+    "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:11:45.057784Z",
+    "last_at": "2026-12-26T23:42:33.719757Z",
+    "times": 109,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "official_page",
+    "run": "github:51601638996.1",
+    "last_run": "github:52026211581.1",
+    "confidence": "high",
+    "fingerprint": "615dfbac2df0431f"
+   },
+   {
+    "value": "JPY 240",
+    "he": null,
+    "amount": {
+     "minor": 240,
+     "currency": "JPY"
+    },
+    "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "615dfbac2df0431f"
+   }
+  ]
+ }
+}

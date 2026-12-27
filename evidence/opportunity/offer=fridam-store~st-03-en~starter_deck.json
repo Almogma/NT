@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fridam-store/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Fridam Store",
+  "he": "ST-03 חפיסת התחלה ב-Fridam Store"
+ },
+ "url": "https://fridamstore.com/products/preorder-naruto-starter-deck-st-03-gaara-max-1-por-cliente",
+ "supplier": "fridam-store",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T22:39:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://fridamstore.com/products/preorder-naruto-starter-deck-st-03-gaara-max-1-por-cliente",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 25.40",
+    "he": null,
+    "amount": {
+     "minor": 2540,
+     "currency": "EUR"
+    },
+    "url": "https://fridamstore.com/products/preorder-naruto-starter-deck-st-03-gaara-max-1-por-cliente",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a69b22365e439890"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://fridamstore.com/products/preorder-naruto-starter-deck-st-03-gaara-max-1-por-cliente",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ]
+ }
+}

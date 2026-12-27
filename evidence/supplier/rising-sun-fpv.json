@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "rising-sun-fpv",
+ "title": {
+  "en": "Rising Sun FPV",
+  "he": "Rising Sun FPV"
+ },
+ "url": "https://risingsunfpv.com/",
+ "supplier": "rising-sun-fpv",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T14:05:04Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Says it may not be able to cancel an order once it is accepted.",
+    "he": "כתוב שאולי לא תוכל לבטל הזמנה אחרי שהתקבלה.",
+    "amount": null,
+    "url": "https://risingsunfpv.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-25T13:57:00Z",
+    "last_at": "2026-12-25T13:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "81b8a5f1dc5eaaed"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://risingsunfpv.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-10-12T10:04:00Z",
+    "last_at": "2026-10-12T10:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Australia Post, DHL",
+    "he": null,
+    "amount": null,
+    "url": "https://risingsunfpv.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-10-12T10:04:00Z",
+    "last_at": "2026-10-12T10:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b4be9880723b3d02"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://risingsunfpv.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-25T13:57:00Z",
+    "last_at": "2026-12-25T13:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://risingsunfpv.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-25T13:57:00Z",
+    "last_at": "2026-12-25T13:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "5 of 5, 401 reviews",
+    "he": "5 מתוך 5, 401 ביקורות",
+    "amount": null,
+    "url": "https://calso.com.au/directory/qld/townsville/toy-hobby-stores/rising-sun-fpv-kirwan-47818a9",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:05:04Z",
+    "last_at": "2026-12-25T14:05:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bb06bf1cf2fd31a8"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.7 of 5, 729 reviews",
+    "he": "4.7 מתוך 5, 729 ביקורות",
+    "amount": null,
+    "url": "https://judge.me/reviews/stores/risingsunfpv.com.au",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:05:04Z",
+    "last_at": "2026-12-25T14:05:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "eaac49477809d3ef"
+   }
+  ]
+ }
+}

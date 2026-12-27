@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/nt-01-en/booster_case",
+ "title": {
+  "en": "NT-01 sealed case at Universe TCG",
+  "he": "NT-01 קייס סגור ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/naruto-card-game-case-12-boxes-pre-order-english",
+ "supplier": "universe-tcg",
+ "product": "nt-01-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-26T13:18:53.078009Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-case-12-boxes-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:20:42.673293Z",
+    "last_at": "2026-12-26T13:18:53.078009Z",
+    "times": 5,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51593508057.1",
+    "last_run": "github:51953306523.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-case-12-boxes-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 4,320.00",
+    "he": null,
+    "amount": {
+     "minor": 432000,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/naruto-card-game-case-12-boxes-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:20:42.673293Z",
+    "last_at": "2026-12-26T13:18:53.078009Z",
+    "times": 5,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51593508057.1",
+    "last_run": "github:51953306523.1",
+    "confidence": "medium",
+    "fingerprint": "3aac2fbe4a210900"
+   },
+   {
+    "value": "EUR 4,320.00",
+    "he": null,
+    "amount": {
+     "minor": 432000,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/naruto-card-game-case-12-boxes-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "3aac2fbe4a210900"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "2",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-case-12-boxes-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T09:35:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "53c234e5e8472b6a"
+   }
+  ]
+ }
+}

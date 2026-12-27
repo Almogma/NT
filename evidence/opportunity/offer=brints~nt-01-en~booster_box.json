@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:brints/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Brints Collectibles",
+  "he": "NT-01 בוקס בוסטרים ב-Brints Collectibles"
+ },
+ "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+ "supplier": "brints",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T23:04:46.330290Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:45:03.993707Z",
+    "last_at": "2026-12-26T23:04:46.330290Z",
+    "times": 39,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51627527552.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T13:35:48Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "SGD 180.00",
+    "he": null,
+    "amount": {
+     "minor": 18000,
+     "currency": "SGD"
+    },
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:45:03.993707Z",
+    "last_at": "2026-12-26T23:04:46.330290Z",
+    "times": 39,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51627527552.1",
+    "last_run": "github:52022235950.1",
+    "confidence": "medium",
+    "fingerprint": "d96ffbcb897cc2e2"
+   },
+   {
+    "value": "SGD 180.00",
+    "he": null,
+    "amount": {
+     "minor": 18000,
+     "currency": "SGD"
+    },
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T13:35:48Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d96ffbcb897cc2e2"
+   }
+  ]
+ }
+}

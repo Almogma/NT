@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "cdjapan",
+ "title": {
+  "en": "CDJapan",
+  "he": "CDJapan"
+ },
+ "url": "https://www.cdjapan.co.jp/",
+ "supplier": "cdjapan",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T08:10:51Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.cdjapan.co.jp/info/20200401",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:46:00Z",
+    "last_at": "2026-12-24T22:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, FedEx, Japan Post",
+    "he": null,
+    "amount": null,
+    "url": "https://www.cdjapan.co.jp/info/20200401",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:46:00Z",
+    "last_at": "2026-12-24T22:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "86b52d2603ffda19"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal, charged in yen.",
+    "he": "מקבלת PayPal, בחיוב בין.",
+    "amount": null,
+    "url": "https://www.cdjapan.co.jp/guide/help/payment/paypal",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ff5cb7a0d55ec4a4"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.cdjapan.co.jp/guide/help/payment/paypal",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:01:00Z",
+    "last_at": "2026-12-25T08:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be cancelled until it is being packed. PayPal orders are cancelled by email.",
+    "he": "אפשר לבטל הזמנה עד שלב האריזה. הזמנה ששולמה ב-PayPal מבטלים במייל.",
+    "amount": null,
+    "url": "https://www.cdjapan.co.jp/guide/help/ordering/how_to_cancel_your_order",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "49d623296d51a5ac"
+   }
+  ],
+  "refund": [
+   {
+    "value": "An unopened item can be returned if asked within 30 days. A partial refund in money is possible only for PayPal payments. Others get shop points.",
+    "he": "אפשר להחזיר מוצר סגור אם מבקשים בתוך 30 יום. החזר כספי חלקי אפשרי רק בתשלום ב-PayPal. באמצעי תשלום אחרים מקבלים נקודות לחנות.",
+    "amount": null,
+    "url": "https://www.cdjapan.co.jp/guide/help/ordering/general_returns",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6727b9dc507e152c"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.5 of 5, 482 reviews",
+    "he": "3.5 מתוך 5, 482 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.cdjapan.co.jp",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7fed84b8d58d60cb"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Quick delivery and sturdy packing, to the UK and the EU among others. Several buyers got shop points instead of money when an order was cancelled. Late or cancelled pre-orders of music and films, and shipping costs that rose a year after payment.",
+    "he": "משלוח מהיר ואריזה חזקה, בין השאר לבריטניה ולאיחוד האירופי. כמה קונים קיבלו נקודות לחנות במקום כסף כשהזמנה בוטלה. הזמנות מוקדמות של מוזיקה וסרטים שהתעכבו או בוטלו, ודמי משלוח שעלו שנה אחרי התשלום.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.cdjapan.co.jp",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "41b70150ba1fdd22"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "3.86 of 5, 82 reviews",
+    "he": "3.86 מתוך 5, 82 ביקורות",
+    "amount": null,
+    "url": "https://www.resellerratings.com/store/CD_Japan",
+    "excerpt": null,
+    "first_at": "2026-12-25T08:10:51Z",
+    "last_at": "2026-12-25T08:10:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "923d971cf41aac8a"
+   }
+  ]
+ }
+}

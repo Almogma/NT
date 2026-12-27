@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "noble-knight-games",
+ "title": {
+  "en": "Noble Knight Games",
+  "he": "Noble Knight Games"
+ },
+ "url": "https://www.nobleknight.com/",
+ "supplier": "noble-knight-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T21:44:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Returns within 30 days with no restocking fee. The buyer pays the postage unless the item is faulty.",
+    "he": "החזרה בתוך 30 יום בלי עמלה. הקונה משלם על המשלוח, אלא אם המוצר פגום.",
+    "amount": null,
+    "url": "https://www.nobleknight.com/return-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b6d999ecf64709f5"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://support.nobleknight.com/support/solutions/articles/63000260405-do-you-ship-internationally-",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:34:30Z",
+    "last_at": "2026-12-24T21:34:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "FedEx, USPS",
+    "he": null,
+    "amount": null,
+    "url": "https://support.nobleknight.com/support/solutions/articles/63000260405-do-you-ship-internationally-",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:34:30Z",
+    "last_at": "2026-12-24T21:34:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "713a718d5f68bad7"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Abroad, 3 to 14 business days by service.",
+    "he": "לחו\"ל, 3 עד 14 ימי עסקים לפי סוג המשלוח.",
+    "amount": null,
+    "url": "https://www.nobleknight.com/ordering-and-shipping",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:21:00Z",
+    "last_at": "2026-12-23T08:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c3eb623356c10988"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays duties and taxes.",
+    "he": "הקונה משלם מכס ומיסים.",
+    "amount": null,
+    "url": "https://www.nobleknight.com/ordering-and-shipping",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:21:00Z",
+    "last_at": "2026-12-23T08:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7d2105ead3c5a0b7"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.nobleknight.com/ordering-and-shipping",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:21:00Z",
+    "last_at": "2026-12-23T08:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://www.nobleknight.com/ordering-and-shipping",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:21:00Z",
+    "last_at": "2026-12-23T08:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55e8168770782ecc"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.nobleknight.com/ordering-and-shipping",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:21:00Z",
+    "last_at": "2026-12-23T08:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.8 of 5, 1,412 reviews",
+    "he": "4.8 מתוך 5, 1,412 ביקורות",
+    "amount": null,
+    "url": "https://tcgshopfinder.com/tcgshop/united-states/wi/fitchburg/noble-knight-games/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0ca422cdbbd0ad1c"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.6 of 5, 185 reviews",
+    "he": "4.6 מתוך 5, 185 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/nobleknight.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43625230df6b3640"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery, also abroad. Orders are packed well. A parcel lost by the post was replaced. A dispute over a set with missing parts.",
+    "he": "משלוח מהיר, גם לחו\"ל. ההזמנות ארוזות היטב. חבילה שאבדה בדואר הוחלפה. מחלוקת על ערכה שחסרו בה חלקים.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/nobleknight.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "df91eff9a7abf7c5"
+   }
+  ]
+ }
+}

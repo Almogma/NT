@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:pokebox-au/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at PokeBox Australia",
+  "he": "NT-01 בוקס בוסטרים ב-PokeBox Australia"
+ },
+ "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+ "supplier": "pokebox-au",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T22:28:05.904430Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-25T21:59:00Z",
+    "last_at": "2026-12-26T22:28:05.904430Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-2223",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "price": [
+   {
+    "value": "AUD 219.99",
+    "he": null,
+    "amount": {
+     "minor": 21999,
+     "currency": "AUD"
+    },
+    "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-25T21:59:00Z",
+    "last_at": "2026-12-26T22:28:05.904430Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-2223",
+    "confidence": "low",
+    "fingerprint": "46c1fdb38ba6f1dd"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game: Enter Naruto Uzumaki [NT-01] Booster Box",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-2223",
+    "last_run": "research-20261226-2223",
+    "confidence": "low",
+    "fingerprint": "200c6c23ed4c5adb"
+   },
+   {
+    "value": "Naruto Card Game NT-01 Booster Box",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-25T21:59:00Z",
+    "last_at": "2026-12-25T21:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "dc8bc901843f912f"
+   }
+  ]
+ }
+}

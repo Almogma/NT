@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:shumiya/st-01-ja/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Shumiya",
+  "he": "ST-01 חפיסת התחלה ב-Shumiya"
+ },
+ "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
+ "supplier": "shumiya",
+ "product": "st-01-ja",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-23T22:26:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "HKD 99.90",
+    "he": null,
+    "amount": {
+     "minor": 9990,
+     "currency": "HKD"
+    },
+    "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d320e41e36f8ee6b"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ],
+  "title": [
+   {
+    "value": "集換式卡牌遊戲 火影忍者咭牌遊戲 起始卡組 漩渦鳴人【ST-01】（日版）",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4d3389d5511907ef"
+   }
+  ]
+ }
+}

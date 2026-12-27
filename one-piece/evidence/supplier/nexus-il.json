@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "nexus-il",
+ "title": {
+  "en": "Nexus (נקסוס)",
+  "he": "Nexus (נקסוס)"
+ },
+ "url": "https://www.inexus.co.il/",
+ "supplier": "nexus-il",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T11:32:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Can be cancelled within 14 days, less 5% or ILS 100, whichever is lower.",
+    "he": "אפשר לבטל תוך 14 יום, בניכוי 5% או 100 ש\"ח, הנמוך מביניהם.",
+    "amount": null,
+    "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:32:00Z",
+    "last_at": "2026-12-24T11:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "40840e803cab1334"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:32:00Z",
+    "last_at": "2026-12-24T11:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "The buyer pays for delivery. The terms give no price.",
+    "he": "הקונה משלם על המשלוח. בתקנון לא כתוב מחיר.",
+    "amount": null,
+    "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:32:00Z",
+    "last_at": "2026-12-24T11:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b3ac629051d85bcb"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Within 14 business days.",
+    "he": "עד 14 ימי עסקים.",
+    "amount": null,
+    "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:32:00Z",
+    "last_at": "2026-12-24T11:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8b36a2558b3cef8d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.inexus.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:32:00Z",
+    "last_at": "2026-12-24T11:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ]
+ }
+}

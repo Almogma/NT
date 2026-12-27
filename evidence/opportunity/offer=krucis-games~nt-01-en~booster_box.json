@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:krucis-games/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Krucis Games",
+  "he": "NT-01 בוקס בוסטרים ב-Krucis Games"
+ },
+ "url": "https://krucisgames.es/producto/naruto-card-game-enter-naruto-uzumaki-nt-01-caja-de-24-sobres-eng/",
+ "supplier": "krucis-games",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T16:27:52.795753Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://krucisgames.es/producto/naruto-card-game-enter-naruto-uzumaki-nt-01-caja-de-24-sobres-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-25T13:17:00Z",
+    "last_at": "2026-12-26T16:27:52.795753Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ]
+ }
+}

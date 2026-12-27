@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "team-samuringer",
+ "title": {
+  "en": "Team Samuringer",
+  "he": "Team Samuringer"
+ },
+ "url": "https://www.team-samuringer.com/",
+ "supplier": "team-samuringer",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:54:50Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.team-samuringer.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-25T16:28:07Z",
+    "last_at": "2026-12-25T16:28:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.team-samuringer.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-25T16:28:07Z",
+    "last_at": "2026-12-25T16:28:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.team-samuringer.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-eng-25-06-2027",
+    "excerpt": null,
+    "first_at": "2026-12-25T21:53:00Z",
+    "last_at": "2026-12-25T21:53:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 14 days of delivery.",
+    "he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+    "amount": null,
+    "url": "https://www.team-samuringer.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fb30ce2d10b244ad"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.team-samuringer.com/policies/legal-notice",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ]
+ }
+}

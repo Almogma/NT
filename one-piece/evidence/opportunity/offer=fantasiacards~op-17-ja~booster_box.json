@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasiacards/op-17-ja/booster_box",
+ "title": {
+  "en": "OP-17 booster box at FantasiaCards",
+  "he": "OP-17 בוקס בוסטרים ב-FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/products/one-piece-card-game-op17-the-worlds-strongest-warriors-display-jp-1",
+ "supplier": "fantasiacards",
+ "product": "op-17-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T16:46:25.141185Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op17-the-worlds-strongest-warriors-display-jp-1",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2026-12-24T16:46:25.141185Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51620487977.1",
+    "last_run": "github:51627527552.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op17-the-worlds-strongest-warriors-display-jp-1",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:41:45Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 84.99",
+    "he": null,
+    "amount": {
+     "minor": 8499,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op17-the-worlds-strongest-warriors-display-jp-1",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2026-12-24T16:46:25.141185Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51620487977.1",
+    "last_run": "github:51627527552.1",
+    "confidence": "medium",
+    "fingerprint": "0b3bd0af25ac0404"
+   },
+   {
+    "value": "EUR 84.99",
+    "he": null,
+    "amount": {
+     "minor": 8499,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op17-the-worlds-strongest-warriors-display-jp-1",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:41:45Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0b3bd0af25ac0404"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - OP17 - The Worlds Strongest Warriors - Display [JP]",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op17-the-worlds-strongest-warriors-display-jp-1",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:41:45Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "f7b53a8b108c3e70"
+   }
+  ]
+ }
+}

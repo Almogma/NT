@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "gametrade-deadline",
+ "title": {
+  "en": "Gametrade order deadline for NT-01",
+  "he": "מועד אחרון להזמנת NT-01 אצל Gametrade"
+ },
+ "url": "https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T00:37:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-01-05",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)",
+    "excerpt": null,
+    "first_at": "2026-12-23T07:11:00Z",
+    "last_at": "2026-12-26T00:37:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "f4e3681bbf701e35"
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:blue-mist-collectibles/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Blue Mist Collectibles",
+  "he": "NT-01 קופסת בוסטרים ב-Blue Mist Collectibles"
+ },
+ "url": "https://bluemistcollectibles.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+ "supplier": "blue-mist-collectibles",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-23T17:43:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bluemistcollectibles.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 139.99",
+    "he": null,
+    "amount": {
+     "minor": 13999,
+     "currency": "USD"
+    },
+    "url": "https://bluemistcollectibles.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "2cc4ddde83f5b76f"
+   }
+  ]
+ }
+}

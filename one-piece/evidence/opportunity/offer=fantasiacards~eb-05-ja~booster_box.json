@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasiacards/eb-05-ja/booster_box",
+ "title": {
+  "en": "EB-05 booster box at FantasiaCards",
+  "he": "EB-05 בוקס בוסטרים ב-FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/products/one-piece-card-game-eb05-heroines-edition-vol-2-display-jp-2",
+ "supplier": "fantasiacards",
+ "product": "eb-05-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:08:25Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb05-heroines-edition-vol-2-display-jp-2",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:08:25Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 139.99",
+    "he": null,
+    "amount": {
+     "minor": 13999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb05-heroines-edition-vol-2-display-jp-2",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:08:25Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "99c3ac8cb62bcc54"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - EB05 - Heroines Edition Vol.2 - Display [JP]",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-eb05-heroines-edition-vol-2-display-jp-2",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:08:25Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "de8f0241e5d556df"
+   }
+  ]
+ }
+}

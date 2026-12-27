@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:rgfk/dp-01-en/display",
+ "title": {
+  "en": "DP-01 double pack display at RGFK",
+  "he": "DP-01 מארז חבילות כפולות ב-RGFK"
+ },
+ "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+ "supplier": "rgfk",
+ "product": "dp-01-en",
+ "unit": "display",
+ "updated_at": "2026-12-27T00:19:47.207891Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:14:48.619502Z",
+    "last_at": "2026-12-27T00:19:47.207891Z",
+    "times": 294,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51805413094.1",
+    "last_run": "github:52030587921.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "PLN 552.00",
+    "he": null,
+    "amount": {
+     "minor": 55200,
+     "currency": "PLN"
+    },
+    "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:14:48.619502Z",
+    "last_at": "2026-12-27T00:19:47.207891Z",
+    "times": 294,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51805413094.1",
+    "last_run": "github:52030587921.1",
+    "confidence": "medium",
+    "fingerprint": "254522bd7a4bafbf"
+   },
+   {
+    "value": "PLN 552.00",
+    "he": null,
+    "amount": {
+     "minor": 55200,
+     "currency": "PLN"
+    },
+    "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "low",
+    "fingerprint": "254522bd7a4bafbf"
+   }
+  ]
+ }
+}

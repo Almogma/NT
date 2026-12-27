@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-one-piece-vault/eb-06-en/booster_case",
+ "title": {
+  "en": "EB-06 sealed case at The One Piece Vault",
+  "he": "EB-06 קייס סגור ב-The One Piece Vault"
+ },
+ "url": "https://www.theonepiecevault.com/products/one-piece-card-game-eb06-sealed-case-12-booster-boxes-english-pre-order",
+ "supplier": "the-one-piece-vault",
+ "product": "eb-06-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-24T13:44:56Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/one-piece-card-game-eb06-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:44:56Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 3,004.00",
+    "he": null,
+    "amount": {
+     "minor": 300400,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/one-piece-card-game-eb06-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:44:56Z",
+    "last_at": "2026-12-24T13:44:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "df9b6f6dfebfdc84"
+   },
+   {
+    "value": "USD 3,062.00",
+    "he": null,
+    "amount": {
+     "minor": 306200,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/one-piece-card-game-eb06-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T02:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d01b21706360617b"
+   }
+  ],
+  "title": [
+   {
+    "value": "EB06 - Sealed Case 12 Booster Boxes (English) - PRE-ORDER",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/one-piece-card-game-eb06-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:44:56Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "f2ae43205952b4ad"
+   }
+  ]
+ }
+}

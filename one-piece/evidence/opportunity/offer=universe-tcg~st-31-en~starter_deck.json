@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/st-31-en/starter_deck",
+ "title": {
+  "en": "ST-31 starter deck at Universe TCG",
+  "he": "ST-31 חפיסת התחלה ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-red-monkey-d-luffy-st-31-english",
+ "supplier": "universe-tcg",
+ "product": "st-31-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-24T09:09:18Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-red-monkey-d-luffy-st-31-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 25.90",
+    "he": null,
+    "amount": {
+     "minor": 2590,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-red-monkey-d-luffy-st-31-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "30d67d6310468e70"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game Starter Deck Red Monkey D. Luffy [ST-31]",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-red-monkey-d-luffy-st-31-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4abea74f8a5fa217"
+   }
+  ]
+ }
+}

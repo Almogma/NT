@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/eb-06-en/booster_box",
+ "title": {
+  "en": "EB-06 booster box at Universe TCG",
+  "he": "EB-06 קופסת בוסטרים ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-booster-box-24-packs-english",
+ "supplier": "universe-tcg",
+ "product": "eb-06-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T10:37:34.986216Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T10:37:34.986216Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": "github:51567165315.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 288.00",
+    "he": null,
+    "amount": {
+     "minor": 28800,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T10:37:34.986216Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": "github:51567165315.1",
+    "confidence": "medium",
+    "fingerprint": "35d979130dab8e0a"
+   },
+   {
+    "value": "EUR 288.00",
+    "he": null,
+    "amount": {
+     "minor": 28800,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "35d979130dab8e0a"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game Extra Booster EB-06 Booster Box (24 Packs)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-06-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7987fa569fce578c"
+   }
+  ]
+ }
+}

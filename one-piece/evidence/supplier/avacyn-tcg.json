@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "avacyn-tcg",
+ "title": {
+  "en": "Avacyn's TCG",
+  "he": "Avacyn's TCG"
+ },
+ "url": "https://www.avacynstcg.com/",
+ "supplier": "avacyn-tcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T16:27:22Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.avacynstcg.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "FedEx, UPS, USPS",
+    "he": null,
+    "amount": null,
+    "url": "https://www.avacynstcg.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d14343927d424847"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Calculated at checkout and not refundable.",
+    "he": "מחושב בקופה ולא ניתן להחזר.",
+    "amount": null,
+    "url": "https://www.avacynstcg.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c160723368d92cf2"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The shop removes the seal from every box before shipping, so no sealed box can be bought here.",
+    "he": "החנות מסירה את האטימה מכל בוקס לפני המשלוח, ולכן אי אפשר לקנות כאן בוקס אטום.",
+    "amount": null,
+    "url": "https://www.avacynstcg.com/products/preorder-naruto-tcg-enter-naruto-uzumaki",
+    "excerpt": "ALL SEALS WILL BE REMOVED PRIOR TO SHIPPING OR AT PICKUP. NO EXCEPTIONS.",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8bdddf720c90b82b"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.avacynstcg.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order cannot be cancelled, changed or refunded once it is placed.",
+    "he": "אי אפשר לבטל, לשנות או לקבל החזר על הזמנה מוקדמת אחרי שנשלחה.",
+    "amount": null,
+    "url": "https://www.avacynstcg.com/pages/policies-terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "82b76ade54f807e2"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Other orders can be cancelled before shipping, possibly for a 10% fee.",
+    "he": "הזמנות אחרות אפשר לבטל לפני המשלוח, ייתכן שבעמלה של 10%.",
+    "amount": null,
+    "url": "https://www.avacynstcg.com/pages/policies-terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6e9f54e5b2c2142c"
+   }
+  ]
+ }
+}

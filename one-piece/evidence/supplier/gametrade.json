@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gametrade",
+ "title": {
+  "en": "Gametrade Distribuzione",
+  "he": "Gametrade Distribuzione"
+ },
+ "url": "https://www.gametrade.it/",
+ "supplier": "gametrade",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T22:28:00Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Accounts are only for retail businesses with a valid VAT number; online shops must document their business.",
+    "he": "חשבונות רק לעסקי קמעונאות עם מספר מע\"מ תקף; חנויות אונליין צריכות לתעד את הפעילות.",
+    "amount": null,
+    "url": "https://www.gametrade.it/info_register",
+    "excerpt": "strictly reserved for business owners operating in the sector",
+    "first_at": "2026-12-23T13:22:00Z",
+    "last_at": "2026-12-23T13:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2f017372ecf9d6ec"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A proforma invoice not paid within 7 days may be cancelled. Repeated cancellations can cost the account and its pre-orders.",
+    "he": "חשבון עסקה שלא שולם תוך 7 ימים עלול להתבטל. ביטולים חוזרים עלולים לעלות בחשבון ובהזמנות המוקדמות.",
+    "amount": null,
+    "url": "https://www.gametrade.it/payment_method",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:32:09Z",
+    "last_at": "2026-12-24T16:32:09Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "eae15e65cf6750a4"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gametrade.it/order_and_shipment",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, DPD, FedEx, GLS, UPS",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gametrade.it/order_and_shipment",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5f12e5e3fc6a7885"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "€20 within the EU. Outside the EU the cost depends on the country.",
+    "he": "20 אירו בתוך האיחוד האירופי. מחוץ לו העלות תלויה במדינה.",
+    "amount": null,
+    "url": "https://www.gametrade.it/order_and_shipment",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bd674776a59a8a9f"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "5 to 10 business days outside the EU, before any customs delay.",
+    "he": "5 עד 10 ימי עסקים מחוץ לאיחוד האירופי, בלי עיכובי מכס.",
+    "amount": null,
+    "url": "https://www.gametrade.it/order_and_shipment",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "087a50467782f9af"
+   }
+  ],
+  "minimum_order": [
+   {
+    "value": "Orders below €100 are not shipped.",
+    "he": "הזמנות מתחת ל-100 אירו לא נשלחות.",
+    "amount": null,
+    "url": "https://www.gametrade.it/order_and_shipment",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "34b9b64287f3f0af"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Invoices are paid by bank transfer.",
+    "he": "משלמים את החשבונות בהעברה בנקאית.",
+    "amount": null,
+    "url": "https://www.gametrade.it/payment_method",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "44ee92cf38fe5abc"
+   }
+  ]
+ }
+}

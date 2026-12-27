@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:jed-cards/op-14-en/booster_box",
+ "title": {
+  "en": "OP-14 booster box at JED Cards",
+  "he": "OP-14 בוקס בוסטרים ב-JED Cards"
+ },
+ "url": "https://www.jedcards.com/product/the-azure-seas-seven-booster-box-op14/",
+ "supplier": "jed-cards",
+ "product": "op-14-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:00:39Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.jedcards.com/product/the-azure-seas-seven-booster-box-op14/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:00:39Z",
+    "last_at": "2026-12-24T13:00:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.jedcards.com/product/the-azure-seas-seven-booster-box-op14/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:08Z",
+    "last_at": "2026-12-24T11:35:08Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 849.90",
+    "he": null,
+    "amount": {
+     "minor": 84990,
+     "currency": "ILS"
+    },
+    "url": "https://www.jedcards.com/product/the-azure-seas-seven-booster-box-op14/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:08Z",
+    "last_at": "2026-12-24T13:00:39Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "89e42fca15716d90"
+   }
+  ],
+  "title": [
+   {
+    "value": "The Azure Sea's Seven Booster Box (OP14)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.jedcards.com/product/the-azure-seas-seven-booster-box-op14/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:08Z",
+    "last_at": "2026-12-24T13:00:39Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4a27eb831b5d8d82"
+   }
+  ]
+ }
+}

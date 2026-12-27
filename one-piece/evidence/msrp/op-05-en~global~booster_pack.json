@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "op-05-en/global/booster_pack",
+ "title": {
+  "en": "Official price of OP-05 booster pack (global)",
+  "he": "המחיר הרשמי של OP-05 חבילת בוסטר (global)"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/boosters/op05/",
+ "supplier": null,
+ "product": "op-05-en",
+ "unit": "booster_pack",
+ "updated_at": "2026-12-23T12:17:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "published",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op05/",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e41adfc0670b4e17"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 4.49",
+    "he": null,
+    "amount": {
+     "minor": 449,
+     "currency": "USD"
+    },
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op05/",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9f9d3abe87251e1a"
+   }
+  ]
+ }
+}

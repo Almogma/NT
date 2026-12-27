@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasiacards/st-33-en/starter_deck",
+ "title": {
+  "en": "ST-33 starter deck at FantasiaCards",
+  "he": "ST-33 חפיסת התחלה ב-FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-blue-kuzan-st-33-eng",
+ "supplier": "fantasiacards",
+ "product": "st-33-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-24T13:41:40Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-blue-kuzan-st-33-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:41:40Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 14.99",
+    "he": null,
+    "amount": {
+     "minor": 1499,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-blue-kuzan-st-33-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:41:40Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5ea70c6b0df47d9d"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - STARTER DECK -BLUE Kuzan- [ST-33] [ENG]",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-starter-deck-blue-kuzan-st-33-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:41:40Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9ea1064c1bfbe4ce"
+   }
+  ]
+ }
+}

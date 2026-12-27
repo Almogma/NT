@@ -1,0 +1,90 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mister-helium",
+ "title": {
+  "en": "Mister Helium (מיסטר הליום)",
+  "he": "Mister Helium (מיסטר הליום)"
+ },
+ "url": "https://mister-helium.co.il/",
+ "supplier": "mister-helium",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T04:27:50Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://mister-helium.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/",
+    "excerpt": "לכל רחבי הארץ",
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c87372d28e4e9a49"
+   },
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://mister-helium.co.il/product-category/%D7%A4%D7%95%D7%A7%D7%99%D7%9E%D7%95%D7%9F-%D7%97%D7%93%D7%A9/%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-one-piece-%D7%A4%D7%95%D7%A7%D7%99%D7%9E%D7%95%D7%9F-%D7%97%D7%93%D7%A9/",
+    "excerpt": "משלוח עד הבית בחינם ברכישה מעל 400 ₪",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bb668fd01e2b1a54"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "ILS 30 to 50. Free over ILS 400, except items on sale.",
+    "he": "30 עד 50 ש\"ח. חינם מעל 400 ש\"ח, חוץ ממוצרים במבצע.",
+    "amount": null,
+    "url": "https://mister-helium.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/",
+    "excerpt": "משלוח עד הבית בחינם ברכישה מעל 400 ₪ (לא כולל מוצרים במבצע)",
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3836aa84b36e1fe2"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "2 to 7 business days to the door across Israel. A banner on the same page says 1 to 3.",
+    "he": "2 עד 7 ימי עסקים עד הבית בכל הארץ. באנר באותו עמוד אומר 1 עד 3.",
+    "amount": null,
+    "url": "https://mister-helium.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D/",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6f4a90ddf25c3e7f"
+   }
+  ]
+ }
+}

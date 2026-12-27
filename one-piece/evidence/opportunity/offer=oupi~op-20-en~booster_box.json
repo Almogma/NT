@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:oupi/op-20-en/booster_box",
+ "title": {
+  "en": "OP-20 booster box at Oupi",
+  "he": "OP-20 בוקס בוסטרים ב-Oupi"
+ },
+ "url": "https://oupi.eu/en/booster-box-one-piece/8496-op-20-sealed-booster-box-english-one-piece-card-game.html",
+ "supplier": "oupi",
+ "product": "op-20-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:23:46.675981Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/booster-box-one-piece/8496-op-20-sealed-booster-box-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:23:46.675981Z",
+    "last_at": "2026-12-24T13:23:46.675981Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51593508057.1",
+    "last_run": "github:51593508057.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/booster-box-one-piece/8496-op-20-sealed-booster-box-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 119.76",
+    "he": null,
+    "amount": {
+     "minor": 11976,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/booster-box-one-piece/8496-op-20-sealed-booster-box-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:23:46.675981Z",
+    "last_at": "2026-12-24T13:23:46.675981Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51593508057.1",
+    "last_run": "github:51593508057.1",
+    "confidence": "medium",
+    "fingerprint": "b65267e565c5b184"
+   },
+   {
+    "value": "EUR 119.76",
+    "he": null,
+    "amount": {
+     "minor": 11976,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/booster-box-one-piece/8496-op-20-sealed-booster-box-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b65267e565c5b184"
+   }
+  ],
+  "title": [
+   {
+    "value": "OP-20 Sealed Booster Box (English) - One Piece Card Game",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/booster-box-one-piece/8496-op-20-sealed-booster-box-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:11Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5dd8f96847d97033"
+   }
+  ]
+ }
+}

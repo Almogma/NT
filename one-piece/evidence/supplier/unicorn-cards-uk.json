@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "unicorn-cards-uk",
+ "title": {
+  "en": "Unicorn Cards",
+  "he": "Unicorn Cards"
+ },
+ "url": "https://unicorncards.co.uk/",
+ "supplier": "unicorn-cards-uk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T21:11:16Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Unopened goods can be cancelled up to 14 days after they arrive. The buyer pays the return delivery.",
+    "he": "אפשר לבטל עד 14 יום אחרי שהמוצר מגיע, אם לא נפתח. הקונה משלם על ההחזרה.",
+    "amount": null,
+    "url": "https://unicorncards.co.uk/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-26T21:04:00Z",
+    "last_at": "2026-12-26T21:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d00b45630bc890c6"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A refund for a change of mind is paid within 7 days of the shop's check. The page says nothing about pre-orders.",
+    "he": "החזר על התחרטות משולם בתוך 7 ימים מהבדיקה של החנות. הדף לא אומר דבר על הזמנות מוקדמות.",
+    "amount": null,
+    "url": "https://unicorncards.co.uk/returns",
+    "excerpt": null,
+    "first_at": "2026-12-26T21:11:16Z",
+    "last_at": "2026-12-26T21:11:16Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0a59b460f218f0e7"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://unicorncards.co.uk/international_shipping",
+    "excerpt": null,
+    "first_at": "2026-12-26T21:04:00Z",
+    "last_at": "2026-12-26T21:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://unicorncards.co.uk/international_shipping",
+    "excerpt": null,
+    "first_at": "2026-12-26T21:04:00Z",
+    "last_at": "2026-12-26T21:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among its payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://unicorncards.co.uk/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-26T21:04:00Z",
+    "last_at": "2026-12-26T21:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84e79ba9e3dbf747"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa, Mastercard and American Express.",
+    "he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+    "amount": null,
+    "url": "https://unicorncards.co.uk/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-26T21:04:00Z",
+    "last_at": "2026-12-26T21:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2f28300a3a19351"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 1,193 reviews",
+    "he": "4.8 מתוך 5, 1,193 ביקורות",
+    "amount": null,
+    "url": "https://ie.trustpilot.com/review/unicorncards.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-26T21:11:16Z",
+    "last_at": "2026-12-26T21:11:16Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cc4246376c1e6aa2"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Most December 2026 reviews describe orders that arrived fast and as described. Several buyers praise the packing. One buyer in November 2026 praises how a pre-order was handled and sent. Trustpilot's summary says some buyers mention parcels that came late or did not arrive in the expected time.",
+    "he": "רוב הביקורות מדצמבר 2026 מתארות הזמנות שהגיעו מהר וכמתואר. כמה קונים משבחים את האריזה. קונה אחד מנובמבר 2026 משבח את הטיפול בהזמנה מוקדמת ואת המשלוח שלה. הסיכום של Trustpilot מציין שחלק מהקונים כותבים על חבילות שהתעכבו או לא הגיעו בזמן הצפוי.",
+    "amount": null,
+    "url": "https://ie.trustpilot.com/review/unicorncards.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-26T21:11:16Z",
+    "last_at": "2026-12-26T21:11:16Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "abd79eb7b95a3f6a"
+   }
+  ]
+ }
+}

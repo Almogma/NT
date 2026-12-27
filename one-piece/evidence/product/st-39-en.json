@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-39-en",
+ "title": {
+  "en": "ST-39 Starter Deck ST-39",
+  "he": "ST-39 Starter Deck ST-39"
+ },
+ "url": "https://www.turolgames.com/en/one-piece-tcg/134384-one-piece-card-game-st-39-starter-deck-1-decks-english",
+ "supplier": null,
+ "product": "st-39-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:08:23Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-39",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134384-one-piece-card-game-st-39-starter-deck-1-decks-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T09:08:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8f8dbe136da1afde"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck ST-39",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134384-one-piece-card-game-st-39-starter-deck-1-decks-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T09:08:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "be8ea4e6b6aa3d43"
+   }
+  ]
+ }
+}

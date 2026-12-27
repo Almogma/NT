@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:oupi/nt-01-en/booster_case",
+ "title": {
+  "en": "NT-01 sealed case at Oupi",
+  "he": "NT-01 קייס סגור ב-Oupi"
+ },
+ "url": "https://oupi.eu/en/naruto-sealed-cases/8607-sealed-case-of-12-booster-boxes-enter-naruto-uzumaki-nt-01-english-naruto-card-game.html",
+ "supplier": "oupi",
+ "product": "nt-01-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-27T00:19:47.207891Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/naruto-sealed-cases/8607-sealed-case-of-12-booster-boxes-enter-naruto-uzumaki-nt-01-english-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-27T00:19:47.207891Z",
+    "times": 566,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:52030587921.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 1,679.88",
+    "he": null,
+    "amount": {
+     "minor": 167988,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/naruto-sealed-cases/8607-sealed-case-of-12-booster-boxes-enter-naruto-uzumaki-nt-01-english-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-27T00:19:47.207891Z",
+    "times": 566,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:52030587921.1",
+    "confidence": "medium",
+    "fingerprint": "cf1955736b9289ea"
+   },
+   {
+    "value": "EUR 1,679.88",
+    "he": null,
+    "amount": {
+     "minor": 167988,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "cf1955736b9289ea"
+   }
+  ]
+ }
+}

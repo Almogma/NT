@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/peb-01-en/booster_box",
+ "title": {
+  "en": "PEB-01 booster box at Universe TCG",
+  "he": "PEB-01 קופסת בוסטרים ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-box-12-packs-english",
+ "supplier": "universe-tcg",
+ "product": "peb-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T09:09:18Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-box-12-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 288.00",
+    "he": null,
+    "amount": {
+     "minor": 28800,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-box-12-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "35d979130dab8e0a"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game [PEB-01] Premium Extra Booster Box (12 Packs)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-box-12-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e2cfb3578a96da34"
+   }
+  ]
+ }
+}

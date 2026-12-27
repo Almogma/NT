@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "launch-en",
+ "title": {
+  "en": "NT-01 and starter decks release",
+  "he": "השקת NT-01 וחפיסות ההתחלה"
+ },
+ "url": "https://www.naruto-cardgame.com/en/products/",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T22:34:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-06-25",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-25T22:34:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fc5299f60b8b56ff"
+   }
+  ]
+ }
+}

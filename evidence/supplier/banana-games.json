@@ -1,0 +1,261 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "banana-games",
+ "title": {
+  "en": "Banana Games & Hobby",
+  "he": "Banana Games & Hobby"
+ },
+ "url": "https://bananagames.ca/",
+ "supplier": "banana-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T22:27:50.383660Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/policies/shipping-policy",
+    "excerpt": "across Canada & the USA",
+    "first_at": "2026-12-24T16:27:31.062275Z",
+    "last_at": "2026-12-25T22:27:50.383660Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "1d0662f81e2a1801"
+   },
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/en-us/collections/naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:52:00Z",
+    "last_at": "2026-12-23T02:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 5,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "shipping_countries",
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "origin": [
+   {
+    "value": "CA (Toronto)",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/en-us/collections/naruto-card-game",
+    "excerpt": "Ships from Toronto to the US. Duties and taxes are added at checkout.",
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ddfeb12778de0797"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be cancelled before it ships, for a 10% fee.",
+    "he": "אפשר לבטל הזמנה לפני המשלוח, בעמלה של 10%.",
+    "amount": null,
+    "url": "https://bananagames.ca/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:20:00Z",
+    "last_at": "2026-12-24T13:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "88f0e2168954172e"
+   }
+  ],
+  "refund": [
+   {
+    "value": "All sales of card games are final, except when the shop sent the wrong item.",
+    "he": "כל מכירה של משחקי קלפים היא סופית, אלא אם החנות שלחה מוצר לא נכון.",
+    "amount": null,
+    "url": "https://bananagames.ca/policies/refund-policy",
+    "excerpt": "All sales of TCG products, both singles and sealed products, are final.",
+    "first_at": "2026-12-24T13:20:00Z",
+    "last_at": "2026-12-24T13:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "78d2ce781b0432fd"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://bananagames.ca/en-us/pages/address",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:20:00Z",
+    "last_at": "2026-12-24T13:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://bananagames.ca/en-us/pages/address",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:20:00Z",
+    "last_at": "2026-12-24T13:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 1,069 reviews",
+    "he": "4.7 מתוך 5, 1,069 ביקורות",
+    "amount": null,
+    "url": "https://sportscardsnearme.ca/ontario/toronto/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:20:00Z",
+    "last_at": "2026-12-24T21:57:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4a8ec3ec726339b5"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "If the price drops before release, the buyer gets the difference as a gift card. If it rises, the buyer's price stays.",
+    "he": "אם המחיר יורד לפני ההשקה, הקונה מקבל את ההפרש ככרטיס מתנה. אם הוא עולה, המחיר לקונה לא משתנה.",
+    "amount": null,
+    "url": "https://bananagames.ca/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:57:00Z",
+    "last_at": "2026-12-24T21:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0eb0abdd4696c4fc"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Patient and friendly staff who explain prices, as a city guide sums up the reviews. Trade-in prices below those of some competitors.",
+    "he": "צוות סבלני ואדיב שמסביר את המחירים, לפי סיכום הביקורות במדריך עירוני. מחירי קנייה מלקוחות נמוכים מאלה של חלק מהמתחרים.",
+    "amount": null,
+    "url": "https://sportscardsnearme.ca/ontario/toronto/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:57:00Z",
+    "last_at": "2026-12-24T21:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "96a1583a77b03a2e"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Goods in stock are usually sent within 3 to 7 business days. No arrival date is promised.",
+    "he": "מוצרים שבמלאי נשלחים בדרך כלל בתוך 3 עד 7 ימי עסקים. אין התחייבות למועד הגעה.",
+    "amount": null,
+    "url": "https://bananagames.ca/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:50.383660Z",
+    "last_at": "2026-12-25T22:27:50.383660Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "6015ea8ffc344674"
+   }
+  ],
+  "insurance": [
+   {
+    "value": "A buyer who does not pay for insurance bears the loss of a lost parcel.",
+    "he": "קונה שלא שילם על ביטוח נושא בהפסד אם החבילה הולכת לאיבוד.",
+    "amount": null,
+    "url": "https://bananagames.ca/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:50.383660Z",
+    "last_at": "2026-12-25T22:27:50.383660Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "7e93e4fb38beff7e"
+   }
+  ]
+ }
+}

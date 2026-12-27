@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:lorenzone/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at LorenZone",
+  "he": "NT-01 בוקס בוסטרים ב-LorenZone"
+ },
+ "url": "https://lorenzone.fr/products/display-naruto-card-game-enter-naruto-uzumaki-nt-01-anglais",
+ "supplier": "lorenzone",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-25T01:05:02.427674Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/display-naruto-card-game-enter-naruto-uzumaki-nt-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:45:03.993707Z",
+    "last_at": "2026-12-25T01:05:02.427674Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51627527552.1",
+    "last_run": "github:51698745393.1",
+    "confidence": "medium",
+    "fingerprint": "d3cac3a337f0a73b"
+   },
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/display-naruto-card-game-enter-naruto-uzumaki-nt-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:19:00Z",
+    "last_at": "2026-12-24T13:44:52Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 118.78",
+    "he": null,
+    "amount": {
+     "minor": 11878,
+     "currency": "EUR"
+    },
+    "url": "https://lorenzone.fr/products/display-naruto-card-game-enter-naruto-uzumaki-nt-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:45:03.993707Z",
+    "last_at": "2026-12-25T01:05:02.427674Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51627527552.1",
+    "last_run": "github:51698745393.1",
+    "confidence": "medium",
+    "fingerprint": "f85ff9287f3a70ed"
+   },
+   {
+    "value": "EUR 118.78",
+    "he": null,
+    "amount": {
+     "minor": 11878,
+     "currency": "EUR"
+    },
+    "url": "https://lorenzone.fr/products/display-naruto-card-game-enter-naruto-uzumaki-nt-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:44:52Z",
+    "last_at": "2026-12-24T13:44:52Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "f85ff9287f3a70ed"
+   }
+  ]
+ }
+}

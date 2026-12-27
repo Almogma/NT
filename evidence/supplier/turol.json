@@ -1,0 +1,240 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "turol",
+ "title": {
+  "en": "Turol Games",
+  "he": "Turol Games"
+ },
+ "url": "https://www.turolgames.com/",
+ "supplier": "turol",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T08:22:29Z",
+ "facts": {
+  "shipping_cost": [
+   {
+    "value": "Free shipping over €70 to mainland Spain. No other destinations are shown.",
+    "he": "משלוח חינם מעל 70 אירו לספרד היבשתית. לא מוצגים יעדים אחרים.",
+    "amount": null,
+    "url": "https://www.turolgames.com/en/naruto-tcg/136128-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b4ed7afd99caca6c"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.4 of 5, 1,899 reviews",
+    "he": "3.4 מתוך 5, 1,899 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/turolgames.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:22:29Z",
+    "last_at": "2026-12-24T08:22:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f54a3c9ac807a0d1"
+   },
+   {
+    "value": "3.6 of 5, 1,894 reviews",
+    "he": "3.6 מתוך 5, 1,894 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/turolgames.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d7b2a43588936a4b"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery and good packing, mostly up to 2025. Paid orders that did not ship for weeks, with no answer to messages. Pre-orders, Pokémon boxes among them, came late or were cancelled after months. Most cancelled orders were refunded, sometimes only after repeated requests. Some buyers say that part of the refund was missing. In one case the store answered that it had paid it in full.",
+    "he": "משלוח מהיר ואריזה טובה, בעיקר עד 2025. הזמנות ששולמו ולא נשלחו במשך שבועות, בלי מענה להודעות. הזמנות מוקדמות, גם של בוקסים של פוקימון, איחרו או בוטלו אחרי חודשים. רוב ההזמנות שבוטלו קיבלו החזר, לפעמים רק אחרי כמה פניות. חלק מהקונים כותבים שחסר חלק מההחזר. במקרה אחד החנות ענתה ששילמה הכול.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/turolgames.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:22:29Z",
+    "last_at": "2026-12-24T08:22:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f8eb8994db30d73b"
+   },
+   {
+    "value": "Fast delivery and good packing, mostly up to early 2025. Orders stuck or unanswered during 2026. A €1,300 pre-order was cancelled after two months, and updates came only on request. Refunds were given when asked. One unanswered order ended in a chargeback.",
+    "he": "משלוח מהיר ואריזה טובה, בעיקר עד תחילת 2025. הזמנות תקועות או בלי מענה במהלך 2026. הזמנה מוקדמת של 1,300 אירו בוטלה אחרי חודשיים, ועדכונים הגיעו רק לפי בקשה. ניתנו החזרים לפי בקשה. הזמנה אחת בלי מענה הסתיימה בהכחשת עסקה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/turolgames.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "0c9a236a3c81d0c3"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "An order with a pre-order ships only when everything in it is available. The terms do not say what happens if a pre-order is cancelled.",
+    "he": "הזמנה שכוללת מוצר בהזמנה מוקדמת נשלחת רק כשכל המוצרים זמינים. התנאים לא מסבירים מה קורה אם הזמנה מוקדמת מתבטלת.",
+    "amount": null,
+    "url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "excerpt": "the entire order will be shipped once all products are available",
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "161ee3b08b4a1ff4"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Products in perfect condition can be returned within 14 days of delivery.",
+    "he": "אפשר להחזיר מוצר במצב מושלם תוך 14 יום מהמסירה.",
+    "amount": null,
+    "url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebc2daa4ad11a64d"
+   }
+  ],
+  "allocation_terms/basis": [
+   {
+    "value": "Answering a review in November 2026, the store wrote that it sometimes gets fewer units than it ordered, and then refunds the payment.",
+    "he": "בתשובה לביקורת בנובמבר 2026 החנות כתבה שלפעמים היא מקבלת פחות יחידות ממה שהזמינה, ואז מחזירה את התשלום.",
+    "amount": null,
+    "url": "https://www.trustami.com/review/turolgames-com-rating",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "2ac6df18dd3d48cd"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "Answering a review in November 2026, the store wrote that it sometimes gets fewer units than it ordered, and then refunds the payment.",
+    "he": "בתשובה לביקורת בנובמבר 2026 החנות כתבה שלפעמים היא מקבלת פחות יחידות ממה שהזמינה, ואז מחזירה את התשלום.",
+    "amount": null,
+    "url": "https://www.trustami.com/review/turolgames-com-rating",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "2ac6df18dd3d48cd"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 615 reviews",
+    "he": "4.7 מתוך 5, 615 ביקורות",
+    "amount": null,
+    "url": "https://www.trustami.com/review/turolgames-com-rating",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d3844ae1ec1d7ac3"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "A pre-order was not filled after release. The refund came within the hour once the buyer asked. Quick delivery and good packing. A pre-release pack was not sent for over a month, and mails were not answered.",
+    "he": "הזמנה מוקדמת לא סופקה אחרי ההשקה. ההחזר הגיע תוך שעה אחרי שהקונה פנה. משלוח מהיר ואריזה טובה. חבילת טרום-השקה לא נשלחה יותר מחודש, ומיילים נשארו בלי מענה.",
+    "amount": null,
+    "url": "https://www.trustami.com/review/turolgames-com-rating",
+    "excerpt": null,
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "e7f97b22e6d24fd2"
+   }
+  ]
+ }
+}

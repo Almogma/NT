@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "playmat-arriving-ja",
+ "title": {
+  "en": "Official Playmat -Arriving in 2027-",
+  "he": "Official Playmat -Arriving in 2027-"
+ },
+ "url": "https://www.naruto-cardgame.com/jp/news/jumpfesta-2027.php",
+ "supplier": null,
+ "product": "playmat-arriving-ja",
+ "unit": null,
+ "updated_at": "2026-12-23T19:15:00Z",
+ "facts": {
+  "name": [
+   {
+    "value": "Official Playmat -Arriving in 2027-",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/news/jumpfesta-2027.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-23T19:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b753db752bf9eca3"
+   }
+  ],
+  "sold_in/japan": [
+   {
+    "value": "JP",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/news/jumpfesta-2027.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-23T19:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e7b93c2e1441e829"
+   }
+  ]
+ }
+}

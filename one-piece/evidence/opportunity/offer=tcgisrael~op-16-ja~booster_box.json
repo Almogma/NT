@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tcgisrael/op-16-ja/booster_box",
+ "title": {
+  "en": "OP-16 booster box at TCGisrael",
+  "he": "OP-16 קופסת בוסטרים ב-TCGisrael"
+ },
+ "url": "https://tcgisrael.co.il/products/op-16-the-time-of-battle-booster-box-japanese",
+ "supplier": "tcgisrael",
+ "product": "op-16-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T11:34:40Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/op-16-the-time-of-battle-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 279.00",
+    "he": null,
+    "amount": {
+     "minor": 27900,
+     "currency": "ILS"
+    },
+    "url": "https://tcgisrael.co.il/products/op-16-the-time-of-battle-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "28baba31aa6f5934"
+   }
+  ],
+  "title": [
+   {
+    "value": "The Time of Battle בוסטר בוקס",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/op-16-the-time-of-battle-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e9d12e5aae2d5da2"
+   }
+  ]
+ }
+}

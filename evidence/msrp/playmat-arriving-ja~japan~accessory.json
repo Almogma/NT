@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "playmat-arriving-ja/japan/accessory",
+ "title": {
+  "en": "Official price of Official Playmat -Arriving in 2027- accessory (japan)",
+  "he": "המחיר הרשמי של Official Playmat -Arriving in 2027- accessory (japan)"
+ },
+ "url": "https://www.naruto-cardgame.com/jp/news/jumpfesta-2027.php",
+ "supplier": null,
+ "product": "playmat-arriving-ja",
+ "unit": "accessory",
+ "updated_at": "2026-12-26T04:28:09.237349Z",
+ "facts": {
+  "state": [
+   {
+    "value": "published",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/news/jumpfesta-2027.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-26T04:28:09.237349Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-0423",
+    "confidence": "high",
+    "fingerprint": "e41adfc0670b4e17"
+   }
+  ],
+  "price": [
+   {
+    "value": "JPY 3,850",
+    "he": null,
+    "amount": {
+     "minor": 3850,
+     "currency": "JPY"
+    },
+    "url": "https://www.naruto-cardgame.com/jp/news/jumpfesta-2027.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-26T04:28:09.237349Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-0423",
+    "confidence": "high",
+    "fingerprint": "c3f08a73ca74a272"
+   }
+  ]
+ }
+}

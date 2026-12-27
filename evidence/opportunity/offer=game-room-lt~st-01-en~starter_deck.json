@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:game-room-lt/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Game Room",
+  "he": "ST-01 חפיסת התחלה ב-Game Room"
+ },
+ "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-naruto-uzumaki-st-01-beginners-deck-33609",
+ "supplier": "game-room-lt",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T22:39:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-naruto-uzumaki-st-01-beginners-deck-33609",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 21.00",
+    "he": null,
+    "amount": {
+     "minor": 2100,
+     "currency": "EUR"
+    },
+    "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-naruto-uzumaki-st-01-beginners-deck-33609",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "649e22521ffce08c"
+   }
+  ]
+ }
+}

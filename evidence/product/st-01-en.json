@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-01-en",
+ "title": {
+  "en": "ST-01 Starter Deck Naruto Uzumaki",
+  "he": "ST-01 Starter Deck Naruto Uzumaki"
+ },
+ "url": "https://www.naruto-cardgame.com/en/products/decks/st01.php",
+ "supplier": null,
+ "product": "st-01-en",
+ "unit": null,
+ "updated_at": "2026-12-24T06:43:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-01",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7d5d455ca0278f30"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck Naruto Uzumaki",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ff277fabfec8804b"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-06-25",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/decks/st01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fc5299f60b8b56ff"
+   }
+  ],
+  "packaging/starter_display": [
+   {
+    "value": "6 × starter deck",
+    "he": "6 × חפיסת התחלה",
+    "amount": null,
+    "url": "https://www.gametrade.it/Product/149356/Display_6x_Naruto_Card_Game_Beginners_Deck_Naruto_Uzumaki_ST-01_ENG_(Max_3x_Store)",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f66c39b8f3b378ed"
+   }
+  ],
+  "packaging/starter_case": [
+   {
+    "value": "8 × starter deck display",
+    "he": "8 × מארז חפיסות התחלה",
+    "amount": null,
+    "url": "https://www.gametrade.it/Product/149356/Display_6x_Naruto_Card_Game_Beginners_Deck_Naruto_Uzumaki_ST-01_ENG_(Max_3x_Store)",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d08d86e6ad820b20"
+   }
+  ],
+  "barcode/starter_display": [
+   {
+    "value": "810233920408",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gametrade.it/Product/149356/Display_6x_Naruto_Card_Game_Beginners_Deck_Naruto_Uzumaki_ST-01_ENG_(Max_3x_Store)",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d381137cbc2a4497"
+   }
+  ],
+  "barcode/starter_deck": [
+   {
+    "value": "810233920392",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgfactory.com/es/distribucion/beginners-deck-naruto-uzumaki-6-mazos-ingles-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4c30b03792e48a75"
+   }
+  ],
+  "sold_in/global": [
+   {
+    "value": "global",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bde69edbbd1e37f2"
+   }
+  ],
+  "sold_in/asia": [
+   {
+    "value": "ID, MY, PH, SG, TH",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+    "excerpt": null,
+    "first_at": "2026-12-24T01:12:00Z",
+    "last_at": "2026-12-24T01:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cb83756727e2b48"
+   }
+  ]
+ }
+}

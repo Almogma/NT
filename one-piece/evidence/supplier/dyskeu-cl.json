@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "dyskeu-cl",
+ "title": {
+  "en": "Dyskeu",
+  "he": "Dyskeu"
+ },
+ "url": "https://dyskeu.cl/",
+ "supplier": "dyskeu-cl",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T16:27:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A pre-order cannot be cancelled, also when the release is late.",
+    "he": "אי אפשר לבטל הזמנה מוקדמת, גם כשההשקה מתעכבת.",
+    "amount": null,
+    "url": "https://dyskeu.cl/reembolso_devoluciones/",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a7329ea9adc92e9a"
+   }
+  ],
+  "refund": [
+   {
+    "value": "New or sealed goods can be returned within ten days. The shop pays the return only when the mistake is its own.",
+    "he": "אפשר להחזיר מוצר חדש או אטום תוך עשרה ימים. החנות משלמת על ההחזרה רק כשהטעות שלה.",
+    "amount": null,
+    "url": "https://dyskeu.cl/reembolso_devoluciones/",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "05c5b859d23f7f51"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://dyskeu.cl/",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes bank deposit or transfer.",
+    "he": "מקבלת הפקדה או העברה בנקאית.",
+    "amount": null,
+    "url": "https://dyskeu.cl/terminos-y-condiciones-de-uso/",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e1bdc413b1b156bb"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Takes payment through Webpay and Mercado Pago.",
+    "he": "מקבלת תשלום דרך Webpay ו-Mercado Pago.",
+    "amount": null,
+    "url": "https://dyskeu.cl/terminos-y-condiciones-de-uso/",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48a43ba943f9db3e"
+   }
+  ]
+ }
+}

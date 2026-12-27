@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "release-eb-06-en",
+ "title": {
+  "en": "EB-06 release, English",
+  "he": "השקת EB-06 באנגלית"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/eb06.html",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T12:17:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-01-29",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/eb06.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c1b1ab38927c20d1"
+   }
+  ]
+ }
+}

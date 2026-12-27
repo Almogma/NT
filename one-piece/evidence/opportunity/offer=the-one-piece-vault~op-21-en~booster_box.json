@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-one-piece-vault/op-21-en/booster_box",
+ "title": {
+  "en": "OP-21 booster box at The One Piece Vault",
+  "he": "OP-21 בוקס בוסטרים ב-The One Piece Vault"
+ },
+ "url": "https://www.theonepiecevault.com/products/op-21-booster-box-display-english-pre-order",
+ "supplier": "the-one-piece-vault",
+ "product": "op-21-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:46:02Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-21-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:46:02Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 211.00",
+    "he": null,
+    "amount": {
+     "minor": 21100,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-21-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:46:02Z",
+    "last_at": "2026-12-24T13:46:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "61032f9071747f22"
+   },
+   {
+    "value": "USD 215.00",
+    "he": null,
+    "amount": {
+     "minor": 21500,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-21-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T02:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4cc673e59545b3bc"
+   }
+  ],
+  "title": [
+   {
+    "value": "OP-21 Booster Box Display (ENGLISH) - PRE-ORDER",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-21-booster-box-display-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:46:02Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c7299e06998c029f"
+   }
+  ]
+ }
+}

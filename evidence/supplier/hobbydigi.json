@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "hobbydigi",
+ "title": {
+  "en": "HobbyDigi",
+  "he": "HobbyDigi"
+ },
+ "url": "https://www.hobbydigi.com/",
+ "supplier": "hobbydigi",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T04:31:47.173728Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hobbydigi.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.5 of 5, 5 reviews",
+    "he": "2.5 מתוך 5, 5 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.hobbydigi.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:47.173728Z",
+    "last_at": "2026-12-25T04:31:47.173728Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261225-0423",
+    "confidence": "high",
+    "fingerprint": "93f9dae5b8bea61c"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Paid orders that did not arrive, or waited long for stock. No refund for goods that never came. A cancellation was not possible and support did not answer.",
+    "he": "הזמנות ששולמו ולא הגיעו, או חיכו זמן רב למלאי. לא ניתן החזר על מוצר שלא הגיע. אי אפשר היה לבטל, והתמיכה לא ענתה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.hobbydigi.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-0423",
+    "last_run": "research-20261225-0423",
+    "confidence": "medium",
+    "fingerprint": "3db41c17a844054d"
+   }
+  ]
+ }
+}

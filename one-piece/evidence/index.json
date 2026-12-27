@@ -1,0 +1,8166 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-27T00:20:57.857922Z",
+ "records": [
+  {
+   "record": "event",
+   "ref": "prerelease-op-19-en",
+   "title": {
+    "en": "OP-19 pre-release events, English",
+    "he": "אירועי טרום השקה של OP-19 באנגלית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-eb-05-en",
+   "title": {
+    "en": "EB-05 release, English",
+    "he": "השקת EB-05 באנגלית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-eb-05-ja",
+   "title": {
+    "en": "EB-05 release, Japanese",
+    "he": "השקת EB-05 ביפנית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-eb-06-en",
+   "title": {
+    "en": "EB-06 release, English",
+    "he": "השקת EB-06 באנגלית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-eb-06-ja",
+   "title": {
+    "en": "EB-06 release, Japanese",
+    "he": "השקת EB-06 ביפנית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-eb-07-en",
+   "title": {
+    "en": "EB-07 release, English",
+    "he": "השקת EB-07 באנגלית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:22Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-op-18-en",
+   "title": {
+    "en": "OP-18 release, English",
+    "he": "השקת OP-18 באנגלית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-op-18-ja",
+   "title": {
+    "en": "OP-18 release, Japanese",
+    "he": "השקת OP-18 ביפנית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-op-19-en",
+   "title": {
+    "en": "OP-19 release, English",
+    "he": "השקת OP-19 באנגלית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-op-19-ja",
+   "title": {
+    "en": "OP-19 release, Japanese",
+    "he": "השקת OP-19 ביפנית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-peb-01-en",
+   "title": {
+    "en": "PEB-01 release, English",
+    "he": "השקת PEB-01 באנגלית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-peb-01-ja",
+   "title": {
+    "en": "PEB-01 release, Japanese",
+    "he": "השקת PEB-01 ביפנית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-st-37-en",
+   "title": {
+    "en": "ST-37 release, English",
+    "he": "השקת ST-37 באנגלית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-st-37-ja",
+   "title": {
+    "en": "ST-37 release, Japanese",
+    "he": "השקת ST-37 ביפנית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-st-38-en",
+   "title": {
+    "en": "ST-38 release, English",
+    "he": "השקת ST-38 באנגלית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "event",
+   "ref": "release-st-38-ja",
+   "title": {
+    "en": "ST-38 release, Japanese",
+    "he": "השקת ST-38 ביפנית"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "eb-01-en/global/booster_pack",
+   "title": {
+    "en": "Official price of EB-01 booster pack (global)",
+    "he": "המחיר הרשמי של EB-01 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "eb-01-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of EB-01 booster pack (japan)",
+    "he": "המחיר הרשמי של EB-01 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "eb-02-en/global/booster_pack",
+   "title": {
+    "en": "Official price of EB-02 booster pack (global)",
+    "he": "המחיר הרשמי של EB-02 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "eb-02-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of EB-02 booster pack (japan)",
+    "he": "המחיר הרשמי של EB-02 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "eb-03-en/global/booster_pack",
+   "title": {
+    "en": "Official price of EB-03 booster pack (global)",
+    "he": "המחיר הרשמי של EB-03 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "eb-03-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of EB-03 booster pack (japan)",
+    "he": "המחיר הרשמי של EB-03 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "eb-04-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of EB-04 booster pack (japan)",
+    "he": "המחיר הרשמי של EB-04 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "eb-05-en/global/booster_pack",
+   "title": {
+    "en": "Official price of EB-05 booster pack (global)",
+    "he": "המחיר הרשמי של EB-05 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "eb-05-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of EB-05 booster pack (japan)",
+    "he": "המחיר הרשמי של EB-05 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "eb-06-en/global/booster_pack",
+   "title": {
+    "en": "Official price of EB-06 booster pack (global)",
+    "he": "המחיר הרשמי של EB-06 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "eb-06-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of EB-06 booster pack (japan)",
+    "he": "המחיר הרשמי של EB-06 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-01-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-01 booster pack (global)",
+    "he": "המחיר הרשמי של OP-01 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-01-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-01 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-01 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-02-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-02 booster pack (global)",
+    "he": "המחיר הרשמי של OP-02 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-02-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-02 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-02 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-03-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-03 booster pack (global)",
+    "he": "המחיר הרשמי של OP-03 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-03-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-03 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-03 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-04-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-04 booster pack (global)",
+    "he": "המחיר הרשמי של OP-04 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-04-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-04 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-04 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-05-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-05 booster pack (global)",
+    "he": "המחיר הרשמי של OP-05 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-05-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-05 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-05 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-06-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-06 booster pack (global)",
+    "he": "המחיר הרשמי של OP-06 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-06-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-06 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-06 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-07-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-07 booster pack (global)",
+    "he": "המחיר הרשמי של OP-07 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-07-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-07 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-07 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-08-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-08 booster pack (global)",
+    "he": "המחיר הרשמי של OP-08 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-08-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-08 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-08 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-09-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-09 booster pack (global)",
+    "he": "המחיר הרשמי של OP-09 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-09-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-09 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-09 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-10-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-10 booster pack (global)",
+    "he": "המחיר הרשמי של OP-10 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-10-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-10 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-10 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-11-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-11 booster pack (global)",
+    "he": "המחיר הרשמי של OP-11 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-11-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-11 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-11 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-12-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-12 booster pack (global)",
+    "he": "המחיר הרשמי של OP-12 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-12-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-12 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-12 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-13-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-13 booster pack (global)",
+    "he": "המחיר הרשמי של OP-13 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-13-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-13 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-13 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-14-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-14 booster pack (global)",
+    "he": "המחיר הרשמי של OP-14 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-14-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-14 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-14 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-15-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-15 booster pack (global)",
+    "he": "המחיר הרשמי של OP-15 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-15-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-15 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-15 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-16-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-16 booster pack (global)",
+    "he": "המחיר הרשמי של OP-16 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-16-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-16 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-16 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-17-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-17 booster pack (global)",
+    "he": "המחיר הרשמי של OP-17 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-17-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-17 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-17 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-18-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-18 booster pack (global)",
+    "he": "המחיר הרשמי של OP-18 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-18-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-18 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-18 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-19-en/global/booster_pack",
+   "title": {
+    "en": "Official price of OP-19 booster pack (global)",
+    "he": "המחיר הרשמי של OP-19 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "op-19-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of OP-19 booster pack (japan)",
+    "he": "המחיר הרשמי של OP-19 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "peb-01-en/global/booster_pack",
+   "title": {
+    "en": "Official price of PEB-01 booster pack (global)",
+    "he": "המחיר הרשמי של PEB-01 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "peb-01-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of PEB-01 booster pack (japan)",
+    "he": "המחיר הרשמי של PEB-01 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "prb-01-en/global/booster_pack",
+   "title": {
+    "en": "Official price of PRB-01 booster pack (global)",
+    "he": "המחיר הרשמי של PRB-01 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "prb-01-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of PRB-01 booster pack (japan)",
+    "he": "המחיר הרשמי של PRB-01 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "prb-02-en/global/booster_pack",
+   "title": {
+    "en": "Official price of PRB-02 booster pack (global)",
+    "he": "המחיר הרשמי של PRB-02 חבילת בוסטר (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "prb-02-ja/japan/booster_pack",
+   "title": {
+    "en": "Official price of PRB-02 booster pack (japan)",
+    "he": "המחיר הרשמי של PRB-02 חבילת בוסטר (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "sd-01-en/global/starter_set",
+   "title": {
+    "en": "Official price of SD-01 starter set (global)",
+    "he": "המחיר הרשמי של SD-01 ערכת התחלה (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-27-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-27 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-27 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-28-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-28 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-28 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-29-en/global/starter_deck",
+   "title": {
+    "en": "Official price of ST-29 starter deck (global)",
+    "he": "המחיר הרשמי של ST-29 חפיסת התחלה (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-29-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-29 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-29 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-30-en/global/starter_deck",
+   "title": {
+    "en": "Official price of ST-30 starter deck (global)",
+    "he": "המחיר הרשמי של ST-30 חפיסת התחלה (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-30-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-30 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-30 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-31-en/global/starter_deck",
+   "title": {
+    "en": "Official price of ST-31 starter deck (global)",
+    "he": "המחיר הרשמי של ST-31 חפיסת התחלה (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-31-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-31 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-31 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-32-en/global/starter_deck",
+   "title": {
+    "en": "Official price of ST-32 starter deck (global)",
+    "he": "המחיר הרשמי של ST-32 חפיסת התחלה (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-32-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-32 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-32 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-33-en/global/starter_deck",
+   "title": {
+    "en": "Official price of ST-33 starter deck (global)",
+    "he": "המחיר הרשמי של ST-33 חפיסת התחלה (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-33-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-33 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-33 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-34-en/global/starter_deck",
+   "title": {
+    "en": "Official price of ST-34 starter deck (global)",
+    "he": "המחיר הרשמי של ST-34 חפיסת התחלה (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-34-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-34 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-34 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-35-en/global/starter_deck",
+   "title": {
+    "en": "Official price of ST-35 starter deck (global)",
+    "he": "המחיר הרשמי של ST-35 חפיסת התחלה (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-35-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-35 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-35 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-36-en/global/starter_deck",
+   "title": {
+    "en": "Official price of ST-36 starter deck (global)",
+    "he": "המחיר הרשמי של ST-36 חפיסת התחלה (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-36-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-36 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-36 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-37-en/global/starter_deck",
+   "title": {
+    "en": "Official price of ST-37 starter deck (global)",
+    "he": "המחיר הרשמי של ST-37 חפיסת התחלה (global)"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-37-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-37 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-37 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-38-en/global/starter_deck",
+   "title": {
+    "en": "Official price of ST-38 starter deck (global)",
+    "he": "המחיר הרשמי של ST-38 חפיסת התחלה (global)"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "msrp",
+   "ref": "st-38-ja/japan/starter_deck",
+   "title": {
+    "en": "Official price of ST-38 starter deck (japan)",
+    "he": "המחיר הרשמי של ST-38 חפיסת התחלה (japan)"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:aquitaz/op-14-en/booster_box",
+   "title": {
+    "en": "OP-14 booster box at Aquitaz",
+    "he": "OP-14 בוקס בוסטרים ב-Aquitaz"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:10:14Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:aquitaz/op-16-en/booster_box",
+   "title": {
+    "en": "OP-16 booster box at Aquitaz",
+    "he": "OP-16 בוקס בוסטרים ב-Aquitaz"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:46:11Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:aquitaz/op-17-en/booster_box",
+   "title": {
+    "en": "OP-17 booster box at Aquitaz",
+    "he": "OP-17 בוקס בוסטרים ב-Aquitaz"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:41:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:aquitaz/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at Aquitaz",
+    "he": "OP-18 בוקס בוסטרים ב-Aquitaz"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:40:56Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:aquitaz/op-19-en/booster_box",
+   "title": {
+    "en": "OP-19 booster box at Aquitaz",
+    "he": "OP-19 בוקס בוסטרים ב-Aquitaz"
+   },
+   "facts": 4,
+   "readings": 6,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:43:13.100485Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:avacyn-tcg/eb-06-en/booster_box",
+   "title": {
+    "en": "EB-06 booster box at Avacyn's TCG",
+    "he": "EB-06 בוקס בוסטרים ב-Avacyn's TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:45:19Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:avacyn-tcg/op-19-en/booster_box",
+   "title": {
+    "en": "OP-19 booster box at Avacyn's TCG",
+    "he": "OP-19 בוקס בוסטרים ב-Avacyn's TCG"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:03:25.178594Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:awesome-card-shop/op-09-blister-en/blister",
+   "title": {
+    "en": "OP-09 blister at The Awesome Card Shop",
+    "he": "OP-09 בליסטר ב-The Awesome Card Shop"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:06:18.218311Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:awesome-card-shop/op-17-blister-en/blister",
+   "title": {
+    "en": "OP-17 blister at The Awesome Card Shop",
+    "he": "OP-17 בליסטר ב-The Awesome Card Shop"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:06:18.218311Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:awesome-card-shop/op-18-blister-en/blister",
+   "title": {
+    "en": "OP-18 blister at The Awesome Card Shop",
+    "he": "OP-18 בליסטר ב-The Awesome Card Shop"
+   },
+   "facts": 2,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:01:47.027601Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:banana-games/eb-06-en/booster_box",
+   "title": {
+    "en": "EB-06 booster box at Banana Games & Hobby",
+    "he": "EB-06 קופסת בוסטרים ב-Banana Games & Hobby"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:43:13.100485Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:banana-games/eb-06-en/booster_case",
+   "title": {
+    "en": "EB-06 sealed case at Banana Games & Hobby",
+    "he": "EB-06 קייס סגור ב-Banana Games & Hobby"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T00:06:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:banana-games/eb-07-en/booster_box",
+   "title": {
+    "en": "EB-07 booster box at Banana Games & Hobby",
+    "he": "EB-07 בוקס בוסטרים ב-Banana Games & Hobby"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:33:39.260879Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:banana-games/op-21-en/booster_box",
+   "title": {
+    "en": "OP-21 booster box at Banana Games & Hobby",
+    "he": "OP-21 בוקס בוסטרים ב-Banana Games & Hobby"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:04:55.259368Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:banana-games/op-21-en/booster_case",
+   "title": {
+    "en": "OP-21 sealed case at Banana Games & Hobby",
+    "he": "OP-21 קייס סגור ב-Banana Games & Hobby"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:22:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:brickznmore/eb-05-en/booster_box",
+   "title": {
+    "en": "EB-05 booster box at Brickznmore",
+    "he": "EB-05 בוקס בוסטרים ב-Brickznmore"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:41:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:brickznmore/op-17-en/booster_box",
+   "title": {
+    "en": "OP-17 booster box at Brickznmore",
+    "he": "OP-17 בוקס בוסטרים ב-Brickznmore"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:43:27Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:brickznmore/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at Brickznmore",
+    "he": "OP-18 בוקס בוסטרים ב-Brickznmore"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:43:48Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:brickznmore/op-19-en/booster_box",
+   "title": {
+    "en": "OP-19 booster box at Brickznmore",
+    "he": "OP-19 בוקס בוסטרים ב-Brickznmore"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:03:25.178594Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:brickznmore/op-20-en/booster_box",
+   "title": {
+    "en": "OP-20 booster box at Brickznmore",
+    "he": "OP-20 בוקס בוסטרים ב-Brickznmore"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:40:35Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:brints/op-16-ja/booster_box",
+   "title": {
+    "en": "OP-16 booster box at Brints Collectibles",
+    "he": "OP-16 קופסת בוסטרים ב-Brints Collectibles"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:22:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:chase-station/op-17-blister-en/blister",
+   "title": {
+    "en": "OP-17 blister at Chase Station",
+    "he": "OP-17 בליסטר ב-Chase Station"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:41:55Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:decks-y-mazos/op-17-en/booster_box",
+   "title": {
+    "en": "OP-17 booster box at Decks y Mazos",
+    "he": "OP-17 קופסת בוסטרים ב-Decks y Mazos"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:22:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:decks-y-mazos/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at Decks y Mazos",
+    "he": "OP-18 קופסת בוסטרים ב-Decks y Mazos"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:22:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/eb-03-ja/booster_box",
+   "title": {
+    "en": "EB-03 booster box at FantasiaCards",
+    "he": "EB-03 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T18:17:33.560404Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/eb-04-ja/booster_box",
+   "title": {
+    "en": "EB-04 booster box at FantasiaCards",
+    "he": "EB-04 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:43:13Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/eb-05-en/booster_box",
+   "title": {
+    "en": "EB-05 booster box at FantasiaCards",
+    "he": "EB-05 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:08:41Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/eb-05-ja/booster_box",
+   "title": {
+    "en": "EB-05 booster box at FantasiaCards",
+    "he": "EB-05 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:08:25Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-03-en/booster_box",
+   "title": {
+    "en": "OP-03 booster box at FantasiaCards",
+    "he": "OP-03 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:47:14Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-05-en/booster_box",
+   "title": {
+    "en": "OP-05 booster box at FantasiaCards",
+    "he": "OP-05 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:39:58Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-06-en/booster_box",
+   "title": {
+    "en": "OP-06 booster box at FantasiaCards",
+    "he": "OP-06 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T18:17:33.560404Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-07-en/booster_box",
+   "title": {
+    "en": "OP-07 booster box at FantasiaCards",
+    "he": "OP-07 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T18:17:33.560404Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-08-en/booster_box",
+   "title": {
+    "en": "OP-08 booster box at FantasiaCards",
+    "he": "OP-08 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T18:17:33.560404Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-09-en/booster_box",
+   "title": {
+    "en": "OP-09 booster box at FantasiaCards",
+    "he": "OP-09 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T22:51:46.286154Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-12-ja/booster_box",
+   "title": {
+    "en": "OP-12 booster box at FantasiaCards",
+    "he": "OP-12 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T17:45:10.990305Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-15-en/booster_box",
+   "title": {
+    "en": "OP-15 booster box at FantasiaCards",
+    "he": "OP-15 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:44:34Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-16-en/booster_box",
+   "title": {
+    "en": "OP-16 booster box at FantasiaCards",
+    "he": "OP-16 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:09:14Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-16-ja/booster_box",
+   "title": {
+    "en": "OP-16 booster box at FantasiaCards",
+    "he": "OP-16 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:09:30Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-17-en/booster_box",
+   "title": {
+    "en": "OP-17 booster box at FantasiaCards",
+    "he": "OP-17 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:46:38Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-17-ja/booster_box",
+   "title": {
+    "en": "OP-17 booster box at FantasiaCards",
+    "he": "OP-17 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T16:46:25.141185Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at FantasiaCards",
+    "he": "OP-18 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:08:09Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-18-ja/booster_box",
+   "title": {
+    "en": "OP-18 booster box at FantasiaCards",
+    "he": "OP-18 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:07:52Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/op-19-ja/booster_box",
+   "title": {
+    "en": "OP-19 booster box at FantasiaCards",
+    "he": "OP-19 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:06:58Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/prb-02-ja/booster_box",
+   "title": {
+    "en": "PRB-02 booster box at FantasiaCards",
+    "he": "PRB-02 בוקס בוסטרים ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T18:17:33.560404Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/st-31-en/starter_deck",
+   "title": {
+    "en": "ST-31 starter deck at FantasiaCards",
+    "he": "ST-31 חפיסת התחלה ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:46:29Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/st-32-en/starter_deck",
+   "title": {
+    "en": "ST-32 starter deck at FantasiaCards",
+    "he": "ST-32 חפיסת התחלה ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:42:46Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/st-33-en/starter_deck",
+   "title": {
+    "en": "ST-33 starter deck at FantasiaCards",
+    "he": "ST-33 חפיסת התחלה ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:41:40Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/st-34-en/starter_deck",
+   "title": {
+    "en": "ST-34 starter deck at FantasiaCards",
+    "he": "ST-34 חפיסת התחלה ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:43:52Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/st-35-en/starter_deck",
+   "title": {
+    "en": "ST-35 starter deck at FantasiaCards",
+    "he": "ST-35 חפיסת התחלה ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:47:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasiacards/st-36-en/starter_deck",
+   "title": {
+    "en": "ST-36 starter deck at FantasiaCards",
+    "he": "ST-36 חפיסת התחלה ב-FantasiaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:45:06Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasy-sphere/op-16-blister-fr/blister",
+   "title": {
+    "en": "OP-16 blister at Fantasy Sphere",
+    "he": "OP-16 בליסטר ב-Fantasy Sphere"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 1,
+   "updated_at": "2026-12-24T20:16:27.323435Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasy-sphere/op-16-blister-fr/blister_case",
+   "title": {
+    "en": "OP-16 case of blisters at Fantasy Sphere",
+    "he": "OP-16 קייס בליסטרים ב-Fantasy Sphere"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 1,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasy-sphere/op-17-blister-fr/blister",
+   "title": {
+    "en": "OP-17 blister at Fantasy Sphere",
+    "he": "OP-17 בליסטר ב-Fantasy Sphere"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 1,
+   "updated_at": "2026-12-24T20:23:55.673602Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasy-sphere/op-17-blister-fr/blister_case",
+   "title": {
+    "en": "OP-17 case of blisters at Fantasy Sphere",
+    "he": "OP-17 קייס בליסטרים ב-Fantasy Sphere"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fantasy-sphere/op-18-blister-fr/blister",
+   "title": {
+    "en": "OP-18 blister at Fantasy Sphere",
+    "he": "OP-18 בליסטר ב-Fantasy Sphere"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 1,
+   "updated_at": "2026-12-24T20:23:55.673602Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:figurines-goodies/op-12-blister-fr/blister_case",
+   "title": {
+    "en": "OP-12 case of blisters at Figurines-Goodies",
+    "he": "OP-12 קייס בליסטרים ב-Figurines-Goodies"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:12:45.146227Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:figurines-goodies/op-13-blister-fr/blister_case",
+   "title": {
+    "en": "OP-13 case of blisters at Figurines-Goodies",
+    "he": "OP-13 קייס בליסטרים ב-Figurines-Goodies"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-27T00:00:36.457870Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:figurines-goodies/op-14-blister-fr/blister_case",
+   "title": {
+    "en": "OP-14 case of blisters at Figurines-Goodies",
+    "he": "OP-14 קייס בליסטרים ב-Figurines-Goodies"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-27T00:00:36.457870Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:figurines-goodies/op-18-blister-fr/blister_case",
+   "title": {
+    "en": "OP-18 case of blisters at Figurines-Goodies",
+    "he": "OP-18 קייס בליסטרים ב-Figurines-Goodies"
+   },
+   "facts": 3,
+   "readings": 6,
+   "changed": 1,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:figurines-goodies/prb-02-blister-fr/blister",
+   "title": {
+    "en": "PRB-02 blister at Figurines-Goodies",
+    "he": "PRB-02 בליסטר ב-Figurines-Goodies"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:12:45.146227Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:fnac/op-18-blister-fr/blister",
+   "title": {
+    "en": "OP-18 blister at Fnac",
+    "he": "OP-18 בליסטר ב-Fnac"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-24T12:20:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:gamescape-gr/op-15-en/booster_box",
+   "title": {
+    "en": "OP-15 booster box at Gamescape",
+    "he": "OP-15 בוקס בוסטרים ב-Gamescape"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:59:10Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:gamescape-gr/op-17-en/booster_box",
+   "title": {
+    "en": "OP-17 booster box at Gamescape",
+    "he": "OP-17 בוקס בוסטרים ב-Gamescape"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:59:10Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:gamescape-gr/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at Gamescape",
+    "he": "OP-18 בוקס בוסטרים ב-Gamescape"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:00:50Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:god-pack-games/op-17-blister-en/blister",
+   "title": {
+    "en": "OP-17 blister at God Pack Games",
+    "he": "OP-17 בליסטר ב-God Pack Games"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:42:35Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:hobby-genki/op-18-ja/booster_box",
+   "title": {
+    "en": "OP-18 booster box at Hobby-Genki",
+    "he": "OP-18 בוקס בוסטרים ב-Hobby-Genki"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-25T09:09:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:ilan-tcg-belgium/op-17-blister-fr/blister_case",
+   "title": {
+    "en": "OP-17 case of blisters at Ilan TCG Belgium",
+    "he": "OP-17 קייס בליסטרים ב-Ilan TCG Belgium"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-27T00:20:52.276401Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:jed-cards/eb-05-en/booster_box",
+   "title": {
+    "en": "EB-05 booster box at JED Cards",
+    "he": "EB-05 בוקס בוסטרים ב-JED Cards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:00:51Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:jed-cards/op-14-en/booster_box",
+   "title": {
+    "en": "OP-14 booster box at JED Cards",
+    "he": "OP-14 בוקס בוסטרים ב-JED Cards"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:00:39Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:jed-cards/op-16-en/booster_box",
+   "title": {
+    "en": "OP-16 booster box at JED Cards",
+    "he": "OP-16 בוקס בוסטרים ב-JED Cards"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:00:57Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:jed-cards/op-17-en/booster_box",
+   "title": {
+    "en": "OP-17 booster box at JED Cards",
+    "he": "OP-17 בוקס בוסטרים ב-JED Cards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:00:45Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:jed-cards/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at JED Cards",
+    "he": "OP-18 קופסת בוסטרים ב-JED Cards"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:48:37Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:kaboom-il/eb-03-ja/booster_box",
+   "title": {
+    "en": "EB-03 booster box at Kaboom Collectible",
+    "he": "EB-03 קופסת בוסטרים ב-Kaboom Collectible"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:34:40Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:kantgame21/eb-06-ja/booster_box",
+   "title": {
+    "en": "EB-06 booster box at KantGame21",
+    "he": "EB-06 בוקס בוסטרים ב-KantGame21"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T23:43:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:kebabjabs-card-cave/op-16-blister-en/blister",
+   "title": {
+    "en": "OP-16 blister at KebabJab's Card Cave",
+    "he": "OP-16 בליסטר ב-KebabJab's Card Cave"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:41:25Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:lorenzone/eb-05-blister-fr/blister",
+   "title": {
+    "en": "EB-05 blister at LorenZone",
+    "he": "EB-05 בליסטר ב-LorenZone"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:13:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:lorenzone/op-15-blister-fr/blister",
+   "title": {
+    "en": "OP-15 blister at LorenZone",
+    "he": "OP-15 בליסטר ב-LorenZone"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:13:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:lorenzone/op-15-blister-fr/blister_case",
+   "title": {
+    "en": "OP-15 case of blisters at LorenZone",
+    "he": "OP-15 קייס בליסטרים ב-LorenZone"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-25T01:07:58.822252Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:lorenzone/op-16-blister-fr/blister_case",
+   "title": {
+    "en": "OP-16 case of blisters at LorenZone",
+    "he": "OP-16 קייס בליסטרים ב-LorenZone"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:33:39.260879Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/eb-05-en/booster_box",
+   "title": {
+    "en": "EB-05 booster box at MasterPacks",
+    "he": "EB-05 בוקס בוסטרים ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:01:33Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/eb-06-en/booster_box",
+   "title": {
+    "en": "EB-06 booster box at MasterPacks",
+    "he": "EB-06 בוקס בוסטרים ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:43:13.100485Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/eb-07-en/booster_box",
+   "title": {
+    "en": "EB-07 booster box at MasterPacks",
+    "he": "EB-07 בוקס בוסטרים ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at MasterPacks",
+    "he": "OP-18 בוקס בוסטרים ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:01:29Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/op-19-en/booster_box",
+   "title": {
+    "en": "OP-19 booster box at MasterPacks",
+    "he": "OP-19 בוקס בוסטרים ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:43:13.100485Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/op-20-en/booster_box",
+   "title": {
+    "en": "OP-20 booster box at MasterPacks",
+    "he": "OP-20 בוקס בוסטרים ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/peb-01-en/booster_box",
+   "title": {
+    "en": "PEB-01 booster box at MasterPacks",
+    "he": "PEB-01 בוקס בוסטרים ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:43:13.100485Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/st-39-en/starter_deck",
+   "title": {
+    "en": "ST-39 starter deck at MasterPacks",
+    "he": "ST-39 חפיסת התחלה ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-27T00:00:36.457870Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/st-40-en/starter_deck",
+   "title": {
+    "en": "ST-40 starter deck at MasterPacks",
+    "he": "ST-40 חפיסת התחלה ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-27T00:00:36.457870Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/st-41-en/starter_deck",
+   "title": {
+    "en": "ST-41 starter deck at MasterPacks",
+    "he": "ST-41 חפיסת התחלה ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/st-42-en/starter_deck",
+   "title": {
+    "en": "ST-42 starter deck at MasterPacks",
+    "he": "ST-42 חפיסת התחלה ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/st-43-en/starter_deck",
+   "title": {
+    "en": "ST-43 starter deck at MasterPacks",
+    "he": "ST-43 חפיסת התחלה ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-27T00:00:36.457870Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:masterpacks/st-44-en/starter_deck",
+   "title": {
+    "en": "ST-44 starter deck at MasterPacks",
+    "he": "ST-44 חפיסת התחלה ב-MasterPacks"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:12:45.146227Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:miniature-market/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at Miniature Market",
+    "he": "OP-18 בוקס בוסטרים ב-Miniature Market"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T16:44:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:miniature-market/op-19-en/booster_box",
+   "title": {
+    "en": "OP-19 booster box at Miniature Market",
+    "he": "OP-19 בוקס בוסטרים ב-Miniature Market"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T17:57:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:miniature-market/op-20-en/booster_box",
+   "title": {
+    "en": "OP-20 booster box at Miniature Market",
+    "he": "OP-20 בוקס בוסטרים ב-Miniature Market"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:38:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:nosolomerch/eb-07-en/booster_box",
+   "title": {
+    "en": "EB-07 booster box at NoSoloMerch",
+    "he": "EB-07 קופסת בוסטרים ב-NoSoloMerch"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:37:34.986216Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:otakura-it/eb-05-en/booster_box",
+   "title": {
+    "en": "EB-05 booster box at Otakura",
+    "he": "EB-05 בוקס בוסטרים ב-Otakura"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T23:43:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:otakura-it/eb-05-en/booster_case",
+   "title": {
+    "en": "EB-05 sealed case at Otakura",
+    "he": "EB-05 קייס סגור ב-Otakura"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T23:43:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:otakura-it/op-18-en/booster_case",
+   "title": {
+    "en": "OP-18 sealed case at Otakura",
+    "he": "OP-18 קייס סגור ב-Otakura"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T23:43:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:oupi/op-16-en/booster_case",
+   "title": {
+    "en": "OP-16 sealed case at Oupi",
+    "he": "OP-16 קייס סגור ב-Oupi"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:oupi/op-17-en/booster_case",
+   "title": {
+    "en": "OP-17 sealed case at Oupi",
+    "he": "OP-17 קייס סגור ב-Oupi"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:oupi/op-18-en/booster_case",
+   "title": {
+    "en": "OP-18 sealed case at Oupi",
+    "he": "OP-18 קייס סגור ב-Oupi"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:12:45.146227Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:oupi/op-20-en/booster_box",
+   "title": {
+    "en": "OP-20 booster box at Oupi",
+    "he": "OP-20 בוקס בוסטרים ב-Oupi"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:23:46.675981Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:oupi/op-20-en/booster_case",
+   "title": {
+    "en": "OP-20 sealed case at Oupi",
+    "he": "OP-20 קייס סגור ב-Oupi"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-27T00:00:36.457870Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:oupi/op-21-en/booster_box",
+   "title": {
+    "en": "OP-21 booster box at Oupi",
+    "he": "OP-21 בוקס בוסטרים ב-Oupi"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:43:13.100485Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:oupi/op-21-en/booster_case",
+   "title": {
+    "en": "OP-21 sealed case at Oupi",
+    "he": "OP-21 קייס סגור ב-Oupi"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-27T00:00:36.457870Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:oupi/st-37-en/starter_deck",
+   "title": {
+    "en": "ST-37 starter deck at Oupi",
+    "he": "ST-37 חפיסת התחלה ב-Oupi"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:42:33.719757Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:oupi/st-38-en/starter_deck",
+   "title": {
+    "en": "ST-38 starter deck at Oupi",
+    "he": "ST-38 חפיסת התחלה ב-Oupi"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T23:12:45.146227Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:p-rex-hobby/eb-05-en/booster_box",
+   "title": {
+    "en": "EB-05 booster box at P-Rex Hobby",
+    "he": "EB-05 קופסת בוסטרים ב-P-Rex Hobby"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T13:04:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:p-rex-hobby/eb-07-en/booster_box",
+   "title": {
+    "en": "EB-07 booster box at P-Rex Hobby",
+    "he": "EB-07 קופסת בוסטרים ב-P-Rex Hobby"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T13:04:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:p-rex-hobby/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at P-Rex Hobby",
+    "he": "OP-18 קופסת בוסטרים ב-P-Rex Hobby"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T13:04:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:p-rex-hobby/op-19-en/booster_box",
+   "title": {
+    "en": "OP-19 booster box at P-Rex Hobby",
+    "he": "OP-19 קופסת בוסטרים ב-P-Rex Hobby"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T13:04:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:p-rex-hobby/op-20-en/booster_box",
+   "title": {
+    "en": "OP-20 booster box at P-Rex Hobby",
+    "he": "OP-20 בוקס בוסטרים ב-P-Rex Hobby"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:03:25.178594Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:p-rex-hobby/peb-01-en/booster_box",
+   "title": {
+    "en": "PEB-01 booster box at P-Rex Hobby",
+    "he": "PEB-01 בוקס בוסטרים ב-P-Rex Hobby"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:04:55.259368Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:pizzacards-il/op-13-ja/booster_box",
+   "title": {
+    "en": "OP-13 booster box at PizzaCards",
+    "he": "OP-13 קופסת בוסטרים ב-PizzaCards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:35:32Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:pizzacards-il/prb-02-ja/booster_box",
+   "title": {
+    "en": "PRB-02 booster box at PizzaCards",
+    "he": "PRB-02 קופסת בוסטרים ב-PizzaCards"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:36:38Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/eb-05-blister-fr/blister",
+   "title": {
+    "en": "EB-05 blister at PlayShop",
+    "he": "EB-05 בליסטר ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T22:51:46.286154Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/eb-05-blister-fr/blister_case",
+   "title": {
+    "en": "EB-05 case of blisters at PlayShop",
+    "he": "EB-05 קייס בליסטרים ב-PlayShop"
+   },
+   "facts": 4,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-25T01:07:58.822252Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/op-12-blister-fr/blister_case",
+   "title": {
+    "en": "OP-12 case of blisters at PlayShop",
+    "he": "OP-12 קייס בליסטרים ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:33:39.260879Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/op-13-blister-fr/blister_case",
+   "title": {
+    "en": "OP-13 case of blisters at PlayShop",
+    "he": "OP-13 קייס בליסטרים ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:42:50Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/op-14-blister-fr/blister_case",
+   "title": {
+    "en": "OP-14 case of blisters at PlayShop",
+    "he": "OP-14 קייס בליסטרים ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:42:41Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/op-15-blister-fr/blister",
+   "title": {
+    "en": "OP-15 blister at PlayShop",
+    "he": "OP-15 בליסטר ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T21:30:38.388143Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/op-15-blister-fr/blister_case",
+   "title": {
+    "en": "OP-15 case of blisters at PlayShop",
+    "he": "OP-15 קייס בליסטרים ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:40:39Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/op-16-blister-fr/blister",
+   "title": {
+    "en": "OP-16 blister at PlayShop",
+    "he": "OP-16 בליסטר ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T22:51:46.286154Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/op-16-blister-fr/blister_case",
+   "title": {
+    "en": "OP-16 case of blisters at PlayShop",
+    "he": "OP-16 קייס בליסטרים ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T21:30:38.388143Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/op-17-blister-fr/blister",
+   "title": {
+    "en": "OP-17 blister at PlayShop",
+    "he": "OP-17 בליסטר ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:42:11Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/op-17-blister-fr/blister_case",
+   "title": {
+    "en": "OP-17 case of blisters at PlayShop",
+    "he": "OP-17 קייס בליסטרים ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 6,
+   "changed": 1,
+   "updated_at": "2026-12-24T18:35:21.761983Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/op-18-blister-fr/blister",
+   "title": {
+    "en": "OP-18 blister at PlayShop",
+    "he": "OP-18 בליסטר ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T20:14:28.392339Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/op-18-blister-fr/blister_case",
+   "title": {
+    "en": "OP-18 case of blisters at PlayShop",
+    "he": "OP-18 קייס בליסטרים ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T18:35:21.761983Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/prb-02-blister-fr/blister",
+   "title": {
+    "en": "PRB-02 blister at PlayShop",
+    "he": "PRB-02 בליסטר ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:40:14Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:playshop/prb-02-blister-fr/blister_case",
+   "title": {
+    "en": "PRB-02 case of blisters at PlayShop",
+    "he": "PRB-02 קייס בליסטרים ב-PlayShop"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:46:16Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:popimon-il/op-14-ja/booster_box",
+   "title": {
+    "en": "OP-14 booster box at Popimon (פופימון)",
+    "he": "OP-14 קופסת בוסטרים ב-Popimon (פופימון)"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:34:40Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:popimon-il/op-15-ja/booster_box",
+   "title": {
+    "en": "OP-15 booster box at Popimon (פופימון)",
+    "he": "OP-15 קופסת בוסטרים ב-Popimon (פופימון)"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:34:40Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:popimon-il/op-17-en/booster_box",
+   "title": {
+    "en": "OP-17 booster box at Popimon (פופימון)",
+    "he": "OP-17 קופסת בוסטרים ב-Popimon (פופימון)"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:35:08Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:popimon-il/op-18-ja/booster_box",
+   "title": {
+    "en": "OP-18 booster box at Popimon (פופימון)",
+    "he": "OP-18 קופסת בוסטרים ב-Popimon (פופימון)"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:34:40Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:popimon-il/prb-02-en/booster_box",
+   "title": {
+    "en": "PRB-02 booster box at Popimon (פופימון)",
+    "he": "PRB-02 קופסת בוסטרים ב-Popimon (פופימון)"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:34:40Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:pullnbangrz/op-13-blister-en/blister",
+   "title": {
+    "en": "OP-13 blister at PullNBangrz",
+    "he": "OP-13 בליסטר ב-PullNBangrz"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:41:25Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:s-games/eb-05-en/booster_box",
+   "title": {
+    "en": "EB-05 booster box at S-Games",
+    "he": "EB-05 בוקס בוסטרים ב-S-Games"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:40:27Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:s-games/eb-06-en/booster_box",
+   "title": {
+    "en": "EB-06 booster box at S-Games",
+    "he": "EB-06 בוקס בוסטרים ב-S-Games"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:44:02.862208Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:s-games/eb-07-en/booster_box",
+   "title": {
+    "en": "EB-07 booster box at S-Games",
+    "he": "EB-07 בוקס בוסטרים ב-S-Games"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:44:02.862208Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:s-games/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at S-Games",
+    "he": "OP-18 בוקס בוסטרים ב-S-Games"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:47:27Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:s-games/op-19-en/booster_box",
+   "title": {
+    "en": "OP-19 booster box at S-Games",
+    "he": "OP-19 בוקס בוסטרים ב-S-Games"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:44:02.862208Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:s-games/op-20-en/booster_box",
+   "title": {
+    "en": "OP-20 booster box at S-Games",
+    "he": "OP-20 בוקס בוסטרים ב-S-Games"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:44:02.862208Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:s-games/peb-01-en/booster_box",
+   "title": {
+    "en": "PEB-01 booster box at S-Games",
+    "he": "PEB-01 בוקס בוסטרים ב-S-Games"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:44:02.862208Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:s-games/st-37-en/starter_deck",
+   "title": {
+    "en": "ST-37 starter deck at S-Games",
+    "he": "ST-37 חפיסת התחלה ב-S-Games"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:40:23Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:s-games/st-38-en/starter_deck",
+   "title": {
+    "en": "ST-38 starter deck at S-Games",
+    "he": "ST-38 חפיסת התחלה ב-S-Games"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:41:58Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:samurai-sword-tokyo/op-18-ja/booster_case",
+   "title": {
+    "en": "OP-18 sealed case at Samurai Sword Tokyo",
+    "he": "OP-18 קייס סגור ב-Samurai Sword Tokyo"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:smartoys/op-16-blister-fr/blister",
+   "title": {
+    "en": "OP-16 blister at Smartoys",
+    "he": "OP-16 בליסטר ב-Smartoys"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:13:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:smartoys/op-18-blister-fr/blister",
+   "title": {
+    "en": "OP-18 blister at Smartoys",
+    "he": "OP-18 בליסטר ב-Smartoys"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:13:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:steel-city-collectibles/eb-03-blister-en/blister",
+   "title": {
+    "en": "EB-03 blister at Steel City Collectibles",
+    "he": "EB-03 בליסטר ב-Steel City Collectibles"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:59:10Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:steel-city-collectibles/op-17-blister-en/blister",
+   "title": {
+    "en": "OP-17 blister at Steel City Collectibles",
+    "he": "OP-17 בליסטר ב-Steel City Collectibles"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:59:10Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:steel-city-collectibles/op-17-blister-en/blister_case",
+   "title": {
+    "en": "OP-17 case of blisters at Steel City Collectibles",
+    "he": "OP-17 קייס בליסטרים ב-Steel City Collectibles"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-10-23T17:26:00Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcg-europe/eb-06-ja/booster_box",
+   "title": {
+    "en": "EB-06 booster box at TCG Europe",
+    "he": "EB-06 בוקס בוסטרים ב-TCG Europe"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:03:25.178594Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcg-europe/op-19-ja/booster_box",
+   "title": {
+    "en": "OP-19 booster box at TCG Europe",
+    "he": "OP-19 בוקס בוסטרים ב-TCG Europe"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:03:25.178594Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/eb-03-ja/booster_box",
+   "title": {
+    "en": "EB-03 booster box at TCGisrael",
+    "he": "EB-03 בוקס בוסטרים ב-TCGisrael"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:04:52Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/eb-04-ja/booster_box",
+   "title": {
+    "en": "EB-04 booster box at TCGisrael",
+    "he": "EB-04 בוקס בוסטרים ב-TCGisrael"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:04:48Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/eb-05-ja/booster_box",
+   "title": {
+    "en": "EB-05 booster box at TCGisrael",
+    "he": "EB-05 בוקס בוסטרים ב-TCGisrael"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:04:30Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/op-02-ja/booster_box",
+   "title": {
+    "en": "OP-02 booster box at TCGisrael",
+    "he": "OP-02 בוקס בוסטרים ב-TCGisrael"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:05:05Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/op-12-ja/booster_box",
+   "title": {
+    "en": "OP-12 booster box at TCGisrael",
+    "he": "OP-12 בוקס בוסטרים ב-TCGisrael"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:05:01Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/op-13-ja/booster_box",
+   "title": {
+    "en": "OP-13 booster box at TCGisrael",
+    "he": "OP-13 בוקס בוסטרים ב-TCGisrael"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:04:21Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/op-14-ja/booster_box",
+   "title": {
+    "en": "OP-14 booster box at TCGisrael",
+    "he": "OP-14 קופסת בוסטרים ב-TCGisrael"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:36:05Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/op-15-ja/booster_box",
+   "title": {
+    "en": "OP-15 booster box at TCGisrael",
+    "he": "OP-15 קופסת בוסטרים ב-TCGisrael"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:34:40Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/op-16-ja/booster_box",
+   "title": {
+    "en": "OP-16 booster box at TCGisrael",
+    "he": "OP-16 קופסת בוסטרים ב-TCGisrael"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:34:40Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/op-17-ja/booster_box",
+   "title": {
+    "en": "OP-17 booster box at TCGisrael",
+    "he": "OP-17 בוקס בוסטרים ב-TCGisrael"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:04:35Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/op-18-ja/booster_box",
+   "title": {
+    "en": "OP-18 booster box at TCGisrael",
+    "he": "OP-18 בוקס בוסטרים ב-TCGisrael"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:04:26Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:tcgisrael/prb-02-ja/booster_box",
+   "title": {
+    "en": "PRB-02 booster box at TCGisrael",
+    "he": "PRB-02 בוקס בוסטרים ב-TCGisrael"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:04:57Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-one-piece-vault/eb-05-en/booster_box",
+   "title": {
+    "en": "EB-05 booster box at The One Piece Vault",
+    "he": "EB-05 בוקס בוסטרים ב-The One Piece Vault"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:45:23Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-one-piece-vault/eb-06-en/booster_box",
+   "title": {
+    "en": "EB-06 booster box at The One Piece Vault",
+    "he": "EB-06 בוקס בוסטרים ב-The One Piece Vault"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 1,
+   "updated_at": "2026-12-24T14:44:02.862208Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-one-piece-vault/eb-06-en/booster_case",
+   "title": {
+    "en": "EB-06 sealed case at The One Piece Vault",
+    "he": "EB-06 קייס סגור ב-The One Piece Vault"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:44:56Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-one-piece-vault/op-07-en/booster_box",
+   "title": {
+    "en": "OP-07 booster box at The One Piece Vault",
+    "he": "OP-07 בוקס בוסטרים ב-The One Piece Vault"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:47:05Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-one-piece-vault/op-16-en/booster_box",
+   "title": {
+    "en": "OP-16 booster box at The One Piece Vault",
+    "he": "OP-16 בוקס בוסטרים ב-The One Piece Vault"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:41:49Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-one-piece-vault/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at The One Piece Vault",
+    "he": "OP-18 בוקס בוסטרים ב-The One Piece Vault"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:42:15Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-one-piece-vault/op-19-en/booster_box",
+   "title": {
+    "en": "OP-19 booster box at The One Piece Vault",
+    "he": "OP-19 בוקס בוסטרים ב-The One Piece Vault"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 1,
+   "updated_at": "2026-12-24T14:11:45.057784Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-one-piece-vault/op-19-en/booster_case",
+   "title": {
+    "en": "OP-19 sealed case at The One Piece Vault",
+    "he": "OP-19 קייס סגור ב-The One Piece Vault"
+   },
+   "facts": 2,
+   "readings": 3,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:41:22Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-one-piece-vault/op-20-en/booster_box",
+   "title": {
+    "en": "OP-20 booster box at The One Piece Vault",
+    "he": "OP-20 בוקס בוסטרים ב-The One Piece Vault"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:11:45.057784Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-one-piece-vault/op-21-en/booster_box",
+   "title": {
+    "en": "OP-21 booster box at The One Piece Vault",
+    "he": "OP-21 בוקס בוסטרים ב-The One Piece Vault"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-24T13:46:02Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-one-piece-vault/op-21-en/booster_case",
+   "title": {
+    "en": "OP-21 sealed case at The One Piece Vault",
+    "he": "OP-21 קייס סגור ב-The One Piece Vault"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 1,
+   "updated_at": "2026-12-24T14:44:02.862208Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-uncommon-shop/op-19-en/booster_box",
+   "title": {
+    "en": "OP-19 booster box at The Uncommon Shop",
+    "he": "OP-19 בוקס בוסטרים ב-The Uncommon Shop"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:44:02.862208Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-uncommon-shop/op-20-en/booster_box",
+   "title": {
+    "en": "OP-20 booster box at The Uncommon Shop",
+    "he": "OP-20 בוקס בוסטרים ב-The Uncommon Shop"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:44:02.862208Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:the-uncommon-shop/peb-01-en/booster_box",
+   "title": {
+    "en": "PEB-01 booster box at The Uncommon Shop",
+    "he": "PEB-01 בוקס בוסטרים ב-The Uncommon Shop"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:00:17.314973Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:toywiz/op-09-blister-en/blister",
+   "title": {
+    "en": "OP-09 blister at ToyWiz",
+    "he": "OP-09 בליסטר ב-ToyWiz"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:40:40Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:toywiz/op-13-blister-en/blister",
+   "title": {
+    "en": "OP-13 blister at ToyWiz",
+    "he": "OP-13 בליסטר ב-ToyWiz"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:40:40Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:toywiz/op-15-blister-en/blister",
+   "title": {
+    "en": "OP-15 blister at ToyWiz",
+    "he": "OP-15 בליסטר ב-ToyWiz"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:43:10Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:toywiz/op-19-en/booster_box",
+   "title": {
+    "en": "OP-19 booster box at ToyWiz",
+    "he": "OP-19 קופסת בוסטרים ב-ToyWiz"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:23:46.675981Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:toywiz/op-20-en/booster_box",
+   "title": {
+    "en": "OP-20 booster box at ToyWiz",
+    "he": "OP-20 בוקס בוסטרים ב-ToyWiz"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:03:25.178594Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:toywiz/prb-02-blister-en/blister",
+   "title": {
+    "en": "PRB-02 blister at ToyWiz",
+    "he": "PRB-02 בליסטר ב-ToyWiz"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:43:10Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:turol/eb-07-en/booster_box",
+   "title": {
+    "en": "EB-07 booster box at Turol Games",
+    "he": "EB-07 קופסת בוסטרים ב-Turol Games"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:53:54.134703Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:turol/op-20-en/booster_box",
+   "title": {
+    "en": "OP-20 booster box at Turol Games",
+    "he": "OP-20 בוקס בוסטרים ב-Turol Games"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:53:33Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:turol/peb-01-en/booster_box",
+   "title": {
+    "en": "PEB-01 booster box at Turol Games",
+    "he": "PEB-01 קופסת בוסטרים ב-Turol Games"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:53:54.134703Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:turol/st-39-en/starter_deck",
+   "title": {
+    "en": "ST-39 starter deck at Turol Games",
+    "he": "ST-39 חפיסת התחלה ב-Turol Games"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:54:05Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:turol/st-40-en/starter_deck",
+   "title": {
+    "en": "ST-40 starter deck at Turol Games",
+    "he": "ST-40 חפיסת התחלה ב-Turol Games"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:23:46.675981Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:turol/st-41-en/starter_deck",
+   "title": {
+    "en": "ST-41 starter deck at Turol Games",
+    "he": "ST-41 חפיסת התחלה ב-Turol Games"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:23:46.675981Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:turol/st-42-en/starter_deck",
+   "title": {
+    "en": "ST-42 starter deck at Turol Games",
+    "he": "ST-42 חפיסת התחלה ב-Turol Games"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:23:46.675981Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:turol/st-43-en/starter_deck",
+   "title": {
+    "en": "ST-43 starter deck at Turol Games",
+    "he": "ST-43 חפיסת התחלה ב-Turol Games"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:23:46.675981Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:turol/st-44-en/starter_deck",
+   "title": {
+    "en": "ST-44 starter deck at Turol Games",
+    "he": "ST-44 חפיסת התחלה ב-Turol Games"
+   },
+   "facts": 2,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:23:46.675981Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/eb-05-en/booster_box",
+   "title": {
+    "en": "EB-05 booster box at Universe TCG",
+    "he": "EB-05 קופסת בוסטרים ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/eb-06-en/booster_box",
+   "title": {
+    "en": "EB-06 booster box at Universe TCG",
+    "he": "EB-06 קופסת בוסטרים ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:37:34.986216Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/eb-06-en/booster_case",
+   "title": {
+    "en": "EB-06 sealed case at Universe TCG",
+    "he": "EB-06 קייס סגור ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:53:54.134703Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/eb-07-en/booster_box",
+   "title": {
+    "en": "EB-07 booster box at Universe TCG",
+    "he": "EB-07 קופסת בוסטרים ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/eb-07-en/booster_case",
+   "title": {
+    "en": "EB-07 sealed case at Universe TCG",
+    "he": "EB-07 קייס סגור ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:53:54.134703Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/op-16-en/booster_box",
+   "title": {
+    "en": "OP-16 booster box at Universe TCG",
+    "he": "OP-16 קופסת בוסטרים ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/op-16-en/booster_case",
+   "title": {
+    "en": "OP-16 sealed case at Universe TCG",
+    "he": "OP-16 קייס סגור ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/op-17-en/booster_box",
+   "title": {
+    "en": "OP-17 booster box at Universe TCG",
+    "he": "OP-17 קופסת בוסטרים ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/op-18-en/booster_box",
+   "title": {
+    "en": "OP-18 booster box at Universe TCG",
+    "he": "OP-18 קופסת בוסטרים ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/op-18-en/booster_case",
+   "title": {
+    "en": "OP-18 sealed case at Universe TCG",
+    "he": "OP-18 קייס סגור ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/op-19-en/booster_box",
+   "title": {
+    "en": "OP-19 booster box at Universe TCG",
+    "he": "OP-19 קופסת בוסטרים ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:37:34.986216Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/op-19-en/booster_case",
+   "title": {
+    "en": "OP-19 sealed case at Universe TCG",
+    "he": "OP-19 קייס סגור ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:53:54.134703Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/op-20-en/booster_box",
+   "title": {
+    "en": "OP-20 booster box at Universe TCG",
+    "he": "OP-20 קופסת בוסטרים ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:53:54.134703Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/op-20-en/booster_case",
+   "title": {
+    "en": "OP-20 sealed case at Universe TCG",
+    "he": "OP-20 קייס סגור ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:53:54.134703Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/peb-01-en/booster_box",
+   "title": {
+    "en": "PEB-01 booster box at Universe TCG",
+    "he": "PEB-01 קופסת בוסטרים ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/peb-01-en/booster_case",
+   "title": {
+    "en": "PEB-01 sealed case at Universe TCG",
+    "he": "PEB-01 קייס סגור ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:53:54.134703Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/sd-01-en/starter_set",
+   "title": {
+    "en": "SD-01 starter set at Universe TCG",
+    "he": "SD-01 ערכת התחלה ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/st-31-en/starter_deck",
+   "title": {
+    "en": "ST-31 starter deck at Universe TCG",
+    "he": "ST-31 חפיסת התחלה ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/st-37-en/starter_deck",
+   "title": {
+    "en": "ST-37 starter deck at Universe TCG",
+    "he": "ST-37 חפיסת התחלה ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "opportunity",
+   "ref": "offer:universe-tcg/st-38-en/starter_deck",
+   "title": {
+    "en": "ST-38 starter deck at Universe TCG",
+    "he": "ST-38 חפיסת התחלה ב-Universe TCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-01-en",
+   "title": {
+    "en": "EB-01 Extra Booster Memorial Collection",
+    "he": "EB-01 Extra Booster Memorial Collection"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-01-ja",
+   "title": {
+    "en": "EB-01 Extra Booster Memorial Collection",
+    "he": "EB-01 Extra Booster Memorial Collection"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-02-blister-fr",
+   "title": {
+    "en": "EB-02 Blister Anime 25th Collection",
+    "he": "EB-02 Blister Anime 25th Collection"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-02-en",
+   "title": {
+    "en": "EB-02 Extra Booster Anime 25th Collection",
+    "he": "EB-02 Extra Booster Anime 25th Collection"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-02-ja",
+   "title": {
+    "en": "EB-02 Extra Booster Anime 25th Collection",
+    "he": "EB-02 Extra Booster Anime 25th Collection"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-03-blister-en",
+   "title": {
+    "en": "EB-03 Sleeved Extra Booster One Piece Heroines Edition",
+    "he": "EB-03 Sleeved Extra Booster One Piece Heroines Edition"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:59:10Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-03-blister-fr",
+   "title": {
+    "en": "EB-03 Blister One Piece Heroines Edition",
+    "he": "EB-03 Blister One Piece Heroines Edition"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-03-en",
+   "title": {
+    "en": "EB-03 Extra Booster One Piece Heroines Edition",
+    "he": "EB-03 Extra Booster One Piece Heroines Edition"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-03-ja",
+   "title": {
+    "en": "EB-03 Extra Booster One Piece Heroines Edition",
+    "he": "EB-03 Extra Booster One Piece Heroines Edition"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:07:38Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-04-ja",
+   "title": {
+    "en": "EB-04 Extra Booster Egghead Crisis",
+    "he": "EB-04 Extra Booster Egghead Crisis"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-05-blister-fr",
+   "title": {
+    "en": "EB-05 Blister One Piece Heroines Edition vol.2",
+    "he": "EB-05 Blister One Piece Heroines Edition vol.2"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-05-en",
+   "title": {
+    "en": "EB-05 Extra Booster One Piece Heroines Edition vol.2",
+    "he": "EB-05 Extra Booster One Piece Heroines Edition vol.2"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-05-ja",
+   "title": {
+    "en": "EB-05 Extra Booster One Piece Heroines Edition vol.2",
+    "he": "EB-05 Extra Booster One Piece Heroines Edition vol.2"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-06-en",
+   "title": {
+    "en": "EB-06 Extra Booster East Blue",
+    "he": "EB-06 Extra Booster East Blue"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-06-ja",
+   "title": {
+    "en": "EB-06 Extra Booster East Blue",
+    "he": "EB-06 Extra Booster East Blue"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T01:40:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "eb-07-en",
+   "title": {
+    "en": "EB-07 Extra Booster EB-07",
+    "he": "EB-07 Extra Booster EB-07"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:22Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-01-en",
+   "title": {
+    "en": "OP-01 Booster Pack Romance Dawn",
+    "he": "OP-01 Booster Pack Romance Dawn"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-01-ja",
+   "title": {
+    "en": "OP-01 Booster Pack Romance Dawn",
+    "he": "OP-01 Booster Pack Romance Dawn"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-02-en",
+   "title": {
+    "en": "OP-02 Booster Pack Paramount War",
+    "he": "OP-02 Booster Pack Paramount War"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-02-ja",
+   "title": {
+    "en": "OP-02 Booster Pack Paramount War",
+    "he": "OP-02 Booster Pack Paramount War"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:07:38Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-03-en",
+   "title": {
+    "en": "OP-03 Booster Pack Pillars of Strength",
+    "he": "OP-03 Booster Pack Pillars of Strength"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:07:38Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-03-ja",
+   "title": {
+    "en": "OP-03 Booster Pack Pillars of Strength",
+    "he": "OP-03 Booster Pack Pillars of Strength"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-04-en",
+   "title": {
+    "en": "OP-04 Booster Pack Kingdoms of Intrigue",
+    "he": "OP-04 Booster Pack Kingdoms of Intrigue"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-04-ja",
+   "title": {
+    "en": "OP-04 Booster Pack Kingdoms of Intrigue",
+    "he": "OP-04 Booster Pack Kingdoms of Intrigue"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-05-en",
+   "title": {
+    "en": "OP-05 Booster Pack Awakening of the New Era",
+    "he": "OP-05 Booster Pack Awakening of the New Era"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:07:38Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-05-ja",
+   "title": {
+    "en": "OP-05 Booster Pack Awakening of the New Era",
+    "he": "OP-05 Booster Pack Awakening of the New Era"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-06-en",
+   "title": {
+    "en": "OP-06 Booster Pack Wings of the Captain",
+    "he": "OP-06 Booster Pack Wings of the Captain"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:07:38Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-06-ja",
+   "title": {
+    "en": "OP-06 Booster Pack Wings of the Captain",
+    "he": "OP-06 Booster Pack Wings of the Captain"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-07-en",
+   "title": {
+    "en": "OP-07 Booster Pack 500 Years in the Future",
+    "he": "OP-07 Booster Pack 500 Years in the Future"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:07:38Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-07-ja",
+   "title": {
+    "en": "OP-07 Booster Pack 500 Years in the Future",
+    "he": "OP-07 Booster Pack 500 Years in the Future"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-08-en",
+   "title": {
+    "en": "OP-08 Booster Pack Two Legends",
+    "he": "OP-08 Booster Pack Two Legends"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:07:38Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-08-ja",
+   "title": {
+    "en": "OP-08 Booster Pack Two Legends",
+    "he": "OP-08 Booster Pack Two Legends"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-09-blister-en",
+   "title": {
+    "en": "OP-09 Sleeved Booster Pack Emperors in the New World",
+    "he": "OP-09 Sleeved Booster Pack Emperors in the New World"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:41:55Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-09-blister-fr",
+   "title": {
+    "en": "OP-09 Blister Les Nouveaux Empereurs",
+    "he": "OP-09 Blister Les Nouveaux Empereurs"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-09-en",
+   "title": {
+    "en": "OP-09 Booster Pack Emperors in the New World",
+    "he": "OP-09 Booster Pack Emperors in the New World"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:07:38Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-09-ja",
+   "title": {
+    "en": "OP-09 Booster Pack Emperors in the New World",
+    "he": "OP-09 Booster Pack Emperors in the New World"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-10-blister-fr",
+   "title": {
+    "en": "OP-10 Blister Sang Royal",
+    "he": "OP-10 Blister Sang Royal"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-10-en",
+   "title": {
+    "en": "OP-10 Booster Pack Royal Blood",
+    "he": "OP-10 Booster Pack Royal Blood"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-10-ja",
+   "title": {
+    "en": "OP-10 Booster Pack Royal Blood",
+    "he": "OP-10 Booster Pack Royal Blood"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-11-blister-fr",
+   "title": {
+    "en": "OP-11 Blister Des Poings Vifs comme l'Éclair",
+    "he": "OP-11 Blister Des Poings Vifs comme l'Éclair"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-11-en",
+   "title": {
+    "en": "OP-11 Booster Pack A Fist of Divine Speed",
+    "he": "OP-11 Booster Pack A Fist of Divine Speed"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-11-ja",
+   "title": {
+    "en": "OP-11 Booster Pack A Fist of Divine Speed",
+    "he": "OP-11 Booster Pack A Fist of Divine Speed"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-12-blister-fr",
+   "title": {
+    "en": "OP-12 Blister L'Héritage du Maître",
+    "he": "OP-12 Blister L'Héritage du Maître"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-12-en",
+   "title": {
+    "en": "OP-12 Booster Pack Legacy of the Master",
+    "he": "OP-12 Booster Pack Legacy of the Master"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-12-ja",
+   "title": {
+    "en": "OP-12 Booster Pack Legacy of the Master",
+    "he": "OP-12 Booster Pack Legacy of the Master"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:07:38Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-13-blister-en",
+   "title": {
+    "en": "OP-13 Sleeved Booster Pack Carrying on His Will",
+    "he": "OP-13 Sleeved Booster Pack Carrying on His Will"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:41:25Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-13-blister-fr",
+   "title": {
+    "en": "OP-13 Blister Successeurs",
+    "he": "OP-13 Blister Successeurs"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-13-en",
+   "title": {
+    "en": "OP-13 Booster Pack Carrying on His Will",
+    "he": "OP-13 Booster Pack Carrying on His Will"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-13-ja",
+   "title": {
+    "en": "OP-13 Booster Pack Carrying on His Will",
+    "he": "OP-13 Booster Pack Carrying on His Will"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:36:05Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-14-blister-fr",
+   "title": {
+    "en": "OP-14 Blister Les Sept de la Mer d'Azur",
+    "he": "OP-14 Blister Les Sept de la Mer d'Azur"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-14-en",
+   "title": {
+    "en": "OP-14 Booster Pack The Azure Sea's Seven (OP14-EB04)",
+    "he": "OP-14 Booster Pack The Azure Sea's Seven (OP14-EB04)"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:22:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-14-ja",
+   "title": {
+    "en": "OP-14 Booster Pack The Azure Sea's Seven",
+    "he": "OP-14 Booster Pack The Azure Sea's Seven"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:36:05Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-15-blister-en",
+   "title": {
+    "en": "OP-15 Sleeved Booster Pack Adventure on Kami's Island (OP15-EB04)",
+    "he": "OP-15 Sleeved Booster Pack Adventure on Kami's Island (OP15-EB04)"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:43:10Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-15-blister-fr",
+   "title": {
+    "en": "OP-15 Blister Aventure sur l'Île de Dieu",
+    "he": "OP-15 Blister Aventure sur l'Île de Dieu"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-15-en",
+   "title": {
+    "en": "OP-15 Booster Pack Adventure on Kami's Island (OP15-EB04)",
+    "he": "OP-15 Booster Pack Adventure on Kami's Island (OP15-EB04)"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-15-ja",
+   "title": {
+    "en": "OP-15 Booster Pack Adventure on Kami's Island",
+    "he": "OP-15 Booster Pack Adventure on Kami's Island"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-16-blister-en",
+   "title": {
+    "en": "OP-16 Sleeved Booster Pack The Time of Battle",
+    "he": "OP-16 Sleeved Booster Pack The Time of Battle"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:41:25Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-16-blister-fr",
+   "title": {
+    "en": "OP-16 Blister L'Heure de la Bataille Décisive",
+    "he": "OP-16 Blister L'Heure de la Bataille Décisive"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-16-en",
+   "title": {
+    "en": "OP-16 Booster Pack The Time of Battle",
+    "he": "OP-16 Booster Pack The Time of Battle"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-16-ja",
+   "title": {
+    "en": "OP-16 Booster Pack The Time of Battle",
+    "he": "OP-16 Booster Pack The Time of Battle"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-17-blister-en",
+   "title": {
+    "en": "OP-17 Sleeved Booster Pack The World's Strongest Warriors",
+    "he": "OP-17 Sleeved Booster Pack The World's Strongest Warriors"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:59:10Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-17-blister-fr",
+   "title": {
+    "en": "OP-17 Blister Les Guerriers les Plus Puissants au Monde",
+    "he": "OP-17 Blister Les Guerriers les Plus Puissants au Monde"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-17-en",
+   "title": {
+    "en": "OP-17 Booster Pack The World's Strongest Warriors",
+    "he": "OP-17 Booster Pack The World's Strongest Warriors"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-17-ja",
+   "title": {
+    "en": "OP-17 Booster Pack The World's Strongest Warriors",
+    "he": "OP-17 Booster Pack The World's Strongest Warriors"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-18-blister-en",
+   "title": {
+    "en": "OP-18 Sleeved Booster Pack The Dominance of God",
+    "he": "OP-18 Sleeved Booster Pack The Dominance of God"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:39:40Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-18-blister-fr",
+   "title": {
+    "en": "OP-18 Blister La Domination de Dieu",
+    "he": "OP-18 Blister La Domination de Dieu"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-18-en",
+   "title": {
+    "en": "OP-18 Booster Pack The Dominance of God",
+    "he": "OP-18 Booster Pack The Dominance of God"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-18-ja",
+   "title": {
+    "en": "OP-18 Booster Pack The Dominance of God",
+    "he": "OP-18 Booster Pack The Dominance of God"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-19-en",
+   "title": {
+    "en": "OP-19 Booster Pack Come In, World",
+    "he": "OP-19 Booster Pack Come In, World"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:29:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-19-ja",
+   "title": {
+    "en": "OP-19 Booster Pack Come In, World",
+    "he": "OP-19 Booster Pack Come In, World"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:07:38Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-20-en",
+   "title": {
+    "en": "OP-20 Booster Pack OP-20",
+    "he": "OP-20 Booster Pack OP-20"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "op-21-en",
+   "title": {
+    "en": "OP-21 Booster Pack OP-21",
+    "he": "OP-21 Booster Pack OP-21"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:27:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "peb-01-en",
+   "title": {
+    "en": "PEB-01 Premium Extra Booster The Drawing of Your Dreams",
+    "he": "PEB-01 Premium Extra Booster The Drawing of Your Dreams"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:09:18Z"
+  },
+  {
+   "record": "product",
+   "ref": "peb-01-ja",
+   "title": {
+    "en": "PEB-01 Premium Extra Booster The Drawing of Your Dreams",
+    "he": "PEB-01 Premium Extra Booster The Drawing of Your Dreams"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "prb-01-blister-fr",
+   "title": {
+    "en": "PRB-01 Blister One Piece Card The Best",
+    "he": "PRB-01 Blister One Piece Card The Best"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "prb-01-en",
+   "title": {
+    "en": "PRB-01 Premium Booster One Piece Card The Best",
+    "he": "PRB-01 Premium Booster One Piece Card The Best"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:17:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "prb-01-ja",
+   "title": {
+    "en": "PRB-01 Premium Booster One Piece Card The Best",
+    "he": "PRB-01 Premium Booster One Piece Card The Best"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:49:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "prb-02-blister-en",
+   "title": {
+    "en": "PRB-02 Sleeved Premium Booster One Piece Card The Best vol.2",
+    "he": "PRB-02 Sleeved Premium Booster One Piece Card The Best vol.2"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:43:10Z"
+  },
+  {
+   "record": "product",
+   "ref": "prb-02-blister-fr",
+   "title": {
+    "en": "PRB-02 Blister One Piece Card The Best vol.2",
+    "he": "PRB-02 Blister One Piece Card The Best vol.2"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:14:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "prb-02-en",
+   "title": {
+    "en": "PRB-02 Premium Booster One Piece Card The Best vol.2",
+    "he": "PRB-02 Premium Booster One Piece Card The Best vol.2"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:34:40Z"
+  },
+  {
+   "record": "product",
+   "ref": "prb-02-ja",
+   "title": {
+    "en": "PRB-02 Premium Booster One Piece Card The Best vol.2",
+    "he": "PRB-02 Premium Booster One Piece Card The Best vol.2"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:07:38Z"
+  },
+  {
+   "record": "product",
+   "ref": "sd-01-en",
+   "title": {
+    "en": "SD-01 Set Sail Deck Set",
+    "he": "SD-01 Set Sail Deck Set"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-27-ja",
+   "title": {
+    "en": "ST-27 Starter Deck Black Marshall.D.Teach",
+    "he": "ST-27 Starter Deck Black Marshall.D.Teach"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-28-ja",
+   "title": {
+    "en": "ST-28 Starter Deck Green/Yellow Yamato",
+    "he": "ST-28 Starter Deck Green/Yellow Yamato"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-29-en",
+   "title": {
+    "en": "ST-29 Starter Deck Egghead",
+    "he": "ST-29 Starter Deck Egghead"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-29-ja",
+   "title": {
+    "en": "ST-29 Starter Deck Egghead",
+    "he": "ST-29 Starter Deck Egghead"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-30-en",
+   "title": {
+    "en": "ST-30 Starter Deck EX Luffy & Ace",
+    "he": "ST-30 Starter Deck EX Luffy & Ace"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-30-ja",
+   "title": {
+    "en": "ST-30 Starter Deck EX Luffy & Ace",
+    "he": "ST-30 Starter Deck EX Luffy & Ace"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-31-en",
+   "title": {
+    "en": "ST-31 Starter Deck Red Monkey.D.Luffy",
+    "he": "ST-31 Starter Deck Red Monkey.D.Luffy"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-31-ja",
+   "title": {
+    "en": "ST-31 Starter Deck Red Monkey.D.Luffy",
+    "he": "ST-31 Starter Deck Red Monkey.D.Luffy"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-32-en",
+   "title": {
+    "en": "ST-32 Starter Deck Green Roronoa Zoro",
+    "he": "ST-32 Starter Deck Green Roronoa Zoro"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-32-ja",
+   "title": {
+    "en": "ST-32 Starter Deck Green Roronoa Zoro",
+    "he": "ST-32 Starter Deck Green Roronoa Zoro"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-33-en",
+   "title": {
+    "en": "ST-33 Starter Deck Blue Kuzan",
+    "he": "ST-33 Starter Deck Blue Kuzan"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-33-ja",
+   "title": {
+    "en": "ST-33 Starter Deck Blue Kuzan",
+    "he": "ST-33 Starter Deck Blue Kuzan"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-34-en",
+   "title": {
+    "en": "ST-34 Starter Deck Purple Charlotte Katakuri",
+    "he": "ST-34 Starter Deck Purple Charlotte Katakuri"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-34-ja",
+   "title": {
+    "en": "ST-34 Starter Deck Purple Charlotte Katakuri",
+    "he": "ST-34 Starter Deck Purple Charlotte Katakuri"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-35-en",
+   "title": {
+    "en": "ST-35 Starter Deck Red/Black Sabo",
+    "he": "ST-35 Starter Deck Red/Black Sabo"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-35-ja",
+   "title": {
+    "en": "ST-35 Starter Deck Red/Black Sabo",
+    "he": "ST-35 Starter Deck Red/Black Sabo"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-36-en",
+   "title": {
+    "en": "ST-36 Starter Deck Yellow Eustass \"Captain\" Kid",
+    "he": "ST-36 Starter Deck Yellow Eustass \"Captain\" Kid"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-36-ja",
+   "title": {
+    "en": "ST-36 Starter Deck Yellow Eustass \"Captain\" Kid",
+    "he": "ST-36 Starter Deck Yellow Eustass \"Captain\" Kid"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-37-en",
+   "title": {
+    "en": "ST-37 Starter Deck The Desert Princess and the Pirates",
+    "he": "ST-37 Starter Deck The Desert Princess and the Pirates"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-37-ja",
+   "title": {
+    "en": "ST-37 Starter Deck The Desert Princess and the Pirates",
+    "he": "ST-37 Starter Deck The Desert Princess and the Pirates"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-38-en",
+   "title": {
+    "en": "ST-38 Starter Deck Baroque Works",
+    "he": "ST-38 Starter Deck Baroque Works"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:10:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-38-ja",
+   "title": {
+    "en": "ST-38 Starter Deck Baroque Works",
+    "he": "ST-38 Starter Deck Baroque Works"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T12:15:00Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-39-en",
+   "title": {
+    "en": "ST-39 Starter Deck ST-39",
+    "he": "ST-39 Starter Deck ST-39"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:08:23Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-40-en",
+   "title": {
+    "en": "ST-40 Starter Deck ST-40",
+    "he": "ST-40 Starter Deck ST-40"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:08:23Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-41-en",
+   "title": {
+    "en": "ST-41 Starter Deck ST-41",
+    "he": "ST-41 Starter Deck ST-41"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:08:23Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-42-en",
+   "title": {
+    "en": "ST-42 Starter Deck ST-42",
+    "he": "ST-42 Starter Deck ST-42"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:08:23Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-43-en",
+   "title": {
+    "en": "ST-43 Starter Deck ST-43",
+    "he": "ST-43 Starter Deck ST-43"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:08:23Z"
+  },
+  {
+   "record": "product",
+   "ref": "st-44-en",
+   "title": {
+    "en": "ST-44 Starter Deck ST-44",
+    "he": "ST-44 Starter Deck ST-44"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T09:08:23Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "2-degree-studio",
+   "title": {
+    "en": "2 Degree Studio",
+    "he": "2 Degree Studio"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-26T22:26:30Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "401-games",
+   "title": {
+    "en": "401 Games",
+    "he": "401 Games"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:20:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "a-jogar",
+   "title": {
+    "en": "A Jogar É Que A Gente Se Entende",
+    "he": "A Jogar É Que A Gente Se Entende"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:03:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "acardtcg",
+   "title": {
+    "en": "ACardTCG",
+    "he": "ACardTCG"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:26:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "ace-cards-my",
+   "title": {
+    "en": "Ace Cards Sdn Bhd",
+    "he": "Ace Cards Sdn Bhd"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T22:28:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "actionfiguremania-it",
+   "title": {
+    "en": "Actionfiguremania",
+    "he": "Actionfiguremania"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:26:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "adventurecardz-de",
+   "title": {
+    "en": "AdventureCardz",
+    "he": "AdventureCardz"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-26T15:09:23Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "alphaspel",
+   "title": {
+    "en": "Alphaspel",
+    "he": "Alphaspel"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T01:45:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "altair-tcg",
+   "title": {
+    "en": "Altair TCG",
+    "he": "Altair TCG"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-26T07:50:30Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "anime-market-il",
+   "title": {
+    "en": "Anime Market",
+    "he": "Anime Market"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-23T19:00:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "aquitaz",
+   "title": {
+    "en": "Aquitaz",
+    "he": "Aquitaz"
+   },
+   "facts": 15,
+   "readings": 17,
+   "changed": 2,
+   "updated_at": "2026-12-25T22:27:49Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "arcane",
+   "title": {
+    "en": "Arcane Maid Café",
+    "he": "Arcane Maid Café"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "arcanum-fumetteria",
+   "title": {
+    "en": "Arcanum Fumetteria",
+    "he": "Arcanum Fumetteria"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:03:53Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "arlytrading-nl",
+   "title": {
+    "en": "ArlyToys (Arly Trading)",
+    "he": "ArlyToys (Arly Trading)"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-26T12:10:02Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "asmodee-uk",
+   "title": {
+    "en": "Asmodee UK",
+    "he": "Asmodee UK"
+   },
+   "facts": 4,
+   "readings": 5,
+   "changed": 1,
+   "updated_at": "2026-12-23T11:47:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "athens-collectibles",
+   "title": {
+    "en": "Athens Collectibles",
+    "he": "Athens Collectibles"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-23T23:25:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "atomic-empire",
+   "title": {
+    "en": "Atomic Empire",
+    "he": "Atomic Empire"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-26T14:40:31Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "avacyn-tcg",
+   "title": {
+    "en": "Avacyn's TCG",
+    "he": "Avacyn's TCG"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T16:27:22Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "awesome-card-shop",
+   "title": {
+    "en": "The Awesome Card Shop",
+    "he": "The Awesome Card Shop"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:50:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "az-card-games",
+   "title": {
+    "en": "AZ Card & Games",
+    "he": "AZ Card & Games"
+   },
+   "facts": 11,
+   "readings": 11,
+   "changed": 0,
+   "updated_at": "2026-12-25T15:11:17Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "banana-games",
+   "title": {
+    "en": "Banana Games & Hobby",
+    "he": "Banana Games & Hobby"
+   },
+   "facts": 12,
+   "readings": 13,
+   "changed": 0,
+   "updated_at": "2026-12-25T22:27:49Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "barto-store",
+   "title": {
+    "en": "Barto Store",
+    "he": "Barto Store"
+   },
+   "facts": 15,
+   "readings": 15,
+   "changed": 0,
+   "updated_at": "2026-12-24T18:21:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "baruzcard",
+   "title": {
+    "en": "BaruZcard Tcg & Accessori",
+    "he": "BaruZcard Tcg & Accessori"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "battle-city-tw",
+   "title": {
+    "en": "Battle City",
+    "he": "Battle City"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:26:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "bescards-nl",
+   "title": {
+    "en": "BesCards",
+    "he": "BesCards"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-26T09:31:19Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "blackfire",
+   "title": {
+    "en": "ADC Blackfire Entertainment",
+    "he": "ADC Blackfire Entertainment"
+   },
+   "facts": 5,
+   "readings": 6,
+   "changed": 1,
+   "updated_at": "2026-12-26T07:58:42Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "blink-gift-station",
+   "title": {
+    "en": "Blink Gift Station",
+    "he": "Blink Gift Station"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-26T22:26:30Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "blue-mist-collectibles",
+   "title": {
+    "en": "Blue Mist Collectibles",
+    "he": "Blue Mist Collectibles"
+   },
+   "facts": 4,
+   "readings": 5,
+   "changed": 1,
+   "updated_at": "2026-12-24T15:16:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "brave-soul",
+   "title": {
+    "en": "Brave Soul TCG",
+    "he": "Brave Soul TCG"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:03:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "brickznmore",
+   "title": {
+    "en": "Brickznmore",
+    "he": "Brickznmore"
+   },
+   "facts": 14,
+   "readings": 14,
+   "changed": 0,
+   "updated_at": "2026-12-25T22:27:49Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "brints",
+   "title": {
+    "en": "Brints Collectibles",
+    "he": "Brints Collectibles"
+   },
+   "facts": 11,
+   "readings": 12,
+   "changed": 1,
+   "updated_at": "2026-12-26T12:39:35Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "brodepot",
+   "title": {
+    "en": "Brodepot Official Outlet (eBay)",
+    "he": "Brodepot Official Outlet (eBay)"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-21T01:57:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "buzzer-gr",
+   "title": {
+    "en": "Buzzer",
+    "he": "Buzzer"
+   },
+   "facts": 14,
+   "readings": 15,
+   "changed": 1,
+   "updated_at": "2026-12-24T07:21:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "card-dynasty",
+   "title": {
+    "en": "Card Dynasty",
+    "he": "Card Dynasty"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T21:44:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "card-master",
+   "title": {
+    "en": "Card Master",
+    "he": "Card Master"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-23T18:59:20Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "card-noya-hk",
+   "title": {
+    "en": "Card Noya",
+    "he": "Card Noya"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-26T07:39:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "cardboard-collectible",
+   "title": {
+    "en": "Cardboard Collectible",
+    "he": "Cardboard Collectible"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T21:32:40Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "cardboard-colosseum",
+   "title": {
+    "en": "Cardboard Colosseum",
+    "he": "Cardboard Colosseum"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-26T12:52:07Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "cardotaku",
+   "title": {
+    "en": "CARDOTAKU",
+    "he": "CARDOTAKU"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "cards-hive-gr",
+   "title": {
+    "en": "Cards Hive",
+    "he": "Cards Hive"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T06:33:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "carta",
+   "title": {
+    "en": "Carta Distribution",
+    "he": "Carta Distribution"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-25T04:31:42Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "carte-magic-it",
+   "title": {
+    "en": "CarteMagic",
+    "he": "CarteMagic"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:03:53Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "ccorea",
+   "title": {
+    "en": "CCOREA",
+    "he": "CCOREA"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:55:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "cdjapan",
+   "title": {
+    "en": "CDJapan",
+    "he": "CDJapan"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-25T08:10:51Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "chaos-cards",
+   "title": {
+    "en": "Chaos Cards",
+    "he": "Chaos Cards"
+   },
+   "facts": 12,
+   "readings": 12,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:55:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "chase-station",
+   "title": {
+    "en": "Chase Station",
+    "he": "Chase Station"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:50:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "cherry-collectables",
+   "title": {
+    "en": "Cherry Collectables",
+    "he": "Cherry Collectables"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:55:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "chococards",
+   "title": {
+    "en": "ChocoCards",
+    "he": "ChocoCards"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:03:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "comic-stores-es",
+   "title": {
+    "en": "Comic Stores",
+    "he": "Comic Stores"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-26T07:50:38Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "coqui",
+   "title": {
+    "en": "Coqui Hobby Distribution",
+    "he": "Coqui Hobby Distribution"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T16:27:22Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "crystal-lotus-gr",
+   "title": {
+    "en": "Crystal Lotus",
+    "he": "Crystal Lotus"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:59:04Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "da-card-world",
+   "title": {
+    "en": "Dave & Adam's Card World",
+    "he": "Dave & Adam's Card World"
+   },
+   "facts": 11,
+   "readings": 13,
+   "changed": 2,
+   "updated_at": "2026-12-24T18:23:39Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "darkwing-boardgames",
+   "title": {
+    "en": "Darkwing Boardgames",
+    "he": "Darkwing Boardgames"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-26T22:26:30Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "datablitz-ph",
+   "title": {
+    "en": "DataBlitz",
+    "he": "DataBlitz"
+   },
+   "facts": 6,
+   "readings": 7,
+   "changed": 1,
+   "updated_at": "2026-12-24T12:55:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "deckdynastie",
+   "title": {
+    "en": "DeckDynastie",
+    "he": "DeckDynastie"
+   },
+   "facts": 13,
+   "readings": 13,
+   "changed": 0,
+   "updated_at": "2026-12-24T22:28:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "deckoutden",
+   "title": {
+    "en": "DeckOutDen",
+    "he": "DeckOutDen"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:31:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "decks-y-mazos",
+   "title": {
+    "en": "Decks y Mazos",
+    "he": "Decks y Mazos"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "desk-monxter",
+   "title": {
+    "en": "Desk Monxter",
+    "he": "Desk Monxter"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-26T07:50:30Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "destocktcg",
+   "title": {
+    "en": "DestockTCG",
+    "he": "DestockTCG"
+   },
+   "facts": 6,
+   "readings": 7,
+   "changed": 1,
+   "updated_at": "2026-12-24T21:12:29Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "dracoon",
+   "title": {
+    "en": "Dracoon",
+    "he": "Dracoon"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-26T04:27:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "dragon-eye-gaming",
+   "title": {
+    "en": "Dragon Eye Gaming",
+    "he": "Dragon Eye Gaming"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-26T07:50:38Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "dream-trading-card",
+   "title": {
+    "en": "Dream Trading Card",
+    "he": "Dream Trading Card"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "dungeon-marvels",
+   "title": {
+    "en": "Dungeon Marvels",
+    "he": "Dungeon Marvels"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T21:25:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "dyskeu-cl",
+   "title": {
+    "en": "Dyskeu",
+    "he": "Dyskeu"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T16:27:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "east-coast-cards-and-nerds",
+   "title": {
+    "en": "East Coast Cards and Nerds",
+    "he": "East Coast Cards and Nerds"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-25T07:19:24Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "efantasy-gr",
+   "title": {
+    "en": "eFantasy",
+    "he": "eFantasy"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T06:40:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "everson-emporium",
+   "title": {
+    "en": "Everson Emporium",
+    "he": "Everson Emporium"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "fantasiacards",
+   "title": {
+    "en": "FantasiaCards",
+    "he": "FantasiaCards"
+   },
+   "facts": 12,
+   "readings": 12,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:21:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "fantasy-sphere",
+   "title": {
+    "en": "Fantasy Sphere",
+    "he": "Fantasy Sphere"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T22:28:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "figurines-goodies",
+   "title": {
+    "en": "Figurines-Goodies",
+    "he": "Figurines-Goodies"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:57:17Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "flagship-games-sg",
+   "title": {
+    "en": "Flagship Games",
+    "he": "Flagship Games"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T19:04:10Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "flipside-gaming",
+   "title": {
+    "en": "Flipside Gaming",
+    "he": "Flipside Gaming"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:16:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "fnac",
+   "title": {
+    "en": "Fnac",
+    "he": "Fnac"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:29:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "fpvfaster",
+   "title": {
+    "en": "FpvFaster",
+    "he": "FpvFaster"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-26T10:27:26Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "fridam-store",
+   "title": {
+    "en": "Fridam Store",
+    "he": "Fridam Store"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-26T22:48:36Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "funside-it",
+   "title": {
+    "en": "Funside",
+    "he": "Funside"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:16:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "game-academia",
+   "title": {
+    "en": "Game Academia Singapore",
+    "he": "Game Academia Singapore"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "game-nerdz",
+   "title": {
+    "en": "Game Nerdz",
+    "he": "Game Nerdz"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:40:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "game-room-lt",
+   "title": {
+    "en": "Game Room",
+    "he": "Game Room"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-26T22:48:36Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gameology",
+   "title": {
+    "en": "Gameology",
+    "he": "Gameology"
+   },
+   "facts": 15,
+   "readings": 15,
+   "changed": 0,
+   "updated_at": "2026-12-25T22:27:49Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gamers-empyrean",
+   "title": {
+    "en": "Gamer's Empyrean",
+    "he": "Gamer's Empyrean"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-26T10:40:11Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gamersphere-nz",
+   "title": {
+    "en": "Gamersphere",
+    "he": "Gamersphere"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T22:26:30Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "games-time-aversa",
+   "title": {
+    "en": "Games Time Aversa",
+    "he": "Games Time Aversa"
+   },
+   "facts": 11,
+   "readings": 11,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:16:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gamescape-gr",
+   "title": {
+    "en": "Gamescape",
+    "he": "Gamescape"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:16:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gameshop360-it",
+   "title": {
+    "en": "GameShop360",
+    "he": "GameShop360"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:03:53Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gametrade",
+   "title": {
+    "en": "Gametrade Distribuzione",
+    "he": "Gametrade Distribuzione"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T22:28:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gametraders-modbury",
+   "title": {
+    "en": "Gametraders Modbury Heights",
+    "he": "Gametraders Modbury Heights"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-26T22:26:30Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gaming-galaxy-gr",
+   "title": {
+    "en": "Gaming Galaxy",
+    "he": "Gaming Galaxy"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-26T09:31:19Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "ganesha-cards",
+   "title": {
+    "en": "Ganesha Cards",
+    "he": "Ganesha Cards"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-23T23:23:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "general-card-shop-hk",
+   "title": {
+    "en": "General Card Shop",
+    "he": "General Card Shop"
+   },
+   "facts": 4,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T16:27:22Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "god-pack-games",
+   "title": {
+    "en": "God Pack Games",
+    "he": "God Pack Games"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:50:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gold-sliver-cl",
+   "title": {
+    "en": "Gold Sliver",
+    "he": "Gold Sliver"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-26T22:26:30Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "green-gate-hobbies",
+   "title": {
+    "en": "Green Gate Hobbies",
+    "he": "Green Gate Hobbies"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-26T10:24:30Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gt-games",
+   "title": {
+    "en": "GT Games",
+    "he": "GT Games"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T21:25:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gts",
+   "title": {
+    "en": "GTS Distribution",
+    "he": "GTS Distribution"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T18:59:55Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "gumgum-cards-il",
+   "title": {
+    "en": "GumGum Cards",
+    "he": "GumGum Cards"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:03:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "guubuu-hobby",
+   "title": {
+    "en": "GuuBuu Hobby",
+    "he": "GuuBuu Hobby"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-26T14:40:31Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "hfx-games",
+   "title": {
+    "en": "HFX Games",
+    "he": "HFX Games"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:03:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "hikaru-distribution",
+   "title": {
+    "en": "Hikaru Distribution",
+    "he": "Hikaru Distribution"
+   },
+   "facts": 9,
+   "readings": 10,
+   "changed": 1,
+   "updated_at": "2026-12-24T21:12:29Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "hobbiesville",
+   "title": {
+    "en": "Hobbiesville",
+    "he": "Hobbiesville"
+   },
+   "facts": 13,
+   "readings": 13,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:03:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "hobby-genki",
+   "title": {
+    "en": "Hobby-Genki",
+    "he": "Hobby-Genki"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-25T22:27:49Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "hobbydigi",
+   "title": {
+    "en": "HobbyDigi",
+    "he": "HobbyDigi"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-25T04:31:42Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "hobbylink-japan",
+   "title": {
+    "en": "HobbyLink Japan",
+    "he": "HobbyLink Japan"
+   },
+   "facts": 9,
+   "readings": 11,
+   "changed": 1,
+   "updated_at": "2026-12-25T04:31:43Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "hobbytown-my",
+   "title": {
+    "en": "Hobby Town Malaysia",
+    "he": "Hobby Town Malaysia"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-26T04:27:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "hope-club",
+   "title": {
+    "en": "Hope Club",
+    "he": "Hope Club"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:20:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "house-of-cards-and-figures",
+   "title": {
+    "en": "House of Cards and Figures",
+    "he": "House of Cards and Figures"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:59:04Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "hypevault",
+   "title": {
+    "en": "Hype Vault",
+    "he": "Hype Vault"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:23:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "il-covo-del-nerd",
+   "title": {
+    "en": "Il Covo del Nerd",
+    "he": "Il Covo del Nerd"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:26:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "ilan-tcg-belgium",
+   "title": {
+    "en": "Ilan TCG Belgium",
+    "he": "Ilan TCG Belgium"
+   },
+   "facts": 9,
+   "readings": 10,
+   "changed": 1,
+   "updated_at": "2026-12-24T22:21:55Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "isengard-cy",
+   "title": {
+    "en": "Isengard Fantasy Shop",
+    "he": "Isengard Fantasy Shop"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:16:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "isle-of-games",
+   "title": {
+    "en": "Isle of Games",
+    "he": "Isle of Games"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "israelpokecards",
+   "title": {
+    "en": "IsraelPokeCards",
+    "he": "IsraelPokeCards"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:34:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "ita-casa",
+   "title": {
+    "en": "Ità Casa",
+    "he": "Ità Casa"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "japan-figure",
+   "title": {
+    "en": "Japan Figure Store",
+    "he": "Japan Figure Store"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "japan-tcg-direct",
+   "title": {
+    "en": "Japan TCG Direct",
+    "he": "Japan TCG Direct"
+   },
+   "facts": 12,
+   "readings": 12,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:16:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "japandco",
+   "title": {
+    "en": "JapandCo",
+    "he": "JapandCo"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-25T08:10:51Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "japanese-tcg-supply",
+   "title": {
+    "en": "Japanese TCG Supply",
+    "he": "Japanese TCG Supply"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:53:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "jazeel",
+   "title": {
+    "en": "Jazeel",
+    "he": "Jazeel"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-25T16:28:07Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "jct",
+   "title": {
+    "en": "JCT Store",
+    "he": "JCT Store"
+   },
+   "facts": 15,
+   "readings": 15,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:51:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "jed-cards",
+   "title": {
+    "en": "JED Cards",
+    "he": "JED Cards"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:34:40Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "jumanji",
+   "title": {
+    "en": "Jumanji Games",
+    "he": "Jumanji Games"
+   },
+   "facts": 6,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:55:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "jumpichiban",
+   "title": {
+    "en": "JumpIchiban",
+    "he": "JumpIchiban"
+   },
+   "facts": 14,
+   "readings": 14,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:53:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kabenzots-es",
+   "title": {
+    "en": "Kabenzots",
+    "he": "Kabenzots"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kaboom-il",
+   "title": {
+    "en": "Kaboom Collectible",
+    "he": "Kaboom Collectible"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:34:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kaissa",
+   "title": {
+    "en": "Kaissa",
+    "he": "Kaissa"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-26T07:41:52Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kantgame21",
+   "title": {
+    "en": "KantGame21",
+    "he": "KantGame21"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-25T22:27:49Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kawaiisenpai-boutique",
+   "title": {
+    "en": "KawaiiSenpaiBoutique",
+    "he": "KawaiiSenpaiBoutique"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-26T16:27:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kebabjabs-card-cave",
+   "title": {
+    "en": "KebabJab's Card Cave",
+    "he": "KebabJab's Card Cave"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:50:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kelz0r-dk",
+   "title": {
+    "en": "Kelz0r",
+    "he": "Kelz0r"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:59:04Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kims-tcg-store",
+   "title": {
+    "en": "Kim's TCG Store",
+    "he": "Kim's TCG Store"
+   },
+   "facts": 11,
+   "readings": 11,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kingdultes",
+   "title": {
+    "en": "Kingdultes",
+    "he": "Kingdultes"
+   },
+   "facts": 12,
+   "readings": 12,
+   "changed": 0,
+   "updated_at": "2026-12-25T10:28:59Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kira-cards",
+   "title": {
+    "en": "Kira Cards",
+    "he": "Kira Cards"
+   },
+   "facts": 8,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-25T04:31:42Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kitadex-id",
+   "title": {
+    "en": "Kitadex",
+    "he": "Kitadex"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-26T04:27:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kritik",
+   "title": {
+    "en": "Llibreria Kritik",
+    "he": "Llibreria Kritik"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-26T07:50:38Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "krucis-games",
+   "title": {
+    "en": "Krucis Games",
+    "he": "Krucis Games"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T09:44:07Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kryptonite-kollectibles",
+   "title": {
+    "en": "Kryptonite Kollectibles",
+    "he": "Kryptonite Kollectibles"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T14:40:31Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "krystalkollectz",
+   "title": {
+    "en": "KrystalKollectz",
+    "he": "KrystalKollectz"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "ktcards-de",
+   "title": {
+    "en": "KTCards",
+    "he": "KTCards"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:26:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "ktcg",
+   "title": {
+    "en": "KTCG",
+    "he": "KTCG"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "kworld-tcg",
+   "title": {
+    "en": "Kworld TCG",
+    "he": "Kworld TCG"
+   },
+   "facts": 1,
+   "readings": 1,
+   "changed": 0,
+   "updated_at": "2026-12-23T19:00:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "le-coin-des-barons",
+   "title": {
+    "en": "Le Coin des Barons",
+    "he": "Le Coin des Barons"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:28:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "lets-play",
+   "title": {
+    "en": "Let's Play Games Distribution",
+    "he": "Let's Play Games Distribution"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T18:59:55Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "lootable-au",
+   "title": {
+    "en": "Lootable",
+    "he": "Lootable"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-25T21:59:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "lorenzone",
+   "title": {
+    "en": "LorenZone",
+    "he": "LorenZone"
+   },
+   "facts": 11,
+   "readings": 11,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:55:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "losers-club-es",
+   "title": {
+    "en": "Loser's Club",
+    "he": "Loser's Club"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-26T07:50:38Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "magic-island-cy",
+   "title": {
+    "en": "Magic Island",
+    "he": "Magic Island"
+   },
+   "facts": 12,
+   "readings": 13,
+   "changed": 1,
+   "updated_at": "2026-12-24T14:03:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "magic-madhouse",
+   "title": {
+    "en": "Magic Madhouse",
+    "he": "Magic Madhouse"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-26T09:31:19Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "magic-omens",
+   "title": {
+    "en": "Magic Omens",
+    "he": "Magic Omens"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:23:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "manga-comics-market",
+   "title": {
+    "en": "Manga Comics Market",
+    "he": "Manga Comics Market"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:26:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "many-realms",
+   "title": {
+    "en": "Many Realms",
+    "he": "Many Realms"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-26T07:50:38Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "master-of-games",
+   "title": {
+    "en": "Master of Games",
+    "he": "Master of Games"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-26T12:39:35Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "masterpacks",
+   "title": {
+    "en": "MasterPacks",
+    "he": "MasterPacks"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-25T22:27:49Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "mayener-fantasyland",
+   "title": {
+    "en": "Mayener Fantasyland",
+    "he": "Mayener Fantasyland"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "mazeek",
+   "title": {
+    "en": "Mazeek",
+    "he": "Mazeek"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "mega-comics-it",
+   "title": {
+    "en": "Mega Comics",
+    "he": "Mega Comics"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "metagame-hu",
+   "title": {
+    "en": "Metagame",
+    "he": "Metagame"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-26T09:31:19Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "metamorph-center",
+   "title": {
+    "en": "Metamorph Center",
+    "he": "Metamorph Center"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T18:21:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "mi-dulce-japon",
+   "title": {
+    "en": "Mi Dulce Japón",
+    "he": "Mi Dulce Japón"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-26T09:44:07Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "miniature-market",
+   "title": {
+    "en": "Miniature Market",
+    "he": "Miniature Market"
+   },
+   "facts": 13,
+   "readings": 13,
+   "changed": 0,
+   "updated_at": "2026-12-24T21:44:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "mister-helium",
+   "title": {
+    "en": "Mister Helium (מיסטר הליום)",
+    "he": "Mister Helium (מיסטר הליום)"
+   },
+   "facts": 3,
+   "readings": 4,
+   "changed": 1,
+   "updated_at": "2026-12-26T04:27:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "my-hobby-my",
+   "title": {
+    "en": "MY HOBBY",
+    "he": "MY HOBBY"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-26T09:44:07Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "mypops-ca",
+   "title": {
+    "en": "MyPops",
+    "he": "MyPops"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T08:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "mythic-vault-gr",
+   "title": {
+    "en": "Mythic Vault (Greece)",
+    "he": "Mythic Vault (Greece)"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T06:33:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "mythic-vault-uk",
+   "title": {
+    "en": "Mythic Vault (UK)",
+    "he": "Mythic Vault (UK)"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:23:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "najada-games",
+   "title": {
+    "en": "Najáda",
+    "he": "Najáda"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:59:04Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "new-realm-games",
+   "title": {
+    "en": "New Realm Games",
+    "he": "New Realm Games"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:20:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "nexus-il",
+   "title": {
+    "en": "Nexus (נקסוס)",
+    "he": "Nexus (נקסוס)"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:32:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "nin-nin-game",
+   "title": {
+    "en": "Nin-Nin-Game",
+    "he": "Nin-Nin-Game"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T04:48:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "nippon-tcg",
+   "title": {
+    "en": "Nippon TCG",
+    "he": "Nippon TCG"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-23T20:32:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "noble-knight-games",
+   "title": {
+    "en": "Noble Knight Games",
+    "he": "Noble Knight Games"
+   },
+   "facts": 11,
+   "readings": 11,
+   "changed": 0,
+   "updated_at": "2026-12-24T21:44:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "nosolomerch",
+   "title": {
+    "en": "NoSoloMerch",
+    "he": "NoSoloMerch"
+   },
+   "facts": 12,
+   "readings": 12,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:25:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "oasis-games-cl",
+   "title": {
+    "en": "Oasis Games",
+    "he": "Oasis Games"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "oasis-trading-jp",
+   "title": {
+    "en": "Oasis Trading",
+    "he": "Oasis Trading"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T22:12:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "olli-baba",
+   "title": {
+    "en": "Olli-Baba Sammelkarten",
+    "he": "Olli-Baba Sammelkarten"
+   },
+   "facts": 15,
+   "readings": 15,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:23:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "omotenashi-tcg",
+   "title": {
+    "en": "Omotenashi TCG",
+    "he": "Omotenashi TCG"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-25T08:10:51Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "onytcg",
+   "title": {
+    "en": "ONYTCG",
+    "he": "ONYTCG"
+   },
+   "facts": 9,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:52:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "op-shop-it",
+   "title": {
+    "en": "OP SHOP",
+    "he": "OP SHOP"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:26:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "opss-market",
+   "title": {
+    "en": "OPSS Market",
+    "he": "OPSS Market"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:25:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "otakura-it",
+   "title": {
+    "en": "Otakura",
+    "he": "Otakura"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T23:49:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "oupi",
+   "title": {
+    "en": "Oupi",
+    "he": "Oupi"
+   },
+   "facts": 17,
+   "readings": 17,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:27:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "ozzie-collectables",
+   "title": {
+    "en": "Ozzie Collectables",
+    "he": "Ozzie Collectables"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:23:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "p-rex-hobby",
+   "title": {
+    "en": "P-Rex Hobby",
+    "he": "P-Rex Hobby"
+   },
+   "facts": 16,
+   "readings": 16,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "phd",
+   "title": {
+    "en": "PHD Games",
+    "he": "PHD Games"
+   },
+   "facts": 6,
+   "readings": 7,
+   "changed": 1,
+   "updated_at": "2026-12-26T04:27:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "philibert",
+   "title": {
+    "en": "Philibert",
+    "he": "Philibert"
+   },
+   "facts": 13,
+   "readings": 13,
+   "changed": 0,
+   "updated_at": "2026-12-24T22:12:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "pixel-hub",
+   "title": {
+    "en": "Pixel Hub",
+    "he": "Pixel Hub"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:53:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "pizzacards-il",
+   "title": {
+    "en": "PizzaCards",
+    "he": "PizzaCards"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-25T04:31:42Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "play-in",
+   "title": {
+    "en": "Play-in",
+    "he": "Play-in"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-25T04:31:42Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "player1-il",
+   "title": {
+    "en": "Player1",
+    "he": "Player1"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T04:30:02Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "playshop",
+   "title": {
+    "en": "PlayShop",
+    "he": "PlayShop"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:29:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "plaza-japan",
+   "title": {
+    "en": "Plaza Japan",
+    "he": "Plaza Japan"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-25T09:16:15Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "plugstars-ath",
+   "title": {
+    "en": "Plugstars ath",
+    "he": "Plugstars ath"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "pochacards",
+   "title": {
+    "en": "PochaCards",
+    "he": "PochaCards"
+   },
+   "facts": 5,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-25T22:27:49Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "pokebox-au",
+   "title": {
+    "en": "PokeBox Australia",
+    "he": "PokeBox Australia"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T07:50:38Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "pokezone-il",
+   "title": {
+    "en": "PokeZone (פוקיזון)",
+    "he": "PokeZone (פוקיזון)"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-23T19:00:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "pokioh",
+   "title": {
+    "en": "Pokioh",
+    "he": "Pokioh"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "popiece-il",
+   "title": {
+    "en": "Popiece (פופיס)",
+    "he": "Popiece (פופיס)"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:55:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "popimon-il",
+   "title": {
+    "en": "Popimon (פופימון)",
+    "he": "Popimon (פופימון)"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T11:36:38Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "potomac-distribution",
+   "title": {
+    "en": "Potomac Distribution",
+    "he": "Potomac Distribution"
+   },
+   "facts": 13,
+   "readings": 13,
+   "changed": 0,
+   "updated_at": "2026-12-24T22:12:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "prime-game-it",
+   "title": {
+    "en": "Prime Game",
+    "he": "Prime Game"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T15:16:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "pull-house-it",
+   "title": {
+    "en": "Pull House",
+    "he": "Pull House"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "pullnbangrz",
+   "title": {
+    "en": "PullNBangrz",
+    "he": "PullNBangrz"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:50:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "punkouter-games",
+   "title": {
+    "en": "PunkOuter Games",
+    "he": "PunkOuter Games"
+   },
+   "facts": 13,
+   "readings": 13,
+   "changed": 0,
+   "updated_at": "2026-12-25T03:21:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "queenscards",
+   "title": {
+    "en": "QueensCards",
+    "he": "QueensCards"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-23T22:26:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "rainbow-collectibles-it",
+   "title": {
+    "en": "Rainbow Collectibles",
+    "he": "Rainbow Collectibles"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "red-goblin-ro",
+   "title": {
+    "en": "Red Goblin",
+    "he": "Red Goblin"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-26T09:31:19Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "retro-gaming-of-denver",
+   "title": {
+    "en": "Retro Gaming of Denver",
+    "he": "Retro Gaming of Denver"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "rgfk",
+   "title": {
+    "en": "RGFK",
+    "he": "RGFK"
+   },
+   "facts": 10,
+   "readings": 13,
+   "changed": 1,
+   "updated_at": "2026-12-26T18:23:45Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "rising-sun-fpv",
+   "title": {
+    "en": "Rising Sun FPV",
+    "he": "Rising Sun FPV"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-25T14:05:04Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "rockets-tcg-mx",
+   "title": {
+    "en": "ROCKETS Cardshop & Coffee",
+    "he": "ROCKETS Cardshop & Coffee"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-26T16:27:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "ronin-tcg",
+   "title": {
+    "en": "Ronin il Covo dei Samurai",
+    "he": "Ronin il Covo dei Samurai"
+   },
+   "facts": 11,
+   "readings": 11,
+   "changed": 0,
+   "updated_at": "2026-12-23T20:59:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "s-games",
+   "title": {
+    "en": "S-Games",
+    "he": "S-Games"
+   },
+   "facts": 11,
+   "readings": 11,
+   "changed": 0,
+   "updated_at": "2026-12-24T14:03:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "sakuraplay-sg",
+   "title": {
+    "en": "SakuraPlay",
+    "he": "SakuraPlay"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-23T19:07:45Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "samurai-sword-tokyo",
+   "title": {
+    "en": "Samurai Sword Tokyo",
+    "he": "Samurai Sword Tokyo"
+   },
+   "facts": 15,
+   "readings": 15,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:23:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "sc-collection",
+   "title": {
+    "en": "SC Collection",
+    "he": "SC Collection"
+   },
+   "facts": 13,
+   "readings": 13,
+   "changed": 0,
+   "updated_at": "2026-12-25T03:21:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "shumiya",
+   "title": {
+    "en": "Shumiya",
+    "he": "Shumiya"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "skyfox",
+   "title": {
+    "en": "Skyfox Games",
+    "he": "Skyfox Games"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:25:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "smartoys",
+   "title": {
+    "en": "Smartoys",
+    "he": "Smartoys"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-26T04:27:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "solaris-japan",
+   "title": {
+    "en": "Solaris Japan",
+    "he": "Solaris Japan"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:55:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "southern-hobby",
+   "title": {
+    "en": "Southern Hobby Distribution",
+    "he": "Southern Hobby Distribution"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-26T07:58:42Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "stalozaidimai",
+   "title": {
+    "en": "Stalozaidimai.EU",
+    "he": "Stalozaidimai.EU"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-26T22:48:36Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "steel-city-collectibles",
+   "title": {
+    "en": "Steel City Collectibles",
+    "he": "Steel City Collectibles"
+   },
+   "facts": 19,
+   "readings": 19,
+   "changed": 0,
+   "updated_at": "2026-12-24T20:03:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "stomping-grounds",
+   "title": {
+    "en": "Stomping Grounds",
+    "he": "Stomping Grounds"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-24T21:35:20Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "supermarket-del-fumetto",
+   "title": {
+    "en": "Supermarket del Fumetto",
+    "he": "Supermarket del Fumetto"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tak-games-au",
+   "title": {
+    "en": "TAK Games",
+    "he": "TAK Games"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:03:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tako-games",
+   "title": {
+    "en": "Tako Games & Collectibles",
+    "he": "Tako Games & Collectibles"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T23:49:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcg-akiba",
+   "title": {
+    "en": "TCG AKIBA",
+    "he": "TCG AKIBA"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:23:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcg-corner",
+   "title": {
+    "en": "TCG Corner",
+    "he": "TCG Corner"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcg-europe",
+   "title": {
+    "en": "TCG Europe",
+    "he": "TCG Europe"
+   },
+   "facts": 9,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T16:27:22Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcg-factory",
+   "title": {
+    "en": "TCG Factory",
+    "he": "TCG Factory"
+   },
+   "facts": 2,
+   "readings": 2,
+   "changed": 0,
+   "updated_at": "2026-12-23T19:31:40Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcg-island-cy",
+   "title": {
+    "en": "TCG Island",
+    "he": "TCG Island"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:23:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcg-korea",
+   "title": {
+    "en": "TCG_Korea",
+    "he": "TCG_Korea"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcg-market-it",
+   "title": {
+    "en": "TCG Market",
+    "he": "TCG Market"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-26T22:26:30Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcg-pro-japan",
+   "title": {
+    "en": "TCG Pro (Treka Pro)",
+    "he": "TCG Pro (Treka Pro)"
+   },
+   "facts": 11,
+   "readings": 11,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:24:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcg-zielona",
+   "title": {
+    "en": "TCG Zielona",
+    "he": "TCG Zielona"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T22:48:36Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcghaven",
+   "title": {
+    "en": "TCG Haven",
+    "he": "TCG Haven"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T16:27:22Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcghobby",
+   "title": {
+    "en": "TCGHOBBY",
+    "he": "TCGHOBBY"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcgisrael",
+   "title": {
+    "en": "TCGisrael",
+    "he": "TCGisrael"
+   },
+   "facts": 5,
+   "readings": 6,
+   "changed": 1,
+   "updated_at": "2026-12-24T11:36:38Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tcgpro-inc-japan",
+   "title": {
+    "en": "TCGPRO Japan (トレカプロ)",
+    "he": "TCGPRO Japan (トレカプロ)"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:26:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "team-samuringer",
+   "title": {
+    "en": "Team Samuringer",
+    "he": "Team Samuringer"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tefuda-games",
+   "title": {
+    "en": "Tefuda Games",
+    "he": "Tefuda Games"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-24T21:25:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "teostore",
+   "title": {
+    "en": "TeoStore",
+    "he": "TeoStore"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:21:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "the-booster-box-us",
+   "title": {
+    "en": "The Booster Box",
+    "he": "The Booster Box"
+   },
+   "facts": 4,
+   "readings": 4,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:03:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "the-card-vault-uk",
+   "title": {
+    "en": "The Card Vault",
+    "he": "The Card Vault"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "the-one-piece-vault",
+   "title": {
+    "en": "The One Piece Vault",
+    "he": "The One Piece Vault"
+   },
+   "facts": 14,
+   "readings": 14,
+   "changed": 0,
+   "updated_at": "2026-12-24T12:55:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "the-uncommon-shop",
+   "title": {
+    "en": "The Uncommon Shop",
+    "he": "The Uncommon Shop"
+   },
+   "facts": 5,
+   "readings": 5,
+   "changed": 0,
+   "updated_at": "2026-12-23T20:32:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "thesix-tcgs-markham",
+   "title": {
+    "en": "TheSix TCGs Markham",
+    "he": "TheSix TCGs Markham"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "titan-toyz",
+   "title": {
+    "en": "Titan Toyz",
+    "he": "Titan Toyz"
+   },
+   "facts": 10,
+   "readings": 10,
+   "changed": 0,
+   "updated_at": "2026-12-24T21:44:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "total-cards",
+   "title": {
+    "en": "Total Cards",
+    "he": "Total Cards"
+   },
+   "facts": 11,
+   "readings": 11,
+   "changed": 0,
+   "updated_at": "2026-12-24T22:12:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "toywiz",
+   "title": {
+    "en": "ToyWiz",
+    "he": "ToyWiz"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-24T19:51:54Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "trader-online-de",
+   "title": {
+    "en": "Trader-Online",
+    "he": "Trader-Online"
+   },
+   "facts": 9,
+   "readings": 9,
+   "changed": 0,
+   "updated_at": "2026-12-26T09:31:19Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "tradingtcg-pt",
+   "title": {
+    "en": "TradingTCG",
+    "he": "TradingTCG"
+   },
+   "facts": 3,
+   "readings": 3,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "trinity-hobby",
+   "title": {
+    "en": "Trinity Hobby",
+    "he": "Trinity Hobby"
+   },
+   "facts": 13,
+   "readings": 13,
+   "changed": 0,
+   "updated_at": "2026-12-24T13:20:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "turol",
+   "title": {
+    "en": "Turol Games",
+    "he": "Turol Games"
+   },
+   "facts": 10,
+   "readings": 11,
+   "changed": 1,
+   "updated_at": "2026-12-24T08:22:29Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "unicorn-cards-uk",
+   "title": {
+    "en": "Unicorn Cards",
+    "he": "Unicorn Cards"
+   },
+   "facts": 8,
+   "readings": 8,
+   "changed": 0,
+   "updated_at": "2026-12-26T21:11:16Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "universe-tcg",
+   "title": {
+    "en": "Universe TCG",
+    "he": "Universe TCG"
+   },
+   "facts": 14,
+   "readings": 14,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:21:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "up-next-hk",
+   "title": {
+    "en": "Up Next",
+    "he": "Up Next"
+   },
+   "facts": 12,
+   "readings": 12,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:22:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "victory-road-collections",
+   "title": {
+    "en": "Victory Road Collections",
+    "he": "Victory Road Collections"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-26T08:54:50Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "wafuu-japan",
+   "title": {
+    "en": "WAFUU JAPAN",
+    "he": "WAFUU JAPAN"
+   },
+   "facts": 15,
+   "readings": 15,
+   "changed": 0,
+   "updated_at": "2026-12-24T10:28:00Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "zatu-games",
+   "title": {
+    "en": "Zatu Games",
+    "he": "Zatu Games"
+   },
+   "facts": 15,
+   "readings": 16,
+   "changed": 1,
+   "updated_at": "2026-12-24T17:00:29Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "zcgames",
+   "title": {
+    "en": "ZCGames",
+    "he": "ZCGames"
+   },
+   "facts": 6,
+   "readings": 6,
+   "changed": 0,
+   "updated_at": "2026-12-26T14:40:31Z"
+  },
+  {
+   "record": "supplier",
+   "ref": "zenpan-japan",
+   "title": {
+    "en": "Zenpan Japan",
+    "he": "Zenpan Japan"
+   },
+   "facts": 7,
+   "readings": 7,
+   "changed": 0,
+   "updated_at": "2026-12-24T07:23:00Z"
+  }
+ ]
+}

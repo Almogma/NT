@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:altair-tcg/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Altair TCG",
+  "he": "NT-01 בוקס בוסטרים ב-Altair TCG"
+ },
+ "url": "https://altairtcg.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-en",
+ "supplier": "altair-tcg",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T07:50:30Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://altairtcg.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-en",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 139.99",
+    "he": null,
+    "amount": {
+     "minor": 13999,
+     "currency": "EUR"
+    },
+    "url": "https://altairtcg.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-en",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "99c3ac8cb62bcc54"
+   }
+  ]
+ }
+}

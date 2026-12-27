@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "metagame-hu",
+ "title": {
+  "en": "Metagame",
+  "he": "Metagame"
+ },
+ "url": "https://www.metagames.hu/",
+ "supplier": "metagame-hu",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T09:31:19Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If supply is cut, it refunds the prepaid amount for the missing items within 14 days.",
+    "he": "אם האספקה מקוצצת, היא מחזירה תוך 14 יום את מה ששולם על המוצרים החסרים.",
+    "amount": null,
+    "url": "https://www.metagames.hu/aszf",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:01:00Z",
+    "last_at": "2026-12-26T09:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4f0b07a0cd947ab4"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.metagames.hu/szallitas",
+    "excerpt": null,
+    "first_at": "2026-10-07T19:52:00Z",
+    "last_at": "2026-10-07T19:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes cards online through Barion.",
+    "he": "מקבלת כרטיסים באתר דרך Barion.",
+    "amount": null,
+    "url": "https://www.metagames.hu/szallitas",
+    "excerpt": null,
+    "first_at": "2026-10-07T19:52:00Z",
+    "last_at": "2026-10-07T19:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "44dcdf2481ed9636"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be cancelled for free before it ships.",
+    "he": "אפשר לבטל הזמנה בחינם לפני שהיא נשלחת.",
+    "amount": null,
+    "url": "https://www.metagames.hu/aszf",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b693ca0be23e8318"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 14 days of delivery.",
+    "he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+    "amount": null,
+    "url": "https://www.metagames.hu/aszf",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fb30ce2d10b244ad"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.metagames.hu/szallitas",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Cash on delivery is among the payment methods the shop lists.",
+    "he": "תשלום במסירה מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.metagames.hu/szallitas",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "22c8c4ac1cadf380"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 485 reviews",
+    "he": "4.7 מתוך 5, 485 ביקורות",
+    "amount": null,
+    "url": "https://maexx.eu/metagame-kartya-es-tarsasjatek-bolt/",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fb9cc6267289e76b"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Reviewers praise fast and accurate deliveries. Reviewers praise the helpful staff.",
+    "he": "מבקרים משבחים משלוחים מהירים ומדויקים. מבקרים משבחים את הצוות העוזר.",
+    "amount": null,
+    "url": "https://maexx.eu/metagame-kartya-es-tarsasjatek-bolt/",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d7784ed7f211cc27"
+   }
+  ]
+ }
+}

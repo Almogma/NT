@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/op-14-blister-fr/blister_case",
+ "title": {
+  "en": "OP-14 case of blisters at PlayShop",
+  "he": "OP-14 קייס בליסטרים ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/one-piece-case-blister-les-sept-de-la-mer-d-azur-op14-eb04",
+ "supplier": "playshop",
+ "product": "op-14-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-24T13:42:41Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-sept-de-la-mer-d-azur-op14-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:42:41Z",
+    "last_at": "2026-12-24T13:42:41Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-sept-de-la-mer-d-azur-op14-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 279.90",
+    "he": null,
+    "amount": {
+     "minor": 27990,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-sept-de-la-mer-d-azur-op14-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:42:41Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "aa2518d6348d5286"
+   }
+  ],
+  "title": [
+   {
+    "value": "Case Blister - Les Sept de la Mer d'Azur / OP14-EB04",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-sept-de-la-mer-d-azur-op14-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:42:41Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ff1952550db6354e"
+   }
+  ]
+ }
+}

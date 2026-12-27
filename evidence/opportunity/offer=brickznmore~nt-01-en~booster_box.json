@@ -1,0 +1,132 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:brickznmore/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Brickznmore",
+  "he": "NT-01 בוקס בוסטרים ב-Brickznmore"
+ },
+ "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+ "supplier": "brickznmore",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T11:05:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-26T11:05:00Z",
+    "times": 10,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941178Z",
+    "last_at": "2026-12-24T04:30:34.941178Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 300.00",
+    "he": null,
+    "amount": {
+     "minor": 30000,
+     "currency": "EUR"
+    },
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-26T11:05:00Z",
+    "times": 10,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8ed74536ebff6994"
+   },
+   {
+    "value": "EUR 300.00",
+    "he": null,
+    "amount": {
+     "minor": 30000,
+     "currency": "EUR"
+    },
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941178Z",
+    "last_at": "2026-12-24T04:30:34.941178Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "low",
+    "fingerprint": "8ed74536ebff6994"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "7",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:35:00Z",
+    "last_at": "2026-12-26T11:05:00Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "10159baf262b43a9"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game - Display 01 [ENG] PreOrder - Release: 2027",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-26T11:05:00Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6c1a646edb6f1214"
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gameology/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Gameology",
+  "he": "NT-01 בוקס בוסטרים ב-Gameology"
+ },
+ "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+ "supplier": "gameology",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T22:28:02.634514Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:19:00Z",
+    "last_at": "2026-12-26T22:28:02.634514Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-2223",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ]
+ }
+}

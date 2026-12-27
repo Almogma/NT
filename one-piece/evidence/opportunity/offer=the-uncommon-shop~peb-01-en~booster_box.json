@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-uncommon-shop/peb-01-en/booster_box",
+ "title": {
+  "en": "PEB-01 booster box at The Uncommon Shop",
+  "he": "PEB-01 בוקס בוסטרים ב-The Uncommon Shop"
+ },
+ "url": "https://theuncommonshop.ch/en/product/one-piece-premium-extra-booster-display-peb01/",
+ "supplier": "the-uncommon-shop",
+ "product": "peb-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T15:00:17.314973Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://theuncommonshop.ch/en/product/one-piece-premium-extra-booster-display-peb01/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:00:17.314973Z",
+    "last_at": "2026-12-24T15:00:17.314973Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51609774455.1",
+    "last_run": "github:51609774455.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://theuncommonshop.ch/en/product/one-piece-premium-extra-booster-display-peb01/",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "CHF 129.95",
+    "he": null,
+    "amount": {
+     "minor": 12995,
+     "currency": "CHF"
+    },
+    "url": "https://theuncommonshop.ch/en/product/one-piece-premium-extra-booster-display-peb01/",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:00:17.314973Z",
+    "last_at": "2026-12-24T15:00:17.314973Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51609774455.1",
+    "last_run": "github:51609774455.1",
+    "confidence": "medium",
+    "fingerprint": "7c623e1c5582001d"
+   },
+   {
+    "value": "CHF 129.95",
+    "he": null,
+    "amount": {
+     "minor": 12995,
+     "currency": "CHF"
+    },
+    "url": "https://theuncommonshop.ch/en/product/one-piece-premium-extra-booster-display-peb01/",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7c623e1c5582001d"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece – Premium Extra Booster Display (PEB01)",
+    "he": null,
+    "amount": null,
+    "url": "https://theuncommonshop.ch/en/product/one-piece-premium-extra-booster-display-peb01/",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6e8e1cd8ba12711a"
+   }
+  ]
+ }
+}

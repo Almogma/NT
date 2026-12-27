@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:lorenzone/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at LorenZone",
+  "he": "DP-01 חבילה כפולה ב-LorenZone"
+ },
+ "url": "https://lorenzone.fr/products/double-pack-naruto-card-game-dp-01-anglais",
+ "supplier": "lorenzone",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-26T17:43:45.352690Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/double-pack-naruto-card-game-dp-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-26T17:43:45.352690Z",
+    "times": 11,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:51984415502.1",
+    "confidence": "medium",
+    "fingerprint": "d3cac3a337f0a73b"
+   },
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/double-pack-naruto-card-game-dp-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-23T18:25:00Z",
+    "last_at": "2026-12-23T18:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 11.89",
+    "he": null,
+    "amount": {
+     "minor": 1189,
+     "currency": "EUR"
+    },
+    "url": "https://lorenzone.fr/products/double-pack-naruto-card-game-dp-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-26T17:43:45.352690Z",
+    "times": 11,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:51984415502.1",
+    "confidence": "medium",
+    "fingerprint": "7f1359f204f9fc31"
+   }
+  ]
+ }
+}

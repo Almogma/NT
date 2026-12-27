@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "dp-01",
+ "title": {
+  "en": "Double Pack Set Vol.1 release",
+  "he": "השקת Double Pack Set Vol.1"
+ },
+ "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:49:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-08-20",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
+    "excerpt": null,
+    "first_at": "2026-12-22T22:07:00Z",
+    "last_at": "2026-12-26T07:49:00Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "85a97649007af131"
+   }
+  ]
+ }
+}

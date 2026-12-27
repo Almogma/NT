@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "sc-collection",
+ "title": {
+  "en": "SC Collection",
+  "he": "SC Collection"
+ },
+ "url": "https://www.sc-collection.sg/",
+ "supplier": "sc-collection",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T03:21:00Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "If a pre-order cannot be supplied, the deposit is refunded in full. There are no change-of-mind returns.",
+    "he": "אם אי אפשר לספק הזמנה מוקדמת, המקדמה מוחזרת במלואה. אין החזרה בגלל חרטה.",
+    "amount": null,
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "excerpt": "If SC Collection can't fulfil your preorder, we'll refund your deposit in full.",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "caf2b3f8a7c609a3"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.sc-collection.sg/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:53:06Z",
+    "last_at": "2026-12-23T19:53:06Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.sc-collection.sg/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "If a pre-order cannot be supplied, the deposit is refunded in full. There are no change-of-mind returns.",
+    "he": "אם אי אפשר לספק הזמנה מוקדמת, המקדמה מוחזרת במלואה. אין החזרה בגלל חרטה.",
+    "amount": null,
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "excerpt": "If SC Collection can't fulfil your preorder, we'll refund your deposit in full.",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "caf2b3f8a7c609a3"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "If a pre-order cannot be supplied, the deposit is refunded in full. There are no change-of-mind returns.",
+    "he": "אם אי אפשר לספק הזמנה מוקדמת, המקדמה מוחזרת במלואה. אין החזרה בגלל חרטה.",
+    "amount": null,
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "excerpt": "If SC Collection can't fulfil your preorder, we'll refund your deposit in full.",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "caf2b3f8a7c609a3"
+   }
+  ],
+  "allocation_terms/deposit": [
+   {
+    "value": "If a pre-order cannot be supplied, the deposit is refunded in full. There are no change-of-mind returns.",
+    "he": "אם אי אפשר לספק הזמנה מוקדמת, המקדמה מוחזרת במלואה. אין החזרה בגלל חרטה.",
+    "amount": null,
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "excerpt": "If SC Collection can't fulfil your preorder, we'll refund your deposit in full.",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "caf2b3f8a7c609a3"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Pre-orders depend on the supplier. If one cannot be filled the deposit is returned, and it can be held for up to 6 months after release until that is known. Goods not collected within 30 days may be cancelled.",
+    "he": "הזמנות מוקדמות תלויות בספק. אם אי אפשר לספק, המקדמה מוחזרת, והחנות יכולה להחזיק בה עד 6 חודשים אחרי היציאה עד שזה מתברר. הזמנה שלא נאספה תוך 30 יום עלולה להתבטל.",
+    "amount": null,
+    "url": "https://www.sc-collection.sg/pages/preorder-collection-policy",
+    "excerpt": "If SC Collection is unable to fulfil the preorder, we will provide a full refund of the deposit amount paid.",
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "52e072a01cde6f45"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A wrong or damaged item is replaced, or refunded in full to the original payment method. There are no change-of-mind returns.",
+    "he": "מוצר שגוי או פגום מוחלף, או שהכסף מוחזר במלואו לאמצעי התשלום המקורי. אין החזרה בגלל חרטה.",
+    "amount": null,
+    "url": "https://www.sc-collection.sg/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2540b82632e9e3b1"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.7 of 5, 15 reviews",
+    "he": "4.7 מתוך 5, 15 ביקורות",
+    "amount": null,
+    "url": "https://orchardmalls.com/shop/sc-collection-orchard-towers/reviews",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-25T03:21:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8a52f9050d26d78b"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Online orders sent abroad arrived quickly and in good condition. A damaged card was refunded after it was sent back. Friendly and knowledgeable staff. The shop was closed when one visitor arrived.",
+    "he": "הזמנות באינטרנט שנשלחו לחו\"ל הגיעו מהר ובמצב טוב. על קלף פגום הוחזר הכסף אחרי שנשלח בחזרה. צוות ידידותי ובעל ידע. החנות הייתה סגורה כשמבקר אחד הגיע.",
+    "amount": null,
+    "url": "https://orchardmalls.com/shop/sc-collection-orchard-towers/reviews",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-25T03:21:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "90050af5db92e2ef"
+   }
+  ]
+ }
+}

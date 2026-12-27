@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "funside-it",
+ "title": {
+  "en": "Funside",
+  "he": "Funside"
+ },
+ "url": "https://funside.it/",
+ "supplier": "funside-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T15:16:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "If the supplier cancels a pre-ordered item, the buyer is refunded.",
+    "he": "אם הספק מבטל מוצר שהוזמן מראש, הקונה מקבל החזר.",
+    "amount": null,
+    "url": "https://funside.it/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:00Z",
+    "last_at": "2026-12-24T14:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ef30d867f491180b"
+   }
+  ],
+  "refund": [
+   {
+    "value": "New, unopened items can be returned within 30 days.",
+    "he": "אפשר להחזיר מוצר חדש וסגור תוך 30 יום.",
+    "amount": null,
+    "url": "https://funside.it/pages/spedizione",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:20Z",
+    "last_at": "2026-12-24T14:00:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6a38efb4522c97d6"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://funside.it/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:59:45Z",
+    "last_at": "2026-12-24T13:59:45Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "The shipping page gives EUR 5.99, free from EUR 49, and does not say if that covers other countries.",
+    "he": "בעמוד המשלוחים כתוב 5.99 אירו, וחינם מ-49 אירו. לא כתוב אם זה כולל מדינות אחרות.",
+    "amount": null,
+    "url": "https://funside.it/pages/spedizione",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:20Z",
+    "last_at": "2026-12-24T14:00:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "31c2a18a1df4e8e0"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://funside.it/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:59:45Z",
+    "last_at": "2026-12-24T13:59:45Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://funside.it/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://funside.it/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3 of 5, 7 reviews",
+    "he": "3 מתוך 5, 7 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/funside.it",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6e176b7d5a781a77"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery and good packaging. A problem order was refunded and sent again. One buyer reports a long wait and poor packaging. Two say a shop offered very little for their cards.",
+    "he": "משלוח מהיר ואריזה טובה. על הזמנה עם בעיה הוחזר הכסף, והיא נשלחה שוב. קונה אחד מדווח על המתנה ארוכה ואריזה גרועה. שניים כותבים שחנות הציעה מעט מאוד על הקלפים שלהם.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/funside.it",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d4e1b8ffaf70b559"
+   }
+  ]
+ }
+}

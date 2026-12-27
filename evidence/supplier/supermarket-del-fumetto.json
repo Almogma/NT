@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "supermarket-del-fumetto",
+ "title": {
+  "en": "Supermarket del Fumetto",
+  "he": "Supermarket del Fumetto"
+ },
+ "url": "https://www.supermarketdelfumetto.it/",
+ "supplier": "supermarket-del-fumetto",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:54:50Z",
+ "facts": {
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.supermarketdelfumetto.it/prodotto/1028a6bf-4ab9-468c-85ff-366f103a53b2",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 14 days of delivery, and also before delivery. The refund includes standard shipping.",
+    "he": "אפשר להתחרט בתוך 14 יום מהמסירה, וגם לפניה. ההחזר כולל משלוח רגיל.",
+    "amount": null,
+    "url": "https://www.supermarketdelfumetto.it/termini-di-servizio",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "62b2440e8774a167"
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "eb-03-blister-en",
+ "title": {
+  "en": "EB-03 Sleeved Extra Booster One Piece Heroines Edition",
+  "he": "EB-03 Sleeved Extra Booster One Piece Heroines Edition"
+ },
+ "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+ "supplier": null,
+ "product": "eb-03-blister-en",
+ "unit": null,
+ "updated_at": "2026-12-24T19:59:10Z",
+ "facts": {
+  "code": [
+   {
+    "value": "EB-03",
+    "he": null,
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:59:10Z",
+    "last_at": "2026-12-24T19:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6fb76c901393b44a"
+   }
+  ],
+  "name": [
+   {
+    "value": "Sleeved Extra Booster One Piece Heroines Edition",
+    "he": null,
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:59:10Z",
+    "last_at": "2026-12-24T19:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b259dd9d5c1072d1"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-02-20",
+    "he": null,
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:59:10Z",
+    "last_at": "2026-12-24T19:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "26190e051d3132b0"
+   }
+  ]
+ }
+}

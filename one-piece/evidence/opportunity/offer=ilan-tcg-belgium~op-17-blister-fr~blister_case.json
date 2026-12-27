@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:ilan-tcg-belgium/op-17-blister-fr/blister_case",
+ "title": {
+  "en": "OP-17 case of blisters at Ilan TCG Belgium",
+  "he": "OP-17 קייס בליסטרים ב-Ilan TCG Belgium"
+ },
+ "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/",
+ "supplier": "ilan-tcg-belgium",
+ "product": "op-17-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-27T00:20:52.276401Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-27T00:20:52.276401Z",
+    "times": 448,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52030587921.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 179.95",
+    "he": null,
+    "amount": {
+     "minor": 17995,
+     "currency": "EUR"
+    },
+    "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:03:35.360725Z",
+    "last_at": "2026-12-27T00:20:52.276401Z",
+    "times": 448,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51648996238.1",
+    "last_run": "github:52030587921.1",
+    "confidence": "medium",
+    "fingerprint": "22b728ede2de1a15"
+   },
+   {
+    "value": "EUR 179.95",
+    "he": null,
+    "amount": {
+     "minor": 17995,
+     "currency": "EUR"
+    },
+    "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "22b728ede2de1a15"
+   }
+  ],
+  "title": [
+   {
+    "value": "CaseBox Blisters OP-17 – Les Guerriers les Plus Puissants au Monde",
+    "he": null,
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "02fafe0efd976ef4"
+   }
+  ]
+ }
+}

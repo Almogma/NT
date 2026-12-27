@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gametraders-modbury",
+ "title": {
+  "en": "Gametraders Modbury Heights",
+  "he": "Gametraders Modbury Heights"
+ },
+ "url": "https://www.gametradersinglefarm.com.au/",
+ "supplier": "gametraders-modbury",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:28:12.439061Z",
+ "facts": {
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.gametradersinglefarm.com.au/products/pre-order-naruto-card-game-booster-display-enter-naruto-uzumaki-nt-01-25th-june-copy",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A sealed, new item can be sent back within 14 days of purchase. Faults should be reported within 30 days.",
+    "he": "מוצר חדש וסגור אפשר להחזיר בתוך 14 יום מהקנייה. על תקלה צריך לדווח בתוך 30 יום.",
+    "amount": null,
+    "url": "https://www.gametradersinglefarm.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9d1e5e030ac4123f"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.gametradersinglefarm.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.3 of 5, 22 reviews",
+    "he": "4.3 מתוך 5, 22 ביקורות",
+    "amount": null,
+    "url": "https://au.oceaniabiz.com/south-australia/gametraders-ingle-farm-273294",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3c893bec0ff60819"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Visitors call the staff friendly and knowledgeable. The shipping company it used is criticised.",
+    "he": "מבקרים כותבים שהצוות אדיב ומבין. יש ביקורת על חברת המשלוחים שבה השתמשה.",
+    "amount": null,
+    "url": "https://au.oceaniabiz.com/south-australia/gametraders-ingle-farm-273294",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "558ab7ab45d09838"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gametradersinglefarm.com.au/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:28:12.439061Z",
+    "last_at": "2026-12-26T22:28:12.439061Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-2223",
+    "last_run": "research-20261226-2223",
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gametradersinglefarm.com.au/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-2223",
+    "last_run": "research-20261226-2223",
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

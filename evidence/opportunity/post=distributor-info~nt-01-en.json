@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "post:distributor-info/nt-01-en",
+ "title": {
+  "en": "NT-01 at OrangeSamuraiD",
+  "he": "NT-01 ב-OrangeSamuraiD"
+ },
+ "url": "https://x.com/OrangeSamuraiD/status/2130506215495029082",
+ "supplier": null,
+ "product": "nt-01-en",
+ "unit": null,
+ "updated_at": "2026-12-23T19:11:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://x.com/OrangeSamuraiD/status/2130506215495029082",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:11:00Z",
+    "last_at": "2026-12-23T19:11:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ]
+ }
+}

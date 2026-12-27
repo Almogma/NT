@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tcg-europe/op-19-ja/booster_box",
+ "title": {
+  "en": "OP-19 booster box at TCG Europe",
+  "he": "OP-19 בוקס בוסטרים ב-TCG Europe"
+ },
+ "url": "https://tcgeurope.it/products/one-piece-op-19-come-in-world-box-jp",
+ "supplier": "tcg-europe",
+ "product": "op-19-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T15:03:25.178594Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgeurope.it/products/one-piece-op-19-come-in-world-box-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:03:25.178594Z",
+    "last_at": "2026-12-24T15:03:25.178594Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610340382.1",
+    "last_run": "github:51610340382.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgeurope.it/products/one-piece-op-19-come-in-world-box-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:46:07Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 99.00",
+    "he": null,
+    "amount": {
+     "minor": 9900,
+     "currency": "EUR"
+    },
+    "url": "https://tcgeurope.it/products/one-piece-op-19-come-in-world-box-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:03:25.178594Z",
+    "last_at": "2026-12-24T15:03:25.178594Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51610340382.1",
+    "last_run": "github:51610340382.1",
+    "confidence": "medium",
+    "fingerprint": "268417358829cbef"
+   },
+   {
+    "value": "EUR 99.00",
+    "he": null,
+    "amount": {
+     "minor": 9900,
+     "currency": "EUR"
+    },
+    "url": "https://tcgeurope.it/products/one-piece-op-19-come-in-world-box-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:46:07Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "268417358829cbef"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece OP-19 Come In, World Box (JP)",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgeurope.it/products/one-piece-op-19-come-in-world-box-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:46:07Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7da65580e3428d4a"
+   }
+  ]
+ }
+}

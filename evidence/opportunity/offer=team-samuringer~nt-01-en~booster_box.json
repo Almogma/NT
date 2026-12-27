@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:team-samuringer/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Team Samuringer",
+  "he": "NT-01 בוקס בוסטרים ב-Team Samuringer"
+ },
+ "url": "https://www.team-samuringer.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-eng-25-06-2027",
+ "supplier": "team-samuringer",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-25T21:53:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.team-samuringer.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-eng-25-06-2027",
+    "excerpt": null,
+    "first_at": "2026-12-25T21:53:00Z",
+    "last_at": "2026-12-25T21:53:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 149.99",
+    "he": null,
+    "amount": {
+     "minor": 14999,
+     "currency": "EUR"
+    },
+    "url": "https://www.team-samuringer.com/products/naruto-card-game-enter-naruto-uzumaki-nt-01-eng-25-06-2027",
+    "excerpt": null,
+    "first_at": "2026-12-25T21:53:00Z",
+    "last_at": "2026-12-25T21:53:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0bbc87e75ee6787e"
+   }
+  ]
+ }
+}

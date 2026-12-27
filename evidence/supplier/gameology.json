@@ -1,0 +1,301 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gameology",
+ "title": {
+  "en": "Gameology",
+  "he": "Gameology"
+ },
+ "url": "https://www.gameology.com.au/",
+ "supplier": "gameology",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T22:28:02.366289Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Once an order is being processed, it is very hard to cancel or change.",
+    "he": "אחרי שהטיפול בהזמנה מתחיל, קשה מאוד לבטל או לשנות אותה.",
+    "amount": null,
+    "url": "https://www.gameology.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5ef64c1f145c7b4b"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gameology.com.au/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941239Z",
+    "last_at": "2026-12-24T04:30:34.941239Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Australia Post",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gameology.com.au/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941239Z",
+    "last_at": "2026-12-24T04:30:34.941239Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "high",
+    "fingerprint": "3f66a546cfd88dcd"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Outside Australia and New Zealand the price is worked out at checkout by weight, up to 10 kg. The buyer pays import charges.",
+    "he": "מחוץ לאוסטרליה ולניו זילנד המחיר מחושב בקופה לפי משקל, עד 10 ק\"ג. הקונה משלם את חיובי הייבוא.",
+    "amount": null,
+    "url": "https://www.gameology.com.au/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941239Z",
+    "last_at": "2026-12-24T04:30:34.941239Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "high",
+    "fingerprint": "0d96294ba0f32e38"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "9 to 20 business days to the rest of the world.",
+    "he": "9 עד 20 ימי עסקים לשאר העולם.",
+    "amount": null,
+    "url": "https://www.gameology.com.au/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941239Z",
+    "last_at": "2026-12-24T04:30:34.941239Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "high",
+    "fingerprint": "23e95d39b0b75ecc"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "Parcels to the rest of the world are fully tracked.",
+    "he": "חבילות לשאר העולם נשלחות עם מעקב מלא.",
+    "amount": null,
+    "url": "https://www.gameology.com.au/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:34.941239Z",
+    "last_at": "2026-12-24T04:30:34.941239Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261224-0423",
+    "confidence": "high",
+    "fingerprint": "feabc6722be06d61"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.4 of 5, 22 reviews",
+    "he": "2.4 מתוך 5, 22 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/gameology.com.au",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9ec6869b19982181"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Pre-orders were cancelled, and some items were listed again at a higher price. Card products priced at two to three times retail. One claim of fake cards, which the store denied. A buyer in New Zealand did not get the order and was charged a fee for the refund. An order to the UK shipped in 5 days and arrived in perfect condition.",
+    "he": "הזמנות מוקדמות בוטלו, וחלק מהפריטים הוצעו שוב במחיר גבוה יותר. מוצרי קלפים מתומחרים פי שניים עד שלושה ממחיר המדף. טענה אחת על קלפים מזויפים, שהחנות הכחישה. קונה בניו זילנד לא קיבל את ההזמנה וחויב בעמלה על ההחזר. הזמנה לבריטניה נשלחה תוך 5 ימים והגיעה במצב מושלם.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/gameology.com.au",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "e4976d4feee6a22c"
+   }
+  ],
+  "reviews/productreview": [
+   {
+    "value": "4.7 of 5, 636 reviews",
+    "he": "4.7 מתוך 5, 636 ביקורות",
+    "amount": null,
+    "url": "https://www.productreview.com.au/listings/gameology",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2feb5117e4255133"
+   }
+  ],
+  "review_summary/productreview": [
+   {
+    "value": "Fast shipping and secure packing, including to New Zealand. Friendly staff who know the products. A February pre-order was still missing months later, then cancelled. An order was cancelled as a stock mistake, with a full refund.",
+    "he": "משלוח מהיר ואריזה בטוחה, גם לניו זילנד. צוות ידידותי שמכיר את המוצרים. הזמנה מוקדמת מפברואר לא הגיעה גם אחרי חודשים, ואז בוטלה. הזמנה בוטלה בגלל טעות במלאי, עם החזר מלא.",
+    "amount": null,
+    "url": "https://www.productreview.com.au/listings/gameology",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "3c18ff1db2186536"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gameology.com.au/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "origin": [
+   {
+    "value": "AU (Clayton South)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gameology.com.au/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:51:00Z",
+    "last_at": "2026-12-24T07:51:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "186074132ab59029"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Trading card games are excluded from its 30-day returns.",
+    "he": "משחקי קלפים לא נכללים באפשרות ההחזרה בתוך 30 יום.",
+    "amount": null,
+    "url": "https://www.gameology.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "bf0c41dc76419b0a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The refund policy speaks of payment by credit or debit card.",
+    "he": "מדיניות ההחזרים מזכירה תשלום בכרטיס אשראי או חיוב.",
+    "amount": null,
+    "url": "https://www.gameology.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:28:02.366289Z",
+    "last_at": "2026-12-25T22:28:02.366289Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "b5351b3ea5b37fbd"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Also takes the instalment services Afterpay and Zip Pay.",
+    "he": "מקבלת גם את שירותי התשלומים Afterpay ו-Zip Pay.",
+    "amount": null,
+    "url": "https://www.gameology.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:28:02.366289Z",
+    "last_at": "2026-12-25T22:28:02.366289Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "9d78f0686204508f"
+   }
+  ]
+ }
+}

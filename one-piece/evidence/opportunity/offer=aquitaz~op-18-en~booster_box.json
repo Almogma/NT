@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:aquitaz/op-18-en/booster_box",
+ "title": {
+  "en": "OP-18 booster box at Aquitaz",
+  "he": "OP-18 בוקס בוסטרים ב-Aquitaz"
+ },
+ "url": "https://aquitaz.se/en/products/one-piece-op-18-the-dominance-of-god-booster-display-24-pack-eng",
+ "supplier": "aquitaz",
+ "product": "op-18-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:40:56Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-18-the-dominance-of-god-booster-display-24-pack-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:56Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "SEK 2,399.00",
+    "he": null,
+    "amount": {
+     "minor": 239900,
+     "currency": "SEK"
+    },
+    "url": "https://aquitaz.se/en/products/one-piece-op-18-the-dominance-of-god-booster-display-24-pack-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:56Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "52345dc4d478aa6c"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece: (OP 18) The Dominance Of God Booster Display (24 Pack) (ENG)",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-18-the-dominance-of-god-booster-display-24-pack-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:40:56Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "cc8084ad9c64ee1c"
+   }
+  ]
+ }
+}

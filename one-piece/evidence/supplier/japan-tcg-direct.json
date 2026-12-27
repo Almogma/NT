@@ -1,0 +1,244 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "japan-tcg-direct",
+ "title": {
+  "en": "Japan TCG Direct",
+  "he": "Japan TCG Direct"
+ },
+ "url": "https://japantcgdirect.com/",
+ "supplier": "japan-tcg-direct",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T15:16:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://japantcgdirect.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:21:00Z",
+    "last_at": "2026-12-23T05:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "FedEx, Japan Post",
+    "he": null,
+    "amount": null,
+    "url": "https://japantcgdirect.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:21:00Z",
+    "last_at": "2026-12-23T05:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "47a7eb7176fe411f"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free shipping on orders over $200.",
+    "he": "משלוח חינם בהזמנה מעל 200 דולר.",
+    "amount": null,
+    "url": "https://japantcgdirect.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:21:00Z",
+    "last_at": "2026-12-23T05:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1282490ad200f757"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://japantcgdirect.com/",
+    "excerpt": "U.S. orders have all import duties covered by us",
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-24T07:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d15f7f0a19d2afea"
+   }
+  ],
+  "origin": [
+   {
+    "value": "JP (Saitama)",
+    "he": null,
+    "amount": null,
+    "url": "https://japantcgdirect.com/",
+    "excerpt": "direct from our Saitama HQ",
+    "first_at": "2026-12-24T08:22:00Z",
+    "last_at": "2026-12-24T08:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e993fc31cde54013"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The home page footer lists PayPal.",
+    "he": "בתחתית דף הבית מופיע PayPal.",
+    "amount": null,
+    "url": "https://japantcgdirect.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:21:00Z",
+    "last_at": "2026-12-23T05:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "25c1a8ef3bb99705"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The home page footer lists Visa, Mastercard, American Express and JCB.",
+    "he": "בתחתית דף הבית מופיע כרטיס אשראי.",
+    "amount": null,
+    "url": "https://japantcgdirect.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:21:00Z",
+    "last_at": "2026-12-23T05:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5974130a3a656b98"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "The home page footer lists Apple Pay.",
+    "he": "בתחתית דף הבית מופיע Apple Pay.",
+    "amount": null,
+    "url": "https://japantcgdirect.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:21:00Z",
+    "last_at": "2026-12-23T05:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8389e776eb137945"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "The home page footer lists Google Pay.",
+    "he": "בתחתית דף הבית מופיע Google Pay.",
+    "amount": null,
+    "url": "https://japantcgdirect.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T05:21:00Z",
+    "last_at": "2026-12-23T05:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4115e61ba9a7aadd"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order cannot be cancelled once placed, even before it ships.",
+    "he": "אי אפשר לבטל הזמנה אחרי שבוצעה, גם לפני המשלוח.",
+    "amount": null,
+    "url": "https://japantcgdirect.com/policies/refund-policy",
+    "excerpt": "Cancellation of an order once it has been placed, including before it ships.",
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ef142c458ee6e4da"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Damaged, wrong or inauthentic items are replaced or refunded in full, with shipping and import taxes, if reported within 30 days. The no-cost remedy requires an unedited video of the opening.",
+    "he": "מוצר פגום, שגוי או לא מקורי מוחלף או מזוכה במלואו, כולל משלוח ומסי יבוא, אם מדווחים תוך 30 יום. כדי לקבל זאת בלי עלות צריך סרטון לא ערוך של הפתיחה.",
+    "amount": null,
+    "url": "https://japantcgdirect.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "81a988b5168fbabb"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.9 of 5, 246 reviews",
+    "he": "4.9 מתוך 5, 246 ביקורות",
+    "amount": null,
+    "url": "https://judge.me/reviews/stores/japantcgdirect.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "52a5c41bb8e50791"
+   }
+  ]
+ }
+}

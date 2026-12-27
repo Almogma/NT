@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "philibert",
+ "title": {
+  "en": "Philibert",
+  "he": "Philibert"
+ },
+ "url": "https://www.philibertnet.com/",
+ "supplier": "philibert",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T22:12:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If its supply is cut, the latest pre-orders are cancelled and refunded.",
+    "he": "אם מקצצים לה את האספקה, ההזמנות המוקדמות האחרונות מתבטלות ומוחזר הכסף.",
+    "amount": null,
+    "url": "https://www.philibertnet.com/fr/content/3-conditions-generales-de-ventes",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ae2ea656c4bd7d72"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.philibertnet.com/en/content/9-shipping-and-deadlines",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Chronopost, DHL",
+    "he": null,
+    "amount": null,
+    "url": "https://www.philibertnet.com/en/content/9-shipping-and-deadlines",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5703f71691964a0d"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "To Israel, before tax: EUR 29 under EUR 60, 39 up to 120, 48 up to 200 and 70 up to 300. Above that, a quote.",
+    "he": "לישראל, לפני מס: 29 אירו להזמנה מתחת ל-60 אירו, 39 עד 120, 48 עד 200 ו-70 עד 300. מעל זה לפי הצעת מחיר.",
+    "amount": null,
+    "url": "https://www.philibertnet.com/en/content/9-shipping-and-deadlines",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f1b3f45493a943e2"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "3 to 6 days to Israel.",
+    "he": "3 עד 6 ימים לישראל.",
+    "amount": null,
+    "url": "https://www.philibertnet.com/en/content/9-shipping-and-deadlines",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e5c152e4cf4c5d70"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays customs costs and taxes.",
+    "he": "הקונה משלם את עלויות המכס והמיסים.",
+    "amount": null,
+    "url": "https://www.philibertnet.com/en/content/9-shipping-and-deadlines",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "70d6a85cf41faa75"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.philibertnet.com/en/content/9-shipping-and-deadlines",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "If a pre-order is delayed, the buyer may keep or cancel it. If the product becomes unavailable, it is cancelled and refunded.",
+    "he": "אם הזמנה מוקדמת מתעכבת, הקונה יכול להשאיר או לבטל אותה. אם המוצר כבר לא זמין, היא מבוטלת והכסף מוחזר.",
+    "amount": null,
+    "url": "https://www.philibertnet.com/fr/content/3-conditions-generales-de-ventes",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7e5d5d16c42b2c5d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "After a withdrawal the money is returned within 14 days. Opened booster packs are not taken back.",
+    "he": "אחרי ביטול עסקה הכסף מוחזר בתוך 14 יום. בוסטרים שנפתחו לא מתקבלים בחזרה.",
+    "amount": null,
+    "url": "https://www.philibertnet.com/fr/content/3-conditions-generales-de-ventes",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "25b24dabd5a79b7a"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 1,817 reviews",
+    "he": "4.7 מתוך 5, 1,817 ביקורות",
+    "amount": null,
+    "url": "https://magasin.tel/f/philibert-5533662/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e8f86f2a0570299f"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Fast and well packed orders. Reliable pre-orders. High prices for One Piece and Pokémon.",
+    "he": "הזמנות מהירות וארוזות היטב. הזמנות מוקדמות אמינות. מחירים גבוהים לוואן פיס ולפוקימון.",
+    "amount": null,
+    "url": "https://magasin.tel/f/philibert-5533662/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "6cc7f550085d73e8"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.1 of 5, 247 reviews",
+    "he": "3.1 מתוך 5, 247 ביקורות",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/www.philibertnet.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e8972f1ccd60a991"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery and careful packing. Orders cancelled by the shop, some of them of card games. Pre-orders that came weeks or months late. Refunds that took time.",
+    "he": "משלוח מהיר ואריזה מוקפדת. הזמנות שהחנות ביטלה, חלקן של משחקי קלפים. הזמנות מוקדמות שהתעכבו שבועות או חודשים. החזרים שהתעכבו.",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/www.philibertnet.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f077a7e5dc272ef2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "tcg-factory-deadline",
+ "title": {
+  "en": "TCG Factory order deadline for NT-01",
+  "he": "מועד אחרון להזמנת NT-01 אצל TCG Factory"
+ },
+ "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T16:27:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-01-04",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:24:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "medium",
+    "fingerprint": "842e06c2740f6220"
+   }
+  ]
+ }
+}

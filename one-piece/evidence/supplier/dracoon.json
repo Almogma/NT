@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "dracoon",
+ "title": {
+  "en": "Dracoon",
+  "he": "Dracoon"
+ },
+ "url": "https://dracoon.nl/",
+ "supplier": "dracoon",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T04:27:50Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://dracoon.nl/klantenservice/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://dracoon.nl/klantenservice/",
+    "excerpt": "Momenteel bieden wij voor een beperkt aantal landen de optie om naartoe te verzenden.",
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "40258946a329637f"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is listed, but not for pre-order purchases.",
+    "he": "PayPal מופיע כאמצעי תשלום, אך לא להזמנות מוקדמות.",
+    "amount": null,
+    "url": "https://dracoon.nl/klantenservice/",
+    "excerpt": "niet geschikt voor pre-order bestellingen",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "54080f597aa4ff0f"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "SEPA bank transfer is listed.",
+    "he": "העברה בנקאית SEPA מופיעה כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://dracoon.nl/klantenservice/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7822bd1ebbecf0a7"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.1 of 5, 133 reviews",
+    "he": "4.1 מתוך 5, 133 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/dracoon.nl",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "87b83fa53a3ef45a"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast shipping and good packing. In 2021 and 2022 Pokémon pre-orders were months late and some were cancelled. A cancelled order was refunded at once.",
+    "he": "משלוח מהיר ואריזה טובה. ב-2021 וב-2022 הזמנות מוקדמות של פוקימון איחרו בחודשים וחלקן בוטלו. הזמנה שבוטלה הוחזרה מיד.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/dracoon.nl",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8477b48236d1407e"
+   }
+  ]
+ }
+}

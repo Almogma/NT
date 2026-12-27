@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:avacyn-tcg/eb-06-en/booster_box",
+ "title": {
+  "en": "EB-06 booster box at Avacyn's TCG",
+  "he": "EB-06 בוקס בוסטרים ב-Avacyn's TCG"
+ },
+ "url": "https://www.avacynstcg.com/products/extra-booster-east-blue-box-extra-booster-east-blue-733408",
+ "supplier": "avacyn-tcg",
+ "product": "eb-06-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:45:19Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.avacynstcg.com/products/extra-booster-east-blue-box-extra-booster-east-blue-733408",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:45:19Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 159.99",
+    "he": null,
+    "amount": {
+     "minor": 15999,
+     "currency": "USD"
+    },
+    "url": "https://www.avacynstcg.com/products/extra-booster-east-blue-box-extra-booster-east-blue-733408",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:45:19Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "fec750c048a0431b"
+   }
+  ],
+  "title": [
+   {
+    "value": "(Preorder) Extra Booster: East Blue Box",
+    "he": null,
+    "amount": null,
+    "url": "https://www.avacynstcg.com/products/extra-booster-east-blue-box-extra-booster-east-blue-733408",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:45:19Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4d07a47e475699da"
+   }
+  ]
+ }
+}

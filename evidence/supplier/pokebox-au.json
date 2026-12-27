@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "pokebox-au",
+ "title": {
+  "en": "PokeBox Australia",
+  "he": "PokeBox Australia"
+ },
+ "url": "https://www.pokebox.com.au/",
+ "supplier": "pokebox-au",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:50:38Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-25T21:59:00Z",
+    "last_at": "2026-12-25T21:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.pokebox.com.au/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:38Z",
+    "last_at": "2026-12-26T07:50:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.pokebox.com.au/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:38Z",
+    "last_at": "2026-12-26T07:50:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.8 of 5, 596 reviews",
+    "he": "4.8 מתוך 5, 596 ביקורות",
+    "amount": null,
+    "url": "https://www.themarketsociety.co/blogs/happiness/best-card-shops-australia-travel-guide",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:38Z",
+    "last_at": "2026-12-26T07:50:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5944921ff514e51d"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Reviews of 2022 to 2024, on another site, praise fast delivery and careful packing. Buyers call the staff friendly and quick to answer.",
+    "he": "ביקורות מ-2022 עד 2024, באתר אחר, משבחות משלוח מהיר ואריזה טובה. קונים מתארים צוות אדיב שעונה מהר.",
+    "amount": null,
+    "url": "https://www.themarketsociety.co/blogs/happiness/best-card-shops-australia-travel-guide",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:38Z",
+    "last_at": "2026-12-26T07:50:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "2ebae4fd9e9cb815"
+   }
+  ]
+ }
+}

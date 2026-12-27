@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:lorenzone/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at LorenZone",
+  "he": "ST-01 חפיסת התחלה ב-LorenZone"
+ },
+ "url": "https://lorenzone.fr/products/beginners-deck-naruto-uzumaki-st-01-naruto-card-game-anglais",
+ "supplier": "lorenzone",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T03:49:15.761820Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/beginners-deck-naruto-uzumaki-st-01-naruto-card-game-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T17:13:10.821199Z",
+    "last_at": "2026-12-26T03:49:15.761820Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51632036711.1",
+    "last_run": "github:51892611787.1",
+    "confidence": "medium",
+    "fingerprint": "d3cac3a337f0a73b"
+   },
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/beginners-deck-naruto-uzumaki-st-01-naruto-card-game-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-23T18:25:00Z",
+    "last_at": "2026-12-24T13:44:20Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 17.84",
+    "he": null,
+    "amount": {
+     "minor": 1784,
+     "currency": "EUR"
+    },
+    "url": "https://lorenzone.fr/products/beginners-deck-naruto-uzumaki-st-01-naruto-card-game-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T17:13:10.821199Z",
+    "last_at": "2026-12-26T03:49:15.761820Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51632036711.1",
+    "last_run": "github:51892611787.1",
+    "confidence": "medium",
+    "fingerprint": "b0c9136c8da97be2"
+   },
+   {
+    "value": "EUR 17.84",
+    "he": null,
+    "amount": {
+     "minor": 1784,
+     "currency": "EUR"
+    },
+    "url": "https://lorenzone.fr/products/beginners-deck-naruto-uzumaki-st-01-naruto-card-game-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:44:20Z",
+    "last_at": "2026-12-24T13:44:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b0c9136c8da97be2"
+   }
+  ]
+ }
+}

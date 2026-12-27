@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/op-17-en/booster_box",
+ "title": {
+  "en": "OP-17 booster box at Universe TCG",
+  "he": "OP-17 קופסת בוסטרים ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/one-piece-card-game-op-17-kingdom-of-elbaf-booster-box-24-packs-english",
+ "supplier": "universe-tcg",
+ "product": "op-17-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T09:09:18Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-17-kingdom-of-elbaf-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 120.00",
+    "he": null,
+    "amount": {
+     "minor": 12000,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-17-kingdom-of-elbaf-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6e2ff4cf97bc877b"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game OP-17 The World's Strongest Warriors Booster Box (24 Packs)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-17-kingdom-of-elbaf-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ec6b537fd4e3f080"
+   }
+  ]
+ }
+}

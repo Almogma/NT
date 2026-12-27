@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:s-games/eb-06-en/booster_box",
+ "title": {
+  "en": "EB-06 booster box at S-Games",
+  "he": "EB-06 בוקס בוסטרים ב-S-Games"
+ },
+ "url": "https://s-games.at/products/preorder-box-one-piece-card-game-eb-06-extra-booster-tcg",
+ "supplier": "s-games",
+ "product": "eb-06-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T14:44:02.862208Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-box-one-piece-card-game-eb-06-extra-booster-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-box-one-piece-card-game-eb-06-extra-booster-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 190.00",
+    "he": null,
+    "amount": {
+     "minor": 19000,
+     "currency": "EUR"
+    },
+    "url": "https://s-games.at/products/preorder-box-one-piece-card-game-eb-06-extra-booster-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "3b301a769fec8999"
+   },
+   {
+    "value": "EUR 190.00",
+    "he": null,
+    "amount": {
+     "minor": 19000,
+     "currency": "EUR"
+    },
+    "url": "https://s-games.at/products/preorder-box-one-piece-card-game-eb-06-extra-booster-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "3b301a769fec8999"
+   }
+  ],
+  "title": [
+   {
+    "value": "Preorder - Box One Piece Card Game EB-06 Extra Booster TCG",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-box-one-piece-card-game-eb-06-extra-booster-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:44:15Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a9d4056c53338277"
+   }
+  ]
+ }
+}

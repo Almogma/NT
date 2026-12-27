@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "the-uncommon-shop",
+ "title": {
+  "en": "The Uncommon Shop",
+  "he": "The Uncommon Shop"
+ },
+ "url": "https://theuncommonshop.ch/",
+ "supplier": "the-uncommon-shop",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T20:32:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://theuncommonshop.ch/versandinformationen/",
+    "excerpt": "Für europäische Länder verschicken wir mit der Spedition UPS.",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9ef1da2c0aee8a1d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The shipping page lists PayPal.",
+    "he": "PayPal מופיע בדף המשלוחים.",
+    "amount": null,
+    "url": "https://theuncommonshop.ch/versandinformationen/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "de68531836be0b67"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The shipping page lists credit cards.",
+    "he": "כרטיס אשראי מופיע בדף המשלוחים.",
+    "amount": null,
+    "url": "https://theuncommonshop.ch/versandinformationen/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "00ca7c2bfc91eeaf"
+   }
+  ],
+  "reviews/trusted_shops": [
+   {
+    "value": "4.81 of 5, 4,288 reviews",
+    "he": "4.81 מתוך 5, 4,288 ביקורות",
+    "amount": null,
+    "url": "https://www.trustedshops.eu/buyerrating/info_X8BED874EA4474A6644B3CC1FCD6780C2.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "63c307d495cdf5e4"
+   }
+  ],
+  "review_summary/trusted_shops": [
+   {
+    "value": "A pre-ordered box arrived on launch day. Fast delivery and good packing throughout. Fast refund after a stock mistake, and a quick cancellation. A One Piece box arrived slightly damaged. One Piece and Pokémon prices seen as above retail.",
+    "he": "בוקס בהזמנה מוקדמת הגיע ביום היציאה. משלוח מהיר ואריזה טובה לאורך הדרך. החזר מהיר אחרי טעות במלאי, וביטול מהיר. בוקס One Piece הגיע עם נזק קל. מחירי One Piece ופוקימון נתפסים כגבוהים ממחיר המדף.",
+    "amount": null,
+    "url": "https://www.trustedshops.eu/buyerrating/info_X8BED874EA4474A6644B3CC1FCD6780C2.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "7e6e265f3cd80f83"
+   }
+  ]
+ }
+}

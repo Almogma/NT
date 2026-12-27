@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-38-en",
+ "title": {
+  "en": "ST-38 Starter Deck Baroque Works",
+  "he": "ST-38 Starter Deck Baroque Works"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/st38.html",
+ "supplier": null,
+ "product": "st-38-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:10:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-38",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st38.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "02482896f8a57d5e"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck Baroque Works",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st38.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f40f695627ce10fc"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-12-18",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st38.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a14d4987f5cb7f81"
+   }
+  ]
+ }
+}

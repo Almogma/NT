@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "lootable-au",
+ "title": {
+  "en": "Lootable",
+  "he": "Lootable"
+ },
+ "url": "https://lootable.com.au/",
+ "supplier": "lootable-au",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T21:59:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://lootable.com.au/products/naruto-card-game-nt-01-booster-box-english",
+    "excerpt": null,
+    "first_at": "2026-12-25T21:59:00Z",
+    "last_at": "2026-12-25T21:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://lootable.com.au/products/naruto-card-game-nt-01-booster-box-english",
+    "excerpt": null,
+    "first_at": "2026-12-25T21:59:00Z",
+    "last_at": "2026-12-25T21:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ]
+ }
+}

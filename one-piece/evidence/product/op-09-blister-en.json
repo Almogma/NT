@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-09-blister-en",
+ "title": {
+  "en": "OP-09 Sleeved Booster Pack Emperors in the New World",
+  "he": "OP-09 Sleeved Booster Pack Emperors in the New World"
+ },
+ "url": "https://toywiz.com/one-piece-trading-card-game-emperors-in-the-new-world-sleeved-booster-pack-op-09-english-12-cards/",
+ "supplier": null,
+ "product": "op-09-blister-en",
+ "unit": null,
+ "updated_at": "2026-12-24T19:41:55Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-09",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-emperors-in-the-new-world-sleeved-booster-pack-op-09-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:55Z",
+    "last_at": "2026-12-24T19:41:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "9d3c0d34f4dd64e5"
+   }
+  ],
+  "name": [
+   {
+    "value": "Sleeved Booster Pack Emperors in the New World",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-emperors-in-the-new-world-sleeved-booster-pack-op-09-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:55Z",
+    "last_at": "2026-12-24T19:41:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "7286beceb82baba7"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2024-12-13",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-emperors-in-the-new-world-sleeved-booster-pack-op-09-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:55Z",
+    "last_at": "2026-12-24T19:41:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "045eec99958c0c9b"
+   }
+  ]
+ }
+}

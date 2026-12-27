@@ -1,0 +1,204 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "hikaru-distribution",
+ "title": {
+  "en": "Hikaru Distribution",
+  "he": "Hikaru Distribution"
+ },
+ "url": "https://hikarudistribution.com/",
+ "supplier": "hikaru-distribution",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T21:12:29Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Reviewers report a fee of about 3.75% for cancelling a pre-order. The shop says it covers payment costs.",
+    "he": "מבקרים מדווחים על עמלה של כ-3.75% על ביטול הזמנה מוקדמת. החנות אומרת שהיא מכסה עלויות תשלום.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/hikarudistribution.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a3cd560e2161f861"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://hikarudistribution.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://hikarudistribution.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-24T07:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://hikarudistribution.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:43:00Z",
+    "last_at": "2026-12-23T08:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://hikarudistribution.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:43:00Z",
+    "last_at": "2026-12-23T08:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://hikarudistribution.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:43:00Z",
+    "last_at": "2026-12-23T08:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://hikarudistribution.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:43:00Z",
+    "last_at": "2026-12-23T08:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 1,557 reviews",
+    "he": "4.8 מתוך 5, 1,557 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/hikarudistribution.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:12:29Z",
+    "last_at": "2026-12-24T21:12:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "53e38e189f782483"
+   },
+   {
+    "value": "4.8 of 5, 1,558 reviews",
+    "he": "4.8 מתוך 5, 1,558 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/hikarudistribution.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "693d5cd3bf1761e4"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A sealed display arrived in five days in excellent condition. A 3.7% fee was kept on a cancelled pre-order. The store says it covers payment costs. Part of a refund was still missing after a week and a half. A lost parcel was neither replaced nor refunded, and answers were slow.",
+    "he": "דיספליי סגור הגיע תוך חמישה ימים במצב מצוין. עמלה של 3.7% נגבתה על ביטול הזמנה מוקדמת. החנות אומרת שזו עלות התשלום. חלק מהחזר כספי עוד היה חסר אחרי שבוע וחצי. חבילה שאבדה לא הוחלפה ולא הוחזרה כספית, והמענה היה איטי.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/hikarudistribution.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-24T21:12:29Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "806636036fcdd214"
+   }
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "version": 1,
+ "reports": [
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-25T06:03:24.949558Z",
+   "generated_at": "2026-12-26T06:00:07.163357Z",
+   "counts": {
+    "top": 3,
+    "new_suppliers": 10,
+    "verified_suppliers": 6,
+    "preorders": 6,
+    "cases": 0,
+    "products": 0,
+    "price_drops": 0,
+    "price_rises": 2,
+    "restocks": 0,
+    "expired": 0,
+    "updated": 10,
+    "recheck": 0,
+    "credibility": 12,
+    "israel": 2,
+    "policies": 31,
+    "official": 4,
+    "deadlines": 2,
+    "issues": 41
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-24T06:20:39.298690Z",
+   "generated_at": "2026-12-25T06:03:24.949558Z",
+   "counts": {
+    "top": 3,
+    "new_suppliers": 73,
+    "verified_suppliers": 53,
+    "preorders": 5,
+    "cases": 4,
+    "products": 0,
+    "price_drops": 1,
+    "price_rises": 2,
+    "restocks": 0,
+    "expired": 2,
+    "updated": 51,
+    "recheck": 1,
+    "credibility": 81,
+    "israel": 15,
+    "policies": 150,
+    "official": 7,
+    "deadlines": 2,
+    "issues": 10
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-23T21:06:37.521420Z",
+   "generated_at": "2026-12-24T06:20:39.298690Z",
+   "counts": {
+    "top": 1,
+    "new_suppliers": 24,
+    "verified_suppliers": 3,
+    "preorders": 10,
+    "cases": 1,
+    "products": 0,
+    "price_drops": 0,
+    "price_rises": 0,
+    "restocks": 0,
+    "expired": 0,
+    "updated": 8,
+    "recheck": 0,
+    "credibility": 14,
+    "israel": 8,
+    "policies": 18,
+    "official": 1,
+    "deadlines": 2,
+    "issues": 0
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-22T21:06:37.521420Z",
+   "generated_at": "2026-12-23T21:06:37.521420Z",
+   "counts": {
+    "top": 0,
+    "new_suppliers": 18,
+    "verified_suppliers": 13,
+    "preorders": 5,
+    "cases": 1,
+    "products": 0,
+    "price_drops": 0,
+    "restocks": 0,
+    "expired": 0,
+    "credibility": 15,
+    "israel": 1,
+    "policies": 2,
+    "official": 0,
+    "deadlines": 2
+   }
+  }
+ ],
+ "weekly": []
+}

@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "game-room-lt",
+ "title": {
+  "en": "Game Room",
+  "he": "Game Room"
+ },
+ "url": "https://gameroom.lt/",
+ "supplier": "game-room-lt",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:48:36Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A private buyer may withdraw within 14 days of delivery. The terms do not cover pre-orders.",
+    "he": "קונה פרטי יכול לבטל תוך 14 יום מהמסירה. התנאים לא עוסקים בהזמנות מוקדמות.",
+    "amount": null,
+    "url": "https://gameroom.lt/en/content/3-terms-and-conditions-of-use",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:48:36Z",
+    "last_at": "2026-12-26T22:48:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "521b087d15602e1e"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If a paid product is not available, it offers another one or refunds within three business days.",
+    "he": "אם מוצר ששולם לא זמין, היא מציעה מוצר אחר או מחזירה את הכסף תוך שלושה ימי עסקים.",
+    "amount": null,
+    "url": "https://gameroom.lt/en/content/3-terms-and-conditions-of-use",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f29ec31f5da8bd3d"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes bank transfer and Lithuanian bank links.",
+    "he": "מקבלת העברה בנקאית ותשלום דרך בנקים ליטאיים.",
+    "amount": null,
+    "url": "https://gameroom.lt/en/content/3-terms-and-conditions-of-use",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "93d9ad2109cba706"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.6 of 5, 4 reviews",
+    "he": "2.6 מתוך 5, 4 ביקורות",
+    "amount": null,
+    "url": "https://ca.trustpilot.com/review/gameroom.lt",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:48:36Z",
+    "last_at": "2026-12-26T22:48:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "126db182e25add7e"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Two buyers in June 2025 say pre-orders were late or postponed, and that a cancellation or a refund was not given. One buyer says a paid order was cancelled as out of stock and the money was not returned.",
+    "he": "שני קונים מיוני 2025 כותבים שהזמנות מוקדמות התעכבו או נדחו, ושלא קיבלו ביטול או החזר. קונה אחד כותב שהזמנה ששולמה בוטלה כי המוצר לא היה זמין, והכסף לא הוחזר.",
+    "amount": null,
+    "url": "https://ca.trustpilot.com/review/gameroom.lt",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:48:36Z",
+    "last_at": "2026-12-26T22:48:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "cd5438662cf98baa"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "3.8 of 5, 9 reviews",
+    "he": "3.8 מתוך 5, 9 ביקורות",
+    "amount": null,
+    "url": "https://www.kaina24.lt/www/gameroom/",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:48:36Z",
+    "last_at": "2026-12-26T22:48:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "61d549a853da92ba"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Three older reviews, the latest from 2023, describe fast delivery. One buyer in 2020 and one in 2025 complain about cancelled or late pre-orders.",
+    "he": "שלוש ביקורות ישנות, האחרונה מ-2023, מתארות משלוח מהיר. קונה אחד מ-2020 ואחד מ-2025 מתלוננים על הזמנות מוקדמות שבוטלו או התעכבו.",
+    "amount": null,
+    "url": "https://www.kaina24.lt/www/gameroom/",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:48:36Z",
+    "last_at": "2026-12-26T22:48:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "bfebef95d5bce140"
+   }
+  ]
+ }
+}

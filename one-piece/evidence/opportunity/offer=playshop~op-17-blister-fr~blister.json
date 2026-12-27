@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/op-17-blister-fr/blister",
+ "title": {
+  "en": "OP-17 blister at PlayShop",
+  "he": "OP-17 בליסטר ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/blister-les-guerriers-les-plus-puissants-op-17",
+ "supplier": "playshop",
+ "product": "op-17-blister-fr",
+ "unit": "blister",
+ "updated_at": "2026-12-24T13:42:11Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/blister-les-guerriers-les-plus-puissants-op-17",
+    "excerpt": null,
+    "first_at": "2026-10-10T08:52:00Z",
+    "last_at": "2026-12-24T13:42:11Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 9.50",
+    "he": null,
+    "amount": {
+     "minor": 950,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/blister-les-guerriers-les-plus-puissants-op-17",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:42:11Z",
+    "last_at": "2026-12-24T13:42:11Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "80133b052d6a91d1"
+   },
+   {
+    "value": "EUR 6.90",
+    "he": null,
+    "amount": {
+     "minor": 690,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/blister-les-guerriers-les-plus-puissants-op-17",
+    "excerpt": null,
+    "first_at": "2026-10-10T08:52:00Z",
+    "last_at": "2026-10-10T08:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "331d4670f74af6df"
+   }
+  ],
+  "title": [
+   {
+    "value": "Blister - Les Guerriers les Plus Puissants au Monde / OP-17",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/blister-les-guerriers-les-plus-puissants-op-17",
+    "excerpt": null,
+    "first_at": "2026-10-10T08:52:00Z",
+    "last_at": "2026-12-24T13:42:11Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "145cc4ef65c9669b"
+   }
+  ]
+ }
+}

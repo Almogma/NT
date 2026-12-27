@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "new-realm-games",
+ "title": {
+  "en": "New Realm Games",
+  "he": "New Realm Games"
+ },
+ "url": "https://newrealmgames.com/",
+ "supplier": "new-realm-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T13:20:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://newrealmgames.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Canada Post",
+    "he": null,
+    "amount": null,
+    "url": "https://newrealmgames.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cc85835c6ece5d17"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "International shipping is calculated at checkout.",
+    "he": "עלות המשלוח לחו\"ל מחושבת בקופה.",
+    "amount": null,
+    "url": "https://newrealmgames.com/policies/shipping-policy",
+    "excerpt": "International Shipping is calculated at checkout",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6c61900b33d9cc58"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://newrealmgames.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Visa and Mastercard appear among the payment methods.",
+    "he": "Visa ו-Mastercard מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://newrealmgames.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "excerpt": "Mastercard",
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8ea195e421fcb72b"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.8 of 5, 212 reviews",
+    "he": "4.8 מתוך 5, 212 ביקורות",
+    "amount": null,
+    "url": "https://sportscardsnearme.ca/store/new-realm-games-vaughan/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:20:00Z",
+    "last_at": "2026-12-24T13:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "95b1256940312eb0"
+   }
+  ]
+ }
+}

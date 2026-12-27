@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "nin-nin-game",
+ "title": {
+  "en": "Nin-Nin-Game",
+  "he": "Nin-Nin-Game"
+ },
+ "url": "https://www.nin-nin-game.com/",
+ "supplier": "nin-nin-game",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T04:48:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders usually ship at the end of the release month; mixed orders ship when the last item arrives.",
+    "he": "הזמנות מוקדמות נשלחות לרוב בסוף חודש ההשקה; הזמנה מעורבת נשלחת כשהפריט האחרון מגיע.",
+    "amount": null,
+    "url": "https://www.nin-nin-game.com/en/content/19-Nin-Nin-Game-FAQ",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9c181a05e0081e06"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Paid pre-orders cost 10% to cancel before the 14th of the release month and 15% later.",
+    "he": "ביטול הזמנה מוקדמת ששולמה עולה 10% לפני ה-14 בחודש ההשקה ו-15% אחר כך.",
+    "amount": null,
+    "url": "https://www.nin-nin-game.com/en/content/19-Nin-Nin-Game-FAQ",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "63bc7453d2d68562"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Shipped orders cannot be cancelled, returned or refunded.",
+    "he": "אי אפשר לבטל, להחזיר או לקבל החזר על הזמנה שכבר נשלחה.",
+    "amount": null,
+    "url": "https://www.nin-nin-game.com/en/content/19-Nin-Nin-Game-FAQ",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8f215ee6d3bf2f18"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.nin-nin-game.com/en/content/12-Shipping-Options",
+    "excerpt": "Delivery availability, maximum weight and parcel dimensions depend on the destination country.",
+    "first_at": "2026-12-23T19:07:30Z",
+    "last_at": "2026-12-23T19:07:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5eaecfdadba1a20b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, FedEx, Japan Post",
+    "he": null,
+    "amount": null,
+    "url": "https://www.nin-nin-game.com/en/content/12-Shipping-Options",
+    "excerpt": "Delivery availability, maximum weight and parcel dimensions depend on the destination country.",
+    "first_at": "2026-12-23T19:07:30Z",
+    "last_at": "2026-12-23T19:07:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c11bb46bc8744b37"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.nin-nin-game.com/en/content/12-Shipping-Options",
+    "excerpt": "United States only, subject to eligibility.",
+    "first_at": "2026-12-24T04:48:00Z",
+    "last_at": "2026-12-24T04:48:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "05f1dd68999fe212"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Accepts PayPal, except for age-restricted products.",
+    "he": "מקבלת PayPal, למעט מוצרים מוגבלי גיל.",
+    "amount": null,
+    "url": "https://www.nin-nin-game.com/en/content/19-Nin-Nin-Game-FAQ",
+    "excerpt": "PayPal offers the best possible security for the customer and the merchant",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5ee3d64d96a44ddf"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.7 of 5, 3,347 reviews",
+    "he": "4.7 מתוך 5, 3,347 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/nin-nin-game.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c161593226e9087d"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Pre-orders arrived months later without problems. Fast shipping and careful packing. Occasional shipping delays and long preparation. Higher delivery fees abroad and unexpected charges. Helpful support, though slow and hard to find.",
+    "he": "הזמנות מוקדמות הגיעו אחרי חודשים בלי בעיות. משלוח מהיר ואריזה קפדנית. עיכובים מדי פעם במשלוח והכנה ארוכה. דמי משלוח גבוהים לחו״ל וחיובים לא צפויים. תמיכה עוזרת, אך איטית וקשה לאיתור.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/nin-nin-game.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8d1dfc9496d70b25"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "Paid pre-orders cost 10% to cancel before the 14th of the release month and 15% later.",
+    "he": "ביטול הזמנה מוקדמת ששולמה עולה 10% לפני ה-14 בחודש ההשקה ו-15% אחר כך.",
+    "amount": null,
+    "url": "https://www.nin-nin-game.com/en/content/19-Nin-Nin-Game-FAQ",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "63bc7453d2d68562"
+   }
+  ]
+ }
+}

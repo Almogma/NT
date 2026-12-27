@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:oupi/op-18-en/booster_case",
+ "title": {
+  "en": "OP-18 sealed case at Oupi",
+  "he": "OP-18 קייס סגור ב-Oupi"
+ },
+ "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+ "supplier": "oupi",
+ "product": "op-18-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-26T23:12:45.146227Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2026-12-26T23:12:45.146227Z",
+    "times": 54,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51620487977.1",
+    "last_run": "github:52022816571.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 2,495.95",
+    "he": null,
+    "amount": {
+     "minor": 249595,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2026-12-26T23:12:45.146227Z",
+    "times": 54,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51620487977.1",
+    "last_run": "github:52022816571.1",
+    "confidence": "medium",
+    "fingerprint": "bca1b75d07c60344"
+   },
+   {
+    "value": "EUR 2,495.95",
+    "he": null,
+    "amount": {
+     "minor": 249595,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bca1b75d07c60344"
+   }
+  ],
+  "title": [
+   {
+    "value": "The Dominance of God OP-18 Sealed Booster Box Case of 12 Display (English) - One Piece Card Game",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "86d3329525a6a729"
+   }
+  ]
+ }
+}

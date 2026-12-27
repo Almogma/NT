@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "sd-01-en/global/starter_set",
+ "title": {
+  "en": "Official price of SD-01 starter set (global)",
+  "he": "המחיר הרשמי של SD-01 ערכת התחלה (global)"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/sd01.html",
+ "supplier": null,
+ "product": "sd-01-en",
+ "unit": "starter_set",
+ "updated_at": "2026-12-24T09:10:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "published",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/sd01.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e41adfc0670b4e17"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 24.99",
+    "he": null,
+    "amount": {
+     "minor": 2499,
+     "currency": "USD"
+    },
+    "url": "https://en.onepiece-cardgame.com/products/sd01.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bc26f19a9e9e5fba"
+   }
+  ]
+ }
+}

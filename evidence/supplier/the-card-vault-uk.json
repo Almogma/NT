@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "the-card-vault-uk",
+ "title": {
+  "en": "The Card Vault",
+  "he": "The Card Vault"
+ },
+ "url": "https://thecardvault.co.uk/",
+ "supplier": "the-card-vault-uk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://thecardvault.co.uk/pages/shipping-information-and-prices-the-card-vault",
+    "excerpt": "We ship to destinations around the world.",
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f1ebdc91d158d0d7"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://thecardvault.co.uk/collections/one-piece-trading-card-game-sealed-products",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://thecardvault.co.uk/collections/one-piece-trading-card-game-sealed-products",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://thecardvault.co.uk/collections/one-piece-trading-card-game-sealed-products",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://thecardvault.co.uk/collections/one-piece-trading-card-game-sealed-products",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna appears among the payment methods.",
+    "he": "Klarna מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://thecardvault.co.uk/collections/one-piece-trading-card-game-sealed-products",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ccaf8e5f27102d36"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.9 of 5, 3,911 reviews",
+    "he": "4.9 מתוך 5, 3,911 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/thecardvault.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:50:00Z",
+    "last_at": "2026-12-23T20:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a81d95d30e59c223"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Orders arrive fast. Good packaging. Some long waits for pre-orders. A few missing or wrong items. Packaging was too thin.",
+    "he": "הזמנות מגיעות מהר. אריזה טובה. המתנה ארוכה לחלק מההזמנות המוקדמות. מעט פריטים חסרים או שגויים. אריזה לא מספיקה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/thecardvault.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:50:00Z",
+    "last_at": "2026-12-23T20:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "30521902770d58b9"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://thecardvault.co.uk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

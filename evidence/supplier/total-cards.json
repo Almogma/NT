@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "total-cards",
+ "title": {
+  "en": "Total Cards",
+  "he": "Total Cards"
+ },
+ "url": "https://totalcards.net/",
+ "supplier": "total-cards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T22:12:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://totalcards.net/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Shown at checkout, by weight and destination.",
+    "he": "מוצג בקופה, לפי משקל ויעד.",
+    "amount": null,
+    "url": "https://totalcards.net/pages/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "703d7690720ed3da"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Up to 30 working days abroad.",
+    "he": "עד 30 ימי עבודה לחו\"ל.",
+    "amount": null,
+    "url": "https://totalcards.net/pages/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7afa24ac230408b8"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "It may cancel an order to a country where the maker does not allow the product to be sold. The buyer pays duties and taxes.",
+    "he": "היא רשאית לבטל הזמנה למדינה שהיצרן לא מאפשר למכור בה את המוצר. הקונה משלם מכס ומיסים.",
+    "amount": null,
+    "url": "https://www.totalcards.net/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c0b97108e33a37b9"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://totalcards.net/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "If the shop cannot get a pre-ordered product, it offers another one or a full refund.",
+    "he": "אם החנות לא מצליחה להשיג מוצר שהוזמן מראש, היא מציעה מוצר אחר או החזר מלא.",
+    "amount": null,
+    "url": "https://www.totalcards.net/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "aa3df77b588ff5b5"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A refund takes about two weeks after the returned item is received.",
+    "he": "החזר לוקח בערך שבועיים אחרי שהמוצר המוחזר מתקבל.",
+    "amount": null,
+    "url": "https://www.totalcards.net/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f6044012f094bc44"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.8 of 5, 15,193 reviews",
+    "he": "2.8 מתוך 5, 15,193 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/totalcards.net",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c04d10e51f43266d"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Refunds that took weeks, some of them only after a dispute with the card company or PayPal. Pre-orders that were not sent. Goods shown as in stock that could not be supplied. Some orders came quickly and well packed.",
+    "he": "החזרים שהתעכבו שבועות, חלקם רק אחרי פנייה לחברת האשראי או ל-PayPal. הזמנות מוקדמות שלא נשלחו. מוצרים שהוצגו כבמלאי ולא היה אפשר לספק. חלק מההזמנות הגיעו מהר וארוזות היטב.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/totalcards.net",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "5f7111728aef94e1"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.8 of 5, 4,433 reviews",
+    "he": "4.8 מתוך 5, 4,433 ביקורות",
+    "amount": null,
+    "url": "https://www.reviews.io/company-reviews/store/www.totalcards.net/insights/delivery",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "eefda54976453ed0"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Fast dispatch and careful packing.",
+    "he": "שליחה מהירה ואריזה מוקפדת.",
+    "amount": null,
+    "url": "https://www.reviews.io/company-reviews/store/www.totalcards.net/insights/delivery",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c3ae7517187cabcb"
+   }
+  ]
+ }
+}

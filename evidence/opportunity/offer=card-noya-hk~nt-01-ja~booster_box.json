@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:card-noya-hk/nt-01-ja/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Card Noya",
+  "he": "NT-01 בוקס בוסטרים ב-Card Noya"
+ },
+ "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82",
+ "supplier": "card-noya-hk",
+ "product": "nt-01-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T07:39:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:39:00Z",
+    "last_at": "2026-12-26T07:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "HKD 450.00",
+    "he": null,
+    "amount": {
+     "minor": 45000,
+     "currency": "HKD"
+    },
+    "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:39:00Z",
+    "last_at": "2026-12-26T07:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a6215b423311e5fa"
+   }
+  ],
+  "title": [
+   {
+    "value": "NARUTO CARD GAME NT-01 pre-order",
+    "he": null,
+    "amount": null,
+    "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:39:00Z",
+    "last_at": "2026-12-26T07:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "26c69d85413c1a4e"
+   }
+  ]
+ }
+}

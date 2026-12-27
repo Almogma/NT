@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:decks-y-mazos/op-18-en/booster_box",
+ "title": {
+  "en": "OP-18 booster box at Decks y Mazos",
+  "he": "OP-18 קופסת בוסטרים ב-Decks y Mazos"
+ },
+ "url": "https://decksymazos.com/products/one-piece-booster-display-op-18",
+ "supplier": "decks-y-mazos",
+ "product": "op-18-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T10:22:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://decksymazos.com/products/one-piece-booster-display-op-18",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "MXN 3,680.00",
+    "he": null,
+    "amount": {
+     "minor": 368000,
+     "currency": "MXN"
+    },
+    "url": "https://decksymazos.com/products/one-piece-booster-display-op-18",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ab194f6859d833d5"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "2",
+    "he": null,
+    "amount": null,
+    "url": "https://decksymazos.com/products/one-piece-booster-display-op-18",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "53c234e5e8472b6a"
+   }
+  ],
+  "title": [
+   {
+    "value": "Booster Display (OP-18) The Dominance of God",
+    "he": null,
+    "amount": null,
+    "url": "https://decksymazos.com/products/one-piece-booster-display-op-18",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6232afb1079a94ee"
+   }
+  ]
+ }
+}

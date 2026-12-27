@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "desk-monxter",
+ "title": {
+  "en": "Desk Monxter",
+  "he": "Desk Monxter"
+ },
+ "url": "https://www.deskmonxter.com/",
+ "supplier": "desk-monxter",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:50:30Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "The deposit is MYR 50 for a box.",
+    "he": "המקדמה היא 50 רינגיט לבוקס.",
+    "amount": null,
+    "url": "https://www.deskmonxter.com/products/pre-order-naruto-card-game-nt-01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "468437f75d0d3376"
+   }
+  ]
+ }
+}

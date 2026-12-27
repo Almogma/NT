@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:lorenzone/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at LorenZone",
+  "he": "ST-03 חפיסת התחלה ב-LorenZone"
+ },
+ "url": "https://lorenzone.fr/products/beginners-deck-gaara-st-03-naruto-card-game-anglais",
+ "supplier": "lorenzone",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T08:54:46.899330Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/beginners-deck-gaara-st-03-naruto-card-game-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:39:34.861499Z",
+    "last_at": "2026-12-26T08:54:46.899330Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51924590731.1",
+    "confidence": "medium",
+    "fingerprint": "d3cac3a337f0a73b"
+   },
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/beginners-deck-gaara-st-03-naruto-card-game-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-23T18:25:00Z",
+    "last_at": "2026-12-23T18:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 17.84",
+    "he": null,
+    "amount": {
+     "minor": 1784,
+     "currency": "EUR"
+    },
+    "url": "https://lorenzone.fr/products/beginners-deck-gaara-st-03-naruto-card-game-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:46:20Z",
+    "last_at": "2026-12-26T08:54:46.899330Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": "github:51924590731.1",
+    "confidence": "medium",
+    "fingerprint": "b0c9136c8da97be2"
+   },
+   {
+    "value": "EUR 17.84",
+    "he": null,
+    "amount": {
+     "minor": 1784,
+     "currency": "EUR"
+    },
+    "url": "https://lorenzone.fr/products/beginners-deck-gaara-st-03-naruto-card-game-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:46:20Z",
+    "last_at": "2026-12-24T13:46:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b0c9136c8da97be2"
+   }
+  ]
+ }
+}

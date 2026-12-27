@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/sd-01-en/starter_set",
+ "title": {
+  "en": "SD-01 starter set at Universe TCG",
+  "he": "SD-01 ערכת התחלה ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/one-piece-card-game-set-sail-deck-sd-01-sd-01-english",
+ "supplier": "universe-tcg",
+ "product": "sd-01-en",
+ "unit": "starter_set",
+ "updated_at": "2026-12-24T09:09:18Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-set-sail-deck-sd-01-sd-01-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 40.00",
+    "he": null,
+    "amount": {
+     "minor": 4000,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-set-sail-deck-sd-01-sd-01-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "f29cbd05eb28a857"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game Set Sail Deck Set SD-01 [SD-01]",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-set-sail-deck-sd-01-sd-01-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "cb12983690d113f4"
+   }
+  ]
+ }
+}

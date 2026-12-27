@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:oupi/st-38-en/starter_deck",
+ "title": {
+  "en": "ST-38 starter deck at Oupi",
+  "he": "ST-38 חפיסת התחלה ב-Oupi"
+ },
+ "url": "https://oupi.eu/en/starter-deck-one-piece/8394-starter-deck-baroque-works-st-38-english-one-piece-card-game.html",
+ "supplier": "oupi",
+ "product": "st-38-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T23:12:45.146227Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8394-starter-deck-baroque-works-st-38-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2026-12-26T23:12:45.146227Z",
+    "times": 48,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51620487977.1",
+    "last_run": "github:52022816571.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8394-starter-deck-baroque-works-st-38-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:46Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 19.99",
+    "he": null,
+    "amount": {
+     "minor": 1999,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8394-starter-deck-baroque-works-st-38-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2026-12-26T23:12:45.146227Z",
+    "times": 48,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51620487977.1",
+    "last_run": "github:52022816571.1",
+    "confidence": "medium",
+    "fingerprint": "b3185c5a2d260b10"
+   },
+   {
+    "value": "EUR 19.99",
+    "he": null,
+    "amount": {
+     "minor": 1999,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8394-starter-deck-baroque-works-st-38-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:46Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b3185c5a2d260b10"
+   }
+  ],
+  "title": [
+   {
+    "value": "Starter Deck Baroque Works ST-38 (English) - One Piece Card Game",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8394-starter-deck-baroque-works-st-38-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:46Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7b04cfb1ab76aa63"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:losers-club-es/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Loser's Club",
+  "he": "NT-01 בוקס בוסטרים ב-Loser's Club"
+ },
+ "url": "https://www.losersclub.es/producto/caja-24-sobres-naruto-card-game-nt01-ingles/",
+ "supplier": "losers-club-es",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-25T22:27:56.718306Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.losersclub.es/producto/caja-24-sobres-naruto-card-game-nt01-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-25T22:27:56.718306Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261225-2223",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 134.99",
+    "he": null,
+    "amount": {
+     "minor": 13499,
+     "currency": "EUR"
+    },
+    "url": "https://www.losersclub.es/producto/caja-24-sobres-naruto-card-game-nt01-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-25T22:27:56.718306Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261225-2223",
+    "confidence": "low",
+    "fingerprint": "052498c471e0c140"
+   }
+  ],
+  "title": [
+   {
+    "value": "CAJA 24 SOBRES NARUTO CARD GAME NT01 INGLÉS",
+    "he": null,
+    "amount": null,
+    "url": "https://www.losersclub.es/producto/caja-24-sobres-naruto-card-game-nt01-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261225-2223",
+    "confidence": "low",
+    "fingerprint": "f8c4aaf6b0648c7d"
+   }
+  ]
+ }
+}

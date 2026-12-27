@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "release-eb-07-en",
+ "title": {
+  "en": "EB-07 release, English",
+  "he": "השקת EB-07 באנגלית"
+ },
+ "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T09:09:22Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-07-23",
+    "he": null,
+    "amount": null,
+    "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:22Z",
+    "last_at": "2026-12-24T09:09:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b641945fe68b6701"
+   }
+  ]
+ }
+}

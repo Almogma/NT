@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "alphaspel",
+ "title": {
+  "en": "Alphaspel",
+  "he": "Alphaspel"
+ },
+ "url": "https://alphaspel.se/",
+ "supplier": "alphaspel",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T01:45:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://alphaspel.se/international-orders/",
+    "excerpt": null,
+    "first_at": "2026-12-23T00:33:00Z",
+    "last_at": "2026-12-23T00:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://alphaspel.se/international-orders/",
+    "excerpt": "We currently only ship within the EU with the exception of Norway.",
+    "first_at": "2026-12-24T01:45:00Z",
+    "last_at": "2026-12-24T01:45:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "31af130f22d7df7a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "International orders are paid by Visa or Mastercard.",
+    "he": "בהזמנות בינלאומיות משלמים ב-Visa או ב-Mastercard.",
+    "amount": null,
+    "url": "https://alphaspel.se/international-orders/",
+    "excerpt": null,
+    "first_at": "2026-12-23T00:33:00Z",
+    "last_at": "2026-12-23T00:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "37cc8fe21f390161"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.6 of 5, 63 reviews",
+    "he": "3.6 מתוך 5, 63 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/alphaspel.se",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a2e62db752ad9203"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Good updates and secure packing. Quick replies and helpful staff. Long processing and wrong stock levels. Orders for items out of stock were not compensated.",
+    "he": "עדכונים טובים ואריזה בטוחה. תשובות מהירות וצוות עוזר. טיפול ארוך ורמות מלאי שגויות. הזמנות של פריטים שאזלו לא זכו לפיצוי.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/alphaspel.se",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "19fe8ff6eef60673"
+   }
+  ]
+ }
+}

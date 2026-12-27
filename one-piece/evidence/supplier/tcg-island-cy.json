@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcg-island-cy",
+ "title": {
+  "en": "TCG Island",
+  "he": "TCG Island"
+ },
+ "url": "https://www.tcgisland.com/",
+ "supplier": "tcg-island-cy",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:23:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-order prices may change before release.",
+    "he": "מחיר של הזמנה מוקדמת עשוי להשתנות לפני ההשקה.",
+    "amount": null,
+    "url": "https://www.tcgisland.com/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2b08055db1a553ab"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.tcgisland.com/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Cyprus Post",
+    "he": null,
+    "amount": null,
+    "url": "https://www.tcgisland.com/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "00fe5509d874c2f2"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Worldwide delivery costs €19.99, or €34.99 express. Free over €200.",
+    "he": "משלוח לכל העולם עולה 19.99 אירו, או 34.99 במהיר. חינם מעל 200 אירו.",
+    "amount": null,
+    "url": "https://www.tcgisland.com/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7f5eba993ebb68f5"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "7 to 15 business days, or 3 to 7 with express.",
+    "he": "7 עד 15 ימי עסקים, או 3 עד 7 במהיר.",
+    "amount": null,
+    "url": "https://www.tcgisland.com/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3ebb1711e5e7fd9c"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays import taxes and customs fees.",
+    "he": "הקונה משלם מסי יבוא ומכס.",
+    "amount": null,
+    "url": "https://www.tcgisland.com/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7ac17650e67e2329"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "Tracking is included on all orders.",
+    "he": "כל המשלוחים כוללים מעקב.",
+    "amount": null,
+    "url": "https://www.tcgisland.com/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "12192e9e08ab01b7"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.tcgisland.com/shipping",
+    "excerpt": "USA/Canada: 8-15 business days.",
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-24T07:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c5dbdda31c833686"
+   }
+  ],
+  "risks/no_legal_identity": [
+   {
+    "value": "No company name or address appears in its terms.",
+    "he": "בתנאים לא מופיעים שם חברה או כתובת.",
+    "amount": null,
+    "url": "https://www.tcgisland.com/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "52202e79e7ddc5ca"
+   }
+  ]
+ }
+}

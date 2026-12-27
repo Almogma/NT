@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-one-piece-vault/op-18-en/booster_box",
+ "title": {
+  "en": "OP-18 booster box at The One Piece Vault",
+  "he": "OP-18 בוקס בוסטרים ב-The One Piece Vault"
+ },
+ "url": "https://www.theonepiecevault.com/products/one-piece-card-game-op-18-booster-box-display-english",
+ "supplier": "the-one-piece-vault",
+ "product": "op-18-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:42:15Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/one-piece-card-game-op-18-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:42:15Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 189.00",
+    "he": null,
+    "amount": {
+     "minor": 18900,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/one-piece-card-game-op-18-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:42:15Z",
+    "last_at": "2026-12-24T13:42:15Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e6ebf7285b59c655"
+   },
+   {
+    "value": "USD 193.00",
+    "he": null,
+    "amount": {
+     "minor": 19300,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/one-piece-card-game-op-18-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T02:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7706d777e9f1cd7c"
+   }
+  ],
+  "title": [
+   {
+    "value": "OP-18 Booster Box Display (ENGLISH)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/one-piece-card-game-op-18-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:42:15Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "daf3e07764679481"
+   }
+  ]
+ }
+}

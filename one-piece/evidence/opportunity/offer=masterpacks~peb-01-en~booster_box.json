@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:masterpacks/peb-01-en/booster_box",
+ "title": {
+  "en": "PEB-01 booster box at MasterPacks",
+  "he": "PEB-01 בוקס בוסטרים ב-MasterPacks"
+ },
+ "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-premium-booster-the-best-peb-01-box-bandai-12-boosters-2310",
+ "supplier": "masterpacks",
+ "product": "peb-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:43:13.100485Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-premium-booster-the-best-peb-01-box-bandai-12-boosters-2310",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2026-12-24T13:43:13.100485Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51596957924.1",
+    "last_run": "github:51596957924.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-premium-booster-the-best-peb-01-box-bandai-12-boosters-2310",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 179.90",
+    "he": null,
+    "amount": {
+     "minor": 17990,
+     "currency": "EUR"
+    },
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-premium-booster-the-best-peb-01-box-bandai-12-boosters-2310",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2026-12-24T13:43:13.100485Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51596957924.1",
+    "last_run": "github:51596957924.1",
+    "confidence": "medium",
+    "fingerprint": "7b5dd443195a2c11"
+   },
+   {
+    "value": "EUR 179.90",
+    "he": null,
+    "amount": {
+     "minor": 17990,
+     "currency": "EUR"
+    },
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-premium-booster-the-best-peb-01-box-bandai-12-boosters-2310",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7b5dd443195a2c11"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game Premium Booster The Best PEB-01 Box Bandai 12 BOOSTERS",
+    "he": null,
+    "amount": null,
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-premium-booster-the-best-peb-01-box-bandai-12-boosters-2310",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:00:52Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c592ad70cf4ab2f0"
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:banana-games/eb-06-en/booster_box",
+ "title": {
+  "en": "EB-06 booster box at Banana Games & Hobby",
+  "he": "EB-06 קופסת בוסטרים ב-Banana Games & Hobby"
+ },
+ "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+ "supplier": "banana-games",
+ "product": "eb-06-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:43:13.100485Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2026-12-24T13:43:13.100485Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51596957924.1",
+    "last_run": "github:51596957924.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T00:06:00Z",
+    "last_at": "2026-12-24T00:06:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 349.95",
+    "he": null,
+    "amount": {
+     "minor": 34995,
+     "currency": "CAD"
+    },
+    "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2026-12-24T13:43:13.100485Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51596957924.1",
+    "last_run": "github:51596957924.1",
+    "confidence": "medium",
+    "fingerprint": "d30afcf4f6c525c3"
+   },
+   {
+    "value": "CAD 349.95",
+    "he": null,
+    "amount": {
+     "minor": 34995,
+     "currency": "CAD"
+    },
+    "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T00:06:00Z",
+    "last_at": "2026-12-24T00:06:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d30afcf4f6c525c3"
+   }
+  ]
+ }
+}

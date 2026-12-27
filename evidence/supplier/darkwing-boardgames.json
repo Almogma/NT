@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "darkwing-boardgames",
+ "title": {
+  "en": "Darkwing Boardgames",
+  "he": "Darkwing Boardgames"
+ },
+ "url": "https://darkwingboardgames.com/",
+ "supplier": "darkwing-boardgames",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:26:30Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "The deposit is MXN 100 a unit, and the final price of the NT-01 box is MXN 2,600.",
+    "he": "המקדמה היא 100 פסו ליחידה, והמחיר הסופי של בוקס NT-01 הוא 2,600 פסו.",
+    "amount": null,
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2026-12-25T14:25:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e4393616d80d9044"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Asks buyers not to pay the balance before it confirms how many units they get. It tries to give each buyer at least one, in order of purchase, and says it will not charge for goods that do not arrive.",
+    "he": "מבקשת לא לשלם את היתרה לפני שהיא מאשרת כמה יחידות מקבלים. היא משתדלת לתת לכל קונה לפחות יחידה אחת, לפי סדר ההזמנות, וכותבת שלא תחייב על מוצר שלא יגיע.",
+    "amount": null,
+    "url": "https://darkwingboardgames.com/politica-de-preventas/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2026-12-25T14:25:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4f304de2b4eb61b9"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Pre-orders are not meant to be cancelled. The terms still allow a refund of 95% on the same day, up to 90% later, and 75% once the pre-order has closed and was paid in full.",
+    "he": "הזמנה מוקדמת לא אמורה להתבטל. ובכל זאת לפי התנאים אפשר לקבל 95% באותו יום, עד 90% אחר כך, ו-75% אחרי שההזמנות נסגרו והמחיר שולם במלואו.",
+    "amount": null,
+    "url": "https://darkwingboardgames.com/terminos-y-condiciones/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2026-12-25T14:25:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "82ff691ddb242e56"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns are accepted within 3 days, for a factory fault.",
+    "he": "החזרה אפשרית בתוך 3 ימים, במקרה של פגם מהמפעל.",
+    "amount": null,
+    "url": "https://darkwingboardgames.com/politica-de-cambios-y-devoluciones/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2026-12-25T14:25:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1636e6be588f342a"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://darkwingboardgames.com/politica-de-envios/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-2223",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, Estafeta, FedEx",
+    "he": null,
+    "amount": null,
+    "url": "https://darkwingboardgames.com/politica-de-envios/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-2223",
+    "confidence": "high",
+    "fingerprint": "bb7a3dfe96b7d85a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://darkwingboardgames.com/terminos-y-condiciones/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2026-12-25T14:25:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Usually 3 to 7 business days, by state and carrier. Orders before 15:00 are packed the same business day.",
+    "he": "בדרך כלל 3 עד 7 ימי עסקים, לפי האזור וחברת המשלוחים. הזמנה לפני 15:00 נארזת באותו יום עסקים.",
+    "amount": null,
+    "url": "https://darkwingboardgames.com/politica-de-envios/",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-2223",
+    "last_run": "research-20261226-2223",
+    "confidence": "high",
+    "fingerprint": "3cf4f913e1096e9e"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "It sends a tracking number and follows the parcel until delivery.",
+    "he": "היא שולחת מספר מעקב ועוקבת אחרי החבילה עד המסירה.",
+    "amount": null,
+    "url": "https://darkwingboardgames.com/politica-de-envios/",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-2223",
+    "last_run": "research-20261226-2223",
+    "confidence": "high",
+    "fingerprint": "9be4a8d999042233"
+   }
+  ]
+ }
+}

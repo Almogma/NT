@@ -1,0 +1,223 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "pochacards",
+ "title": {
+  "en": "PochaCards",
+  "he": "PochaCards"
+ },
+ "url": "https://www.pochacards.com/",
+ "supplier": "pochacards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T22:27:49Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "NT-01 deposit: HK$150 a box. The balance is paid on arrival.",
+    "he": "מקדמה ל-NT-01: ‏HK$150 לבוקס. היתרה משולמת כשהמוצר מגיע.",
+    "amount": null,
+    "url": "https://www.pochacards.com/shop?category=naruto",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "18423b0f5f604fbf"
+   }
+  ],
+  "allocation_terms/basis": [
+   {
+    "value": "Pre-orders are not guaranteed. The real supply depends on what the distributor allocates.",
+    "he": "ההזמנות המוקדמות לא מובטחות. האספקה בפועל תלויה במה שהמפיץ מקצה.",
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": "預訂不保單。實際供貨量視乎代理配貨而定。",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "a62682b4d4bd5c8a"
+   }
+  ],
+  "allocation_terms/guaranteed": [
+   {
+    "value": "Pre-orders are not guaranteed. The real supply depends on what the distributor allocates.",
+    "he": "ההזמנות המוקדמות לא מובטחות. האספקה בפועל תלויה במה שהמפיץ מקצה.",
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": "預訂不保單。實際供貨量視乎代理配貨而定。",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "a62682b4d4bd5c8a"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "If an item is cancelled for lack of stock, the deposit is returned in full.",
+    "he": "אם פריט מתבטל בגלל חוסר במלאי, המקדמה מוחזרת במלואה.",
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": "因缺貨而取消的商品，已付訂金將全數退回。",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "8052272b1661c0d7"
+   }
+  ],
+  "allocation_terms/deposit": [
+   {
+    "value": "If an item is cancelled for lack of stock, the deposit is returned in full.",
+    "he": "אם פריט מתבטל בגלל חוסר במלאי, המקדמה מוחזרת במלואה.",
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": "因缺貨而取消的商品，已付訂金將全數退回。",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "8052272b1661c0d7"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   },
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pochacards.com/shop?category=naruto",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Online orders accept only FPS, a Hong Kong bank transfer system.",
+    "he": "באתר אפשר לשלם רק ב-FPS, מערכת העברות בנקאיות של הונג קונג.",
+    "amount": null,
+    "url": "https://www.pochacards.com/shop?category=naruto",
+    "excerpt": "轉數快",
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b7ca67a2b3a548b6"
+   }
+  ],
+  "allocation": [
+   {
+    "value": "Pre-orders are not guaranteed. When supply is short, earlier orders are filled first.",
+    "he": "ההזמנות המוקדמות לא מובטחות. כשאין מספיק מלאי, הזמנות מוקדמות יותר מתמלאות קודם.",
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "1a941f7628a94391"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If an item is cancelled for lack of stock, the deposit is returned in full.",
+    "he": "אם פריט מתבטל בגלל חוסר במלאי, המקדמה מוחזרת במלואה.",
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": "因缺貨而取消的商品，已付訂金將全數退回。",
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "8052272b1661c0d7"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "SF Express",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-25T22:27:49Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261225-2223",
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "e79999f757635348"
+   }
+  ]
+ }
+}

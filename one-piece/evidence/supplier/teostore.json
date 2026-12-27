@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "teostore",
+ "title": {
+  "en": "TeoStore",
+  "he": "TeoStore"
+ },
+ "url": "https://teostore.it/",
+ "supplier": "teostore",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:21:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "The distributor may deliver fewer boxes than ordered.",
+    "he": "המפיץ עשוי לספק פחות בוקסים ממה שהוזמן.",
+    "amount": null,
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b783c823c519915a"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Pre-orders ship after the expected release date of 25 June 2027.",
+    "he": "הזמנות מוקדמות נשלחות אחרי תאריך ההשקה הצפוי, 25 ביוני 2027.",
+    "amount": null,
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "excerpt": "Preorder: spedizione dopo l'uscita prevista – 25/06/2027",
+    "first_at": "2026-12-23T19:21:40Z",
+    "last_at": "2026-12-23T19:21:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "11ecdab108bb3bcf"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://teostore.it/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:31:40Z",
+    "last_at": "2026-12-23T19:31:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://teostore.it/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is listed, and the page says it applies if available at checkout.",
+    "he": "PayPal ברשימה, ובעמוד כתוב שהוא זמין אם מופיע בקופה.",
+    "amount": null,
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "excerpt": "OPPURE PayPal SE DISPONIBILE AL CHECKOUT",
+    "first_at": "2026-12-23T19:21:40Z",
+    "last_at": "2026-12-23T19:21:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a5036df36e5a42f5"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The product page lists Visa and Mastercard.",
+    "he": "בעמוד המוצר מופיע כרטיס אשראי.",
+    "amount": null,
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:21:40Z",
+    "last_at": "2026-12-23T19:21:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f64e27c7c83f57f6"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "The product page lists Klarna.",
+    "he": "בעמוד המוצר מופיע Klarna.",
+    "amount": null,
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:21:40Z",
+    "last_at": "2026-12-23T19:21:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0c99e3d11722913f"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "The product page lists Apple Pay.",
+    "he": "בעמוד המוצר מופיע Apple Pay.",
+    "amount": null,
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:21:40Z",
+    "last_at": "2026-12-23T19:21:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9a98fee1ffc3352c"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "The product page lists Google Pay.",
+    "he": "בעמוד המוצר מופיע Google Pay.",
+    "amount": null,
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:21:40Z",
+    "last_at": "2026-12-23T19:21:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "72d26b62d7775f73"
+   }
+  ]
+ }
+}

@@ -1,0 +1,257 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "rgfk",
+ "title": {
+  "en": "RGFK",
+  "he": "RGFK"
+ },
+ "url": "https://rgfk.pl/",
+ "supplier": "rgfk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T18:23:45Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Consumers can withdraw within 14 days of receiving the goods, and the refund follows within 14 days. The terms do not mention pre-orders.",
+    "he": "צרכנים יכולים לבטל תוך 14 יום מקבלת המוצר, וההחזר משולם תוך 14 יום. התקנון לא מזכיר הזמנות מוקדמות.",
+    "amount": null,
+    "url": "https://rgfk.pl/content/3-regulamin",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7d31c4f0f9bf817c"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://rgfk.pl/content/1-koszty-dostawy",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   },
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://rgfk.pl/content/3-regulamin",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Postmail",
+    "he": null,
+    "amount": null,
+    "url": "https://rgfk.pl/content/1-koszty-dostawy",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "45fe9767a415bef1"
+   },
+   {
+    "value": "Postmail",
+    "he": null,
+    "amount": null,
+    "url": "https://rgfk.pl/content/3-regulamin",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "45fe9767a415bef1"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "PLN 30 to Israel by the price list. No weight limit is stated, and the terms do not allow for such a delivery.",
+    "he": "30 זלוטי לישראל לפי המחירון. לא מצוינת מגבלת משקל, והתקנון לא מאפשר משלוח כזה.",
+    "amount": null,
+    "url": "https://rgfk.pl/content/1-koszty-dostawy",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "435ff4f730670294"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer or BLIK, within 10 days of the order.",
+    "he": "העברה בנקאית או BLIK, תוך 10 ימים מההזמנה.",
+    "amount": null,
+    "url": "https://rgfk.pl/content/5-platnosci",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e5132d993d8aeb99"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Cash on delivery by courier.",
+    "he": "תשלום לשליח במסירה.",
+    "amount": null,
+    "url": "https://rgfk.pl/content/5-platnosci",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1a99bde255938a89"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are listed on the product page.",
+    "he": "כרטיסי אשראי מופיעים בדף המוצר.",
+    "amount": null,
+    "url": "https://rgfk.pl/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24/68951.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "45fad02148c82f6e"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is listed on the product page.",
+    "he": "Google Pay מופיע בדף המוצר.",
+    "amount": null,
+    "url": "https://rgfk.pl/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24/68951.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b5f156d64458db64"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.8 of 5, 324 reviews",
+    "he": "4.8 מתוך 5, 324 ביקורות",
+    "amount": null,
+    "url": "https://www.top100.pl/company/4872467/rgfk-gry-fabularne-planszowe-karciane-zabawki",
+    "excerpt": null,
+    "first_at": "2026-12-26T18:23:45Z",
+    "last_at": "2026-12-26T18:23:45Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "91c57f122f135277"
+   },
+   {
+    "value": "4.67 of 5, 12 reviews",
+    "he": "4.67 מתוך 5, 12 ביקורות",
+    "amount": null,
+    "url": "https://reviews.ratingcaptain.com/pl/96327/rgfk",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:25:00Z",
+    "last_at": "2026-12-24T10:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "11d51181ed0fee44"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Good customer service.",
+    "he": "שירות לקוחות טוב.",
+    "amount": null,
+    "url": "https://reviews.ratingcaptain.com/pl/96327/rgfk",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:25:00Z",
+    "last_at": "2026-12-24T10:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "285b1cf1eaebfe8a"
+   }
+  ]
+ }
+}

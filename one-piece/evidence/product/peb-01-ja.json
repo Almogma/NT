@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "peb-01-ja",
+ "title": {
+  "en": "PEB-01 Premium Extra Booster The Drawing of Your Dreams",
+  "he": "PEB-01 Premium Extra Booster The Drawing of Your Dreams"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/peb01.html",
+ "supplier": null,
+ "product": "peb-01-ja",
+ "unit": null,
+ "updated_at": "2026-12-23T22:49:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "PEB-01",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/peb01.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cb69ec483f459ba9"
+   }
+  ],
+  "name": [
+   {
+    "value": "Premium Extra Booster The Drawing of Your Dreams",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/peb01.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d3bac2af32f1212e"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-04-24",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/peb01.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "09e1d7f1e8f71595"
+   }
+  ]
+ }
+}

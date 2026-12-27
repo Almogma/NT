@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kabenzots-es",
+ "title": {
+  "en": "Kabenzots",
+  "he": "Kabenzots"
+ },
+ "url": "https://kabenzots.com/",
+ "supplier": "kabenzots-es",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:54:50Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://kabenzots.com/producto/preorder-naruto-card-game-enter-naruto-uzumaki-nt-01-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://kabenzots.com/producto/preorder-naruto-card-game-enter-naruto-uzumaki-nt-01-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Pre-orders are paid in full when ordering.",
+    "he": "הזמנה מוקדמת משולמת במלואה בזמן ההזמנה.",
+    "amount": null,
+    "url": "https://kabenzots.com/condiciones-de-reserva-y-compra/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d4ad966ae5da6078"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A cancelled pre-order is first offered a voucher valid for one year, and the shop may refuse the cancellation.",
+    "he": "על ביטול הזמנה מוקדמת מוצע קודם שובר לשנה, והחנות יכולה לסרב לביטול.",
+    "amount": null,
+    "url": "https://kabenzots.com/condiciones-de-reserva-y-compra/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "af1b62723e0b4c67"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://kabenzots.com/sobre-nosotros/metodos-de-pago/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4 of 5, 6 reviews",
+    "he": "4 מתוך 5, 6 ביקורות",
+    "amount": null,
+    "url": "https://es.trustpilot.com/review/kabenzots.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e94ce53d8c0929a1"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise fast delivery. Some buyers report damaged or badly packed items. A buyer who cancelled a reservation says the EUR 10 deposit was not returned as a voucher.",
+    "he": "קונים משבחים משלוח מהיר. חלק מהקונים מדווחים על מוצרים פגומים או ארוזים גרוע. קונה שביטל הזמנה מוקדמת כותב שלא קיבל שובר על מקדמה של 10 אירו.",
+    "amount": null,
+    "url": "https://es.trustpilot.com/review/kabenzots.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "526128cae415cf0d"
+   }
+  ]
+ }
+}

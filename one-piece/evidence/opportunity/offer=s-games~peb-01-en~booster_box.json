@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:s-games/peb-01-en/booster_box",
+ "title": {
+  "en": "PEB-01 booster box at S-Games",
+  "he": "PEB-01 בוקס בוסטרים ב-S-Games"
+ },
+ "url": "https://s-games.at/products/preorder-tcg-one-piece-card-game-premium-extra-booster-display-peb-01-12-booster-en",
+ "supplier": "s-games",
+ "product": "peb-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T14:44:02.862208Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-tcg-one-piece-card-game-premium-extra-booster-display-peb-01-12-booster-en",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-tcg-one-piece-card-game-premium-extra-booster-display-peb-01-12-booster-en",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 230.00",
+    "he": null,
+    "amount": {
+     "minor": 23000,
+     "currency": "EUR"
+    },
+    "url": "https://s-games.at/products/preorder-tcg-one-piece-card-game-premium-extra-booster-display-peb-01-12-booster-en",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:44:02.862208Z",
+    "last_at": "2026-12-24T14:44:02.862208Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51606583999.1",
+    "last_run": "github:51606583999.1",
+    "confidence": "medium",
+    "fingerprint": "db59889473923a5a"
+   },
+   {
+    "value": "EUR 230.00",
+    "he": null,
+    "amount": {
+     "minor": 23000,
+     "currency": "EUR"
+    },
+    "url": "https://s-games.at/products/preorder-tcg-one-piece-card-game-premium-extra-booster-display-peb-01-12-booster-en",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "db59889473923a5a"
+   }
+  ],
+  "title": [
+   {
+    "value": "Preorder - TCG One Piece Card Game - Premium Extra Booster Display PEB-01 (12 Booster) - EN",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-tcg-one-piece-card-game-premium-extra-booster-display-peb-01-12-booster-en",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:44:30Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "67ddb9beb6abb0b8"
+   }
+  ]
+ }
+}

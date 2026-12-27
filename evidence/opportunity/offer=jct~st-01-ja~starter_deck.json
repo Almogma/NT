@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:jct/st-01-ja/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at JCT Store",
+  "he": "ST-01 חפיסת התחלה ב-JCT Store"
+ },
+ "url": "https://jctstore.jp/en/box/naruto-card-game-starter-deck-st-01",
+ "supplier": "jct",
+ "product": "st-01-ja",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T16:27:47.527546Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://jctstore.jp/en/box/naruto-card-game-starter-deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-26T16:27:47.527546Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "title": [
+   {
+    "value": "NARUTO CARD GAME Starter Deck Naruto Uzumaki [ST-01] (Japanese Ver.)",
+    "he": null,
+    "amount": null,
+    "url": "https://jctstore.jp/en/box/naruto-card-game-starter-deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-0423",
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "6445349a2d7fe4f0"
+   }
+  ]
+ }
+}

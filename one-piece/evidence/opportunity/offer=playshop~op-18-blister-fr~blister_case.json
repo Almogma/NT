@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/op-18-blister-fr/blister_case",
+ "title": {
+  "en": "OP-18 case of blisters at PlayShop",
+  "he": "OP-18 קייס בליסטרים ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/one-piece-case-blister-la-domination-de-dieu-op-18",
+ "supplier": "playshop",
+ "product": "op-18-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-24T18:35:21.761983Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-la-domination-de-dieu-op-18",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:35:21.761983Z",
+    "last_at": "2026-12-24T18:35:21.761983Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51644507629.1",
+    "last_run": "github:51644507629.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-la-domination-de-dieu-op-18",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "title": [
+   {
+    "value": "Case Blister - La Domination de Dieu / OP-18",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-la-domination-de-dieu-op-18",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e2f7f5aafddd6a2b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 138.00",
+    "he": null,
+    "amount": {
+     "minor": 13800,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-la-domination-de-dieu-op-18",
+    "excerpt": null,
+    "first_at": "2026-12-24T18:35:21.761983Z",
+    "last_at": "2026-12-24T18:35:21.761983Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51644507629.1",
+    "last_run": "github:51644507629.1",
+    "confidence": "medium",
+    "fingerprint": "9da3e051ff1d6268"
+   }
+  ]
+ }
+}

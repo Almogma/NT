@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "limited-set-en/asia/starter_set",
+ "title": {
+  "en": "Official price of Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha starter set (asia)",
+  "he": "המחיר הרשמי של Limited Starter Set: Naruto Uzumaki & Sasuke Uchiha ערכת התחלה (asia)"
+ },
+ "url": "https://www.naruto-cardgame.com/asia-en/products/decks/starter-set.php",
+ "supplier": null,
+ "product": "limited-set-en",
+ "unit": "starter_set",
+ "updated_at": "2026-12-23T19:15:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "not_shown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/asia-en/products/decks/starter-set.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-23T19:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "adb30c33c3fb9f91"
+   }
+  ]
+ }
+}

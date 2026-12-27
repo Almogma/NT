@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "carta",
+ "title": {
+  "en": "Carta Distribution",
+  "he": "Carta Distribution"
+ },
+ "url": "https://cartadistribution.com/",
+ "supplier": "carta",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T04:31:42Z",
+ "facts": {
+  "minimum_quantity": [
+   {
+    "value": "Minimum order $250. Sells One Piece, Digimon and Gundam. Makes no claim to be an authorised Bandai distributor.",
+    "he": "הזמנה מינימלית 250 דולר. מוכרים One Piece, Digimon ו-Gundam. לא טוענים שהם מפיץ מורשה של Bandai.",
+    "amount": null,
+    "url": "https://cartadistribution.com/wholesale/asia",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c344a89daf667a6f"
+   }
+  ],
+  "minimum_order": [
+   {
+    "value": "Minimum order $250. Sells One Piece, Digimon and Gundam. Makes no claim to be an authorised Bandai distributor.",
+    "he": "הזמנה מינימלית 250 דולר. מוכרים One Piece, Digimon ו-Gundam. לא טוענים שהם מפיץ מורשה של Bandai.",
+    "amount": null,
+    "url": "https://cartadistribution.com/wholesale/asia",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c344a89daf667a6f"
+   }
+  ],
+  "wholesale_account": [
+   {
+    "value": "A quote binds only after both sides confirm it in writing.",
+    "he": "הצעת מחיר מחייבת רק אחרי ששני הצדדים מאשרים אותה בכתב.",
+    "amount": null,
+    "url": "https://cartadistribution.com/terms",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3af2fcf424803c29"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://cartadistribution.com/",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:chase-station/op-17-blister-en/blister",
+ "title": {
+  "en": "OP-17 blister at Chase Station",
+  "he": "OP-17 בליסטר ב-Chase Station"
+ },
+ "url": "https://chasestation.ca/products/one-piece-op-17-blister-pack",
+ "supplier": "chase-station",
+ "product": "op-17-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-24T19:41:55Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://chasestation.ca/products/one-piece-op-17-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:55Z",
+    "last_at": "2026-12-24T19:41:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 30.00",
+    "he": null,
+    "amount": {
+     "minor": 3000,
+     "currency": "CAD"
+    },
+    "url": "https://chasestation.ca/products/one-piece-op-17-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:55Z",
+    "last_at": "2026-12-24T19:41:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6bd3f57a4ad9af5d"
+   }
+  ],
+  "title": [
+   {
+    "value": "Preorders - One Piece OP-17 Blister Pack",
+    "he": null,
+    "amount": null,
+    "url": "https://chasestation.ca/products/one-piece-op-17-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:55Z",
+    "last_at": "2026-12-24T19:41:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6bbca028e391400b"
+   }
+  ]
+ }
+}

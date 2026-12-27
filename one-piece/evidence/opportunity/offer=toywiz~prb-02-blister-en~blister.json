@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:toywiz/prb-02-blister-en/blister",
+ "title": {
+  "en": "PRB-02 blister at ToyWiz",
+  "he": "PRB-02 בליסטר ב-ToyWiz"
+ },
+ "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+ "supplier": "toywiz",
+ "product": "prb-02-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-24T19:43:10Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 32.99",
+    "he": null,
+    "amount": {
+     "minor": 3299,
+     "currency": "USD"
+    },
+    "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "3f00584101e02d68"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Trading Card Game The Best Vol. 2 SLEEVED Booster Pack PRB-02 [ENGLISH, 10 Cards]",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "67495fd6a4359e98"
+   }
+  ]
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasiacards/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at FantasiaCards",
+  "he": "NT-01 בוקס בוסטרים ב-FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+ "supplier": "fantasiacards",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T12:12:28.287703Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:12:28.287703Z",
+    "last_at": "2026-12-26T12:12:28.287703Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51945903096.1",
+    "last_run": "github:51945903096.1",
+    "confidence": "medium",
+    "fingerprint": "bc0262a1f933d1af"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-25T18:24:00Z",
+    "last_at": "2026-12-25T18:24:00Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:56:00Z",
+    "last_at": "2026-12-25T04:35:08.391940Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": "github:51725339914.1",
+    "confidence": "medium",
+    "fingerprint": "bc0262a1f933d1af"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:56:00Z",
+    "last_at": "2026-12-23T08:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "checkout/add_to_cart": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": "Sold Out",
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": "page",
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "95bfa624a98e043f"
+   }
+  ],
+  "checkout/preorder_open": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": "PRE-ORDERS WILL ONLY START ONCE WE HAVE RECEIVED AN ALLOCATION",
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": "page",
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "80ff7963f7f606e4"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game - Naruto Uzumaki - NT-01 - Display [ENG] (Pre-order - Release: 25.06.27)",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-25T18:24:00Z",
+    "last_at": "2026-12-25T18:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "01966e119b26f4d2"
+   }
+  ]
+ }
+}

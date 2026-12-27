@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:p-rex-hobby/eb-07-en/booster_box",
+ "title": {
+  "en": "EB-07 booster box at P-Rex Hobby",
+  "he": "EB-07 קופסת בוסטרים ב-P-Rex Hobby"
+ },
+ "url": "https://www.prexhobby.com/products/one-piece-cg-eb-07-extra-booster",
+ "supplier": "p-rex-hobby",
+ "product": "eb-07-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-23T13:04:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/one-piece-cg-eb-07-extra-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 190.00",
+    "he": null,
+    "amount": {
+     "minor": 19000,
+     "currency": "CAD"
+    },
+    "url": "https://www.prexhobby.com/products/one-piece-cg-eb-07-extra-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "397750edb8c43f9c"
+   }
+  ],
+  "title": [
+   {
+    "value": "ONE PIECE CG EB-07 EXTRA BOOSTER",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/one-piece-cg-eb-07-extra-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T13:04:00Z",
+    "last_at": "2026-12-23T13:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6e5c7378f93f3bb6"
+   }
+  ]
+ }
+}

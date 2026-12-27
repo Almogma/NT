@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "az-card-games",
+ "title": {
+  "en": "AZ Card & Games",
+  "he": "AZ Card & Games"
+ },
+ "url": "https://www.azcardtrading.it/",
+ "supplier": "az-card-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T15:11:17Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "Stock of a pre-order is not guaranteed until release. If it cannot deliver, it may refund the amount paid.",
+    "he": "המלאי בהזמנה מוקדמת לא מובטח עד ההשקה. אם לא תוכל לספק, ייתכן שתחזיר את הסכום ששולם.",
+    "amount": null,
+    "url": "https://www.azcardtrading.it/pages/faqs",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:03:00Z",
+    "last_at": "2026-12-25T15:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fead26f5e37d654b"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order with a pre-order item cannot be cancelled.",
+    "he": "אי אפשר לבטל הזמנה שיש בה מוצר בהזמנה מוקדמת.",
+    "amount": null,
+    "url": "https://www.azcardtrading.it/pages/faqs",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:03:00Z",
+    "last_at": "2026-12-25T15:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "19e56bb813f55a79"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.azcardtrading.it/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:03:00Z",
+    "last_at": "2026-12-25T15:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "To other countries, EUR 49.99 up to 6 kg and EUR 99.99 above it, without customs and VAT.",
+    "he": "למדינות אחרות, 49.99 אירו עד 6 ק\"ג ו-99.99 אירו מעל, בלי מכס ומע\"מ.",
+    "amount": null,
+    "url": "https://www.azcardtrading.it/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:03:00Z",
+    "last_at": "2026-12-25T15:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ca51f26c9af4b776"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.azcardtrading.it/pages/faqs",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:03:00Z",
+    "last_at": "2026-12-25T15:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.azcardtrading.it/pages/faqs",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:03:00Z",
+    "last_at": "2026-12-25T15:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Sealed goods can be returned within 14 days, at the buyer's cost. Single cards, sale items and pre-orders cannot.",
+    "he": "אפשר להחזיר מוצרים סגורים בתוך 14 יום, על חשבון הקונה. קלפים בודדים, מוצרים במבצע והזמנות מוקדמות לא ניתנים להחזרה.",
+    "amount": null,
+    "url": "https://www.azcardtrading.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:11:17Z",
+    "last_at": "2026-12-25T15:11:17Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6d5d4cc1e7ad5e98"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.azcardtrading.it/pages/faqs",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:11:17Z",
+    "last_at": "2026-12-25T15:11:17Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.6 of 5, 27 reviews",
+    "he": "4.6 מתוך 5, 27 ביקורות",
+    "amount": null,
+    "url": "https://ogameita.it/az-card-games/",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:11:17Z",
+    "last_at": "2026-12-25T15:11:17Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2592e4233310b37a"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Several of the eight quoted reviews praise fast shipping. One buyer says the shop refuses refunds, and that only a PayPal claim got the money back.",
+    "he": "כמה מתוך שמונה הביקורות המצוטטות משבחות משלוח מהיר. קונה אחד כותב שהחנות מסרבת להחזרים, ושרק פנייה ל-PayPal החזירה לו את הכסף.",
+    "amount": null,
+    "url": "https://ogameita.it/az-card-games/",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:11:17Z",
+    "last_at": "2026-12-25T15:11:17Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "58c480107a35d72b"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.7 of 5, 1 reviews",
+    "he": "3.7 מתוך 5, 1 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/azcardtrading.it",
+    "excerpt": null,
+    "first_at": "2026-12-25T15:11:17Z",
+    "last_at": "2026-12-25T15:11:17Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fdb5fb0310666261"
+   }
+  ]
+ }
+}

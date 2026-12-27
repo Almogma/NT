@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tcgisrael/op-13-ja/booster_box",
+ "title": {
+  "en": "OP-13 booster box at TCGisrael",
+  "he": "OP-13 בוקס בוסטרים ב-TCGisrael"
+ },
+ "url": "https://tcgisrael.co.il/products/op-13-carrying-on-his-will-booster-box-japanese",
+ "supplier": "tcgisrael",
+ "product": "op-13-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:04:21Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/op-13-carrying-on-his-will-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:36:05Z",
+    "last_at": "2026-12-24T13:04:21Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 579.00",
+    "he": null,
+    "amount": {
+     "minor": 57900,
+     "currency": "ILS"
+    },
+    "url": "https://tcgisrael.co.il/products/op-13-carrying-on-his-will-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:36:05Z",
+    "last_at": "2026-12-24T13:04:21Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9daba5413c1f8bf5"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "3",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/op-13-carrying-on-his-will-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:36:05Z",
+    "last_at": "2026-12-24T13:04:21Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "1121cfccd5913f0a"
+   }
+  ],
+  "title": [
+   {
+    "value": "בוסטר בוקס וואן פיס יפני OP-13 – Carrying On His Will",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/op-13-carrying-on-his-will-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:36:05Z",
+    "last_at": "2026-12-24T13:04:21Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bd75d18b2d78d612"
+   }
+  ]
+ }
+}

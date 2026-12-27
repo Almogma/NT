@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "universe-tcg",
+ "title": {
+  "en": "Universe TCG",
+  "he": "Universe TCG"
+ },
+ "url": "https://www.universetcg.com/",
+ "supplier": "universe-tcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:21:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "Pre-orders do not guarantee supply. Orders of several units may be reduced, and what is missing is refunded.",
+    "he": "הזמנה מוקדמת לא מבטיחה אספקה. הזמנה של כמה יחידות עשויה להצטמצם, ומה שחסר מוחזר.",
+    "amount": null,
+    "url": "https://www.universetcg.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "be45e1655d0aefe9"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Pre-orders are non-cancellable final sales.",
+    "he": "הזמנות מוקדמות הן מכירה סופית בלי אפשרות ביטול.",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "excerpt": "Pre-orders are Non-Cancellable Final Sales.",
+    "first_at": "2026-12-22T19:41:00Z",
+    "last_at": "2026-12-22T19:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "425c7446461e8f5d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If Universe TCG cancels, the amount is refunded in full to the original payment method.",
+    "he": "אם Universe TCG מבטלת, הסכום מוחזר במלואו לאמצעי התשלום המקורי.",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "excerpt": "the affected amount is refunded in full to the original payment method",
+    "first_at": "2026-12-22T19:41:00Z",
+    "last_at": "2026-12-22T19:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "46d16f588b9aa0a4"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:53:06Z",
+    "last_at": "2026-12-23T19:53:06Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The product page lists PayPal as a payment method.",
+    "he": "בעמוד המוצר PayPal מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "excerpt": "Visa Mastercard PayPal Apple Pay Google Pay",
+    "first_at": "2026-12-22T19:41:00Z",
+    "last_at": "2026-12-22T19:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "294303e4685b61b7"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The product page lists Visa and Mastercard as a payment method.",
+    "he": "בעמוד המוצר כרטיס אשראי מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "excerpt": "Visa Mastercard PayPal Apple Pay Google Pay",
+    "first_at": "2026-12-22T19:41:00Z",
+    "last_at": "2026-12-22T19:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "57268ff90e6d42f3"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "The product page lists Apple Pay as a payment method.",
+    "he": "בעמוד המוצר Apple Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "excerpt": "Visa Mastercard PayPal Apple Pay Google Pay",
+    "first_at": "2026-12-22T19:41:00Z",
+    "last_at": "2026-12-22T19:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3d0791723f382279"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "The product page lists Google Pay as a payment method.",
+    "he": "בעמוד המוצר Google Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "excerpt": "Visa Mastercard PayPal Apple Pay Google Pay",
+    "first_at": "2026-12-22T19:41:00Z",
+    "last_at": "2026-12-22T19:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fb8b47fde7f66c8d"
+   }
+  ],
+  "risks/one_sided_cancellation": [
+   {
+    "value": "The shop may cancel any pre-order while the buyer may not after 24 hours.",
+    "he": "החנות רשאית לבטל כל הזמנה מוקדמת, ואילו הקונה לא יכול לבטל אחרי 24 שעות.",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-22T19:41:00Z",
+    "last_at": "2026-12-22T19:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "911e9f28be0807ce"
+   }
+  ],
+  "risks/price_outlier": [
+   {
+    "value": "Box price is well over twice the €140 to €146 asked by other European shops.",
+    "he": "מחיר הבוקס גבוה ביותר מפי שניים מ-140 עד 146 אירו שמבקשות חנויות אירופיות אחרות.",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "excerpt": null,
+    "first_at": "2026-12-22T19:41:00Z",
+    "last_at": "2026-12-22T19:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b3a32e7f39a946ab"
+   }
+  ],
+  "allocation_terms/basis": [
+   {
+    "value": "Until the shop gets express confirmation of its final allocation, any pre-order may change.",
+    "he": "עד שהחנות מקבלת אישור מפורש להקצאה הסופית, כל הזמנה מוקדמת עשויה להשתנות.",
+    "amount": null,
+    "url": "https://www.universetcg.com/policies/refund-policy",
+    "excerpt": "Until Universe TCG receives express confirmation of the final allocation, any preorder remains subject to change.",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bc8f1b87f9f835c0"
+   }
+  ],
+  "allocation_terms/guaranteed": [
+   {
+    "value": "The policy says that a pre-order is not a guarantee of allocation.",
+    "he": "במדיניות כתוב שהזמנה מוקדמת אינה הבטחה להקצאה.",
+    "amount": null,
+    "url": "https://www.universetcg.com/policies/refund-policy",
+    "excerpt": "not a guarantee of allocation",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ef25ad66b2dc9ce0"
+   }
+  ],
+  "allocation_terms/reducible": [
+   {
+    "value": "An order may be cut, even to zero, if the allocation is too small.",
+    "he": "הזמנה עלולה להצטמצם, גם לאפס, אם ההקצאה קטנה מדי.",
+    "amount": null,
+    "url": "https://www.universetcg.com/policies/refund-policy",
+    "excerpt": "reduced to zero units if allocation is insufficient",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e9171b3d331a552b"
+   }
+  ]
+ }
+}

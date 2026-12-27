@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mi-dulce-japon",
+ "title": {
+  "en": "Mi Dulce Japón",
+  "he": "Mi Dulce Japón"
+ },
+ "url": "https://www.midulcejapon.com/",
+ "supplier": "mi-dulce-japon",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T09:44:07Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "The deposit is MXN 100, and the balance is due by 1 June 2027.",
+    "he": "המקדמה היא 100 פזו מקסיקני, ואת היתרה משלמים עד 1 ביוני 2027.",
+    "amount": null,
+    "url": "https://www.midulcejapon.com/productos/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-preventa-lanzamiento-25-jun-2027-precio-final-2600-mxn-y30i2/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6282ec2e60b686a8"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.midulcejapon.com/",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:44:07Z",
+    "last_at": "2026-12-26T09:44:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ]
+ }
+}

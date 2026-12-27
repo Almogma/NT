@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "israelpokecards",
+ "title": {
+  "en": "IsraelPokeCards",
+  "he": "IsraelPokeCards"
+ },
+ "url": "https://pokecards.co.il/",
+ "supplier": "israelpokecards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T11:34:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://pokecards.co.il/c/one-piece",
+    "excerpt": "משלוח לכל הארץ ₪59",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d39659b6c19a6e36"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Nationwide shipping costs ILS 59.",
+    "he": "משלוח לכל הארץ עולה 59 ש\"ח.",
+    "amount": null,
+    "url": "https://pokecards.co.il/c/one-piece",
+    "excerpt": "משלוח לכל הארץ ₪59",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "69c9665b9269eaad"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Accepts Visa, Mastercard and Isracard.",
+    "he": "מקבלים Visa, Mastercard ו-Isracard.",
+    "amount": null,
+    "url": "https://pokecards.co.il/c/one-piece",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d97cf4c225928e45"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Accepts bank transfer.",
+    "he": "מקבלים העברה בנקאית.",
+    "amount": null,
+    "url": "https://pokecards.co.il/c/one-piece",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "503f94e25c244e5e"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order can be cancelled for a full refund until it ships.",
+    "he": "אפשר לבטל הזמנה מוקדמת ולקבל החזר מלא כל עוד לא נשלחה.",
+    "amount": null,
+    "url": "https://pokecards.co.il/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4f03477098f58371"
+   }
+  ]
+ }
+}

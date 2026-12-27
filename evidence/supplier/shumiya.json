@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "shumiya",
+ "title": {
+  "en": "Shumiya",
+  "he": "Shumiya"
+ },
+ "url": "https://shumiya.com.hk/",
+ "supplier": "shumiya",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "A full refund if the supplier does not deliver the item. A delay is not refunded.",
+    "he": "החזר מלא אם הספק לא מספק את המוצר. על עיכוב אין החזר.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "60d342a75d8b3d84"
+   }
+  ],
+  "allocation_terms/basis": [
+   {
+    "value": "The shop says that the maker or its supplier may not deliver everything.",
+    "he": "החנות כותבת שייתכן שהיצרן או הספק שלה לא יספקו הכול.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+    "excerpt": "如果因生產商或供應商未能全數供貨",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e3ed21e2d1fcd7ed"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "If the maker or supplier does not deliver, everything paid is returned.",
+    "he": "אם היצרן או הספק לא מספקים, כל התשלום מוחזר.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+    "excerpt": "所有貨款將獲全數退回",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3eb865b3bc784c8a"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "No refund is given unless the maker or supplier fails to deliver.",
+    "he": "אין החזר, אלא אם היצרן או הספק לא סיפקו.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+    "excerpt": "除非商品因生產商或供應商問題未能供貨，否則恕不能安排退款",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "089c43854f9c88fb"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "SF Express",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e79999f757635348"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/pages/shipping",
+    "excerpt": "Shumiya 趣味家網上商店只提供本地送貨服務，不設海外運送。",
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "98d249992a0f2712"
+   }
+  ]
+ }
+}

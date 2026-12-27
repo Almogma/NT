@@ -1,0 +1,244 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "fantasiacards",
+ "title": {
+  "en": "FantasiaCards",
+  "he": "FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/",
+ "supplier": "fantasiacards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:21:00Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "B2B trading card enquiries go to a separate address.",
+    "he": "פניות B2B על קלפים נשלחות לכתובת נפרדת.",
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": "B2B TCG products: b2b@fantasiacards.de",
+    "first_at": "2026-12-23T08:56:00Z",
+    "last_at": "2026-12-23T08:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "74152383330f928b"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Pre-orders start only after an allocation is received. 12 displays make a sealed case.",
+    "he": "הזמנות מוקדמות נפתחות רק אחרי קבלת הקצאה. 12 בוקסים הם קייס אטום.",
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:56:00Z",
+    "last_at": "2026-12-23T08:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d99adac08219d2a9"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:31:40Z",
+    "last_at": "2026-12-23T19:31:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:31:40Z",
+    "last_at": "2026-12-23T19:31:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "de3000939bef391a"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is in the product page's payment list.",
+    "he": "PayPal מופיע ברשימת אמצעי התשלום בעמוד המוצר.",
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": "PayPal",
+    "first_at": "2026-12-23T08:56:00Z",
+    "last_at": "2026-12-23T08:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1753c53562fa2ba1"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The product page lists Visa and Mastercard.",
+    "he": "בעמוד המוצר מופיע כרטיס אשראי.",
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:56:00Z",
+    "last_at": "2026-12-23T08:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f64e27c7c83f57f6"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "The product page lists Klarna.",
+    "he": "בעמוד המוצר מופיע Klarna.",
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:56:00Z",
+    "last_at": "2026-12-23T08:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0c99e3d11722913f"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "The product page lists Apple Pay.",
+    "he": "בעמוד המוצר מופיע Apple Pay.",
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:56:00Z",
+    "last_at": "2026-12-23T08:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9a98fee1ffc3352c"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "The product page lists Google Pay.",
+    "he": "בעמוד המוצר מופיע Google Pay.",
+    "amount": null,
+    "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
+    "excerpt": null,
+    "first_at": "2026-12-23T08:56:00Z",
+    "last_at": "2026-12-23T08:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "72d26b62d7775f73"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.5 of 5, 305 reviews",
+    "he": "4.5 מתוך 5, 305 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/fantasiacards.de",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "122c56a6def9104a"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "On time, with packs in good condition. Buyers describe the products as genuine. One booster looked re-sealed to the buyer. The store asked for more by bank transfer after accepting a discount code. The order was cancelled. The refund for that order came quickly.",
+    "he": "בזמן, וחבילות במצב טוב. קונים מתארים את המוצרים כמקוריים. בוסטר אחד נראה לקונה כאילו נסגר מחדש. החנות ביקשה תוספת בהעברה בנקאית אחרי שקיבלה קוד הנחה. ההזמנה בוטלה. ההחזר על אותה הזמנה הגיע מהר.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/fantasiacards.de",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "cca512b484d5fbf9"
+   }
+  ]
+ }
+}

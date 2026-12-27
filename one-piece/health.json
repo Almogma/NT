@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "worker": {
+  "status": "ok",
+  "last_ok_at": "2026-12-27T00:00:36.457870Z",
+  "next_at": "2026-12-27T00:30:36.457870Z",
+  "down_since": null
+ },
+ "stopped_after_minutes": 75,
+ "due_at": "2026-12-26T23:27:45.146227Z",
+ "queue": {
+  "waiting": 0,
+  "retrying": 0,
+  "dead": 0,
+  "oldest_at": null
+ },
+ "delivery": [
+  {
+   "channel": "discord",
+   "sent_24h": 0,
+   "failed_24h": 0,
+   "last_error": null
+  }
+ ],
+ "latency_minutes": {
+  "median": 3243,
+  "p90": 3566
+ },
+ "usage": [
+  {
+   "name": "passes",
+   "used": 52,
+   "limit": null,
+   "period": "day"
+  },
+  {
+   "name": "pages_read",
+   "used": 684,
+   "limit": null,
+   "period": "day"
+  },
+  {
+   "name": "monitor_minutes",
+   "used": 82,
+   "limit": null,
+   "period": "day"
+  }
+ ],
+ "counts": {
+  "stores": 30,
+  "products": 58,
+  "sources_ok": 84,
+  "sources_failing": 43,
+  "sources_waiting": 58,
+  "pending_verification": 80
+ },
+ "incidents": []
+}

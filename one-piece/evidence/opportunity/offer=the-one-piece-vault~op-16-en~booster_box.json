@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-one-piece-vault/op-16-en/booster_box",
+ "title": {
+  "en": "OP-16 booster box at The One Piece Vault",
+  "he": "OP-16 בוקס בוסטרים ב-The One Piece Vault"
+ },
+ "url": "https://www.theonepiecevault.com/products/op-16-the-time-of-battle-booster-box-display-english",
+ "supplier": "the-one-piece-vault",
+ "product": "op-16-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:41:49Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-16-the-time-of-battle-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:41:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 176.00",
+    "he": null,
+    "amount": {
+     "minor": 17600,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-16-the-time-of-battle-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:41:49Z",
+    "last_at": "2026-12-24T13:41:49Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b4887719fe8164c3"
+   },
+   {
+    "value": "USD 180.00",
+    "he": null,
+    "amount": {
+     "minor": 18000,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-16-the-time-of-battle-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T02:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "3553a07f7fe033c6"
+   }
+  ],
+  "title": [
+   {
+    "value": "OP-16 The Time of Battle Booster Box Display (ENGLISH)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/op-16-the-time-of-battle-booster-box-display-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T02:33:00Z",
+    "last_at": "2026-12-24T13:41:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a4608fdd6eab5c5b"
+   }
+  ]
+ }
+}

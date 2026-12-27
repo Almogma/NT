@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kira-cards",
+ "title": {
+  "en": "Kira Cards",
+  "he": "Kira Cards"
+ },
+ "url": "https://www.kira-cards.com/en",
+ "supplier": "kira-cards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T04:31:42Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kira-cards.com/en/shipping",
+    "excerpt": "We deliver within Thailand only.",
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "387b7666d3aac976"
+   },
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kira-cards.com/en",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:05:00Z",
+    "last_at": "2026-12-23T11:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kira-cards.com/en",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:05:00Z",
+    "last_at": "2026-12-23T11:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order cannot be cancelled once the shop has begun to handle it.",
+    "he": "אי אפשר לבטל הזמנה מוקדמת אחרי שהחנות התחילה לטפל בה.",
+    "amount": null,
+    "url": "https://www.kira-cards.com/en/returns",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "939a36bffddc565f"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened sealed boxes can be returned within 7 days of delivery. The buyer pays the postage back.",
+    "he": "בוקס אטום שלא נפתח אפשר להחזיר בתוך 7 ימים מהמסירה. הקונה משלם על המשלוח חזרה.",
+    "amount": null,
+    "url": "https://www.kira-cards.com/en/returns",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "06b4ddbeb8baab28"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Thailand Post",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kira-cards.com/en/shipping",
+    "excerpt": "We deliver within Thailand only.",
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6171f874c44cbd12"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are accepted with no added fee.",
+    "he": "מקבלת כרטיסי אשראי בלי תוספת.",
+    "amount": null,
+    "url": "https://www.kira-cards.com/en/terms",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4f2339e6dc786398"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal adds 5% to the order total.",
+    "he": "תשלום ב-PayPal מוסיף 5% לסכום ההזמנה.",
+    "amount": null,
+    "url": "https://www.kira-cards.com/en/terms",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b661a7cd21976924"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "PromptPay, the Thai bank transfer by QR code.",
+    "he": "PromptPay, העברה בנקאית תאילנדית בקוד QR.",
+    "amount": null,
+    "url": "https://www.kira-cards.com/en/terms",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "64d7826083522463"
+   }
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:jed-cards/op-18-en/booster_box",
+ "title": {
+  "en": "OP-18 booster box at JED Cards",
+  "he": "OP-18 קופסת בוסטרים ב-JED Cards"
+ },
+ "url": "https://www.jedcards.com/product/the-dominance-of-god-booster-box-op18/",
+ "supplier": "jed-cards",
+ "product": "op-18-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T11:48:37Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.jedcards.com/product/the-dominance-of-god-booster-box-op18/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:48:37Z",
+    "last_at": "2026-12-24T11:48:37Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "title": [
+   {
+    "value": "The Dominance of God Booster Box (OP18)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.jedcards.com/product/the-dominance-of-god-booster-box-op18/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:48:37Z",
+    "last_at": "2026-12-24T11:48:37Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d3990cf7e90e4fe2"
+   }
+  ]
+ }
+}

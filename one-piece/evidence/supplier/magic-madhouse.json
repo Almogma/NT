@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "magic-madhouse",
+ "title": {
+  "en": "Magic Madhouse",
+  "he": "Magic Madhouse"
+ },
+ "url": "https://magicmadhouse.co.uk/",
+ "supplier": "magic-madhouse",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T09:31:19Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "4.7 of 5, 45,806 reviews",
+    "he": "4.7 מתוך 5, 45,806 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/www.magicmadhouse.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dfeb8d52c5fee8f4"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise fast delivery. Buyers praise careful packing. Some buyers received bent cards or damaged boxes.",
+    "he": "קונים משבחים משלוח מהיר. קונים משבחים אריזה קפדנית. חלק מהקונים קיבלו קלפים כפופים או אריזות פגומות.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/www.magicmadhouse.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "252e27296e51ca21"
+   }
+  ]
+ }
+}

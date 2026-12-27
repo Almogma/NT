@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "najada-games",
+ "title": {
+  "en": "Najáda",
+  "he": "Najáda"
+ },
+ "url": "https://www.najada.games/",
+ "supplier": "najada-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:59:04Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.najada.games/en/shopping/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:52:00Z",
+    "last_at": "2026-12-26T08:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "The exact price is calculated in the cart by weight and value.",
+    "he": "המחיר המדויק מחושב בסל לפי משקל וערך.",
+    "amount": null,
+    "url": "https://www.najada.games/en/shopping/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:52:00Z",
+    "last_at": "2026-12-26T08:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9e4baea384ac3f28"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.najada.games/en/shopping/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:52:00Z",
+    "last_at": "2026-12-26T08:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.najada.games/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.najada.games/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.8 of 5, 1,299 reviews",
+    "he": "4.8 מתוך 5, 1,299 ביקורות",
+    "amount": null,
+    "url": "https://obchody.heureka.cz/najada-games/recenze/?f=4",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "61ffe69c492dd392"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Fast delivery is what buyers praise most. Buyers praise the communication. Buyers praise the packing. One buyer writes that prices are higher than elsewhere.",
+    "he": "משלוח מהיר הוא הדבר שקונים משבחים יותר מכול. קונים משבחים את התקשורת. קונים משבחים את האריזה. קונה אחד כותב שהמחירים גבוהים מאשר במקומות אחרים.",
+    "amount": null,
+    "url": "https://obchody.heureka.cz/najada-games/recenze/?f=4",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "4b34bdfb39e24129"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 381 reviews",
+    "he": "4.7 מתוך 5, 381 ביקורות",
+    "amount": null,
+    "url": "https://www.recenzer.cz/obchod/najada-games/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "832ce1670b9970b9"
+   }
+  ]
+ }
+}

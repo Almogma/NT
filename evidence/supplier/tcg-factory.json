@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcg-factory",
+ "title": {
+  "en": "TCG Factory",
+  "he": "TCG Factory"
+ },
+ "url": "https://tcgfactory.com/en/",
+ "supplier": "tcg-factory",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T00:37:00Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Some products are sold to shops and distributors only, and there is a customer registration page.",
+    "he": "חלק מהמוצרים נמכרים רק לחנויות ולמפיצים, ויש עמוד הרשמת לקוחות.",
+    "amount": null,
+    "url": "https://tcgfactory.com/en/",
+    "excerpt": "Only shops and distributors",
+    "first_at": "2026-12-23T19:31:40Z",
+    "last_at": "2026-12-23T19:31:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "caf10d0ad3776d77"
+   }
+  ],
+  "allocation": [
+   {
+    "value": "Shops that name it as their distributor and plan launch events with it come first. No guaranteed minimum has been confirmed.",
+    "he": "עדיפות לחנויות שבוחרות בו כמפיץ ומתכננות איתו אירועי השקה. כמות מינימלית מובטחת עוד לא אושרה.",
+    "amount": null,
+    "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:24:00Z",
+    "last_at": "2026-12-23T12:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9553783d12f5130d"
+   }
+  ],
+  "allocation_terms/basis/nt-01-en": [
+   {
+    "value": "Takes NT-01 pre-orders from shops until 4 January 2027, subject to allocation.",
+    "he": "מקבל הזמנות מוקדמות של NT-01 מחנויות עד 4 בינואר 2027, בכפוף להקצאה.",
+    "amount": null,
+    "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:24:00Z",
+    "last_at": "2026-12-25T00:37:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "44d3596e607ca399"
+   }
+  ],
+  "allocation_terms/guaranteed/nt-01-en": [
+   {
+    "value": "Shops that name it as their distributor and plan launch events with it come first. No guaranteed minimum has been confirmed.",
+    "he": "עדיפות לחנויות שבוחרות בו כמפיץ ומתכננות איתו אירועי השקה. כמות מינימלית מובטחת עוד לא אושרה.",
+    "amount": null,
+    "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:24:00Z",
+    "last_at": "2026-12-25T00:37:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9553783d12f5130d"
+   }
+  ]
+ }
+}

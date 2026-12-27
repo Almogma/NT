@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "pixel-hub",
+ "title": {
+  "en": "Pixel Hub",
+  "he": "Pixel Hub"
+ },
+ "url": "https://pixel-hub.co.uk/",
+ "supplier": "pixel-hub",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:53:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://pixel-hub.co.uk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://pixel-hub.co.uk/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://pixel-hub.co.uk/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.7 of 5, 60 reviews",
+    "he": "3.7 מתוך 5, 60 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/pixel-hub.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:50:00Z",
+    "last_at": "2026-12-23T20:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e0ac075c9df1e20d"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery and good packaging. Support solved problems, once with a refund. Late orders with no answer to messages. An order was cancelled and the price then rose by £15.",
+    "he": "משלוח מהיר ואריזה טובה. התמיכה פתרה בעיות, פעם אחת עם החזר כספי. הזמנות באיחור בלי מענה להודעות. הזמנה בוטלה, ואז המחיר עלה ב-15 ליש״ט.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/pixel-hub.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:50:00Z",
+    "last_at": "2026-12-23T20:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "3c276092ca9a134e"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://pixel-hub.co.uk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "origin": [
+   {
+    "value": "GB",
+    "he": null,
+    "amount": null,
+    "url": "https://pixel-hub.co.uk/policies/shipping-policy",
+    "excerpt": "All orders shipped from the UK.",
+    "first_at": "2026-12-24T07:53:00Z",
+    "last_at": "2026-12-24T07:53:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "642d7a2ef27a2767"
+   }
+  ]
+ }
+}

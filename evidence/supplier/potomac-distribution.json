@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "potomac-distribution",
+ "title": {
+  "en": "Potomac Distribution",
+  "he": "Potomac Distribution"
+ },
+ "url": "https://www.potomacdist.com/",
+ "supplier": "potomac-distribution",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T22:12:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order takes a 10% deposit. The other 90% is charged when it ships.",
+    "he": "הזמנה מוקדמת דורשת מקדמה של 10%. שאר 90% נגבים במשלוח.",
+    "amount": null,
+    "url": "https://www.potomacdist.com/terms.asp",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "61ccff9a198b8f4f"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "All sales are final, pre-orders included. A pre-order more than 60 days late can be dropped at no cost.",
+    "he": "כל המכירות סופיות, כולל הזמנות מוקדמות. הזמנה מוקדמת שמתעכבת יותר מ-60 יום אפשר לבטל בלי עלות.",
+    "amount": null,
+    "url": "https://www.potomacdist.com/terms.asp",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6edb9a1ebfddda4a"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.potomacdist.com/intlship.asp",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, FedEx, USPS",
+    "he": null,
+    "amount": null,
+    "url": "https://www.potomacdist.com/intlship.asp",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "00d81748ab225de6"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Abroad, 2 to 21 days by service.",
+    "he": "לחו\"ל, 2 עד 21 ימים לפי סוג המשלוח.",
+    "amount": null,
+    "url": "https://www.potomacdist.com/terms.asp",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a6592fabcd683a11"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays import tax and duty.",
+    "he": "הקונה משלם מכס ומיסי יבוא.",
+    "amount": null,
+    "url": "https://www.potomacdist.com/terms.asp",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ee80f3d51cb806f1"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.potomacdist.com/detail.asp?itemid=opp1bc",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2026-12-24T21:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://www.potomacdist.com/terms.asp",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55e8168770782ecc"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards with no surcharge.",
+    "he": "מקבלת כרטיסי אשראי בלי תוספת.",
+    "amount": null,
+    "url": "https://www.potomacdist.com/terms.asp",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:56:00Z",
+    "last_at": "2026-12-24T21:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "97fdc3902c3b04de"
+   }
+  ],
+  "deposit": [
+   {
+    "value": "The 10% deposit is returned only if the manufacturer cancels the product.",
+    "he": "המקדמה של 10% מוחזרת רק אם היצרן מבטל את המוצר.",
+    "amount": null,
+    "url": "https://www.potomacdist.com/terms.asp",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "95466f019f4b3614"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 46 reviews",
+    "he": "4.7 מתוך 5, 46 ביקורות",
+    "amount": null,
+    "url": "https://reviews.birdeye.com/potomac-distribution-166600321341252",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9a1d7b56cc96361e"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "A repeat buyer says all sealed products came in great shape. Repeated online orders were fast and accurate. Good prices for buying in quantity.",
+    "he": "קונה חוזר מספר שכל המוצרים האטומים הגיעו במצב מצוין. הזמנות חוזרות באתר היו מהירות ומדויקות. מחירים טובים לקנייה בכמות.",
+    "amount": null,
+    "url": "https://reviews.birdeye.com/potomac-distribution-166600321341252",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c2d83de904d3f8a0"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.3 of 5, 9 reviews",
+    "he": "4.3 מתוך 5, 9 ביקורות",
+    "amount": null,
+    "url": "https://business.walmart.com/seller/101038853?itemId=925726835",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:12:00Z",
+    "last_at": "2026-12-24T22:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "108918ffdc8aae2f"
+   }
+  ]
+ }
+}

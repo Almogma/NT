@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcg-zielona",
+ "title": {
+  "en": "TCG Zielona",
+  "he": "TCG Zielona"
+ },
+ "url": "https://tcg-zielona.pl/",
+ "supplier": "tcg-zielona",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:48:36Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A buyer may withdraw within 14 days of delivery, except for opened sealed products.",
+    "he": "אפשר לבטל עד 14 יום מהמסירה, חוץ ממוצרים אטומים שנפתחו.",
+    "amount": null,
+    "url": "https://tcg-zielona.pl/polityka-prywatnosci-i-regulamin/",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:35:00Z",
+    "last_at": "2026-12-26T22:35:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7a024e9b779e6eea"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://tcg-zielona.pl/polityka-prywatnosci-i-regulamin/",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:35:00Z",
+    "last_at": "2026-12-26T22:35:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://tcg-zielona.pl/polityka-prywatnosci-i-regulamin/",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:35:00Z",
+    "last_at": "2026-12-26T22:35:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Takes Autopay and BLIK, two Polish payment services.",
+    "he": "מקבלת Autopay ו-BLIK, שני שירותי תשלום פולניים.",
+    "amount": null,
+    "url": "https://tcg-zielona.pl/polityka-prywatnosci-i-regulamin/",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:35:00Z",
+    "last_at": "2026-12-26T22:35:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "583f737b8663b434"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "5 of 5, 26 reviews",
+    "he": "5 מתוך 5, 26 ביקורות",
+    "amount": null,
+    "url": "https://www.top100.pl/company/17237245/tcg-zielona-karty-kolekcjonerskie",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:48:36Z",
+    "last_at": "2026-12-26T22:48:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0c1f8d6839122a1c"
+   }
+  ]
+ }
+}

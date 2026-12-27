@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:oupi/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Oupi",
+  "he": "ST-01 חפיסת התחלה ב-Oupi"
+ },
+ "url": "https://oupi.eu/en/naruto-starter-decks/8609-naruto-uzumaki-beginners-deck-st-01-english-naruto-card-game.html",
+ "supplier": "oupi",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T23:58:40.665373Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/naruto-starter-decks/8609-naruto-uzumaki-beginners-deck-st-01-english-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-26T23:58:40.665373Z",
+    "times": 103,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:52028275772.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 23.33",
+    "he": null,
+    "amount": {
+     "minor": 2333,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/naruto-starter-decks/8609-naruto-uzumaki-beginners-deck-st-01-english-naruto-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2026-12-26T23:58:40.665373Z",
+    "times": 103,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51564782017.1",
+    "last_run": "github:52028275772.1",
+    "confidence": "medium",
+    "fingerprint": "d16b301c2c495a01"
+   },
+   {
+    "value": "EUR 23.33",
+    "he": null,
+    "amount": {
+     "minor": 2333,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d16b301c2c495a01"
+   }
+  ]
+ }
+}

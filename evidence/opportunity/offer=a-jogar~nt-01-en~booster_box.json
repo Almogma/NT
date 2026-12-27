@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:a-jogar/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at A Jogar É Que A Gente Se Entende",
+  "he": "NT-01 בוקס בוסטרים ב-A Jogar É Que A Gente Se Entende"
+ },
+ "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+ "supplier": "a-jogar",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T20:26:25.955954Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:26:41.082963Z",
+    "last_at": "2026-12-26T20:26:25.955954Z",
+    "times": 14,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51669855506.1",
+    "last_run": "github:52003847470.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T06:55:00Z",
+    "last_at": "2026-12-24T13:43:43Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 134.99",
+    "he": null,
+    "amount": {
+     "minor": 13499,
+     "currency": "EUR"
+    },
+    "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:26:41.082963Z",
+    "last_at": "2026-12-26T20:26:25.955954Z",
+    "times": 14,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51669855506.1",
+    "last_run": "github:52003847470.1",
+    "confidence": "medium",
+    "fingerprint": "052498c471e0c140"
+   },
+   {
+    "value": "EUR 134.99",
+    "he": null,
+    "amount": {
+     "minor": 13499,
+     "currency": "EUR"
+    },
+    "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T06:55:00Z",
+    "last_at": "2026-12-24T13:43:43Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "052498c471e0c140"
+   }
+  ]
+ }
+}

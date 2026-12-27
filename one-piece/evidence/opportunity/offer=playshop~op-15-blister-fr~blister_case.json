@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/op-15-blister-fr/blister_case",
+ "title": {
+  "en": "OP-15 case of blisters at PlayShop",
+  "he": "OP-15 קייס בליסטרים ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+ "supplier": "playshop",
+ "product": "op-15-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-24T13:40:39Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:40:39Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 176.00",
+    "he": null,
+    "amount": {
+     "minor": 17600,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:40:39Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "69fe4de716f224f9"
+   }
+  ],
+  "title": [
+   {
+    "value": "Case Blister - Aventure sur l'Île de Dieu / OP15-EB04",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:40:39Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e42306cd937aa8cf"
+   }
+  ]
+ }
+}

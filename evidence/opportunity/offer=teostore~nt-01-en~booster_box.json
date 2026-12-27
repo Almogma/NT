@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:teostore/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at TeoStore",
+  "he": "NT-01 קופסת בוסטרים ב-TeoStore"
+ },
+ "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+ "supplier": "teostore",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-23T17:43:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 149.90",
+    "he": null,
+    "amount": {
+     "minor": 14990,
+     "currency": "EUR"
+    },
+    "url": "https://teostore.it/products/naruto-card-game-nt-01-booster-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d77ea43038655971"
+   }
+  ]
+ }
+}

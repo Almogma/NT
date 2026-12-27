@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:pochacards/nt-01-ja/booster_case",
+ "title": {
+  "en": "NT-01 sealed case at PochaCards",
+  "he": "NT-01 קייס סגור ב-PochaCards"
+ },
+ "url": "https://www.pochacards.com/shop/box-nt-01",
+ "supplier": "pochacards",
+ "product": "nt-01-ja",
+ "unit": "booster_case",
+ "updated_at": "2026-12-26T16:27:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:35:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "HKD 4,800.00",
+    "he": null,
+    "amount": {
+     "minor": 480000,
+     "currency": "HKD"
+    },
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:35:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "59b9f594bb599d18"
+   }
+  ]
+ }
+}

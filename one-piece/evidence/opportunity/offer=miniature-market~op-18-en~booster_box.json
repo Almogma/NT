@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:miniature-market/op-18-en/booster_box",
+ "title": {
+  "en": "OP-18 booster box at Miniature Market",
+  "he": "OP-18 בוקס בוסטרים ב-Miniature Market"
+ },
+ "url": "https://www.miniaturemarket.com/One-Piece-TCG-The-Dominance-of-God-OP-18-Booster-Box-24-New-Arrival/BAN2873812-BOX",
+ "supplier": "miniature-market",
+ "product": "op-18-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T16:44:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-The-Dominance-of-God-OP-18-Booster-Box-24-New-Arrival/BAN2873812-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:44:00Z",
+    "last_at": "2026-12-24T16:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 159.99",
+    "he": null,
+    "amount": {
+     "minor": 15999,
+     "currency": "USD"
+    },
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-The-Dominance-of-God-OP-18-Booster-Box-24-New-Arrival/BAN2873812-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:44:00Z",
+    "last_at": "2026-12-24T16:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "fec750c048a0431b"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "4",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-The-Dominance-of-God-OP-18-Booster-Box-24-New-Arrival/BAN2873812-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:44:00Z",
+    "last_at": "2026-12-24T16:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7de1555df0c27003"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece TCG: The Dominance of God [OP-18] - Booster Box (24) (New Arrival)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-The-Dominance-of-God-OP-18-Booster-Box-24-New-Arrival/BAN2873812-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:44:00Z",
+    "last_at": "2026-12-24T16:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e7c5db774a90df03"
+   }
+  ]
+ }
+}

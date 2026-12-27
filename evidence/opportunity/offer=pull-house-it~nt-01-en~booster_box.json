@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:pull-house-it/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Pull House",
+  "he": "NT-01 בוקס בוסטרים ב-Pull House"
+ },
+ "url": "https://www.pullhouse.it/products/naruto-card-game-enter-nt01-eng-box-24-buste",
+ "supplier": "pull-house-it",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T07:50:30Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pullhouse.it/products/naruto-card-game-enter-nt01-eng-box-24-buste",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 150.00",
+    "he": null,
+    "amount": {
+     "minor": 15000,
+     "currency": "EUR"
+    },
+    "url": "https://www.pullhouse.it/products/naruto-card-game-enter-nt01-eng-box-24-buste",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b03cf2e1255a9d37"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pullhouse.it/products/naruto-card-game-enter-nt01-eng-box-24-buste",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ]
+ }
+}
