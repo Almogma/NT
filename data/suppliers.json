@@ -30778,7 +30778,19 @@
         "url": "https://comicstores.es/especial/condiciones-de-venta"
       }
     ],
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://comicstores.es/especial/condiciones-de-venta",
+          "checked_at": "2026-12-27T22:28:00Z",
+          "kind": "retailer_page",
+          "text": "The terms speak of the credit card used for the purchase. They list no other method.",
+          "text_he": "התנאים מזכירים את כרטיס האשראי ששימש לקנייה. שיטות אחרות לא מפורטות בהם.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://comicstores.es/especial/condiciones-de-venta",
@@ -39859,11 +39871,39 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
-      "carriers": [],
-      "cost": null,
-      "delivery_time": null,
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://gameroom.lt/en/content/1-delivery",
+          "checked_at": "2026-12-27T22:28:00Z",
+          "kind": "retailer_page",
+          "text": "The delivery page gives prices for Lithuanian couriers and parcel lockers and names no other country. Israel and the US are not mentioned.",
+          "text_he": "עמוד המשלוחים מציג מחירים לשליחים וללוקרים בליטא ולא מזכיר אף מדינה אחרת. ישראל וארה\"ב לא מוזכרות.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "DPD",
+        "Venipak",
+        "Omniva",
+        "LP Express"
+      ],
+      "cost": {
+        "url": "https://gameroom.lt/en/content/1-delivery",
+        "checked_at": "2026-12-27T22:28:00Z",
+        "kind": "retailer_page",
+        "text": "From EUR 2 to a parcel locker and from EUR 5 by courier. No price for sending abroad.",
+        "text_he": "מ-2 אירו ללוקר ומ-5 אירו עם שליח. אין מחיר למשלוח לחו\"ל.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://gameroom.lt/en/content/1-delivery",
+        "checked_at": "2026-12-27T22:28:00Z",
+        "kind": "retailer_page",
+        "text": "One to five business days, by carrier.",
+        "text_he": "יום עד חמישה ימי עסקים, לפי חברת המשלוחים.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -41782,7 +41822,26 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "order@gtm.hk",
+        "source": {
+          "url": "https://www.gtm.hk/about/terms",
+          "checked_at": "2026-12-27T22:28:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+852 3571 9437",
+        "source": {
+          "url": "https://www.gtm.hk/about/terms",
+          "checked_at": "2026-12-27T22:28:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
@@ -41919,6 +41978,15 @@
         "kind": "retailer_page",
         "text": "If the shop cannot supply an item, it refunds it. Prices may change.",
         "text_he": "אם החנות לא יכולה לספק מוצר, היא מחזירה את הכסף. המחירים עשויים להשתנות.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.gtm.hk/about/terms",
+        "checked_at": "2026-12-27T22:28:00Z",
+        "kind": "retailer_page",
+        "text": "When the shop cancels an order it refunds within 7 days. Buyers without a Hong Kong bank account pay the transfer fees.",
+        "text_he": "כשהחנות מבטלת הזמנה היא מחזירה את הכסף תוך 7 ימים. קונה בלי חשבון בנק בהונג קונג משלם את עמלות ההעברה.",
         "quote": null,
         "topic": "refund"
       }

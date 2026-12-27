@@ -2256,13 +2256,7 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/jctstore.jp",
-    "rating": 4.0,
     "scale": 5,
-    "count": 4,
-    "recent_count": 4,
-    "one_star_percent": 0,
-    "as_of": "2026-12-23T20:32:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "international",
@@ -2284,7 +2278,23 @@
     "caution": {
      "en": "Very few reviews, so the rating says little.",
      "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
-    }
+    },
+    "as_of": "2026-12-27T22:28:58Z",
+    "checked_at": "2026-12-27T22:28:58Z",
+    "rating": 4.0,
+    "count": 3,
+    "recent_count": 3,
+    "one_star_percent": 0,
+    "history": [
+     {
+      "as_of": "2026-12-23T20:32:00Z",
+      "checked_at": "2026-12-23T20:32:00Z",
+      "rating": 4.0,
+      "count": 4,
+      "recent_count": 4,
+      "one_star_percent": 0
+     }
+    ]
    }
   ],
   "findings": [],
@@ -17631,6 +17641,24 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2009-12-19"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "gethemall-hk",
+  "checked_at": "2026-12-27T22:28:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.gtm.hk/about/terms",
+    "checked_at": "2026-12-27T22:28:00Z",
+    "kind": "retailer_page",
+    "text": "The shop's terms name Gethemall (HK) Ltd. The company was not checked in the register.",
+    "text_he": "בתנאי החנות מופיעה החברה Gethemall (HK) Ltd. החברה לא נבדקה במרשם.",
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],

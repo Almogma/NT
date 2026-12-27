@@ -640,5 +640,30 @@
     "deposit": null,
     "deadline": null,
     "status": "unverified"
+  },
+  {
+    "id": "roadmap-2027-28",
+    "channel": "x-andycollectz",
+    "url": "https://x.com/AndyCollectz/status/2134214056873762950",
+    "also_at": [
+      "https://pokecop.com/blog/naruto-card-game-nt-01-enter-naruto-uzumaki-display-decks-double-pack"
+    ],
+    "published_on": "2026-12-19",
+    "discovered_at": "2026-12-27T22:28:00Z",
+    "checked_at": "2026-12-27T22:28:00Z",
+    "language": "en",
+    "original": "Official Bandai Naruto TCG Roadmap for 2027-28.",
+    "summary": {
+      "en": "A roadmap attributed to Bandai has later boosters NT-02 in September 2027, NT-03 in December 2027 and NT-04 in March 2028, and world finals in March 2028. Bandai's own English pages do not list these sets yet.",
+      "he": "לוח תכנון שמיוחס ל-Bandai כולל בוסטרים נוספים: NT-02 בספטמבר 2027, ‏NT-03 בדצמבר 2027 ו-NT-04 במרץ 2028, וגמר עולמי במרץ 2028. באתר של Bandai באנגלית הסטים האלה עדיין לא מופיעים."
+    },
+    "products": [],
+    "kind": "announcement",
+    "price": null,
+    "unit": null,
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "unverified"
   }
 ]
