@@ -295,7 +295,7 @@ test("a stop of the monitoring is told once, and so is its return", async () => 
   expect(said[1]).toContain("חזר לפעול");
 });
 
-test("with a key GitHub is asked for a short look every five minutes, for a whole pass after a stop, and a refused key is told once", async () => {
+test("with a key GitHub is asked for a short look every three minutes, for a whole pass after a stop, and a refused key is told once", async () => {
   const asked: { flow: string; body: unknown }[] = [];
   let status = 204;
   const usual = fetch;
@@ -310,7 +310,7 @@ test("with a key GitHub is asked for a short look every five minutes, for a whol
   files.health = { worker: { status: "ok", last_ok_at: new Date(NOW).toISOString(), next_at: null }, stopped_after_minutes: 90 };
   await run(0, "");
   expect(asked).toEqual([]);
-  for (const at of [0, 1, 4, 5]) await run(at);
+  for (const at of [0, 1, 2, 3]) await run(at);
   expect(asked).toEqual(Array(2).fill({ flow: "quick", body: { ref: "claude/project-thread-d43y0l" } }));
   status = 404;
   await run(20);
