@@ -268,5 +268,6 @@
   "The shop links no terms of use. robots.txt allows product pages. Only price and availability are kept, never text or pictures.": "החנות לא מקשרת לתנאי שימוש. robots.txt מתיר את דפי המוצר. נשמרים רק המחיר והזמינות, אף פעם לא טקסט או תמונות.",
   "The terms say nothing against automated reading. Only price and availability are kept, never text or pictures.": "התנאים לא אומרים דבר נגד קריאה אוטומטית. נשמרים רק המחיר והזמינות, אף פעם לא טקסט או תמונות.",
   "Not monitored. The site answers the program with 403, so it is left alone. The terms and the disclaimer say nothing against automated reading.": "לא במעקב. האתר עונה לתוכנה ב-403, ולכן לא נוגעים בו. התנאים וההצהרה המשפטית לא אומרים דבר נגד קריאה אוטומטית.",
-  "The page does not name the language, read here as Japanese. The shop does not guarantee supply.": "העמוד לא מציין שפה, וכאן הוא נקרא כיפני. החנות לא מבטיחה אספקה."
+  "The page does not name the language, read here as Japanese. The shop does not guarantee supply.": "העמוד לא מציין שפה, וכאן הוא נקרא כיפני. החנות לא מבטיחה אספקה.",
+  "The page takes no more orders. It names no language, read here as Japanese.": "העמוד כבר לא מקבל הזמנות. השפה לא מצוינת בו, וכאן היא נקראת כיפנית."
 }

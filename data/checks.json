@@ -66,9 +66,9 @@
   {
     "ref": "carta",
     "topic": "contact",
-    "attempted_at": "2026-12-25T10:30:02.694839Z",
+    "attempted_at": "2026-12-27T16:29:15.334968Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -206,6 +206,14 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "logic-dream-hk",
+    "topic": "contact",
+    "attempted_at": "2026-12-27T16:30:12.897386Z",
+    "verified_at": "2026-12-27T16:30:12.897386Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "lorenzone",
@@ -402,8 +410,8 @@
   {
     "ref": "offer:aquitaz/nt-01-ja/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T22:27:52.771345Z",
-    "verified_at": "2026-12-25T22:27:52.771345Z",
+    "attempted_at": "2026-12-27T16:30:04.343440Z",
+    "verified_at": "2026-12-27T16:30:04.343440Z",
     "failures": 0,
     "reason": null
   },
@@ -458,8 +466,8 @@
   {
     "ref": "offer:brickznmore/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-26T22:28:06.708682Z",
-    "verified_at": "2026-12-26T22:28:06.708682Z",
+    "attempted_at": "2026-12-27T16:30:02.856390Z",
+    "verified_at": "2026-12-27T16:30:02.856390Z",
     "failures": 0,
     "reason": null
   },
@@ -586,10 +594,10 @@
   {
     "ref": "offer:ita-casa/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-26T16:28:00.398100Z",
-    "verified_at": null,
-    "failures": 3,
-    "reason": "unclear"
+    "attempted_at": "2026-12-27T16:30:06.999822Z",
+    "verified_at": "2026-12-27T16:30:06.999822Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "offer:jct/nt-01-ja/booster_box",
@@ -626,16 +634,16 @@
   {
     "ref": "offer:kantgame21/nt-01-ja/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T22:27:51.996004Z",
-    "verified_at": "2026-12-25T22:27:51.996004Z",
+    "attempted_at": "2026-12-27T16:30:03.604364Z",
+    "verified_at": "2026-12-27T16:30:03.604364Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:kantgame21/nt-01-ja/booster_case",
     "topic": "listing",
-    "attempted_at": "2026-12-26T22:28:07.517233Z",
-    "verified_at": "2026-12-26T22:28:07.517233Z",
+    "attempted_at": "2026-12-27T16:30:08.465271Z",
+    "verified_at": "2026-12-27T16:30:08.465271Z",
     "failures": 0,
     "reason": null
   },
@@ -698,8 +706,8 @@
   {
     "ref": "offer:opss-market/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-25T16:28:19.288682Z",
-    "verified_at": "2026-12-25T16:28:19.288682Z",
+    "attempted_at": "2026-12-27T16:30:06.098862Z",
+    "verified_at": "2026-12-27T16:30:06.098862Z",
     "failures": 0,
     "reason": null
   },
@@ -722,16 +730,16 @@
   {
     "ref": "offer:pochacards/nt-01-ja/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-26T16:27:59.412128Z",
-    "verified_at": "2026-12-26T16:27:59.412128Z",
+    "attempted_at": "2026-12-27T16:30:07.734527Z",
+    "verified_at": "2026-12-27T16:30:07.734527Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:pochacards/nt-01-ja/booster_case",
     "topic": "listing",
-    "attempted_at": "2026-12-25T22:27:55.102494Z",
-    "verified_at": "2026-12-25T22:27:55.102494Z",
+    "attempted_at": "2026-12-27T16:30:09.261186Z",
+    "verified_at": "2026-12-27T16:30:09.261186Z",
     "failures": 0,
     "reason": null
   },
@@ -872,6 +880,14 @@
     "reason": null
   },
   {
+    "ref": "offer:turol/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-27T16:30:05.282179Z",
+    "verified_at": "2026-12-27T16:30:05.282179Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "playmat-arriving-en/global/accessory",
     "topic": "msrp",
     "attempted_at": "2026-12-27T10:30:18.110223Z",
@@ -902,6 +918,14 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unreachable"
+  },
+  {
+    "ref": "asmodee-fr",
+    "topic": "payments",
+    "attempted_at": "2026-12-27T16:29:12.467450Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "asmodee-nl",
@@ -960,11 +984,19 @@
     "reason": "unclear"
   },
   {
-    "ref": "carta",
+    "ref": "cardboard-colosseum",
     "topic": "payments",
-    "attempted_at": "2026-12-25T10:30:01.990791Z",
+    "attempted_at": "2026-12-27T16:29:13.183475Z",
     "verified_at": null,
     "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "carta",
+    "topic": "payments",
+    "attempted_at": "2026-12-27T16:29:14.607477Z",
+    "verified_at": null,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -1096,6 +1128,14 @@
     "reason": null
   },
   {
+    "ref": "house-of-cards-and-figures",
+    "topic": "payments",
+    "attempted_at": "2026-12-27T16:29:11.753113Z",
+    "verified_at": "2026-12-27T16:29:11.753113Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "isle-of-games",
     "topic": "payments",
     "attempted_at": "2026-12-26T22:28:15.661345Z",
@@ -1123,6 +1163,14 @@
     "ref": "kawaiisenpai-boutique",
     "topic": "payments",
     "attempted_at": "2026-12-26T16:28:01.404191Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "kelz0r-dk",
+    "topic": "payments",
+    "attempted_at": "2026-12-27T16:29:13.913779Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
@@ -1182,6 +1230,14 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "logic-dream-hk",
+    "topic": "payments",
+    "attempted_at": "2026-12-27T16:30:11.946531Z",
+    "verified_at": "2026-12-27T16:30:11.946531Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "magic-island-cy",
@@ -1456,6 +1512,14 @@
     "reason": null
   },
   {
+    "ref": "gameology",
+    "topic": "reviews",
+    "attempted_at": "2026-12-27T16:29:17.655439Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "gamers-room-au",
     "topic": "reviews",
     "attempted_at": "2026-12-26T10:27:50.122732Z",
@@ -1520,6 +1584,22 @@
     "reason": "unclear"
   },
   {
+    "ref": "op-official-shop-fr",
+    "topic": "reviews",
+    "attempted_at": "2026-12-27T16:29:16.092997Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "op-official-shop-uk",
+    "topic": "reviews",
+    "attempted_at": "2026-12-27T16:29:16.867305Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "otakumart-nz",
     "topic": "reviews",
     "attempted_at": "2026-12-27T10:30:17.410259Z",
@@ -1576,6 +1656,14 @@
     "reason": "unreachable"
   },
   {
+    "ref": "asmodee-fr",
+    "topic": "shipping",
+    "attempted_at": "2026-12-27T16:29:09.536408Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "asmodee-nl",
     "topic": "shipping",
     "attempted_at": "2026-12-24T10:25:56.007204Z",
@@ -1630,6 +1718,14 @@
     "verified_at": "2026-12-26T22:28:11.628570Z",
     "failures": 0,
     "reason": null
+  },
+  {
+    "ref": "cardboard-colosseum",
+    "topic": "shipping",
+    "attempted_at": "2026-12-27T16:29:10.314507Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "carta",
@@ -1784,9 +1880,25 @@
     "reason": "barred"
   },
   {
+    "ref": "house-of-cards-and-figures",
+    "topic": "shipping",
+    "attempted_at": "2026-12-27T16:29:08.813458Z",
+    "verified_at": "2026-12-27T16:29:08.813458Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "jazeel",
     "topic": "shipping",
     "attempted_at": "2026-12-25T16:28:35.402856Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
+    "ref": "kelz0r-dk",
+    "topic": "shipping",
+    "attempted_at": "2026-12-27T16:29:11.015669Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
@@ -1830,6 +1942,14 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "logic-dream-hk",
+    "topic": "shipping",
+    "attempted_at": "2026-12-27T16:30:10.798967Z",
+    "verified_at": "2026-12-27T16:30:10.798967Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "mayener-fantasyland",
