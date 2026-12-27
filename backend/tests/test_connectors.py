@@ -1,4 +1,5 @@
 import json
+from html import escape
 
 import pytest
 
@@ -89,6 +90,42 @@ def test_a_prestashop_page_without_such_data_is_read_from_its_cart_button():
     assert read_listing(f"<main>{open_}</main>", True) == Listing("in_stock", None, None)
     with pytest.raises(Unreadable):  # which of them is the page's own is not known
         read_listing(f"<main>{open_}{open_}</main>", True)
+
+
+@pytest.mark.parametrize(
+    ("taken", "availability", "state"),
+    [
+        ("0", "unavailable", "sold_out"),
+        ("0", "available", "sold_out"),  # it has some, and its orders are closed
+        ("1", "unavailable", "sold_out"),
+        ("1", "available", "preorder"),
+        ("1", "last_remaining_items", "preorder"),
+    ],
+)
+def test_a_prestashop_page_is_read_from_the_product_it_gives_its_own_script(
+    taken, availability, state
+):
+    product = {"available_for_order": taken, "availability": availability, "price_amount": 149.9}
+    html = (
+        '<head><meta property="product:price:amount" content="149.9">'
+        '<meta property="product:price:currency" content="EUR"></head>'
+        f'<div id="product-details" data-product="{escape(json.dumps(product))}"></div>'
+        # A real page of a sold out product still told search engines this.
+        '<div itemprop="offers"><link itemprop="availability" href="https://schema.org/InStock">'
+        '<meta itemprop="price" content="149.9"></div>'
+    )
+    assert read_listing(html, released=False) == Listing(state, 14990, "EUR")
+
+
+def test_a_place_that_states_the_availability_goes_first():
+    def told(**offer):
+        data = {"@type": "Product", "offers": {"@type": "Offer", "priceCurrency": "USD"} | offer}
+        return f'<script type="application/ld+json">{json.dumps(data)}</script>'
+
+    price_only = told(price="1437.12")
+    both = price_only + told(price="1,437.12", availability="https://schema.org/OutOfStock")
+    assert read_listing(both, released=False) == Listing("sold_out", 143712, "USD")
+    assert read_listing(price_only, released=False) == Listing("unknown", 143712, "USD")
 
 
 def test_falls_back_to_microdata_then_meta_tags():
