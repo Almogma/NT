@@ -139,9 +139,15 @@ export function fewReviews(record?: CredibilityRecord): boolean {
   return (record?.reviews ?? []).reduce((n, r) => n + r.count, 0) < rulesJson.credible_min_reviews;
 }
 
-/** One star reviews out of all reviews. A page that does not show its share counts as none. */
+/**
+ * One star reviews out of all reviews. A page that does not show its share counts as none.
+ * Google ratings are mostly about the physical store, so they may not hide the other pages, once
+ * those hold enough reviews to go by.
+ */
 export function manyUnhappy(record?: CredibilityRecord): boolean {
-  const all = record?.reviews ?? [];
+  const elsewhere = (record?.reviews ?? []).filter((r) => r.platform !== "google");
+  const enough = elsewhere.reduce((n, r) => n + r.count, 0) >= rulesJson.unhappy_least;
+  const all = enough ? elsewhere : (record?.reviews ?? []);
   const count = all.reduce((n, r) => n + r.count, 0);
   return count > 0 && all.reduce((n, r) => n + r.count * (r.one_star_percent ?? 0), 0) >= rulesJson.unhappy_percent * count;
 }
