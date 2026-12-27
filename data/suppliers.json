@@ -40407,10 +40407,10 @@
       },
       {
         "url": "https://www.gamersguildusa.com/pages/member-product-allocation-pre-order-policy",
-        "checked_at": "2026-12-27T03:10:16Z",
+        "checked_at": "2026-12-27T07:51:50Z",
         "kind": "retailer_page",
-        "text": "It may cancel general pre-orders when a product is in short supply.",
-        "text_he": "היא רשאית לבטל הזמנות מוקדמות רגילות כשמוצר נמצא בחוסר.",
+        "text": "General pre-orders of a heavily allocated product may be paused or cancelled.",
+        "text_he": "הזמנות מוקדמות רגילות של מוצר בהקצאה קטנה עשויות להיעצר או להתבטל.",
         "quote": null,
         "topic": "cancellation"
       }
