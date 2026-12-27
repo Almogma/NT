@@ -6,7 +6,7 @@ import { html } from "../src/html";
 import { setLang, t } from "../src/i18n";
 import { balance, type Deal } from "../src/mine";
 import { toCsv } from "../src/view";
-import { baselineOf, confirmedUnits, dues, exposure, money, progress } from "./calc";
+import { baselineOf, confirmedUnits, dues, exposure, money, progress, purchaseOf } from "./calc";
 import { approve, editInstalment, editLimits, editOrder, editPlan, editQuote, editScenario, editTarget, guard, keep, notice, open, scenarioById, sure } from "./forms";
 import { receive } from "./inbox";
 import { newOrder, type Channel, type Order, type SavedScenario } from "./model";
@@ -234,7 +234,9 @@ const actions: Record<string, (value: string, button: HTMLElement) => unknown> =
   drop: (v, b) => sure(b) && guard(async () => (await app.vault!.remove("quotes", v), notice(w("removed")))),
   seen: (v) => guard(async () => {
     const o = orders().find((x) => x.id === v);
-    if (o?.supplier) await keep("orders", v, { ...o, baseline: baselineOf(o.supplier, scores, new Date().toISOString()) });
+    if (!o?.supplier) return;
+    for (const x of orders().filter((y) => purchaseOf(y) === purchaseOf(o))) await keep("orders", x.id, { ...x, baseline: baselineOf(o.supplier, scores, new Date().toISOString()) }, undefined, true);
+    notice(w("saved"));
   }),
   undo: (v, b) => sure(b, w("d.restore.sure")) && guard(async () => {
     const e = history().find((x) => x.id === v)!;
