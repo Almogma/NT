@@ -16735,5 +16735,109 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "titan-cards-uk",
+  "checked_at": "2026-12-27T06:12:07Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://ca.trustpilot.com/review/www.titancards.co.uk",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 576,
+    "recent_count": 63,
+    "one_star_percent": 4,
+    "replies_percent": 60,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Most recent reviews describe fast delivery.",
+      "text_he": "רוב הביקורות האחרונות מתארות משלוח מהיר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the packing.",
+      "text_he": "קונים משבחים את האריזה.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several buyers say support solved a delivery problem, in one case with a replacement.",
+      "text_he": "כמה קונים כותבים שהשירות פתר בעיית משלוח, במקרה אחד עם מוצר חלופי.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Four one star reviews from April to October 2026 are about parcels that were late or did not arrive. In two of them the shop says it refunded in full.",
+      "text_he": "ארבע ביקורות של כוכב אחד מאפריל עד אוקטובר 2026 הן על חבילות שהתעכבו או לא הגיעו. בשתיים מהן החנות אומרת שהחזירה את כל הכסף.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A reviewer whose profile says Israel writes of slow delivery, missing address details and a long wait for a refund. The shop says it refunded in full.",
+      "text_he": "כותב ביקורת שבפרופיל שלו מופיעה ישראל מספר על משלוח איטי, פרטי כתובת חסרים והמתנה ארוכה להחזר. החנות אומרת שהחזירה את כל הכסף.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "The same reviewer had to wait long for the refund.",
+      "text_he": "אותו כותב המתין זמן רב להחזר.",
+      "latest": "2026-10"
+     }
+    ],
+    "checked_at": "2026-12-27T06:12:07Z",
+    "as_of": "2026-12-27T06:12:07Z",
+    "caution": {
+     "en": "The company changed hands in 2024 and 2025, so older reviews are about earlier owners. We read 60 of the reviews, and none is about a pre-order.",
+     "he": "החברה עברה בעלות ב-2024 וב-2025, ולכן ביקורות ישנות עוסקות בבעלים קודמים. קראנו 60 מהביקורות, ואף אחת מהן לא עוסקת בהזמנה מוקדמת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/11950585",
+    "checked_at": "2026-12-27T06:12:07Z",
+    "kind": "official_statement",
+    "text": "UK Companies House lists TITAN CARDS LTD, 11950585, as active in Sutton Coldfield, with accounts up to date.",
+    "text_he": "מרשם החברות הבריטי מציג את TITAN CARDS LTD, ‏11950585, כחברה פעילה בסאטון קולדפילד, עם דוחות מעודכנים.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/11950585",
+    "checked_at": "2026-12-27T06:12:07Z",
+    "kind": "official_statement",
+    "text": "The company was formed on 17 April 2019.",
+    "text_he": "החברה הוקמה ב-17 באפריל 2019.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2019-04-17"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/11950585/filing-history",
+    "checked_at": "2026-12-27T06:12:07Z",
+    "kind": "official_statement",
+    "text": "The register shows that control of the company passed to another company in May 2024, and again in May 2025.",
+    "text_he": "לפי המרשם, השליטה בחברה עברה לחברה אחרת במאי 2024, ושוב במאי 2025.",
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
