@@ -9,9 +9,10 @@ import { formatNumber, own, t } from "../i18n";
 import { icon } from "../icons";
 import { countryName, flag } from "../labels";
 import { research } from "../research";
+import { storeHas } from "../stock";
 import { CONDITIONS, isListed, type ConditionId, type SiteCheck, type SiteRecord } from "../sites";
 import { reachesIsrael, takesPaypal } from "../stores";
-import { empty, header, outside, section, select, type View, waiting } from "../view";
+import { empty, header, outside, section, select, stockToggle, type View, waiting } from "../view";
 
 const MARK = { passed: "check", failed: "cross", unknown: "question" } as const;
 const condition = (id: ConditionId): string => t(`listing.${id}`, { n: RULES.listing.score });
@@ -35,7 +36,7 @@ export const verifiedView: View = {
     const file = research.sites;
     const all = shownSuppliers.filter((s) => isListed(file, s.id));
     const country = params.get("country") ?? "";
-    const shown = all.filter((s) => (!country || s.country === country) && (!params.has("israel") || reachesIsrael(s)) && (!params.has("paypal") || takesPaypal(s) === true) && (!params.has("naruto") || s.naruto_listed));
+    const shown = all.filter((s) => (!country || s.country === country) && (!params.has("instock") || storeHas(s.id)) && (!params.has("israel") || reachesIsrael(s)) && (!params.has("paypal") || takesPaypal(s) === true) && (!params.has("naruto") || s.naruto_listed));
     const close = file ? near(file.suppliers) : [];
     const toggle = (name: string, text: string) => html`<label class="toggle"><input type="checkbox" name="${name}" value="1" ${params.has(name) && "checked"} /><span>${text}</span></label>`;
     const codes = [...new Set(all.map((s) => s.country).filter((c) => c !== null))];
@@ -47,7 +48,7 @@ export const verifiedView: View = {
         <p class="fine">${t("siteresult.note")} ${t("ver.pay")}</p></details>
       ${all.length > 0 && html`<form class="filters" data-filters>
         ${select(t("filter.country"), "country", [["", t("filter.all")], ...codes.map((c): [string, string] => [c, countryName(c)])], params)}
-        ${toggle("israel", t("suppliers.israel"))}${toggle("paypal", t("card.paypal"))}${toggle("naruto", t("ver.naruto"))}
+        ${stockToggle(params)}${toggle("israel", t("suppliers.israel"))}${toggle("paypal", t("card.paypal"))}${toggle("naruto", t("ver.naruto"))}
       </form>`}
       ${!research.loaded ? waiting(t("agent.loading"), 3)
         : !all.length ? empty(t(!file ? (research.failed ? "agent.failed" : "ver.notyet") : old ? "ver.old" : "ver.none"), undefined, "shield")

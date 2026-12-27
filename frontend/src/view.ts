@@ -77,6 +77,10 @@ export function options(entries: [string, string][], selected: string): Html {
 export const select = (label: string, name: string, entries: [string, string][], now: URLSearchParams): Html =>
   html`<label>${label} <select name="${name}">${options(entries, now.get(name) ?? "")}</select></label>`;
 
+/** The same switch on every page that lists goods or who sells them. `form` names the form when it stands outside it. */
+export const stockToggle = (now: URLSearchParams, more: { form?: string; count?: number } = {}): Html =>
+  html`<label class="toggle stock-toggle" title="${t("instock.why")}"><input type="checkbox" name="instock" value="1" ${more.form && html`form="${more.form}"`} ${now.has("instock") && "checked"} /><span>${icon("check")}${t("quick.ready")}${more.count !== undefined && html` <b>${formatNumber(more.count)}</b>`}</span></label>`;
+
 /** One offer is saved. A store, a product or a country is followed. */
 export const followText = (kind: Followed, on: boolean): string => t(kind === "opportunity" ? (on ? "do.saved" : "do.save") : on ? "do.following" : "do.follow");
 /** The click is handled in actions.ts, on any page. */

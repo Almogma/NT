@@ -3,6 +3,7 @@ import { accountOf } from "../accounts";
 import { leadTable, moveBadge, offerTitle, place } from "../cards";
 import { EDITIONS, offers, products, type Offer } from "../data";
 import { formatStamp } from "../dates";
+import { game } from "../game";
 import { html, type Html } from "../html";
 import { factsOf } from "../explorer";
 import { formatNumber, list, own, t, tn, tr } from "../i18n";
@@ -16,10 +17,11 @@ import { known, offerPremium, premiumBadge, premiumDetails } from "../premiums";
 import { isClosed, postCard } from "../posts";
 import { allPosts } from "../finds";
 import { followsOffer } from "../mine";
-import { empty, header, layoutOf, layoutSwitch, link, outside, params as current, saveListButton, section, segments, select, toast, type View } from "../view";
+import { empty, header, layoutOf, layoutSwitch, link, outside, params as current, saveListButton, section, segments, select, stockToggle, toast, type View } from "../view";
 import { reasonNote } from "./against";
 import { trustRing } from "../signs";
-import { byStock, stockOf } from "../stock";
+import { byStock, inStock, stockOf } from "../stock";
+import { leadTyped, typedWords } from "../typed";
 import { reachesIsrael, shippingStatus, takesPaypal } from "../stores";
 import { checkedOptions, passesChecked } from "../freshness";
 import { credibilityOf, openRisks, recordOf } from "../credibility";
@@ -83,16 +85,23 @@ function compareTable(leads: Lead[], params: URLSearchParams): Html {
   );
 }
 
-const tabOf = (params: URLSearchParams): Tab => ((params.get("state") ?? "open") in TABS ? ((params.get("state") ?? "open") as Tab) : "open");
+/** The page opens on what can be ordered. A search shows everyone who lists it, sold out ones too, until "In stock" is on. */
+const usualTab = (params: URLSearchParams): Tab => (params.get("q")?.trim() ? "all" : "open");
+const tabOf = (params: URLSearchParams): Tab => {
+  const asked = params.get("state") ?? "";
+  return asked in TABS ? (asked as Tab) : usualTab(params);
+};
 
-/** Every filter except the tab, so each tab can say how many it holds. */
+/** Every filter except the tab and "In stock", so each can say how many it holds. */
 function wantedOffers(params: URLSearchParams): Lead[] {
   const [product, unit, language, country, limit, trust, status, checked, stage, sure] = ["product", "unit", "language", "country", "premium", "trust", "status", "checked", "stage", "sure"].map((k) => params.get(k) ?? "");
   const max = Number(params.get("max"));
+  const words = typedWords(params.get("q"));
   return offers
       .map((o) => toLead(o))
       .filter(
         (l) =>
+          leadTyped(l, words) &&
           (!product || l.product.id === product) &&
           (!unit || l.offer.unit === unit) &&
           (!language || l.product.language === language) &&
@@ -110,7 +119,8 @@ function wantedOffers(params: URLSearchParams): Lead[] {
       )
       .toSorted(byPrice);
 }
-export const matchOffers = (params: URLSearchParams): Lead[] => wantedOffers(params).filter((l) => TABS[tabOf(params)](l.offer));
+const inTab = (params: URLSearchParams, leads: Lead[]): Lead[] => leads.filter((l) => TABS[tabOf(params)](l.offer));
+export const matchOffers = (params: URLSearchParams): Lead[] => inTab(params, wantedOffers(params)).filter((l) => !params.has("instock") || inStock(l.offer));
 
 const scoreOf = (l: Lead): number | null => credibilityOf(l.supplier.id).score;
 /** The most credible store first. In one store: what is open for sure, then the best price. */
@@ -174,7 +184,9 @@ export const hunterView: View = {
     const wanted = wantedOffers(params);
     const tab = tabOf(params);
     const byPriceFirst = params.get("sort") === "price";
-    const found = wanted.filter((l) => TABS[tab](l.offer));
+    const [here, ready] = [inTab(params, wanted), params.has("instock")];
+    const stocked = here.filter((l) => inStock(l.offer));
+    const found = ready ? stocked : here;
     const shown = byPriceFirst ? found : found.toSorted(byTrust);
     const stale = shown.filter((l) => stockOf(l.offer) === "lapsed").length;
     const picked = chosen(params);
@@ -186,12 +198,16 @@ export const hunterView: View = {
     const rare = RARE.filter((name) => params.get(name)).length + (unit && !(units as readonly string[]).includes(unit) ? 1 : 0);
     return html`
       ${header(t("nav.hunter"), t("hunter.lead"))}
+      <div class="find-bar hunt-bar">
+        <label class="grow"><span class="sr">${t("filter.search")}</span>${icon("search")}<input form="hunt" type="search" name="q" value="${params.get("q")}" placeholder="${t(game.id === "one-piece" ? "hunter.search.op" : "hunter.search")}" /></label>
+        ${stockToggle(params, { form: "hunt", count: stocked.length })}
+      </div>
       <div class="order-bar">
         ${segments(t("hunter.unit"), units.map((u) => ({ text: t(u ? `deal.unit.${u}` : "filter.all"), hash: link("hunter", params, { unit: u }), on: unit === u })))}
         ${countries.includes("IL") && html`<a class="button" data-local href="${link("hunter", params, { country: params.get("country") === "IL" ? "" : "IL" })}" ${params.get("country") === "IL" && html`aria-current="true"`}>${flag("IL")}${t("stock.local")}</a>`}
-        <form class="filters" data-filters data-tucked>
+        <form id="hunt" class="filters" data-filters data-tucked>
           <input type="hidden" name="compare" value="${params.get("compare")}" />
-          ${select(t("hunter.state"), "state", (Object.keys(TABS) as Tab[]).map((key): [string, string] => [key === "open" ? "" : key, `${t(`hunter.tab.${key}`)} (${formatNumber(wanted.filter((l) => TABS[key](l.offer)).length)})`]), params)}
+          ${select(t("hunter.state"), "state", (Object.keys(TABS) as Tab[]).map((key): [string, string] => [key === usualTab(params) ? "" : key, `${t(`hunter.tab.${key}`)} (${formatNumber(wanted.filter((l) => TABS[key](l.offer)).length)})`]), params)}
           ${select(t("filter.sort"), "sort", [["", t("order.sort.trust")], ["price", t("order.sort.price")]], params)}
           ${select(t("filter.product"), "product", [all, ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
           ${select(t("filter.language"), "language", [all, ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
@@ -217,6 +233,7 @@ export const hunterView: View = {
       ${picked.length > 0 && compareTable(picked.map((o) => toLead(o)), params)}
       ${shown.length
         ? layoutOf("hunter") === "table" ? leadTable(shown, compareButton) : html`<div class="leads-list">${byPriceFirst ? rows(shown, compareButton) : groups(shown, compareButton)}</div>`
+        : ready && here.length ? empty(t("instock.none"), { text: t("instock.off"), hash: link("hunter", params, { instock: "" }) })
         : empty(t("hunter.none"), { text: t("do.clear.filters"), hash: "#/hunter?state=all" })}
       ${social.length > 0 && html`<details class="orders-rest orders-social"><summary>${t("hunter.social")} <span class="tab-count">${formatNumber(social.length)}</span></summary><p class="muted">${t("hunter.social.lead")} <a href="#/feed">${t("nav.feed")}</a></p><ul class="posts">${social.map(postCard)}</ul></details>`}
       ${reasonNote(shown)}

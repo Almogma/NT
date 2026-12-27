@@ -1,5 +1,7 @@
 export const market = {
   "hunter.lead": ["What can be ordered now, from the most credible store down.", "מה שאפשר להזמין עכשיו, מהחנות האמינה ביותר ומטה."],
+  "hunter.search": ["For example NT01 boxes, a store or a country", "למשל NT01 boxes, שם חנות או מדינה"],
+  "hunter.search.op": ["For example OP15 boxes, a store or a country", "למשל OP15 boxes, שם חנות או מדינה"],
   "order.sort.trust": ["Most credible first", "האמינות ביותר קודם"],
   "order.sort.price": ["Cheapest box first", "הבוקס הזול קודם"],
   "order.group.high": ["Credible stores, score 75 and up", "חנויות אמינות, ציון 75 ומעלה"],

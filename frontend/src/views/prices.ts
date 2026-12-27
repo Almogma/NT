@@ -9,9 +9,10 @@ import { age, countryName, flag, language, languageName, state } from "../labels
 import { formatAbout, formatMoney, formatPrice, rates } from "../money";
 import { byPrice, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
 import { offerPremium, estimateTable, officialTable, premiumBadge } from "../premiums";
-import { empty, header, link, outside, section, select, tabs, type View } from "../view";
+import { empty, header, link, outside, section, select, stockToggle, tabs, type View } from "../view";
 import { against, againstFilters } from "./against";
 import { historyOf } from "./history";
+import { inStock } from "../stock";
 
 const isBoxed = (unit: string): boolean => unit === "booster_box" || unit === "booster_case";
 const packs = (l: Lead): number | null => l.product.units.find((u) => u.kind === "booster_box" && u.contains === "booster_pack")?.quantity ?? null;
@@ -82,7 +83,7 @@ export const pricesView: View = {
     const only = params.get("only") ?? "";
     const tab = params.get("tab") ?? "";
     const currency = displayCurrency();
-    const rows = offers.filter((o) => (!product || o.product === product) && (only !== "open" || isOpen(o))).map((o) => toLead(o)).toSorted(byPrice);
+    const rows = offers.filter((o) => (!product || o.product === product) && (only !== "open" || isOpen(o)) && (!params.has("instock") || inStock(o))).map((o) => toLead(o)).toSorted(byPrice);
     const boxes = rows.map((l) => l.perBox).filter((x) => x !== null);
     const [low, middle, high] = [boxes[0], boxes[Math.floor((boxes.length - 1) / 2)], boxes.at(-1)];
     const missing = [...new Set(rows.flatMap((l) => (l.offer.price && landedUnit(l.offer.price)?.missing) || []))];
@@ -98,6 +99,7 @@ export const pricesView: View = {
         ${tab !== "editions" && tab !== "official" && select(t("filter.product"), "product", [["", t("filter.all")], ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
         ${tab !== "history" && tab !== "official" && select(t("filter.show"), "only", [["", t("prices.only.all")], ["open", t("prices.only.open")]], params)}
         ${tab === "msrp" && againstFilters(params)}
+        ${tab !== "history" && tab !== "official" && stockToggle(params)}
         <output>${tab !== "history" && tab !== "official" && tab !== "msrp" && tn("prices.count", rows.length)}</output>
       </form>
       ${tab === "history"

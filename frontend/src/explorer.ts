@@ -5,20 +5,20 @@ import { priceMove } from "./cards";
 import { collections } from "./collections";
 import { credibilityOf, recordOf, RULES, type Assessment } from "./credibility";
 import { EDITIONS, offers, productById, products, suppliers, type Product, type Supplier } from "./data";
-import { today } from "./dates";
 import { accepts, destinationsOf, type Place, type PlaceAnswer } from "./destinations";
 import { passesChecked } from "./freshness";
 import type { Part } from "./landed";
-import { kindName, countryWords } from "./labels";
+import { EDITION_WORDS, kindName, countryWords } from "./labels";
 import { messages } from "./messages";
 import { deals } from "./mine";
 import { toLead, byPrice, type Lead } from "./offers";
 import { estimateOf, known, offerPremium } from "./premiums";
 import { research } from "./research";
 import { isListed } from "./sites";
-import { askedSet, bestStock, byStock, setOf, stockOf, STOCKS, type Stock } from "./stock";
+import { askedSet, bestStock, byStock, isReleased, setOf, stockOf, STOCKS, type Stock } from "./stock";
 import { blocked, bookmarks } from "./store";
 import { outOfFive, storeChecked } from "./stores";
+import { isGoods, plain, sellsTyped, typedWords } from "./typed";
 
 export const DESTINATION_CHOICES = ["all", "israel", "usa", "shipmycards", "both", "verify"] as const;
 export type Choice = (typeof DESTINATION_CHOICES)[number];
@@ -64,7 +64,7 @@ export const RELIABLE_SCORE = 70;
 /** How many reliable stores that list the game and have reviews the owner wants to see. The bar is never lowered to get there. */
 export const RELIABLE_GOAL = 100;
 const scored = (f: Facts, least: number): boolean => f.trust.score !== null && f.trust.score >= least && f.s.status !== "high_risk" && f.s.status !== "blacklisted";
-const released = (asked: (p: Product) => boolean): boolean => products.some((p) => asked(p) && p.release_date !== null && p.release_date <= today());
+const released = (asked: (p: Product) => boolean): boolean => products.some((p) => asked(p) && isReleased(p));
 /** Whether "In stock" also has to count pre-orders, because nothing that is asked for can be on a shelf yet. */
 export const onlyPreorders = (params: URLSearchParams): boolean => !released(askedFor(params));
 
@@ -108,15 +108,16 @@ function askedFor(params: URLSearchParams, without?: string): (p: Product) => bo
   return (p) => (!set || setOf(p) === set) && (!editions.length || editions.includes(p.language));
 }
 
-/** Every store, seen only through the set and the edition that are asked for. */
+/** Every store, seen only through the set, the edition and the kind of goods that are asked for. */
 export function storesFor(params: URLSearchParams, without?: string): Facts[] {
   const set = without === "set" ? null : askedSet(params);
   const editions = without === "edition" ? [] : (answers(params).get("edition") ?? []);
   const wanted = askedFor(params, without);
   const preorders = !released(wanted);
+  const words = typedWords(params.get("q")).filter(isGoods);
   return suppliers.map((s) => {
     const f = factsOf(s);
-    return !set && !editions.length ? f : { ...f, ...goodsOf(s, f.leads.filter((l) => wanted(l.product)), preorders) };
+    return !set && !editions.length && !words.length ? f : { ...f, ...goodsOf(s, f.leads.filter((l) => wanted(l.product) && sellsTyped(l.offer, words)), preorders) };
   });
 }
 
@@ -214,8 +215,6 @@ export function answers(params: URLSearchParams): Map<string, string[]> {
 const LANGUAGES = ["en", "he", "ja"].map((l) => new Intl.DisplayNames([l], { type: "region" }));
 const both = (key: string): string => ((messages as unknown as Record<string, readonly string[]>)[key] ?? []).join(" ");
 const PLACE_WORDS: Record<string, string> = { israel: "israel ישראל イスラエル", usa: "usa united states america ארהב ארצות הברית アメリカ", shipmycards: "shipmycards" };
-const EDITION_WORDS: Record<string, string> = { en: "english אנגלית 英語", ja: "japanese יפנית 日本語", fr: "french צרפתית フランス語" };
-const plain = (text: string): string => text.normalize("NFKC").toLowerCase().replace(/["״'׳]/g, "");
 const texts = new Map<string, string>();
 /** Everything a store can be found by, in Hebrew, English and Japanese at once. */
 function haystack(f: Facts): string {
@@ -237,14 +236,14 @@ function haystack(f: Facts): string {
 
 /** `without` leaves one question out, to count what each of its answers would show. */
 export function matches(params: URLSearchParams, without?: string): Facts[] {
-  const words = plain(params.get("q") ?? "").split(/\s+/).filter(Boolean);
+  const words = typedWords(params.get("q"));
   const asked = [...answers(params)].filter(([key]) => key !== without);
   const showBlocked = (answers(params).get("mine") ?? []).includes("blocked");
   const to = (params.get("to") ?? "all") as Choice;
   return storesFor(params, without).filter((f) =>
     (without === "to" || goesTo(f, to)) && (blocked.has(f.s.id) ? showBlocked : true) &&
     asked.every(([key, values]) => values.some((v) => ASK[key]!(f, v))) &&
-    (!words.length || words.every((w) => haystack(f).includes(w))));
+    words.every((w) => (isGoods(w) ? f.leads.length > 0 || (w === "case" && f.s.sells_cases === true && !askedSet(params)) || plain(f.s.name).includes(w) : haystack(f).includes(w))));
 }
 /** How many stores each answer to one question would show, with every other choice kept. */
 export function tally(params: URLSearchParams, key: string, values: string[]): Map<string, number> {
