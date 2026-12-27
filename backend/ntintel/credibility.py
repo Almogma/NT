@@ -126,8 +126,15 @@ def few_reviews(record: Credibility | None) -> bool:
 
 
 def many_unhappy(record: Credibility | None) -> bool:
-    """One star reviews out of all reviews. A page that does not show its share counts as none."""
+    """One star reviews out of all reviews. A page that does not show its share counts as none.
+
+    Google ratings are mostly about the physical store, so they may not hide the other pages, once
+    those hold enough reviews to go by.
+    """
     reviews = record.reviews if record else []
+    elsewhere = [r for r in reviews if r.platform != "google"]
+    if sum(r.count for r in elsewhere) >= RULES["unhappy_least"]:
+        reviews = elsewhere
     count = sum(r.count for r in reviews)
     unhappy = sum(r.count * (r.one_star_percent or 0) for r in reviews)
     return count > 0 and unhappy >= RULES["unhappy_percent"] * count

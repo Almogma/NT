@@ -25,6 +25,7 @@ What the shop itself says about shipping, payments, terms and contacts stays in 
 - "Highly credible" needs 75% coverage. Without it the score stops at 89.
 - "Credible" needs at least 5 reviews in all. With fewer the score stops at 74, because papers in order do not show that buyers were served.
 - Risks take off 1 to 25 points each by severity, 40 at most. A risk of severity 4 or 5 keeps the score at 59 or below.
+- When 40% or more of all reviews are one star, the score stops at 69. Google ratings are mostly about the physical store, so they are left out of this count when the other pages hold at least 20 reviews.
 - A high price is not a credibility risk.
 - Reviews that a store asked for weigh half. Complaints older than 12 months, or with no date, weigh half.
 
