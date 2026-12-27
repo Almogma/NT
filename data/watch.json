@@ -1898,8 +1898,8 @@
     },
     "terms_url": "https://arlytrading.nl/algemene-voorwaarden/",
     "terms_checked_at": "2026-12-27T09:06:00Z",
-    "terms_note": "The terms and the disclaimer say nothing against automated reading. robots.txt allows programs and refuses only named AI crawlers, which this is not. Only price and availability are kept, never text or pictures.",
-    "allowed": true,
+    "terms_note": "Not monitored. The site answers the program with 403, so it is left alone. The terms and the disclaimer say nothing against automated reading.",
+    "allowed": false,
     "status_reliable": true
   },
   {

@@ -76,8 +76,8 @@ from ntintel.sites import Sites
 EARLY = timedelta(minutes=10)  # a pass may come a little early; do not skip a whole turn for it
 MAX_BACKOFF = timedelta(hours=24)
 # A short pass between two whole ones reads only a few pages, so it asks no shop for much.
-QUICK_PAGES = 16
-QUICK_OF_A_SHOP = 2
+QUICK_PAGES = 16  # of Shopify's shops, and as many of the others
+QUICK_OF_A_SHOP = 3
 QUICK_SECONDS = 75  # then it stops reading: quick.yml ends a pass at 150, before it is published
 QUICK_EARLY = timedelta(minutes=2)  # a whole pass in between must not cost a page its turn
 SHARED_MINUTES = 5  # Shopify counts all requests from GitHub together, so its shops are asked less
@@ -410,7 +410,9 @@ class Pass:
                 continue
             taken[watch.url.host] += 1
             due.append(watch)
-        chosen = _alternate(due[:QUICK_PAGES])
+        # Shopify may refuse all of its part at once, which must not leave the others waiting.
+        parts = [[w for w in due if _shares_a_limit(w) == part] for part in (False, True)]
+        chosen = _alternate([w for part in parts for w in part[:QUICK_PAGES]])
         return [*{w.id: w for first in chosen for w in self._on_page(first)}.values()]
 
     def _due(self) -> list[Watch]:

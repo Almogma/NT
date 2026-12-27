@@ -397,7 +397,7 @@ def test_a_short_pass_reads_only_what_is_awaited(days, data):
     run = go(site, days.now)
     assert not {str(watches[n].url) for n in added} & set(site.asked)
     assert not state.sources.keys() & set(added)
-    assert 0 < len(site.asked) <= cloud.QUICK_PAGES
+    assert 0 < len(site.asked) <= 2 * cloud.QUICK_PAGES
     assert max(Counter(httpx.URL(u).host for u in site.asked).values()) <= cloud.QUICK_OF_A_SHOP
     assert set(site.asked) <= {str(watches[n].url) for n in state.quick}
     # It neither shows that the whole passes come, nor hides that they stopped.
@@ -456,12 +456,27 @@ def test_when_shopify_answers_every_awaited_page_is_read(days, data):
     assert go(refuse=False, patience=1) == len(pages)
 
 
+def test_shopify_takes_no_turn_from_shops_with_a_server_of_their_own(days, data, monkeypatch):
+    days.check(hours=1)
+    monkeypatch.setattr(cloud, "QUICK_PAGES", 2)
+    seen = {w.url.host: w for w in data.watch if w.offer and w.id in days.state.sources}
+    shopify = [w.id for w in seen.values() if cloud._shares_a_limit(w)][:4]
+    own = [w for w in seen.values() if not cloud._shares_a_limit(w)][:2]
+    days.state.quick = [*shopify, *(w.id for w in own)]
+    for name in days.state.quick:
+        days.state.sources[name].next_run_at = days.now
+    site = Answers()
+    Pass(data, days.live, days.state, site, days.now, dict, quick=True).run()
+    assert {str(w.url) for w in own} <= set(site.asked) and len(site.asked) == 4
+
+
 def test_slow_shops_cannot_cost_a_short_pass_its_news(days, data, monkeypatch):
     """quick.yml ends a pass that takes too long, and then nothing it read is published."""
     days.check(hours=1)
     own = [w for w in data.watch if w.offer and w.id in days.state.sources]
     own = [w for w in own if not cloud._shares_a_limit(w)]
     host = next(h for h, n in Counter(w.url.host for w in own).items() if n > 1)
+    own_pages = {w.url for w in own if w.url.host == host}
     days.state.quick = [w.id for w in own if w.url.host == host]
     days.state.quick += [w.id for w in own if w.url.host != host][:6]
     clock = [0.0]
@@ -485,7 +500,7 @@ def test_slow_shops_cannot_cost_a_short_pass_its_news(days, data, monkeypatch):
         return site.asked
 
     assert len(go(Slow(cloud.QUICK_SECONDS / 2 + 1))) == 2
-    assert go(Slow(0)).count(host) == 2
+    assert go(Slow(0)).count(host) == min(len(own_pages), cloud.QUICK_OF_A_SHOP)
     assert go(Slow(0, down=host)).count(host) == 1  # its other page would only wait again
 
 
