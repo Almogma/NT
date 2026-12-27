@@ -726,17 +726,6 @@
     "found_at": "2026-12-24T10:28:00Z"
   },
   {
-    "id": "board-game-bliss",
-    "name": "Board Game Bliss",
-    "country": "CA",
-    "website": "https://www.boardgamebliss.com/",
-    "reason": "A shop in Richmond Hill, Ontario. Its checkout list names Israel and the US, and it takes PayPal. Its terms bar automated reading.",
-    "reason_he": "חנות ב-Richmond Hill, אונטריו. ישראל וארה\"ב ברשימת המדינות בקופה, והיא מקבלת PayPal. התנאים אוסרים קריאה אוטומטית.",
-    "next_step": "Only a person may read the site. Look for the Bandai Naruto Card Game.",
-    "next_step_he": "רק אדם רשאי לקרוא את האתר. לחפש את משחק הקלפים של Naruto מבית Bandai.",
-    "found_at": "2026-12-24T10:28:00Z"
-  },
-  {
     "id": "top-deck-tlv",
     "name": "Top Deck TLV",
     "country": "IL",

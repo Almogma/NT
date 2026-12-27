@@ -40931,5 +40931,119 @@
     ],
     "discovered_at": "2026-12-27T10:29:00Z",
     "verified_at": "2026-12-27T10:29:00Z"
+  },
+  {
+    "id": "board-game-bliss",
+    "name": "Board Game Bliss",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.boardgamebliss.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+1 437-242-5551",
+        "source": {
+          "url": "https://www.bbb.org/ca/on/richmond-hill/profile/games/board-game-bliss-0107-1379421",
+          "checked_at": "2026-12-27T12:02:00Z",
+          "kind": "third_party_report"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.boardgamebliss.com/collections/one-piece-preorder",
+        "checked_at": "2026-12-27T12:02:00Z",
+        "kind": "retailer_page",
+        "text": "One Piece and Gundam booster box pages of the shop appear in search results. No page for Bandai's Naruto game was found there.",
+        "text_he": "עמודים של בוקסים של One Piece ו-Gundam מהחנות מופיעים בתוצאות חיפוש. עמוד למשחק הנארוטו של Bandai לא נמצא שם.",
+        "quote": null
+      },
+      {
+        "url": "https://www.boardgamebliss.com/",
+        "checked_at": "2026-12-24T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms bar automated reading, so only a person may check its pages.",
+        "text_he": "התנאים שלה אוסרים קריאה אוטומטית, ולכן רק אדם רשאי לבדוק את העמודים שלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Richmond Hill",
+    "premises": [
+      {
+        "url": "https://www.bbb.org/ca/on/richmond-hill/profile/games/board-game-bliss-0107-1379421",
+        "checked_at": "2026-12-27T12:02:00Z",
+        "kind": "third_party_report",
+        "text": "Has a shop in Richmond Hill.",
+        "text_he": "יש לה חנות בריצ'מונד היל.",
+        "quote": null,
+        "use": "store",
+        "country": "CA",
+        "city": "Richmond Hill"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.boardgamebliss.com/meta.json",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.boardgamebliss.com/meta.json",
+            "checked_at": "2026-12-24T10:28:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.boardgamebliss.com/",
+          "checked_at": "2026-12-24T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among its payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שלה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-27T12:02:00Z",
+    "verified_at": "2026-12-27T12:02:00Z"
   }
 ]
