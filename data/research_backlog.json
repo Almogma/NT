@@ -1067,28 +1067,6 @@
     "found_at": "2026-12-24T19:41:25Z"
   },
   {
-    "id": "dx-games",
-    "name": "Dx Games & More",
-    "country": "US",
-    "website": "https://dxgamesllc.com/",
-    "reason": "Israel is in its checkout country list, and a web search shows a single sleeved PRB-02 One Piece booster there. Its terms bar automated reading, so price and stock were not read.",
-    "reason_he": "ישראל מופיעה ברשימת המדינות בקופה שלה, ולפי חיפוש ברשת יש בה בוסטר מוסלב בודד של One Piece PRB-02. התקנון שלה אוסר קריאה אוטומטית, ולכן המחיר והמלאי לא נקראו.",
-    "next_step": "Check by hand only.",
-    "next_step_he": "לבדוק ידנית בלבד.",
-    "found_at": "2026-12-24T19:41:25Z"
-  },
-  {
-    "id": "ptc-collectibles",
-    "name": "PTC Collectibles",
-    "country": "CA",
-    "website": "https://ptccollectibles.com/",
-    "reason": "Israel is in its checkout country list, and a web search shows a single One Piece OP-02 blister there. Its terms bar automated reading, so price and stock were not read.",
-    "reason_he": "ישראל מופיעה ברשימת המדינות בקופה שלה, ולפי חיפוש ברשת יש בה בליסטר בודד של One Piece OP-02. התקנון שלה אוסר קריאה אוטומטית, ולכן המחיר והמלאי לא נקראו.",
-    "next_step": "Check by hand only.",
-    "next_step_he": "לבדוק ידנית בלבד.",
-    "found_at": "2026-12-24T19:41:25Z"
-  },
-  {
     "id": "ninpo-store-es",
     "name": "Ninpo Store",
     "country": "ES",
@@ -1430,17 +1408,6 @@
     "found_at": "2026-12-25T09:09:00Z"
   },
   {
-    "id": "big-orbit-cards",
-    "name": "Big Orbit Cards",
-    "country": "GB",
-    "website": "https://www.bigorbitcards.co.uk/",
-    "reason": "A shop in Evesham that says it ships worldwide, tracked from GBP 10.95. Its One Piece page shows single cards only, with no sealed boxes and no Naruto.",
-    "reason_he": "חנות באיבשם שכותבת שהיא שולחת לכל העולם, עם מעקב מ-10.95 ליש\"ט. בעמוד One Piece שלה יש רק קלפים בודדים, בלי בוקסים אטומים ובלי נארוטו.",
-    "next_step": "Look again when Naruto pre-orders open.",
-    "next_step_he": "לבדוק שוב כשייפתחו הזמנות מוקדמות לנארוטו.",
-    "found_at": "2026-12-25T09:09:00Z"
-  },
-  {
     "id": "comics-figure-store-it",
     "name": "Comics Figure Store",
     "country": "IT",
@@ -1593,5 +1560,16 @@
     "next_step": "None unless it starts shipping abroad.",
     "next_step_he": "אין, אלא אם תתחיל לשלוח לחו\"ל.",
     "found_at": "2026-12-27T10:29:00Z"
+  },
+  {
+    "id": "rapp-collect",
+    "name": "Rapp Collect",
+    "country": "HK",
+    "website": "https://rappcollect.com/",
+    "reason": "Rapp Collect Limited, business number 72965119, in Hung Hom, Hong Kong. One Piece boxes in the Asia English edition appear in search results. Trustpilot shows 5 reviews, all five stars. Its terms bar crawling, and Israel was not checked.",
+    "reason_he": "Rapp Collect Limited, מספר עסק 72965119, בהונג הום, הונג קונג. בוקסים של One Piece במהדורת Asia English מופיעים בתוצאות חיפוש. ב-Trustpilot יש 5 ביקורות, כולן חמישה כוכבים. התנאים שלה אוסרים סריקה, ומשלוח לישראל לא נבדק.",
+    "next_step": "Open its pre-order page by hand: look for Bandai's NT-01 box, delivery to Israel and payment methods.",
+    "next_step_he": "לפתוח ידנית את עמוד ההזמנות המוקדמות: לחפש את הבוקס NT-01 של Bandai, משלוח לישראל ואמצעי תשלום.",
+    "found_at": "2026-12-27T15:04:00Z"
   }
 ]
