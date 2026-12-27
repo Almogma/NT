@@ -39618,5 +39618,323 @@
     ],
     "discovered_at": "2026-12-26T22:39:00Z",
     "verified_at": "2026-12-26T22:39:00Z"
+  },
+  {
+    "id": "yumeinihon-de",
+    "name": "Yumei Nihon",
+    "country": "DE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://yumeinihon.de/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "futago@yumeinihon.de",
+        "source": {
+          "url": "https://yumeinihon.de/policies/terms-of-service",
+          "checked_at": "2026-12-26T22:45:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://yumeinihon.de/products/naruto-nt-01-enter-naruto-uzumaki-booster-display",
+        "checked_at": "2026-12-26T22:45:00Z",
+        "kind": "retailer_page",
+        "text": "Has a page for Bandai's NT-01 booster display, marked as a pre-order and sold out, with no price.",
+        "text_he": "יש לה עמוד לבוקס NT-01 של Bandai, מסומן כהזמנה מוקדמת וכאזל, בלי מחיר.",
+        "quote": null
+      },
+      {
+        "url": "https://yumeinihon.de/policies/terms-of-service",
+        "checked_at": "2026-12-26T22:45:00Z",
+        "kind": "retailer_page",
+        "text": "Names the business Futago in Lünen.",
+        "text_he": "מציינת את העסק Futago בלינן.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Lünen",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "digimon",
+      "dragon_ball",
+      "union_arena"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://yumeinihon.de/products/naruto-nt-01-enter-naruto-uzumaki-booster-display"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://yumeinihon.de/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://yumeinihon.de/policies/shipping-policy",
+          "checked_at": "2026-12-26T22:45:00Z",
+          "kind": "retailer_page",
+          "text": "The German site delivers only within Germany and sends buyers abroad to its international site.",
+          "text_he": "האתר הגרמני שולח רק בתוך גרמניה, ומפנה קונים מחו\"ל לאתר הבינלאומי שלה.",
+          "quote": null
+        },
+        {
+          "url": "https://yumeinihon.com/policies/shipping-policy",
+          "checked_at": "2026-12-26T22:45:00Z",
+          "kind": "retailer_page",
+          "text": "Israel and the US are in the country selector of the international site. No delivery terms are given there, and NT-01 was not seen there.",
+          "text_he": "ישראל וארה\"ב מופיעות בבורר המדינות של האתר הבינלאומי. אין שם תנאי משלוח, ו-NT-01 לא נראה שם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://yumeinihon.de/policies/terms-of-service",
+          "checked_at": "2026-12-26T22:45:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among its payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שלה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://yumeinihon.de/policies/terms-of-service",
+          "checked_at": "2026-12-26T22:45:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa, Mastercard and American Express.",
+          "text_he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://yumeinihon.de/policies/terms-of-service",
+        "checked_at": "2026-12-26T22:45:00Z",
+        "kind": "retailer_page",
+        "text": "Payment is due at once when ordering.",
+        "text_he": "התשלום מתבצע מיד בהזמנה.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-26T22:45:00Z",
+    "verified_at": "2026-12-26T22:45:00Z"
+  },
+  {
+    "id": "la-cite-des-nuages",
+    "name": "La Cité des Nuages",
+    "country": "BE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.lacitedesnuages.be/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@lacitedesnuages.be",
+        "source": {
+          "url": "https://www.lacitedesnuages.be/fr/a-propos.html",
+          "checked_at": "2026-12-27T00:03:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.lacitedesnuages.be/en/75413-naruto-card-game-enter-naruto-uzumaki-boosters-display-nt-01-24-booster-en.html",
+        "checked_at": "2026-12-27T00:03:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 booster display at EUR 149.90. Pre-orders were closed, with a button for a stock notice.",
+        "text_he": "מציגה את הבוקס NT-01 באנגלית ב-149.90 אירו. ההזמנה המוקדמת הייתה סגורה, ויש כפתור להתראה על מלאי.",
+        "quote": null
+      },
+      {
+        "url": "https://www.lacitedesnuages.be/en/general-sales-conditions.html",
+        "checked_at": "2026-12-27T00:03:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company La Cité des Nuages, VAT number BE0866040843.",
+        "text_he": "מציינת את החברה La Cité des Nuages, מספר מע\"מ BE0866040843.",
+        "quote": null
+      },
+      {
+        "url": "https://www.lacitedesnuages.be/fr/a-propos.html",
+        "checked_at": "2026-10-07T10:02:00Z",
+        "kind": "retailer_page",
+        "text": "Says its web shop opened in 2004 and its store in Waterloo in 2019.",
+        "text_he": "מציינת שהחנות באתר נפתחה ב-2004 והחנות בווטרלו ב-2019.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Waterloo",
+    "premises": [
+      {
+        "url": "https://www.lacitedesnuages.be/fr/a-propos.html",
+        "checked_at": "2026-12-27T00:03:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Waterloo.",
+        "text_he": "יש לה חנות בווטרלו.",
+        "quote": null,
+        "use": "store",
+        "country": "BE",
+        "city": "Waterloo"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.lacitedesnuages.be/en/75413-naruto-card-game-enter-naruto-uzumaki-boosters-display-nt-01-24-booster-en.html"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.lacitedesnuages.be/en/delivery"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.lacitedesnuages.be/en/delivery",
+          "checked_at": "2026-12-27T00:03:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is named in zone 33 of its delivery page.",
+          "text_he": "ישראל מופיעה בשמה באזור 33 בעמוד המשלוחים שלה.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://www.lacitedesnuages.be/en/delivery",
+        "checked_at": "2026-12-27T00:03:00Z",
+        "kind": "retailer_page",
+        "text": "Delivery to Israel by Colissimo: EUR 35 up to 1 kg, EUR 41 from 1 to 2 kg.",
+        "text_he": "משלוח לישראל ב-Colissimo: ‏35 אירו עד 1 ק\"ג, ‏41 אירו מ-1 עד 2 ק\"ג.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.lacitedesnuages.be/en/delivery",
+            "checked_at": "2026-12-27T00:03:00Z",
+            "kind": "retailer_page",
+            "text": "Prices delivery to the US by Colissimo: EUR 17 up to 1 kg.",
+            "text_he": "מפרסמת מחיר משלוח לארה\"ב ב-Colissimo: ‏17 אירו עד 1 ק\"ג.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.lacitedesnuages.be/fr/faq/paiements-promotions",
+          "checked_at": "2026-12-27T00:03:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among its payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שלה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.lacitedesnuages.be/fr/faq/paiements-promotions",
+          "checked_at": "2026-12-27T00:03:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa, Mastercard and American Express.",
+          "text_he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.lacitedesnuages.be/fr/faq/paiements-promotions",
+          "checked_at": "2026-12-27T00:03:00Z",
+          "kind": "retailer_page",
+          "text": "Takes bank transfer.",
+          "text_he": "מקבלת העברה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.lacitedesnuages.be/fr/faq?category_id=6",
+        "checked_at": "2026-12-27T00:03:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order takes a deposit, usually about 10%, or the full amount. The balance is due within 12 days of the arrival notice.",
+        "text_he": "בהזמנה מוקדמת משלמים מקדמה, בדרך כלל כ-10%, או את הסכום המלא. את היתרה משלמים תוך 12 יום מההודעה שהמוצר הגיע.",
+        "quote": null,
+        "topic": "deposit"
+      },
+      {
+        "url": "https://www.lacitedesnuages.be/fr/faq?category_id=6",
+        "checked_at": "2026-12-27T00:03:00Z",
+        "kind": "retailer_page",
+        "text": "If the supplier sends less, orders are first cut to one per customer. A cancelled pre-order is refunded in full.",
+        "text_he": "אם הספק שולח פחות, ההזמנות מצטמצמות קודם ליחידה אחת ללקוח. הזמנה מוקדמת שהחנות מבטלת מוחזרת במלואה.",
+        "quote": null,
+        "topic": "allocation"
+      },
+      {
+        "url": "https://www.lacitedesnuages.be/fr/faq?category_id=6",
+        "checked_at": "2026-12-27T00:03:00Z",
+        "kind": "retailer_page",
+        "text": "A customer who cancels a pre-order loses the deposit.",
+        "text_he": "לקוח שמבטל הזמנה מוקדמת מאבד את המקדמה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-27T00:03:00Z",
+    "verified_at": "2026-12-27T00:03:00Z"
   }
 ]
