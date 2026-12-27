@@ -192,8 +192,8 @@ async function register(call: Call, token: string, address: string, meta: Map<st
 }
 
 const RESTART = 30 * 60_000;
-const QUICK = 5 * 60_000;
-/** With a key for GitHub: every five minutes a short look at the awaited pages, or, when the monitoring stopped, a whole pass that starts its chain again. The Worker reads no shop itself. */
+const QUICK = 3 * 60_000;
+/** With a key for GitHub: every three minutes a short look at the awaited pages, or, when the monitoring stopped, a whole pass that starts its chain again. The Worker reads no shop itself. */
 async function start(env: Env, to: Sender, settings: Settings, meta: Map<string, string>, stopped: boolean, now: number): Promise<void> {
   const [workflow, mark, every, body] = stopped ? (["monitor.yml", "started_at", RESTART, { inputs: { planned: "true" } }] as const) : (["quick.yml", "quick_at", QUICK, {}] as const);
   const key = env.GITHUB_TOKEN?.trim();
