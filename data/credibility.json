@@ -17431,5 +17431,209 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "coretcg",
+  "checked_at": "2026-12-27T18:11:46Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thecardshopfinder.com/ca/pasadena/coretcg/",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 219,
+    "as_of": "2026-12-27T01:46:00Z",
+    "themes": [],
+    "checked_at": "2026-12-27T18:11:46Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.loc8nearme.com/california/pasadena/core-tcg/5081424/",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 323,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "The directory's summary says orders are fast and well packed, and one buyer in September 2026 says no other shop is as quick.",
+      "text_he": "הסיכום של המדריך אומר שההזמנות מהירות וארוזות היטב, וקונה אחד מספטמבר 2026 כותב שאין חנות מהירה ממנה.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the service and the prices.",
+      "text_he": "קונים משבחים את השירות ואת המחירים.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-27T18:11:46Z",
+    "as_of": "2026-12-27T18:11:46Z",
+    "caution": {
+     "en": "Rating shown by a shop directory that does not name its source. Only three reviews were readable.",
+     "he": "דירוג שמציג מדריך חנויות שלא מציין את המקור. אפשר היה לקרוא רק שלוש ביקורות."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.bbb.org/us/ca/pasadena/profile/pokemon-cards/coretcg-inc-1216-1005377/customer-reviews",
+    "rating": 1.0,
+    "scale": 5,
+    "count": 3,
+    "recent_count": 3,
+    "one_star_percent": 100,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says cards ordered through TCGplayer never arrived, had no tracking, and were not refunded.",
+      "text_he": "קונה אחד כותב שקלפים שהזמין דרך TCGplayer לא הגיעו, בלי מעקב ובלי החזר.",
+      "latest": "2026-01"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer complains that sales tax was added to some orders and not to others. The shop says it always charges it.",
+      "text_he": "קונה אחד מתלונן שמס נוסף לחלק מההזמנות ולא לאחרות. החנות אומרת שהיא תמיד גובה אותו.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-27T18:11:46Z",
+    "as_of": "2026-12-27T18:11:46Z",
+    "caution": {
+     "en": "Only three reviews, on the site of the consumer body BBB, where people mostly write to complain.",
+     "he": "רק שלוש ביקורות, באתר של ארגון הצרכנות BBB, שבו כותבים בעיקר כדי להתלונן."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/coretcg.com",
+    "rating": 3.2,
+    "scale": 5,
+    "count": 1,
+    "recent_count": 1,
+    "one_star_percent": 100,
+    "themes": [],
+    "checked_at": "2026-12-27T18:11:46Z",
+    "as_of": "2026-12-27T18:11:46Z",
+    "caution": {
+     "en": "One review, whose title calls the site a scam. Its text was not readable. Another site has nearly the same name, core-tcg.com, so it may not be about this shop.",
+     "he": "ביקורת אחת, שהכותרת שלה קוראת לאתר הונאה. הטקסט שלה לא היה קריא. יש אתר אחר עם שם כמעט זהה, core-tcg.com, ולכן ייתכן שהיא לא על החנות הזאת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/us/ca/pasadena/profile/pokemon-cards/coretcg-inc-1216-1005377",
+    "checked_at": "2026-12-27T18:11:46Z",
+    "kind": "third_party_report",
+    "text": "The US Better Business Bureau lists it as CoreTCG, Inc., a corporation formed on 18 May 2011, at the Pasadena address.",
+    "text_he": "ארגון הצרכנות האמריקאי BBB מציג אותה כ-CoreTCG, Inc., חברה שהוקמה ב-18 במאי 2011, בכתובת בפסדינה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/us/ca/pasadena/profile/pokemon-cards/coretcg-inc-1216-1005377",
+    "checked_at": "2026-12-27T18:11:46Z",
+    "kind": "third_party_report",
+    "text": "The BBB dates the business to 21 April 2010.",
+    "text_he": "לפי BBB העסק פועל מ-21 באפריל 2010.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2010-04-21"
+   },
+   {
+    "url": "https://www.loc8nearme.com/california/pasadena/core-tcg/5081424/",
+    "checked_at": "2026-12-27T18:11:46Z",
+    "kind": "third_party_report",
+    "text": "A shop directory lists its store in Pasadena, and visitors describe it in September 2026.",
+    "text_he": "מדריך חנויות מציג את החנות בפסדינה, ומבקרים מתארים אותה בספטמבר 2026.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.cherrypicksreviews.com/sellers/amazon/core-tcg",
+    "checked_at": "2026-12-27T18:11:46Z",
+    "kind": "third_party_report",
+    "text": "A site that follows Amazon sellers shows CoreTCG, Inc., at the same address, with 4.9 out of 5 from about 59,000 ratings.",
+    "text_he": "אתר שעוקב אחרי מוכרים באמזון מציג את CoreTCG, Inc., באותה כתובת, עם 4.9 מתוך 5 מכ-59 אלף דירוגים.",
+    "topic": "fulfilment",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/coretcg.com",
+    "checked_at": "2026-12-27T18:11:46Z",
+    "kind": "third_party_report",
+    "text": "The address coretcg.com was registered on 2009-10-21.",
+    "text_he": "הכתובת coretcg.com נרשמה בתאריך 2009-10-21.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2009-10-21"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.bbb.org/us/ca/pasadena/profile/pokemon-cards/coretcg-inc-1216-1005377",
+    "checked_at": "2026-12-27T18:11:46Z",
+    "kind": "third_party_report",
+    "text": "The BBB gives it a C. One complaint was not answered and one was not settled, out of two in three years.",
+    "text_he": "BBB נותן לה ציון C. מתוך שתי תלונות בשלוש שנים, אחת נשארה בלי מענה ואחת לא נפתרה.",
+    "rule": "complaints_unanswered",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "top-cut-comics",
+  "checked_at": "2026-12-27T18:11:46Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://thecardshopfinder.com/il/rockford/top-cut-comics/",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 150,
+    "themes": [],
+    "checked_at": "2026-12-27T18:11:46Z",
+    "as_of": "2026-12-27T18:11:46Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.gorockford.com/listing/top-cut-comics-loves-park/1372/",
+    "checked_at": "2026-12-27T18:11:46Z",
+    "kind": "third_party_report",
+    "text": "The visitors bureau of the Rockford area lists the store in Loves Park, for comics, games and sports cards.",
+    "text_he": "לשכת התיירות של אזור רוקפורד מציגה את החנות בלאבס פארק, לקומיקס, משחקים וקלפי ספורט.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/topcutcomics.com",
+    "checked_at": "2026-12-27T18:11:46Z",
+    "kind": "third_party_report",
+    "text": "The address topcutcomics.com was registered on 2009-12-19.",
+    "text_he": "הכתובת topcutcomics.com נרשמה בתאריך 2009-12-19.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2009-12-19"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
