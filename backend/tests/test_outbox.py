@@ -456,6 +456,39 @@ def test_when_shopify_answers_every_awaited_page_is_read(days, data):
     assert go(refuse=False, patience=1) == len(pages)
 
 
+def test_slow_shops_cannot_cost_a_short_pass_its_news(days, data, monkeypatch):
+    """quick.yml ends a pass that takes too long, and then nothing it read is published."""
+    days.check(hours=1)
+    own = [w for w in data.watch if w.offer and w.id in days.state.sources]
+    own = [w for w in own if not cloud._shares_a_limit(w)]
+    host = next(h for h, n in Counter(w.url.host for w in own).items() if n > 1)
+    days.state.quick = [w.id for w in own if w.url.host == host]
+    days.state.quick += [w.id for w in own if w.url.host != host][:6]
+    clock = [0.0]
+    monkeypatch.setattr(cloud.time, "monotonic", lambda: clock[0])
+
+    class Slow:
+        def __init__(self, seconds, down=""):
+            self.asked, self.seconds, self.down = [], seconds, down
+
+        def get(self, url):
+            self.asked.append(httpx.URL(url).host)
+            clock[0] += self.seconds
+            if self.asked[-1] == self.down:
+                raise FetchError("could not reach the site (ConnectTimeout)")
+            raise Unchanged
+
+    def go(site):
+        for source in days.state.sources.values():
+            source.next_run_at, source.last_status, source.failures = days.now, 200, 0
+        Pass(data, days.live, days.state, site, days.now, dict, quick=True).run()
+        return site.asked
+
+    assert len(go(Slow(cloud.QUICK_SECONDS / 2 + 1))) == 2
+    assert go(Slow(0)).count(host) == 2
+    assert go(Slow(0, down=host)).count(host) == 1  # its other page would only wait again
+
+
 BOX = "shop-oupi"
 
 
