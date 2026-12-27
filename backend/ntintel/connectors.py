@@ -50,7 +50,11 @@ def read_listing(
     `shared` by a box and a case, the price tells the two apart, because few shops name them there.
     """
     tree = HTMLParser(html)
-    found = [*_json_ld(tree)] or [*_microdata(tree)] or [*_meta(tree)] or [*_prestashop(tree)]
+    # A place that states the availability goes before one that names only a price.
+    reads = (_prestashop_product, _json_ld, _microdata, _meta, _prestashop)
+    places = [[*read(tree)] for read in reads]
+    stated = [[o for o in place if o.state != "unknown"] for place in places]
+    found = next(filter(None, stated), None) or next(filter(None, places), [])
     if not found:
         raise Unreadable("no price or availability in the page's structured data")
     if shared:
@@ -80,8 +84,11 @@ def _listing(availability: object, price: object, currency: object) -> Listing |
 
 def _minor(price: object, currency: str) -> int | None:
     """Smallest units. Zero and unclear formats are placeholders, not prices."""
+    text = str(price).strip()
+    if re.fullmatch(r"\d{1,3}(,\d{3})+\.\d\d", text):  # 1,437.12
+        text = text.replace(",", "")
     try:
-        amount = Decimal(str(price).strip())
+        amount = Decimal(text)
     except InvalidOperation:
         return None
     if not amount.is_finite() or amount <= 0 or amount > 10_000_000:
@@ -153,6 +160,29 @@ def _meta(tree: HTMLParser) -> Iterator[Listing]:
         value("product:availability") or value("og:availability"),
         value("product:price:amount") or value("og:price:amount"),
         value("product:price:currency") or value("og:price:currency"),
+    )
+    if listing:
+        yield listing
+
+
+def _prestashop_product(tree: HTMLParser) -> Iterator[Listing]:
+    """The product as a PrestaShop page gives it to its own cart. The page's data for search
+    engines may still say "in stock" when this one takes no orders."""
+    details = tree.css_first("#product-details[data-product]")
+    try:
+        product = json.loads(details.attributes.get("data-product") or "") if details else None
+    except ValueError:
+        return
+    if not isinstance(product, dict) or not {"available_for_order", "availability"} <= {*product}:
+        return
+    # A shop may have some and still take no orders: both must say yes.
+    ready = str(product["available_for_order"]) == "1"
+    ready = ready and product["availability"] in ("available", "last_remaining_items")
+    currency = tree.css_first('meta[property="product:price:currency"]')
+    listing = _listing(
+        "InStock" if ready else "OutOfStock",
+        product.get("price_amount"),
+        currency.attributes.get("content") if currency else None,
     )
     if listing:
         yield listing
