@@ -130,5 +130,6 @@
   {"host": "playhoboken.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "wargamesusa.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "vortexgame.store", "reason": "Its terms bar crawling and scraping."},
-  {"host": "rappcollect.com", "reason": "Its terms bar spidering, crawling and scraping."}
+  {"host": "rappcollect.com", "reason": "Its terms bar spidering, crawling and scraping."},
+  {"host": "topcutcomics.com", "reason": "Its terms bar spidering, crawling and scraping."}
 ]
