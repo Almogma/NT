@@ -1549,5 +1549,16 @@
     "next_step": "Look by hand for a restock of the NT-01 box, delivery to Israel and payment methods.",
     "next_step_he": "לבדוק ידנית אם הבוקס NT-01 חזר למלאי, אם יש משלוח לישראל ומהם אמצעי התשלום.",
     "found_at": "2026-12-27T15:04:00Z"
+  },
+  {
+    "id": "toys-planets-be",
+    "name": "Toys Planets",
+    "country": "BE",
+    "website": "https://www.toysplanets.be/",
+    "reason": "Belgian pop culture shop. A page for the Naruto Double Pack Set DP-01 appears in search results. Its robots.txt bars Claude's crawler by name, so only a person may check its pages. Stock, reviews and delivery to Israel are unknown.",
+    "reason_he": "חנות בלגית לתרבות פופ. עמוד של Naruto Double Pack Set DP-01 מופיע בתוצאות חיפוש. קובץ robots.txt שלה חוסם בשמו את הסורק של Claude, ולכן רק אדם רשאי לבדוק את העמודים. המלאי, הביקורות והמשלוח לישראל לא ידועים.",
+    "next_step": "Check by hand whether the DP-01 set can be ordered, the countries it delivers to and its reviews.",
+    "next_step_he": "לבדוק ידנית אם אפשר להזמין את סט DP-01, לאילו מדינות היא שולחת ומה הביקורות עליה.",
+    "found_at": "2026-12-27T19:38:00Z"
   }
 ]
