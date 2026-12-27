@@ -78,6 +78,7 @@ MAX_BACKOFF = timedelta(hours=24)
 # A short pass between two whole ones reads only a few pages, so it asks no shop for much.
 QUICK_PAGES = 16
 QUICK_OF_A_SHOP = 2
+QUICK_SECONDS = 75  # then it stops reading: quick.yml ends a pass at 150, before it is published
 QUICK_EARLY = timedelta(minutes=2)  # a whole pass in between must not cost a page its turn
 SHARED_MINUTES = 5  # Shopify counts all requests from GitHub together, so its shops are asked less
 QUICK_LASTS = timedelta(hours=1)  # without a short pass for so long, none is counted on
@@ -363,9 +364,18 @@ class Pass:
         ]
 
     def run(self) -> None:
+        started, silent = time.monotonic(), set()
         for watch in self._due_quickly() if self.quick else self._due():
+            if self.quick and time.monotonic() - started > QUICK_SECONDS:
+                log.info("out of time: the rest is left for the next short pass")
+                break
+            if self.quick and watch.url.host in silent:
+                continue  # Its other page would only cost the same wait again.
             if not (_shares_a_limit(watch) and self.told_to_slow_down()):
-                self._check(watch, self.state.sources[watch.id])
+                source = self.state.sources[watch.id]
+                self._check(watch, source)
+                if source.last_error and source.last_status is None:
+                    silent.add(watch.url.host)
         self._lay_shipping()
         ids = {w.id for w in self.watched}
         self.state.sources = {k: v for k, v in self.state.sources.items() if k in ids}
@@ -1794,7 +1804,7 @@ def main() -> int:
     busy = Path(env["SHOPS_BUSY"]) if env.get("SHOPS_BUSY") else None
     if resting := bool(busy and busy.exists()):
         log.info("the shops asked for fewer requests: one more refusal is enough to stop")
-    with httpx.Client(timeout=20, follow_redirects=False) as client:
+    with httpx.Client(timeout=10 if quick else 20, follow_redirects=False) as client:
         run = Pass(
             data,
             live,
