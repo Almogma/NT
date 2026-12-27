@@ -17015,5 +17015,150 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "board-game-bliss",
+  "checked_at": "2026-12-27T12:11:03Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.loc8nearme.com/ontario/richmond-hill/board-game-bliss/7020738/",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 138,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe friendly and helpful staff.",
+      "text_he": "קונים מתארים צוות אדיב ועוזר.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer ordered a deluxe edition online and got the regular one, at the regular price, because the stock on the site was not up to date.",
+      "text_he": "קונה אחד הזמין באתר מהדורה מיוחדת וקיבל את הרגילה, במחיר הרגיל, כי המלאי באתר לא היה מעודכן.",
+      "latest": "2026-01"
+     }
+    ],
+    "checked_at": "2026-12-27T12:10:49Z",
+    "as_of": "2026-12-27T12:10:49Z",
+    "caution": {
+     "en": "Rating shown by a shop directory that does not name its source. Most of it is about the physical store and board games.",
+     "he": "דירוג שמציג מדריך חנויות שלא מציין את המקור. רובו על החנות הפיזית ועל משחקי קופסה."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://ca.trustpilot.com/review/boardgamebliss.com",
+    "rating": 3.8,
+    "scale": 5,
+    "count": 4,
+    "recent_count": 2,
+    "one_star_percent": 50,
+    "replies_percent": 0,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Two buyers describe quick or well packed deliveries.",
+      "text_he": "שני קונים מתארים משלוח מהיר או אריזה טובה.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer in the UK says an order never arrived and that a partial refund had not come after 17 working days.",
+      "text_he": "קונה מבריטניה כותב שהזמנה לא הגיעה, ושהחזר חלקי לא התקבל אחרי 17 ימי עסקים.",
+      "latest": "2024-12"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer got a mouldy board game and was sent to the publisher.",
+      "text_he": "קונה קיבל משחק עם עובש והופנה למוציא לאור.",
+      "latest": "2025-10"
+     }
+    ],
+    "checked_at": "2026-12-27T12:10:49Z",
+    "as_of": "2026-12-27T12:10:49Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   },
+   {
+    "platform": "judge_me",
+    "url": "https://judge.me/reviews/stores/www.boardgamebliss.com",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 17949,
+    "invited": true,
+    "themes": [],
+    "checked_at": "2026-12-27T12:11:03Z",
+    "as_of": "2026-12-27T12:11:03Z",
+    "caution": {
+     "en": "A rating from Judge.me, which the shop uses to ask buyers for reviews. Only the rating and the number were readable, and most of its goods are board games.",
+     "he": "דירוג מ-Judge.me, שהחנות משתמשת בו כדי לבקש ביקורות מקונים. אפשר היה לקרוא רק את הדירוג ואת המספר, ורוב המוצרים שלה הם משחקי קופסה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/ca/on/richmond-hill/profile/games/board-game-bliss-0107-1379421",
+    "checked_at": "2026-12-27T12:10:49Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists the shop at 245 West Beaver Creek Road, Richmond Hill, with an A rating. It is not accredited.",
+    "text_he": "ארגון הצרכנות BBB מציג את החנות ב-245 West Beaver Creek Road, ריצ'מונד היל, עם ציון A. היא לא חברה בו.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/ca/on/richmond-hill/profile/games/board-game-bliss-0107-1379421/complaints",
+    "checked_at": "2026-12-27T12:10:49Z",
+    "kind": "third_party_report",
+    "text": "The BBB lists two complaints from 2025, both settled. One buyer waited for the refund of a card game pre-order and got it after complaining.",
+    "text_he": "ב-BBB מופיעות שתי תלונות מ-2025, ושתיהן נפתרו. קונה אחד חיכה להחזר על הזמנה מוקדמת של משחק קלפים וקיבל אותו אחרי שהתלונן.",
+    "topic": "fulfilment",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://canadanear.com/richmond-hill/8507-board-game-bliss",
+    "checked_at": "2026-12-27T12:10:49Z",
+    "kind": "third_party_report",
+    "text": "A shop directory shows a review of about 2023 from one buyer whose paid pre-order was cancelled two weeks before release. The money was returned.",
+    "text_he": "מדריך חנויות מציג ביקורת מ-2023 בערך, של קונה אחד שהזמנה מוקדמת ששילם עליה בוטלה שבועיים לפני היציאה. הכסף הוחזר.",
+    "topic": "fulfilment",
+    "direction": "against"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/boardgamebliss.com",
+    "checked_at": "2026-12-27T12:10:49Z",
+    "kind": "third_party_report",
+    "text": "The address boardgamebliss.com was registered on 2013-09-09.",
+    "text_he": "הכתובת boardgamebliss.com נרשמה בתאריך 2013-09-09.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2013-09-09"
+   },
+   {
+    "url": "https://torontolife.com/shopping/five-toronto-board-game-stores-doing-delivery-plus-their-pandemic-recommendations/",
+    "checked_at": "2026-12-27T12:11:03Z",
+    "kind": "third_party_report",
+    "text": "The magazine Toronto Life wrote in April 2020 that the shop has been open since 2013, then in Scarborough.",
+    "text_he": "המגזין Toronto Life כתב באפריל 2020 שהחנות פתוחה מאז 2013, אז בסקרבורו.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2013-12-31"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
