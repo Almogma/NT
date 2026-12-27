@@ -39968,6 +39968,15 @@
           "checked_at": "2026-12-27T03:02:00Z",
           "kind": "retailer_page"
         }
+      },
+      {
+        "channel": "phone",
+        "value": "+1 602-618-2690",
+        "source": {
+          "url": "https://www.gamersguildusa.com/policies/terms-of-service",
+          "checked_at": "2026-12-27T03:10:16Z",
+          "kind": "retailer_page"
+        }
       }
     ],
     "claims": [
@@ -40099,6 +40108,24 @@
         "text_he": "היא לא מקבלת החזרות של משחקי קלפים.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://www.gamersguildusa.com/pages/member-product-allocation-pre-order-policy",
+        "checked_at": "2026-12-27T03:10:16Z",
+        "kind": "retailer_page",
+        "text": "Members come first: 1 or 2 units each when a product is in short supply. Some products, One Piece among them, may need three months of membership.",
+        "text_he": "חברי מועדון קודמים: יחידה או שתיים לכל אחד כשהמוצר בחוסר. לחלק מהמוצרים, ובהם One Piece, עשויים להידרש שלושה חודשי חברות.",
+        "quote": null,
+        "topic": "allocation"
+      },
+      {
+        "url": "https://www.gamersguildusa.com/pages/member-product-allocation-pre-order-policy",
+        "checked_at": "2026-12-27T03:10:16Z",
+        "kind": "retailer_page",
+        "text": "It may cancel general pre-orders when a product is in short supply.",
+        "text_he": "היא רשאית לבטל הזמנות מוקדמות רגילות כשמוצר נמצא בחוסר.",
+        "quote": null,
+        "topic": "cancellation"
       }
     ],
     "discovered_at": "2026-12-27T03:02:00Z",
