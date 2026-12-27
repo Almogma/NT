@@ -1,9 +1,9 @@
-import { supplierById } from "../src/data";
+import { productById, supplierById, type Money } from "../src/data";
 import { relativeDays, formatMonth, today } from "../src/dates";
 import { href, html, type Html } from "../src/html";
 import { formatNumber, t } from "../src/i18n";
 import { balance } from "../src/mine";
-import { active, alerts, committed, delivered, dues, exposure, firmness, money, progress, timeline, unscheduled, type Alert, type Budget, type Exposure } from "./calc";
+import { active, alerts, committed, delivered, dues, exposure, firmness, money, progress, purchases, timeline, unscheduled, type Alert, type Budget, type Exposure } from "./calc";
 import { CHANNELS, QUOTE_FIELDS, type Order, type Quote, type QuoteLine, type SavedScenario } from "./model";
 import { atLeast, missingText, outcomeCard, percent } from "./parts";
 import { findingText } from "../src/identity";
@@ -16,7 +16,7 @@ import { w, type Word } from "./text";
 import { t as site } from "../src/i18n";
 import type { Data } from "./vault";
 
-export const PAGES = ["home", "quotes", "plan", "compare", "suppliers", "risk", "data"] as const;
+export const PAGES = ["home", "orders", "quotes", "plan", "compare", "suppliers", "risk", "data"] as const;
 export type Page = (typeof PAGES)[number];
 export const ui = { by: "supplier" as "supplier" | "country", done: false, history: 8, reading: false, file: null as File | null, shops: { by: "", to: "", q: "", shown: 24 } };
 
@@ -151,16 +151,45 @@ function orderCard(o: Order): Html {
     <dl class="f">${fact(w("o.total"), cash(b.total, o.currency))}${fact(w("pay.paid"), cash(b.paid, o.currency))}${fact(w("o.due"), html`<b>${cash(b.due, o.currency)}</b>`)}${o.allocated !== null && fact(w("o.allocated"), `${formatNumber(o.allocated)}${o.quantity !== null ? ` / ${formatNumber(o.quantity)}` : ""}`)}${o.arrivesOn && fact(w("o.arrives"), day(o.arrivesOn))}${fact(w("o.shipping"), cashOf(o.shipping))}</dl>
     <div class="foot">${button("order", w("edit"), o.id)}</div></article>`;
 }
+/** Several things bought together from one store, under one order number. */
+function purchaseCard(all: Order[]): Html {
+  if (all.length === 1 && !all[0]!.number) return orderCard(all[0]!);
+  const [o, live] = [all[0]!, all.filter(active)];
+  const same = <T,>(of: (o: Order) => T): T | null => (new Set(all.map(of)).size === 1 ? of(o) : null);
+  const add = (of: (o: Order) => Money | null): Money | null | undefined => {
+    const list = live.map(of);
+    const currency = list.find((m) => m)?.currency;
+    return !currency || list.some((m) => m === null) ? null : list.some((m) => m!.currency !== currency) ? undefined : { currency, amount: list.reduce((n, m) => n + m!.amount, 0) };
+  };
+  const money = (m: Money | null | undefined): string => (m === undefined ? w("unknown") : cashOf(m));
+  const goods = add((x) => { const { total } = balance(x); return total === null ? null : { amount: total, currency: x.currency }; });
+  const postage = add((x) => x.shipping);
+  const total = goods && postage && goods.currency === postage.currency ? { currency: goods.currency, amount: goods.amount + postage.amount } : null;
+  const paid = add((x) => (x.shippingPaid && x.shipping && x.shipping.currency !== x.currency ? null : { currency: x.currency, amount: balance(x).paid + (x.shippingPaid ? (x.shipping?.amount ?? 0) : 0) }));
+  const [stage, allocation, arrives, dispute] = [same((x) => x.stage), same((x) => x.allocation), same((x) => x.arrivesOn), same((x) => x.disputeBy)];
+  const log = [...new Map(all.flatMap((x) => x.log).map((l) => [l.text, l])).values()].toSorted((a, b) => b.at.localeCompare(a.at));
+  return html`<article class="card k-purchase ${!live.length && "k-off"}"><div class="row between"><h3><bdi>${o.supplierName}</bdi></h3>${pill(live.length ? (stage ? stageName(stage) : w("o.title")) : w("o.cancelled"), stage && live.length ? "good" : "")}</div>
+    <p class="muted">${w("o.number")}: <bdi>${o.number}</bdi></p>
+    <ul class="k-list">${all.map((x) => html`<li><button type="button" class="k-row" data-do="order" data-value="${x.id}"><span><bdi>${productName(x.product)}</bdi><small class="muted">${x.quantity !== null && `${formatNumber(x.quantity)} × `}${unitName(x.unit)}${x.cancelled && `, ${w("o.cancelled")}`}${!stage && `, ${stageName(x.stage)}`}${productById.get(x.product)?.release_date && `, ${w("o.release", { on: day(productById.get(x.product)!.release_date!) })}`}</small></span><b>${cash(balance(x).total, x.currency)}</b></button></li>`)}</ul>
+    <dl class="f">${fact(w("o.goods"), money(goods))}${fact(w("o.postage"), money(postage))}${fact(w("o.total"), html`<b>${money(total)}</b>`)}${fact(w("pay.paid"), money(paid))}${arrives && fact(w("o.arrives"), day(arrives))}${dispute && fact(w("o.dispute"), day(dispute))}</dl>
+    ${live.length > 0 && allocation !== null && html`<div class="row">${pill(`${w("o.allocation")}: ${w(`al.${allocation}` as Word)}`, firmness(allocation) === "firm" ? "good" : "warn")}</div>`}
+    ${log.length > 0 && html`<details><summary>${w("o.log")}</summary><ul>${log.slice(0, 12).map((l) => html`<li><small class="muted">${l.at.slice(0, 10)}</small> <span dir="auto">${l.text}</span></li>`)}</ul></details>`}</article>`;
+}
+function ordering(): Html {
+  const all = purchases(orders());
+  const made = all.filter((g) => g.some((o) => committed(o) || (o.cancelled && balance(o).paid > 0)));
+  const rest = all.filter((g) => !made.includes(g));
+  return html`${band(w("o.made"), made.length ? html`<div class="cards k-wide">${made.map(purchaseCard)}</div>` : nothing(w("o.made.none")), { button: button("order", w("o.add"), "", true) })}
+    ${rest.length > 0 && band(w("o.open"), html`<div class="cards">${rest.map(purchaseCard)}</div>`, { lead: w("o.open.lead") })}`;
+}
 function planning(): Html {
   const b = budget();
   const p = plan();
-  const all = orders();
   return html`${band(w("t.title"), targets().length ? targetRow() : nothing(w("t.none")), { button: button("target", w("t.add"), "", true) })}
     ${band(w("m.budget"), html`<div class="k-figures k-plain"><div><span>${w("m.budget")}</span><b>${p.budget ? cashOf(p.budget) : w("m.nobudget")}</b></div><div><span>${w("m.orders")}</span>${sum(b.orders)}</div><div><span>${w("m.deposits")}</span>${sum(b.deposits)}</div><div><span>${w("m.due")}</span>${sum(b.due)}</div><div><span>${w("m.shipping")}</span>${sum(b.shipping)}</div><div><span>${w("m.planned")}</span>${sum(b.planned)}</div><div><span>${w("m.left")}</span><b class="${b.left !== null && b.left < 0 && "k-over"}">${b.left === null ? w("m.nobudget") : ils(b.left)}</b></div></div>
       ${(b.possible.known > 0 || b.possible.unknown > 0) && html`<p class="k-maybe"><span>${w("m.possible")}</span> ${sum(b.possible)} <small class="muted">${w("m.possible.note")}</small></p>`}
       <p class="muted small">${[p.maxPremium !== null && `${w("plan.premium")}: ${formatNumber(p.maxPremium)}`, p.suppliers.length > 0 && `${w("plan.suppliers")}: ${p.suppliers.map((s) => supplierById.get(s)?.name ?? s).join(", ")}`, p.destinations.length > 0 && `${w("plan.dest")}: ${p.destinations.map((d) => w(`plan.dest.${d}` as Word)).join(", ")}`].filter(Boolean).join(" · ")}</p>`, { button: button("plan", w("plan.settings")) })}
     ${band(w("pay.title"), months(), { lead: w("pay.lead"), button: button("instalment", w("pay.add")) })}
-    ${band(w("o.title"), all.length ? html`<div class="cards">${all.map(orderCard)}</div>` : nothing(w("o.none")), { button: button("order", w("o.add"), "", true) })}
     <section class="band"><div class="in">${footnote()}</div></section>`;
 }
 
@@ -212,7 +241,7 @@ function difference(before: Data | null, after: Data | null): [string, unknown, 
   const keys = new Set([...Object.keys(before ?? {}), ...Object.keys(after ?? {})]);
   return [...keys].filter((k) => !HIDE.has(k) && JSON.stringify(before?.[k]) !== JSON.stringify(after?.[k])).map((k) => [k, before?.[k], after?.[k]]);
 }
-const FIELD: Partial<Record<string, Word>> = { supplierName: "o.supplier", stage: "o.stage", quantity: "t.quantity", allocated: "o.allocated", received: "o.received", unitPrice: "o.price", currency: "pay.currency", deposit: "o.deposit", paid: "pay.paid", refunded: "o.refunded", payments: "o.payments", shipping: "o.shipping", allocation: "o.allocation", refundable: "o.refundable", confirmBy: "o.confirmby", arrivesOn: "o.arrives", followUpOn: "o.follow", product: "t.product", unit: "t.unit", budget: "m.budget", maxPremium: "plan.premium", suppliers: "plan.suppliers", name: "s.name", amount: "pay.amount", due: "pay.on", cancelled: "o.cancelled", stores: "g.stores", text: "n.title" };
+const FIELD: Partial<Record<string, Word>> = { supplierName: "o.supplier", stage: "o.stage", quantity: "t.quantity", allocated: "o.allocated", received: "o.received", unitPrice: "o.price", currency: "pay.currency", deposit: "o.deposit", paid: "pay.paid", refunded: "o.refunded", payments: "o.payments", shipping: "o.shipping", allocation: "o.allocation", refundable: "o.refundable", confirmBy: "o.confirmby", arrivesOn: "o.arrives", followUpOn: "o.follow", product: "t.product", unit: "t.unit", budget: "m.budget", maxPremium: "plan.premium", suppliers: "plan.suppliers", name: "s.name", amount: "pay.amount", due: "pay.on", cancelled: "o.cancelled", number: "o.number", disputeBy: "o.dispute", shippingPaid: "o.postage.paid", stores: "g.stores", text: "n.title" };
 interface Entry { id: string; at: string; path: string; before: Data | null; deleted: boolean }
 export const history = (): Entry[] => rows.history.map((r) => ({ id: r.id, ...(r.data as unknown as Omit<Entry, "id">) })).toSorted((a, b) => b.id.localeCompare(a.id));
 /** What a record looked like after this change: what the next change replaced, or what is there now. */
@@ -248,4 +277,4 @@ function data(): Html {
     ${band(w("d.wipe"), html`<p>${w("d.wipe.text")}</p><div class="row"><label class="k-narrow">${w("d.wipe.word")}<input type="text" id="k-wipe" autocomplete="off" /></label>${button("wipe", w("d.wipe"))}</div>`)}`;
 }
 
-export const VIEWS: Record<Page, () => Html> = { home, quotes: inbox, plan: planning, compare, suppliers: shops, risk, data };
+export const VIEWS: Record<Page, () => Html> = { home, orders: ordering, quotes: inbox, plan: planning, compare, suppliers: shops, risk, data };

@@ -239,18 +239,19 @@ export function editOrder(id = "", draft?: Order & { note?: string }): void {
   const old = orders().find((o) => o.id === id);
   const from = base("orders", id);
   const nullable = ["quantity", "allocated", "received", "unitPrice", "deposit", "paid", "refunded"] as const;
-  const plainText = ["supplierName", "contact", "currency", "confirmBy", "arrivesOn", "followUpOn", "tracking"] as const;
+  const plainText = ["supplierName", "contact", "currency", "confirmBy", "arrivesOn", "followUpOn", "disputeBy", "number", "tracking"] as const;
   show<Order & { note?: string }>({
     kind: "order", id, title: old?.supplierName || w("o.add"), draft: draft ?? (old ? structuredClone(old) : newOrder({ currency: "USD" })),
     body(d) {
       const b = balance(d);
       const quote = d.quote && quotes().find((q) => q.id === d.quote);
-      return html`<div class="pair">${who(d)}${dropdown("stage", w("o.stage"), STAGES.map((s): [string, string] => [s, stageName(s)]), d.stage)}</div>
+      return html`<div class="pair">${who(d)}${dropdown("stage", w("o.stage"), STAGES.map((s): [string, string] => [s, stageName(s)]), d.stage)}${input("number", w("o.number"), d.number, "text", { dir: "ltr" })}</div>
       <h3>${w("o.what")}</h3><div class="pair">${dropdown("product", w("t.product"), productsList, d.product)}${dropdown("unit", w("t.unit"), unitList(d.product), d.unit)}${input("quantity", w("o.asked"), d.quantity, "number")}${input("allocated", w("o.allocated"), d.allocated, "number")}${input("received", w("o.received"), d.received, "number")}</div>
       <h3>${w("o.money")}</h3><div class="pair">${input("unitPrice", w("o.price"), d.unitPrice, "number")}${dropdown("currency", w("pay.currency"), currencies, d.currency)}${input("deposit", w("o.deposit"), d.deposit, "number")}${input("paid", w("o.paid"), d.paid, "number")}${input("refunded", w("o.refunded"), d.refunded, "number")}${input("shipping", w("o.shipping"), d.shipping?.amount ?? null, "number")}${dropdown("shipcur", w("o.shipcur"), currencies, d.shipping?.currency ?? d.currency)}</div>
+      ${tick("shippingPaid", w("o.postage.paid"), d.shippingPaid)}
       <dl class="f" data-sums>${sums(d, b)}</dl>
       <h3>${w("o.payments")}</h3>${d.payments.map((p) => html`<div class="k-pay">${input(`due:${p.id}`, w("pay.on"), p.due, "date")}${input(`amount:${p.id}`, w("pay.amount"), p.amount, "number")}<label class="check"><input id="k-done-${p.id}" type="checkbox" name="done:${p.id}" ${p.paid && "checked"} />${w("pay.done")}</label><button type="button" data-do="unpay" data-value="${p.id}">${w("remove")}</button></div>`)}<div><button type="button" data-do="pay">${w("o.addpay")}</button></div>
-      <h3>${w("o.safety")}</h3><div class="pair">${dropdown("allocation", w("o.allocation"), allocationList(), d.allocation ?? "")}${dropdown("refundable", w("o.refundable"), [["", w("al.null")], ["yes", w("yes")], ["no", w("no")]], d.refundable === null ? "" : d.refundable ? "yes" : "no")}${input("confirmBy", w("o.confirmby"), d.confirmBy, "date")}${input("arrivesOn", w("o.arrives"), d.arrivesOn, "date")}${input("followUpOn", w("o.follow"), d.followUpOn, "date")}${input("contact", w("o.contact"), d.contact)}${input("tracking", w("o.tracking"), d.tracking, "text", { dir: "ltr" })}</div>
+      <h3>${w("o.safety")}</h3><div class="pair">${dropdown("allocation", w("o.allocation"), allocationList(), d.allocation ?? "")}${dropdown("refundable", w("o.refundable"), [["", w("al.null")], ["yes", w("yes")], ["no", w("no")]], d.refundable === null ? "" : d.refundable ? "yes" : "no")}${input("confirmBy", w("o.confirmby"), d.confirmBy, "date")}${input("arrivesOn", w("o.arrives"), d.arrivesOn, "date")}${input("followUpOn", w("o.follow"), d.followUpOn, "date")}${input("disputeBy", w("o.dispute"), d.disputeBy, "date")}${input("contact", w("o.contact"), d.contact)}${input("tracking", w("o.tracking"), d.tracking, "text", { dir: "ltr" })}</div>
       <label class="check"><input id="k-cancelled" type="checkbox" name="cancelled" ${d.cancelled && "checked"} />${w("o.cancelled")}</label>
       <label>${w("o.note")}<textarea id="k-note" name="note" rows="2" maxlength="2000" dir="auto">${d.note}</textarea></label>
       ${d.log.length > 0 && html`<ul class="k-log">${d.log.toReversed().slice(0, 30).map((l) => html`<li><small class="muted">${l.at.slice(0, 10)}</small> <span dir="auto">${l.text}</span></li>`)}</ul>`}
@@ -269,7 +270,9 @@ export function editOrder(id = "", draft?: Order & { note?: string }): void {
       else if (name === "shipcur") d.shipping = setMoney(d.shipping, null, value);
       else if (name === "allocation") d.allocation = (value || null) as Allocation | null;
       else if (name === "refundable") d.refundable = value === "" ? null : value === "yes";
+      else if (name === "shippingPaid") d.shippingPaid = value === "true";
       else if (name === "cancelled") d.cancelled = value === "true";
+      if (name === "currency" && !d.shipping) box().querySelector<HTMLSelectElement>("#k-shipcur")!.value = value;
       box().querySelector("[data-sums]")!.innerHTML = String(sums(d, balance(d)));
     },
     press(d, action, value) {

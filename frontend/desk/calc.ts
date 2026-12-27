@@ -23,6 +23,9 @@ export const active = (o: Order): boolean => !o.cancelled;
 /** An order counts as a real commitment once money moved or the supplier confirmed it. Everything before is a possibility. */
 export const committed = (o: Order): boolean => active(o) && (balance(o).paid > 0 || reached(o, "allocation_confirmed"));
 export const delivered = (o: Order): boolean => reached(o, "delivered");
+/** Records of one purchase: the same store and the same order number. A record without a number stands alone. */
+export const purchaseOf = (o: Order): string => (o.number ? `${o.supplier ?? o.supplierName}#${o.number}` : o.id);
+export const purchases = (orders: Order[]): Order[][] => [...Map.groupBy(orders, purchaseOf).values()];
 /** The supplier confirmed a number, or the order stands at a stage that only comes after that. An allocation known to be soft wins over both. */
 export function confirmedUnits(o: Order): number | null {
   if (o.allocation && !isFirm(o.allocation) && !reached(o, "shipped")) return 0;
@@ -193,6 +196,9 @@ export function exposure(orders: Order[], rates: Rates | null, by: "supplier" | 
     e.orders.push(o);
     e.open += 1;
     add(e.atRisk, paid, o.currency, rates);
+    const postage = o.shippingPaid ? o.shipping : null;
+    if (postage) add(e.atRisk, postage.amount, postage.currency, rates);
+    if (postage && o.refundable !== true) add(o.refundable === false ? e.nonRefundable : e.refundUnknown, postage.amount, postage.currency, rates);
     if (o.deposit) add(e.deposits, o.deposit, o.currency, rates);
     add(e.due, due === null ? null : Math.max(0, due), o.currency, rates);
     if (paid > 0 && o.refundable !== true) add(o.refundable === false ? e.nonRefundable : e.refundUnknown, paid, o.currency, rates);
@@ -223,7 +229,7 @@ export function baselineOf(supplierId: string, scores: Scores, at: string): Base
   return { at, status: s.status, terms, ...scores(supplierId) };
 }
 
-export type AlertKind = "payment_overdue" | "payment_recheck" | "score_drop" | "status_worse" | "new_risk" | "policy_changed" | "late" | "short" | "confirm_missed" | "share_supplier" | "share_country";
+export type AlertKind = "payment_overdue" | "payment_recheck" | "score_drop" | "status_worse" | "new_risk" | "policy_changed" | "late" | "dispute" | "short" | "confirm_missed" | "share_supplier" | "share_country";
 export interface Alert {
   id: string;
   kind: AlertKind;
@@ -239,14 +245,20 @@ export interface Alert {
   links: string[];
 }
 const BAD = ["high_risk", "blacklisted"];
+/** Days before the dispute window closes. Enough to write to the store first and wait for an answer. */
+const DISPUTE_DAYS = 30;
 
 /** Reasons to check something. None of them says that a supplier is dishonest. */
 export function alerts(orders: Order[], limits: Limits, scores: Scores, rates: Rates | null, today: string): Alert[] {
   const out: Alert[] = [];
   const push = (o: Order | null, kind: AlertKind, level: Alert["level"], over: Partial<Alert> = {}) =>
     out.push({ id: `${kind}:${over.id ?? o?.id}`, kind, level, order: o?.id ?? null, supplier: o?.supplier ?? null, name: o?.supplierName ?? "", facts: {}, before: [], now: [], links: [], ...over, ...(over.id && { id: `${kind}:${over.id}` }) });
+  const told = new Set<string>();
   for (const o of orders) {
     if (!active(o) || delivered(o)) continue;
+    // What is true of the whole purchase is said once, not for each thing in it.
+    const first = !told.has(purchaseOf(o));
+    told.add(purchaseOf(o));
     const supplier = o.supplier ? supplierById.get(o.supplier) : undefined;
     for (const p of o.payments.filter((p) => !p.paid && p.due)) {
       const days = daysBetween(today, p.due);
@@ -258,9 +270,11 @@ export function alerts(orders: Order[], limits: Limits, scores: Scores, rates: R
       }
     }
     if (o.arrivesOn && o.arrivesOn < today) push(o, "late", "act", { facts: { on: o.arrivesOn, days: daysBetween(o.arrivesOn, today) } });
+    const left = o.disputeBy ? daysBetween(today, o.disputeBy) : -1;
+    if (first && left >= 0 && left <= DISPUTE_DAYS) push(o, "dispute", "act", { facts: { on: o.disputeBy } });
     if (o.allocated !== null && o.quantity !== null && o.allocated < o.quantity) push(o, "short", "look", { facts: { got: o.allocated, asked: o.quantity } });
     if (o.confirmBy && o.confirmBy < today && !confirmedUnits(o)) push(o, "confirm_missed", "act", { facts: { on: o.confirmBy } });
-    if (!committed(o) || !o.baseline || !supplier) continue;
+    if (!first || !committed(o) || !o.baseline || !supplier) continue;
     const was = o.baseline;
     const is = baselineOf(supplier.id, scores, today)!;
     if (was.score !== null && is.score !== null && was.score - is.score >= limits.scoreDrop) push(o, "score_drop", "act", { facts: { before: was.score, now: is.score, on: was.at.slice(0, 10) } });

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { products, supplierById, suppliers, type Offer } from "../src/data";
 import type { Rates } from "../src/money";
-import { alerts, baselineOf, confirmedUnits, exposure, money, progress, ratio, timeline, unscheduled } from "./calc";
+import { alerts, baselineOf, confirmedUnits, exposure, money, progress, purchases, ratio, timeline, unscheduled } from "./calc";
 import { LIMITS, newOrder, NO_PLAN, type Order, type SavedScenario } from "./model";
 import { doubts, earlier, fingerprint, fromClaude, fromTable, fromText, priceOf, problems, productOf, toCurrency, toDate, tidy, toLanguage, toNumber, toOrder, unitOf } from "./quotes";
 import { blankScenario, fill, lineFrom, otherWays, outcome, reroute } from "./scenario";
@@ -331,6 +331,18 @@ describe("the vault", () => {
   });
 });
 
+describe("one purchase of several things", () => {
+  const part = (over: Partial<Order>) => order({ stage: "fully_paid", number: "7", quantity: 1, currency: "ILS", disputeBy: "2027-01-10", ...over });
+  const all = [part({ unitPrice: 500, paid: 500, shipping: { amount: 140, currency: "ILS" }, shippingPaid: true }), part({ unitPrice: 70, paid: 70 }), part({ number: "", unitPrice: 5 })];
+  it("groups by store and number, and counts paid shipping as money at risk", () => {
+    expect(purchases(all).map((g) => g.length)).toEqual([2, 1]);
+    expect(exposure(all.slice(0, 2), rates)[0]!.atRisk.known).toBe(710);
+  });
+  it("warns once before the dispute window closes, and not after", () => {
+    const n = (day: string) => alerts(all.slice(0, 2), LIMITS, () => ({ score: 1, risks: [] }), rates, day).filter((a) => a.kind === "dispute").length;
+    expect([n("2026-12-01"), n("2026-12-20"), n("2027-01-10"), n("2027-01-11")]).toEqual([0, 1, 1, 0]);
+  });
+});
 describe("the owner's supplier lists", () => {
   const scores = () => ({ score: 80, risks: [] });
   const set = (over: Partial<Collection> = {}): Collection => ({ id: "c1", name: "Japan", stores: ["a", "b"], createdAt: "2026-12-01", changedAt: "2026-12-10", deleted: false, ...over });

@@ -95,6 +95,7 @@ await fill({ budget: "60000", maxPremium: "20" });
 await submit();
 assert.deepEqual((await db())["settings/plan"].budget, { amount: 60000, currency: "ILS" });
 
+await go("orders");
 // An order. A save that fails keeps the form and the text.
 await act("order", "");
 await fill({ supplierName: "Sample Cards <b>x</b>", stage: "deposit_paid", product: "nt-01-en", unit: "booster_case", quantity: "4", unitPrice: "1500", currency: "EUR", deposit: "1200", allocation: "retailer_confirmed", refundable: "no" });
@@ -111,10 +112,28 @@ const [order] = await of("orders");
 assert.deepEqual([order.quantity, order.deposit, order.refundable, order.payments[0].amount, order.rev], [4, 1200, false, 2400, 1]);
 assert.equal(await page.locator("#desk b >> text=x").count(), 0, "a name is text, never markup");
 await sound();
+await go("plan");
 await act("instalment", "");
 await fill({ supplierName: "Second Shop", due: "2027-01-31", amount: "500", times: "3" });
 await submit();
 assert.deepEqual((await of("instalments")).map((i) => i.due).sort(), ["2027-01-31", "2027-02-28", "2027-03-31"]);
+
+// Two things under one order number are one purchase, with the shipping and what was paid for it.
+await go("orders");
+for (const [product, unitPrice, shipping] of [["nt-01-en", "500", "140"], ["st-01-en", "70", "0"]]) {
+  await act("order", "");
+  await fill({ supplierName: "One Parcel", stage: "fully_paid", number: "1001", product, quantity: "1", unitPrice, currency: "ILS", paid: unitPrice, shipping, disputeBy: "2027-01-10", allocation: "unconfirmed" });
+  await page.locator("#k-shippingPaid").check();
+  await submit();
+}
+await page.waitForFunction(() => document.querySelectorAll("#desk .k-purchase li button").length === 2);
+const parcel = await page.locator("#desk .k-purchase").innerText();
+assert.equal(await page.locator("#desk .k-purchase").count(), 1);
+assert.equal((parcel.match(/710/g) ?? [parcel]).length, 2, parcel);
+await shot("orders");
+await go("home");
+assert.equal((await text()).match(/One Parcel[^\n]*מחלוקת/g).length, 1);
+await page.evaluate(() => { const all = JSON.parse(localStorage.db); for (const k of Object.keys(all)) if (all[k].number === "1001" || all[k].before?.number === "1001") delete all[k]; localStorage.db = JSON.stringify(all); dispatchEvent(new Event("storage")); });
 
 // The quote inbox, without Claude: it falls back to rules, says so, and adds nothing by itself.
 await go("quotes");
@@ -187,7 +206,7 @@ await shot("risk");
 // Two devices. One field each is joined. The same field asks.
 const phone = await device();
 const id = Object.keys(await db()).find((k) => k.startsWith("orders/") && !k.startsWith("orders/q-")).slice(7);
-for (const p of [page, phone]) { await go("plan", p); await act("order", id, p); }
+for (const p of [page, phone]) { await go("orders", p); await act("order", id, p); }
 await fill({ contact: "from the phone" }, phone);
 await submit(phone);
 await fill({ tracking: "TRACK1" });
@@ -206,6 +225,7 @@ assert.equal(now.contact, "A");
 // Typing survives a change that comes from the other device.
 await go("quotes");
 await page.locator("#k-text").fill("half a mess");
+await go("plan", phone);
 await act("instalment", undefined, phone);
 await phone.locator("#k-amount").fill("7");
 if (await phone.locator("#k-supplierName").count()) await phone.locator("#k-supplierName").fill("Other");
@@ -278,7 +298,7 @@ const sent = JSON.parse(files["tcg-ma-backup.json"]);
 assert.equal(sent.app, "nt-command-center");
 assert.equal(sent.data.notes.gameology, "Kind <b>people</b>");
 assert.deepEqual(sent.data.collections.map((c) => [c.name, c.stores.length, c.deleted ?? false]).sort(), [["", 0, true], ["Mine", 2, false]]);
-await go("plan");
+await go("orders");
 await act("order", id);
 await page.locator('#k-form [data-do="remove"]').click();
 await page.locator('#k-form [data-do="remove"]').click();
@@ -318,7 +338,7 @@ assert.equal((await db())["settings/prefs"].language, "en");
 const barriers = [];
 for (const [name, width] of [["desktop", 1200], ["pane", 720], ["phone", 360]]) {
   await page.setViewportSize({ width, height: 900 });
-  for (const tab of ["home", "quotes", "plan", "compare", "suppliers", "risk", "data"]) {
+  for (const tab of ["home", "orders", "quotes", "plan", "compare", "suppliers", "risk", "data"]) {
     await go(tab);
     if (tab === "compare") await page.locator("#desk .k-compare article").last().locator("details").evaluateAll((all) => all.forEach((d) => (d.open = true)));
     await sound();

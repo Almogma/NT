@@ -33,12 +33,18 @@ export interface Order extends Deal {
   /** The day by which the supplier said the allocation would be confirmed. */
   confirmBy: string;
   shipping: Money | null;
+  /** The shipping was paid together with the goods, so it is at risk with them. */
+  shippingPaid: boolean;
+  /** The store's order number. Records of one store with the same number are shown as one order. */
+  number: string;
+  /** The last day to open a dispute with whoever took the payment. */
+  disputeBy: string;
   quote: string | null;
   cancelled: boolean;
   baseline: Baseline | null;
 }
 export const newOrder = (over: Partial<Order> = {}): Order => ({
-  ...newDeal(), allocation: null, refundable: null, received: null, confirmBy: "", shipping: null, quote: null, cancelled: false, baseline: null, ...over,
+  ...newDeal(), allocation: null, refundable: null, received: null, confirmBy: "", shipping: null, shippingPaid: false, number: "", disputeBy: "", quote: null, cancelled: false, baseline: null, ...over,
 });
 
 export const reached = (o: Pick<Deal, "stage">, stage: Stage): boolean => STAGES.indexOf(o.stage) >= STAGES.indexOf(stage);
