@@ -129,5 +129,6 @@
   {"host": "manacore.ca", "reason": "Its terms bar robots, scraping and AI tools."},
   {"host": "playhoboken.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "wargamesusa.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "vortexgame.store", "reason": "Its terms bar crawling and scraping."}
+  {"host": "vortexgame.store", "reason": "Its terms bar crawling and scraping."},
+  {"host": "rappcollect.com", "reason": "Its terms bar spidering, crawling and scraping."}
 ]
