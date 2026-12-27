@@ -42,6 +42,8 @@ QUERIES = (
     "Naruto Card Game NT-01 booster box przedsprzedaż sklep",
     "Naruto Card Game NT-01 booster box voorverkoop winkel",
     "ナルト カードゲーム NT-01 BOX 予約 通販",
+    "Naruto Card Game NT-01 booster box Asia English",
+    "火影忍者 卡牌遊戲 NT-01 補充包 預購",
 )
 NAMES = re.compile(r"naruto|ナルト|火影", re.IGNORECASE)
 
