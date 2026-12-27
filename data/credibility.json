@@ -16461,7 +16461,7 @@
  },
  {
   "supplier": "la-cite-des-nuages",
-  "checked_at": "2026-12-27T00:12:10Z",
+  "checked_at": "2026-12-27T07:51:50Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -16498,12 +16498,12 @@
       "latest": "2026-09"
      },
      {
-      "topic": "preorder",
+      "topic": "delivery",
       "direction": "negative",
       "reports": "several",
-      "text": "Some buyers say pre-orders came later than announced.",
-      "text_he": "חלק מהקונים כותבים שהזמנות מוקדמות הגיעו מאוחר מהמועד שפורסם.",
-      "latest": "2026-01"
+      "text": "A few buyers say products and pre-orders came later than announced. None of them wrote that a pre-order never came.",
+      "text_he": "כמה קונים כותבים שמוצרים והזמנות מוקדמות הגיעו מאוחר מהמועד שפורסם. אף אחד מהם לא כתב שהזמנה מוקדמת לא הגיעה.",
+      "latest": "2026-08"
      },
      {
       "topic": "allocation",
@@ -16530,8 +16530,8 @@
       "latest": "2026-03"
      }
     ],
-    "checked_at": "2026-12-27T00:12:10Z",
-    "as_of": "2026-12-27T00:12:10Z",
+    "checked_at": "2026-12-27T07:51:50Z",
+    "as_of": "2026-12-27T07:51:50Z",
     "caution": {
      "en": "Most reviews we read are about figures. None described a paid pre-order of a card box.",
      "he": "רוב הביקורות שקראנו הן על פסלונים. באף אחת מהן לא תוארה הזמנה מוקדמת ששולמה של בוקס קלפים."
@@ -16607,7 +16607,7 @@
  },
  {
   "supplier": "gamers-guild-az",
-  "checked_at": "2026-12-27T03:10:16Z",
+  "checked_at": "2026-12-27T07:51:50Z",
   "reviews": [
    {
     "platform": "google",
@@ -16644,10 +16644,18 @@
      {
       "topic": "preorder",
       "direction": "negative",
-      "reports": "several",
-      "text": "One buyer in July 2026 says orders were cancelled, pre-orders included. One in 2024 was refused a pre-order cancellation.",
-      "text_he": "קונה אחד מיולי 2026 כותב שהזמנות בוטלו, גם מוקדמות. לקונה אחר מ-2024 סירבו לבטל הזמנה מוקדמת.",
+      "reports": "one",
+      "text": "One buyer in July 2026 says the shop cancelled all their orders without a notice, and warns not to trust it with pre-orders.",
+      "text_he": "קונה אחד מיולי 2026 כותב שהחנות ביטלה את כל ההזמנות שלו בלי להודיע, ומזהיר לא לסמוך עליה בהזמנות מוקדמות.",
       "latest": "2026-07"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer in 2024 was refused the cancellation of a pre-order that was two weeks late.",
+      "text_he": "לקונה אחד מ-2024 סירבו לבטל הזמנה מוקדמת שאיחרה בשבועיים.",
+      "latest": "2024-10"
      },
      {
       "topic": "service",
@@ -16666,8 +16674,8 @@
       "latest": "2023-06"
      }
     ],
-    "checked_at": "2026-12-27T03:10:16Z",
-    "as_of": "2026-12-27T03:10:16Z",
+    "checked_at": "2026-12-27T07:51:50Z",
+    "as_of": "2026-12-27T07:51:50Z",
     "caution": {
      "en": "Only ten reviews, but they are about online orders. The shop answered none of the bad ones.",
      "he": "רק עשר ביקורות, אבל הן על הזמנות באתר. החנות לא ענתה לאף אחת מהשליליות."
@@ -16726,11 +16734,11 @@
    },
    {
     "url": "https://www.gamersguildusa.com/pages/member-product-allocation-pre-order-policy",
-    "checked_at": "2026-12-27T03:10:16Z",
+    "checked_at": "2026-12-27T07:51:50Z",
     "kind": "retailer_page",
-    "text": "Its policy lets it cancel general pre-orders when supply is short, and one buyer in July 2026 says this happened.",
-    "text_he": "המדיניות שלה מאפשרת לבטל הזמנות מוקדמות רגילות כשיש חוסר, וקונה אחד מיולי 2026 כותב שזה קרה לו.",
-    "rule": "preorders_cancelled",
+    "text": "Its policy lets it pause general pre-orders and move the product to members, and says that general pre-orders of a heavily allocated product may have to be cancelled.",
+    "text_he": "המדיניות שלה מאפשרת לעצור הזמנות מוקדמות רגילות ולהעביר את המוצר לחברי המועדון, וכתוב בה שייתכן שיהיה צורך לבטל הזמנות כאלה כשההקצאה קטנה.",
+    "rule": "one_sided_cancellation",
     "severity": 2
    }
   ],
