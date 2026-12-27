@@ -41125,7 +41125,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+1 248-896-2015",
+        "source": {
+          "url": "https://cardshophub.com/states/mi/commerce-township/dx-games-more/",
+          "checked_at": "2026-12-27T15:13:56Z",
+          "kind": "third_party_report"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://dxgamesllc.com/",
@@ -41301,6 +41311,15 @@
         "text_he": "תאריכי היציאה בהזמנה מוקדמת לא מובטחים.",
         "quote": null,
         "topic": "preorder"
+      },
+      {
+        "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+        "checked_at": "2026-12-27T15:13:56Z",
+        "kind": "retailer_page",
+        "text": "Goods can be returned within 14 days of delivery. The buyer pays the return postage unless the item is faulty.",
+        "text_he": "אפשר להחזיר מוצר תוך 14 יום מהמסירה. הקונה משלם על משלוח ההחזרה, אלא אם המוצר פגום.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-27T15:04:00Z",

@@ -17160,5 +17160,257 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "big-orbit-cards",
+  "checked_at": "2026-12-27T15:13:56Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/bigorbitcards.co.uk",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 2869,
+    "recent_count": 645,
+    "one_star_percent": 1,
+    "replies_percent": 100,
+    "invited": true,
+    "as_of": "2026-10-28T18:15:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Many buyers describe fast delivery.",
+      "text_he": "קונים רבים מתארים משלוח מהיר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers say cards arrive well packed and as described.",
+      "text_he": "קונים כותבים שהקלפים מגיעים ארוזים היטב ובמצב שתואר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One order sent without tracking never arrived. The shop says it refunded it in full, postage included.",
+      "text_he": "הזמנה אחת שנשלחה בלי מעקב לא הגיעה. החנות אומרת שהחזירה את כל הכסף, כולל המשלוח.",
+      "latest": "2026-10"
+     }
+    ],
+    "checked_at": "2026-12-27T15:13:56Z",
+    "caution": {
+     "en": "The shop asks buyers for reviews, and most are about single cards. We read 40, and none is about a pre-order or delivery outside Europe.",
+     "he": "החנות מבקשת ביקורות מקונים, ורובן על קלפים בודדים. קראנו 40, ואף אחת לא עוסקת בהזמנה מוקדמת או במשלוח אל מחוץ לאירופה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/09782700",
+    "checked_at": "2026-12-27T15:13:56Z",
+    "kind": "official_statement",
+    "text": "UK Companies House lists BIG ORBIT LIMITED, 09782700, as active at the address in the shop's terms, with accounts up to date. The terms give the trading name Big Orbit Games and no company number.",
+    "text_he": "מרשם החברות הבריטי מציג את BIG ORBIT LIMITED, ‏09782700, כחברה פעילה בכתובת שבתנאי החנות, עם דוחות מעודכנים. בתנאים מופיע השם Big Orbit Games, בלי מספר חברה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/09782700/filing-history",
+    "checked_at": "2026-12-27T15:13:56Z",
+    "kind": "official_statement",
+    "text": "The company was formed in September 2015, and its accounts to September 2023 were filed as dormant.",
+    "text_he": "החברה הוקמה בספטמבר 2015, והדוחות שלה עד ספטמבר 2023 הוגשו כחברה לא פעילה.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://www.trustpilot.com/review/bigorbitcards.co.uk",
+    "checked_at": "2026-12-27T15:13:56Z",
+    "kind": "third_party_report",
+    "text": "The shop has run its Trustpilot page since October 2020.",
+    "text_he": "החנות מנהלת את העמוד שלה ב-Trustpilot מאז אוקטובר 2020.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2020-10-31"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "ptc-collectibles",
+  "checked_at": "2026-12-27T15:13:56Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/ptccollectibles.com",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 493,
+    "recent_count": 427,
+    "one_star_percent": 9,
+    "replies_percent": 78,
+    "invited": true,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Many buyers say their orders arrived well protected.",
+      "text_he": "קונים רבים כותבים שההזמנות הגיעו ארוזות היטב.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several buyers praise the customer service.",
+      "text_he": "כמה קונים משבחים את שירות הלקוחות.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several one star reviews from July to December 2026 speak of orders that were weeks late or had not arrived, some with no tracking.",
+      "text_he": "כמה ביקורות של כוכב אחד מיולי עד דצמבר 2026 מספרות על הזמנות שאיחרו בשבועות או עוד לא הגיעו, חלקן בלי מעקב.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some buyers say it was hard to get a refund, or that they got store credit instead.",
+      "text_he": "חלק מהקונים כותבים שהיה קשה לקבל החזר, או שקיבלו זיכוי לחנות במקומו.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some buyers of mystery packs say they got other cards than expected, or cards worth much less.",
+      "text_he": "חלק מהקונים של חבילות הפתעה כותבים שקיבלו קלפים אחרים מהצפוי, או בשווי נמוך בהרבה.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-27T15:13:56Z",
+    "as_of": "2026-12-27T15:13:56Z",
+    "caution": {
+     "en": "The shop asks buyers for reviews. We read about 100 of them, mostly on Pokémon and mystery packs, and none is about a pre-order.",
+     "he": "החנות מבקשת ביקורות מקונים. קראנו כ-100 מהן, רובן על פוקימון ועל חבילות הפתעה, ואף אחת לא עוסקת בהזמנה מוקדמת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/ptccollectibles.com",
+    "checked_at": "2026-12-27T15:13:56Z",
+    "kind": "third_party_report",
+    "text": "The address ptccollectibles.com was registered on 2025-05-20.",
+    "text_he": "הכתובת ptccollectibles.com נרשמה בתאריך 2025-05-20.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-05-20"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/ptccollectibles.com",
+    "checked_at": "2026-12-27T15:13:56Z",
+    "kind": "third_party_report",
+    "text": "The site's address was registered in May 2025, less than two years ago.",
+    "text_he": "כתובת האתר נרשמה במאי 2025, לפני פחות משנתיים.",
+    "rule": "new_domain",
+    "severity": 2
+   },
+   {
+    "url": "https://www.trustpilot.com/review/ptccollectibles.com",
+    "checked_at": "2026-12-27T15:13:56Z",
+    "kind": "third_party_report",
+    "text": "Several buyers in the second half of 2026 report late or missing orders, and some a hard way to a refund.",
+    "text_he": "כמה קונים במחצית השנייה של 2026 מדווחים על הזמנות שאיחרו או לא הגיעו, וחלקם על קושי לקבל החזר.",
+    "rule": "recent_delivery_complaints",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "dx-games",
+  "checked_at": "2026-12-27T15:13:56Z",
+  "reviews": [
+   {
+    "platform": "judge_me",
+    "url": "https://judge.me/reviews/stores/dxgamesllc.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 236,
+    "invited": true,
+    "themes": [],
+    "checked_at": "2026-12-27T15:13:56Z",
+    "as_of": "2026-12-27T15:13:56Z",
+    "caution": {
+     "en": "A rating from Judge.me, which the shop uses to ask buyers for reviews. Only the rating and the number were readable.",
+     "he": "דירוג מ-Judge.me, שהחנות משתמשת בו כדי לבקש ביקורות מקונים. אפשר היה לקרוא רק את הדירוג ואת המספר."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://cardshophub.com/states/mi/commerce-township/dx-games-more/",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 63,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping is among the subjects that buyers mention most.",
+      "text_he": "משלוח מהיר הוא אחד הנושאים שקונים מזכירים הכי הרבה."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers mention knowledgeable and kind staff.",
+      "text_he": "קונים מזכירים צוות אדיב שמבין בתחום."
+     }
+    ],
+    "checked_at": "2026-12-27T15:13:56Z",
+    "as_of": "2026-12-27T15:13:56Z",
+    "caution": {
+     "en": "Rating shown by a shop directory that does not name its source. Another directory shows 4.1 from 36.",
+     "he": "דירוג שמציג מדריך חנויות שלא מציין את המקור. מדריך אחר מציג 4.1 מ-36 ביקורות."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://cardshophub.com/states/mi/commerce-township/dx-games-more/",
+    "checked_at": "2026-12-27T15:13:56Z",
+    "kind": "third_party_report",
+    "text": "A shop directory lists its store at 1001 Welch Road, Suite 101, Commerce Township, Michigan. Two other directories show another address in the same township.",
+    "text_he": "מדריך חנויות מציג את החנות ב-1001 Welch Road, יחידה 101, קומרס טאונשיפ, מישיגן. שני מדריכים אחרים מציגים כתובת אחרת באותו יישוב.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/dxgamesllc.com",
+    "checked_at": "2026-12-27T15:13:56Z",
+    "kind": "third_party_report",
+    "text": "The address dxgamesllc.com was registered on 2023-06-27.",
+    "text_he": "הכתובת dxgamesllc.com נרשמה בתאריך 2023-06-27.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-06-27"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
