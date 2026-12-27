@@ -389,10 +389,10 @@
     "name": "Loot Lounge TCG",
     "country": "CY",
     "website": "https://lootloungetcg.com/",
-    "reason": "A Cyprus shop with One Piece. Its page showed no products or terms.",
-    "reason_he": "חנות קפריסאית עם One Piece. בדף שלה לא הופיעו מוצרים או תנאים.",
-    "next_step": "Read its shipping page and its Bandai products.",
-    "next_step_he": "לקרוא את דף המשלוחים ואת מוצרי Bandai שלה.",
+    "reason": "A Cyprus shop with One Piece. Its page speaks only of delivery across the island and shows no products or terms.",
+    "reason_he": "חנות קפריסאית עם One Piece. בדף שלה כתוב רק על משלוח ברחבי האי, ואין בו מוצרים או תנאים.",
+    "next_step": "Low priority. Add it only if it lists Bandai's Naruto game or ships abroad.",
+    "next_step_he": "עדיפות נמוכה. להוסיף רק אם תציג את משחק נארוטו של Bandai או תשלח לחו\"ל.",
     "found_at": "2026-12-24T06:33:00Z"
   },
   {

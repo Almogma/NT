@@ -15,6 +15,7 @@ const PATHS = {
   box: "M4 8l8-4 8 4v8l-8 4-8-4ZM4 8l8 4 8-4M12 12v8",
   card: "M3 6h18v12H3ZM3 10h18M6 15h4",
   tag: "M4 4h8l8 8-8 8-8-8ZM8 8h.01",
+  lock: "M6 11h12v9H6ZM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
   clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3.5 2",
   link: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
   mail: "M3 6h18v12H3ZM3 7l9 7 9-7",

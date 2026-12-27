@@ -17412,5 +17412,24 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "logic-dream-hk",
+  "checked_at": "2026-12-27T16:29:03Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/logicdreamhk.com",
+    "checked_at": "2026-12-27T16:29:03Z",
+    "kind": "third_party_report",
+    "text": "The address logicdreamhk.com was registered on 2023-01-04.",
+    "text_he": "הכתובת logicdreamhk.com נרשמה בתאריך 2023-01-04.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-01-04"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
