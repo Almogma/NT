@@ -41768,5 +41768,162 @@
     "terms": [],
     "discovered_at": "2026-12-27T18:02:00Z",
     "verified_at": "2026-12-27T18:02:00Z"
+  },
+  {
+    "id": "gethemall-hk",
+    "name": "GeTheMall",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.gtm.hk/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+        "checked_at": "2026-12-27T18:12:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the Japanese NT-01 booster box and the starter decks ST-01, ST-02 and ST-03. The price did not show on the page.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 ביפנית ולחפיסות ST-01, ‏ST-02 ו-ST-03. המחיר לא הוצג בעמוד.",
+        "quote": null
+      },
+      {
+        "url": "https://www.gtm.hk/about/terms",
+        "checked_at": "2026-12-27T18:12:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Gethemall (HK) Ltd.",
+        "text_he": "מציינת את החברה Gethemall (HK) Ltd.",
+        "quote": null
+      },
+      {
+        "url": "https://www.hktmerchantservices.com/home/tc/story-gethemall.html",
+        "checked_at": "2026-12-27T18:12:00Z",
+        "kind": "third_party_report",
+        "text": "A payment company says that the shop opened in 2012 and has one physical store.",
+        "text_he": "חברת תשלומים כותבת שהחנות נפתחה ב-2012 ויש לה סניף אחד.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Hong Kong",
+    "premises": [
+      {
+        "url": "https://www.gtm.hk/about/terms",
+        "checked_at": "2026-12-27T18:12:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Mong Kok, Hong Kong.",
+        "text_he": "יש לה חנות במונג קוק, הונג קונג.",
+        "quote": null,
+        "use": "store",
+        "country": "HK",
+        "city": "Hong Kong"
+      }
+    ],
+    "bandai_games": [],
+    "naruto_languages": [
+      "ja"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.gtm.hk/pages/sendouthk"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+          "checked_at": "2026-12-27T18:12:00Z",
+          "kind": "retailer_page",
+          "text": "Offers delivery abroad by FedEx or UPS, with a separate quote. Israel is not named.",
+          "text_he": "מציעה משלוח לחו\"ל ב-FedEx או UPS, לפי הצעת מחיר נפרדת. ישראל לא מוזכרת בשם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://www.gtm.hk/pages/sendouthk",
+        "checked_at": "2026-12-27T18:12:00Z",
+        "kind": "retailer_page",
+        "text": "To the US: HKD 180 for the first kilo and HKD 45 for each further half kilo, up to 10 kg.",
+        "text_he": "לארה\"ב: ‏180 דולר הונג קונגי לקילו הראשון ו-45 לכל חצי קילו נוסף, עד 10 ק\"ג.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.gtm.hk/pages/sendouthk",
+            "checked_at": "2026-12-27T18:12:00Z",
+            "kind": "retailer_page",
+            "text": "Its page on delivery abroad lists the US, the UK, Australia and Canada.",
+            "text_he": "בעמוד המשלוחים לחו\"ל מופיעות ארה\"ב, בריטניה, אוסטרליה וקנדה.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+          "checked_at": "2026-12-27T18:12:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa and Mastercard. PayPal is not listed.",
+          "text_he": "מקבלת Visa ו-Mastercard. ‏PayPal לא מופיע.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+          "checked_at": "2026-12-27T18:12:00Z",
+          "kind": "retailer_page",
+          "text": "Takes bank transfers.",
+          "text_he": "מקבלת העברה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+        "checked_at": "2026-12-27T18:12:00Z",
+        "kind": "retailer_page",
+        "text": "An order cannot be cancelled, returned or exchanged once it is placed.",
+        "text_he": "אי אפשר לבטל, להחזיר או להחליף הזמנה אחרי שבוצעה.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+        "checked_at": "2026-12-27T18:12:00Z",
+        "kind": "retailer_page",
+        "text": "If the shop cannot supply an item, it refunds it. Prices may change.",
+        "text_he": "אם החנות לא יכולה לספק מוצר, היא מחזירה את הכסף. המחירים עשויים להשתנות.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-27T18:12:00Z",
+    "verified_at": "2026-12-27T18:12:00Z"
   }
 ]

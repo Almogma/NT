@@ -2752,5 +2752,18 @@
     "checked_at": "2026-12-27T03:52:00Z",
     "status": "unverified",
     "title": "[預訂]27年6月 火影忍者卡牌遊戲 起始卡組-我愛羅 ST-03（訂金HK$60／全數HK$120）"
+  },
+  {
+    "supplier": "gethemall-hk",
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "price": null,
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The price did not show on the page. Orders cannot be cancelled.",
+    "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+    "checked_at": "2026-12-27T18:12:00Z",
+    "status": "unverified"
   }
 ]
