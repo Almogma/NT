@@ -39932,6 +39932,15 @@
         "text_he": "לקוח שמבטל הזמנה מוקדמת מאבד את המקדמה.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://www.lacitedesnuages.be/fr/faq?category_id=6",
+        "checked_at": "2026-12-27T00:12:10Z",
+        "kind": "retailer_page",
+        "text": "If a pre-order is more than two quarters late, the customer can ask for the deposit back.",
+        "text_he": "אם הזמנה מוקדמת מתעכבת יותר משני רבעונים, הלקוח יכול לבקש את המקדמה בחזרה.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-27T00:03:00Z",
