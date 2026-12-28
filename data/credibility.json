@@ -18495,5 +18495,177 @@
     "checked_at": "2026-12-28T08:07:13Z"
    }
   ]
+ },
+ {
+  "supplier": "kingdom-of-the-titans",
+  "checked_at": "2026-12-28T09:03:35Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://hobbysupermarket.com/stores/au-royaume-des-titans",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 255,
+    "as_of": "2026-11-10T00:00:00Z",
+    "themes": [],
+    "checked_at": "2026-12-28T09:03:35Z",
+    "caution": {
+     "en": "Rating from a directory of hobby stores, which says it rests on public review sites. We could not read the reviews themselves.",
+     "he": "דירוג ממדריך של חנויות תחביבים, שלפי דבריו מבוסס על אתרי ביקורות ציבוריים. לא יכולנו לקרוא את הביקורות עצמן."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/kingdomtitans.ca",
+    "rating": 2.8,
+    "scale": 5,
+    "count": 4,
+    "recent_count": 2,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer says the shop cancelled three orders in a row as out of stock, although its site showed the item in stock.",
+      "text_he": "קונה כותב שהחנות ביטלה שלוש הזמנות ברצף כי המוצר אזל, אף שבאתר הוא הופיע במלאי.",
+      "latest": "2026-07"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A buyer praises prices, packing and shipping within a day.",
+      "text_he": "קונה משבח את המחירים, את האריזה ואת המשלוח בתוך יום.",
+      "latest": "2022-09"
+     }
+    ],
+    "checked_at": "2026-12-28T09:03:35Z",
+    "as_of": "2026-12-28T09:03:35Z",
+    "caution": {
+     "en": "Only four reviews, three of them with one star. We could read two.",
+     "he": "רק ארבע ביקורות, שלוש מהן עם כוכב אחד. יכולנו לקרוא שתיים."
+    },
+    "one_star_percent": 75
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://hobbysupermarket.com/stores/au-royaume-des-titans",
+    "checked_at": "2026-12-28T09:03:35Z",
+    "kind": "third_party_report",
+    "text": "A directory of hobby stores lists the store at 1445-A Rue des Champs-Élysées, Chicoutimi, with a games room.",
+    "text_he": "מדריך של חנויות תחביבים מציג את החנות ב-1445-A Rue des Champs-Élysées, Chicoutimi, עם חדר משחקים.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://informeaffaires.com/regional/commerces-et-services/au-royaume-des-titans-ouvrira-une-2e-succursale-a-chicoutimi",
+    "checked_at": "2026-12-28T09:03:35Z",
+    "kind": "third_party_report",
+    "text": "A local business paper reported in September 2020 that the company, which sells mostly online, was opening a second store, in Chicoutimi.",
+    "text_he": "עיתון עסקים מקומי דיווח בספטמבר 2020 שהחברה, שמוכרת בעיקר באינטרנט, פותחת חנות שנייה, ב-Chicoutimi.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2020-09-21"
+   },
+   {
+    "url": "https://kingdomtitans.ca/policies/terms-of-service",
+    "checked_at": "2026-12-28T09:03:35Z",
+    "kind": "supplier_document",
+    "text": "The terms name Kingdom of the Titans inc. at 1445A Champs-Élysées, Chicoutimi.",
+    "text_he": "התקנון מציין את Kingdom of the Titans inc. ב-1445A Champs-Élysées, Chicoutimi.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/kingdomtitans.ca",
+    "checked_at": "2026-12-28T09:03:35Z",
+    "kind": "third_party_report",
+    "text": "The address kingdomtitans.ca was registered on 2018-12-05.",
+    "text_he": "הכתובת kingdomtitans.ca נרשמה בתאריך 2018-12-05.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2018-12-05"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://kingdomtitans.ca/policies/terms-of-service",
+    "checked_at": "2026-12-28T09:03:35Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders are final and not refunded. Where a refund is due, it is given only as store credit.",
+    "text_he": "הזמנות מוקדמות הן סופיות ואין עליהן החזר. כשמגיע החזר, הוא ניתן רק כקרדיט בחנות.",
+    "rule": "cancellation_fee",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "avolounge",
+  "checked_at": "2026-12-28T09:03:35Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://threebestrated.sg/toy-shops/avolounge-boon-lay-219058409",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 3,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers write that statues arrived fast and undamaged.",
+      "text_he": "קונים כותבים שפסלים הגיעו מהר ובלי נזק."
+     }
+    ],
+    "checked_at": "2026-12-28T09:03:35Z",
+    "as_of": "2026-12-28T09:03:35Z",
+    "caution": {
+     "en": "Only three reviews on a site that picks shops to recommend, all without a date and about statues, not cards.",
+     "he": "רק שלוש ביקורות באתר שבוחר חנויות להמלצה, כולן בלי תאריך ועל פסלים, לא על קלפים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://scamsg.com/company/53403944L",
+    "checked_at": "2026-12-28T09:03:35Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Singapore company register lists the business Avolounge, number 53403944L, as live since 29 September 2019. It is a sole proprietorship or partnership, not a company.",
+    "text_he": "עותק של מרשם החברות בסינגפור מציג את העסק Avolounge, מספר 53403944L, כפעיל מ-29 בספטמבר 2019. זה עסק של יחיד או שותפות, לא חברה בע\"מ.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://threebestrated.sg/toy-shops/avolounge-boon-lay-219058409",
+    "checked_at": "2026-12-28T09:03:35Z",
+    "kind": "third_party_report",
+    "text": "A directory of recommended shops lists it at Eco-Tech @ Sunview, 1 Sunview Road, Singapore, and a buyer describes collecting an item there.",
+    "text_he": "מדריך של חנויות מומלצות מציג אותה ב-Eco-Tech @ Sunview, 1 Sunview Road, סינגפור, וקונה מתאר איסוף משם.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://avol.sg/pages/terms-condtions-singapore",
+    "checked_at": "2026-12-28T09:03:35Z",
+    "kind": "retailer_page",
+    "text": "Cancelling an order costs 40% of its price, and 80% after the notice that the goods are ready.",
+    "text_he": "ביטול הזמנה עולה 40% מהמחיר, ו-80% אחרי ההודעה שהמוצר מוכן.",
+    "rule": "cancellation_fee",
+    "severity": 3
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-28T09:03:35Z"
+   }
+  ]
  }
 ]

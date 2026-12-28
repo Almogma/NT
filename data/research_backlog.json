@@ -1593,5 +1593,27 @@
     "reason_he": "חנות בסינגפור שקיבלה הזמנות מוקדמות ל-NT-01 עד 27 בדצמבר 2026. התנאים שלה אוסרים בוטים.",
     "next_step": "A person can check if it opens another round.",
     "next_step_he": "אדם יכול לבדוק אם היא פותחת סבב נוסף."
+  },
+  {
+    "found_at": "2026-12-28T08:54:00Z",
+    "id": "railway-city-hobbies",
+    "name": "Railway City Hobbies",
+    "country": "CA",
+    "website": "https://railwaycityhobbies.com/",
+    "reason": "Google Shopping shows a Naruto starter deck at CAD 27. Its terms bar crawling and scraping.",
+    "reason_he": "Google Shopping מציג אצלה חפיסת נארוטו ב-27 דולר קנדי. התנאים שלה אוסרים קריאה אוטומטית.",
+    "next_step": "A person can check if it lists NT-01 boxes and where it ships.",
+    "next_step_he": "אדם יכול לבדוק אם יש בה בוקסים של NT-01 ולאן היא שולחת."
+  },
+  {
+    "found_at": "2026-12-28T08:54:00Z",
+    "id": "square-corner-my",
+    "name": "Square Corner",
+    "country": "MY",
+    "website": "https://squarecorner.com.my/",
+    "reason": "Search results show its social posts offering the English NT-01 box at RM 550, until 25 December 2026. Allocation was not guaranteed.",
+    "reason_he": "בתוצאות חיפוש מופיעים פוסטים שלה עם בוקס NT-01 באנגלית ב-550 רינגיט, עד 25 בדצמבר 2026. ההקצאה לא הובטחה.",
+    "next_step": "Read its terms and look for a Naruto page and shipping abroad.",
+    "next_step_he": "לקרוא את התנאים שלה ולחפש עמוד נארוטו ומשלוח לחו״ל."
   }
 ]
