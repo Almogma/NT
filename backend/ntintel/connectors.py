@@ -5,6 +5,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
+from html import escape, unescape
 from typing import Literal
 from urllib.parse import urljoin, urlsplit
 
@@ -237,6 +238,9 @@ def read_lines(html: str) -> list[str]:
 
 
 PRODUCT_PATH = re.compile(r"/products/[^/]+$|/(?![a-z]{2}/)[^/]+/\d+-[^/]+$")
+PRODUCT_LIST = re.compile(r"/sitemap_products_(\d+)\.xml")
+LOCATION = re.compile(r"<loc>([^<]+)</loc>")
+SEARCH_PATH = re.compile(r"/(search|blogs?|news)\b", re.IGNORECASE)
 CODE = re.compile(r"(?<![A-Z0-9])([A-Z]{2,3})[- ]?(\d{2})(?![0-9])", re.IGNORECASE)
 BRACKETED_CODE = re.compile(r"[\[【]([A-Z]{1,4})-?(\d{2})[\]】]")
 OTHER_GAMES = re.compile(r"kayou|mythos|boruto-card-game")
@@ -261,6 +265,62 @@ def read_product_links(html: str, base_url: str) -> dict[str, str]:
     if not products:
         raise Unreadable("the page lists no products")
     return links
+
+
+def read_newest_products(index: str, base_url: str) -> str:
+    """The newest of the product lists that a Shopify shop's sitemap names.
+
+    Shopify numbers products as they are made and lists them in that order, so what a shop adds
+    is on the last list, before it is in any category of the shop.
+    """
+    host, lists = urlsplit(base_url).hostname, {}
+    for address in _locations(index):
+        parts = urlsplit(address)
+        if parts.hostname == host and (n := PRODUCT_LIST.fullmatch(parts.path)):
+            lists[int(n[1])] = address
+    if not lists:
+        raise Unreadable("the sitemap names no list of products")
+    return lists[max(lists)]
+
+
+def read_sitemap_products(sitemap: str, base_url: str) -> dict[str, str]:
+    """Products of the game on one list of a shop's sitemap: address by product slug."""
+    links = "".join(f'<a href="{escape(address)}"></a>' for address in _locations(sitemap))
+    return read_product_links(links, base_url)
+
+
+def _locations(sitemap: str) -> list[str]:
+    return [unescape(found.strip()) for found in LOCATION.findall(sitemap)]
+
+
+def read_game_links(html: str, base_url: str) -> dict[str, str]:
+    """Everything on a shop's page, its menu included, that leads to the game: words by address.
+
+    A shop that starts to sell a game names it in its menu, so one page tells of the whole shop.
+    """
+    host = urlsplit(base_url).hostname
+    found: dict[str, str] = {}
+    links = HTMLParser(html).css("a[href]")
+    for node in links:
+        address = urljoin(base_url, (node.attributes.get("href") or "").strip()).split("#")[0]
+        parts = urlsplit(address)
+        if parts.scheme not in ("http", "https") or parts.hostname != host:
+            continue
+        if SEARCH_PATH.search(parts.path):
+            continue
+        words = " ".join(node.text(separator=" ").split())
+        path = parts.path.removesuffix(".html").strip("/")
+        said = f"{path} {words}".lower().replace("-", " ")
+        if GAME.shop_word not in said or OTHER_GAMES.search(said.replace(" ", "-")):
+            continue
+        if re.search(r"\b(cards?|tcg|ccg|boosters?|decks?)\b", said) or read_codes(said):
+            address = parts._replace(scheme="https").geturl()
+            named = GAME.shop_word in words.lower()
+            words = words if named else re.sub(r"[-/]+", " ", path)
+            found[address] = max(found.get(address, ""), words[:120], key=len)
+    if not links:
+        raise Unreadable("the page has no links")
+    return found
 
 
 def read_codes(text: str, official: bool = False) -> list[str]:

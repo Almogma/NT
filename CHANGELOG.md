@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A reliable store that does not sell Naruto yet is watched for the moment it does. Of 14 stores on Shopify the monitoring reads the newest list in the sitemap, where a product stands as soon as its page exists, and of three others the menu and the list of pre-orders, every 15 minutes. Only stores whose terms and robots.txt allow it
 - More is told without asking, and only from stores scored 70 or more: new listings, openings, returns and cheaper prices of sealed boxes and cases, order deadlines, new stores, new shipping to Israel, and Naruto news. One Piece is told of too, blisters only. News of one store in one pass is one message
 - A round-up in Discord every three hours by day, also when nothing changed: how many pages were read, what is new, what is open and what is sold out and watched
 - What is sold out at stores scored 75 or more is read again in every pass

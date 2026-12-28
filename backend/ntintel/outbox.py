@@ -231,7 +231,9 @@ def wanted(
             return False
         if first.kind == "new_supplier":
             return first.priority < 3  # it sells this game
-        return first.kind in ARRIVES or (first.kind == "new_listing" and first.unit in TOLD)
+        # A page that names the product but not its package is told too: it may be a box.
+        listed = first.unit in TOLD or (first.unit is None and first.product is not None)
+        return first.kind in ARRIVES or (first.kind == "new_listing" and listed)
     if first.kind == "deadline":
         return first.status == "verified" and first.unit in (None, *TOLD)
     if first.kind == "social_post":  # the news sites tell only of articles about buying

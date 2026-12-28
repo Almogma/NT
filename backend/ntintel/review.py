@@ -50,6 +50,7 @@ WHY = {
     "checkout_verified": T(en="tried up to the cart", he="נבדקה עד לעגלה"),
     "paypal": T(en="accepts PayPal", he="מקבל PayPal"),
 }
+LISTS = ("collection_page", "product_sitemap", "shop_page", "news_feed")  # where new things appear
 LOST = {
     "not_orderable": T(en="orders are closed", he="ההזמנות נסגרו"),
     "deadline": T(en="the deadline passed", he="המועד האחרון עבר"),
@@ -861,6 +862,8 @@ class Review:
                 pace[watch.id] = FASTER
                 if watch.kind == "official_site":
                     quick[watch.id] = (False, False, False, 0)
+            if watch.connector == "shop_page":  # a shop where the game may appear at any moment
+                quick[watch.id] = (False, True, False, 0)
             if not watch.offer:
                 continue
             key = (watch.offer.supplier, watch.offer.product, watch.offer.unit)
@@ -972,7 +975,7 @@ class Review:
         self._pages("availability", listings, "state")
         self._pages(
             "discovery",
-            [w for w in self.pass_.watched if w.connector in ("collection_page", "news_feed")],
+            [w for w in self.pass_.watched if w.connector in LISTS],
         )
         self._shipping_pages([w for w in self.pass_.watched if w.supplier])
         moved = {c.ref for c in self.changes if c.field == "credibility"}

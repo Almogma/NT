@@ -503,6 +503,8 @@ class Watch(Model):
         "official_page",
         "product_page",
         "collection_page",
+        "product_sitemap",  # of a Shopify shop: its newest products, whatever they are
+        "shop_page",  # its menu and what it lists, where the game may appear
         "news_feed",
         "shipping_countries",
         "shipping_page",
