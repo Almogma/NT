@@ -41993,5 +41993,156 @@
     ],
     "discovered_at": "2026-12-27T18:12:00Z",
     "verified_at": "2026-12-27T18:12:00Z"
+  },
+  {
+    "id": "knight-and-day-games",
+    "name": "Knight & Day Games",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://knightanddaygames.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@knightanddaygames.com",
+        "source": {
+          "url": "https://knightanddaygames.com/policies/refund-policy",
+          "checked_at": "2026-12-28T00:02:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+1 702-639-7835",
+        "source": {
+          "url": "https://knightanddaygames.com/policies/refund-policy",
+          "checked_at": "2026-12-28T00:02:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.gundam-gcg.com/en/pdf/store-trial-event-shoplist-2411-united-states.pdf",
+        "checked_at": "2026-12-24T12:57:00Z",
+        "kind": "retailer_page",
+        "text": "Bandai names it in its shop list for the Gundam Card Game store trial event.",
+        "text_he": "Bandai מציינת אותה ברשימת החנויות שלה לאירוע ההתנסות במשחק הקלפים Gundam.",
+        "quote": null
+      },
+      {
+        "url": "https://knightanddaygames.com/products/one-piece-tcg-booster-box-case-contains-12-op-07-pre-order-6-28-24-release",
+        "checked_at": "2026-12-28T00:02:00Z",
+        "kind": "retailer_page",
+        "text": "Pages for One Piece boxes and a case of 12 boxes (OP-07) appear in search results. No page for Bandai's Naruto game was found there.",
+        "text_he": "עמודים של בוקסים של One Piece ושל קייס עם 12 בוקסים (OP-07) מופיעים בתוצאות חיפוש. עמוד למשחק הנארוטו של Bandai לא נמצא שם.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Las Vegas",
+    "premises": [
+      {
+        "url": "https://knightanddaygames.com/policies/refund-policy",
+        "checked_at": "2026-12-28T00:02:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Las Vegas.",
+        "text_he": "יש לה חנות בלאס וגאס.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Las Vegas"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": true,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://knightanddaygames.com/policies/shipping-policy"
+      },
+      {
+        "kind": "products",
+        "url": "https://knightanddaygames.com/products/one-piece-tcg-booster-box-case-contains-12-op-07-pre-order-6-28-24-release"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://knightanddaygames.com/policies/shipping-policy",
+          "checked_at": "2026-12-28T00:02:00Z",
+          "kind": "retailer_page",
+          "text": "Says it ships to over 100 countries. Israel is not named, and no prices abroad are listed.",
+          "text_he": "מציינת שהיא שולחת ליותר מ-100 מדינות. ישראל לא מוזכרת בשם, ואין מחירים למשלוח לחו\"ל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://knightanddaygames.com/policies/shipping-policy",
+            "checked_at": "2026-12-28T00:02:00Z",
+            "kind": "retailer_page",
+            "text": "Gives a flat rate of USD 9.99 for the lower 48 states.",
+            "text_he": "מציגה מחיר אחיד של 9.99 דולר למשלוח ל-48 המדינות הרציפות בארה\"ב.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://knightanddaygames.com/policies/terms-of-service",
+          "checked_at": "2026-12-27T06:52:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa, Mastercard and American Express.",
+          "text_he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://knightanddaygames.com/pages/backorders-and-pre-orders",
+        "checked_at": "2026-12-28T00:02:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled within 90 days for a refund less a 5% fee. After that the refund is store credit or a check.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת תוך 90 יום ולקבל החזר בניכוי עמלה של 5%. אחרי זה ההחזר הוא בזיכוי לחנות או בצ'ק.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://knightanddaygames.com/policies/refund-policy",
+        "checked_at": "2026-12-28T00:02:00Z",
+        "kind": "retailer_page",
+        "text": "Trading card products cannot be returned.",
+        "text_he": "אי אפשר להחזיר מוצרי קלפים.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-28T00:02:00Z",
+    "verified_at": "2026-12-28T00:02:00Z"
   }
 ]
