@@ -45,6 +45,7 @@
 .radar-filters label:has(select, [name="max"]) { flex: 1 1 19%; min-width: min(9rem, 100%); }
 .radar-filters select, .radar-filters [name="max"] { width: 100%; display: block; margin-top: .25rem; }
 .radar-filters label:has([type="checkbox"]) { display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; }
+.radar-filters .more-filters { flex: 1 0 100%; }
 .radar-list { display: grid; gap: .8rem; }
 .radar-item {
   display: grid;
