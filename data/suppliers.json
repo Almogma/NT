@@ -28725,7 +28725,7 @@
     "kind": "retailer",
     "website": "https://gtgames.ca/",
     "status": "needs_verification",
-    "naruto_listed": false,
+    "naruto_listed": true,
     "ships_to_israel": null,
     "accepts_paypal": null,
     "wholesale": null,
@@ -28739,13 +28739,23 @@
         "text": "Says it started in 2020 and later opened a shop in Carleton Place, Ontario. Its terms list a second one in Kanata.",
         "text_he": "לדבריה התחילה ב-2020 ואחר כך פתחה חנות ב-Carleton Place, אונטריו. בתקנון שלה מופיעה חנות שנייה ב-Kanata.",
         "quote": null
+      },
+      {
+        "url": "https://gtgames.ca/",
+        "checked_at": "2026-12-27T15:10:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 box at CAD 299.99 as a pre-order, sold out.",
+        "text_he": "מציגה בוקס NT-01 ב-299.99 דולר קנדי בהזמנה מוקדמת, אזל.",
+        "quote": null
       }
     ],
     "risks": [],
     "city": "Carleton Place",
     "premises": [],
     "bandai_games": [],
-    "naruto_languages": [],
+    "naruto_languages": [
+      "en"
+    ],
     "sells_cases": null,
     "links": [],
     "payments": [],
@@ -29038,6 +29048,14 @@
         "kind": "retailer_page",
         "text": "Sells sealed Bandai games. A One Piece OP-18 box was USD 159.99, four at most per customer.",
         "text_he": "מוכרת משחקי Bandai אטומים. בוקס One Piece OP-18 עלה 159.99 דולר, עד ארבעה ללקוח.",
+        "quote": null
+      },
+      {
+        "url": "https://www.miniaturemarket.com/One-Piece-TCG-Set-20-OP-20-Booster-Box-24-Preorder/BAN2909762-BOX",
+        "checked_at": "2026-12-27T16:02:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the One Piece OP-20 box at USD 119.99, not open for orders yet, six at most per customer. It can email when pre-orders open.",
+        "text_he": "מציגה בוקס One Piece OP-20 ב-119.99 דולר, עוד לא פתוח להזמנה, עד שישה ללקוח. אפשר לקבל מייל כשההזמנות נפתחות.",
         "quote": null
       }
     ],
@@ -43929,5 +43947,135 @@
     ],
     "discovered_at": "2026-12-28T12:03:00Z",
     "verified_at": "2026-12-28T12:03:00Z"
+  },
+  {
+    "id": "coolstuffinc",
+    "name": "CoolStuffInc",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.coolstuffinc.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "(407) 695-6554",
+        "source": {
+          "url": "https://www.bbb.org/us/fl/maitland/profile/collectibles/cool-stuff-games-0733-12003241",
+          "checked_at": "2026-12-28T12:33:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.coolstuffinc.com/?catalog=search&name=naruto+card+game",
+        "checked_at": "2026-12-28T12:33:00Z",
+        "kind": "retailer_page",
+        "text": "A search for Bandai's Naruto game in the shop gave no products.",
+        "text_he": "חיפוש של משחק נארוטו של Bandai בחנות לא החזיר מוצרים.",
+        "quote": null
+      },
+      {
+        "url": "https://www.bbb.org/us/fl/maitland/profile/collectibles/cool-stuff-games-0733-12003241",
+        "checked_at": "2026-12-28T12:33:00Z",
+        "kind": "third_party_report",
+        "text": "BBB rates it A+ and accredited since 2004. It has been in business since 2002.",
+        "text_he": "BBB מדרג אותה A+ ומכיר בה מאז 2004. היא פועלת מאז 2002.",
+        "quote": null
+      },
+      {
+        "url": "https://www.trustpilot.com/review/www.coolstuffinc.com",
+        "checked_at": "2026-12-28T12:33:00Z",
+        "kind": "third_party_report",
+        "text": "Trustpilot shows 1.8 from 83 reviews. Several buyers describe orders that never arrived and slow refunds.",
+        "text_he": "ב-Trustpilot יש לה 1.8 מ-83 ביקורות. כמה קונים מתארים הזמנות שלא הגיעו והחזרים איטיים.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Maitland",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.coolstuffinc.com/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.coolstuffinc.com/shipping-policy",
+          "checked_at": "2026-12-28T12:33:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is not in the list of countries it ships to.",
+          "text_he": "ישראל לא ברשימת המדינות שאליהן היא שולחת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.coolstuffinc.com/shipping-policy",
+            "checked_at": "2026-12-28T12:33:00Z",
+            "kind": "retailer_page",
+            "text": "Ships within the United States.",
+            "text_he": "שולחת בתוך ארה\"ב.",
+            "quote": null
+          }
+        ],
+        "cost": {
+          "url": "https://www.coolstuffinc.com/shipping-policy",
+          "checked_at": "2026-12-28T12:33:00Z",
+          "kind": "retailer_page",
+          "text": "USD 6.99 for sealed products, or free from USD 150.",
+          "text_he": "6.99 דולר למוצרים אטומים, או חינם מ-150 דולר.",
+          "quote": null
+        }
+      }
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.coolstuffinc.com/preorder-policy",
+        "checked_at": "2026-12-28T12:33:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid in full when ordered, and the earliest orders are filled first.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה בזמן ההזמנה, וההזמנות הראשונות מקבלות קודם.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.coolstuffinc.com/preorder-policy",
+        "checked_at": "2026-12-28T12:33:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be changed or cancelled until it ships, with a refund.",
+        "text_he": "אפשר לשנות או לבטל הזמנה עד שהיא נשלחת, עם החזר.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-28T12:33:00Z",
+    "verified_at": "2026-12-28T12:33:00Z"
   }
 ]
