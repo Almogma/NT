@@ -42144,5 +42144,102 @@
     ],
     "discovered_at": "2026-12-28T00:02:00Z",
     "verified_at": "2026-12-28T00:02:00Z"
+  },
+  {
+    "id": "hobby-addicts",
+    "name": "Hobby Addicts",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.hobby-addicts.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+1 510-770-6291",
+        "source": {
+          "url": "https://www.trustpilot.com/review/hobby-addicts.com",
+          "checked_at": "2026-10-12T23:10:00Z",
+          "kind": "third_party_report"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.hobby-addicts.com/collections/one-piece-card-game",
+        "checked_at": "2026-12-28T03:03:00Z",
+        "kind": "retailer_page",
+        "text": "One Piece booster box pages of the shop appear in search results. No page for Bandai's Naruto game was found there.",
+        "text_he": "עמודים של בוקסים של One Piece מהחנות מופיעים בתוצאות חיפוש. עמוד למשחק הנארוטו של Bandai לא נמצא שם.",
+        "quote": null
+      },
+      {
+        "url": "https://www.hobby-addicts.com/",
+        "checked_at": "2026-12-28T03:03:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms bar automated reading, so only a person may check its pages.",
+        "text_he": "התנאים שלה אוסרים קריאה אוטומטית, ולכן רק אדם רשאי לבדוק את העמודים שלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Livermore",
+    "premises": [
+      {
+        "url": "https://www.keepupcards.com/shop/hobby-addicts-livermore-ca",
+        "checked_at": "2026-12-28T03:13:37Z",
+        "kind": "third_party_report",
+        "text": "Has a shop in Livermore.",
+        "text_he": "יש לה חנות בליברמור.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Livermore"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.hobby-addicts.com/collections/one-piece-card-game"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://www.trustpilot.com/review/hobby-addicts.com",
+            "checked_at": "2026-10-12T23:10:00Z",
+            "kind": "third_party_report",
+            "text": "Buyers in the US describe orders that were delivered to them.",
+            "text_he": "קונים בארה\"ב מתארים הזמנות שהגיעו אליהם.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-28T03:03:00Z",
+    "verified_at": "2026-12-28T03:03:00Z"
   }
 ]
