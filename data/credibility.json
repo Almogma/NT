@@ -14654,7 +14654,7 @@
  },
  {
   "supplier": "najada-games",
-  "checked_at": "2026-12-26T08:59:04Z",
+  "checked_at": "2026-12-28T15:23:02Z",
   "reviews": [
    {
     "platform": "other",
@@ -14690,10 +14690,39 @@
       "reports": "one",
       "text": "One buyer writes that prices are higher than elsewhere.",
       "text_he": "קונה אחד כותב שהמחירים גבוהים מאשר במקומות אחרים."
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer in December 2026 reports a damaged or badly packed parcel.",
+      "text_he": "קונה אחד מדצמבר 2026 מדווח על חבילה פגומה או ארוזה רע.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "text": "In 2021 a buyer wrote that a booster box came torn and oddly wrapped. The shop answered and asked for details.",
+      "text_he": "ב-2021 קונה כתב שבוקס הגיע קרוע ועטוף באופן מוזר. החנות ענתה וביקשה פרטים.",
+      "latest": "2021-12",
+      "cards": true
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "A few buyers over the years describe unpleasant service or unanswered mails. The shop answers most of them on the page.",
+      "text_he": "קונים בודדים לאורך השנים מתארים שירות לא נעים או מיילים בלי מענה. החנות עונה לרובם בעמוד.",
+      "latest": "2026-11"
      }
     ],
-    "checked_at": "2026-12-26T08:59:04Z",
-    "as_of": "2026-12-26T08:59:04Z"
+    "checked_at": "2026-12-28T15:23:02Z",
+    "as_of": "2026-12-26T08:59:04Z",
+    "caution": {
+     "en": "We read about 40 recent reviews and the 18 newest negative ones, back to 2014. None spoke of a pre-order.",
+     "he": "קראנו כ-40 ביקורות אחרונות ואת 18 השליליות החדשות ביותר, עד 2014. אף אחת לא דיברה על הזמנה מוקדמת."
+    }
    },
    {
     "platform": "google",
@@ -19012,5 +19041,63 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "curiosity-video-games",
+  "checked_at": "2026-12-28T15:11:32Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://cardshophub.com/states/nc/summerfield/curiosity-video-games-more/",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 103,
+    "themes": [],
+    "checked_at": "2026-12-28T15:11:32Z",
+    "as_of": "2026-12-28T15:11:32Z",
+    "caution": {
+     "en": "Rating from a directory of card shops, which says it uses public business data. It does not show the reviews, and nothing was found about online orders.",
+     "he": "דירוג ממדריך של חנויות קלפים, שלפי דבריו משתמש בנתוני עסקים ציבוריים. הוא לא מציג את הביקורות, ולא נמצא דבר על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://cardshophub.com/states/nc/summerfield/curiosity-video-games-more/",
+    "checked_at": "2026-12-28T15:11:32Z",
+    "kind": "third_party_report",
+    "text": "A directory of card shops lists the store at 4527 US-220, Summerfield, with opening hours from Wednesday to Sunday.",
+    "text_he": "מדריך של חנויות קלפים מציג את החנות ב-4527 US-220, Summerfield, עם שעות פתיחה מרביעי עד ראשון.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/curiosityvideogames.com",
+    "checked_at": "2026-12-28T15:11:32Z",
+    "kind": "third_party_report",
+    "text": "The address curiosityvideogames.com was registered on 2020-07-04.",
+    "text_he": "הכתובת curiosityvideogames.com נרשמה בתאריך 2020-07-04.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-07-04"
+   },
+   {
+    "url": "https://shop.curiosityvideogames.com/policies/contact-information",
+    "checked_at": "2026-12-28T15:11:32Z",
+    "kind": "supplier_document",
+    "text": "Its contact page names Curiosity Games LLC at 4527 U.S. 220, Summerfield.",
+    "text_he": "עמוד יצירת הקשר שלה מציין את Curiosity Games LLC ב-4527 U.S. 220, Summerfield.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-28T15:11:32Z"
+   }
+  ]
  }
 ]

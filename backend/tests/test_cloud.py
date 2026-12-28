@@ -242,7 +242,7 @@ def test_a_short_pass_reads_sitemaps_only_when_shopify_answers(site):
     sitemaps = {str(w.url) for w in site.data.watch if w.connector == "product_sitemap"}
     site.state.quick = ["shop-punkouter-games"]
 
-    def short(answer) -> list[str]:
+    def short(answer, refusal=429) -> list[str]:
         class Pages:
             asked: list[str] = []
 
@@ -250,10 +250,11 @@ def test_a_short_pass_reads_sitemaps_only_when_shopify_answers(site):
                 self.asked.append(url)
                 if "/products/" in url and answer:
                     return answer
-                raise FetchError("the site answered 429", 429)
+                raise FetchError(f"the site answered {refusal}", refusal)
 
         state = site.state.model_copy(deep=True)
-        state.sources["shop-punkouter-games"].next_run_at = None
+        for name in state.quick:
+            state.sources[name].next_run_at = None
         Pass(site.data, site.live, state, Pages(), site.now, patience=1, quick=True).run()
         return Pages.asked
 
@@ -261,6 +262,12 @@ def test_a_short_pass_reads_sitemaps_only_when_shopify_answers(site):
     page, *after = short(shop_page("179.99", "OutOfStock"))
     assert page == site.urls["shop-punkouter-games"]
     assert len(after) == 1 and after[0] in sitemaps  # the first refusal ends it
+
+    # One has its place early, so it is read also when the time runs out before the others.
+    offers = [w for w in site.data.watch if w.offer and w.id in site.state.sources]
+    site.state.quick = [w.id for w in offers if "/products/" in str(w.url)]
+    asked = short(shop_page("179.99", "OutOfStock"), refusal=503)
+    assert [url in sitemaps for url in asked[:4]] == [False, False, True, False]
 
 
 def test_a_new_category_in_a_shops_menu(site):

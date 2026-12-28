@@ -121,6 +121,7 @@ export const radar: View = {
     const summary = Number.isFinite(latest)
       ? words("Latest successful product check", "בדיקת המוצר המוצלחת האחרונה") + " · " + ago(new Date(latest).toISOString())
       : liveSummary();
+    const set = ["unit", "country", "max", "israel"].filter((k) => params.get(k)).length;
     const reset = link("radar", new URLSearchParams(), { show: current });
     return html`<div class="radar">
       ${header(title, summary, outside("https://t.me/tcg_ma_bot?start=radar", html`${icon("telegram")}${words("Telegram alerts", "התראות בטלגרם")}`, "button"))}
@@ -138,11 +139,13 @@ export const radar: View = {
         <input type="hidden" name="show" value="${current}">
         ${select(words("Shop","חנות"), "shop", choices(all.map((r) => [r.shop.id, r.shop.name])), params)}
         ${select(words("Product","מוצר"), "product", choices(all.map((r) => [r.product.id, r.product.id.toUpperCase()])), params)}
-        ${select(words("Unit","אריזה"), "unit", choices(all.map((r) => [r.offer.unit, kindName(r.offer.unit)])), params)}
-        ${select(words("Country","מדינה"), "country", choices(all.flatMap((r): [string, string][] => r.shop.country ? [[r.shop.country, countryName(r.shop.country)]] : [])), params)}
-        <label>${words("Max full price", "מחיר מלא מרבי")} (${currency})<input type="number" min="0" step="0.01" name="max" inputmode="decimal" value="${params.get("max")}"></label>
         <label><input type="checkbox" name="trusted" value="1" ${params.has("trusted") && "checked"}> ${words("Credible shops only", "חנויות אמינות בלבד")}</label>
-        <label><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"}> ${t("ship.confirmed")}</label>
+        <details class="more-filters" ${set > 0 && "open"}><summary>${t("feed.more")}${set > 0 && html` <span class="tab-count">${set}</span>`}</summary><div>
+          ${select(words("Unit","אריזה"), "unit", choices(all.map((r) => [r.offer.unit, kindName(r.offer.unit)])), params)}
+          ${select(words("Country","מדינה"), "country", choices(all.flatMap((r): [string, string][] => r.shop.country ? [[r.shop.country, countryName(r.shop.country)]] : [])), params)}
+          <label>${words("Max full price", "מחיר מלא מרבי")} (${currency})<input type="number" min="0" step="0.01" name="max" inputmode="decimal" value="${params.get("max")}"></label>
+          <label><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"}> ${t("ship.confirmed")}</label>
+        </div></details>
       </form>
       ${rows.length ? html`<ul class="radar-list">${rows.map(row)}</ul>` :
         empty(words("No matching readings in this section.", "אין בדיקות מתאימות בחלק זה."),
