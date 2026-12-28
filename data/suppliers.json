@@ -44513,6 +44513,15 @@
         "text_he": "אפשר לבטל הזמנה מוקדמת רק בתוך 24 שעות.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://rollntrade.com/terms-of-use/",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "Buyers may withdraw within 14 days of delivery if the packaging is intact, and pay the return postage. The refund comes within 14 days of the return.",
+        "text_he": "אפשר לחזור בכם תוך 14 יום מהמסירה אם האריזה שלמה, ומשלמים על משלוח ההחזרה. ההחזר מגיע תוך 14 יום מקבלת המוצר.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-28T18:44:00Z",
@@ -44528,7 +44537,7 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": null,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -44604,7 +44613,41 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.animehouse.gr/oroi-chrisis",
+          "checked_at": "2026-12-28T18:55:28Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.animehouse.gr/oroi-chrisis",
+          "checked_at": "2026-12-28T18:55:28Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.animehouse.gr/oroi-chrisis",
+          "checked_at": "2026-12-28T18:55:28Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://www.animehouse.gr/apostoli-epistrofi-kai-akyrosi-paraggelias",
@@ -44614,6 +44657,15 @@
         "text_he": "אפשר לבטל הזמנה בחינם עד שהיא נשלחת.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://www.animehouse.gr/oroi-chrisis",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "A damaged item can be returned within 14 days, with free return postage, for a refund or a replacement.",
+        "text_he": "אפשר להחזיר מוצר פגום תוך 14 יום, עם משלוח חינם, ולקבל החזר או מוצר חלופי.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-28T18:44:00Z",
@@ -44878,7 +44930,26 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://dragonfirecollectibles.com/%cf%80%ce%bf%ce%bb%ce%b9%cf%84%ce%b9%ce%ba%ce%b7-%ce%b1%ce%ba%cf%85%cf%81%cf%89%cf%83%ce%b7%cf%83/",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled within 24 hours, before the parcel ships. Pre-orders are not mentioned.",
+        "text_he": "אפשר לבטל הזמנה תוך 24 שעות, לפני שהחבילה נשלחת. הזמנות מוקדמות לא מוזכרות.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://dragonfirecollectibles.com/%cf%80%ce%bf%ce%bb%ce%b9%cf%84%ce%b9%ce%ba%ce%b7-%ce%b5%cf%80%ce%b9%cf%83%cf%84%cf%81%ce%bf%cf%86%cf%89%ce%bd/",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "Trading cards cannot be returned for a change of mind. A damaged item is replaced or refunded within 7 working days.",
+        "text_he": "אי אפשר להחזיר קלפים בגלל חרטה. מוצר פגום מוחלף או מוחזר עליו הכסף תוך 7 ימי עסקים.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-28T18:44:00Z",
     "verified_at": "2026-12-28T18:44:00Z"
   },
@@ -44992,7 +45063,26 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.epicpulls.gr/returns/",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "An unopened item can be returned within 14 days. The buyer pays the postage, and the refund comes within 15 working days.",
+        "text_he": "אפשר להחזיר מוצר סגור תוך 14 יום. הקונה משלם על המשלוח, וההחזר מגיע תוך 15 ימי עסקים.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.epicpulls.gr/oroi-chrisis-politiki-aporritou/",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "The terms have no rules for pre-orders.",
+        "text_he": "בתקנון אין כללים להזמנות מוקדמות.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
     "discovered_at": "2026-12-28T18:44:00Z",
     "verified_at": "2026-12-28T18:44:00Z"
   }
