@@ -2017,12 +2017,12 @@
     "status_reliable": true
   },
   {
-    "id": "new-at-cardboard-colosseum",
-    "name": "Cardboard Colosseum, newest products",
+    "id": "menu-cardboard-colosseum",
+    "name": "Cardboard Colosseum, games on its home page",
     "kind": "retailer",
-    "connector": "product_sitemap",
-    "url": "https://www.cardboardcolosseumnj.com/sitemap.xml",
-    "every_minutes": 60,
+    "connector": "shop_page",
+    "url": "https://www.cardboardcolosseumnj.com/",
+    "every_minutes": 30,
     "offer": null,
     "terms_url": "https://www.cardboardcolosseumnj.com/policies/terms-of-service",
     "terms_checked_at": "2026-12-28T12:40:00Z",
