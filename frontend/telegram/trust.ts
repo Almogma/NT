@@ -18,7 +18,7 @@ export const HOT = new Set(TIERS.slice(0, 3));
 export const best = (a: Card, b: Card): number =>
   Number(trusted(b)) - Number(trusted(a)) || Number(OPEN.has(b.purchase.state)) - Number(OPEN.has(a.purchase.state)) || TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || (b.verification.score ?? 0) - (a.verification.score ?? 0);
 export const ONE_PIECE = "one-piece";
-/** The owner collects Naruto, and of One Piece only blisters: single packs in their own card, or a case of them. */
+/** The owner collects Naruto, and of One Piece only blisters, single or by the case, and the 4th Anniversary Set, the one premium product followed there. */
 export const isNaruto = (card: Pick<Card, "game">): boolean => (card.game ?? "naruto") === "naruto";
-export const isBlister = (card: Card): boolean => card.game === ONE_PIECE && /^blister(_case)?$/.test(card.product.unit ?? "");
+export const isBlister = (card: Card): boolean => card.game === ONE_PIECE && /^(blister(_case)?|premium)$/.test(card.product.unit ?? "");
 export const isCase = (card: Card): boolean => /_case$/.test(card.product.unit ?? "");

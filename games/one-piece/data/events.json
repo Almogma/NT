@@ -238,5 +238,20 @@
       "checked_at": "2026-12-24T09:09:22Z",
       "kind": "retailer_page"
     }
+  },
+  {
+    "id": "release-anniversary-4-en",
+    "title": "4th Anniversary Set release, English",
+    "start": "2027-07-02",
+    "end": null,
+    "kind": "release",
+    "language": "en",
+    "status": "unverified",
+    "note": null,
+    "source": {
+      "url": "https://tcgfactory.com/en/distribucion/japanese-4th-anniversary-set-ingles-one-piece-card-game.html",
+      "checked_at": "2026-12-28T20:22:00Z",
+      "kind": "retailer_page"
+    }
   }
 ]
