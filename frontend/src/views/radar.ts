@@ -102,10 +102,12 @@ function choices(values: [string, string][]): [string, string][] {
 
 export const radar: View = {
   render(params) {
-    const current = sections.find((s) => s === params.get("show")) ?? "stock";
     const currency = displayCurrency();
     const cap = params.get("max") ? Number(params.get("max")) : null;
     const all = listings(Date.now(), currency);
+    // Before a game's release nothing is in stock, and what can be ordered then are the pre-orders.
+    const first = (["stock", "preorders"] as const).find((s) => all.some((r) => r.groups.includes(s))) ?? "stock";
+    const current = sections.find((s) => s === params.get("show")) ?? first;
     const matches = (name: string, value: string) => !params.get(name) || params.get(name) === value;
     const filtered = all.filter((r) =>
       (cap === null || (r.fullPrice !== null && r.fullPrice <= cap)) &&

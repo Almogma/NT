@@ -31,7 +31,7 @@ test("stock, reopening and lower prices refer to the exact product page", async 
 test("a preorder never counts as a restock and failed readings leave the list", async ({ page }) => {
   await page.clock.install({ time: new Date(NOW) });
   await cloud(page, reading("preorder"));
-  await page.goto("#/radar?show=preorders");
+  await page.goto("#/radar"); // With nothing in stock it opens on what can be ordered.
   const shop = page.locator(".radar-item").filter({ hasText: "NoSoloMerch" });
   await expect(shop).toBeVisible();
   await page.goto("#/radar?show=restocks");
