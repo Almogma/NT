@@ -18253,5 +18253,247 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "cardlantis",
+  "checked_at": "2026-12-28T08:07:13Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://cardlantis.de/policies/legal-notice",
+    "checked_at": "2026-12-28T08:07:13Z",
+    "kind": "supplier_document",
+    "text": "The legal notice names a sole trader in Friedrichshafen, with an address, phone and VAT number DE335207423.",
+    "text_he": "דף הפרטים המשפטיים מציין עוסק יחיד בפרידריכסהאפן, עם כתובת, טלפון ומספר מע\"מ DE335207423.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/335207423",
+    "checked_at": "2026-12-28T08:07:13Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, but does not say who holds it.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, אבל לא מציין של מי הוא.",
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-28T08:07:13Z"
+   }
+  ]
+ },
+ {
+  "supplier": "mago-nerd",
+  "checked_at": "2026-12-28T08:07:13Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/magonerd.com",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 27,
+    "recent_count": 27,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the friendly staff and the choice in the store in Busalla.",
+      "text_he": "קונים משבחים את הצוות החביב ואת המבחר בחנות בבוזאלה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several online buyers write of fast delivery and careful packing. Two of them bought single cards.",
+      "text_he": "כמה קונים באתר כותבים על משלוח מהיר ועל אריזה קפדנית. שניים מהם קנו קלפים בודדים.",
+      "latest": "2026-12",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-28T08:07:13Z",
+    "as_of": "2026-12-28T08:07:13Z",
+    "caution": {
+     "en": "All 27 reviews give five stars, and most of the 20 we read were written within ten days in December 2026. None speaks of a pre-order.",
+     "he": "כל 27 הביקורות נותנות חמישה כוכבים, ורוב ה-20 שקראנו נכתבו בתוך עשרה ימים בדצמבר 2026. אף אחת לא מדברת על הזמנה מוקדמת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://it.trustpilot.com/review/magonerd.com",
+    "checked_at": "2026-12-28T08:07:13Z",
+    "kind": "third_party_report",
+    "text": "Buyers describe visits to the store, which its Trustpilot profile places at Via Giuseppe Mazzini 8, Busalla.",
+    "text_he": "קונים מתארים ביקורים בחנות, שלפי הפרופיל שלה ב-Trustpilot נמצאת ב-Via Giuseppe Mazzini 8, בוזאלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/magonerd.com",
+    "checked_at": "2026-12-04T11:31:00Z",
+    "kind": "third_party_report",
+    "text": "The address magonerd.com was registered on 2026-05-05.",
+    "text_he": "הכתובת magonerd.com נרשמה בתאריך 2026-05-05.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-05-05"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "so-geht-tcg",
+  "checked_at": "2026-12-28T08:07:13Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://de.trustpilot.com/review/sogehttcg.de",
+    "rating": 4.3,
+    "scale": 5,
+    "count": 7,
+    "recent_count": 7,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers write of fast delivery and safe packing.",
+      "text_he": "קונים כותבים על משלוח מהיר ועל אריזה בטוחה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fair prices, close to the recommended price.",
+      "text_he": "קונים משבחים מחירים הוגנים, קרובים למחיר המומלץ.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-28T08:07:13Z",
+    "as_of": "2026-12-28T08:07:13Z",
+    "caution": {
+     "en": "Only seven reviews, all with five stars and all from November and December 2026. The shop's own site shows many more, collected by the shop itself, so they are not counted here.",
+     "he": "רק שבע ביקורות, כולן עם חמישה כוכבים וכולן מנובמבר ומדצמבר 2026. באתר החנות יש הרבה יותר, אבל החנות אספה אותן בעצמה ולכן הן לא נספרות כאן."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://sogehttcg.de/allgemeine-geschaefts-bedingungen",
+    "checked_at": "2026-12-28T08:07:13Z",
+    "kind": "supplier_document",
+    "text": "The terms name a sole trader with an address in Kelsterbach.",
+    "text_he": "התקנון מציין עוסק יחיד עם כתובת בקלסטרבך.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "phoenix-tcg-ie",
+  "checked_at": "2026-12-28T08:07:13Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://companycheck.ie/company/806529",
+    "checked_at": "2026-12-28T08:07:13Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Irish company register lists Phoenix TCG Ltd, number 806529, as active since 20 January 2026, at the address the store gives.",
+    "text_he": "עותק של מרשם החברות האירי מציג את Phoenix TCG Ltd, מספר 806529, כפעילה מ-20 בינואר 2026, בכתובת שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://phoenixtcg.eu/policies/terms-of-service",
+    "checked_at": "2026-12-28T08:07:13Z",
+    "kind": "supplier_document",
+    "text": "The terms name Phoenix TCG Limited at G1 Calmount Park, Ballymount, Dublin 12.",
+    "text_he": "התקנון מציין את Phoenix TCG Limited ב-G1 Calmount Park, Ballymount, דבלין 12.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.ijcc.jp/news/welcome-phoenix-tcg-limited-chamber",
+    "checked_at": "2026-12-28T08:07:13Z",
+    "kind": "third_party_report",
+    "text": "The Ireland Japan Chamber of Commerce welcomed the company as a member in April 2026.",
+    "text_he": "לשכת המסחר אירלנד-יפן קיבלה את החברה כחברה בלשכה באפריל 2026.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2026-04-28"
+   },
+   {
+    "url": "https://phoenixtcg.eu/pages/reviews",
+    "checked_at": "2026-12-28T08:07:13Z",
+    "kind": "retailer_page",
+    "text": "The store's own page shows two store reviews and says it has 104 sales on Cardmarket, all rated positive. We could not check this at Cardmarket.",
+    "text_he": "בעמוד של החנות מופיעות שתי ביקורות על החנות, וכתוב שיש לה 104 מכירות ב-Cardmarket, כולן בדירוג חיובי. לא יכולנו לבדוק זאת ב-Cardmarket.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-28T08:07:13Z"
+   }
+  ]
+ },
+ {
+  "supplier": "tcg-royal-si",
+  "checked_at": "2026-12-28T08:07:13Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/SI/vat/24853593",
+    "checked_at": "2026-12-28T08:07:13Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for BLUECAT D.O.O. at Prešernova ulica 1, Murska Sobota, as the store states.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם BLUECAT D.O.O. ב-Prešernova ulica 1, Murska Sobota, כמו שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.tcgroyal.com/terms",
+    "checked_at": "2026-12-28T08:07:13Z",
+    "kind": "supplier_document",
+    "text": "The terms name BLUECAT d.o.o. with an address, a registration number and a VAT number.",
+    "text_he": "התקנון מציין את BLUECAT d.o.o. עם כתובת, מספר רישום ומספר מע\"מ.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tcgroyal.com",
+    "checked_at": "2026-12-28T08:07:13Z",
+    "kind": "third_party_report",
+    "text": "The address tcgroyal.com was registered on 2025-11-21.",
+    "text_he": "הכתובת tcgroyal.com נרשמה בתאריך 2025-11-21.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-11-21"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-28T08:07:13Z"
+   }
+  ]
  }
 ]
