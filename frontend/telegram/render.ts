@@ -270,14 +270,18 @@ function alertLines(v: Voice, event: Event, card: Card, settings: Settings, ende
     joined([`💰 ${cost}`, [product.code && `<code>${escape(product.code)}</code>`, v.edition(product.language)].filter(Boolean).join(" ")]),
     settings.detail !== "short" && told ? `${event.category === "price_rise" ? "📈" : "📉"} ${told}` : null,
     settings.detail !== "short" && price.premium !== null && price.premium <= 0 && premium(v, card) ? `🎯 ${premium(v, card)}` : null,
+    event.tags?.includes("radar") && open ? `📡 ${v.moment(card.verification.verified_at)}` : null,
     purchase.deadline && open ? `⏳ ${v.t("deadline", { date: v.day(purchase.deadline) })}` : null,
     `🛡 ${shop?.credibility == null ? v.t("credibility.none") : `${shop.credibility}/100`} · 🚚 ${(["israel", "usa"] as const).map((to) => `${v.t(`to.${to}`)} ${mark(shipping[to])}`).join(" ")}`,
   ];
 }
 /** One row: the shop, and the whole offer, where it can also be saved and its shop muted. */
-function alertButtons(v: Voice, card: Card, context: Context, category: string): Button[][] {
+function alertButtons(v: Voice, card: Card, context: Context, event: Event): Button[][] {
+  const { category } = event;
   if (context.example) return cardButtons(v, card, context, category);
   const buy = web(card.url);
+  // Only blisters have a details callback in the main bot's One Piece catalogue.
+  if (event.tags?.includes("radar-only")) return cardButtons(v, card, context, category).slice(0, 2);
   return [[...(buy ? [{ text: v.t("button.to_shop"), url: buy, style: COLOUR[category] ?? ("primary" as const) }] : []), { text: v.t("button.more"), callback_data: `c:${hash(card.id)}` }]];
 }
 /** What Telegram counts: the text without its tags. */
@@ -302,7 +306,7 @@ export function renderEvent(event: Event, settings: Settings, context: Context =
       text,
       photo,
       large: photo !== null && length(text) <= CAPTION,
-      buttons: finish(alertButtons(v, card, context, event.category), context),
+      buttons: finish(alertButtons(v, card, context, event), context),
     };
   }
   const shop = supplier ? [...shopLines(v, supplier), shippingLine(v, supplier)] : [];
@@ -357,7 +361,11 @@ export function renderBundle(events: Event[], settings: Settings, context: Conte
     if (!e.card) return `${i + 1}. ${icon} ${escape(v.pick(e.title))}`;
     return `${i + 1}. ${icon} ${line(v, e.card)}`;
   });
-  const open = shown.flatMap((e, i): Button[] => (e.card ? [{ text: `${i + 1}`, callback_data: `c:${hash(e.card.id)}` }] : web(e.url) ? [{ text: `${i + 1} 🔗`, url: web(e.url)! }] : []));
+  const open = shown.flatMap((e, i): Button[] => {
+    if (e.card && e.tags?.includes("radar-only") && web(e.card.url)) return [{ text: `${i + 1}`, url: e.card.url }];
+    if (e.card) return [{ text: `${i + 1}`, callback_data: `c:${hash(e.card.id)}` }];
+    return web(e.url) ? [{ text: `${i + 1} 🔗`, url: web(e.url)! }] : [];
+  });
   return { text: assemble(v, [[`📬 ${bold(v.t("many", { n: events.length }))}`], ...rows.map((r) => [r])]), photo: null, buttons: finish(chunk(open, 5), context) };
 }
 

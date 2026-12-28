@@ -631,3 +631,51 @@ test("a run with nothing to send leaves the large file closed", async () => {
   await tick(env, env.ADDRESS, NOW + 120_000, call);
   expect(read()).toBe(1);
 });
+
+test("only the owner can opt into radar, and opening a deep link leaves it off", async () => {
+  await write("/radar on", OWNER + 1);
+  await write("/start radar");
+  expect((await store.memory()).meta.has("radar_since")).toBe(false);
+  await write("/radar on");
+  expect((await store.memory()).meta.get("radar_since")).toBe(String(NOW));
+  await write("/radar off");
+  expect((await store.memory()).meta.has("radar_since")).toBe(false);
+});
+
+test("radar uses one queue, honors mutes and filters and includes One Piece boxes", async () => {
+  await store.put("settings", JSON.stringify(settings({ images: false, categories: [], frequency: "daily", destinations: "direct" })));
+  await write("/radar on");
+  const fresh = exampleEvent("restock", new Date(NOW));
+  const card = fresh.card!;
+  const box = { ...fresh, game: "one-piece", card: { ...card, game: "one-piece" } };
+  const muted = news("muted", "update", { ...fresh, id: "muted", card: offer("muted", { purchase: card.purchase }) });
+  await store.toggle("muted", "shop", NOW);
+  const abroad = { ...fresh, id: "abroad", card: { ...card, shipping: { ...card.shipping, israel: "no" } } };
+  const hidden = { ...fresh, id: "unrated", card: { ...card, supplier: { ...card.supplier!, credibility: null } } };
+  const stale = { ...fresh, id: "old", card: { ...card, verification: { ...card.verification, verified_at: new Date(NOW - 3600_000).toISOString() } } };
+  const unknown = { ...fresh, id: "unknown", changes: [{ field: "state", before: "unknown", after: "in_stock" }] };
+  const naruto = { ...fresh, id: "naruto", key: "naruto" };
+  files.outbox = { events: [muted, abroad, hidden, stale, unknown, naruto] };
+  const fetchData = fetch;
+  vi.stubGlobal("fetch", (url: string) => url.endsWith("/one-piece/outbox.json") ? Response.json({ events: [box] }) : fetchData(url));
+  calls = [];
+  await tick(env, env.ADDRESS, NOW, call);
+  files.outbox = { events: [naruto, box] };
+  await tick(env, env.ADDRESS, NOW + 60_000, call);
+  const sent = calls.filter((c) => c.method === "sendMessage");
+  expect(sent).toHaveLength(2);
+  expect(sent.filter((c) => c.body.text.includes("One Piece"))).toHaveLength(1);
+});
+
+test("a later observation cancels a pending opening in either queue", async () => {
+  const at = new Date(NOW + 60_000).toISOString();
+  const buy = exampleEvent("restock", new Date(NOW));
+  const sold = { ...buy, id: "closed", at, category: "sold_out", card: { ...buy.card!, active: false } };
+  const extra = { ...buy, id: "extra", key: "other", tags: ["radar-only"] };
+  await store.add([buy, sold, extra], "");
+  await store.cancelOldRadar([{ ...sold, key: extra.key }]);
+  expect(await store.superseded(buy)).toBe(true);
+  await deliver(to, world({ now: NOW + 60_000, settings: settings({ categories: [] }) }), NOW);
+  expect(calls).toHaveLength(0);
+  expect(await store.due(NOW + 60_000)).toBe(false);
+});

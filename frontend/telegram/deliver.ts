@@ -1,4 +1,5 @@
 /** Every minute: read the news, send what the owner asked for, and notice when the monitoring stops. */
+import { EXTRA, opening } from "./radar";
 import { TelegramError, body, outgoing, type Call } from "./api";
 import { renderBundle, renderEvent, type Message } from "./render";
 import { briefing, roundup, type World } from "./screens";
@@ -46,7 +47,7 @@ export async function edit({ call, chat }: Sender, message_id: number, message: 
 }
 
 /** Nothing leaves the queue before Telegram confirmed it. */
-export async function deliver(to: Sender, world: World): Promise<void> {
+export async function deliver(to: Sender, world: World, radarSince = NaN): Promise<void> {
   const { store } = to;
   const { settings, marks, now } = world;
   const context = { rates: world.data.rates, marks };
@@ -61,9 +62,26 @@ export async function deliver(to: Sender, world: World): Promise<void> {
       settled.push({ id: row.id, status: "skipped", note: "said by the bot itself" });
       continue;
     }
-    const decision = decide(event, settings, marks, now, row.status !== "new");
+    const kind = Number.isFinite(radarSince) && opening(event, radarSince, now);
+    const extra = event.tags?.includes(EXTRA);
+    if (kind && await store.superseded(event)) {
+      settled.push({ id: row.id, status: "skipped", note: "superseded" });
+      continue;
+    }
+    if (extra && !kind) {
+      settled.push({ id: row.id, status: "skipped", note: "radar off or stale" });
+      continue;
+    }
+    const decision = kind
+      ? decide({ ...event, category: kind }, settings, marks, now, true, true)
+      : decide(event, settings, marks, now, row.status !== "new");
+    if (kind && decision.send === "now") {
+      event.category = kind;
+      event.tags = [...(event.tags ?? []), "radar"];
+    }
     if (now - Date.parse(event.at) > NEWS_FOR) settled.push({ id: row.id, status: "dead", note: "too old" });
     else if (decision.send === "later") settled.push({ id: row.id, status: "later", next_at: decision.at });
+    else if (extra && decision.send === "no") settled.push({ id: row.id, status: "skipped", note: decision.because });
     else if (decision.send === "no") quiet.push({ row, event, because: decision.because });
     else due.push({ row, event });
   }

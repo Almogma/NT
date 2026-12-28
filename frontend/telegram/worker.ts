@@ -5,6 +5,7 @@
 import { TelegramError, caller, type Call } from "./api";
 import { CATEGORY_IDS, isCategory } from "./categories";
 import { briefingDue, daily, deliver, edit, newsSince, round, roundDue, send, watch, type Sender } from "./deliver";
+import { RADAR, extraOffers, radarCommand } from "./radar";
 import { mailMessage, readMail } from "./mail";
 import { exampleDay, exampleEvent } from "./examples";
 import { hash, links, renderEvent, type Button, type Message } from "./render";
@@ -103,6 +104,9 @@ export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: Non
     if (what === "daily") return void (await reply(briefing({ ...world, recent: exampleDay(new Date(now)), health: null }, true)));
     const category = isCategory(what) ? what : CATEGORY_IDS[0]!;
     return void (await reply(renderEvent(exampleEvent(category, new Date(now)), memory.settings, { rates: world.data.rates, example: true })));
+  }
+  if (command.toLowerCase() === "radar" || (command === "start" && argument === "radar")) {
+    return void (await reply(await radarCommand(store, memory.meta.has(RADAR), argument.toLowerCase(), now, memory.settings.language)));
   }
   if (command.toLowerCase() === "mail") {
     if (argument.toLowerCase() !== "new") return void (await reply(mailPage(memory.settings, { ready: memory.meta.has("mail_key"), last: await store.lastMail() })));
@@ -213,17 +217,17 @@ async function start(env: Env, to: Sender, settings: Settings, meta: Map<string,
 }
 
 /** The news, or null when nothing changed. GitHub's file host may keep an old copy for five minutes; with a key its API gives the newest at once. */
-async function news(env: Env, tag: string | undefined): Promise<Response | null> {
+async function news(env: Env, tag: string | undefined, folder = ""): Promise<Response | null> {
   const same: Record<string, string> = tag ? { "if-none-match": tag } : {};
   const key = env.GITHUB_TOKEN?.trim();
   if (key) {
-    const answer = await fetch("https://api.github.com/repos/Almogma/NT/contents/outbox.json?ref=live-data", {
+    const answer = await fetch(`https://api.github.com/repos/Almogma/NT/contents/${folder}outbox.json?ref=live-data`, {
       headers: { ...same, authorization: `Bearer ${key}`, accept: "application/vnd.github.raw+json", "user-agent": "tcg-ma-bot" },
       signal: AbortSignal.timeout(10_000),
     }).catch(() => null);
     if (answer?.ok || answer?.status === 304) return answer.ok ? answer : null;
   }
-  const answer = await fetch(`${env.DATA}/outbox.json`, { headers: same }).catch(() => null);
+  const answer = await fetch(`${env.DATA}/${folder}outbox.json`, { headers: same }).catch(() => null);
   return answer?.ok ? answer : null;
 }
 
@@ -244,6 +248,21 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   const chat = Number(memory.meta.get("owner"));
   if (!chat) return;
   const to: Sender = { call, chat, store };
+  const radarSince = Number(memory.meta.get(RADAR));
+  if (Number.isFinite(radarSince)) {
+    // Only blisters normally reach the main outbox. A secondary outage must not stop delivery.
+    try {
+      const extra = await news(env, memory.meta.get("radar_tag"), "one-piece/");
+      if (extra) {
+        const { events } = (await extra.json()) as Outbox;
+        await store.cancelOldRadar(events);
+        await store.add(extraOffers(events, radarSince, now), newsSince(now));
+        await store.put("radar_tag", extra.headers.get("etag") ?? "");
+      }
+    } catch {
+      console.error("One Piece stock radar unavailable");
+    }
+  }
   // Most runs have nothing to say, and then the large file stays closed.
   const digest = briefingDue(memory.settings, memory.meta.get("digest_day"), now);
   const slot = roundDue(memory.settings, memory.meta.get("round"), now);
@@ -252,7 +271,7 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   // One that fails must not hold back the others.
   for (const step of [
     async () => start(env, to, memory.settings, memory.meta, await watch(to, memory.settings, world.health, memory.meta, now), now),
-    () => deliver(to, world),
+    () => deliver(to, world, radarSince),
     async () => { if (digest) await daily(to, world); },
     // Without the data it waits for the next run.
     async () => { if (slot && world.data.generated_at) await round(to, world, slot, memory.meta.get("round")); },
