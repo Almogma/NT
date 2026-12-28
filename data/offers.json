@@ -3234,5 +3234,21 @@
     "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
     "checked_at": "2026-12-28T12:03:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "gt-games",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 299.99,
+      "currency": "CAD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://gtgames.ca/",
+    "checked_at": "2026-12-27T15:10:00Z",
+    "status": "unverified"
   }
 ]
