@@ -19758,5 +19758,121 @@
     "checked_at": "2026-12-28T20:21:38Z"
    }
   ]
+ },
+ {
+  "supplier": "pokeninjapan",
+  "checked_at": "2026-12-28T20:28:07Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/pokeninjapan.store",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 562,
+    "recent_count": 221,
+    "one_star_percent": 12,
+    "replies_percent": 100,
+    "invited": true,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Many buyers praise fast delivery abroad.",
+      "text_he": "קונים רבים משבחים משלוח מהיר לחו\"ל.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "authenticity",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers say the boxes were genuine and sealed.",
+      "text_he": "קונים כותבים שהבוקסים היו מקוריים וסגורים.",
+      "latest": "2026-12",
+      "cards": true
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers complain about the 20% fee when they cancel a pre-order.",
+      "text_he": "קונים מתלוננים על עמלה של 20% כשהם מבטלים הזמנה מוקדמת.",
+      "latest": "2026-07"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers complain about high pre-order prices and about import taxes they did not expect.",
+      "text_he": "קונים מתלוננים על מחירים גבוהים בהזמנה מוקדמת ועל מיסי יבוא שלא ציפו להם.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "several",
+      "text": "A few boxes came crushed or with a broken seal. Without the paid insurance, compensation is limited.",
+      "text_he": "כמה בוקסים הגיעו מעוכים או עם אטימה קרועה. בלי הביטוח בתשלום הפיצוי מוגבל.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says an order of about 700 euros was never delivered. The shop asked for details.",
+      "text_he": "קונה אחד אומר שהזמנה בכ-700 אירו לא הגיעה. החנות ביקשה פרטים.",
+      "latest": "2026-06"
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says a replacement box looked taped and opened. This is a claim, not proven, and the shop asked for proof of purchase.",
+      "text_he": "קונה אחד אומר שבוקס חלופי נראה פתוח ומודבק. זו טענה שלא הוכחה, והחנות ביקשה הוכחת קנייה.",
+      "latest": "2026-09",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-28T20:28:07Z",
+    "as_of": "2026-12-28T20:28:07Z",
+    "caution": {
+     "en": "We read about half of the past year's reviews. None says the shop itself cancelled a pre-order.",
+     "he": "קראנו בערך חצי מהביקורות של השנה האחרונה. אף אחת לא אומרת שהחנות עצמה ביטלה הזמנה מוקדמת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.scamadviser.com/check-website/pokeninjapan.store",
+    "checked_at": "2026-12-28T20:28:07Z",
+    "kind": "third_party_report",
+    "text": "The address pokeninjapan.store was registered on 2020-11-30.",
+    "text_he": "הכתובת pokeninjapan.store נרשמה בתאריך 2020-11-30.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-11-30"
+   },
+   {
+    "url": "https://www.trustpilot.com/review/www.pokeninjapan.store?page=8",
+    "checked_at": "2026-12-28T20:28:07Z",
+    "kind": "third_party_report",
+    "text": "The shop warns that fake sites copy its name. A buyer who paid for English boxes wrote about such a site.",
+    "text_he": "החנות מזהירה שאתרים מזויפים מעתיקים את השם שלה. קונה ששילם על בוקסים באנגלית כתב על אתר כזה.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.pokeninjapan.store/policies/refund-policy",
+    "checked_at": "2026-12-28T20:28:07Z",
+    "kind": "retailer_page",
+    "text": "Cancelling a pre-order costs 20%, at least 1,000 yen.",
+    "text_he": "ביטול הזמנה מוקדמת עולה 20%, ולפחות 1,000 ין.",
+    "rule": "cancellation_fee",
+    "severity": 3
+   }
+  ],
+  "searched": []
  }
 ]
