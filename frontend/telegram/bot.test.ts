@@ -139,8 +139,9 @@ test("an alert has the lines that the owner asked for, in their order, under a l
   expect(m.text).toMatch(/<a href="https:[^"]+">/);
   expect(m.buttons.map((r) => r.length)).toEqual([2]);
   expect(renderEvent(news("x", "new_preorder"), settings({ language: "en" })).text).toContain("<b>Pre-order opened</b>");
-  const again = news("x", "new_preorder", { changes: [{ field: "state", before: "sold_out", after: "preorder" }] });
-  expect(renderEvent(again, settings({ language: "en" })).text).toContain("<b>Pre-order open again</b>");
+  const changes = [{ field: "state", before: "sold_out", after: "preorder" }];
+  for (const c of ["new_preorder", "sealed_case", "wholesale"]) expect(renderEvent(news("x", c, { changes }), settings({ language: "en" })).text).toContain("🟢 <b>Pre-order open again</b>");
+  expect(renderEvent(news("x", "hot_deal", { changes }), settings({ language: "en" })).text).toContain("Hot deal");
   const stock = offer("offer:y");
   expect(renderEvent(news("y", "restock", { card: { ...stock, purchase: { ...stock.purchase, state: "in_stock" } } }), settings({ language: "en" })).text).toContain("<b>Back in stock</b>");
   // What does not fit under a photo comes as text, with nothing left out.
@@ -227,6 +228,19 @@ test("an event is sent once, whatever happens", async () => {
   await deliver(to, world());
   expect(calls.map((c) => c.method)).toEqual(["sendPhoto"]);
   expect(await statuses()).toEqual({ x: "sent" });
+});
+
+test("only news the bot does not have yet is written", async () => {
+  const written: unknown[][] = [];
+  const db = database();
+  const watched = new Store({ ...db, prepare: (sql: string) => {
+    const statement = db.prepare(sql);
+    return { ...statement, bind: (...v: SQLInputValue[]) => { if (sql.startsWith("INSERT")) written.push(JSON.parse(String(v[1]))); return statement.bind(...v); } };
+  } } as D1Database);
+  await watched.add([news("x", "good_price"), news("y", "good_price")], "2026");
+  await watched.add([news("x", "good_price"), news("y", "good_price")], "2026");
+  await watched.add([news("x", "good_price"), news("z", "good_price")], "2026");
+  expect(written.map((rows) => rows.map((r) => (r as { id: string }).id))).toEqual([["x", "y"], ["z"]]);
 });
 
 test("a failure keeps the news and tries again later", async () => {
@@ -632,6 +646,64 @@ test("a run with nothing to send leaves the large file closed", async () => {
   files.outbox = { version: 1, events: [news("new", "good_price", { at: "2026-12-24T15:01:00Z" })] };
   await tick(env, env.ADDRESS, NOW + 120_000, call);
   expect(read()).toBe(1);
+});
+
+test("only the owner can opt into radar, and opening a deep link leaves it off", async () => {
+  await write("/radar on", OWNER + 1);
+  await write("/start radar");
+  expect((await store.memory()).meta.has("radar_since")).toBe(false);
+  await write("/radar on");
+  expect((await store.memory()).meta.get("radar_since")).toBe(String(NOW));
+  await write("/radar off");
+  expect((await store.memory()).meta.has("radar_since")).toBe(false);
+});
+
+test("radar uses one queue, honors mutes and filters and includes One Piece boxes", async () => {
+  await store.put("settings", JSON.stringify(settings({ images: false, categories: [], frequency: "daily", destinations: "direct" })));
+  await write("/radar on");
+  const fresh = exampleEvent("restock", new Date(NOW));
+  const card = fresh.card!;
+  const box = { ...fresh, game: "one-piece", card: { ...card, game: "one-piece" } };
+  const muted = news("muted", "update", { ...fresh, id: "muted", card: offer("muted", { purchase: card.purchase }) });
+  await store.toggle("muted", "shop", NOW);
+  const abroad = { ...fresh, id: "abroad", card: { ...card, shipping: { ...card.shipping, israel: "no" } } };
+  const hidden = { ...fresh, id: "unrated", card: { ...card, supplier: { ...card.supplier!, credibility: null } } };
+  const stale = { ...fresh, id: "old", card: { ...card, verification: { ...card.verification, verified_at: new Date(NOW - 3600_000).toISOString() } } };
+  const unknown = { ...fresh, id: "unknown", changes: [{ field: "state", before: "unknown", after: "in_stock" }] };
+  const naruto = { ...fresh, id: "naruto", key: "naruto" };
+  files.outbox = { events: [muted, abroad, hidden, stale, unknown, naruto] };
+  const fetchData = fetch;
+  vi.stubGlobal("fetch", (url: string) => url.endsWith("/one-piece/outbox.json") ? Response.json({ events: [box] }) : fetchData(url));
+  calls = [];
+  await tick(env, env.ADDRESS, NOW, call);
+  files.outbox = { events: [naruto, box] };
+  await tick(env, env.ADDRESS, NOW + 60_000, call);
+  const sent = calls.filter((c) => c.method === "sendMessage");
+  expect(sent).toHaveLength(2);
+  expect(sent.filter((c) => c.body.text.includes("One Piece"))).toHaveLength(1);
+});
+
+test("a later observation cancels a pending opening in either queue", async () => {
+  const at = new Date(NOW + 60_000).toISOString();
+  const buy = exampleEvent("restock", new Date(NOW));
+  const sold = { ...buy, id: "closed", at, category: "sold_out", card: { ...buy.card!, active: false } };
+  const extra = { ...buy, id: "extra", key: "other", tags: ["radar-only"] };
+  await store.add([buy, sold, extra], "");
+  await store.cancelOldRadar([{ ...sold, key: extra.key }]);
+  expect(await store.superseded(buy)).toBe(true);
+  await deliver(to, world({ now: NOW + 60_000, settings: settings({ categories: [] }) }), NOW);
+  expect(calls).toHaveLength(0);
+  expect(await store.due(NOW + 60_000)).toBe(false);
+});
+
+test("radar keeps the heading of a bargain, and a new price does not hold an opening back", async () => {
+  const buy = { ...exampleEvent("restock", new Date(NOW)), category: "super_hot" as const, critical: true };
+  const cheaper = { ...buy, id: "cheaper", at: new Date(NOW + 30_000).toISOString(), category: "price_drop" as const, critical: false, changes: [] };
+  await store.add([buy, cheaper], "");
+  expect(await store.superseded(buy)).toBe(false);
+  await deliver(to, world({ now: NOW + 60_000, settings: settings({ images: false, categories: ["super_hot"] }) }), NOW);
+  expect(calls).toHaveLength(1);
+  expect(calls[0]!.body.text).toContain("הזדמנות חמה");
 });
 
 test("the list of what came back holds a pre-order that sold out and opened again", () => {

@@ -6,7 +6,7 @@ import { html, type Html } from "../html";
 import { formatNumber, list, own, t } from "../i18n";
 import { flag, language, supplierStatus } from "../labels";
 import type { LandedCost } from "../landed";
-import { formatAbout, formatPrice } from "../money";
+import { formatAbout, showPrice } from "../money";
 import { byPremium, market, premiumByLanguage, withinPremium } from "../msrp";
 import { displayCurrency, offerKey, type Lead } from "../offers";
 import { asOfferLike, bandLegend, crossRegion, estimateOf, known, offerPremium, premiumBadge, premiumDetails, type Result } from "../premiums";
@@ -50,7 +50,7 @@ function line({ lead: { offer: o, product: p, supplier: s }, premium: m, landed 
     <td>${flag(s.country)} <a href="#/suppliers?id=${s.id}">${s.name}</a><small class="block muted">${place(s)}</small></td>
     <td>${outside(o.url, offerTitle(p, o.unit))} ${language(p.language)}</td>
     ${cell(t("msrp.against"), known(m) || estimateOf(m) ? premiumDetails(m) : html`<span class="muted">${t("product.msrp.none")}</span>`)}
-    ${cell(t("msrp.col.price"), formatPrice(o.price!), true)}
+    ${cell(t("msrp.col.price"), showPrice(o.price!), true)}
     ${cell(t("msrp.col.premium"), premiumBadge(m))}
     ${cell(t("msrp.col.multiplier"), known(m) ? `${formatNumber(Math.round(m.multiplier * 100) / 100)}x` : "–", true)}
     ${cell(t("msrp.col.shipping"), s.shipping.cost ? own(s.shipping.cost) : html`<span class="muted">${t("unknown")}</span>`)}

@@ -142,5 +142,14 @@
   {"host": "alphaomegahobby.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "shopverse.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "waylandgames.co.uk", "reason": "Its terms bar data mining, scraping and any automated tool."},
-  {"host": "bruteforcemtg.com", "reason": "Its robots.txt refuses the reader of the research."}
+  {"host": "bruteforcemtg.com", "reason": "Its robots.txt refuses the reader of the research."},
+  {"host": "fusiongamingonline.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "kollectkorner.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "gamekastle.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "deckoutgaming.ca", "reason": "Its terms bar crawling and scraping."},
+  {"host": "tcgsealedalerts.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "redriotgames.ca", "reason": "Its terms bar crawling and scraping."},
+  {"host": "xraygamestcg.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "pvpshoppe.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "blackflamecollectibles.com", "reason": "Its terms bar crawling and scraping."}
 ]

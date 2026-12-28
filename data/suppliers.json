@@ -3973,7 +3973,7 @@
           "url": "https://bananagames.ca/en-us/pages/address",
           "checked_at": "2026-12-24T13:20:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -5132,7 +5132,7 @@
           "url": "https://hobbytown.com.my/",
           "checked_at": "2026-12-24T18:21:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -7917,7 +7917,7 @@
           "url": "https://solarisjapan.com/pages/tokuteishotorihikiho",
           "checked_at": "2026-12-24T12:55:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -8446,7 +8446,7 @@
           "url": "https://ecommerce.datablitz.com.ph/pages/payment-methods",
           "checked_at": "2026-12-24T12:55:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -10629,7 +10629,7 @@
           "url": "https://metamorphcenter.com/en/pages/sobre-nosotros",
           "checked_at": "2026-12-24T18:21:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -13119,7 +13119,7 @@
           "url": "https://www.chaoscards.co.uk/payment-methods",
           "checked_at": "2026-12-24T12:55:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -24192,6 +24192,15 @@
         "text_he": "אין החזרות על משחקי קלפים, ואין החזר אחרי שההזמנה נשלחה.",
         "quote": "Once an order has been shipped, it is no longer eligible for a refund.",
         "topic": "refund"
+      },
+      {
+        "url": "https://www.hobbiesville.com/products/one-piece-cg-op-21-booster-box-pre-order",
+        "checked_at": "2026-12-28T18:26:30Z",
+        "kind": "retailer_page",
+        "text": "Orders with a pre-order are held until every item has arrived. In the last 7 days before release the sale is final.",
+        "text_he": "הזמנה עם מוצר בהזמנה מוקדמת מחכה עד שכל הפריטים מגיעים. ב-7 הימים שלפני ההשקה המכירה סופית.",
+        "quote": null,
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-24T12:58:00Z",
@@ -24717,7 +24726,7 @@
           "url": "https://store.tak-games.com.au/",
           "checked_at": "2026-12-24T13:03:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -26215,7 +26224,7 @@
           "url": "https://funside.it/policies/terms-of-service",
           "checked_at": "2026-12-24T15:16:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -26364,7 +26373,7 @@
           "url": "https://gamescape.gr/en/payment-methods/",
           "checked_at": "2026-12-24T15:16:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -27263,7 +27272,7 @@
           "url": "https://www.ilcovodelnerd.com/termini-e-condizioni-di-vendita/",
           "checked_at": "2026-12-24T15:26:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -27316,7 +27325,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "form",
+        "value": "https://bartostore.es/contacto/",
+        "source": {
+          "url": "https://bartostore.es/contacto/",
+          "checked_at": "2026-12-28T16:28:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://bartostore.es/producto/naruto-card-game-nt-01-enter-naruto-uzumaki-%C2%B7-caja-de-24-sobres-ingles/",
@@ -27640,7 +27659,7 @@
           "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
           "checked_at": "2026-12-24T19:50:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -27759,7 +27778,7 @@
           "url": "https://www.pullnbangrz.com/products/op",
           "checked_at": "2026-12-24T19:50:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -28102,7 +28121,7 @@
           "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
           "checked_at": "2026-12-24T19:50:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -28271,7 +28290,7 @@
           "url": "https://www.steelcitycollectibles.com/terms-conditions",
           "checked_at": "2026-12-24T20:03:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -28386,7 +28405,7 @@
           "url": "https://tefudagames.com/policies/terms-of-service",
           "checked_at": "2026-12-24T21:25:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -28498,7 +28517,7 @@
           "url": "https://cardboardcollectible.com/policies/terms-of-service",
           "checked_at": "2026-12-24T21:25:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -28589,7 +28608,7 @@
           "url": "https://masterofgames.es/es/content/3-condiciones-generales-de-venta",
           "checked_at": "2026-12-24T21:25:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -29349,6 +29368,33 @@
         "text_he": "החזרה בתוך 30 יום בלי עמלה. הקונה משלם על המשלוח, אלא אם המוצר פגום.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://support.nobleknight.com/support/solutions/articles/63000264183-preorder-policies",
+        "checked_at": "2026-12-28T18:26:30Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are paid in full when ordered, up to 2 of each item. Release dates are estimates.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה בעת ההזמנה, עד 2 מכל פריט. תאריכי ההשקה הם הערכה.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://support.nobleknight.com/support/solutions/articles/63000264183-preorder-policies",
+        "checked_at": "2026-12-28T18:26:30Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled for a refund until it ships.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת ולקבל החזר עד המשלוח.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://support.nobleknight.com/support/solutions/articles/63000264183-preorder-policies",
+        "checked_at": "2026-12-28T18:26:30Z",
+        "kind": "retailer_page",
+        "text": "If its supply is cut, the oldest orders are filled first. The others may be cancelled and refunded, with a notice by email.",
+        "text_he": "אם מקצצים לה את האספקה, ההזמנות הוותיקות ממולאות קודם. האחרות עשויות להתבטל עם החזר והודעה במייל.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-24T21:35:20Z",
@@ -29464,7 +29510,7 @@
           "url": "https://carddynasty.ca/policies/terms-of-service",
           "checked_at": "2026-12-24T21:44:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -29628,7 +29674,7 @@
           "url": "https://titantoyz.com/policies/terms-of-service",
           "checked_at": "2026-12-24T21:44:00Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -32538,7 +32584,7 @@
           "url": "https://darkwingboardgames.com/terminos-y-condiciones/",
           "checked_at": "2026-12-25T14:25:14Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -33061,7 +33107,7 @@
           "url": "https://kaissagames.com/b2c_gr/payments",
           "checked_at": "2026-12-26T07:41:52Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -33396,7 +33442,7 @@
           "url": "https://www.pokebox.com.au/",
           "checked_at": "2026-12-26T07:50:38Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -33967,7 +34013,7 @@
           "url": "https://mazeek.it/policies/refund-policy",
           "checked_at": "2026-12-26T08:54:50Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -34400,7 +34446,7 @@
           "url": "https://www.pullhouse.it/policies/refund-policy",
           "checked_at": "2026-12-26T08:54:50Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -34545,7 +34591,7 @@
           "url": "https://www.rainbowcollectibles.eu/policies/refund-policy",
           "checked_at": "2026-12-26T08:54:50Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -34648,7 +34694,7 @@
           "url": "https://krucisgames.es/terminos-y-condiciones",
           "checked_at": "2026-12-26T09:44:07Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -34784,7 +34830,7 @@
           "url": "https://tradingtcg.com/",
           "checked_at": "2026-12-26T08:54:50Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -34903,7 +34949,7 @@
           "url": "https://www.team-samuringer.com/policies/legal-notice",
           "checked_at": "2026-12-26T08:54:50Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -35038,7 +35084,7 @@
           "url": "https://kabenzots.com/sobre-nosotros/metodos-de-pago/",
           "checked_at": "2026-12-26T08:54:50Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -35433,7 +35479,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "form",
+        "value": "https://www.fpvfaster.com.au/pages/contact-us",
+        "source": {
+          "url": "https://www.fpvfaster.com.au/pages/contact-us",
+          "checked_at": "2026-12-28T16:28:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.fpvfaster.com.au/products/naruto-card-game-booster-box-nt-01-enter-naruto-uzumaki",
@@ -35442,11 +35498,31 @@
         "text": "Lists the English NT-01 box at AUD 214.99, sold out.",
         "text_he": "מציגה בוקס NT-01 באנגלית ב-214.99 דולר אוסטרלי, אזל.",
         "quote": null
+      },
+      {
+        "url": "https://www.fpvfaster.com.au/pages/about-us",
+        "checked_at": "2026-12-28T16:28:00Z",
+        "kind": "retailer_page",
+        "text": "It began as a shop for drone hobbyists in Sydney. The page names no company behind it.",
+        "text_he": "התחילה כחנות לחובבי רחפנים בסידני. העמוד לא מציין חברה שעומדת מאחוריה.",
+        "quote": null
       }
     ],
     "risks": [],
     "city": "Lidcombe",
-    "premises": [],
+    "premises": [
+      {
+        "url": "https://www.fpvfaster.com.au/pages/about-us",
+        "checked_at": "2026-12-28T16:28:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop at Unit 5, 33 Nyrang St, Lidcombe, open on weekdays.",
+        "text_he": "יש לה חנות ב-Unit 5, 33 Nyrang St, לידקום, פתוחה בימי חול.",
+        "quote": null,
+        "use": "store",
+        "country": "AU",
+        "city": "Lidcombe"
+      }
+    ],
     "bandai_games": [],
     "naruto_languages": [
       "en"
@@ -35498,7 +35574,7 @@
           "url": "https://www.fpvfaster.com.au/",
           "checked_at": "2026-12-26T08:54:50Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -35624,7 +35700,7 @@
           "url": "https://eetcg.com.au/policies/refund-policy",
           "checked_at": "2026-12-26T08:54:50Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -35752,7 +35828,7 @@
           "url": "https://www.gametradersinglefarm.com.au/policies/refund-policy",
           "checked_at": "2026-12-26T08:54:50Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -35879,7 +35955,7 @@
           "url": "https://gamersphere.nz/policies/refund-policy",
           "checked_at": "2026-12-26T08:54:50Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -35999,7 +36075,7 @@
           "url": "https://blinkgiftstation.com/",
           "checked_at": "2026-12-26T09:44:07Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -36505,7 +36581,7 @@
           "url": "https://victoryroadcollections.com/",
           "checked_at": "2026-12-26T08:03:53Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -36719,7 +36795,7 @@
           "url": "https://www.goldsliver.cl/",
           "checked_at": "2026-12-26T09:44:07Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -37091,7 +37167,7 @@
           "url": "https://www.midulcejapon.com/",
           "checked_at": "2026-12-26T09:44:07Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -37376,13 +37452,32 @@
           "url": "https://www.najada.games/",
           "checked_at": "2026-12-26T08:59:04Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.najada.games/en/shopping/terms",
+        "checked_at": "2026-12-28T15:23:02Z",
+        "kind": "retailer_page",
+        "text": "Private buyers may withdraw within 14 days of getting the goods, which should come back undamaged and, if possible, sealed.",
+        "text_he": "לקוח פרטי יכול לחזור בו תוך 14 יום מקבלת המוצר, שאמור לחזור בלי נזק, ואם אפשר סגור.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.najada.games/en/shopping/terms",
+        "checked_at": "2026-12-28T15:23:02Z",
+        "kind": "retailer_page",
+        "text": "The terms have no rules for pre-orders: not when they are charged, nor what is refunded when supply is cut.",
+        "text_he": "בתקנון אין כללים להזמנות מוקדמות: לא מתי מחייבים, ולא מה מוחזר כשהאספקה מקוצצת.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
     "discovered_at": "2026-12-26T08:52:00Z",
     "verified_at": "2026-12-26T08:52:00Z"
   },
@@ -37679,7 +37774,7 @@
           "url": "https://ggalaxy.gr/",
           "checked_at": "2026-12-26T09:31:19Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -39243,7 +39338,7 @@
           "url": "https://guubuu.com/pages/frequently-asked-questions",
           "checked_at": "2026-12-26T14:40:31Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -43231,7 +43326,7 @@
           "url": "https://www.tcgroyal.com/terms",
           "checked_at": "2026-12-28T08:07:13Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -43403,18 +43498,69 @@
       {
         "kind": "products",
         "url": "https://avol.sg/products/naruto-trading-card-game"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://avol.sg/policies/shipping-policy"
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
-      "carriers": [],
-      "cost": null,
-      "delivery_time": null,
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://avol.sg/policies/shipping-policy",
+          "checked_at": "2026-12-28T16:28:00Z",
+          "kind": "retailer_page",
+          "text": "Ships abroad and gives an estimate for the Middle East, with details by email. The page gives no terms for Israel.",
+          "text_he": "שולחת לחו\"ל ונותנת הערכת מחיר למזרח התיכון, עם פרטים במייל. אין בעמוד תנאים לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "DHL",
+        "Speedpost"
+      ],
+      "cost": {
+        "url": "https://avol.sg/policies/shipping-policy",
+        "checked_at": "2026-12-28T16:28:00Z",
+        "kind": "retailer_page",
+        "text": "About SGD 900 to the Middle East, an estimate for a 20 kg parcel, before duties and taxes.",
+        "text_he": "בערך 900 דולר סינגפורי למזרח התיכון, הערכה לחבילה של 20 ק\"ג, לפני מכס ומסים.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://avol.sg/policies/shipping-policy",
+        "checked_at": "2026-12-28T16:28:00Z",
+        "kind": "retailer_page",
+        "text": "7 to 14 days by air with DHL.",
+        "text_he": "7 עד 14 יום במשלוח אווירי ב-DHL.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://avol.sg/policies/shipping-policy",
+            "checked_at": "2026-12-28T16:28:00Z",
+            "kind": "retailer_page",
+            "text": "The shipping policy gives rates for the USA.",
+            "text_he": "מדיניות המשלוחים נותנת תעריפים לארה\"ב.",
+            "quote": null
+          }
+        ],
+        "cost": {
+          "url": "https://avol.sg/policies/shipping-policy",
+          "checked_at": "2026-12-28T16:28:00Z",
+          "kind": "retailer_page",
+          "text": "About SGD 250 for a 20 kg parcel, an estimate before duties and taxes.",
+          "text_he": "בערך 250 דולר סינגפורי לחבילה של 20 ק\"ג, הערכה לפני מכס ומסים.",
+          "quote": null
+        }
+      }
     },
     "payments": [],
     "terms": [
@@ -43578,7 +43724,7 @@
           "url": "https://kingdomtitans.ca/policies/terms-of-service",
           "checked_at": "2026-12-28T09:03:35Z",
           "kind": "retailer_page",
-          "text": "Cards is among the payment methods the shop lists.",
+          "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
@@ -43721,7 +43867,7 @@
         "method": "card",
         "evidence": {
           "url": "https://animeworld.gr/methodoi-pliromis/",
-          "checked_at": "2026-12-14T22:19:00Z",
+          "checked_at": "2026-12-28T16:28:00Z",
           "kind": "retailer_page",
           "text": "Accepts cards.",
           "text_he": "מקבלת כרטיסי אשראי.",
@@ -43732,10 +43878,21 @@
         "method": "cash_on_delivery",
         "evidence": {
           "url": "https://animeworld.gr/methodoi-pliromis/",
-          "checked_at": "2026-12-14T22:19:00Z",
+          "checked_at": "2026-12-28T16:28:00Z",
           "kind": "retailer_page",
           "text": "Accepts cash on delivery, but not for pre-orders.",
           "text_he": "מקבלת תשלום במזומן במסירה, אבל לא בהזמנה מוקדמת.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://animeworld.gr/methodoi-pliromis/",
+          "checked_at": "2026-12-28T16:28:00Z",
+          "kind": "retailer_page",
+          "text": "IRIS, a Greek instant payment service, is accepted.",
+          "text_he": "מתקבל גם IRIS, שירות תשלום מיידי יווני.",
           "quote": null
         }
       }
@@ -44067,5 +44224,1021 @@
     ],
     "discovered_at": "2026-12-28T12:33:00Z",
     "verified_at": "2026-12-28T12:33:00Z"
+  },
+  {
+    "id": "curiosity-video-games",
+    "name": "Curiosity Video Games & More",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://shop.curiosityvideogames.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@mycurio.us",
+        "source": {
+          "url": "https://shop.curiosityvideogames.com/policies/contact-information",
+          "checked_at": "2026-12-28T15:11:32Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "(336) 298-4775",
+        "source": {
+          "url": "https://shop.curiosityvideogames.com/policies/contact-information",
+          "checked_at": "2026-12-28T15:11:32Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://shop.curiosityvideogames.com/",
+        "checked_at": "2026-12-28T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed One Piece, Magic, Pokémon and Lorcana. No Naruto cards were seen in its menu.",
+        "text_he": "מוכרת מוצרים אטומים של One Piece, Magic, פוקימון ולורקנה. לא נראו קלפי נארוטו בתפריט.",
+        "quote": null
+      },
+      {
+        "url": "https://shop.curiosityvideogames.com/products/op-20-booster-box-display-in-one-piece-tcg",
+        "checked_at": "2026-12-28T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the One Piece OP-20 box at USD 119.76, out of stock online.",
+        "text_he": "מציגה בוקס One Piece OP-20 ב-119.76 דולר, אזל באתר.",
+        "quote": null
+      },
+      {
+        "url": "https://cardshophub.com/states/nc/summerfield/curiosity-video-games-more/",
+        "checked_at": "2026-12-28T15:04:00Z",
+        "kind": "third_party_report",
+        "text": "A shop directory shows 4.5 from 103 reviews.",
+        "text_he": "מדריך חנויות מציג 4.5 מ-103 ביקורות.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Summerfield",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "union_arena"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://shop.curiosityvideogames.com/policies/terms-of-service",
+          "checked_at": "2026-12-28T15:11:32Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://shop.curiosityvideogames.com/policies/terms-of-service",
+          "checked_at": "2026-12-28T15:11:32Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://shop.curiosityvideogames.com/policies/refund-policy",
+        "checked_at": "2026-12-28T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-order requests are filled by what the distributor supplies. A prepaid one that is not filled within 14 days of its wave can generally be refunded in full.",
+        "text_he": "בקשות להזמנה מוקדמת ממולאות לפי מה שהמפיץ מספק. הזמנה ששולמה ולא סופקה תוך 14 יום מהגל שלה זכאית בדרך כלל להחזר מלא.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://shop.curiosityvideogames.com/policies/refund-policy",
+        "checked_at": "2026-12-28T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Sealed card products are a final sale, with no returns.",
+        "text_he": "מכירה של מוצרי קלפים אטומים היא סופית, בלי החזרות.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-28T15:04:00Z",
+    "verified_at": "2026-12-28T15:04:00Z"
+  },
+  {
+    "id": "roll-n-trade-gr",
+    "name": "Roll 'n' Trade",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://rollntrade.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+30 2421 031562",
+        "source": {
+          "url": "https://www.bestprice.gr/m/13834/roll-n-trade.html",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://rollntrade.com/product-category/fandom-themes/anime/naruto/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "No page for Bandai's Naruto game was found in the shop.",
+        "text_he": "לא נמצא בחנות דף של משחק נארוטו של Bandai.",
+        "quote": null
+      },
+      {
+        "url": "https://rollntrade.com/product/one-piece-card-game-op-13-booster-box-case-12-boxes/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Has sold sealed One Piece cases of 12 boxes. The OP-13 case was EUR 1,300 and is out of stock.",
+        "text_he": "מכרה קייסים סגורים של One Piece עם 12 בוקסים. קייס OP-13 עלה 1,300 אירו ואזל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/place/Roll+%27n%27+Trade/@39.3633565,22.9506038,17z",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.7 from 86 reviews on Google Maps.",
+        "text_he": "דירוג 4.7 מ-86 ביקורות ב-Google Maps.",
+        "quote": null
+      },
+      {
+        "url": "https://www.skroutz.gr/shop/19814/Roll-n-Trade",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Skroutz shows 4.9 out of 5 and more than three years there.",
+        "text_he": "ב-Skroutz יש לה 4.9 מתוך 5 ויותר משלוש שנים באתר.",
+        "quote": null
+      },
+      {
+        "url": "https://riftbound.zone/en/ranking/negozi/gr/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Listed among the active shops of the Riftbound league in Greece, together with Anime World and Mythic Vault.",
+        "text_he": "מופיעה בין החנויות הפעילות בליגת Riftbound ביוון, יחד עם Anime World ו-Mythic Vault.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Volos",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://rollntrade.com/shipping-methods/"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://rollntrade.com/shipping-methods/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Ships outside Greece with DHL Economy or DHL Express. Israel is not named.",
+          "text_he": "שולחת מחוץ ליוון ב-DHL Economy או DHL Express. ישראל לא מוזכרת בשם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://rollntrade.com/shipping-methods/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "The DHL price is worked out at checkout by destination, weight and size.",
+        "text_he": "מחיר ה-DHL מחושב בקופה לפי יעד, משקל וגודל.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.bestprice.gr/m/13834/roll-n-trade.html",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "third_party_report",
+          "text": "A price comparison site lists PayPal.",
+          "text_he": "אתר השוואת מחירים מציין PayPal.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.bestprice.gr/m/13834/roll-n-trade.html",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "third_party_report",
+          "text": "A price comparison site lists credit cards.",
+          "text_he": "אתר השוואת מחירים מציין כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.bestprice.gr/m/13834/roll-n-trade.html",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "third_party_report",
+          "text": "A price comparison site lists bank deposit.",
+          "text_he": "אתר השוואת מחירים מציין הפקדה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://rollntrade.com/terms-of-use/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid in full when it is placed. If the supplier sends too few, the shop can cancel it and refund the buyer.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה מראש. אם הספק שולח פחות מדי, החנות יכולה לבטל ולהחזיר את הכסף.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://rollntrade.com/terms-of-use/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled only within 24 hours.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת רק בתוך 24 שעות.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://rollntrade.com/terms-of-use/",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "Buyers may withdraw within 14 days of delivery if the packaging is intact, and pay the return postage. The refund comes within 14 days of the return.",
+        "text_he": "אפשר לחזור בכם תוך 14 יום מהמסירה אם האריזה שלמה, ומשלמים על משלוח ההחזרה. ההחזר מגיע תוך 14 יום מקבלת המוצר.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
+  },
+  {
+    "id": "anime-house-gr",
+    "name": "Anime House",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.animehouse.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@animehouse.gr",
+        "source": {
+          "url": "https://www.animehouse.gr/oroi-chrisis",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "2310 811173",
+        "source": {
+          "url": "https://www.animehouse.gr/oroi-chrisis",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.animehouse.gr/one-piece-tcg",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Has no Naruto card game. Its newest One Piece set is OP-09, and all its One Piece cards are out of stock.",
+        "text_he": "אין בה משחק קלפים של נארוטו. סט One Piece החדש ביותר שלה הוא OP-09, וכל קלפי One Piece שלה אזלו.",
+        "quote": null
+      },
+      {
+        "url": "https://riftbound.zone/en/ranking/negozi/gr/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Listed among the active shops of the Riftbound league in Greece, together with Anime World and Mythic Vault.",
+        "text_he": "מופיעה בין החנויות הפעילות בליגת Riftbound ביוון, יחד עם Anime World ו-Mythic Vault.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Thessaloniki",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.animehouse.gr/apostoli-epistrofi-kai-akyrosi-paraggelias"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.animehouse.gr/apostoli-epistrofi-kai-akyrosi-paraggelias",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Ships outside the EU after the buyer asks for a price. Israel is not named.",
+          "text_he": "שולחת מחוץ לאיחוד האירופי אחרי שהקונה מבקש מחיר. ישראל לא מוזכרת בשם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.animehouse.gr/oroi-chrisis",
+          "checked_at": "2026-12-28T18:55:28Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.animehouse.gr/oroi-chrisis",
+          "checked_at": "2026-12-28T18:55:28Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.animehouse.gr/oroi-chrisis",
+          "checked_at": "2026-12-28T18:55:28Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.animehouse.gr/apostoli-epistrofi-kai-akyrosi-paraggelias",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled for free until it ships.",
+        "text_he": "אפשר לבטל הזמנה בחינם עד שהיא נשלחת.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.animehouse.gr/oroi-chrisis",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "A damaged item can be returned within 14 days, with free return postage, for a refund or a replacement.",
+        "text_he": "אפשר להחזיר מוצר פגום תוך 14 יום, עם משלוח חינם, ולקבל החזר או מוצר חלופי.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
+  },
+  {
+    "id": "collector-center-gr",
+    "name": "Collector Center",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://collectorcenter.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+30 21 0671 1811",
+        "source": {
+          "url": "https://www.google.com/maps/place/Collector+Center/@38.006122,23.7960775,17z",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.google.com/maps/place/Collector+Center/@38.006122,23.7960775,17z",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 5.0 from 679 reviews on Google Maps.",
+        "text_he": "דירוג 5.0 מ-679 ביקורות ב-Google Maps.",
+        "quote": null
+      },
+      {
+        "url": "https://riftbound.zone/en/ranking/negozi/gr/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Listed among the active shops of the Riftbound league in Greece, together with Anime World and Mythic Vault.",
+        "text_he": "מופיעה בין החנויות הפעילות בליגת Riftbound ביוון, יחד עם Anime World ו-Mythic Vault.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Chalandri",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
+  },
+  {
+    "id": "questville-gr",
+    "name": "Questville",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://questville.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+30 231 046 4018",
+        "source": {
+          "url": "https://www.google.com/maps/place/Questville+Local+Gaming+Store/@40.5484424,23.0224721,17z",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.google.com/maps/place/Questville+Local+Gaming+Store/@40.5484424,23.0224721,17z",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.8 from 53 reviews on Google Maps.",
+        "text_he": "דירוג 4.8 מ-53 ביקורות ב-Google Maps.",
+        "quote": null
+      },
+      {
+        "url": "https://riftbound.zone/en/ranking/negozi/gr/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Listed among the active shops of the Riftbound league in Greece, together with Anime World and Mythic Vault.",
+        "text_he": "מופיעה בין החנויות הפעילות בליגת Riftbound ביוון, יחד עם Anime World ו-Mythic Vault.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Thermi",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
+  },
+  {
+    "id": "dragonfire-collectibles-gr",
+    "name": "DragonFire Collectibles",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://dragonfirecollectibles.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "dragonfirecollectibles88@gmail.com",
+        "source": {
+          "url": "https://dragonfirecollectibles.com/refund_returns/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "6973862034",
+        "source": {
+          "url": "https://dragonfirecollectibles.com/refund_returns/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://dragonfirecollectibles.com/product-category/tcg/naruto-mythos-tcg/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Sells another Naruto game, Mythos. Bandai's Naruto game is not listed.",
+        "text_he": "מוכרת משחק נארוטו אחר, Mythos. המשחק של Bandai לא מופיע.",
+        "quote": null
+      },
+      {
+        "url": "https://dragonfirecollectibles.com/product/one-piece-tcg-heroines-edition-vol-2-eb-05-extra-booster-box-24-booster-packs/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Sells the One Piece EB-05 box at EUR 179.99.",
+        "text_he": "מוכרת בוקס One Piece EB-05 ב-179.99 אירו.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/place/DragonFire+Collectibles/@39.7180471,22.7540868,17z",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.5 from 18 reviews on Google Maps.",
+        "text_he": "דירוג 4.5 מ-18 ביקורות ב-Google Maps.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Agia",
+    "premises": [
+      {
+        "url": "https://www.google.com/maps/place/DragonFire+Collectibles/@39.7180471,22.7540868,17z",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Agia.",
+        "text_he": "יש לה חנות באגיה (ליד לריסה).",
+        "quote": null,
+        "use": "store",
+        "country": "GR",
+        "city": "Agia"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://dragonfirecollectibles.com/refund_returns/"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://dragonfirecollectibles.com/refund_returns/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Ships abroad by weight, after the buyer asks for a price. Israel is not named.",
+          "text_he": "שולחת לחו\"ל לפי משקל, אחרי שהקונה מבקש מחיר. ישראל לא מוזכרת בשם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://dragonfirecollectibles.com/refund_returns/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Takes a bank deposit of the full amount.",
+          "text_he": "מקבלת הפקדה בנקאית של הסכום המלא.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://dragonfirecollectibles.com/refund_returns/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Takes cash on delivery for a fee of EUR 4.",
+          "text_he": "מקבלת תשלום במזומן במסירה בעמלה של 4 אירו.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://dragonfirecollectibles.com/%cf%80%ce%bf%ce%bb%ce%b9%cf%84%ce%b9%ce%ba%ce%b7-%ce%b1%ce%ba%cf%85%cf%81%cf%89%cf%83%ce%b7%cf%83/",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled within 24 hours, before the parcel ships. Pre-orders are not mentioned.",
+        "text_he": "אפשר לבטל הזמנה תוך 24 שעות, לפני שהחבילה נשלחת. הזמנות מוקדמות לא מוזכרות.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://dragonfirecollectibles.com/%cf%80%ce%bf%ce%bb%ce%b9%cf%84%ce%b9%ce%ba%ce%b7-%ce%b5%cf%80%ce%b9%cf%83%cf%84%cf%81%ce%bf%cf%86%cf%89%ce%bd/",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "Trading cards cannot be returned for a change of mind. A damaged item is replaced or refunded within 7 working days.",
+        "text_he": "אי אפשר להחזיר קלפים בגלל חרטה. מוצר פגום מוחלף או מוחזר עליו הכסף תוך 7 ימי עסקים.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
+  },
+  {
+    "id": "epicpulls-gr",
+    "name": "EpicPulls",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.epicpulls.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@epicpulls.gr",
+        "source": {
+          "url": "https://www.epicpulls.gr/epikoinonia/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "694 2928233",
+        "source": {
+          "url": "https://www.epicpulls.gr/epikoinonia/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.epicpulls.gr/product-category/trading-card-games/one-piece/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Has no Naruto cards. Its One Piece boxes are Japanese or Chinese.",
+        "text_he": "אין בה קלפי נארוטו. בוקסי One Piece שלה ביפנית או בסינית.",
+        "quote": null
+      },
+      {
+        "url": "https://www.epicpulls.gr/epikoinonia/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Names its company registry number, 188831231000.",
+        "text_he": "מציינת מספר ברשם החברות, 188831231000.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": null,
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.epicpulls.gr/tropoi-apostolis/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.epicpulls.gr/tropoi-apostolis/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Gives prices for Greece and Cyprus, and asks buyers elsewhere to contact it. Israel is not mentioned.",
+          "text_he": "נותנת מחירים ליוון ולקפריסין, ומבקשת מקונים במקומות אחרים ליצור קשר. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.epicpulls.gr/tropoi-pliromis/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Takes bank cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.epicpulls.gr/tropoi-pliromis/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Takes a bank deposit.",
+          "text_he": "מקבלת הפקדה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.epicpulls.gr/returns/",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "An unopened item can be returned within 14 days. The buyer pays the postage, and the refund comes within 15 working days.",
+        "text_he": "אפשר להחזיר מוצר סגור תוך 14 יום. הקונה משלם על המשלוח, וההחזר מגיע תוך 15 ימי עסקים.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.epicpulls.gr/oroi-chrisis-politiki-aporritou/",
+        "checked_at": "2026-12-28T18:55:28Z",
+        "kind": "retailer_page",
+        "text": "The terms have no rules for pre-orders.",
+        "text_he": "בתקנון אין כללים להזמנות מוקדמות.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
+  },
+  {
+    "id": "the-lab-gamestore-gr",
+    "name": "The Lab GameStore",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.thelabgamestore.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "thelabgamestore@gmail.com",
+        "source": {
+          "url": "https://www.thelabgamestore.com/oroi-chrisis/",
+          "checked_at": "2026-12-28T19:05:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+30 2381 089323",
+        "source": {
+          "url": "https://www.thelabgamestore.com/oroi-chrisis/",
+          "checked_at": "2026-12-28T19:05:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.thelabgamestore.com/product/one-piece-card-game-the-worlds-strongest-warriors-booster-box-op17/",
+        "checked_at": "2026-12-28T19:05:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the One Piece OP-17 box at EUR 329.99, sold out. Its card menu has no Naruto game.",
+        "text_he": "מציגה בוקס One Piece OP-17 ב-329.99 אירו, אזל. בתפריט הקלפים שלה אין משחק של נארוטו.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/search/The+Lab+Game+Store+Greece",
+        "checked_at": "2026-12-28T19:05:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 5.0 from 31 reviews on Google Maps.",
+        "text_he": "דירוג 5.0 מ-31 ביקורות ב-Google Maps.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Skydra",
+    "premises": [
+      {
+        "url": "https://www.google.com/maps/search/The+Lab+Game+Store+Greece",
+        "checked_at": "2026-12-28T19:05:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Skydra.",
+        "text_he": "יש לה חנות בסקידרה (צפון יוון).",
+        "quote": null,
+        "use": "store",
+        "country": "GR",
+        "city": "Skydra"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball",
+      "digimon"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.thelabgamestore.com/tropoi-apostolis/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.thelabgamestore.com/tropoi-apostolis/",
+          "checked_at": "2026-12-28T19:05:00Z",
+          "kind": "retailer_page",
+          "text": "Its delivery page covers Greece only and does not mention shipping abroad.",
+          "text_he": "דף המשלוחים שלה עוסק רק ביוון ולא מזכיר משלוח לחו\"ל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.thelabgamestore.com/tropoi-pliromis/",
+          "checked_at": "2026-12-28T19:05:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit and debit cards.",
+          "text_he": "מקבלת כרטיסי אשראי וחיוב.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.thelabgamestore.com/tropoi-pliromis/",
+          "checked_at": "2026-12-28T19:05:00Z",
+          "kind": "retailer_page",
+          "text": "Takes a bank deposit within 2 days of the order.",
+          "text_he": "מקבלת הפקדה בנקאית בתוך יומיים מההזמנה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.thelabgamestore.com/oroi-chrisis/",
+        "checked_at": "2026-12-28T19:05:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled by phone within 24 hours if it has not shipped.",
+        "text_he": "אפשר לבטל הזמנה בטלפון בתוך 24 שעות אם עוד לא נשלחה.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.thelabgamestore.com/oroi-chrisis/",
+        "checked_at": "2026-12-28T19:05:00Z",
+        "kind": "retailer_page",
+        "text": "Goods can be returned within 14 days of delivery, and the refund goes back the way it was paid.",
+        "text_he": "אפשר להחזיר מוצר בתוך 14 יום מהמסירה, וההחזר ניתן באותו אמצעי תשלום.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.thelabgamestore.com/oroi-chrisis/",
+        "checked_at": "2026-12-28T19:14:27Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays the postage of a return, unless the shop sent the wrong item.",
+        "text_he": "הקונה משלם על משלוח ההחזרה, אלא אם החנות שלחה מוצר לא נכון.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-28T19:05:00Z",
+    "verified_at": "2026-12-28T19:05:00Z"
   }
 ]

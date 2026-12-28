@@ -7,7 +7,7 @@ import { formatNumber, list, locale, t, tn, type Key } from "../i18n";
 import { icon } from "../icons";
 import { languageName } from "../labels";
 import { disputeWindow, landedCost, paymentPlan, type Line, type Part } from "../landed";
-import { convert, CURRENCIES, formatMoney, formatPrice, overrides, rates, refreshRates, setOverride } from "../money";
+import { convert, CURRENCIES, formatMoney, overrides, priceText, rates, refreshRates, setOverride } from "../money";
 import { offerKey } from "../offers";
 import { measure, asOfferLike, premiumBadge, premiumDetails } from "../premiums";
 import { load, save } from "../store";
@@ -157,7 +157,7 @@ export const calculatorView: View = {
             <h2>${t("calc.items")}</h2>
             <ul class="lines" data-lines>${lines()}</ul>
             <div class="add">
-              <label>${t("calc.add")}<select data-add-offer>${options([["", t("calc.add.choose")], ...listed.map((o): [string, string] => [offerKey(o), `${lineFromOffer(o)!.label}, ${languageName(productById.get(o.product)!.language)}, ${formatPrice(o.price!)}`])], "")}</select></label>
+              <label>${t("calc.add")}<select data-add-offer>${options([["", t("calc.add.choose")], ...listed.map((o): [string, string] => [offerKey(o), `${lineFromOffer(o)!.label}, ${languageName(productById.get(o.product)!.language)}, ${priceText(o.price!)}`])], "")}</select></label>
               <button type="button" data-add-blank>${icon("plus")}${t("calc.add.own")}</button>
             </div>
           </section>

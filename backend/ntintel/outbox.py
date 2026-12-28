@@ -20,7 +20,8 @@ from ntintel.items import Item, Text
 from ntintel.opportunities import Opportunity
 
 SITE = f"{HOME}{GAME.path}"
-KEPT = timedelta(days=7)
+KEPT = timedelta(days=3)  # the bot takes older news as history (NEWS_FOR in deliver.ts)
+REMEMBERED = timedelta(days=7)  # what `_never_told` looks for
 MOST = 400
 UNSEEN = 15  # changes that are no news of their own, in one pass. More is a batch of research
 FLAPS = timedelta(hours=3)  # stock that comes and goes is told again only after this long
@@ -160,7 +161,12 @@ class Outbox(Model):
     def add(self, found: Iterable[Event], cooldown: timedelta, now: datetime) -> int:
         """Append what is new. Returns how many were left out as repetitions."""
         self.generated_at = now
-        self.events = [e for e in self.events if now - e.at < KEPT]
+        kept = max(KEPT, cooldown)  # what may not be repeated yet must be remembered
+        self.events = [
+            e
+            for e in self.events
+            if now - e.at < (max(kept, REMEMBERED) if _of_a_shop(e) else kept)
+        ]
         ids, asked = {e.id for e in self.events}, [*found]
         # What was said lately leaves first, or it could take other news of its shop with it.
         fresh = [e for e in asked if e.id not in ids and not self._said(e, cooldown)]
@@ -447,6 +453,11 @@ def build(
             event.category in ("health", "risk") and event.priority == 1
         )
     return events
+
+
+def _of_a_shop(event: Event) -> bool:
+    """That a shop was added, or that the owner was told of it."""
+    return "push" in event.tags or event.key.startswith(("new_supplier:", "credible:"))
 
 
 def _never_told(queue: Iterable[Event]) -> set[str]:

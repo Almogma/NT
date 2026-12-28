@@ -37,7 +37,13 @@ export class Store {
   /** Keeps what is new. The same event read twice stays one row. News from before `since` is history. */
   async add(events: Event[], since: string): Promise<void> {
     if (!events.length) return;
-    const rows = events.map((e) => ({ id: e.id, key: e.key, at: e.at, category: e.category, json: JSON.stringify(e) }));
+    // The file holds days of news, and nearly all of it is here already. Writing it all again took most of the 10 ms.
+    const { results } = await this.db
+      .prepare("SELECT value AS id FROM json_each(?) WHERE NOT EXISTS (SELECT 1 FROM events WHERE id = value)")
+      .bind(JSON.stringify(events.map((e) => e.id)))
+      .all<{ id: string }>();
+    const unknown = new Set(results.map((r) => r.id));
+    const rows = events.filter((e) => unknown.has(e.id)).map((e) => ({ id: e.id, key: e.key, at: e.at, category: e.category, json: JSON.stringify(e) }));
     for (let i = 0; i < rows.length; i += 100) {
       await this.db
         .prepare(`INSERT OR IGNORE INTO events (id, key, at, category, json, status)
@@ -54,6 +60,24 @@ export class Store {
       .all<Row>();
     return results;
   }
+  /** A retry or a quiet-hour delay can leave an opening queued after the shop closed again. A new price does not end it. */
+  async superseded(event: Event): Promise<boolean> {
+    const newer = this.db.prepare("SELECT 1 FROM events WHERE key = ? AND at > ? AND json_extract(json, '$.card.active') = 0 LIMIT 1");
+    return (await newer.bind(event.key, event.at).first()) !== null;
+  }
+
+  /** One Piece closures can stay outside the main queue. Retire any outstanding radar-only retries. */
+  async cancelOldRadar(events: Event[]): Promise<void> {
+    const readings = events.filter((e) => e.card && !e.card.active).map(({ key, at }) => ({ key, at }));
+    if (!readings.length) return;
+    await this.db.prepare(`UPDATE events SET status = 'skipped', note = 'superseded'
+      WHERE status IN ('new', 'later', 'retry') AND EXISTS (
+        SELECT 1 FROM json_each(events.json, '$.tags') WHERE value = 'radar-only'
+      ) AND EXISTS (
+        SELECT 1 FROM json_each(?) WHERE value->>'key' = events.key AND value->>'at' > events.at
+      )`).bind(JSON.stringify(readings)).run();
+  }
+
   async due(now: number): Promise<boolean> {
     return (await this.db.prepare(`SELECT 1 AS yes FROM events WHERE status IN ${WAITING} AND next_at <= ? LIMIT 1`).bind(now).first()) !== null;
   }

@@ -15,7 +15,7 @@ import {
 } from "../launch";
 import { live, liveSummary } from "../live";
 import { balance, deals } from "../mine";
-import { formatMoney, formatPrice } from "../money";
+import { formatMoney, formatPrice, showPrice } from "../money";
 import { newsSince } from "../news";
 import { state as pushState } from "../push";
 import { research } from "../research";
@@ -85,7 +85,7 @@ function storeCard({ supplier: s, offers }: Entry): Html {
     <div class="card-body">
       <div class="card-store"><div><h3 class="card-title"><a href="#/suppliers?id=${s.id}">${s.name}</a></h3><p class="muted">${flag(s.country)} ${place(s)}</p></div>${trustLink(s)}</div>
       <p class="tags">${supplierStatus(s.status)}${zone && html`<span class="tag">${icon("clock")}<span data-clock="${zone}">${t("launch.clock", { time: clockIn(zone) })}</span></span>`}${account && account.to_buy !== "unknown" && html`<span class="tag">${icon("card")}${t(account.to_buy === "optional" ? "launch.guest" : "accounts.buy.required")}</span>`}</p>
-      <ul class="entrant-offers">${offers.map((o) => html`<li>${outside(o.url, offerTitle(productById.get(o.product)!, o.unit), "lead-name")}<b>${o.price ? formatPrice(o.price) : t("price.none")}</b>
+      <ul class="entrant-offers">${offers.map((o) => html`<li>${outside(o.url, offerTitle(productById.get(o.product)!, o.unit), "lead-name")}<b>${o.price ? showPrice(o.price) : t("price.none")}</b>
         <span class="tags">${state(o.state)}<span class="tag">${o.max_per_customer === null ? t("launch.limit.none") : t("offer.max", { n: o.max_per_customer })}</span>${allocationTag(allocationFor(o))}</span>${purchaseLine(o)}</li>`)}</ul>
       ${promise && html`<p class="fine">${own(promise)} ${sourceLink(promise)}</p>`}
       ${s.risks[0] && html`<p class="warn clamp">${icon("question")}<span>${own(s.risks[0])}</span></p>`}

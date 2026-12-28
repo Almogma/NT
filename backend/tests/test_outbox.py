@@ -22,7 +22,7 @@ from ntintel.games import GAME
 from ntintel.history import Change
 from ntintel.items import Item, Text
 from ntintel.opportunities import Rating
-from ntintel.outbox import MOST_AT_ONCE, Event, Outbox, build
+from ntintel.outbox import MOST_AT_ONCE, Event, Outbox, _never_told, build
 from ntintel.review import Review
 
 HOUR = timedelta(hours=1)
@@ -65,11 +65,31 @@ def make(found, changes=(), ranked=(), earlier=None):
     )
 
 
-def test_an_event_is_kept_a_week_and_never_added_twice():
+def test_an_event_is_kept_three_days_and_never_added_twice():
     box = Outbox(generated_at=NOW)
     assert box.add([event()], 24 * HOUR, NOW) == 0
     assert box.add([event()], 24 * HOUR, NOW) == 1
     assert [e.id for e in box.events] == ["a"]
+    box.add([], 24 * HOUR, NOW + timedelta(days=2))
+    assert len(box.events) == 1
+    box.add([], 24 * 5 * HOUR, NOW + timedelta(days=4))  # a longer rest needs a longer memory
+    assert len(box.events) == 1
+    box.add([], 24 * HOUR, NOW + timedelta(days=4))
+    assert box.events == []
+
+
+def test_a_shop_that_is_scored_days_after_it_was_added_is_still_told_once():
+    """The owner asked for this on 25 December."""
+    kept = [
+        event(id="added", key="new_supplier:turol", ref="turol"),
+        event(id="scored", key="credible:other"),
+        event(id="pushed", key="offer:x", tags=["push"]),
+    ]
+    box = Outbox(generated_at=NOW)
+    box.add([*kept, event(id="plain", key="offer:y")], 24 * HOUR, NOW)
+    box.add([], 24 * HOUR, NOW + timedelta(days=5))
+    assert {e.id for e in box.events} == {"added", "scored", "pushed"}
+    assert _never_told(box.events) == {"turol"}
     box.add([], 24 * HOUR, NOW + timedelta(days=8))
     assert box.events == []
 
@@ -397,6 +417,19 @@ class Answers:
         raise Unchanged
 
 
+def test_boxes_of_a_game_with_other_wishes_are_read_often_at_shops_of_their_own(
+    days, data, monkeypatch
+):
+    monkeypatch.setattr(outbox, "TOLD", outbox.BLISTERS)
+    monkeypatch.setattr(outbox, "WANTED", outbox.BLISTERS)
+    shops = {w.offer.supplier for w in data.watch if w.offer}
+    ratings = {s: Rating(90, "excellent", identity=1.0, researched=True) for s in shops}
+    days.check(hours=1, ratings=ratings)
+    quick = [w for w in data.watch if w.id in days.state.quick and w.offer]
+    assert quick and {w.offer.unit for w in quick} <= {"booster_box", "booster_case"}
+    assert not any(cloud._shares_a_limit(w) for w in quick)
+
+
 def test_a_short_pass_reads_only_what_is_awaited(days, data):
     days.check(hours=1)
     shops = {w.offer.supplier for w in data.watch if w.offer}
@@ -495,7 +528,9 @@ def test_shopify_takes_no_turn_from_shops_with_a_server_of_their_own(days, data,
         days.state.sources[name].next_run_at = days.now
     site = Answers()
     Pass(data, days.live, days.state, site, days.now, dict, quick=True).run()
-    assert {str(w.url) for w in own} <= set(site.asked) and len(site.asked) == 4
+    awaited = [url for url in site.asked if not url.endswith("/sitemap.xml")]  # those come after
+    assert {str(w.url) for w in own} <= {*awaited} and len(awaited) == 4
+    assert site.asked[: len(awaited)] == awaited
 
 
 def test_slow_shops_cannot_cost_a_short_pass_its_news(days, data, monkeypatch):

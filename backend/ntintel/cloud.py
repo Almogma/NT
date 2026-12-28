@@ -72,6 +72,7 @@ from ntintel.msrp import (
     read_official_prices,
 )
 from ntintel.opportunities import Opportunity, Rating
+from ntintel.radar_priority import prioritize
 from ntintel.runs import EVERY_MINUTES
 from ntintel.shipping import Laid
 from ntintel.sites import Sites
@@ -81,7 +82,9 @@ MAX_BACKOFF = timedelta(hours=24)
 # A short pass between two whole ones reads only a few pages, so it asks no shop for much.
 QUICK_PAGES = 16  # of Shopify's shops, and as many of the others
 QUICK_OF_A_SHOP = 3
-QUICK_SECONDS = 75  # then it stops reading: quick.yml ends a pass at 150, before it is published
+# Then it stops reading: quick.yml ends a pass at 150, before it is published. The other games have
+# less, because Naruto's next short pass waits for them.
+QUICK_SECONDS = 75 if GAME.id == "naruto" else 45
 QUICK_EARLY = timedelta(minutes=2)  # a whole pass in between must not cost a page its turn
 SHARED_MINUTES = 5  # Shopify counts all requests from GitHub together, so its shops are asked less
 QUICK_LASTS = timedelta(hours=1)  # without a short pass for so long, none is counted on
@@ -92,7 +95,9 @@ PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
 # Of all shops together, in one pass. The games are read one after another from one address.
 SHOP_PAGES = 28 if GAME.id == "naruto" else 10
+OTHERS_SHARE = 3  # one in so many turns is for pages that are not urgent
 SITEMAPS = 4  # in one pass, after everything else: Shopify must not refuse the stock pages for them
+SITEMAP_AFTER = 2  # pages of Shopify in a short pass, which show that it answers this machine
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
 SHOPIFY = re.compile(r"/(products|collections|policies|pages)/|/meta\.json$")  # its addresses
 CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
@@ -311,8 +316,10 @@ class Pass:
         patience: int = SLOW_DOWN_AFTER,
         intervals: Intervals | None = None,
         quick: bool = False,
+        radar_priority: str = "",
     ) -> None:
         self.quick = quick
+        self.radar_priority = radar_priority
         self.intervals = intervals or Intervals()
         self.data = data
         self.shop_pages = shop_pages  # how many a pass may read; the others wait for the next
@@ -375,6 +382,8 @@ class Pass:
                 break
             if self.quick and watch.url.host in silent:
                 continue  # Its other page would only cost the same wait again.
+            if self.quick and watch.connector == "product_sitemap" and not self._shopify_answers():
+                continue  # Read only on a machine that Shopify answers.
             if not (_shares_a_limit(watch) and self.told_to_slow_down()):
                 source = self.state.sources[watch.id]
                 self._check(watch, source)
@@ -398,9 +407,20 @@ class Pass:
         rank = {name: n // QUICK_PAGES for n, name in enumerate(self.state.quick)}
         first = datetime.min.replace(tzinfo=UTC)
         due, taken = [], Counter()
-        for name in sorted(
+        queue = sorted(
             (n for n in rank if n in watches and n in self.state.sources),
             key=lambda n: (rank[n], self.state.sources[n].last_attempt_at or first),
+        )
+        for name in prioritize(
+            queue,
+            watches,
+            self.state.sources,
+            self.live.history,
+            self.now,
+            self.radar_priority,
+            self.intervals.quick,
+            rank,
+            _shares_a_limit,
         ):
             source, watch = self.state.sources[name], watches[name]
             if self._was_refused(watch):
@@ -417,7 +437,33 @@ class Pass:
         # Shopify may refuse all of its part at once, which must not leave the others waiting.
         parts = [[w for w in due if _shares_a_limit(w) == part] for part in (False, True)]
         chosen = _alternate([w for part in parts for w in part[:QUICK_PAGES]])
-        return [*{w.id: w for first in chosen for w in self._on_page(first)}.values()]
+        pages = [w for one in chosen for w in self._on_page(one)]
+        known = [w for w in self.watched if w.id in self.state.sources]
+        # Most whole passes are refused before they come to the sitemaps, and a short pass that
+        # Shopify answers runs out of time. So one sitemap has a place among the pages.
+        asked = [*{w.url: w for w in pages if _shares_a_limit(w)}][:SITEMAP_AFTER]
+        place = max((n for n, w in enumerate(pages, 1) if w.url in asked), default=0)
+        first_one, *rest = self._sitemaps_due(known) or [None]
+        among = [first_one] if first_one else []
+        return [
+            *{w.id: w for w in (*pages[:place], *among, *pages[place:], *rest)}.values(),
+        ]
+
+    def _sitemaps_due(self, watched: Iterable[Watch]) -> list[Watch]:
+        first = datetime.min.replace(tzinfo=UTC)
+        due = [
+            w
+            for w in watched
+            if w.connector == "product_sitemap"
+            and (self.state.sources[w.id].next_run_at or first) <= self.now + EARLY
+        ]
+        due.sort(key=lambda w: self.state.sources[w.id].last_attempt_at or first)
+        return due[:SITEMAPS]
+
+    def _shopify_answers(self) -> bool:
+        """Did it answer in this pass, and refuse nothing?"""
+        asked = [self.state.sources[w.id].last_status for w in self.read if _shares_a_limit(w)]
+        return 200 in asked and 429 not in asked
 
     def _due(self) -> list[Watch]:
         """What this pass reads. Of the shops' pages, those that waited longest.
@@ -431,10 +477,7 @@ class Pass:
             if awaited or source.next_run_at is None or source.next_run_at <= self.now + EARLY:
                 due.append(watch)
         first = datetime.min.replace(tzinfo=UTC)
-        sitemaps = sorted(
-            (w for w in due if w.connector == "product_sitemap"),
-            key=lambda w: self.state.sources[w.id].last_attempt_at or first,
-        )[:SITEMAPS]
+        sitemaps = self._sitemaps_due(due)
         due = [w for w in due if w.connector != "product_sitemap"]
         shops = [w for w in due if w.kind == "retailer"]
         refused = {
@@ -446,16 +489,29 @@ class Pass:
         shops.sort(
             key=lambda w: (
                 w.id in refused,
-                self._pace(w) >= 1,  # What is urgent now never waits for its turn.
+                self._pace(w) >= 1,
                 self.state.sources[w.id].next_run_at or first,
             )
         )
-        left_out = set() if self.shop_pages is None else {w.id for w in shops[self.shop_pages :]}
+        left_out = {w.id for w in shops} - {w.id for w in self._turns(shops, refused)}
         due = [w for w in due if w.id not in left_out]
         again = [w for w in shops if w.id in refused and w.id not in left_out]
         chosen = _alternate([w for w in due if w.id not in refused]) + again + sitemaps
         # A page that is asked for tells about everything on it, so nothing on it has to ask again.
         return [*{w.id: w for first in chosen for w in self._on_page(first)}.values()]
+
+    def _turns(self, shops: list[Watch], refused: set[str]) -> list[Watch]:
+        """The shops' pages of this pass, from all that are due in their order.
+
+        What is urgent comes first, but when there is more of it than a pass can read it would
+        come first in every pass, and the other pages would never be read again.
+        """
+        if self.shop_pages is None:
+            return shops
+        others = [w for w in shops if w.id not in refused and self._pace(w) >= 1]
+        kept = others[: self.shop_pages // OTHERS_SHARE]
+        first = [w for w in shops if w not in kept][: self.shop_pages - len(kept)]
+        return [w for w in shops if w in first or w in kept]
 
     def _was_refused(self, watch: Watch) -> bool:
         return _shares_a_limit(watch) and self.state.sources[watch.id].last_status == 429
@@ -1611,7 +1667,7 @@ def share_with_bot(files: daily.Files, parent: Path, now: datetime) -> None:
         if c["product"]["unit"] in outbox.WANTED
         and (c["supplier"]["credibility"] or 0) >= CREDIBLE_SHOP
     ]
-    run_log.write(parent / "outbox.json", main.outbox)
+    run_log.write(parent / "outbox.json", main.outbox, indent=None)
     run_log.write(parent / "cards.json", main.cards, indent=None)
 
 
@@ -1857,6 +1913,7 @@ def main() -> int:
             patience=(0 if resting else 1) if quick else 1 if resting else SLOW_DOWN_AFTER,
             intervals=settings.intervals,
             quick=quick,
+            radar_priority=env.get("NT_RADAR_PRIORITY", ""),
         )
         _read_discord(run, client, env, problems)
         run.run()

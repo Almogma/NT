@@ -1,5 +1,5 @@
 /** Small signs that every card shares. The words carry the meaning, the colour and the shape repeat it. */
-import type { Assessment } from "./credibility";
+import { BANDS, RULES, type Assessment, type Band } from "./credibility";
 import { html, Html } from "./html";
 import { formatNumber, t } from "./i18n";
 import { icon, type Icon } from "./icons";
@@ -25,6 +25,12 @@ export function trustRing(a: Assessment, big = false): Html {
   const band = t(a.score === null && !a.checked ? "cred.unchecked" : `band.${a.band}`);
   return ring(a.score, a.band, a.score === null ? t("card.trust.none", { band }) : t("card.trust", { n: a.score, band }), big);
 }
+
+/** The score in a word that needs no explaining. The dial beside it already says the full class aloud. */
+export const trustWord = (band: Band): Html => html`<span class="cred trust cred-${band}" aria-hidden="true">${t(`trust.${band}`)}</span>`;
+
+/** Which scores each word stands for. */
+export const trustLegend = (): Html => html`<div class="trust-legend"><p>${t("trust.legend")}</p><ul>${BANDS.map((band, i) => html`<li><span class="cred cred-${band}"><b>${i ? `${RULES.bands[band]}–${RULES.bands[BANDS[i - 1]!] - 1}` : `${RULES.bands[band]}+`}</b> ${t(`trust.${band}`)}</span></li>`)}<li><span class="cred cred-unrated"><b>?</b> ${t("trust.legend.none")}</span></li></ul></div>`;
 
 /** Five stars filled as far as the rating goes. Decorative: the figure stands beside it. */
 export const stars = (outOfFive: number): Html =>

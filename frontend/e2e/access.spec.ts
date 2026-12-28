@@ -5,7 +5,7 @@ import { agents, expect, test } from "./site";
 
 const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const PAGES = [
-  "command", "ask", "feed", "changes", "opportunities", "hunter?state=all", "reports", "products", "products?id=nt-01-en", "calendar", "prices", "analytics", "suppliers",
+  "command", "ask", "radar", "feed", "changes", "opportunities", "hunter?state=all", "reports", "products", "products?id=nt-01-en", "calendar", "prices", "analytics", "suppliers",
   "suppliers?id=nosolomerch", "verified", "ebay", "accounts", "map", "calculator", "watchlist", "crm", "collection", "agents", "agents?tab=coverage", "sources", "alerts", "settings",
 ];
 

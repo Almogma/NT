@@ -26,6 +26,32 @@ export const delivered = (o: Order): boolean => reached(o, "delivered");
 /** Records of one purchase: the same store and the same order number. A record without a number stands alone. */
 export const purchaseOf = (o: Order): string => (o.number ? `${o.supplier ?? o.supplierName}#${o.number}` : o.id);
 export const purchases = (orders: Order[]): Order[][] => [...Map.groupBy(orders, purchaseOf).values()];
+
+/** What one purchase comes to. Each sum is null when a part of it is not known, or when its parts are in different currencies. */
+export interface Totals {
+  goods: Money | null;
+  shipping: Money | null;
+  total: Money | null;
+  paid: Money | null;
+}
+export function totals(purchase: Order[]): Totals {
+  const live = purchase.filter(active);
+  const sumOf = (of: (o: Order) => Money | null): Money | null => {
+    const list = live.map(of);
+    const currency = list[0]?.currency;
+    return !currency || list.some((m) => m?.currency !== currency) ? null : { currency, amount: list.reduce((n, m) => n + m!.amount, 0) };
+  };
+  const goods = sumOf((o) => { const { total } = balance(o); return total === null ? null : { amount: total, currency: o.currency }; });
+  const shipping = sumOf((o) => o.shipping);
+  return {
+    goods, shipping,
+    total: goods && shipping && goods.currency === shipping.currency ? { currency: goods.currency, amount: goods.amount + shipping.amount } : null,
+    paid: sumOf((o) => (o.shippingPaid && o.shipping && o.shipping.currency !== o.currency ? null : { currency: o.currency, amount: balance(o).paid + (o.shippingPaid ? (o.shipping?.amount ?? 0) : 0) })),
+  };
+}
+/** Everything written down about a purchase, newest first. A line that several of its records share is shown once. */
+export const logOf = (purchase: Order[]): Order["log"] =>
+  [...new Map(purchase.flatMap((o) => o.log).map((l) => [l.text, l])).values()].toSorted((a, b) => b.at.localeCompare(a.at));
 /** The supplier confirmed a number, or the order stands at a stage that only comes after that. An allocation known to be soft wins over both. */
 export function confirmedUnits(o: Order): number | null {
   if (o.allocation && !isFirm(o.allocation) && !reached(o, "shipped")) return 0;

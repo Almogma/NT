@@ -27,12 +27,15 @@ A sourcing command center for the Bandai Naruto Card Game (launching June 2027),
 | Alerts by Telegram, Discord, email and browser push, with rules and quiet hours | Built. Each needs a key from you: [setup, in Hebrew](ALERTS.md) |
 | Opportunity scores and life cycle, change history, freshness of every record, daily and weekly reports | Built |
 | Daily research on the web by Claude, published only after every check passes | Built. It starts from a scheduled task in the owner's Claude account and uses that plan's quota |
+| The owner's orders behind a password ([method](ORDERS.md)) | Working. They are kept outside this repository and the site |
 | The same monitoring in a private database, plus one more shop | Working, on your computer |
 | Reading Discord and Telegram channels, sending the site's own notes to other devices without a file | **Not built.** See [ROADMAP.md](ROADMAP.md) |
 
 Scheduled checks are not real time: shops are read about every hour and a half, and GitHub can start a run late or skip one.
 
 ## Scheduled monitoring
+
+See [Live stock](LIVE_STOCK.md) for the inventory dashboard, optional priority checks and private Telegram alerts.
 
 `.github/workflows/monitor.yml` runs on the default branch. Each pass reads the pages that are due, publishes `live.json` to the `live-data` branch, and sends alerts. To run a pass by hand:
 
@@ -116,7 +119,7 @@ The website needs no variables and holds no secrets. The channels' secrets are l
 
 ## Deploy
 
-`.github/workflows/site.yml` checks every push. On the default branch, and only if all checks pass, it publishes `frontend/dist` to GitHub Pages and then requests the live files to confirm they load.
+`.github/workflows/site.yml` checks every push. A pull request is checked by itself only when it comes from a fork. On the default branch, and only if all checks pass, it publishes `frontend/dist` to GitHub Pages and then requests the live files to confirm they load.
 
 To set this up on a fork: open **Settings, Pages** and choose **GitHub Actions** as the source, then push. If the default branch is renamed, update the allowed branch under **Settings, Environments, github-pages**.
 
@@ -128,10 +131,11 @@ To roll back, revert the commit and push.
 data/       The researched dataset, one JSON file per subject
 games/      The other card games: their data, icons and the list of games
 frontend/   Website: Vite and TypeScript
+orders/     The service that keeps the owner's orders behind a password: its code only
 account-desk/  The private accounts page: its code only, never its data. The purchasing screens on it are in frontend/desk/
 backend/    PostgreSQL schema, dataset checks, worker and API: Python
 ```
 
-More: [architecture](ARCHITECTURE.md), [more than one card game](GAMES.md), [store accounts](ACCOUNTS.md), [private purchasing page](PRIVATE.md), [research](RESEARCH.md), [sources](SOURCES.md), [security](SECURITY.md), [roadmap](ROADMAP.md), [open work](TODO.md), [changes](CHANGELOG.md).
+More: [architecture](ARCHITECTURE.md), [more than one card game](GAMES.md), [store accounts](ACCOUNTS.md), [private purchasing page](PRIVATE.md), [orders behind a password](ORDERS.md), [research](RESEARCH.md), [sources](SOURCES.md), [security](SECURITY.md), [roadmap](ROADMAP.md), [open work](TODO.md), [changes](CHANGELOG.md).
 
 This is an independent tool, not affiliated with Bandai, Shueisha or Masashi Kishimoto. The official pictures belong to their rights holders and were all chosen by the owner: the logo of each game in the header and app icon (`frontend/src/logo.ts`), the Naruto poster at the top of the Command Center (`frontend/src/cover.ts`) and one picture for each set, with its source in the game's `sets.json`. They are shown with a copyright line. Bandai's sites do not allow copying without permission, so a picture is removed when a rights holder asks: set its `picture` to null and our own drawing comes back.

@@ -12,6 +12,8 @@ Targets, orders, deposits, payment dates, supplier quotes and scenarios are kept
 | Original PDFs and pictures of quotes | The page's file store | The same |
 | Notes, store collections, watchlist and deals typed on the public site | That browser only, until its backup file is brought to the page | Whoever uses that browser |
 
+The app also shows a copy of the orders behind a password, see [ORDERS.md](ORDERS.md). Whoever changes an order here brings that copy up to date too.
+
 The public site and the page never talk to each other. The site cannot send anything: the owner saves its backup file and chooses it on the page. The page has no way out either, because claude.ai blocks requests from it to other hosts.
 
 ## What it does

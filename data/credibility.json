@@ -2941,14 +2941,8 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/nin-nin-game.com",
-    "rating": 4.7,
     "scale": 5,
-    "count": 3347,
-    "recent_count": 589,
-    "one_star_percent": 12,
     "replies_percent": 56,
-    "as_of": "2026-12-23T20:32:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "preorder",
@@ -2987,6 +2981,22 @@
       "latest": "2026-11",
       "text": "Helpful support, though slow and hard to find.",
       "text_he": "תמיכה עוזרת, אך איטית וקשה לאיתור."
+     }
+    ],
+    "as_of": "2026-12-28T16:28:46Z",
+    "checked_at": "2026-12-28T16:28:46Z",
+    "rating": 4.7,
+    "count": 3349,
+    "recent_count": 592,
+    "one_star_percent": 12,
+    "history": [
+     {
+      "as_of": "2026-12-23T20:32:00Z",
+      "checked_at": "2026-12-23T20:32:00Z",
+      "rating": 4.7,
+      "count": 3347,
+      "recent_count": 589,
+      "one_star_percent": 12
      }
     ]
    }
@@ -4260,8 +4270,42 @@
  },
  {
   "supplier": "tcg-factory",
-  "checked_at": "2026-12-23T20:32:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-28T16:28:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://ca.trustpilot.com/review/tcgfactory.com",
+    "rating": 3.3,
+    "scale": 5,
+    "count": 3,
+    "recent_count": 2,
+    "one_star_percent": 67,
+    "as_of": "2026-12-28T16:28:00Z",
+    "checked_at": "2026-12-28T16:28:00Z",
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2025-05",
+      "text": "One review says orders were cancelled at the last minute, often without a reason.",
+      "text_he": "בביקורת אחת כתוב שהזמנות בוטלו ברגע האחרון, לעתים קרובות בלי הסבר."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2025-05",
+      "text": "The same review calls the customer service poor.",
+      "text_he": "אותה ביקורת מתארת שירות לקוחות גרוע."
+     }
+    ],
+    "caution": {
+     "en": "Only three reviews, so the rating says little.",
+     "he": "רק שלוש ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://en.onepiece-cardgame.com/forstore",
@@ -4271,6 +4315,25 @@
     "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
     "topic": "bandai_history",
     "direction": "supports"
+   },
+   {
+    "url": "https://tcgfactory.com/en/",
+    "checked_at": "2026-12-27T22:25:00Z",
+    "kind": "supplier_document",
+    "text": "The site names TCGFACTORY OCIO S.L.U. with a tax number and an address in Zaragoza.",
+    "text_he": "האתר מציין את TCGFACTORY OCIO S.L.U. עם מספר עוסק וכתובת בסרגוסה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tcgfactory.com",
+    "checked_at": "2026-12-28T16:28:00Z",
+    "kind": "third_party_report",
+    "text": "The address tcgfactory.com was registered on 2013-05-20.",
+    "text_he": "הכתובת tcgfactory.com נרשמה בתאריך 2013-05-20.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2013-05-20"
    }
   ],
   "risks": [],
@@ -6854,8 +6917,24 @@
  },
  {
   "supplier": "athens-collectibles",
-  "checked_at": "2026-12-24T13:20:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-28T19:12:48Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/?api=1&query=Athens+Collectibles+Leosthenous+3",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 199,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T19:12:00Z",
+    "as_of": "2026-12-28T19:12:00Z",
+    "caution": {
+     "en": "Google Maps rating of one of its stores, at Leosthenous 3. We could not read the reviews themselves, and it does not say how online orders go.",
+     "he": "דירוג Google Maps של אחת החנויות שלה, ב-Leosthenous 3. לא יכולנו לקרוא את הביקורות עצמן, והוא לא אומר איך הולכות הזמנות באתר."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/802323265",
@@ -7707,7 +7786,7 @@
  },
  {
   "supplier": "cards-hive-gr",
-  "checked_at": "2026-12-24T18:21:00Z",
+  "checked_at": "2026-12-28T18:55:28Z",
   "reviews": [],
   "findings": [
    {
@@ -7728,6 +7807,15 @@
     "topic": "trading",
     "direction": "supports",
     "since": "2025-05-31"
+   },
+   {
+    "url": "https://www.emakedonia.gr/thessaloniki-pokemon-san-metoches-poloyn-kartes-apo-1-lepto-eos-50-000-eyro",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "third_party_report",
+    "text": "A Greek newspaper wrote in October 2026 about its two stores in Thessaloniki, on Tsimiski and Alexandrou Svolou, with tournaments every day.",
+    "text_he": "עיתון יווני כתב באוקטובר 2026 על שתי החנויות שלה בסלוניקי, ב-Tsimiski וב-Alexandrou Svolou, עם טורנירים בכל יום.",
+    "topic": "community",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -9172,17 +9260,17 @@
  },
  {
   "supplier": "hobbiesville",
-  "checked_at": "2026-12-24T13:03:00Z",
+  "checked_at": "2026-12-28T18:26:30Z",
   "reviews": [
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/hobbiesville.com",
     "rating": 3.7,
     "scale": 5,
-    "count": 710,
-    "recent_count": 74,
+    "count": 711,
+    "recent_count": 75,
     "one_star_percent": 14,
-    "replies_percent": 33,
+    "replies_percent": 46,
     "invited": false,
     "themes": [
      {
@@ -9213,8 +9301,8 @@
       "topic": "refund",
       "direction": "negative",
       "reports": "several",
-      "text": "Refunds were partial or refused.",
-      "text_he": "החזרים ניתנו חלקית או נדחו.",
+      "text": "Refunds were partial, slow or refused, also for parcels that never arrived when the paid order protection had been declined.",
+      "text_he": "החזרים ניתנו חלקית, באיחור או נדחו, גם על חבילות שלא הגיעו כשהקונה ויתר על הגנת המשלוח בתשלום.",
       "latest": "2026-12"
      },
      {
@@ -9240,10 +9328,78 @@
       "text": "Emails went unanswered.",
       "text_he": "מיילים נשארו בלי מענה.",
       "latest": "2026-11"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers from January 2025 on say the shop cancelled most of a pre-order or an order. Two had ordered above its limit of units. The money was refunded.",
+      "text_he": "כמה קונים מינואר 2025 והלאה אומרים שהחנות ביטלה את רוב ההזמנה המוקדמת או את ההזמנה. שניים מהם הזמינו מעל מגבלת היחידות שלה. הכסף הוחזר.",
+      "latest": "2026-07",
+      "cards": true
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers complain that tariffs were added to the price of pre-orders already placed.",
+      "text_he": "כמה קונים מתלוננים שמכסים נוספו למחיר של הזמנות מוקדמות שכבר בוצעו.",
+      "latest": "2025-03"
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers say that a product sold as sealed looked opened or tampered with. This is their claim, not proven.",
+      "text_he": "שני קונים טוענים שמוצר שנמכר כסגור נראה פתוח או כאילו נגעו בו. זו טענה שלהם, לא מוכחת.",
+      "latest": "2026-06"
      }
     ],
-    "checked_at": "2026-12-24T13:03:00Z",
-    "as_of": "2026-12-24T13:03:00Z"
+    "checked_at": "2026-12-28T18:26:30Z",
+    "as_of": "2026-12-28T18:26:30Z",
+    "caution": {
+     "en": "We read about 60 reviews and the negative ones on five more pages, back to November 2024.",
+     "he": "קראנו כ-60 ביקורות ואת השליליות מחמישה עמודים נוספים, עד נובמבר 2024."
+    }
+   },
+   {
+    "platform": "google",
+    "url": "https://sportscardsnearme.ca/ontario/ottawa/",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 2229,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T18:26:30Z",
+    "as_of": "2026-12-28T18:26:30Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.bbb.org/ca/on/ottawa/profile/retail-hobby-supplies/hobbiesville-0117-227132/customer-reviews",
+    "rating": 3.18,
+    "scale": 5,
+    "count": 11,
+    "invited": null,
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "text": "An order of about 400 dollars arrived damaged, and a return was refused.",
+      "text_he": "הזמנה בכ-400 דולר הגיעה פגומה, וההחזרה נדחתה.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-28T18:26:30Z",
+    "as_of": "2026-12-28T18:26:30Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
    }
   ],
   "findings": [
@@ -9265,9 +9421,47 @@
     "text_he": "החנות מציגה ארבעה סניפים, שניים באוטווה, אחד בטורונטו ואחד בפיקטון. היא לא מציינת שם של חברה.",
     "topic": "address",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/ca/on/ottawa/profile/retail-hobby-supplies/hobbiesville-0117-227132",
+    "checked_at": "2026-12-28T18:26:30Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists Hobbiesville Boutique Inc. as a corporation started on 8 April 2020. It is accredited since 2025 and rated A+.",
+    "text_he": "ה-Better Business Bureau מציג את Hobbiesville Boutique Inc. כחברה שהחלה לפעול ב-8 באפריל 2020. היא חברה מוסמכת מאז 2025 ובציון A+.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2020-04-08"
+   },
+   {
+    "url": "https://sportscardsnearme.ca/ontario/ottawa/",
+    "checked_at": "2026-12-28T18:26:30Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists its stores at 607 Somerset Street West and 2635 Blackwell Street, Ottawa.",
+    "text_he": "מדריך חנויות קלפים מציג את הסניפים שלה ב-607 Somerset Street West וב-2635 Blackwell Street, אוטווה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/ca/on/ottawa/profile/retail-hobby-supplies/hobbiesville-0117-227132/complaints",
+    "checked_at": "2026-12-28T18:26:30Z",
+    "kind": "third_party_report",
+    "text": "19 complaints to the Better Business Bureau in three years, 9 of them in the last twelve months. The shop answered them all, but only 4 were marked as resolved. Many are about lost or damaged parcels without its paid protection. In one from July 2026 a buyer says confirmed pre-orders were cancelled and listed again at about double the price. The shop says it cancelled them for breaking its rules on resale, and refunded them in full.",
+    "text_he": "19 תלונות ב-Better Business Bureau בשלוש שנים, 9 מהן ב-12 החודשים האחרונים. החנות ענתה לכולן, אבל רק 4 סומנו כפתורות. רבות הן על חבילות שאבדו או נפגעו בלי ההגנה שלה בתשלום. באחת מיולי 2026 קונה אומר שהזמנות מוקדמות מאושרות בוטלו והוצגו שוב בערך בכפול מהמחיר. החנות אומרת שביטלה אותן בגלל הפרת הכללים שלה על מכירה חוזרת, והחזירה את כל הכסף.",
+    "topic": "fulfilment",
+    "direction": "against"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://www.hobbiesville.com/pages/assistance-page",
+    "checked_at": "2026-12-28T18:26:30Z",
+    "kind": "retailer_page",
+    "text": "Cancelling a pre-order costs 10%, and it is not possible in the last 7 days before release.",
+    "text_he": "ביטול הזמנה מוקדמת עולה 10%, ובשבוע שלפני ההשקה אי אפשר לבטל.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
   "searched": []
  },
  {
@@ -11368,7 +11562,7 @@
  },
  {
   "supplier": "noble-knight-games",
-  "checked_at": "2026-12-24T21:44:00Z",
+  "checked_at": "2026-12-28T18:26:30Z",
   "reviews": [
    {
     "platform": "google",
@@ -11391,7 +11585,7 @@
     "rating": 4.6,
     "scale": 5,
     "count": 185,
-    "recent_count": 74,
+    "recent_count": 75,
     "one_star_percent": 7,
     "invited": false,
     "themes": [
@@ -11426,10 +11620,23 @@
       "text": "A dispute over a set with missing parts.",
       "text_he": "מחלוקת על ערכה שחסרו בה חלקים.",
       "latest": "2026-08"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "A few buyers dispute how the condition of used items was graded or found parts missing. The shop answers them all.",
+      "text_he": "כמה קונים חולקים על דירוג המצב של פריטים משומשים או מצאו שחסרים חלקים. החנות עונה לכולם.",
+      "latest": "2026-12"
      }
     ],
-    "checked_at": "2026-12-24T21:44:00Z",
-    "as_of": "2026-12-24T21:44:00Z"
+    "checked_at": "2026-12-28T18:26:30Z",
+    "as_of": "2026-12-28T18:26:30Z",
+    "replies_percent": 100,
+    "caution": {
+     "en": "We read about 25 reviews from July to December 2026. None spoke of a pre-order or of sealed card boxes.",
+     "he": "קראנו כ-25 ביקורות מיולי עד דצמבר 2026. אף אחת לא דיברה על הזמנה מוקדמת או על בוקסים סגורים של קלפים."
+    }
    }
   ],
   "findings": [
@@ -14654,7 +14861,7 @@
  },
  {
   "supplier": "najada-games",
-  "checked_at": "2026-12-26T08:59:04Z",
+  "checked_at": "2026-12-28T15:23:02Z",
   "reviews": [
    {
     "platform": "other",
@@ -14690,10 +14897,39 @@
       "reports": "one",
       "text": "One buyer writes that prices are higher than elsewhere.",
       "text_he": "קונה אחד כותב שהמחירים גבוהים מאשר במקומות אחרים."
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer in December 2026 reports a damaged or badly packed parcel.",
+      "text_he": "קונה אחד מדצמבר 2026 מדווח על חבילה פגומה או ארוזה רע.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "text": "In 2021 a buyer wrote that a booster box came torn and oddly wrapped. The shop answered and asked for details.",
+      "text_he": "ב-2021 קונה כתב שבוקס הגיע קרוע ועטוף באופן מוזר. החנות ענתה וביקשה פרטים.",
+      "latest": "2021-12",
+      "cards": true
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "A few buyers over the years describe unpleasant service or unanswered mails. The shop answers most of them on the page.",
+      "text_he": "קונים בודדים לאורך השנים מתארים שירות לא נעים או מיילים בלי מענה. החנות עונה לרובם בעמוד.",
+      "latest": "2026-11"
      }
     ],
-    "checked_at": "2026-12-26T08:59:04Z",
-    "as_of": "2026-12-26T08:59:04Z"
+    "checked_at": "2026-12-28T15:23:02Z",
+    "as_of": "2026-12-26T08:59:04Z",
+    "caution": {
+     "en": "We read about 40 recent reviews and the 18 newest negative ones, back to 2014. None spoke of a pre-order.",
+     "he": "קראנו כ-40 ביקורות אחרונות ואת 18 השליליות החדשות ביותר, עד 2014. אף אחת לא דיברה על הזמנה מוקדמת."
+    }
    },
    {
     "platform": "google",
@@ -19011,6 +19247,449 @@
     "severity": 2
    }
   ],
+  "searched": []
+ },
+ {
+  "supplier": "curiosity-video-games",
+  "checked_at": "2026-12-28T15:11:32Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://cardshophub.com/states/nc/summerfield/curiosity-video-games-more/",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 103,
+    "themes": [],
+    "checked_at": "2026-12-28T15:11:32Z",
+    "as_of": "2026-12-28T15:11:32Z",
+    "caution": {
+     "en": "Rating from a directory of card shops, which says it uses public business data. It does not show the reviews, and nothing was found about online orders.",
+     "he": "דירוג ממדריך של חנויות קלפים, שלפי דבריו משתמש בנתוני עסקים ציבוריים. הוא לא מציג את הביקורות, ולא נמצא דבר על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://cardshophub.com/states/nc/summerfield/curiosity-video-games-more/",
+    "checked_at": "2026-12-28T15:11:32Z",
+    "kind": "third_party_report",
+    "text": "A directory of card shops lists the store at 4527 US-220, Summerfield, with opening hours from Wednesday to Sunday.",
+    "text_he": "מדריך של חנויות קלפים מציג את החנות ב-4527 US-220, Summerfield, עם שעות פתיחה מרביעי עד ראשון.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/curiosityvideogames.com",
+    "checked_at": "2026-12-28T15:11:32Z",
+    "kind": "third_party_report",
+    "text": "The address curiosityvideogames.com was registered on 2020-07-04.",
+    "text_he": "הכתובת curiosityvideogames.com נרשמה בתאריך 2020-07-04.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-07-04"
+   },
+   {
+    "url": "https://shop.curiosityvideogames.com/policies/contact-information",
+    "checked_at": "2026-12-28T15:11:32Z",
+    "kind": "supplier_document",
+    "text": "Its contact page names Curiosity Games LLC at 4527 U.S. 220, Summerfield.",
+    "text_he": "עמוד יצירת הקשר שלה מציין את Curiosity Games LLC ב-4527 U.S. 220, Summerfield.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-28T15:11:32Z"
+   }
+  ]
+ },
+ {
+  "supplier": "roll-n-trade-gr",
+  "checked_at": "2026-12-28T18:55:28Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/Roll+%27n%27+Trade/@39.3633565,22.9506038,17z",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 86,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T18:44:00Z",
+    "as_of": "2026-12-28T18:44:00Z",
+    "caution": {
+     "en": "Google Maps rating of the physical store. We could not read the reviews themselves, and it does not say how online orders go.",
+     "he": "דירוג Google Maps של החנות הפיזית. לא יכולנו לקרוא את הביקורות עצמן, והוא לא אומר איך הולכות הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/062274888",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for a sole trader at the address the shop gives.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם עוסק יחיד, בכתובת שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.sedep.gr/en/directory/greek-retailers/roll-n-trade",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "third_party_report",
+    "text": "The directory of a Greek association of tabletop game creators lists the store at Konstanta 144, Volos.",
+    "text_he": "מדריך של איגוד יווני של יוצרי משחקי שולחן מציג את החנות ב-Konstanta 144, וולוס.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.top100ofgreece.eu/company/3240896/roll-n-trade",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "third_party_report",
+    "text": "A Greek business ranking listed the store in 2023.",
+    "text_he": "דירוג עסקים יווני הציג את החנות ב-2023.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-12-31"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/rollntrade.com",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "third_party_report",
+    "text": "The address rollntrade.com was registered on 2023-07-31.",
+    "text_he": "הכתובת rollntrade.com נרשמה בתאריך 2023-07-31.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-07-31"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rollntrade.com/terms-of-use/",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "retailer_page",
+    "text": "After 24 hours, the shop does not have to refund a pre-order that the buyer cancels.",
+    "text_he": "אחרי 24 שעות החנות לא חייבת להחזיר כסף על הזמנה מוקדמת שהקונה מבטל.",
+    "rule": "one_sided_cancellation",
+    "severity": 3
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "collector-center-gr",
+  "checked_at": "2026-12-28T18:55:28Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/Collector+Center/@38.006122,23.7960775,17z",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 679,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T18:44:00Z",
+    "as_of": "2026-12-28T18:44:00Z",
+    "caution": {
+     "en": "Google Maps rating of the physical store. We could not read the reviews themselves, and it does not say how online orders go.",
+     "he": "דירוג Google Maps של החנות הפיזית. לא יכולנו לקרוא את הביקורות עצמן, והוא לא אומר איך הולכות הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://directory.acci.gr/companies/details/222660249",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "official_statement",
+    "text": "The Athens Chamber of Commerce lists COLLECTOR CENTER as an active partnership, registry number 188050101000, at Evias 2, Chalandri, the address on the shop's site.",
+    "text_he": "לשכת המסחר של אתונה מציגה את COLLECTOR CENTER כשותפות פעילה, מספר רישום 188050101000, ב-Evias 2, חלנדרי, הכתובת שבאתר החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://collectorcenter.gr/",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "retailer_page",
+    "text": "The site gives a store address in Chalandri. The company was founded on 20 October 2025, so it has a short history.",
+    "text_he": "באתר מופיעה כתובת של חנות בחלנדרי. החברה הוקמה ב-20 באוקטובר 2025, ולכן ההיסטוריה שלה קצרה.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-10-20"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "questville-gr",
+  "checked_at": "2026-12-28T18:55:28Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/Questville+Local+Gaming+Store/@40.5484424,23.0224721,17z",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 53,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T18:44:00Z",
+    "as_of": "2026-12-28T18:44:00Z",
+    "caution": {
+     "en": "Google Maps rating of the physical store. We could not read the reviews themselves, and it does not say how online orders go.",
+     "he": "דירוג Google Maps של החנות הפיזית. לא יכולנו לקרוא את הביקורות עצמן, והוא לא אומר איך הולכות הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://questville.gr/",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "retailer_page",
+    "text": "The site gives a store address at Karaoli and Dimitriou 23, Thermi. It names no company and no registry number.",
+    "text_he": "באתר מופיעה כתובת חנות ב-Karaoli and Dimitriou 23, תרמי. לא מופיעים בו שם חברה או מספר רישום.",
+    "topic": "address",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "dragonfire-collectibles-gr",
+  "checked_at": "2026-12-28T18:55:28Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/DragonFire+Collectibles/@39.7180471,22.7540868,17z",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 18,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T18:44:00Z",
+    "as_of": "2026-12-28T18:44:00Z",
+    "caution": {
+     "en": "Google Maps rating of the physical store. We could not read the reviews themselves, and it does not say how online orders go.",
+     "he": "דירוג Google Maps של החנות הפיזית. לא יכולנו לקרוא את הביקורות עצמן, והוא לא אומר איך הולכות הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://dragonfirecollectibles.com/refund_returns/",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "retailer_page",
+    "text": "The site gives a store address in Agia, near Larissa. It names no registry or tax number.",
+    "text_he": "באתר מופיעה כתובת חנות באגיה, ליד לריסה. לא מופיע בו מספר רישום או מספר מס.",
+    "topic": "address",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/dragonfirecollectibles.com",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "third_party_report",
+    "text": "The address dragonfirecollectibles.com was registered on 2025-09-12.",
+    "text_he": "הכתובת dragonfirecollectibles.com נרשמה בתאריך 2025-09-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-09-12"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "anime-house-gr",
+  "checked_at": "2026-12-28T19:12:48Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/?api=1&query=AnimeHouse+Kallidopoulou+26+Thessaloniki",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 302,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T19:12:00Z",
+    "as_of": "2026-12-28T19:12:00Z",
+    "caution": {
+     "en": "Google Maps rating of the physical store. We could not read the reviews themselves, and it does not say how online orders go.",
+     "he": "דירוג Google Maps של החנות הפיזית. לא יכולנו לקרוא את הביקורות עצמן, והוא לא אומר איך הולכות הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/101849414",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for a sole trader at the address the shop gives.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם עוסק יחיד, בכתובת שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.athenscon.gr/anime-house/",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "third_party_report",
+    "text": "A Greek convention lists it as an exhibitor with a store at Kallidopoulou 26, Thessaloniki, open since August 2013.",
+    "text_he": "כנס יווני מציג אותה כמציגה עם חנות ב-Kallidopoulou 26, סלוניקי, שפתוחה מאז אוגוסט 2013.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2013-08-31"
+   },
+   {
+    "url": "https://www.vrisko.gr/details/2k_4b7340k3207513dd25007c3c5ck61",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "third_party_report",
+    "text": "A Greek business directory lists the store at the same address. It has no reviews there.",
+    "text_he": "מדריך עסקים יווני מציג את החנות באותה כתובת. אין לה שם ביקורות.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-28T18:55:28Z"
+   }
+  ]
+ },
+ {
+  "supplier": "epicpulls-gr",
+  "checked_at": "2026-12-28T18:55:28Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.bestprice.gr/m/16693/epicpulls.html",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 1,
+    "invited": null,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "One buyer got the item fast and well packed.",
+      "text_he": "קונה אחד קיבל את המוצר מהר וארוז היטב.",
+      "latest": "2026-06"
+     }
+    ],
+    "checked_at": "2026-12-28T18:55:28Z",
+    "as_of": "2026-12-28T18:55:28Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/154752570",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for a sole trader with the trade name EPICPULLS at the address the shop gives.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם עוסק יחיד עם השם המסחרי EPICPULLS, בכתובת שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bestprice.gr/m/16693/epicpulls.html",
+    "checked_at": "2026-12-28T18:55:28Z",
+    "kind": "third_party_report",
+    "text": "A price comparison site says the shop joined in 2026 and sells only online, from Karditsa.",
+    "text_he": "אתר השוואת מחירים כותב שהחנות הצטרפה ב-2026 ומוכרת רק באינטרנט, מקרדיצה.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2026-06-04"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "the-lab-gamestore-gr",
+  "checked_at": "2026-12-28T19:14:27Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/?api=1&query=The+Lab+GameStore+Skydra",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 31,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T19:12:00Z",
+    "as_of": "2026-12-28T19:12:00Z",
+    "caution": {
+     "en": "Google Maps rating of the physical store. We could not read the reviews themselves, and it does not say how online orders go.",
+     "he": "דירוג Google Maps של החנות הפיזית. לא יכולנו לקרוא את הביקורות עצמן, והוא לא אומר איך הולכות הזמנות באתר."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.bestprice.gr/m/14971/thelabgamestore.html",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 3,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T19:14:27Z",
+    "as_of": "2026-12-28T19:14:27Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.xo.gr/profile/profile-911725754/en/",
+    "checked_at": "2026-12-28T19:14:27Z",
+    "kind": "third_party_report",
+    "text": "A Greek business directory lists the store at Ethnikis Antistasis 28, Skydra, the address on its own site.",
+    "text_he": "מדריך עסקים יווני מציג את החנות ב-Ethnikis Antistasis 28, סקידרה, הכתובת שבאתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/thelabgamestore.com",
+    "checked_at": "2026-12-28T19:14:27Z",
+    "kind": "third_party_report",
+    "text": "The address thelabgamestore.com was registered on 2024-01-15.",
+    "text_he": "הכתובת thelabgamestore.com נרשמה בתאריך 2024-01-15.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-01-15"
+   },
+   {
+    "url": "https://www.bestprice.gr/m/14971/thelabgamestore.html",
+    "checked_at": "2026-12-28T19:14:27Z",
+    "kind": "third_party_report",
+    "text": "A price comparison site gives its registry number, 179578147000, and the same address. Its own site shows no number, and we could not check the register itself.",
+    "text_he": "אתר השוואת מחירים מציין את מספר הרישום שלה, 179578147000, ואת אותה כתובת. באתר שלה לא מופיע מספר, ולא יכולנו לבדוק את המרשם עצמו.",
+    "topic": "legal_notice",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://www.bestprice.gr/m/14971/thelabgamestore.html",
+    "checked_at": "2026-12-28T19:14:27Z",
+    "kind": "third_party_report",
+    "text": "The price comparison site says the shop has been listed there since 2024.",
+    "text_he": "אתר השוואת המחירים כותב שהחנות מופיעה בו מאז 2024.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-12-31"
+   }
+  ],
+  "risks": [],
   "searched": []
  }
 ]

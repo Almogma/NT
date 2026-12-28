@@ -6,7 +6,7 @@ import { formatNumber, t } from "./i18n";
 import { checkOffer } from "./identity";
 import { kindInText } from "./labels";
 import type { FeedItem } from "./live";
-import { formatAbout, formatMoney, formatPrice } from "./money";
+import { formatAbout, formatMoney, priceText, showPrice } from "./money";
 import { badge, BAND_IDS, bands, estimate, estimatedPremium, homeRegion, officialPrices, premium, type EstimatedPremium, type MsrpRecord, type NoPremium, type OfferLike, type Premium } from "./msrp";
 import type { Post } from "./social";
 import { load } from "./store";
@@ -41,7 +41,7 @@ export function badgeText(p: Result): string {
 function conditions(p: Premium): string[] {
   const r = p.reference;
   return [
-    r.basis === "calculated" ? t("msrp.calculated", { price: formatPrice(r.published.price), unit: kindInText(r.published.unit) }) : t("msrp.published"),
+    r.basis === "calculated" ? t("msrp.calculated", { price: priceText(r.published.price), unit: kindInText(r.published.unit) }) : t("msrp.published"),
     ...(p.cross_region ? [t("msrp.cross", { region: t(`msrp.region.${r.region}`) })] : []),
     ...(p.tax_adjusted ? [t("msrp.tax.adjusted")] : p.tax_mismatch === null ? [t("msrp.tax.unknown")] : p.tax_mismatch ? [t("msrp.tax.mismatch")] : []),
     ...(p.rate_date ? [t("msrp.converted", { date: formatDate(p.rate_date) })] : []),
@@ -58,13 +58,13 @@ function estimateText(e: EstimatedPremium): string {
 /** Which launch price the estimate rests on, and what was added to it. */
 export function estimateBasis(e: EstimatedPremium): string {
   const { based_on: from, markup_percent } = e.estimate.record;
-  return t("msrp.estimate.basis", { game: from.name, code: from.code, price: formatPrice(from.price), n: markup_percent });
+  return t("msrp.estimate.basis", { game: from.name, code: from.code, price: priceText(from.price), n: markup_percent });
 }
 
 export function premiumBadge(p: Result): Html {
   const e = estimateOf(p);
-  if (e) return html`<span class="premium estimate band-${e.band}" title="${t("msrp.estimate")}: ${formatPrice(e.estimate)}. ${estimateBasis(e)}">${estimateText(e)}</span>`;
-  const why = known(p) ? `${formatPrice(p.reference)}. ${conditions(p).join(". ")}` : t(`msrp.reason.${p.reason}`);
+  if (e) return html`<span class="premium estimate band-${e.band}" title="${t("msrp.estimate")}: ${priceText(e.estimate)}. ${estimateBasis(e)}">${estimateText(e)}</span>`;
+  const why = known(p) ? `${priceText(p.reference)}. ${conditions(p).join(". ")}` : t(`msrp.reason.${p.reason}`);
   return html`<span class="premium band-${p.band}" title="${why}">${badgeText(p)}</span>`;
 }
 
@@ -74,7 +74,7 @@ export function premiumDetails(p: Result): Html {
   if (e) {
     const r = e.estimate.record.based_on;
     const abroad = e.estimate.currency !== e.converted.currency;
-    return html`<details class="premium-details"><summary>${t("msrp.estimate")}: ${formatPrice(e.estimate)}</summary>
+    return html`<details class="premium-details"><summary>${t("msrp.estimate")}: ${showPrice(e.estimate)}</summary>
       <p>${t("msrp.estimate.why")}</p>
       <dl class="facts">
         ${abroad && html`<div><dt>${t("hunter.converted", { currency: e.converted.currency })}</dt><dd>${formatAbout(e.converted.amount, e.converted.currency)}</dd></div>`}
@@ -87,7 +87,7 @@ export function premiumDetails(p: Result): Html {
   if (!known(p)) return html`<p class="fine">${t(`msrp.reason.${p.reason}`)}</p>`;
   const r = p.reference;
   const abroad = r.currency !== p.msrp.currency;
-  return html`<details class="premium-details"><summary>${t(r.basis === "calculated" ? "msrp.official.calculated" : "msrp.official")}: ${formatPrice(r)}</summary>
+  return html`<details class="premium-details"><summary>${t(r.basis === "calculated" ? "msrp.official.calculated" : "msrp.official")}: ${showPrice(r)}</summary>
     <dl class="facts">
       ${abroad && html`<div><dt>${t("hunter.converted", { currency: p.msrp.currency })}</dt><dd>${formatAbout(p.msrp.amount, p.msrp.currency)}</dd></div>`}
       <div><dt>${t("msrp.difference")}</dt><dd>${signed(p.difference.offer.amount, p.difference.offer.currency)}${abroad && ` (${signed(p.difference.msrp.amount, p.difference.msrp.currency)})`}</dd></div>
@@ -103,14 +103,14 @@ const taxText = (included: boolean | null): string => t(included === null ? "msr
 /** What to print where a page has room for one official price: the one from the edition's own region. */
 export function officialPrice(p: Product): Html | string {
   const home = officialPrices(p.id).find((r) => r.region === homeRegion(p.language) && r.price);
-  return home ? html`${formatPrice(home.price!)} ${sourceLink(home.source, t("msrp.evidence"))}` : t("product.msrp.none");
+  return home ? html`${showPrice(home.price!)} ${sourceLink(home.source, t("msrp.evidence"))}` : t("product.msrp.none");
 }
 
 const row = (r: MsrpRecord, first: Html | null): Html => html`<tr>
   ${first}
   <td>${t(`msrp.region.${r.region}`)}</td>
-  <td>${r.price ? html`<b>${formatPrice(r.price)}</b> <small>/ ${kindInText(r.unit)}</small>${r.quote && html`<small class="block muted"><bdi>${r.quote}</bdi></small>`}` : html`<span class="muted">${t(`msrp.state.${r.state === "coming_soon" ? "coming_soon" : "not_shown"}`)}</span>`}
-    ${r.history.map((h) => html`<small class="block muted">${t("msrp.official.earlier", { price: formatPrice(h.price), date: formatDate(h.replaced_at) })}</small>`)}</td>
+  <td>${r.price ? html`<b>${showPrice(r.price)}</b> <small>/ ${kindInText(r.unit)}</small>${r.quote && html`<small class="block muted"><bdi>${r.quote}</bdi></small>`}` : html`<span class="muted">${t(`msrp.state.${r.state === "coming_soon" ? "coming_soon" : "not_shown"}`)}</span>`}
+    ${r.history.map((h) => html`<small class="block muted">${t("msrp.official.earlier", { price: priceText(h.price), date: formatDate(h.replaced_at) })}</small>`)}</td>
   <td>${r.price && taxText(r.tax_included)}</td>
   <td>${sourceLink(r.source, t("msrp.evidence"))}</td>
 </tr>`;
@@ -134,8 +134,8 @@ export function estimateTable(list: Product[]): Html | null {
     <thead><tr><th>${t("filter.product")}</th><th class="num">${t("msrp.estimate")}</th><th class="num">${t("msrp.estimate.launch")}</th><th>${t("msrp.checked")}</th></tr></thead>
     <tbody>${found.map(({ p, e }) => { const from = e.record.based_on; return html`<tr>
       <td>${p.code ?? p.name} ${kindInText(e.unit)} <small class="muted">${t(`lang.${p.language}`)}</small></td>
-      <td class="num" data-label="${t("msrp.estimate")}"><b>${formatPrice(e)}</b></td>
-      <td class="num" data-label="${t("msrp.estimate.launch")}">${formatPrice(from.price)} <small class="muted">/ ${kindInText(e.record.unit)}, ${from.code}</small></td>
+      <td class="num" data-label="${t("msrp.estimate")}"><b>${showPrice(e)}</b></td>
+      <td class="num" data-label="${t("msrp.estimate.launch")}">${showPrice(from.price)} <small class="muted">/ ${kindInText(e.record.unit)}, ${from.code}</small></td>
       <td>${sourceLink(from.source)}</td></tr>`; })}</tbody></table></div></section>`;
 }
 

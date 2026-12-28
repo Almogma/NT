@@ -228,6 +228,20 @@ def test_a_shop_that_starts_to_sell_the_game_is_told_from_its_sitemap(site):
     assert item.url == f"{home}/products/naruto-card-game-nt-01"
 
 
+def test_urgent_pages_leave_turns_for_the_others(site):
+    """More urgent pages than turns once kept all other pages unread for days."""
+    due = Pass(site.data, None, State(), None, START)
+    shops = [w for w in due._due() if w.kind == "retailer" and w.connector != "product_sitemap"]
+    urgent, others = {w.id for w in shops[:9]}, {w.id for w in shops[9:]}
+    state = State(pace=dict.fromkeys(urgent, 1 / 3))
+    read = Pass(site.data, None, state, None, START, shop_pages=6)._due()
+    read = [w.id for w in read if w.kind == "retailer" and w.connector != "product_sitemap"]
+    assert len(urgent & {*read}) >= 4 and len(others & {*read}) >= 2
+    # Turns that no other page needs stay with the urgent ones.
+    state.pace |= dict.fromkeys(others, 1 / 3)
+    assert len(Pass(site.data, None, state, None, START, shop_pages=6)._due()) >= 6
+
+
 def test_sitemaps_come_last_and_a_few_at_a_time(site):
     run = site.check({}, hours=0.5)
     sitemaps = {str(w.url) for w in site.data.watch if w.connector == "product_sitemap"}
@@ -235,6 +249,39 @@ def test_sitemaps_come_last_and_a_few_at_a_time(site):
     assert {*first} <= sitemaps and not sitemaps & {*run.asked[:-SITEMAPS]}
     second = [url for url in site.check({}).asked if url in sitemaps]
     assert len(second) == SITEMAPS and not {*first} & {*second}
+
+
+def test_a_short_pass_reads_sitemaps_only_when_shopify_answers(site):
+    site.check({}, hours=0.5)  # every page is known now, and every sitemap that was not read is due
+    sitemaps = {str(w.url) for w in site.data.watch if w.connector == "product_sitemap"}
+    site.state.quick = ["shop-punkouter-games"]
+
+    def short(answer, refusal=429) -> list[str]:
+        class Pages:
+            asked: list[str] = []
+
+            def get(self, url: str) -> str:
+                self.asked.append(url)
+                if "/products/" in url and answer:
+                    return answer
+                raise FetchError(f"the site answered {refusal}", refusal)
+
+        state = site.state.model_copy(deep=True)
+        for name in state.quick:
+            state.sources[name].next_run_at = None
+        Pass(site.data, site.live, state, Pages(), site.now, patience=1, quick=True).run()
+        return Pages.asked
+
+    assert not sitemaps & {*short(None)}
+    page, *after = short(shop_page("179.99", "OutOfStock"))
+    assert page == site.urls["shop-punkouter-games"]
+    assert len(after) == 1 and after[0] in sitemaps  # the first refusal ends it
+
+    # One has its place early, so it is read also when the time runs out before the others.
+    offers = [w for w in site.data.watch if w.offer and w.id in site.state.sources]
+    site.state.quick = [w.id for w in offers if "/products/" in str(w.url)]
+    asked = short(shop_page("179.99", "OutOfStock"), refusal=503)
+    assert [url in sitemaps for url in asked[:4]] == [False, False, True, False]
 
 
 def test_a_new_category_in_a_shops_menu(site):
