@@ -118,7 +118,7 @@ The website needs no variables and holds no secrets. The channels' secrets are l
 
 ## Deploy
 
-`.github/workflows/site.yml` checks every push. On the default branch, and only if all checks pass, it publishes `frontend/dist` to GitHub Pages and then requests the live files to confirm they load.
+`.github/workflows/site.yml` checks every push. A pull request is checked by itself only when it comes from a fork. On the default branch, and only if all checks pass, it publishes `frontend/dist` to GitHub Pages and then requests the live files to confirm they load.
 
 To set this up on a fork: open **Settings, Pages** and choose **GitHub Actions** as the source, then push. If the default branch is renamed, update the allowed branch under **Settings, Environments, github-pages**.
 

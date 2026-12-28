@@ -1667,7 +1667,7 @@ def share_with_bot(files: daily.Files, parent: Path, now: datetime) -> None:
         if c["product"]["unit"] in outbox.WANTED
         and (c["supplier"]["credibility"] or 0) >= CREDIBLE_SHOP
     ]
-    run_log.write(parent / "outbox.json", main.outbox)
+    run_log.write(parent / "outbox.json", main.outbox, indent=None)
     run_log.write(parent / "cards.json", main.cards, indent=None)
 
 

@@ -208,7 +208,7 @@ class Files:
         if self.sites:
             run_log.write(self.directory / "sites.json", self.sites)
         if self.outbox:
-            run_log.write(self.directory / "outbox.json", self.outbox)
+            run_log.write(self.directory / "outbox.json", self.outbox, indent=None)
         if self.health:
             run_log.write(self.directory / "health.json", self.health)
         if self.cards:

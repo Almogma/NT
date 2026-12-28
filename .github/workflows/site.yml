@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   backend:
+    # A branch of this repository was checked when it was pushed. Only a fork's pull request has no such run.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: backend } }
     services:
@@ -31,6 +33,7 @@ jobs:
       - run: uv run pytest
 
   frontend:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: frontend } }
     steps:
@@ -54,6 +57,7 @@ jobs:
 
   # Starts the platform the way the README says to. The worker stays off, so no shop is contacted.
   compose:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
