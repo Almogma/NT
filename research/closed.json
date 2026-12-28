@@ -135,5 +135,6 @@
   {"host": "toysplanets.be", "reason": "Its robots.txt bars ClaudeBot by name."},
   {"host": "exburst.dev", "reason": "Its robots.txt bars ClaudeBot by name."},
   {"host": "doescards.ca", "reason": "Its terms bar robots, scraping and data gathering tools."},
-  {"host": "magonerd.com", "reason": "Its terms bar robots or scraping."}
+  {"host": "magonerd.com", "reason": "Its terms bar collecting its catalogue, prices or stock with automated programs."},
+  {"host": "cardscentral.com", "reason": "Its terms bar automated scripts, bots and scrapers."}
 ]
