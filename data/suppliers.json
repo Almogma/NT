@@ -24192,6 +24192,15 @@
         "text_he": "אין החזרות על משחקי קלפים, ואין החזר אחרי שההזמנה נשלחה.",
         "quote": "Once an order has been shipped, it is no longer eligible for a refund.",
         "topic": "refund"
+      },
+      {
+        "url": "https://www.hobbiesville.com/products/one-piece-cg-op-21-booster-box-pre-order",
+        "checked_at": "2026-12-28T18:26:30Z",
+        "kind": "retailer_page",
+        "text": "Orders with a pre-order are held until every item has arrived. In the last 7 days before release the sale is final.",
+        "text_he": "הזמנה עם מוצר בהזמנה מוקדמת מחכה עד שכל הפריטים מגיעים. ב-7 הימים שלפני ההשקה המכירה סופית.",
+        "quote": null,
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-24T12:58:00Z",
@@ -29359,6 +29368,33 @@
         "text_he": "החזרה בתוך 30 יום בלי עמלה. הקונה משלם על המשלוח, אלא אם המוצר פגום.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://support.nobleknight.com/support/solutions/articles/63000264183-preorder-policies",
+        "checked_at": "2026-12-28T18:26:30Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are paid in full when ordered, up to 2 of each item. Release dates are estimates.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה בעת ההזמנה, עד 2 מכל פריט. תאריכי ההשקה הם הערכה.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://support.nobleknight.com/support/solutions/articles/63000264183-preorder-policies",
+        "checked_at": "2026-12-28T18:26:30Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled for a refund until it ships.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת ולקבל החזר עד המשלוח.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://support.nobleknight.com/support/solutions/articles/63000264183-preorder-policies",
+        "checked_at": "2026-12-28T18:26:30Z",
+        "kind": "retailer_page",
+        "text": "If its supply is cut, the oldest orders are filled first. The others may be cancelled and refunded, with a notice by email.",
+        "text_he": "אם מקצצים לה את האספקה, ההזמנות הוותיקות ממולאות קודם. האחרות עשויות להתבטל עם החזר והודעה במייל.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-24T21:35:20Z",
