@@ -15105,7 +15105,7 @@
  },
  {
   "supplier": "bescards-nl",
-  "checked_at": "2026-12-26T09:31:19Z",
+  "checked_at": "2026-12-28T11:15:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -15127,14 +15127,6 @@
       "text_he": "קונים משבחים משלוח מהיר."
      },
      {
-      "topic": "delivery",
-      "direction": "negative",
-      "reports": "one",
-      "text": "One buyer writes that an order was never sent.",
-      "text_he": "קונה אחד כותב שהזמנה מעולם לא נשלחה.",
-      "latest": "2026-10"
-     },
-     {
       "topic": "packaging",
       "direction": "positive",
       "reports": "several",
@@ -15148,9 +15140,47 @@
       "text": "Some buyers received dented or squashed boxes.",
       "text_he": "חלק מהקונים קיבלו בוקסים מעוכים.",
       "latest": "2026-10"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "A few buyers write that an order was not sent or never arrived. No reply from the shop is shown.",
+      "text_he": "כמה קונים כותבים שהזמנה לא נשלחה או לא הגיעה. לא מופיעה תשובה של החנות.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "At least three buyers had pre-orders cut in March 2026. One had paid about EUR 400 for Naruto Mythos, another game, and got one box of eight ordered. The shop blamed the supplier's allocation.",
+      "text_he": "לפחות לשלושה קונים קוצצו הזמנות מוקדמות במרץ 2026. אחד מהם שילם כ-400 אירו על Naruto Mythos, משחק אחר, וקיבל בוקס אחד מתוך שמונה שהוזמנו. החנות הסבירה זאת בהקצאה של הספק.",
+      "latest": "2026-03",
+      "cards": true
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer who got one item of eight says the refund took a long time. The shop apologised.",
+      "text_he": "קונה שקיבל פריט אחד מתוך שמונה כותב שההחזר התעכב זמן רב. החנות התנצלה.",
+      "latest": "2026-03"
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One of seven One Piece OP-13 boxes came without a seal. The buyer says the shop helped quite fast after it was returned.",
+      "text_he": "בוקס אחד מתוך שבעה של One Piece OP-13 הגיע בלי אטימה. הקונה כותב שהחנות עזרה די מהר אחרי שהוחזר.",
+      "latest": "2026-04",
+      "cards": true
      }
     ],
-    "checked_at": "2026-12-26T09:31:19Z"
+    "checked_at": "2026-12-28T11:15:00Z",
+    "caution": {
+     "en": "The rating and count are from 1 November 2026. We read about 100 reviews on several language pages of the same profile.",
+     "he": "הדירוג ומספר הביקורות הם מ-1 בנובמבר 2026. קראנו כ-100 ביקורות בעמודים בכמה שפות של אותו פרופיל."
+    }
    }
   ],
   "findings": [
@@ -15172,6 +15202,24 @@
     "text_he": "התקנון מציין את BesCards B.V., את מספר הרישום שלה בלשכת המסחר ההולנדית ואת הכתובת ברוטרדם.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/NL/vat/864697818B01",
+    "checked_at": "2026-12-28T11:15:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for BESCARDS B.V. at the address the store gives in Hoogvliet, Rotterdam.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם BESCARDS B.V. בכתובת שהחנות מציינת ב-Hoogvliet, רוטרדם.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.transfirm.nl/nl/organisatie/88573427-000054425522-bescards-b.v.",
+    "checked_at": "2026-12-28T11:15:00Z",
+    "kind": "third_party_report",
+    "text": "A Dutch company information site lists BesCards B.V., number 88573427, as active, founded on 22 December 2022.",
+    "text_he": "אתר מידע עסקי הולנדי מציג את BesCards B.V., מספר 88573427, כפעילה, מ-22 בדצמבר 2022.",
+    "topic": "registration",
+    "direction": "neutral"
    }
   ],
   "risks": [],
