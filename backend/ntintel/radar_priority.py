@@ -1,5 +1,6 @@
 """Optional priority within the public monitor's existing short-pass queue."""
 
+from collections.abc import Callable, Mapping
 from datetime import datetime, timedelta
 from itertools import pairwise
 from typing import TYPE_CHECKING
@@ -11,6 +12,9 @@ if TYPE_CHECKING:
     from ntintel.cloud import History, SourceState
 
 
+OFF = "off"
+
+
 def prioritize(
     queue: list[str],
     watches: dict[str, Watch],
@@ -19,21 +23,29 @@ def prioritize(
     now: datetime,
     preference: str,
     interval: int,
+    rank: Mapping[str, int],
+    shares_a_limit: Callable[[Watch], bool],
 ) -> list[str]:
     """Give preferred pages a bounded head start. An older page still gets its turn.
 
+    `rank` is what the review awaits most, boxes and cases before decks. It stays first, because a
+    shop has only a few turns in a pass and its decks must not take them from its boxes.
     The caller retains its own due checks, URL deduplication, host and platform limits.
     In particular no preference can add a page to the short-pass queue.
     """
     preferred = {part.strip() for part in preference.split(",") if part.strip()}
-    if not preferred:
+    if not preferred or preferred == {OFF}:
         return queue
 
     # A sibling watch on the same page must not cause an early retry. Respect a
-    # rate-limited store's cooldown across all of its pages, even on shared platforms.
+    # rate-limited store's cooldown across all of its pages. Shopify's shops are left to the
+    # caller: a refusal there speaks of the machine and not of the shop, and it ends their part
+    # of the pass, so waiting longer for each shop would only miss the machines that are let in.
     cooling_pages, cooling_hosts = set(), set()
     for name, watch in watches.items():
         source = sources[name]
+        if shares_a_limit(watch) and source.last_status == 429:
+            continue
         if source.next_run_at and source.next_run_at > now:
             if source.last_status == 429:
                 cooling_hosts.add(watch.url.host)
@@ -42,11 +54,11 @@ def prioritize(
 
     points = {(h.supplier, h.product, h.unit): h.points for h in history}
 
-    def priority(name: str) -> float:
+    def priority(name: str) -> tuple[int, float]:
         watch, source = watches[name], sources[name]
         ref = watch.offer
         if not source.last_attempt_at:
-            return float("-inf")
+            return rank[name], float("-inf")
         waited = (now - source.last_attempt_at).total_seconds()
         # A preferred listing gets one interval, a sold-out one gets two.
         # A recent reopening adds one more, including short-lived restocks.
@@ -68,7 +80,7 @@ def prioritize(
                 for before, after in pairwise(readings)
             ):
                 boost += 1
-        return -waited - boost * interval * 60
+        return rank[name], -waited - boost * interval * 60
 
     # Stable sorting retains the existing priority order on ties.
     return sorted(

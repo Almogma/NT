@@ -20,16 +20,19 @@ Opening this screen never requests a store page.
 - Price caps use the selected display currency. Deposits and missing conversions cannot
   satisfy a cap. Confirm the price and delivery options on the listing before ordering.
 
-## Optional prioritization
+## Prioritization
 
-Leave the GitHub Actions repository variable `NT_RADAR_PRIORITY` unset for the existing order.
-Use comma-separated supplier IDs such as `oupi,rgfk` to prioritize selected stores, or
-`auto` for all eligible stores. Remove the variable to restore the previous order.
-Apply it on the default branch after merge. The quick workflow passes it to both games.
+The quick workflow uses `auto`, which gives every eligible reliable store page the head start
+described below. The GitHub Actions repository variable `NT_RADAR_PRIORITY` changes it for both
+games: comma-separated supplier IDs such as `oupi,rgfk` prefer selected stores, and `off`
+restores the order without a priority. Nothing has to be deployed for that.
 
 A reliable preferred page gets one quick interval of priority, plus one if sold out and one
-if it reopened in the past week. Waiting time eventually outweighs these bonuses.
-The monitor still applies its normal eligibility, due times, retry delays and request limits.
+if it reopened in the past week. Waiting time eventually outweighs these bonuses. The order of
+importance from the review stays first, so decks take no turn from the boxes and cases of a store.
+The monitor still applies its normal eligibility, due times, retry delays and request limits,
+so no preference adds a request. A refusal by Shopify is about the machine and not the store,
+so its stores are asked again as soon as without a priority.
 A longer regular check interval can produce a gap on the radar. A minute of display time
 does not guarantee that a particular store was checked during that minute.
 Game Nerdz remains search-only under the existing project rules.

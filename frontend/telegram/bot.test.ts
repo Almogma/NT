@@ -682,6 +682,16 @@ test("a later observation cancels a pending opening in either queue", async () =
   expect(await store.due(NOW + 60_000)).toBe(false);
 });
 
+test("radar keeps the heading of a bargain, and a new price does not hold an opening back", async () => {
+  const buy = { ...exampleEvent("restock", new Date(NOW)), category: "super_hot" as const, critical: true };
+  const cheaper = { ...buy, id: "cheaper", at: new Date(NOW + 30_000).toISOString(), category: "price_drop" as const, critical: false, changes: [] };
+  await store.add([buy, cheaper], "");
+  expect(await store.superseded(buy)).toBe(false);
+  await deliver(to, world({ now: NOW + 60_000, settings: settings({ images: false, categories: ["super_hot"] }) }), NOW);
+  expect(calls).toHaveLength(1);
+  expect(calls[0]!.body.text).toContain("הזדמנות חמה");
+});
+
 test("the list of what came back holds a pre-order that sold out and opened again", () => {
   const listed = (before: string) => open(world({ recent: [news("a", "new_preorder", { changes: [{ field: "state", before, after: "preorder" }] })] }), "restocks")!.text;
   expect(listed("sold_out")).toContain("Jerry");

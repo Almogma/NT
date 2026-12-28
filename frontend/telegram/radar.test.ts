@@ -15,9 +15,11 @@ it("only promotes an observed closed-to-open transition, after activation and wh
   expect(opening(preorder, now, now)).toBe("new_preorder");
 });
 
-it("a later push cancels a One Piece opening and pushed blisters stay in the main queue", () => {
-  const closed = { ...event, tags: ["push"], at: new Date(now + 1000).toISOString(), changes: [] };
+it("a later closing cancels a One Piece opening and pushed blisters stay in the main queue", () => {
+  const later = { ...event, tags: ["push"], at: new Date(now + 1000).toISOString(), changes: [] };
+  const closed = { ...later, card: { ...event.card!, active: false } };
   expect(extraOffers([closed, event], now, now + 2000)).toEqual([]);
+  expect(extraOffers([later, event], now, now + 2000)).toHaveLength(1); // a new price is no closing
   expect(extraOffers([{ ...event, tags: ["push"] }], now, now)).toHaveLength(1);
   const card = { ...event.card!, game: "one-piece", product: { ...event.card!.product, unit: "blister" } };
   expect(extraOffers([{ ...event, card, tags: ["push"] }], now, now)).toEqual([]);

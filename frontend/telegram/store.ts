@@ -54,15 +54,15 @@ export class Store {
       .all<Row>();
     return results;
   }
-  /** A retry or a quiet-hour delay can leave an opening queued after the shop has moved on. */
+  /** A retry or a quiet-hour delay can leave an opening queued after the shop closed again. A new price does not end it. */
   async superseded(event: Event): Promise<boolean> {
-    const newer = this.db.prepare("SELECT 1 FROM events WHERE key = ? AND at > ? AND json_extract(json, '$.card') IS NOT NULL LIMIT 1");
+    const newer = this.db.prepare("SELECT 1 FROM events WHERE key = ? AND at > ? AND json_extract(json, '$.card.active') = 0 LIMIT 1");
     return (await newer.bind(event.key, event.at).first()) !== null;
   }
 
   /** One Piece closures can stay outside the main queue. Retire any outstanding radar-only retries. */
   async cancelOldRadar(events: Event[]): Promise<void> {
-    const readings = events.filter((e) => e.card).map(({ key, at }) => ({ key, at }));
+    const readings = events.filter((e) => e.card && !e.card.active).map(({ key, at }) => ({ key, at }));
     if (!readings.length) return;
     await this.db.prepare(`UPDATE events SET status = 'skipped', note = 'superseded'
       WHERE status IN ('new', 'later', 'retry') AND EXISTS (

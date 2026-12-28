@@ -23,7 +23,8 @@ second as the change. Events older than 15 minutes or preceding activation do no
 
 The Worker polls published events each minute. Actual notification time depends on the store check,
 publication, caching and Telegram delivery. The radar requests immediate delivery for eligible events
-regardless of category and digest interval. Existing quiet hours, mutes, destination, score, price
+regardless of category and digest interval. A hot offer or a good price keeps its own heading.
+An opening that waits is dropped once a later reading shows the offer closed, not for a new price. Existing quiet hours, mutes, destination, score, price
 and followed-item rules still apply. An expired event can still qualify independently under normal
 subscriptions. The radar reads One Piece's separate outbox while enabled, since the main bot otherwise
 receives only selected One Piece news. Both use the producer's original event IDs for deduplication.

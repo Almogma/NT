@@ -1,5 +1,8 @@
 # Claude handoff · Live Stock Radar
 
+> Reviewed and merged by Claude on 28 December 2026. This page is kept as a record. How the radar
+> works now is in [Live stock](LIVE_STOCK.md) and [Telegram alerts](RADAR_TELEGRAM.md).
+
 Claude owns the merge. The feature is on `feature/live-stock-radar`. The default branch at handoff was `claude/project-thread-d43y0l` at `a407ed8`. This branch already includes that revision and its preorder reopening changes. The previous inventory branch needs no separate merge.
 
 ## Before merging

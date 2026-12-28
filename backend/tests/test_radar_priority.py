@@ -13,13 +13,13 @@ NOW = datetime(2026, 12, 28, 12, tzinfo=UTC)
 MINUTE = timedelta(minutes=1)
 
 
-def listing(shop, path="box", **options):
+def listing(shop, path="box", folder="shop", **options):
     return Watch(
         id=f"{shop}-{path}",
         name=shop,
         kind="retailer",
         connector="product_page",
-        url=f"https://{shop}.example/products/{path}",
+        url=f"https://{shop}.example/{folder}/{path}",
         every_minutes=30,
         offer={"supplier": shop, "product": "nt-01-en", "unit": "booster_box"},
         terms_url=f"https://{shop}.example/terms",
@@ -57,16 +57,39 @@ def readings(shop, *states):
     )
 
 
-def test_priority_is_optional_and_bounded(dataset, monkeypatch):
-    monkeypatch.setattr(cloud, "QUICK_PAGES", 1)
+def test_priority_is_optional_and_bounded(dataset):
     first, vip = listing("first"), listing("vip")
     run = check(dataset, [first, vip], "")
     run.live.history = [readings("vip", "sold_out", "in_stock", "sold_out")]
-    assert run._due_quickly() == [first]
+    assert run._due_quickly() == [first, vip]
+    run.radar_priority = "off"
+    assert run._due_quickly() == [first, vip]
     run.radar_priority = "other, vip"
-    assert run._due_quickly() == [vip]
+    assert run._due_quickly() == [vip, first]
     run.state.sources[first.id].last_attempt_at = NOW - 20 * MINUTE
-    assert run._due_quickly() == [first]
+    assert run._due_quickly() == [first, vip]
+
+
+def test_decks_take_no_turn_from_the_boxes_of_their_shop(dataset, monkeypatch):
+    monkeypatch.setattr(cloud, "QUICK_PAGES", 2)
+    awaited = [listing("popular", "box"), listing("popular", "case")]
+    decks = [listing("popular", f"deck{i}") for i in range(4)]
+    run = check(dataset, awaited + decks)
+    for deck in decks:
+        run.state.sources[deck.id].last_attempt_at = NOW - 60 * MINUTE
+    assert run._due_quickly() == awaited
+
+
+def test_a_shopify_shop_that_was_refused_is_asked_again_as_before(dataset):
+    """The refusal is of the machine. Its shops must not wait longer than without a priority."""
+    refused, open_ = (listing(shop, folder="products") for shop in ("refused", "open"))
+    run = check(dataset, [refused, open_], "")
+    source = run.state.sources[refused.id]
+    source.failures, source.last_status, source.next_run_at = 4, 429, NOW + 30 * MINUTE
+    source.last_error = "the site answered 429"
+    assert {w.id for w in run._due_quickly()} == {refused.id, open_.id}
+    run.radar_priority = "auto"
+    assert {w.id for w in run._due_quickly()} == {refused.id, open_.id}
 
 
 def test_auto_looks_at_recent_reopenings_and_reliable_stock(dataset):

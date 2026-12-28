@@ -413,6 +413,8 @@ class Pass:
             self.now,
             self.radar_priority,
             self.intervals.quick,
+            rank,
+            _shares_a_limit,
         ):
             source, watch = self.state.sources[name], watches[name]
             if self._was_refused(watch):

@@ -1,4 +1,4 @@
-import { cloud, expect, NOW, pass, test } from "./site";
+import { cloud, expect, NOW, openFilters, pass, test } from "./site";
 
 function reading(state: string, health = "ok") {
   const checked = "2026-12-24T08:55:00Z";
@@ -58,4 +58,19 @@ test("Hebrew filters keep the shop when switching sections and clear safely", as
   await expect(page.locator(".radar-item")).toHaveCount(1);
   await expect(page.locator('.radar a[href="https://t.me/tcg_ma_bot?start=radar"]')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("a filter that keeps the focus does not freeze the readings", async ({ page }) => {
+  await page.clock.install({ time: new Date(NOW) });
+  await cloud(page, reading("in_stock"));
+  await page.goto("#/radar");
+  await openFilters(page);
+  await page.locator('.radar [name="shop"]').selectOption("nosolomerch");
+  await expect(page.locator(".radar-item")).toHaveCount(1);
+  await page.locator('.radar [name="shop"]').focus();
+  await cloud(page, reading("in_stock", "failing"));
+  await page.clock.runFor(61_000);
+  await expect(page.locator(".radar-item")).toHaveCount(0);
+  await expect(page.locator('.radar [name="shop"]')).toBeFocused();
+  await expect(page.locator('.radar [name="shop"]')).toHaveValue("nosolomerch");
 });

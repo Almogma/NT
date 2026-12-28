@@ -35,13 +35,13 @@ export function opening(event: Event, since: number, now: number): "restock" | "
   return null;
 }
 
-/** Only the latest reading of an offer can be added from the secondary outbox. */
+/** The latest opening of each offer from the secondary outbox, unless the offer closed after it. */
 export function extraOffers(events: Event[], since: number, now: number): Event[] {
   const latest = new Map<string, Event>();
+  const later = (a: Event, b: Event | undefined): boolean => !b || Date.parse(a.at) > Date.parse(b.at);
   for (const e of events) {
     if (e.game !== "one-piece" || !e.card) continue;
-    const before = latest.get(e.key);
-    if (!before || Date.parse(e.at) > Date.parse(before.at)) latest.set(e.key, e);
+    if ((!e.card.active || opening(e, since, now)) && later(e, latest.get(e.key))) latest.set(e.key, e);
   }
-  return [...latest.values()].filter((e) => !(e.tags?.includes("push") && e.card && isBlister(e.card)) && opening(e, since, now)).map((e) => ({ ...e, tags: [...(e.tags ?? []), EXTRA] }));
+  return [...latest.values()].filter((e) => e.card!.active && !(e.tags?.includes("push") && isBlister(e.card!))).map((e) => ({ ...e, tags: [...(e.tags ?? []), EXTRA] }));
 }
