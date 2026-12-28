@@ -94,6 +94,7 @@ STALE_AFTER = timedelta(days=7)
 # Of all shops together, in one pass. The games are read one after another from one address.
 SHOP_PAGES = 28 if GAME.id == "naruto" else 10
 SITEMAPS = 4  # in one pass, after everything else: Shopify must not refuse the stock pages for them
+SITEMAP_AFTER = 2  # pages of Shopify in a short pass, which show that it answers this machine
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
 SHOPIFY = re.compile(r"/(products|collections|policies|pages)/|/meta\.json$")  # its addresses
 CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
@@ -379,7 +380,7 @@ class Pass:
             if self.quick and watch.url.host in silent:
                 continue  # Its other page would only cost the same wait again.
             if self.quick and watch.connector == "product_sitemap" and not self._shopify_answers():
-                break  # They come last, and are read only on a machine that Shopify answers.
+                continue  # Read only on a machine that Shopify answers.
             if not (_shares_a_limit(watch) and self.told_to_slow_down()):
                 source = self.state.sources[watch.id]
                 self._check(watch, source)
@@ -435,8 +436,15 @@ class Pass:
         chosen = _alternate([w for part in parts for w in part[:QUICK_PAGES]])
         pages = [w for one in chosen for w in self._on_page(one)]
         known = [w for w in self.watched if w.id in self.state.sources]
-        # Most whole passes are refused before they come to the sitemaps.
-        return [*{w.id: w for w in (*pages, *self._sitemaps_due(known))}.values()]
+        # Most whole passes are refused before they come to the sitemaps, and a short pass that
+        # Shopify answers runs out of time. So one sitemap has a place among the pages.
+        asked = [*{w.url: w for w in pages if _shares_a_limit(w)}][:SITEMAP_AFTER]
+        place = max((n for n, w in enumerate(pages, 1) if w.url in asked), default=0)
+        first_one, *rest = self._sitemaps_due(known) or [None]
+        among = [first_one] if first_one else []
+        return [
+            *{w.id: w for w in (*pages[:place], *among, *pages[place:], *rest)}.values(),
+        ]
 
     def _sitemaps_due(self, watched: Iterable[Watch]) -> list[Watch]:
         first = datetime.min.replace(tzinfo=UTC)
