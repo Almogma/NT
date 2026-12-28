@@ -42171,14 +42171,6 @@
     ],
     "claims": [
       {
-        "url": "https://www.trustpilot.com/review/hobby-addicts.com",
-        "checked_at": "2026-10-12T23:10:00Z",
-        "kind": "third_party_report",
-        "text": "Trustpilot gives its address as Livermore, California. Whether buyers can visit is not stated.",
-        "text_he": "ב-Trustpilot מופיעה כתובת בליברמור, קליפורניה. לא צוין אם אפשר לבקר במקום.",
-        "quote": null
-      },
-      {
         "url": "https://www.hobby-addicts.com/collections/one-piece-card-game",
         "checked_at": "2026-12-28T03:03:00Z",
         "kind": "retailer_page",
@@ -42197,7 +42189,19 @@
     ],
     "risks": [],
     "city": "Livermore",
-    "premises": [],
+    "premises": [
+      {
+        "url": "https://www.keepupcards.com/shop/hobby-addicts-livermore-ca",
+        "checked_at": "2026-12-28T03:13:37Z",
+        "kind": "third_party_report",
+        "text": "Has a shop in Livermore.",
+        "text_he": "יש לה חנות בליברמור.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Livermore"
+      }
+    ],
     "bandai_games": [
       "one_piece"
     ],

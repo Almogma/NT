@@ -17888,5 +17888,127 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "hobby-addicts",
+  "checked_at": "2026-12-28T03:13:37Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/hobby-addicts.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 318,
+    "recent_count": 36,
+    "one_star_percent": 1,
+    "replies_percent": 0,
+    "invited": true,
+    "as_of": "2026-10-12T23:10:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Many buyers describe fast delivery.",
+      "text_he": "קונים רבים מתארים משלוח מהיר.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers say orders arrive well packed.",
+      "text_he": "קונים כותבים שההזמנות מגיעות ארוזות היטב.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says a shipping label was made but the order was never sent, and that nobody answered.",
+      "text_he": "קונה אחד כותב שנוצרה תווית משלוח אבל ההזמנה לא נשלחה, ושאף אחד לא ענה.",
+      "latest": "2026-08"
+     }
+    ],
+    "checked_at": "2026-12-28T03:13:37Z",
+    "caution": {
+     "en": "The shop asks buyers for reviews. We read about 80, nearly all by buyers in the US, and none is about a pre-order or a delivery abroad.",
+     "he": "החנות מבקשת ביקורות מקונים. קראנו כ-80, כמעט כולן של קונים בארה\"ב, ואף אחת לא עוסקת בהזמנה מוקדמת או במשלוח לחו\"ל."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://realreviews.io/reviews/hobby-addicts.com",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 14,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Two buyers say a pre-order was kept or sent as soon as it arrived, one of them in 2024.",
+      "text_he": "שני קונים כותבים שהזמנה מוקדמת נשמרה להם או נשלחה מיד כשהגיעה, אחד מהם ב-2024.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "text": "One buyer had an item missing and was refunded right away.",
+      "text_he": "לקונה אחד חסר פריט, והוא קיבל החזר מיד.",
+      "latest": "2025-08"
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says a One Piece box was thinly packed.",
+      "text_he": "קונה אחד כותב שבוקס של One Piece היה ארוז בדלילות.",
+      "latest": "2024-10",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-28T03:13:37Z",
+    "as_of": "2026-12-28T03:13:37Z",
+    "caution": {
+     "en": "Only 14 reviews, on a small review site.",
+     "he": "רק 14 ביקורות, באתר ביקורות קטן."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.keepupcards.com/shop/hobby-addicts-livermore-ca",
+    "checked_at": "2026-12-28T03:13:37Z",
+    "kind": "third_party_report",
+    "text": "A shop directory lists its store at 1569 Olivina Avenue, Livermore, and visitors describe it.",
+    "text_he": "מדריך חנויות מציג את החנות ב-1569 Olivina Avenue, ליברמור, ומבקרים מתארים אותה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.trustpilot.com/review/hobby-addicts.com",
+    "checked_at": "2026-12-28T03:13:37Z",
+    "kind": "third_party_report",
+    "text": "The shop has run its Trustpilot page since June 2023.",
+    "text_he": "החנות מנהלת את העמוד שלה ב-Trustpilot מאז יוני 2023.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-06-30"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/hobby-addicts.com",
+    "checked_at": "2026-12-28T03:13:37Z",
+    "kind": "third_party_report",
+    "text": "The address hobby-addicts.com was registered on 2020-11-16.",
+    "text_he": "הכתובת hobby-addicts.com נרשמה בתאריך 2020-11-16.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-11-16"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
