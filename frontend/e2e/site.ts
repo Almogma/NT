@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test as base, type Page } from "@playwright/test";
 
 export const NOW = "2026-12-24T09:00:00Z";
-export const PAGES = ["command", "ask", "changes", "hunter", "opportunities", "feed", "launch", "reports", "calendar", "map", "products", "prices", "analytics", "calculator", "suppliers", "verified", "ebay", "accounts", "crm", "collection", "watchlist", "alerts", "agents", "sources", "settings"];
+export const PAGES = ["command", "ask", "radar", "changes", "hunter", "opportunities", "feed", "launch", "reports", "calendar", "map", "products", "prices", "analytics", "calculator", "suppliers", "verified", "ebay", "accounts", "crm", "collection", "watchlist", "alerts", "agents", "sources", "settings"];
 /** Pages one step further in. */
 export const INNER = [
   "launch?release=launch-ja", "launch?release=limited-en", "products?id=nt-01-en", "products?id=pcc-00-ja", "products?view=compare", "products?view=timeline", "products?view=identify&text=One+Piece+OP-01+booster+box", "products?view=identify&text=Naruto+Card+Game+NT-01+booster+box+English", "calculator?view=routes", "sources?tab=evidence", "hunter?stage=available&sure=low", "suppliers?id=nosolomerch", "suppliers?report=jumpichiban", "suppliers?report=gts", "suppliers?sort=trust", "accounts?benefit=wholesale", "suppliers?view=compare&compare=nosolomerch,tcghaven", "suppliers?compare=nosolomerch,tcghaven", "suppliers?id=nosolomerch&tab=shipping", "suppliers?id=nosolomerch&tab=reviews", "suppliers?id=nosolomerch&tab=prices", "suppliers?id=nosolomerch&tab=account",
