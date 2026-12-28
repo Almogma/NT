@@ -18163,5 +18163,95 @@
     "checked_at": "2026-12-28T04:30:00Z"
    }
   ]
+ },
+ {
+  "supplier": "does-cards",
+  "checked_at": "2026-12-28T06:13:24Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://canada.chamberofcommerce.com/business-directory/ontario/brampton/trading-card-store/1254201-doe-s-cards",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 181,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the staff, the prices and the card selection of the store in Brampton.",
+      "text_he": "קונים משבחים את הצוות, את המחירים ואת מבחר הקלפים בחנות בברמפטון.",
+      "latest": "2023-05"
+     }
+    ],
+    "checked_at": "2026-12-28T06:13:24Z",
+    "as_of": "2026-12-28T06:13:24Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. We could read only a few reviews, all from May 2023 and about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. יכולנו לקרוא רק ביקורות בודדות, כולן ממאי 2023 ועל החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.nearmetcg.com/stores/does-cards",
+    "checked_at": "2026-12-28T06:13:24Z",
+    "kind": "third_party_report",
+    "text": "A directory of card stores lists the store at 62 Commuter Dr, Brampton, with daily opening hours.",
+    "text_he": "מדריך לחנויות קלפים מציג את החנות ב-62 Commuter Dr, ברמפטון, עם שעות פתיחה בכל יום.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://canada.chamberofcommerce.com/business-directory/ontario/brampton/trading-card-store/1254201-doe-s-cards",
+    "checked_at": "2026-12-28T06:13:24Z",
+    "kind": "third_party_report",
+    "text": "Buyers describe visits to the store from May 2023.",
+    "text_he": "קונים מתארים ביקורים בחנות ממאי 2023.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-05-10"
+   },
+   {
+    "url": "https://rdap.ca.fury.ca/rdap/domain/doescards.ca",
+    "checked_at": "2026-12-28T06:13:24Z",
+    "kind": "third_party_report",
+    "text": "The address doescards.ca was registered on 2020-09-06.",
+    "text_he": "הכתובת doescards.ca נרשמה בתאריך 2020-09-06.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-09-06"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "champion-games-pe",
+  "checked_at": "2026-12-28T06:13:24Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://oazis.app/en/venue/champion-games-tcg",
+    "checked_at": "2026-12-28T06:13:24Z",
+    "kind": "third_party_report",
+    "text": "An events site lists the store at Jr. General José María Córdova 1840, Lima, with weekly Magic evenings.",
+    "text_he": "אתר אירועים מציג את החנות ב-Jr. General José María Córdova 1840, לימה, עם ערבי Magic שבועיים.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/championgamestcg.com",
+    "checked_at": "2026-12-28T06:13:24Z",
+    "kind": "third_party_report",
+    "text": "The address championgamestcg.com was registered on 2026-07-31.",
+    "text_he": "הכתובת championgamestcg.com נרשמה בתאריך 2026-07-31.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-07-31"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
