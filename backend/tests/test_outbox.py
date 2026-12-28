@@ -495,7 +495,9 @@ def test_shopify_takes_no_turn_from_shops_with_a_server_of_their_own(days, data,
         days.state.sources[name].next_run_at = days.now
     site = Answers()
     Pass(data, days.live, days.state, site, days.now, dict, quick=True).run()
-    assert {str(w.url) for w in own} <= set(site.asked) and len(site.asked) == 4
+    awaited = [url for url in site.asked if not url.endswith("/sitemap.xml")]  # those come after
+    assert {str(w.url) for w in own} <= {*awaited} and len(awaited) == 4
+    assert site.asked[: len(awaited)] == awaited
 
 
 def test_slow_shops_cannot_cost_a_short_pass_its_news(days, data, monkeypatch):
