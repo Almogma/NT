@@ -139,8 +139,9 @@ test("an alert has the lines that the owner asked for, in their order, under a l
   expect(m.text).toMatch(/<a href="https:[^"]+">/);
   expect(m.buttons.map((r) => r.length)).toEqual([2]);
   expect(renderEvent(news("x", "new_preorder"), settings({ language: "en" })).text).toContain("<b>Pre-order opened</b>");
-  const again = news("x", "new_preorder", { changes: [{ field: "state", before: "sold_out", after: "preorder" }] });
-  expect(renderEvent(again, settings({ language: "en" })).text).toContain("<b>Pre-order open again</b>");
+  const changes = [{ field: "state", before: "sold_out", after: "preorder" }];
+  for (const c of ["new_preorder", "sealed_case", "wholesale"]) expect(renderEvent(news("x", c, { changes }), settings({ language: "en" })).text).toContain("🟢 <b>Pre-order open again</b>");
+  expect(renderEvent(news("x", "hot_deal", { changes }), settings({ language: "en" })).text).toContain("Hot deal");
   const stock = offer("offer:y");
   expect(renderEvent(news("y", "restock", { card: { ...stock, purchase: { ...stock.purchase, state: "in_stock" } } }), settings({ language: "en" })).text).toContain("<b>Back in stock</b>");
   // What does not fit under a photo comes as text, with nothing left out.
