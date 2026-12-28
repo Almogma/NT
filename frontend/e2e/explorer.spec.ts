@@ -25,14 +25,14 @@ test("what a reader opened stays open when new data draws the page again", async
   });
   await page.goto("./#/suppliers?to=israel");
   await openRows(page);
-  const card = page.locator("#main .supplier").first();
-  await expect(card).toBeVisible();
+  const inside = page.locator("#main .supplier").first().locator(".rely .ring");
+  await expect(inside).toBeVisible();
   const closed = page.locator(".order > details").nth(1);
   await closed.evaluate((x) => ((x as HTMLDetailsElement).open = false));
   await page.locator("#main .view-suppliers").evaluate((x) => x.setAttribute("data-old", ""));
   arrive();
   await expect(page.locator("#main [data-old]")).toHaveCount(0);
-  await expect(card).toBeVisible();
+  await expect(inside).toBeVisible();
   await expect(closed).not.toHaveAttribute("open");
   // Another list starts folded.
   await page.goto("./#/suppliers?to=usa");
