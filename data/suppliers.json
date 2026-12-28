@@ -44067,5 +44067,90 @@
     ],
     "discovered_at": "2026-12-28T12:33:00Z",
     "verified_at": "2026-12-28T12:33:00Z"
+  },
+  {
+    "id": "curiosity-video-games",
+    "name": "Curiosity Video Games & More",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://shop.curiosityvideogames.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://shop.curiosityvideogames.com/",
+        "checked_at": "2026-12-28T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Sells sealed One Piece, Magic, Pokémon and Lorcana. No Naruto cards were seen in its menu.",
+        "text_he": "מוכרת מוצרים אטומים של One Piece, Magic, פוקימון ולורקנה. לא נראו קלפי נארוטו בתפריט.",
+        "quote": null
+      },
+      {
+        "url": "https://shop.curiosityvideogames.com/products/op-20-booster-box-display-in-one-piece-tcg",
+        "checked_at": "2026-12-28T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the One Piece OP-20 box at USD 119.76, out of stock online.",
+        "text_he": "מציגה בוקס One Piece OP-20 ב-119.76 דולר, אזל באתר.",
+        "quote": null
+      },
+      {
+        "url": "https://cardshophub.com/states/nc/summerfield/curiosity-video-games-more/",
+        "checked_at": "2026-12-28T15:04:00Z",
+        "kind": "third_party_report",
+        "text": "A shop directory shows 4.5 from 103 reviews.",
+        "text_he": "מדריך חנויות מציג 4.5 מ-103 ביקורות.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Summerfield",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "union_arena"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://shop.curiosityvideogames.com/policies/refund-policy",
+        "checked_at": "2026-12-28T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-order requests are filled by what the distributor supplies. A prepaid one that is not filled within 14 days of its wave can generally be refunded in full.",
+        "text_he": "בקשות להזמנה מוקדמת ממולאות לפי מה שהמפיץ מספק. הזמנה ששולמה ולא סופקה תוך 14 יום מהגל שלה זכאית בדרך כלל להחזר מלא.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://shop.curiosityvideogames.com/policies/refund-policy",
+        "checked_at": "2026-12-28T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Sealed card products are a final sale, with no returns.",
+        "text_he": "מכירה של מוצרי קלפים אטומים היא סופית, בלי החזרות.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-28T15:04:00Z",
+    "verified_at": "2026-12-28T15:04:00Z"
   }
 ]
