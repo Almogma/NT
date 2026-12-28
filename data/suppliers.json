@@ -42914,7 +42914,26 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://phoenixtcg.eu/policies/terms-of-service",
+        "checked_at": "2026-12-28T08:07:13Z",
+        "kind": "retailer_page",
+        "text": "Payment is taken when the order is placed.",
+        "text_he": "התשלום נגבה בזמן ההזמנה.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://phoenixtcg.eu/policies/terms-of-service",
+        "checked_at": "2026-12-28T08:07:13Z",
+        "kind": "retailer_page",
+        "text": "Consumers may withdraw within 14 days of receiving the goods. If the store declines an order, it refunds the full payment.",
+        "text_he": "צרכנים יכולים לחזור בהם תוך 14 יום מקבלת המוצר. אם החנות דוחה הזמנה, היא מחזירה את מלוא התשלום.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-28T07:57:00Z",
     "verified_at": "2026-12-28T07:57:00Z"
   },
@@ -42931,7 +42950,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@tcgroyal.com",
+        "source": {
+          "url": "https://www.tcgroyal.com/terms",
+          "checked_at": "2026-12-28T08:07:13Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.tcgroyal.com/products/naruto-nt-01-enter-naruto-uzumaki-booster-display-24-en",
@@ -42977,8 +43006,30 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.tcgroyal.com/terms",
+          "checked_at": "2026-12-28T08:07:13Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.tcgroyal.com/terms",
+        "checked_at": "2026-12-28T08:07:13Z",
+        "kind": "retailer_page",
+        "text": "Consumers may withdraw within 14 days of receiving the goods and are refunded within 14 days, to the original payment method.",
+        "text_he": "צרכנים יכולים לחזור בהם תוך 14 יום מקבלת המוצר ומקבלים החזר תוך 14 יום, לאמצעי התשלום המקורי.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-28T07:57:00Z",
     "verified_at": "2026-12-28T07:57:00Z"
   },
