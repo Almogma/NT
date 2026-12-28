@@ -34,6 +34,8 @@ Scheduled checks are not real time: shops are read about every hour and a half, 
 
 ## Scheduled monitoring
 
+See [Live stock](LIVE_STOCK.md) for the inventory dashboard, optional priority checks and private Telegram alerts.
+
 `.github/workflows/monitor.yml` runs on the default branch. Each pass reads the pages that are due, publishes `live.json` to the `live-data` branch, and sends alerts. To run a pass by hand:
 
 ```sh

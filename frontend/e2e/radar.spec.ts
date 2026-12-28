@@ -54,7 +54,7 @@ test("Hebrew filters keep the shop when switching sections and clear safely", as
   await expect(page.locator(".radar-item")).toHaveCount(0);
   await page.locator('.radar-tabs a[href*="show=drops"]').click();
   await expect(page).toHaveURL(/shop=nosolomerch/);
-  await page.locator(".radar-filters a").click();
+  await page.locator(".radar .chosen-all").click();
   await expect(page.locator(".radar-item")).toHaveCount(1);
   await expect(page.locator('.radar a[href="https://t.me/tcg_ma_bot?start=radar"]')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

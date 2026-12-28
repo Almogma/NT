@@ -115,10 +115,14 @@ export const radar: View = {
     const time = (r: Row) => Date.parse((current === "restocks" ? r.restock : current === "drops" ? r.drop?.at : null) ?? r.offer.checked_at);
     const rows = filtered.filter((r) => r.groups.includes(current)).sort((a, b) => time(b) - time(a));
     const title = words("Live stock", "מלאי חי");
+    const latest = Math.max(...all.filter((r) => !r.problem).map((r) => Date.parse(r.offer.checked_at)));
+    const summary = Number.isFinite(latest)
+      ? words("Latest successful product check", "בדיקת המוצר המוצלחת האחרונה") + " · " + ago(new Date(latest).toISOString())
+      : liveSummary();
     const reset = link("radar", new URLSearchParams(), { show: current });
     return html`<div class="radar">
-      ${header(title, liveSummary(), outside("https://t.me/tcg_ma_bot?start=radar", html`${icon("telegram")}${words("Telegram alerts", "התראות בטלגרם")}`, "button"))}
-      <p class="radar-note">${words("Enable alerts in the bot’s private chat with", "להפעלת התראות בצ׳אט הפרטי עם הבוט שלחו")} <code dir="ltr">/radar on</code></p>
+      ${header(title, summary, outside("https://t.me/tcg_ma_bot?start=radar", html`${icon("telegram")}${words("Telegram alerts", "התראות בטלגרם")}`, "button"))}
+      <p class="radar-note">${words("Private Telegram alerts ·", "להפעלה בצ׳אט הפרטי בטלגרם ·")} <code dir="ltr">/radar on</code></p>
       <nav class="radar-tabs" aria-label="${title}">${sections.map((s) => {
         const [glyph, en, he] = titles[s];
         return html`<a href="${link("radar", params, { show: s })}" ${current === s && "aria-current=page"}>
@@ -128,7 +132,7 @@ export const radar: View = {
       <p class="radar-note">${words(
         `Availability requires a successful check in the last ${MAX_AGE_MINUTES} minutes. Returns and drops cover ${EVENT_HOURS} hours. Confirm stock and shipping at checkout.`,
         `זמינות מוצגת רק אחרי בדיקה מוצלחת ב־${MAX_AGE_MINUTES} הדקות האחרונות. חזרה למלאי וירידות מחיר מוצגות ל־${EVENT_HOURS} שעות. יש לוודא מלאי ומשלוח בקופה.`)}</p>
-      <form data-filters data-plain class="radar-filters">
+      <form data-filters class="radar-filters">
         <input type="hidden" name="show" value="${current}">
         ${select(words("Shop","חנות"), "shop", choices(all.map((r) => [r.shop.id, r.shop.name])), params)}
         ${select(words("Product","מוצר"), "product", choices(all.map((r) => [r.product.id, r.product.id.toUpperCase()])), params)}
@@ -137,7 +141,6 @@ export const radar: View = {
         <label>${words("Max full price", "מחיר מלא מרבי")} (${currency})<input type="number" min="0" step="0.01" name="max" inputmode="decimal" value="${params.get("max")}"></label>
         <label><input type="checkbox" name="trusted" value="1" ${params.has("trusted") && "checked"}> ${words("Credible shops only", "חנויות אמינות בלבד")}</label>
         <label><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"}> ${t("ship.confirmed")}</label>
-        <a href="${reset}">${t("filter.reset")}</a>
       </form>
       ${rows.length ? html`<ul class="radar-list">${rows.map(row)}</ul>` :
         empty(words("No matching readings in this section.", "אין בדיקות מתאימות בחלק זה."),

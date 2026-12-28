@@ -7,7 +7,7 @@
 
 .radar .page-head { margin: 0; }
 .radar-note, .radar-item { color: var(--ink-2); font-size: .93rem; }
-.radar-note code { font-weight: 700; background: var(--raised); padding: .2em .4em; border-radius: .35em; }
+.radar-note code { white-space: nowrap; font-weight: 700; background: var(--raised); padding: .2em .4em; border-radius: .35em; }
 .radar-tabs { display: grid; gap: .65rem; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 
 .radar-tabs a {
@@ -45,7 +45,6 @@
 .radar-filters label:has(select, [name="max"]) { flex: 1 1 19%; min-width: min(9rem, 100%); }
 .radar-filters select, .radar-filters [name="max"] { width: 100%; display: block; margin-top: .25rem; }
 .radar-filters label:has([type="checkbox"]) { display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; }
-.radar-filters a { margin-inline-start: auto; }
 .radar-list { display: grid; gap: .8rem; }
 .radar-item {
   display: grid;
