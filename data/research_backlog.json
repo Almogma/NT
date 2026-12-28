@@ -1571,5 +1571,27 @@
     "next_step": "Try its product and shipping pages again.",
     "next_step_he": "לנסות שוב את דפי המוצר והמשלוחים שלה.",
     "found_at": "2026-12-28T04:30:00Z"
+  },
+  {
+    "found_at": "2026-12-28T07:57:00Z",
+    "id": "mickey-market-it",
+    "name": "Mickey Market",
+    "country": "IT",
+    "website": "https://mickeymarket.it/",
+    "reason": "Google shows its English NT-01 box as unavailable. Its terms were not read yet.",
+    "reason_he": "גוגל מציג את בוקס NT-01 באנגלית שלה כלא זמין. התנאים שלה עוד לא נקראו.",
+    "next_step": "Read its terms, then its product and shipping pages.",
+    "next_step_he": "לקרוא את התנאים שלה, ואחר כך את דפי המוצר והמשלוחים."
+  },
+  {
+    "found_at": "2026-12-28T07:57:00Z",
+    "id": "cards-central-sg",
+    "name": "Cards Central",
+    "country": "SG",
+    "website": "https://cardscentral.com/",
+    "reason": "A Singapore shop that took NT-01 pre-orders until 27 December 2026. Its terms bar bots.",
+    "reason_he": "חנות בסינגפור שקיבלה הזמנות מוקדמות ל-NT-01 עד 27 בדצמבר 2026. התנאים שלה אוסרים בוטים.",
+    "next_step": "A person can check if it opens another round.",
+    "next_step_he": "אדם יכול לבדוק אם היא פותחת סבב נוסף."
   }
 ]

@@ -2999,5 +2999,95 @@
     "max_per_customer": null,
     "checked_at": "2026-12-28T06:05:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "cardlantis",
+    "price": {
+      "amount": 129.99,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "note": "Pre-orders are not guaranteed. The shop may cut quantities or cancel.",
+    "url": "https://cardlantis.de/products/bandai-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-booster-en-sofort-lieferbar",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "quantity": null,
+    "max_per_customer": null,
+    "checked_at": "2026-12-28T07:57:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "so-geht-tcg",
+    "price": {
+      "amount": 119.76,
+      "currency": "EUR"
+    },
+    "state": "interest_list",
+    "note": "By invitation only. A request does not hold a box.",
+    "url": "https://www.google.com/search?udm=28&gl=de&q=naruto+card+game+NT-01+display+bandai",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "quantity": null,
+    "max_per_customer": null,
+    "checked_at": "2026-12-28T07:57:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "phoenix-tcg-ie",
+    "price": {
+      "amount": 129.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "note": null,
+    "url": "https://phoenixtcg.eu/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-english",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "quantity": null,
+    "max_per_customer": null,
+    "checked_at": "2026-12-28T07:57:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "tcg-royal-si",
+    "price": null,
+    "state": "announced",
+    "note": "Marked \"Coming soon\". Pre-orders are not open yet.",
+    "url": "https://www.tcgroyal.com/products/naruto-nt-01-enter-naruto-uzumaki-booster-display-24-en",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "quantity": null,
+    "max_per_customer": null,
+    "checked_at": "2026-12-28T07:57:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "mago-nerd",
+    "price": null,
+    "state": "preorder",
+    "note": "Shown as available in Google results. The terms bar automated reading, so see the page for price and stock.",
+    "url": "https://www.google.com/search?q=mago+nerd+naruto+card+game+NT-01+booster+box&hl=it&gl=it",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "quantity": null,
+    "max_per_customer": null,
+    "checked_at": "2026-12-28T07:57:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "mayener-fantasyland",
+    "price": {
+      "amount": 149.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "note": "Out of stock. There is a stock notice button.",
+    "url": "https://mayener-fantasyland.de/Naruto-Card-Game-Enter-Naruto-Uzumaki-NT-01-Display-24-Booster-EN",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "quantity": null,
+    "max_per_customer": null,
+    "checked_at": "2026-12-28T07:57:00Z",
+    "status": "unverified"
   }
 ]
