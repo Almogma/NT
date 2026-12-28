@@ -264,9 +264,8 @@ def test_a_short_pass_reads_sitemaps_only_when_shopify_answers(site):
     assert len(after) == 1 and after[0] in sitemaps  # the first refusal ends it
 
     # One has its place early, so it is read also when the time runs out before the others.
-    site.state.quick = [
-        n for n, url in site.urls.items() if n in site.state.sources and "/products/" in url
-    ]
+    offers = [w for w in site.data.watch if w.offer and w.id in site.state.sources]
+    site.state.quick = [w.id for w in offers if "/products/" in str(w.url)]
     asked = short(shop_page("179.99", "OutOfStock"), refusal=503)
     assert [url in sitemaps for url in asked[:4]] == [False, False, True, False]
 
