@@ -28725,7 +28725,7 @@
     "kind": "retailer",
     "website": "https://gtgames.ca/",
     "status": "needs_verification",
-    "naruto_listed": true,
+    "naruto_listed": false,
     "ships_to_israel": null,
     "accepts_paypal": null,
     "wholesale": null,
@@ -28739,23 +28739,13 @@
         "text": "Says it started in 2020 and later opened a shop in Carleton Place, Ontario. Its terms list a second one in Kanata.",
         "text_he": "לדבריה התחילה ב-2020 ואחר כך פתחה חנות ב-Carleton Place, אונטריו. בתקנון שלה מופיעה חנות שנייה ב-Kanata.",
         "quote": null
-      },
-      {
-        "url": "https://gtgames.ca/",
-        "checked_at": "2026-12-27T15:10:00Z",
-        "kind": "retailer_page",
-        "text": "Lists the NT-01 box at CAD 299.99 as a pre-order, sold out.",
-        "text_he": "מציגה בוקס NT-01 ב-299.99 דולר קנדי בהזמנה מוקדמת, אזל.",
-        "quote": null
       }
     ],
     "risks": [],
     "city": "Carleton Place",
     "premises": [],
     "bandai_games": [],
-    "naruto_languages": [
-      "en"
-    ],
+    "naruto_languages": [],
     "sells_cases": null,
     "links": [],
     "payments": [],
