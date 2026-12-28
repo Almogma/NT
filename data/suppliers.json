@@ -45227,6 +45227,15 @@
         "text_he": "אפשר להחזיר מוצר בתוך 14 יום מהמסירה, וההחזר ניתן באותו אמצעי תשלום.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://www.thelabgamestore.com/oroi-chrisis/",
+        "checked_at": "2026-12-28T19:14:27Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays the postage of a return, unless the shop sent the wrong item.",
+        "text_he": "הקונה משלם על משלוח ההחזרה, אלא אם החנות שלחה מוצר לא נכון.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-28T19:05:00Z",
