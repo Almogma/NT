@@ -21,7 +21,7 @@
     ],
     [
       "premium",
-      "premium card collection|プレミアムカードコレクション"
+      "4th anniversary (special )?(set|collection)|4周年記念セット"
     ],
     [
       "accessory",
@@ -202,7 +202,7 @@
   "home_of": {
     "fr": ["FR", "BE", "LU", "MC", "CH"]
   },
-  "other_editions": "simplified chinese|chinese (version|edition)|简体|簡體|korean (version|edition)|한글판",
+  "other_editions": "simplified chinese|chinese (exclusive )?4th|zodiac|chinese (version|edition)|简体|簡體|korean (version|edition)|한글판",
   "kana": "[\\u3041-\\u309f\\u30a1-\\u30fa]",
   "levels": {
     "case": "(?<![a-z])case(?=box|blister)|(?<!card )(?<!deck )(?<!acrylic )(?<!storage )(?<!per )(?<![a-z])cases?(?![a-z])|(?<!per )cart[oó]n(s|e|i|es)?(?![a-z])|kart[oö]ng?s?(?![a-z])|カートン|原箱|一箱|קרטון|קייס",

@@ -140,7 +140,7 @@ function shape(product: Product, unit: string): Html {
       if (inside.length < 2) return at("translate(98 32)", boxShape(theme, code, lang, 26));
       return html`${inside.slice(0, 2).map((deck, i) => at(`translate(${50 + i * 114} 38) scale(.98)`, boxShape(look.by_code[deck] ?? theme, deck, lang, 22)))}`;
     case "premium":
-      return html`${[-16, 0, 16].map((angle, i) => at(`translate(${74 + i * 36} ${38 + Math.abs(i - 1) * 10}) rotate(${angle} 50 170) scale(.92)`, html`<rect x="-4" y="-4" width="108" height="184" rx="8" fill="#f4eee6" />`, face({ ...theme, kanji: ["火", "気", "水"][i]! }, "", lang)))}`;
+      return html`${[-16, 0, 16].map((angle, i) => at(`translate(${74 + i * 36} ${38 + Math.abs(i - 1) * 10}) rotate(${angle} 50 170) scale(.92)`, html`<rect x="-4" y="-4" width="108" height="184" rx="8" fill="#f4eee6" />`, face({ ...theme, kanji: game.id === "naruto" ? ["火", "気", "水"][i]! : theme.kanji }, "", lang)))}`;
     case "single":
       return at("translate(108 34) rotate(3 50 88)", html`<rect x="-4" y="-4" width="108" height="184" rx="8" fill="#f4eee6" />${face(theme, "", lang)}`);
     case "graded":

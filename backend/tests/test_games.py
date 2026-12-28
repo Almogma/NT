@@ -134,3 +134,24 @@ def test_every_set_picture_is_in_the_repository(game):
         assert one["about"]["en"] and one["about"]["he"], one["products"]
         if one["picture"]:
             assert (public / "sets" / one["picture"]["file"]).is_file(), one["products"]
+
+
+@pytest.mark.parametrize(
+    ("title", "product"),
+    [
+        ("One Piece Card Game Japanese 4th Anniversary Set - EN", "anniversary-4-en"),
+        ("ONE PIECE Card Game 4th Anniversary Set Japanese", "anniversary-4-ja"),
+        ("One Piece Chinese 4th Anniversary Set 12 Zodiac", None),
+        ("One Piece OP18 The Dominance of God 4th Anniversary Booster Box EN", "op-18-en"),
+        ("One Piece Card Game Premium Card Collection 25th Edition", None),
+    ],
+)
+def test_the_anniversary_set_is_told_from_what_resembles_it(monkeypatch, title, product):
+    from ntintel import identity
+
+    folder = ROOT / GAMES["one-piece"].data
+    rules = json.loads((folder / "recognition.json").read_text("utf-8"))
+    monkeypatch.setattr(identity, "_rules", lambda: rules)
+    raw = {"products": json.loads((folder / "products.json").read_text("utf-8"))}
+    data = Dataset.model_validate({name: raw.get(name, []) for name in Dataset.model_fields})
+    assert identity.identify(data, title).product == product

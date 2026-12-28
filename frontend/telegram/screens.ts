@@ -29,7 +29,7 @@ const texts = {
   "english": ["🇬🇧 English", "🇬🇧 אנגלית"],
   "japanese": ["🇯🇵 Japanese", "🇯🇵 יפנית"],
   "cases": ["📦 Cases", "📦 קייסים"],
-  "onepiece": ["🏴‍☠️ One Piece blisters", "🏴‍☠️ וואן פיס, בליסטרים"],
+  "onepiece": ["🏴‍☠️ One Piece: blisters, anniversary set", "🏴‍☠️ וואן פיס: בליסטרים וסט יום השנה"],
   "prices": ["💰 Prices", "💰 מחירים"],
   "drops": ["📉 Price drops", "📉 ירידות מחיר"],
   "restocks": ["🔄 Restocks", "🔄 חזרו למלאי"],
