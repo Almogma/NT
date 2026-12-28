@@ -34,10 +34,13 @@ from ntintel.connectors import (
     Listing,
     Unreadable,
     read_codes,
+    read_game_links,
     read_lines,
     read_listing,
+    read_newest_products,
     read_product_links,
     read_site_links,
+    read_sitemap_products,
     says_sold_out,
 )
 from ntintel.credibility import RULES, credibility, open_risks
@@ -89,6 +92,7 @@ PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
 # Of all shops together, in one pass. The games are read one after another from one address.
 SHOP_PAGES = 28 if GAME.id == "naruto" else 10
+SITEMAPS = 4  # in one pass, after everything else: Shopify must not refuse the stock pages for them
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
 SHOPIFY = re.compile(r"/(products|collections|policies|pages)/|/meta\.json$")  # its addresses
 CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
@@ -426,8 +430,13 @@ class Pass:
             awaited = watch.id in self.state.quick and self._was_refused(watch)
             if awaited or source.next_run_at is None or source.next_run_at <= self.now + EARLY:
                 due.append(watch)
-        shops = [w for w in due if w.kind == "retailer"]
         first = datetime.min.replace(tzinfo=UTC)
+        sitemaps = sorted(
+            (w for w in due if w.connector == "product_sitemap"),
+            key=lambda w: self.state.sources[w.id].last_attempt_at or first,
+        )[:SITEMAPS]
+        due = [w for w in due if w.connector != "product_sitemap"]
+        shops = [w for w in due if w.kind == "retailer"]
         refused = {
             w.id
             for w in shops
@@ -444,7 +453,7 @@ class Pass:
         left_out = set() if self.shop_pages is None else {w.id for w in shops[self.shop_pages :]}
         due = [w for w in due if w.id not in left_out]
         again = [w for w in shops if w.id in refused and w.id not in left_out]
-        chosen = _alternate([w for w in due if w.id not in refused]) + again
+        chosen = _alternate([w for w in due if w.id not in refused]) + again + sitemaps
         # A page that is asked for tells about everything on it, so nothing on it has to ask again.
         return [*{w.id: w for first in chosen for w in self._on_page(first)}.values()]
 
@@ -473,7 +482,8 @@ class Pass:
         # Once a day a page is read whole even if it did not change, in case its reader did.
         read_at = [self.state.sources[w.id].read_whole_at for w in self._on_page(watch)]
         old = any(at is None or self.now - at > READ_WHOLE for at in read_at)
-        if old or watch.supplier:
+        # The index of a sitemap stays the same while a product joins one of its lists.
+        if old or watch.supplier or watch.connector == "product_sitemap":
             self.state.etags.pop(str(watch.url), None)
         try:
             page = self._page(str(watch.url))
@@ -481,6 +491,8 @@ class Pass:
                 "product_page": self._read_offer,
                 "official_page": self._read_bandai,
                 "collection_page": self._read_collection,
+                "product_sitemap": self._read_sitemap,
+                "shop_page": self._read_shop_page,
                 "news_feed": self._read_feed,
                 "shipping_countries": self._read_shipping,
                 "shipping_page": self._read_shipping,
@@ -540,6 +552,8 @@ class Pass:
 
     def minutes(self, watch: Watch, quick: bool = True) -> int:
         """How often a page should be read, by how much depends on it now. See `Intervals`."""
+        if watch.connector == "shop_page":
+            return watch.every_minutes  # Short passes read it too, but not as often as they come.
         if quick and self._is_quick(watch):
             soon = self.intervals.quick
             if _shares_a_limit(watch):
@@ -691,16 +705,39 @@ class Pass:
 
     def _read_collection(self, watch: Watch, source: SourceState, page: str) -> None:
         links = read_product_links(page, str(watch.url))
+        self._tell_of_listings(watch, source, {s: ("", url) for s, url in links.items()})
+
+    def _read_sitemap(self, watch: Watch, source: SourceState, page: str) -> None:
+        """A second request, for the one list that new products join."""
+        newest = self._page(read_newest_products(page, str(watch.url)))
+        links = read_sitemap_products(newest, str(watch.url))
+        self._tell_of_listings(watch, source, {s: ("", url) for s, url in links.items()})
+
+    def _read_shop_page(self, watch: Watch, source: SourceState, page: str) -> None:
+        links = read_game_links(page, str(watch.url))
+        self._tell_of_listings(watch, source, {url: (words, url) for url, words in links.items()})
+
+    def _tell_of_listings(
+        self, watch: Watch, source: SourceState, links: dict[str, tuple[str, str]]
+    ) -> None:
+        """What each link says and where it leads, by what is remembered of it."""
         known = source.known
         source.known = [*dict.fromkeys([*(known or []), *links])][-KNOWN_LINES:]
-        if known is None:
-            return  # The first reading is the starting point, not news.
         shop = next((s for s in self.data.suppliers if _same_site(s.website, watch.url)), None)
-        for slug, url in links.items():
-            if slug in known:
+        first = known is None
+        if first and (watch.connector != "product_sitemap" or not shop or shop.naruto_listed):
+            return  # The first reading is the starting point, not news.
+        for key, (title, url) in links.items():
+            if key in (known or []):
                 continue
-            words = re.sub(r"^\d+ |-", " ", slug).strip()
-            found = identify(self.data, "", url=url, country=shop.country if shop else None)
+            words = title or re.sub(r"^\d+ |-", " ", key).strip()
+            found = identify(self.data, title, url=url, country=shop.country if shop else None)
+            if any(w.id == "other_game" for w in found.warnings):
+                continue
+            # A shop that is not known to sell the game may do so already. An old listing of
+            # another Naruto game names no code of this one.
+            if first and found.confidence not in ("certain", "likely"):
+                continue
             case = found.unit is not None and found.unit.endswith("_case")
             name = shop.name if shop else watch.name
             self._add(
@@ -1350,6 +1387,8 @@ class Pass:
 
 def _shares_a_limit(watch: Watch) -> bool:
     """Is it a page of a Shopify shop? Those share servers, so one refusal speaks for them all."""
+    if watch.connector == "product_sitemap":
+        return True
     return watch.kind == "retailer" and bool(SHOPIFY.search(watch.url.path or ""))
 
 

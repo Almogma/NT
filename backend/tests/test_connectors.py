@@ -7,9 +7,12 @@ from ntintel.connectors import (
     Listing,
     Unreadable,
     read_codes,
+    read_game_links,
     read_lines,
     read_listing,
+    read_newest_products,
     read_product_links,
+    read_sitemap_products,
     says_sold_out,
 )
 
@@ -187,3 +190,45 @@ def test_the_page_itself_may_say_that_nothing_can_be_ordered():
     page = "<main><h1>Box</h1><p>{}</p><h2>Related products</h2><p>Out of stock</p></main>"
     assert says_sold_out(page.format("Out of stock"), ["out of stock"])
     assert not says_sold_out(page.format("Pre-order"), ["Out of stock"])
+
+
+def sitemap(*addresses: str) -> str:
+    return "".join(f"<url><loc>{a}</loc></url>" for a in addresses)
+
+
+def test_a_shops_sitemap_leads_to_its_newest_products():
+    base = "https://shop.example/sitemap.xml"
+    newest = "https://shop.example/sitemap_products_10.xml?from=5&amp;to=9"
+    index = sitemap(
+        "https://shop.example/sitemap_products_9.xml?from=1&amp;to=4",
+        newest,
+        "https://elsewhere.example/sitemap_products_11.xml",
+        "https://shop.example/sitemap_pages_12.xml",
+    )
+    assert read_newest_products(index, base) == newest.replace("&amp;", "&")
+    with pytest.raises(Unreadable):
+        read_newest_products("<html></html>", base)
+    box = "https://shop.example/products/naruto-card-game-nt-01-booster-box"
+    listed = sitemap(box, "https://shop.example/products/pikachu")
+    assert read_sitemap_products(listed, base) == {box.rsplit("/", 1)[-1]: box}
+
+
+def test_a_shops_menu_and_lists_show_where_the_game_appears():
+    html = """
+      <a href="http://shop.example/detail.asp?itemid=nar01">Naruto Card Game: NT-01 Booster Case</a>
+      <a href="/trading-card-games/naruto.html"><img></a>
+      <a href="/Naruto-Card-Game-Booster-Box-Preorder/BAN123-BOX">x</a>
+      <a href="/board-games/naruto-ninja-arena">Naruto: Ninja Arena</a>
+      <a href="/products/naruto-kayou-tcg-box">Naruto Kayou TCG</a>
+      <a href="/search?q=naruto+card+game">Naruto Card Game</a>
+      <a href="https://elsewhere.example/naruto-card-game">Naruto Card Game</a>"""
+    assert read_game_links(html, "https://shop.example/new") == {
+        "https://shop.example/detail.asp?itemid=nar01": "Naruto Card Game: NT-01 Booster Case",
+        "https://shop.example/trading-card-games/naruto.html": "trading card games naruto",
+        "https://shop.example/Naruto-Card-Game-Booster-Box-Preorder/BAN123-BOX": (
+            "Naruto Card Game Booster Box Preorder BAN123 BOX"
+        ),
+    }
+    assert read_game_links('<a href="/pikachu">x</a>', "https://shop.example/") == {}
+    with pytest.raises(Unreadable):
+        read_game_links("<p>Just a moment</p>", "https://shop.example/")

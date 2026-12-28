@@ -7,7 +7,17 @@ import pytest
 from pinned import pinned
 
 from ntintel.alerts import Settings
-from ntintel.cloud import ISRAEL, Live, Pass, State, _from_event, load, notify, store
+from ntintel.cloud import (
+    ISRAEL,
+    SITEMAPS,
+    Live,
+    Pass,
+    State,
+    _from_event,
+    load,
+    notify,
+    store,
+)
 from ntintel.dataset import read_dataset
 from ntintel.fetch import FetchError
 
@@ -133,11 +143,14 @@ def test_shops_are_read_a_few_at_a_time_and_left_alone_when_busy(site):
             self.asked.append(url)
             raise FetchError("the site answered 429", 429)
 
-    shops = {str(w.url) for w in site.data.watch if w.kind == "retailer"}
+    def counted(watch) -> bool:  # sitemaps have a limit of their own, and come last
+        return watch.kind == "retailer" and watch.connector != "product_sitemap"
+
+    shops = {str(w.url) for w in site.data.watch if counted(w)}
     first = Pass(site.data, None, State(), Busy(), START, shop_pages=2)
     first.run()
     assert sum(url in shops for url in Busy.asked) == 2
-    read = [w for w in first.read if w.kind == "retailer"]
+    read = [w for w in first.read if counted(w)]
     for watch in read:
         source = first.state.sources[watch.id]
         usual = 2 * timedelta(minutes=first.minutes(watch))
@@ -151,7 +164,7 @@ def test_shops_are_read_a_few_at_a_time_and_left_alone_when_busy(site):
     shopify |= {url for url in shops if "/pages/" in url or url.endswith("/meta.json")}
     assert sum(url in shopify for url in Busy.asked) == 3
     assert any(url in shops - shopify for url in Busy.asked)
-    assert not {w.id for w in read} & {w.id for w in second.read if w.kind == "retailer"}
+    assert not {w.id for w in read} & {w.id for w in second.read if counted(w)}
     assert second.told_to_slow_down()
 
     # Then the next game stops at the first refusal.
@@ -162,7 +175,7 @@ def test_shops_are_read_a_few_at_a_time_and_left_alone_when_busy(site):
     # A refused page never takes the turn of one that was not, however long it waited.
     Busy.asked.clear()
     late = Pass(site.data, first.live, first.state, Busy(), START + timedelta(days=1))
-    order = [w.id for w in late._due() if w.kind == "retailer"]
+    order = [w.id for w in late._due() if counted(w)]
     refused = {i for i in order if late.state.sources[i].last_status == 429}
     assert refused and set(order[-len(refused) :]) == refused
 
@@ -197,6 +210,45 @@ def test_a_new_product_in_a_shop(site):
     assert item.url == "https://www.universetcg.com/products/naruto-card-game-nt-02-case-12-boxes"
 
 
+def test_a_shop_that_starts_to_sell_the_game_is_told_from_its_sitemap(site):
+    home = "https://guubuu.com"
+    site.urls["newest"] = f"{home}/sitemap_products_2.xml?from=1&to=2"
+    index = "".join(f"<loc>{home}/sitemap_products_{n}.xml?from=1&amp;to=2</loc>" for n in (1, 2))
+
+    def pass_with(*slugs):
+        listed = "".join(f"<loc>{home}/products/{slug}</loc>" for slug in slugs)
+        return site.check({"new-at-guubuu-hobby": index, "newest": listed}, hours=3)
+
+    # Of what is there already, only what names a product of this game is told.
+    old = ("naruto-tcg-booster-box", "naruto-card-game-st-01-starter-deck")
+    [item] = [i for i in pass_with(*old).found if i.kind == "new_listing"]
+    assert (item.supplier, item.product, item.unit) == ("guubuu-hobby", "st-01-en", "starter_deck")
+    # Four sitemaps are read in one pass, so this one is due again after the others.
+    found = [i for _ in range(6) for i in pass_with(*old, "naruto-card-game-nt-01").found]
+    [item] = [i for i in found if i.kind == "new_listing"]
+    assert item.url == f"{home}/products/naruto-card-game-nt-01"
+
+
+def test_sitemaps_come_last_and_a_few_at_a_time(site):
+    run = site.check({}, hours=0.5)
+    sitemaps = {str(w.url) for w in site.data.watch if w.connector == "product_sitemap"}
+    first = run.asked[-SITEMAPS:]
+    assert {*first} <= sitemaps and not sitemaps & {*run.asked[:-SITEMAPS]}
+    second = [url for url in site.check({}).asked if url in sitemaps]
+    assert len(second) == SITEMAPS and not {*first} & {*second}
+
+
+def test_a_new_category_in_a_shops_menu(site):
+    menu = '<a href="/trading-card-games/one-piece.html">One Piece</a>'
+    assert news(site.check({"menu-miniature-market": menu})) == []
+    menu += '<a href="/trading-card-games/naruto.html">Naruto</a>'
+    [item] = [
+        i for i in site.check({"menu-miniature-market": menu}).found if i.kind == "new_listing"
+    ]
+    assert item.supplier == "miniature-market"
+    assert item.url == "https://www.miniaturemarket.com/trading-card-games/naruto.html"
+
+
 def test_failures_slow_down_and_are_reported_once(site):
     kinds = []
     for _ in range(7):
@@ -214,8 +266,12 @@ def test_failures_slow_down_and_are_reported_once(site):
 
 def test_pages_are_read_only_when_due_and_only_where_allowed(site):
     first = site.check({}, hours=0.4)
-    allowed = {str(w.url) for w in site.data.watch if w.allowed and w.publish}
-    assert set(first.asked) == allowed
+    allowed = {
+        str(w.url)
+        for w in site.data.watch
+        if w.allowed and w.publish and w.connector != "product_sitemap"
+    }
+    assert set(first.asked[:-SITEMAPS]) == allowed  # the sitemaps take turns
     assert site.urls["shop-gameology"] not in allowed
     page = {NEWS: "<main><p>First article</p></main>"}
     site = Site()

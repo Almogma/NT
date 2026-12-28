@@ -224,6 +224,25 @@ def test_a_new_listing_is_told_even_when_its_stock_is_not_stated(days):
         assert ("push" in made.tags) is told
 
 
+def test_a_first_page_at_a_credible_shop_is_told_even_without_its_package():
+    def pushed(score: int, **about) -> bool:
+        [made] = build(
+            [item(supplier="guubuu-hobby", **about)],
+            [],
+            [],
+            None,
+            card=lambda o: {},
+            shops={"guubuu-hobby": {"id": "guubuu-hobby", "credibility": score}},
+            label=lambda o: WORDS,
+            page=lambda o: "https://site.test",
+            now=NOW,
+        )
+        return "push" in made.tags
+
+    assert pushed(83, product="nt-01-en") and pushed(83, unit="booster_box")
+    assert not pushed(83) and not pushed(69, product="nt-01-en")
+
+
 def test_each_product_of_a_shop_has_its_own_message_up_to_a_few():
     def news(n: int) -> Event:
         card = {"id": f"o{n}", "supplier": {"id": "oupi"}}

@@ -25,6 +25,8 @@ export const evidence = {
   "place.unsupported": ["No", "לא"],
   "place.reverify": ["Has to be checked again", "נדרש אימות מחדש"],
   "place.unknown": ["Not known", "לא ידוע"],
+  "evidence.connector.product_sitemap": ["Reader of a store's newest products", "קורא המוצרים החדשים של חנות"],
+  "evidence.connector.shop_page": ["Reader of a store's menu and lists", "קורא התפריט והרשימות של חנות"],
   "evidence.connector.shipping_countries": ["Checkout country list reader", "קורא רשימת המדינות בקופה"],
   "evidence.connector.official_page": ["Official page reader", "קורא העמודים הרשמיים"],
   "evidence.confidence.high": ["High confidence", "ודאות גבוהה"],
