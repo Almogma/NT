@@ -13,7 +13,6 @@ import { displayCurrency, offerKey, toLead } from "./offers";
 import { pages } from "./pages";
 import { allPosts } from "./finds";
 import { channels } from "./social";
-import { MY_ORDERS } from "./privatepage";
 import { load, save } from "./store";
 import { inStock, storeHas } from "./stock";
 import { plain, typedWords } from "./typed";
@@ -38,7 +37,7 @@ function index(): Entry[] {
   const other = otherLang();
   return [
     ...pages.map((p): Entry => ({ id: `page:${p.path}`, group: "page", label: t(p.title), detail: "", words: p.path, hash: `#/${p.path}` })),
-    { id: "page:orders", group: "page", label: t("nav.orders"), detail: t("nav.orders.note"), words: "orders purchases private הזמנות רכישות", hash: MY_ORDERS, run: () => window.open(MY_ORDERS, "_blank", "noopener") },
+    { id: "page:orders", group: "page", label: t("nav.orders"), detail: t("nav.orders.note"), words: "orders purchases private הזמנות רכישות", hash: "#/orders" },
     { id: "cmd:theme", group: "command", label: t("search.cmd.theme"), detail: "", words: "theme dark light מצב כהה בהיר", run: () => setTheme(isDark() ? "light" : "dark") },
     { id: "cmd:language", group: "command", label: t("search.cmd.language", { name: LANGS[other] }), detail: "", words: "language hebrew english שפה עברית אנגלית", run: () => switchLang(other) },
     { id: "cmd:deal", group: "command", label: t("search.cmd.deal"), detail: "", hash: "#/crm?new=1" },

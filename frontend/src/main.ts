@@ -18,9 +18,8 @@ import { connect } from "./live";
 import { keepFolds } from "./folds";
 import { CURRENCIES, rates, refreshRates } from "./money";
 import { displayCurrency } from "./offers";
-import { MAIN, ON_BAR, pageAt, pages } from "./pages";
+import { MAIN, ON_BAR, ordersPage, pageAt, pages } from "./pages";
 import { mountPalette, openPalette } from "./palette";
-import { MY_ORDERS } from "./privatepage";
 import { load, save } from "./store";
 import { options, params, path, rerender, toast, waiting } from "./view";
 
@@ -38,7 +37,7 @@ function shell(): void {
   const groups = [...new Set(pages.map((p) => p.group))];
   const item = (p: (typeof pages)[number]) =>
     html`<a class="nav" href="#/${p.path}" data-path="${p.path}" title="${t(p.title)}">${icon(p.icon)}<span>${t(p.title)}</span></a>`;
-  const orders = html`<a class="nav my-orders" href="${MY_ORDERS}" target="_blank" rel="noopener noreferrer" title="${t("nav.orders")}. ${t("nav.orders.note")}">${icon("lock")}<span>${t("nav.orders")}<small>${t("nav.orders.note")}</small></span></a>`;
+  const orders = html`<a class="nav my-orders" href="#/orders" data-path="orders" title="${t("nav.orders")}. ${t("nav.orders.note")}">${icon(ordersPage.icon)}<span>${t(ordersPage.title)}<small>${t("nav.orders.note")}</small></span></a>`;
   const slim = load("railSlim", false);
   const mark = logo ? html`<img class="logo" src="${logo.src}" alt="${game.official_name}" width="${logo.width}" height="${logo.height}" />` : html`<img src="./icon.svg" alt="" width="36" height="36" />`;
   document.querySelector("#app")!.innerHTML = String(html`

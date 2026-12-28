@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- My orders open inside the app, in both games, with a password the owner chooses. They are kept outside the site and this repository, and the number of tries is limited ([how](ORDERS.md))
 - The bot does less work each minute. Its queue holds three days instead of seven, apart from news of new shops and what was told, and has no spaces, and the bot writes only the news it does not have yet. A pull request from a branch of this repository is checked once, by its push, so the checks leave more machines to the monitoring
 - Easier to read, in both games. Prices stand in the reader's currency, shekels unless changed, with what the store itself asks in brackets. The menu opens with five pages, and the rest wait in groups that unfold. Home has four doors with true counts. Products stand under their kind, in short rows on a phone. Every score is also said in a word, with a legend. Long price lists show twelve and the rest at a press
 - One turn in three of a whole pass is kept for pages that are not urgent. There were more urgent One Piece pages than turns, so 125 others had not been read since 24 December. One Piece boxes and cases at reliable stores with a server of their own are read in the short passes too

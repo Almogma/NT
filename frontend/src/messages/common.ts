@@ -49,7 +49,7 @@ export const common = {
   "nav.map": ["World map", "מפת עולם"],
   "nav.suppliers": ["Stores", "חנויות"],
   "nav.orders": ["My orders", "ההזמנות שלי"],
-  "nav.orders.note": ["Private page, opens only for its owner", "עמוד פרטי, נפתח רק לבעלים"],
+  "nav.orders.note": ["Opens with a password", "נפתח עם סיסמה"],
   "nav.crm": ["Deals and allocations", "עסקאות והקצאות"],
   "nav.products": ["Products", "מוצרים"],
   "nav.prices": ["Compare prices", "השוואת מחירים"],
