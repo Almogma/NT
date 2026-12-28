@@ -3614,5 +3614,56 @@
     "checked_at": "2026-12-25T09:09:00Z",
     "status": "unverified",
     "title": "ONE PIECE Card Game Booster Pack The Dominance of God OP-18 24Pack Box"
+  },
+  {
+    "supplier": "banana-games",
+    "product": "anniversary-4-en",
+    "unit": "premium",
+    "price": {
+      "amount": 699.95,
+      "currency": "CAD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-4th-anniversary-set-japanese-2027-07-02",
+    "checked_at": "2026-12-28T20:22:00Z",
+    "status": "unverified",
+    "title": "[PREORDER] One Piece Card Game - 4th Anniversary Set (English) - 2027-07-02"
+  },
+  {
+    "supplier": "a-jogar",
+    "product": "anniversary-4-en",
+    "unit": "premium",
+    "price": {
+      "amount": 214.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.ajogar.com/products/one-piece-4th-anniversary-set-english-edition",
+    "checked_at": "2026-12-28T20:22:00Z",
+    "status": "unverified",
+    "title": "One Piece TCG 4th Anniversary Set, English Edition"
+  },
+  {
+    "supplier": "fantasy-sphere",
+    "product": "anniversary-4-en",
+    "unit": "premium",
+    "price": {
+      "amount": 239.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop says its online sales are paused, apart from pre-orders.",
+    "url": "https://www.fantasysphere.net/product/coffret-japanese-4th-anniversary-set-one-piece-cg-anglais-10045952",
+    "checked_at": "2026-12-28T20:22:00Z",
+    "status": "unverified",
+    "title": "Coffret Japanese 4th Anniversary Set EN - One Piece CG"
   }
 ]

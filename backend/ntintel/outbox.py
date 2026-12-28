@@ -93,11 +93,13 @@ OFFICIAL = ("official_update", "new_product", "msrp_published", "msrp_changed")
 
 # What the owner is told of without asking, by their messages of 24 December 2026.
 BLISTERS = ("blister", "blister_case")
-WANTED = BLISTERS if GAME.id == "one-piece" else UNITS
+# On 28 December they asked for the 4th Anniversary Set too: the only premium product there.
+ONE_PIECE = (*BLISTERS, "premium")
+WANTED = ONE_PIECE if GAME.id == "one-piece" else UNITS
 # On 25 December they asked for a message about every shop. So all that a credible shop sells is
 # told and read often, decks and single packs too, while the round-ups keep to boxes and cases.
 SINGLES = ("starter_deck", "starter_set", "double_pack", "booster_pack", "blister", "premium")
-TOLD = BLISTERS if GAME.id == "one-piece" else (*UNITS, *SINGLES)
+TOLD = ONE_PIECE if GAME.id == "one-piece" else (*UNITS, *SINGLES)
 STATES = {
     "in_stock": Text(en="in stock", he="במלאי"),
     "preorder": Text(en="open for pre-order", he="פתוח להזמנה מוקדמת"),

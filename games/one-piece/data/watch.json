@@ -3360,5 +3360,59 @@
     "terms_note": "Not monitored. The site answers the program with 403, so it is left alone. Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": false,
     "status_reliable": true
+  },
+  {
+    "id": "shop-banana-games-anniversary-4-en",
+    "name": "Banana Games: 4th Anniversary Set",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-4th-anniversary-set-japanese-2027-07-02",
+    "every_minutes": 360,
+    "offer": {
+      "supplier": "banana-games",
+      "product": "anniversary-4-en",
+      "unit": "premium"
+    },
+    "terms_url": "https://bananagames.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-a-jogar-anniversary-4-en",
+    "name": "A Jogar: 4th Anniversary Set",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.ajogar.com/products/one-piece-4th-anniversary-set-english-edition",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "a-jogar",
+      "product": "anniversary-4-en",
+      "unit": "premium"
+    },
+    "terms_url": "https://ajogar.es/en/pages/condicoes-gerais-de-venda",
+    "terms_checked_at": "2026-12-24T19:52:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "shop-fantasy-sphere-anniversary-4-en",
+    "name": "Fantasy Sphere: 4th Anniversary Set",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.fantasysphere.net/product/coffret-japanese-4th-anniversary-set-one-piece-cg-anglais-10045952",
+    "every_minutes": 1440,
+    "offer": {
+      "supplier": "fantasy-sphere",
+      "product": "anniversary-4-en",
+      "unit": "premium"
+    },
+    "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+    "terms_checked_at": "2026-12-24T11:13:00Z",
+    "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
   }
 ]
