@@ -72,6 +72,7 @@ from ntintel.msrp import (
     read_official_prices,
 )
 from ntintel.opportunities import Opportunity, Rating
+from ntintel.radar_priority import prioritize
 from ntintel.runs import EVERY_MINUTES
 from ntintel.shipping import Laid
 from ntintel.sites import Sites
@@ -311,8 +312,10 @@ class Pass:
         patience: int = SLOW_DOWN_AFTER,
         intervals: Intervals | None = None,
         quick: bool = False,
+        radar_priority: str = "",
     ) -> None:
         self.quick = quick
+        self.radar_priority = radar_priority
         self.intervals = intervals or Intervals()
         self.data = data
         self.shop_pages = shop_pages  # how many a pass may read; the others wait for the next
@@ -398,9 +401,18 @@ class Pass:
         rank = {name: n // QUICK_PAGES for n, name in enumerate(self.state.quick)}
         first = datetime.min.replace(tzinfo=UTC)
         due, taken = [], Counter()
-        for name in sorted(
+        queue = sorted(
             (n for n in rank if n in watches and n in self.state.sources),
             key=lambda n: (rank[n], self.state.sources[n].last_attempt_at or first),
+        )
+        for name in prioritize(
+            queue,
+            watches,
+            self.state.sources,
+            self.live.history,
+            self.now,
+            self.radar_priority,
+            self.intervals.quick,
         ):
             source, watch = self.state.sources[name], watches[name]
             if self._was_refused(watch):
@@ -1857,6 +1869,7 @@ def main() -> int:
             patience=(0 if resting else 1) if quick else 1 if resting else SLOW_DOWN_AFTER,
             intervals=settings.intervals,
             quick=quick,
+            radar_priority=env.get("NT_RADAR_PRIORITY", ""),
         )
         _read_discord(run, client, env, problems)
         run.run()

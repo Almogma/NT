@@ -48,6 +48,7 @@ jobs:
         working-directory: backend
         env:
           QUICK: "true"
+          NT_RADAR_PRIORITY: ${{ vars.NT_RADAR_PRIORITY }}
           SHOPS_BUSY: ${{ runner.temp }}/shops-busy
           NOTIFY_RULES: ${{ secrets.NOTIFY_RULES }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -69,6 +70,7 @@ jobs:
         working-directory: backend
         env:
           QUICK: "true"
+          NT_RADAR_PRIORITY: ${{ vars.NT_RADAR_PRIORITY }}
           SHOPS_BUSY: ${{ runner.temp }}/shops-busy
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
