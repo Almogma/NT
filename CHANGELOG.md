@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Live Stock Radar, a page of its own in both games: what reliable readings of the last hour show in stock, back in stock, cheaper, open for pre-order and sold out, and which pages need a check. `/radar on` in the bot adds immediate alerts, One Piece boxes and cases included. Short passes read first what sold out or came back lately ([how](LIVE_STOCK.md))
 - What sold out and can be ordered again before its release is called a pre-order that is open again, and only goods in hand are called back in stock. Both stay together on the shelf of what came back and in the bot's /restocks. `python -m ntintel.watch_coverage` lists the offers whose page is not read
 - A reliable store that does not sell Naruto yet is watched for the moment it does. Of 14 stores on Shopify the monitoring reads the newest list in the sitemap, where a product stands as soon as its page exists, and of three others the menu and the list of pre-orders, every 15 minutes. Only stores whose terms and robots.txt allow it
 - More is told without asking, and only from stores scored 70 or more: new listings, openings, returns and cheaper prices of sealed boxes and cases, order deadlines, new stores, new shipping to Israel, and Naruto news. One Piece is told of too, blisters only. News of one store in one pass is one message

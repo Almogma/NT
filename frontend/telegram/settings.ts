@@ -117,7 +117,7 @@ export interface Marks {
 export type Decision = { send: "now" } | { send: "later"; at: number } | { send: "no"; because: string };
 
 /** `waited` is for news that was held already, so its turn has come unless these are quiet hours. */
-export function decide(event: Event, settings: Settings, marks: Marks, now: number, waited = false): Decision {
+export function decide(event: Event, settings: Settings, marks: Marks, now: number, waited = false, radar = false): Decision {
   const no = (because: string): Decision => ({ send: "no", because });
   const { card } = event;
   const shop = card?.supplier?.id ?? event.supplier?.id;
@@ -128,7 +128,7 @@ export function decide(event: Event, settings: Settings, marks: Marks, now: numb
   const wanted = card && (marks.followed.has(card.product.id) || marks.saved.has(card.id));
   if (!wanted) {
     // A price drop of a sealed case is news for whoever asked for sealed cases only.
-    if (!about(event).some((c) => isCategory(c) && settings.categories.includes(c))) return no("category");
+    if (!radar && !about(event).some((c) => isCategory(c) && settings.categories.includes(c))) return no("category");
     if (card && ABOUT_OFFERS.has(event.category)) {
       // What is not known does not pass.
       if (settings.minScore !== null && (card.verification.score ?? -1) < settings.minScore) return no("score");

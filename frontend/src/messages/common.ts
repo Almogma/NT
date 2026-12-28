@@ -41,6 +41,7 @@ export const common = {
   "nav.opportunities": ["Ranked opportunities", "דירוג הזדמנויות"],
   "nav.reports": ["Daily reports", "דוחות יומיים"],
   "nav.agents": ["AI agents", "סוכני AI"],
+  "nav.radar": ["Live stock", "מלאי חי"],
   "nav.feed": ["Intelligence feed", "פיד מודיעין"],
   "nav.feed.short": ["Feed", "פיד"],
   "nav.calendar": ["Calendar", "לוח שנה"],

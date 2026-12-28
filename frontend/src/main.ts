@@ -151,7 +151,7 @@ let led = "";
 let drawn = "";
 let turn = 0;
 /** Pages that would look broken rather than empty in a game that no monitoring reads yet. */
-const NEEDS_MONITORING = new Set(["command", "changes", "opportunities", "reports", "agents", "alerts"]);
+const NEEDS_MONITORING = new Set(["command", "radar", "changes", "opportunities", "reports", "agents", "alerts"]);
 
 async function render(): Promise<void> {
   const mine = ++turn;
@@ -265,15 +265,27 @@ const typing = () =>
   Boolean(document.querySelector("dialog[open]")) ||
   Boolean(document.activeElement?.closest("main input, main textarea, main select"));
 const busy = () => path() === "calculator" || typing();
+/** A filter that was chosen a while ago keeps the focus, and would otherwise stop the stock page from ever being drawn again. */
+const FORGOTTEN = 45_000;
+let touched = 0;
+for (const kind of ["pointerdown", "keydown", "input", "focusin"]) document.addEventListener(kind, () => (touched = Date.now()), true);
+const restingFilter = (): HTMLFormElement | null =>
+  path() === "radar" && !document.querySelector("dialog[open]") && Date.now() - touched >= FORGOTTEN
+    ? document.activeElement?.closest<HTMLFormElement>("main [data-filters]") ?? null
+    : null;
 
 connect((news) => {
   record();
-  if (!busy()) void render();
+  const resting = restingFilter();
+  if (resting) {
+    const last = touched;
+    void applyFilters(resting).then(() => (touched = last)); // Giving the focus back is not the reader's touch.
+  } else if (!busy()) void render();
   if (news[0]) {
     const text = news.length === 1 ? pick(news[0].title) : t("feed.news", { n: news.length });
     toast(text, { label: t("feed.open"), run: () => (location.hash = "#/feed") });
   }
-});
+}, () => path() === "radar");
 
 /** The agents publish on their own schedule, apart from the live readings. */
 const followAgents = () =>

@@ -51,6 +51,7 @@ export const live = {
   everyMinutes: null as number | null,
   worker: "stopped" as "running" | "late" | "stopped" | "lost",
   sources: [] as SourceHealth[],
+  readings: [] as CloudOffer[],
   feed: [] as FeedItem[],
   history: [] as History[],
   channels: [] as CloudChannel[],
@@ -113,7 +114,7 @@ async function refreshLocal(): Promise<FeedItem[]> {
     get<CloudOffer[]>("offers"),
   ]);
   const news = takeFeed(items.map((i) => ({ ...i, id: String(i.id), title: { en: i.title, he: i.title }, product: null, supplier: null, unit: null, country: null, price: null, premium: null, previous_premium: null, wholesale: false })));
-  Object.assign(live, { connected: true, from: "local", worker: status.worker, trusted: status.worker === "running", sources: status.sources });
+  Object.assign(live, { connected: true, from: "local", worker: status.worker, trusted: status.worker === "running", sources: status.sources, readings: current });
   applyReadings(current);
   return news;
 }
@@ -130,7 +131,7 @@ async function refreshCloud(): Promise<FeedItem[]> {
   const worker = pulse(pass);
   Object.assign(live, {
     connected: true, from: "cloud", worker, trusted: worker === "running", ranAt: pass.ran_at, everyMinutes: pass.every_minutes,
-    sources: pass.sources, channels: pass.channels, problems: pass.problems, health: pass.health ?? null,
+    sources: pass.sources, readings: pass.offers, channels: pass.channels, problems: pass.problems, health: pass.health ?? null,
     history: pass.history.map((h: CloudHistory): History => ({ ...h, points: h.points.map((p) => ({ at: p.at, state: p.state, price: money(p.price_minor, p.currency) })) })),
   });
   applyReadings(pass.offers);
@@ -142,7 +143,7 @@ async function refreshCloud(): Promise<FeedItem[]> {
 const CLOUD_EVERY = 5 * 60_000;
 
 /** Follows a backend that serves this page, and otherwise what the scheduled job publishes. */
-export function connect(onChange: (news: FeedItem[]) => void): void {
+export function connect(onChange: (news: FeedItem[]) => void, onRadar = () => false): void {
   function lost(): void {
     if (live.worker === "lost") return;
     Object.assign(live, { worker: "lost", trusted: false });
@@ -154,20 +155,36 @@ export function connect(onChange: (news: FeedItem[]) => void): void {
     stream.addEventListener("change", update);
     stream.addEventListener("open", () => live.worker === "lost" && update());
     stream.addEventListener("error", lost);
+    // A quiet local feed still needs to age out its last successful reading.
+    setInterval(() => {
+      if (onRadar() && document.visibilityState === "visible") onChange([]);
+    }, 60_000);
   }
   function followCloud(): void {
+    let checking = false;
+    let last = -Infinity;
     const update = () => {
-      if (document.visibilityState !== "visible") return;
+      if (checking || document.visibilityState !== "visible") return;
+      checking = true;
+      last = performance.now();
       // Offline or unreachable: what was read before stays, and its age says how old it is.
       refreshCloud().then((news) => live.connected && onChange(news)).catch(() => {
         if (live.connected && live.trusted && live.ranAt && pulse({ ran_at: live.ranAt, every_minutes: live.everyMinutes! }) !== "running") {
           Object.assign(live, { worker: "late", trusted: false });
           onChange([]);
+        } else if (onRadar()) {
+          onChange([]); // Expire individual readings even when the next file is unreachable.
         }
-      });
+      }).finally(() => { checking = false; });
+    };
+    // Poll only the shared publication. Visiting the radar never contacts a shop.
+    const tick = () => {
+      const interval = onRadar() ? 60_000 : CLOUD_EVERY;
+      if (performance.now() - last >= interval - 100) update();
     };
     update();
-    setInterval(update, CLOUD_EVERY);
+    setInterval(tick, 60_000);
+    window.addEventListener("hashchange", tick);
     document.addEventListener("visibilitychange", update);
   }
   if (location.hostname.endsWith(".github.io") || game.live === null) return followCloud();
