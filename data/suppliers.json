@@ -43763,5 +43763,171 @@
     ],
     "discovered_at": "2026-12-28T09:24:00Z",
     "verified_at": "2026-12-28T09:24:00Z"
+  },
+  {
+    "id": "sharkard-it",
+    "name": "Sharkard",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://sharkard.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "sharkard@sgdrinfo.com",
+        "source": {
+          "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+          "checked_at": "2026-12-28T12:03:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+39 353 488 2106",
+        "source": {
+          "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+          "checked_at": "2026-12-28T12:03:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+        "checked_at": "2026-12-28T12:03:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at EUR 200 as an open pre-order, for release on 25 June 2027.",
+        "text_he": "מציגה בוקס NT-01 באנגלית ב-200 אירו בהזמנה מוקדמת פתוחה, להשקה ב-25 ביוני 2027.",
+        "quote": null
+      },
+      {
+        "url": "https://sharkard.com/policies/terms-of-service",
+        "checked_at": "2026-12-28T12:03:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company SGDR S.N.C., tax number 01493630451.",
+        "text_he": "מציינת את החברה SGDR S.N.C., מספר מס 01493630451.",
+        "quote": null
+      },
+      {
+        "url": "https://locator.wizards.com/search?distance=10&page=1&query=viale+malaspina+1%2F5%2C+Fosdinovo%2C+Massa+Carrara%2C+54035%2C+Italy&searchType=stores&storeId=19576",
+        "checked_at": "2026-12-28T12:03:00Z",
+        "kind": "third_party_report",
+        "text": "Wizards of the Coast lists it in its store locator.",
+        "text_he": "Wizards of the Coast מציגה אותה באיתור החנויות שלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Fosdinovo",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://sharkard.com/policies/terms-of-service",
+          "checked_at": "2026-12-28T12:03:00Z",
+          "kind": "retailer_page",
+          "text": "Delivers only in Italy, so not to Israel. Orders to other countries are cancelled and refunded.",
+          "text_he": "שולחת רק בתוך איטליה, ולכן לא לישראל. הזמנות למדינות אחרות מבוטלות ומוחזרות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://sharkard.com/policies/terms-of-service",
+            "checked_at": "2026-12-28T12:03:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers only in Italy.",
+            "text_he": "שולחת רק בתוך איטליה.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+          "checked_at": "2026-12-28T12:03:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is shown on the product page.",
+          "text_he": "PayPal מופיע בעמוד המוצר.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+          "checked_at": "2026-12-28T12:03:00Z",
+          "kind": "retailer_page",
+          "text": "Cards are shown on the product page.",
+          "text_he": "כרטיסי אשראי מופיעים בעמוד המוצר.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+          "checked_at": "2026-12-28T12:03:00Z",
+          "kind": "retailer_page",
+          "text": "Klarna is shown on the product page.",
+          "text_he": "Klarna מופיע בעמוד המוצר.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://sharkard.com/policies/terms-of-service",
+        "checked_at": "2026-12-28T12:03:00Z",
+        "kind": "retailer_page",
+        "text": "If a pre-order is delayed, the buyer can wait, change it or cancel it at no cost.",
+        "text_he": "אם הזמנה מוקדמת מתעכבת, הקונה יכול להמתין, לשנות או לבטל בלי עלות.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://sharkard.com/policies/terms-of-service",
+        "checked_at": "2026-12-28T12:03:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled before it is prepared or shipped, with a refund within 14 days.",
+        "text_he": "אפשר לבטל הזמנה לפני שהיא נארזת או נשלחת, עם החזר בתוך 14 יום.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-28T12:03:00Z",
+    "verified_at": "2026-12-28T12:03:00Z"
   }
 ]
