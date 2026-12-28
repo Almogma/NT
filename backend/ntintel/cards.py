@@ -12,7 +12,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.dataset import Dataset, Supplier
 from ntintel.games import GAME
-from ntintel.hot import Reviews, boosts, premium_of, read_reviews
+from ntintel.hot import CREDIBLE_SHOP, Reviews, boosts, premium_of, read_reviews
 from ntintel.items import Text
 from ntintel.opportunities import Opportunity, Rating, shekels
 from ntintel.shipping import reaches_warehouse
@@ -160,10 +160,11 @@ class Deck:
 
     def deal(self, items: list[Opportunity], recent: list[Card]) -> Cards:
         rates = {c: round(1 / self.rates[c], 4) for c in CURRENCIES if self.rates.get(c)}
+        cards = [self.card(i) for i in items if i.stage in ("pending", "active")]
         return Cards(
             generated_at=self.now,
             rates=rates,
-            cards=[self.card(i) for i in items if i.stage in ("pending", "active")],
+            cards=[c for c in cards if _is_shown(c) or _is_measure(c, cards)],
             suppliers=[self.known[s.id] for s in self.data.suppliers if s.status != "blacklisted"],
             products=[self._product(p) for p in self.data.products],
             releases=self._releases(),
@@ -203,6 +204,23 @@ class Deck:
             }
             for e in ahead
         ]
+
+
+def _is_shown(card: Card) -> bool:
+    """The bot lists only shops with a good score, and has 10 milliseconds to read the file."""
+    return (card["supplier"]["credibility"] or 0) >= CREDIBLE_SHOP
+
+
+def _is_measure(card: Card, cards: list[Card]) -> bool:
+    """The bot compares a post's price with the reference on any card of the same product. Where no
+    shown card has one, the first other card that does is kept for that."""
+
+    def same(other: Card) -> bool:
+        ours, its = card["product"], other["product"]
+        return (ours["id"], ours["unit"]) == (its["id"], its["unit"])
+
+    having = [c for c in cards if same(c) and c["price"]["reference"]]
+    return bool(having) and having[0] is card and not any(map(_is_shown, having))
 
 
 def _said(said) -> Card:
