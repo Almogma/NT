@@ -18786,5 +18786,231 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "sharkard-it",
+  "checked_at": "2026-12-28T12:32:22Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/01493630451",
+    "checked_at": "2026-12-28T12:32:22Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for SGDR S.N.C. at Viale Malaspina 1/5, Fosdinovo, as the store states.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם SGDR S.N.C. ב-Viale Malaspina 1/5, Fosdinovo, כמו שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://sharkard.com/policies/terms-of-service",
+    "checked_at": "2026-12-28T12:32:22Z",
+    "kind": "supplier_document",
+    "text": "The terms name SGDR S.N.C. with an address and a VAT number.",
+    "text_he": "התקנון מציין את SGDR S.N.C. עם כתובת ומספר מע\"מ.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://binami.io/en/place/63b76b04-accd-4110-a483-4f4ea056dd9e",
+    "checked_at": "2026-12-28T12:32:22Z",
+    "kind": "third_party_report",
+    "text": "A map of card stores lists weekly store tournaments of Bandai's One Piece and Dragon Ball games there in December 2026.",
+    "text_he": "מפה של חנויות קלפים מציגה שם טורנירים שבועיים של משחקי One Piece ו-Dragon Ball של Bandai בדצמבר 2026.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/sharkard.com",
+    "checked_at": "2026-12-28T12:32:22Z",
+    "kind": "third_party_report",
+    "text": "The address sharkard.com was registered on 2025-09-26.",
+    "text_he": "הכתובת sharkard.com נרשמה בתאריך 2025-09-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-09-26"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-28T12:32:22Z"
+   }
+  ]
+ },
+ {
+  "supplier": "coolstuffinc",
+  "checked_at": "2026-12-28T12:42:46Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.coolstuffinc.com",
+    "rating": 1.8,
+    "scale": 5,
+    "count": 83,
+    "recent_count": 13,
+    "one_star_percent": 68,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers say single cards sold as near mint came worn or damaged.",
+      "text_he": "כמה קונים כותבים שקלפים בודדים שנמכרו כמעט חדשים הגיעו שחוקים או פגומים.",
+      "latest": "2026-06",
+      "cards": true
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers got card orders of USD 200 and more without protection.",
+      "text_he": "שני קונים קיבלו הזמנות קלפים של 200 דולר ומעלה בלי הגנה.",
+      "latest": "2026-10",
+      "cards": true
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers describe late, lost or misdelivered parcels.",
+      "text_he": "כמה קונים מתארים חבילות שאיחרו, אבדו או נמסרו לכתובת שגויה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer says two orders were cancelled without notice.",
+      "text_he": "קונה אחד כותב ששתי הזמנות בוטלו בלי הודעה.",
+      "latest": "2025-10"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "A few buyers praise fast shipping, packing and prices.",
+      "text_he": "קונים מעטים משבחים משלוח מהיר, אריזה ומחירים.",
+      "latest": "2026-10"
+     }
+    ],
+    "checked_at": "2026-12-28T12:42:46Z",
+    "as_of": "2026-12-28T12:42:46Z",
+    "caution": {
+     "en": "Some of the bad reviews are about goods such as clothes and gadgets, and may be meant for another shop. We read about 45, and none named a pre-order.",
+     "he": "חלק מהביקורות הרעות הן על מוצרים כמו בגדים וגאדג'טים, וייתכן שהן מיועדות לחנות אחרת. קראנו כ-45, ואף אחת לא הזכירה הזמנה מוקדמת."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.smartcustomer.com/reviews/coolstuffinc.com",
+    "rating": 2.5,
+    "scale": 5,
+    "count": 10,
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer of 15 years says an order of more than USD 1,000 was cancelled without notice, and refunded only after asking.",
+      "text_he": "קונה של 15 שנה כותב שהזמנה של יותר מ-1,000 דולר בוטלה בלי הודעה, והכסף הוחזר רק אחרי פנייה.",
+      "latest": "2024-02"
+     }
+    ],
+    "checked_at": "2026-12-28T12:42:46Z",
+    "as_of": "2026-12-28T12:42:46Z",
+    "caution": {
+     "en": "Ten reviews since 2010.",
+     "he": "עשר ביקורות מאז 2010."
+    }
+   },
+   {
+    "platform": "google",
+    "url": "https://www.keepupcards.com/shop/cool-stuff-games-maitland-maitland-fl",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 915,
+    "themes": [],
+    "checked_at": "2026-12-28T12:42:46Z",
+    "as_of": "2026-12-28T12:42:46Z",
+    "caution": {
+     "en": "Google rating, as quoted by a directory, of the physical store in Maitland. It is not about online orders.",
+     "he": "דירוג Google, כפי שמדריך חנויות מצטט אותו, של החנות הפיזית במייטלנד. הוא לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "google",
+    "url": "https://www.keepupcards.com/shop/cool-stuff-games-hollywood-hollywood-fl",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 388,
+    "themes": [],
+    "checked_at": "2026-12-28T12:42:46Z",
+    "as_of": "2026-12-28T12:42:46Z",
+    "caution": {
+     "en": "Google rating, as quoted by a directory, of the physical store in Hollywood. It is not about online orders.",
+     "he": "דירוג Google, כפי שמדריך חנויות מצטט אותו, של החנות הפיזית בהוליווד, פלורידה. הוא לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "google",
+    "url": "https://www.keepupcards.com/shop/cool-stuff-games-tampa-tampa-fl",
+    "rating": 4.3,
+    "scale": 5,
+    "count": 506,
+    "themes": [],
+    "checked_at": "2026-12-28T12:42:46Z",
+    "as_of": "2026-12-28T12:42:46Z",
+    "caution": {
+     "en": "Google rating, as quoted by a directory, of the physical store in Tampa. It is not about online orders.",
+     "he": "דירוג Google, כפי שמדריך חנויות מצטט אותו, של החנות הפיזית בטמפה. הוא לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/us/fl/maitland/profile/collectibles/cool-stuff-games-0733-12003241",
+    "checked_at": "2026-12-28T12:42:46Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau says the business started in January 2002. It is accredited since 2004 and rated A+, with three complaints in three years, all answered.",
+    "text_he": "ארגון הצרכנות BBB כותב שהעסק התחיל בינואר 2002. הוא מוכר מאז 2004 ומדורג A+, עם שלוש תלונות בשלוש שנים, וכולן נענו.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2002-01-02"
+   },
+   {
+    "url": "https://www.bbb.org/us/fl/maitland/profile/collectibles/cool-stuff-games-0733-12003241",
+    "checked_at": "2026-12-28T12:42:46Z",
+    "kind": "third_party_report",
+    "text": "The BBB lists it at 8550 S US Highway 17/92, Maitland, Florida, the address of its store there.",
+    "text_he": "ה-BBB מציג אותה ב-8550 S US Highway 17/92, מייטלנד, פלורידה, כתובת החנות שלה שם.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/coolstuffinc.com",
+    "checked_at": "2026-10-14T08:54:00Z",
+    "kind": "third_party_report",
+    "text": "The address coolstuffinc.com was registered on 2001-12-27.",
+    "text_he": "הכתובת coolstuffinc.com נרשמה בתאריך 2001-12-27.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2001-12-27"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/www.coolstuffinc.com",
+    "checked_at": "2026-12-28T12:42:46Z",
+    "kind": "third_party_report",
+    "text": "Trustpilot says the shop has not replied to its negative reviews.",
+    "text_he": "ב-Trustpilot כתוב שהחנות לא ענתה לביקורות השליליות.",
+    "rule": "complaints_unanswered",
+    "severity": 2
+   }
+  ],
+  "searched": []
  }
 ]
