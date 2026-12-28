@@ -45464,5 +45464,148 @@
       "insurance": null,
       "tracking": null
     }
+  },
+  {
+    "id": "pixelheart-fr",
+    "name": "PixelHeart",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.pixelheart.eu/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.pixelheart.eu/en/produit/naruto-card-game-by-bandai-worldwide-launch-summer-2027-english/",
+        "checked_at": "2026-12-28T21:05:00Z",
+        "kind": "retailer_page",
+        "text": "Lists a box of Bandai's Naruto Card Game in English and one in French at EUR 179.99 each. Both were out of stock, and the pages do not say how many packs are inside.",
+        "text_he": "מציגה בוקס של משחק הקלפים של נארוטו מבית Bandai באנגלית ועוד אחד בצרפתית, ב-179.99 אירו כל אחד. שניהם אזלו, והעמודים לא אומרים כמה חבילות יש בפנים.",
+        "quote": null
+      },
+      {
+        "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+        "checked_at": "2026-12-28T21:05:00Z",
+        "kind": "retailer_page",
+        "text": "Pixel Heart SAS, company number 844 350 918 in Marseille. It also publishes video games.",
+        "text_he": "Pixel Heart SAS, מספר חברה 844 350 918 במרסיי. היא גם מוציאה לאור משחקי וידאו.",
+        "quote": null
+      },
+      {
+        "url": "https://www.trustpilot.com/review/pixelheart.eu",
+        "checked_at": "2026-12-28T21:05:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.5 on Trustpilot, from 85 reviews in the last 12 months. One buyer says it did not answer a request to cancel a pre-order.",
+        "text_he": "דירוג 4.5 ב-Trustpilot, מ-85 ביקורות ב-12 החודשים האחרונים. קונה אחד כותב שלא ענו לו על בקשה לבטל הזמנה מוקדמת.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Marseille",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en",
+      "fr"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.pixelheart.eu/en/faq/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+          "checked_at": "2026-12-28T21:05:00Z",
+          "kind": "retailer_page",
+          "text": "Its terms give delivery to France, Belgium and Luxembourg, and a quote on request for other EU countries. Israel is not mentioned.",
+          "text_he": "התנאים שלה מפרטים משלוח לצרפת, לבלגיה וללוקסמבורג, והצעת מחיר לפי בקשה לשאר מדינות האיחוד האירופי. ישראל לא מוזכרת.",
+          "quote": null
+        },
+        {
+          "url": "https://www.pixelheart.eu/en/suspension-of-shipment-usa/",
+          "checked_at": "2026-12-28T21:05:00Z",
+          "kind": "retailer_page",
+          "text": "Stopped shipping to the United States in August 2025. No notice that it started again was found.",
+          "text_he": "הפסיקה לשלוח לארצות הברית באוגוסט 2025. לא נמצאה הודעה שחזרה לשלוח.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+          "checked_at": "2026-12-28T21:05:00Z",
+          "kind": "retailer_page",
+          "text": "Takes bank cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+          "checked_at": "2026-12-28T21:05:00Z",
+          "kind": "retailer_page",
+          "text": "Takes PayPal.",
+          "text_he": "מקבלת PayPal.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+          "checked_at": "2026-12-28T21:05:00Z",
+          "kind": "retailer_page",
+          "text": "Takes bank transfer.",
+          "text_he": "מקבלת העברה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+        "checked_at": "2026-12-28T21:05:00Z",
+        "kind": "retailer_page",
+        "text": "A withdrawal is refunded within 30 days of the request, once the goods are back and checked.",
+        "text_he": "החזר על ביטול ניתן בתוך 30 יום מהבקשה, אחרי שהמוצר חזר ונבדק.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+        "checked_at": "2026-12-28T21:05:00Z",
+        "kind": "retailer_page",
+        "text": "An order that is more than seven working days late can be cancelled.",
+        "text_he": "אפשר לבטל הזמנה שמאחרת ביותר משבעה ימי עסקים.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-28T21:05:00Z",
+    "verified_at": "2026-12-28T21:05:00Z"
   }
 ]
