@@ -6917,21 +6917,21 @@
  },
  {
   "supplier": "athens-collectibles",
-  "checked_at": "2026-12-28T18:55:28Z",
+  "checked_at": "2026-12-28T19:12:48Z",
   "reviews": [
    {
     "platform": "google",
-    "url": "https://www.top100ofgreece.eu/company/1451939/athens-collectibles",
-    "rating": 4.9,
+    "url": "https://www.google.com/maps/search/?api=1&query=Athens+Collectibles+Leosthenous+3",
+    "rating": 4.6,
     "scale": 5,
-    "count": 85,
+    "count": 199,
     "invited": null,
     "themes": [],
-    "checked_at": "2026-12-28T18:55:28Z",
-    "as_of": "2026-12-28T18:55:28Z",
+    "checked_at": "2026-12-28T19:12:00Z",
+    "as_of": "2026-12-28T19:12:00Z",
     "caution": {
-     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
-     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+     "en": "Google Maps rating of one of its stores, at Leosthenous 3. We could not read the reviews themselves, and it does not say how online orders go.",
+     "he": "דירוג Google Maps של אחת החנויות שלה, ב-Leosthenous 3. לא יכולנו לקרוא את הביקורות עצמן, והוא לא אומר איך הולכות הזמנות באתר."
     }
    }
   ],
@@ -19504,8 +19504,24 @@
  },
  {
   "supplier": "anime-house-gr",
-  "checked_at": "2026-12-28T18:55:28Z",
-  "reviews": [],
+  "checked_at": "2026-12-28T19:12:48Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/?api=1&query=AnimeHouse+Kallidopoulou+26+Thessaloniki",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 302,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T19:12:00Z",
+    "as_of": "2026-12-28T19:12:00Z",
+    "caution": {
+     "en": "Google Maps rating of the physical store. We could not read the reviews themselves, and it does not say how online orders go.",
+     "he": "דירוג Google Maps של החנות הפיזית. לא יכולנו לקרוא את הביקורות עצמן, והוא לא אומר איך הולכות הזמנות באתר."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/101849414",
