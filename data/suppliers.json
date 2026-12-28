@@ -43113,5 +43113,174 @@
     "terms": [],
     "discovered_at": "2026-12-28T07:57:00Z",
     "verified_at": "2026-12-28T07:57:00Z"
+  },
+  {
+    "id": "avolounge",
+    "name": "Avolounge",
+    "country": "SG",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://avol.sg/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://avol.sg/products/naruto-trading-card-game",
+        "checked_at": "2026-12-28T08:54:00Z",
+        "kind": "retailer_page",
+        "text": "Lists English NT-01 packs only as a full case of 288 packs, at SGD 2,160, with a pre-order deadline of 28 December 2026. The same page is also labelled sold out.",
+        "text_he": "מציגה חבילות NT-01 באנגלית רק כקייס שלם של 288 חבילות, ב-2,160 דולר סינגפורי, עם מועד אחרון להזמנה ב-28 בדצמבר 2026. באותו עמוד כתוב גם שהמוצר אזל.",
+        "quote": null
+      },
+      {
+        "url": "https://avol.sg/search?q=naruto+card+game",
+        "checked_at": "2026-12-28T08:54:00Z",
+        "kind": "retailer_page",
+        "text": "It mainly sells collectible statues.",
+        "text_he": "היא מוכרת בעיקר פסלי אספנות.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Singapore",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://avol.sg/products/naruto-trading-card-game"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://avol.sg/products/naruto-trading-card-game",
+        "checked_at": "2026-12-28T08:54:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order cannot be cancelled or reduced.",
+        "text_he": "אי אפשר לבטל או להקטין הזמנה מוקדמת.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://avol.sg/products/naruto-trading-card-game",
+        "checked_at": "2026-12-28T08:54:00Z",
+        "kind": "retailer_page",
+        "text": "Supply depends on what its distributor allocates and may arrive up to six months after release.",
+        "text_he": "האספקה תלויה בהקצאה של המפיץ ויכולה להגיע עד חצי שנה אחרי ההשקה.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-28T08:54:00Z",
+    "verified_at": "2026-12-28T08:54:00Z"
+  },
+  {
+    "id": "kingdom-of-the-titans",
+    "name": "Kingdom of the Titans",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.kingdomtitans.ca/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.kingdomtitans.ca/search?q=naruto+card+game&type=product",
+        "checked_at": "2026-12-28T08:54:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at CAD 449.99 and the case of 12 at CAD 5,399.99, both as pre-orders.",
+        "text_he": "מציגה בוקס NT-01 באנגלית ב-449.99 דולר קנדי וקייס של 12 ב-5,399.99 דולר קנדי, שניהם בהזמנה מוקדמת.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Chicoutimi",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.kingdomtitans.ca/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-display-en"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://kingdomtitans.ca/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://kingdomtitans.ca/policies/shipping-policy",
+          "checked_at": "2026-12-28T08:54:00Z",
+          "kind": "retailer_page",
+          "text": "Ships only to Canada and the United States, so not to Israel.",
+          "text_he": "שולחת רק לקנדה ולארה״ב, ולכן לא לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://kingdomtitans.ca/policies/shipping-policy",
+            "checked_at": "2026-12-28T08:54:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to the United States.",
+            "text_he": "שולחת לארה״ב.",
+            "quote": null
+          }
+        ],
+        "cost": {
+          "url": "https://kingdomtitans.ca/policies/shipping-policy",
+          "checked_at": "2026-12-28T08:54:00Z",
+          "kind": "retailer_page",
+          "text": "CAD 12.99, or free for orders over CAD 199.",
+          "text_he": "12.99 דולר קנדי, או חינם בהזמנה מעל 199 דולר קנדי.",
+          "quote": null
+        }
+      }
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-28T08:54:00Z",
+    "verified_at": "2026-12-28T08:54:00Z"
   }
 ]
