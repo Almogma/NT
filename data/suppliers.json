@@ -45603,6 +45603,15 @@
         "text_he": "אפשר לבטל הזמנה שמאחרת ביותר משבעה ימי עסקים.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+        "checked_at": "2026-12-28T21:12:24Z",
+        "kind": "retailer_page",
+        "text": "The terms do not say when a pre-order is charged. If a product becomes unavailable, the buyer may take an equivalent or a refund within 30 days.",
+        "text_he": "התנאים לא אומרים מתי מחייבים על הזמנה מוקדמת. אם מוצר לא זמין, הקונה יכול לקבל מוצר דומה או החזר תוך 30 יום.",
+        "quote": null,
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-28T21:05:00Z",
