@@ -22,7 +22,7 @@ from ntintel.games import GAME
 from ntintel.history import Change
 from ntintel.items import Item, Text
 from ntintel.opportunities import Rating
-from ntintel.outbox import MOST_AT_ONCE, Event, Outbox, build
+from ntintel.outbox import MOST_AT_ONCE, Event, Outbox, _never_told, build
 from ntintel.review import Review
 
 HOUR = timedelta(hours=1)
@@ -65,11 +65,31 @@ def make(found, changes=(), ranked=(), earlier=None):
     )
 
 
-def test_an_event_is_kept_a_week_and_never_added_twice():
+def test_an_event_is_kept_three_days_and_never_added_twice():
     box = Outbox(generated_at=NOW)
     assert box.add([event()], 24 * HOUR, NOW) == 0
     assert box.add([event()], 24 * HOUR, NOW) == 1
     assert [e.id for e in box.events] == ["a"]
+    box.add([], 24 * HOUR, NOW + timedelta(days=2))
+    assert len(box.events) == 1
+    box.add([], 24 * 5 * HOUR, NOW + timedelta(days=4))  # a longer rest needs a longer memory
+    assert len(box.events) == 1
+    box.add([], 24 * HOUR, NOW + timedelta(days=4))
+    assert box.events == []
+
+
+def test_a_shop_that_is_scored_days_after_it_was_added_is_still_told_once():
+    """The owner asked for this on 25 December."""
+    kept = [
+        event(id="added", key="new_supplier:turol", ref="turol"),
+        event(id="scored", key="credible:other"),
+        event(id="pushed", key="offer:x", tags=["push"]),
+    ]
+    box = Outbox(generated_at=NOW)
+    box.add([*kept, event(id="plain", key="offer:y")], 24 * HOUR, NOW)
+    box.add([], 24 * HOUR, NOW + timedelta(days=5))
+    assert {e.id for e in box.events} == {"added", "scored", "pushed"}
+    assert _never_told(box.events) == {"turol"}
     box.add([], 24 * HOUR, NOW + timedelta(days=8))
     assert box.events == []
 

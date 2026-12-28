@@ -37,7 +37,13 @@ export class Store {
   /** Keeps what is new. The same event read twice stays one row. News from before `since` is history. */
   async add(events: Event[], since: string): Promise<void> {
     if (!events.length) return;
-    const rows = events.map((e) => ({ id: e.id, key: e.key, at: e.at, category: e.category, json: JSON.stringify(e) }));
+    // The file holds days of news, and nearly all of it is here already. Writing it all again took most of the 10 ms.
+    const { results } = await this.db
+      .prepare("SELECT value AS id FROM json_each(?) WHERE NOT EXISTS (SELECT 1 FROM events WHERE id = value)")
+      .bind(JSON.stringify(events.map((e) => e.id)))
+      .all<{ id: string }>();
+    const unknown = new Set(results.map((r) => r.id));
+    const rows = events.filter((e) => unknown.has(e.id)).map((e) => ({ id: e.id, key: e.key, at: e.at, category: e.category, json: JSON.stringify(e) }));
     for (let i = 0; i < rows.length; i += 100) {
       await this.db
         .prepare(`INSERT OR IGNORE INTO events (id, key, at, category, json, status)
