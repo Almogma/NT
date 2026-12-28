@@ -17671,15 +17671,6 @@
     "since": "2012-12-31"
    },
    {
-    "url": "https://www.gtm.hk/about/terms",
-    "checked_at": "2026-12-28T00:12:36Z",
-    "kind": "retailer_page",
-    "text": "Its terms name the company Gethemall (HK) Ltd.",
-    "text_he": "התנאים שלה מציינים את החברה Gethemall (HK) Ltd.",
-    "topic": "legal_notice",
-    "direction": "supports"
-   },
-   {
     "url": "https://programmes.hkrma.org/zh-hant/membership-directory",
     "checked_at": "2026-12-28T00:12:36Z",
     "kind": "third_party_report",
