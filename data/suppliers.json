@@ -43190,6 +43190,15 @@
         "text_he": "האספקה תלויה בהקצאה של המפיץ ויכולה להגיע עד חצי שנה אחרי ההשקה.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://avol.sg/pages/terms-condtions-singapore",
+        "checked_at": "2026-12-28T09:03:35Z",
+        "kind": "retailer_page",
+        "text": "A deposit is refunded or moved to another product only if Avolounge itself cancels.",
+        "text_he": "מקדמה מוחזרת או עוברת למוצר אחר רק אם Avolounge עצמה מבטלת.",
+        "quote": null,
+        "topic": "deposit"
       }
     ],
     "discovered_at": "2026-12-28T08:54:00Z",
@@ -43205,10 +43214,29 @@
     "status": "needs_verification",
     "naruto_listed": true,
     "ships_to_israel": false,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "sales@kingdomtitans.ca",
+        "source": {
+          "url": "https://kingdomtitans.ca/policies/terms-of-service",
+          "checked_at": "2026-12-28T09:03:35Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+1 418-973-1491",
+        "source": {
+          "url": "https://kingdomtitans.ca/policies/terms-of-service",
+          "checked_at": "2026-12-28T09:03:35Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.kingdomtitans.ca/search?q=naruto+card+game&type=product",
@@ -43278,8 +43306,61 @@
         }
       }
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://kingdomtitans.ca/policies/terms-of-service",
+          "checked_at": "2026-12-28T09:03:35Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://kingdomtitans.ca/policies/terms-of-service",
+          "checked_at": "2026-12-28T09:03:35Z",
+          "kind": "retailer_page",
+          "text": "Cards is among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://kingdomtitans.ca/policies/terms-of-service",
+          "checked_at": "2026-12-28T09:03:35Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://kingdomtitans.ca/policies/terms-of-service",
+        "checked_at": "2026-12-28T09:03:35Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are final and are not refunded.",
+        "text_he": "הזמנות מוקדמות הן סופיות ואין עליהן החזר.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://kingdomtitans.ca/policies/refund-policy",
+        "checked_at": "2026-12-28T09:03:35Z",
+        "kind": "retailer_page",
+        "text": "Returns are for exchange or store credit only, and card game products are excluded.",
+        "text_he": "החזרה מזכה רק בהחלפה או בקרדיט בחנות, ומשחקי קלפים לא נכללים.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-28T08:54:00Z",
     "verified_at": "2026-12-28T08:54:00Z"
   }
