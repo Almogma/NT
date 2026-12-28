@@ -19691,5 +19691,72 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "gxgamers-la",
+  "checked_at": "2026-12-28T20:21:38Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/GXGamers+1243+S+Alvarado+St+Los+Angeles",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 88,
+    "invited": null,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One reviewer complains about rude service on the phone.",
+      "text_he": "מבקר אחד מתלונן על יחס גס בטלפון."
+     }
+    ],
+    "checked_at": "2026-12-28T20:20:00Z",
+    "as_of": "2026-12-28T20:20:00Z",
+    "caution": {
+     "en": "Google Maps rating of the physical store. We could read only one of the reviews, and it does not say how online orders go.",
+     "he": "דירוג Google Maps של החנות הפיזית. יכולנו לקרוא רק אחת מהביקורות, והוא לא אומר איך הולכות הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.yugioh-card.com/en/events/otschampionship/otschamp_locations/",
+    "checked_at": "2026-12-28T20:21:38Z",
+    "kind": "official_statement",
+    "text": "Konami lists the store at 1243 S Alvarado St, Los Angeles, as the host of an official Yu-Gi-Oh! championship on 22 November 2026.",
+    "text_he": "Konami מציגה את החנות ב-1243 S Alvarado St, לוס אנג'לס, כמארחת של אליפות Yu-Gi-Oh! רשמית ב-22 בנובמבר 2026.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/gxgamers.com",
+    "checked_at": "2026-12-28T20:21:38Z",
+    "kind": "third_party_report",
+    "text": "The address gxgamers.com was registered on 2025-12-01.",
+    "text_he": "הכתובת gxgamers.com נרשמה בתאריך 2025-12-01.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-12-01"
+   },
+   {
+    "url": "https://www.gxgamers.com/terms-of-service",
+    "checked_at": "2026-12-28T20:21:38Z",
+    "kind": "retailer_page",
+    "text": "Its terms name no legal company, and we found no company registration.",
+    "text_he": "בתנאים שלה לא מופיע שם של חברה, ולא מצאנו רישום של חברה.",
+    "topic": "legal_notice",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-28T20:21:38Z"
+   }
+  ]
  }
 ]
