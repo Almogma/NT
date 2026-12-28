@@ -17,7 +17,6 @@ from ntintel.items import Text
 from ntintel.opportunities import Opportunity, Rating, shekels
 from ntintel.shipping import reaches_warehouse
 
-RECENT = 60  # of the last events, for the bot's list of news
 CURRENCIES = ("USD", "EUR", "JPY", "GBP")
 Card = dict[str, Any]
 
@@ -32,7 +31,6 @@ class Cards(BaseModel):
     suppliers: list[Card]
     products: list[Card]
     releases: list[Card]
-    recent: list[Card]
 
 
 def supplier_card(supplier: Supplier, rating: Rating | None, reviews: Reviews | None) -> Card:
@@ -158,7 +156,7 @@ class Deck:
             "boosts": boosts(item, supplier),
         }
 
-    def deal(self, items: list[Opportunity], recent: list[Card]) -> Cards:
+    def deal(self, items: list[Opportunity]) -> Cards:
         rates = {c: round(1 / self.rates[c], 4) for c in CURRENCIES if self.rates.get(c)}
         cards = [self.card(i) for i in items if i.stage in ("pending", "active")]
         return Cards(
@@ -168,7 +166,6 @@ class Deck:
             suppliers=[self.known[s.id] for s in self.data.suppliers if s.status != "blacklisted"],
             products=[self._product(p) for p in self.data.products],
             releases=self._releases(),
-            recent=recent[:RECENT],
         )
 
     def _product(self, product) -> Card:

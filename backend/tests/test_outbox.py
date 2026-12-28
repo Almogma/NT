@@ -298,7 +298,6 @@ def test_a_pass_writes_the_events_the_cards_and_its_health(days, data):
     }
     assert ("nt-01-en", "booster_box") in kinds and {*others} <= kinds
     assert all(c["verification"]["found_at"].endswith("Z") for c in cards.cards)
-    assert drop.id in {e["id"] for e in cards.recent}
     assert len(cards.model_dump_json()) < 260_000  # the Worker reads it in 10 milliseconds
     known = {c["id"]: c for c in cards.suppliers}
     assert known["nosolomerch"]["israel"]
