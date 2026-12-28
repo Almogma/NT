@@ -9235,17 +9235,17 @@
  },
  {
   "supplier": "hobbiesville",
-  "checked_at": "2026-12-24T13:03:00Z",
+  "checked_at": "2026-12-28T18:26:30Z",
   "reviews": [
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/hobbiesville.com",
     "rating": 3.7,
     "scale": 5,
-    "count": 710,
-    "recent_count": 74,
+    "count": 711,
+    "recent_count": 75,
     "one_star_percent": 14,
-    "replies_percent": 33,
+    "replies_percent": 46,
     "invited": false,
     "themes": [
      {
@@ -9276,8 +9276,8 @@
       "topic": "refund",
       "direction": "negative",
       "reports": "several",
-      "text": "Refunds were partial or refused.",
-      "text_he": "החזרים ניתנו חלקית או נדחו.",
+      "text": "Refunds were partial, slow or refused, also for parcels that never arrived when the paid order protection had been declined.",
+      "text_he": "החזרים ניתנו חלקית, באיחור או נדחו, גם על חבילות שלא הגיעו כשהקונה ויתר על הגנת המשלוח בתשלום.",
       "latest": "2026-12"
      },
      {
@@ -9303,10 +9303,78 @@
       "text": "Emails went unanswered.",
       "text_he": "מיילים נשארו בלי מענה.",
       "latest": "2026-11"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers from January 2025 on say the shop cancelled most of a pre-order or an order. Two had ordered above its limit of units. The money was refunded.",
+      "text_he": "כמה קונים מינואר 2025 והלאה אומרים שהחנות ביטלה את רוב ההזמנה המוקדמת או את ההזמנה. שניים מהם הזמינו מעל מגבלת היחידות שלה. הכסף הוחזר.",
+      "latest": "2026-07",
+      "cards": true
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers complain that tariffs were added to the price of pre-orders already placed.",
+      "text_he": "כמה קונים מתלוננים שמכסים נוספו למחיר של הזמנות מוקדמות שכבר בוצעו.",
+      "latest": "2025-03"
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers say that a product sold as sealed looked opened or tampered with. This is their claim, not proven.",
+      "text_he": "שני קונים טוענים שמוצר שנמכר כסגור נראה פתוח או כאילו נגעו בו. זו טענה שלהם, לא מוכחת.",
+      "latest": "2026-06"
      }
     ],
-    "checked_at": "2026-12-24T13:03:00Z",
-    "as_of": "2026-12-24T13:03:00Z"
+    "checked_at": "2026-12-28T18:26:30Z",
+    "as_of": "2026-12-28T18:26:30Z",
+    "caution": {
+     "en": "We read about 60 reviews and the negative ones on five more pages, back to November 2024.",
+     "he": "קראנו כ-60 ביקורות ואת השליליות מחמישה עמודים נוספים, עד נובמבר 2024."
+    }
+   },
+   {
+    "platform": "google",
+    "url": "https://sportscardsnearme.ca/ontario/ottawa/",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 2229,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T18:26:30Z",
+    "as_of": "2026-12-28T18:26:30Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.bbb.org/ca/on/ottawa/profile/retail-hobby-supplies/hobbiesville-0117-227132/customer-reviews",
+    "rating": 3.18,
+    "scale": 5,
+    "count": 11,
+    "invited": null,
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "text": "An order of about 400 dollars arrived damaged, and a return was refused.",
+      "text_he": "הזמנה בכ-400 דולר הגיעה פגומה, וההחזרה נדחתה.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-28T18:26:30Z",
+    "as_of": "2026-12-28T18:26:30Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
    }
   ],
   "findings": [
@@ -9328,9 +9396,47 @@
     "text_he": "החנות מציגה ארבעה סניפים, שניים באוטווה, אחד בטורונטו ואחד בפיקטון. היא לא מציינת שם של חברה.",
     "topic": "address",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/ca/on/ottawa/profile/retail-hobby-supplies/hobbiesville-0117-227132",
+    "checked_at": "2026-12-28T18:26:30Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists Hobbiesville Boutique Inc. as a corporation started on 8 April 2020. It is accredited since 2025 and rated A+.",
+    "text_he": "ה-Better Business Bureau מציג את Hobbiesville Boutique Inc. כחברה שהחלה לפעול ב-8 באפריל 2020. היא חברה מוסמכת מאז 2025 ובציון A+.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2020-04-08"
+   },
+   {
+    "url": "https://sportscardsnearme.ca/ontario/ottawa/",
+    "checked_at": "2026-12-28T18:26:30Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists its stores at 607 Somerset Street West and 2635 Blackwell Street, Ottawa.",
+    "text_he": "מדריך חנויות קלפים מציג את הסניפים שלה ב-607 Somerset Street West וב-2635 Blackwell Street, אוטווה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/ca/on/ottawa/profile/retail-hobby-supplies/hobbiesville-0117-227132/complaints",
+    "checked_at": "2026-12-28T18:26:30Z",
+    "kind": "third_party_report",
+    "text": "19 complaints to the Better Business Bureau in three years, 9 of them in the last twelve months. The shop answered them all, but only 4 were marked as resolved. Many are about lost or damaged parcels without its paid protection. In one from July 2026 a buyer says confirmed pre-orders were cancelled and listed again at about double the price. The shop says it cancelled them for breaking its rules on resale, and refunded them in full.",
+    "text_he": "19 תלונות ב-Better Business Bureau בשלוש שנים, 9 מהן ב-12 החודשים האחרונים. החנות ענתה לכולן, אבל רק 4 סומנו כפתורות. רבות הן על חבילות שאבדו או נפגעו בלי ההגנה שלה בתשלום. באחת מיולי 2026 קונה אומר שהזמנות מוקדמות מאושרות בוטלו והוצגו שוב בערך בכפול מהמחיר. החנות אומרת שביטלה אותן בגלל הפרת הכללים שלה על מכירה חוזרת, והחזירה את כל הכסף.",
+    "topic": "fulfilment",
+    "direction": "against"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://www.hobbiesville.com/pages/assistance-page",
+    "checked_at": "2026-12-28T18:26:30Z",
+    "kind": "retailer_page",
+    "text": "Cancelling a pre-order costs 10%, and it is not possible in the last 7 days before release.",
+    "text_he": "ביטול הזמנה מוקדמת עולה 10%, ובשבוע שלפני ההשקה אי אפשר לבטל.",
+    "rule": "cancellation_fee",
+    "severity": 2
+   }
+  ],
   "searched": []
  },
  {
@@ -11431,7 +11537,7 @@
  },
  {
   "supplier": "noble-knight-games",
-  "checked_at": "2026-12-24T21:44:00Z",
+  "checked_at": "2026-12-28T18:26:30Z",
   "reviews": [
    {
     "platform": "google",
@@ -11454,7 +11560,7 @@
     "rating": 4.6,
     "scale": 5,
     "count": 185,
-    "recent_count": 74,
+    "recent_count": 75,
     "one_star_percent": 7,
     "invited": false,
     "themes": [
@@ -11489,10 +11595,23 @@
       "text": "A dispute over a set with missing parts.",
       "text_he": "מחלוקת על ערכה שחסרו בה חלקים.",
       "latest": "2026-08"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "A few buyers dispute how the condition of used items was graded or found parts missing. The shop answers them all.",
+      "text_he": "כמה קונים חולקים על דירוג המצב של פריטים משומשים או מצאו שחסרים חלקים. החנות עונה לכולם.",
+      "latest": "2026-12"
      }
     ],
-    "checked_at": "2026-12-24T21:44:00Z",
-    "as_of": "2026-12-24T21:44:00Z"
+    "checked_at": "2026-12-28T18:26:30Z",
+    "as_of": "2026-12-28T18:26:30Z",
+    "replies_percent": 100,
+    "caution": {
+     "en": "We read about 25 reviews from July to December 2026. None spoke of a pre-order or of sealed card boxes.",
+     "he": "קראנו כ-25 ביקורות מיולי עד דצמבר 2026. אף אחת לא דיברה על הזמנה מוקדמת או על בוקסים סגורים של קלפים."
+    }
    }
   ],
   "findings": [
