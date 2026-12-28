@@ -375,6 +375,8 @@ class Pass:
                 break
             if self.quick and watch.url.host in silent:
                 continue  # Its other page would only cost the same wait again.
+            if self.quick and watch.connector == "product_sitemap" and not self._shopify_answers():
+                break  # They come last, and are read only on a machine that Shopify answers.
             if not (_shares_a_limit(watch) and self.told_to_slow_down()):
                 source = self.state.sources[watch.id]
                 self._check(watch, source)
@@ -417,7 +419,26 @@ class Pass:
         # Shopify may refuse all of its part at once, which must not leave the others waiting.
         parts = [[w for w in due if _shares_a_limit(w) == part] for part in (False, True)]
         chosen = _alternate([w for part in parts for w in part[:QUICK_PAGES]])
-        return [*{w.id: w for first in chosen for w in self._on_page(first)}.values()]
+        pages = [w for one in chosen for w in self._on_page(one)]
+        known = [w for w in self.watched if w.id in self.state.sources]
+        # Most whole passes are refused before they come to the sitemaps.
+        return [*{w.id: w for w in (*pages, *self._sitemaps_due(known))}.values()]
+
+    def _sitemaps_due(self, watched: Iterable[Watch]) -> list[Watch]:
+        first = datetime.min.replace(tzinfo=UTC)
+        due = [
+            w
+            for w in watched
+            if w.connector == "product_sitemap"
+            and (self.state.sources[w.id].next_run_at or first) <= self.now + EARLY
+        ]
+        due.sort(key=lambda w: self.state.sources[w.id].last_attempt_at or first)
+        return due[:SITEMAPS]
+
+    def _shopify_answers(self) -> bool:
+        """Did it answer in this pass, and refuse nothing?"""
+        asked = [self.state.sources[w.id].last_status for w in self.read if _shares_a_limit(w)]
+        return 200 in asked and 429 not in asked
 
     def _due(self) -> list[Watch]:
         """What this pass reads. Of the shops' pages, those that waited longest.
@@ -431,10 +452,7 @@ class Pass:
             if awaited or source.next_run_at is None or source.next_run_at <= self.now + EARLY:
                 due.append(watch)
         first = datetime.min.replace(tzinfo=UTC)
-        sitemaps = sorted(
-            (w for w in due if w.connector == "product_sitemap"),
-            key=lambda w: self.state.sources[w.id].last_attempt_at or first,
-        )[:SITEMAPS]
+        sitemaps = self._sitemaps_due(due)
         due = [w for w in due if w.connector != "product_sitemap"]
         shops = [w for w in due if w.kind == "retailer"]
         refused = {
