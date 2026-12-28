@@ -19,7 +19,17 @@ from ntintel import (
 from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
-from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, GoodPrice, Pass, Shown, Told, _hebrew
+from ntintel.cloud import (
+    BULK,
+    FEED_SIZE,
+    PROBLEM_AFTER,
+    GoodPrice,
+    Pass,
+    Shown,
+    Told,
+    _hebrew,
+    _shares_a_limit,
+)
 from ntintel.connectors import OPEN, is_opening, is_reopening, is_restock
 from ntintel.dataset import Dataset, Watch
 from ntintel.games import GAME
@@ -119,6 +129,7 @@ SOON = timedelta(days=3)
 OPENING = timedelta(days=2)  # before and after an official date
 QUIET = timedelta(days=14)
 HOTTEST, FASTER, SLOWER = 0.0, 1 / 3, 2.0  # 0: as often as is polite
+BOXES = ("booster_box", "booster_case")
 EVERY_PASS = 0.75  # like FASTER, but no reason to start a pass early
 AWAITED = 75  # the owner waits for what is sold out at shops with this score
 
@@ -874,7 +885,10 @@ class Review:
             # What can't reach the owner is told only of a case of boxes. The rest would cost the
             # others their turn at Shopify, and is still read by every whole pass.
             reaches = item.route != "none" or item.unit == "booster_case"
-            if item.unit in outbox.TOLD and outbox.trusted(item) and reaches:
+            # The radar tells of every game's boxes and cases. A shop on Shopify would pay for them
+            # with the turns of what is told anyway, so only shops with a server of their own.
+            sealed = item.unit in BOXES and not _shares_a_limit(watch)
+            if (item.unit in outbox.TOLD or sealed) and outbox.trusted(item) and reaches:
                 awaited = item.state == "sold_out" and (item.credibility or 0) >= AWAITED
                 single = item.unit not in outbox.WANTED
                 quick[watch.id] = (

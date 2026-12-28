@@ -228,6 +228,20 @@ def test_a_shop_that_starts_to_sell_the_game_is_told_from_its_sitemap(site):
     assert item.url == f"{home}/products/naruto-card-game-nt-01"
 
 
+def test_urgent_pages_leave_turns_for_the_others(site):
+    """More urgent pages than turns once kept all other pages unread for days."""
+    due = Pass(site.data, None, State(), None, START)
+    shops = [w for w in due._due() if w.kind == "retailer" and w.connector != "product_sitemap"]
+    urgent, others = {w.id for w in shops[:9]}, {w.id for w in shops[9:]}
+    state = State(pace=dict.fromkeys(urgent, 1 / 3))
+    read = Pass(site.data, None, state, None, START, shop_pages=6)._due()
+    read = [w.id for w in read if w.kind == "retailer" and w.connector != "product_sitemap"]
+    assert len(urgent & {*read}) >= 4 and len(others & {*read}) >= 2
+    # Turns that no other page needs stay with the urgent ones.
+    state.pace |= dict.fromkeys(others, 1 / 3)
+    assert len(Pass(site.data, None, state, None, START, shop_pages=6)._due()) >= 6
+
+
 def test_sitemaps_come_last_and_a_few_at_a_time(site):
     run = site.check({}, hours=0.5)
     sitemaps = {str(w.url) for w in site.data.watch if w.connector == "product_sitemap"}

@@ -397,6 +397,19 @@ class Answers:
         raise Unchanged
 
 
+def test_boxes_of_a_game_with_other_wishes_are_read_often_at_shops_of_their_own(
+    days, data, monkeypatch
+):
+    monkeypatch.setattr(outbox, "TOLD", outbox.BLISTERS)
+    monkeypatch.setattr(outbox, "WANTED", outbox.BLISTERS)
+    shops = {w.offer.supplier for w in data.watch if w.offer}
+    ratings = {s: Rating(90, "excellent", identity=1.0, researched=True) for s in shops}
+    days.check(hours=1, ratings=ratings)
+    quick = [w for w in data.watch if w.id in days.state.quick and w.offer]
+    assert quick and {w.offer.unit for w in quick} <= {"booster_box", "booster_case"}
+    assert not any(cloud._shares_a_limit(w) for w in quick)
+
+
 def test_a_short_pass_reads_only_what_is_awaited(days, data):
     days.check(hours=1)
     shops = {w.offer.supplier for w in data.watch if w.offer}

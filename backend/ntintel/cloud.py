@@ -82,7 +82,9 @@ MAX_BACKOFF = timedelta(hours=24)
 # A short pass between two whole ones reads only a few pages, so it asks no shop for much.
 QUICK_PAGES = 16  # of Shopify's shops, and as many of the others
 QUICK_OF_A_SHOP = 3
-QUICK_SECONDS = 75  # then it stops reading: quick.yml ends a pass at 150, before it is published
+# Then it stops reading: quick.yml ends a pass at 150, before it is published. The other games have
+# less, because Naruto's next short pass waits for them.
+QUICK_SECONDS = 75 if GAME.id == "naruto" else 45
 QUICK_EARLY = timedelta(minutes=2)  # a whole pass in between must not cost a page its turn
 SHARED_MINUTES = 5  # Shopify counts all requests from GitHub together, so its shops are asked less
 QUICK_LASTS = timedelta(hours=1)  # without a short pass for so long, none is counted on
@@ -93,6 +95,7 @@ PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
 # Of all shops together, in one pass. The games are read one after another from one address.
 SHOP_PAGES = 28 if GAME.id == "naruto" else 10
+OTHERS_SHARE = 3  # one in so many turns is for pages that are not urgent
 SITEMAPS = 4  # in one pass, after everything else: Shopify must not refuse the stock pages for them
 SITEMAP_AFTER = 2  # pages of Shopify in a short pass, which show that it answers this machine
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
@@ -486,16 +489,29 @@ class Pass:
         shops.sort(
             key=lambda w: (
                 w.id in refused,
-                self._pace(w) >= 1,  # What is urgent now never waits for its turn.
+                self._pace(w) >= 1,
                 self.state.sources[w.id].next_run_at or first,
             )
         )
-        left_out = set() if self.shop_pages is None else {w.id for w in shops[self.shop_pages :]}
+        left_out = {w.id for w in shops} - {w.id for w in self._turns(shops, refused)}
         due = [w for w in due if w.id not in left_out]
         again = [w for w in shops if w.id in refused and w.id not in left_out]
         chosen = _alternate([w for w in due if w.id not in refused]) + again + sitemaps
         # A page that is asked for tells about everything on it, so nothing on it has to ask again.
         return [*{w.id: w for first in chosen for w in self._on_page(first)}.values()]
+
+    def _turns(self, shops: list[Watch], refused: set[str]) -> list[Watch]:
+        """The shops' pages of this pass, from all that are due in their order.
+
+        What is urgent comes first, but when there is more of it than a pass can read it would
+        come first in every pass, and the other pages would never be read again.
+        """
+        if self.shop_pages is None:
+            return shops
+        others = [w for w in shops if w.id not in refused and self._pace(w) >= 1]
+        kept = others[: self.shop_pages // OTHERS_SHARE]
+        first = [w for w in shops if w not in kept][: self.shop_pages - len(kept)]
+        return [w for w in shops if w in first or w in kept]
 
     def _was_refused(self, watch: Watch) -> bool:
         return _shares_a_limit(watch) and self.state.sources[watch.id].last_status == 429
