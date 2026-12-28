@@ -237,6 +237,32 @@ def test_sitemaps_come_last_and_a_few_at_a_time(site):
     assert len(second) == SITEMAPS and not {*first} & {*second}
 
 
+def test_a_short_pass_reads_sitemaps_only_when_shopify_answers(site):
+    site.check({}, hours=0.5)  # every page is known now, and every sitemap that was not read is due
+    sitemaps = {str(w.url) for w in site.data.watch if w.connector == "product_sitemap"}
+    site.state.quick = ["shop-punkouter-games"]
+
+    def short(answer) -> list[str]:
+        class Pages:
+            asked: list[str] = []
+
+            def get(self, url: str) -> str:
+                self.asked.append(url)
+                if "/products/" in url and answer:
+                    return answer
+                raise FetchError("the site answered 429", 429)
+
+        state = site.state.model_copy(deep=True)
+        state.sources["shop-punkouter-games"].next_run_at = None
+        Pass(site.data, site.live, state, Pages(), site.now, patience=1, quick=True).run()
+        return Pages.asked
+
+    assert not sitemaps & {*short(None)}
+    page, *after = short(shop_page("179.99", "OutOfStock"))
+    assert page == site.urls["shop-punkouter-games"]
+    assert len(after) == 1 and after[0] in sitemaps  # the first refusal ends it
+
+
 def test_a_new_category_in_a_shops_menu(site):
     menu = '<a href="/trading-card-games/one-piece.html">One Piece</a>'
     assert news(site.check({"menu-miniature-market": menu})) == []
