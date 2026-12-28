@@ -3038,14 +3038,14 @@
       "amount": 129.99,
       "currency": "EUR"
     },
-    "state": "sold_out",
-    "note": null,
+    "state": "announced",
+    "note": "Marked \"Coming soon\". Pre-orders are not open yet.",
     "url": "https://phoenixtcg.eu/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-english",
     "product": "nt-01-en",
     "unit": "booster_box",
     "quantity": null,
     "max_per_customer": null,
-    "checked_at": "2026-12-28T07:57:00Z",
+    "checked_at": "2026-12-28T09:18:00Z",
     "status": "unverified"
   },
   {
@@ -3136,6 +3136,86 @@
     "note": "Seen as a pre-order in the shop's own search page. The product page was not opened.",
     "url": "https://www.kingdomtitans.ca/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-case",
     "checked_at": "2026-12-28T08:54:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "anime-world-gr",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 140,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": "Available from 25 June 2027. One per person.",
+    "url": "https://animeworld.gr/product/box-naruto-card-game-enter%ef%bc%9anaruto-uzumaki-nt-01-eng/",
+    "checked_at": "2026-12-28T09:24:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "anime-world-gr",
+    "product": "dp-01-en",
+    "unit": "double_pack",
+    "price": {
+      "amount": 20.71,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": "Available from 20 August 2027. One per person.",
+    "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+    "checked_at": "2026-12-28T09:24:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "anime-world-gr",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 30.01,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "One deck, on pre-order.",
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng-one-deck/",
+    "checked_at": "2026-12-28T09:24:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "anime-world-gr",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 30.01,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "One deck, on pre-order.",
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-sasuke-uchiha-st-02-eng-one-deck/",
+    "checked_at": "2026-12-28T09:24:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "anime-world-gr",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 30.01,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "One deck, on pre-order.",
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-gaara-st-03-eng/",
+    "checked_at": "2026-12-28T09:24:00Z",
     "status": "unverified"
   }
 ]
