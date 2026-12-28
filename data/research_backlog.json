@@ -1703,5 +1703,71 @@
     "reason_he": "חנות ומחסן במרילנד הייטס, מיזורי, עם One Piece ו-Union Arena. היא שולחת רק בתוך ארה\"ב ולא מחזירה כסף על הזמנות מוקדמות. לא נמצאו בה קלפי נארוטו, ואי אפשר היה לקרוא את התנאים שלה.",
     "next_step": "Read its terms and its buyer reviews before anything else.",
     "next_step_he": "לקרוא קודם כל את התנאים שלה ואת ביקורות הקונים."
+  },
+  {
+    "found_at": "2026-12-28T18:44:00Z",
+    "id": "nerdom-gr",
+    "name": "Nerdom",
+    "country": "GR",
+    "website": "https://www.nerdom.gr/",
+    "reason": "An Athens shop rated 1.2 from 110 reviews on Trustpilot. Many buyers say pre-orders came very late or never, and that refunds were refused. No Bandai Naruto cards.",
+    "reason_he": "חנות באתונה עם 1.2 מ-110 ביקורות ב-Trustpilot. קונים רבים כותבים שהזמנות מוקדמות הגיעו באיחור גדול או לא הגיעו, ושלא קיבלו החזר. אין בה קלפי נארוטו של Bandai.",
+    "next_step": "Do not order from it.",
+    "next_step_he": "לא להזמין ממנה."
+  },
+  {
+    "found_at": "2026-12-28T18:44:00Z",
+    "id": "black-flame-gr",
+    "name": "Black Flame Collectibles",
+    "country": "GR",
+    "website": "https://www.blackflamecollectibles.com/",
+    "reason": "A Thessaloniki shop on Bandai's list of One Piece shops, rated 4.6 from 138 reviews on Google. Its terms bar crawling and scraping.",
+    "reason_he": "חנות בסלוניקי שמופיעה ברשימת חנויות One Piece של Bandai, עם 4.6 מ-138 ביקורות בגוגל. התנאים שלה אוסרים קריאה אוטומטית.",
+    "next_step": "A person can check if it takes Naruto pre-orders and where it ships.",
+    "next_step_he": "אדם יכול לבדוק אם היא לוקחת הזמנות מוקדמות לנארוטו ולאן היא שולחת."
+  },
+  {
+    "found_at": "2026-12-28T18:44:00Z",
+    "id": "hobby-games-gr",
+    "name": "Hobby Games",
+    "country": "GR",
+    "website": "https://hobbygames.d4u-shop.gr/",
+    "reason": "A Thessaloniki shop rated 4.6 from 283 reviews on Google, in the same Riftbound league as Anime World. Its site was not read yet.",
+    "reason_he": "חנות בסלוניקי עם 4.6 מ-283 ביקורות בגוגל, באותה ליגת Riftbound כמו Anime World. האתר שלה עוד לא נקרא.",
+    "next_step": "Read its terms, then see if it sells Bandai cards.",
+    "next_step_he": "לקרוא את התנאים שלה, ואז לבדוק אם היא מוכרת קלפים של Bandai."
+  },
+  {
+    "found_at": "2026-12-28T18:44:00Z",
+    "id": "trace-n-chase-gr",
+    "name": "Trace 'n Chase",
+    "country": "GR",
+    "website": "https://tracenchase.com/",
+    "reason": "A Thessaloniki card shop rated 4.7 from 273 reviews on Trustpilot that ships abroad with DHL. It sells mainly sports cards, and its terms could not be read.",
+    "reason_he": "חנות קלפים בסלוניקי עם 4.7 מ-273 ביקורות ב-Trustpilot ששולחת לחו\"ל ב-DHL. היא מוכרת בעיקר קלפי ספורט, ואי אפשר היה לקרוא את התנאים שלה.",
+    "next_step": "A person can ask if it takes Naruto pre-orders.",
+    "next_step_he": "אדם יכול לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו."
+  },
+  {
+    "found_at": "2026-12-28T18:44:00Z",
+    "id": "samarpan-gr",
+    "name": "Samarpan",
+    "country": "GR",
+    "website": "https://www.samarpan.gr/",
+    "reason": "A game shop in Volos, in the same Riftbound league as Mythic Vault, rated 4.9 from only 7 reviews on Google.",
+    "reason_he": "חנות משחקים בוולוס, באותה ליגת Riftbound כמו Mythic Vault, עם 4.9 מ-7 ביקורות בלבד בגוגל.",
+    "next_step": "Read its terms and look for Bandai cards.",
+    "next_step_he": "לקרוא את התנאים שלה ולחפש קלפים של Bandai."
+  },
+  {
+    "found_at": "2026-12-28T18:44:00Z",
+    "id": "boogooland-gr",
+    "name": "Boogooland",
+    "country": "GR",
+    "website": "https://boogooland.com/",
+    "reason": "A shop in Volos with a One Piece Card Game category. No reviews were found and its terms were not found.",
+    "reason_he": "חנות בוולוס עם קטגוריה של One Piece Card Game. לא נמצאו עליה ביקורות וגם לא תנאי שימוש.",
+    "next_step": "Find its terms and reviews.",
+    "next_step_he": "למצוא את התנאים והביקורות שלה."
   }
 ]

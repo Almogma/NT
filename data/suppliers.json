@@ -44315,5 +44315,649 @@
     ],
     "discovered_at": "2026-12-28T15:04:00Z",
     "verified_at": "2026-12-28T15:04:00Z"
+  },
+  {
+    "id": "roll-n-trade-gr",
+    "name": "Roll 'n' Trade",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://rollntrade.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+30 2421 031562",
+        "source": {
+          "url": "https://www.bestprice.gr/m/13834/roll-n-trade.html",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://rollntrade.com/product-category/fandom-themes/anime/naruto/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "No page for Bandai's Naruto game was found in the shop.",
+        "text_he": "לא נמצא בחנות דף של משחק נארוטו של Bandai.",
+        "quote": null
+      },
+      {
+        "url": "https://rollntrade.com/product/one-piece-card-game-op-13-booster-box-case-12-boxes/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Has sold sealed One Piece cases of 12 boxes. The OP-13 case was EUR 1,300 and is out of stock.",
+        "text_he": "מכרה קייסים סגורים של One Piece עם 12 בוקסים. קייס OP-13 עלה 1,300 אירו ואזל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/place/Roll+%27n%27+Trade/@39.3633565,22.9506038,17z",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.7 from 86 reviews on Google Maps.",
+        "text_he": "דירוג 4.7 מ-86 ביקורות ב-Google Maps.",
+        "quote": null
+      },
+      {
+        "url": "https://www.skroutz.gr/shop/19814/Roll-n-Trade",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Skroutz shows 4.9 out of 5 and more than three years there.",
+        "text_he": "ב-Skroutz יש לה 4.9 מתוך 5 ויותר משלוש שנים באתר.",
+        "quote": null
+      },
+      {
+        "url": "https://riftbound.zone/en/ranking/negozi/gr/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Listed among the active shops of the Riftbound league in Greece, together with Anime World and Mythic Vault.",
+        "text_he": "מופיעה בין החנויות הפעילות בליגת Riftbound ביוון, יחד עם Anime World ו-Mythic Vault.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Volos",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "gundam"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://rollntrade.com/shipping-methods/"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://rollntrade.com/shipping-methods/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Ships outside Greece with DHL Economy or DHL Express. Israel is not named.",
+          "text_he": "שולחת מחוץ ליוון ב-DHL Economy או DHL Express. ישראל לא מוזכרת בשם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://rollntrade.com/shipping-methods/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "The DHL price is worked out at checkout by destination, weight and size.",
+        "text_he": "מחיר ה-DHL מחושב בקופה לפי יעד, משקל וגודל.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.bestprice.gr/m/13834/roll-n-trade.html",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "third_party_report",
+          "text": "A price comparison site lists PayPal.",
+          "text_he": "אתר השוואת מחירים מציין PayPal.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.bestprice.gr/m/13834/roll-n-trade.html",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "third_party_report",
+          "text": "A price comparison site lists credit cards.",
+          "text_he": "אתר השוואת מחירים מציין כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.bestprice.gr/m/13834/roll-n-trade.html",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "third_party_report",
+          "text": "A price comparison site lists bank deposit.",
+          "text_he": "אתר השוואת מחירים מציין הפקדה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://rollntrade.com/terms-of-use/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid in full when it is placed. If the supplier sends too few, the shop can cancel it and refund the buyer.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה מראש. אם הספק שולח פחות מדי, החנות יכולה לבטל ולהחזיר את הכסף.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://rollntrade.com/terms-of-use/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled only within 24 hours.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת רק בתוך 24 שעות.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
+  },
+  {
+    "id": "anime-house-gr",
+    "name": "Anime House",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.animehouse.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@animehouse.gr",
+        "source": {
+          "url": "https://www.animehouse.gr/oroi-chrisis",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "2310 811173",
+        "source": {
+          "url": "https://www.animehouse.gr/oroi-chrisis",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.animehouse.gr/one-piece-tcg",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Has no Naruto card game. Its newest One Piece set is OP-09, and all its One Piece cards are out of stock.",
+        "text_he": "אין בה משחק קלפים של נארוטו. סט One Piece החדש ביותר שלה הוא OP-09, וכל קלפי One Piece שלה אזלו.",
+        "quote": null
+      },
+      {
+        "url": "https://riftbound.zone/en/ranking/negozi/gr/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Listed among the active shops of the Riftbound league in Greece, together with Anime World and Mythic Vault.",
+        "text_he": "מופיעה בין החנויות הפעילות בליגת Riftbound ביוון, יחד עם Anime World ו-Mythic Vault.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Thessaloniki",
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.animehouse.gr/apostoli-epistrofi-kai-akyrosi-paraggelias"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.animehouse.gr/apostoli-epistrofi-kai-akyrosi-paraggelias",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Ships outside the EU after the buyer asks for a price. Israel is not named.",
+          "text_he": "שולחת מחוץ לאיחוד האירופי אחרי שהקונה מבקש מחיר. ישראל לא מוזכרת בשם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.animehouse.gr/apostoli-epistrofi-kai-akyrosi-paraggelias",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled for free until it ships.",
+        "text_he": "אפשר לבטל הזמנה בחינם עד שהיא נשלחת.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
+  },
+  {
+    "id": "collector-center-gr",
+    "name": "Collector Center",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://collectorcenter.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+30 21 0671 1811",
+        "source": {
+          "url": "https://www.google.com/maps/place/Collector+Center/@38.006122,23.7960775,17z",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.google.com/maps/place/Collector+Center/@38.006122,23.7960775,17z",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 5.0 from 679 reviews on Google Maps.",
+        "text_he": "דירוג 5.0 מ-679 ביקורות ב-Google Maps.",
+        "quote": null
+      },
+      {
+        "url": "https://riftbound.zone/en/ranking/negozi/gr/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Listed among the active shops of the Riftbound league in Greece, together with Anime World and Mythic Vault.",
+        "text_he": "מופיעה בין החנויות הפעילות בליגת Riftbound ביוון, יחד עם Anime World ו-Mythic Vault.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Chalandri",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
+  },
+  {
+    "id": "questville-gr",
+    "name": "Questville",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://questville.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+30 231 046 4018",
+        "source": {
+          "url": "https://www.google.com/maps/place/Questville+Local+Gaming+Store/@40.5484424,23.0224721,17z",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.google.com/maps/place/Questville+Local+Gaming+Store/@40.5484424,23.0224721,17z",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.8 from 53 reviews on Google Maps.",
+        "text_he": "דירוג 4.8 מ-53 ביקורות ב-Google Maps.",
+        "quote": null
+      },
+      {
+        "url": "https://riftbound.zone/en/ranking/negozi/gr/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Listed among the active shops of the Riftbound league in Greece, together with Anime World and Mythic Vault.",
+        "text_he": "מופיעה בין החנויות הפעילות בליגת Riftbound ביוון, יחד עם Anime World ו-Mythic Vault.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Thermi",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
+  },
+  {
+    "id": "dragonfire-collectibles-gr",
+    "name": "DragonFire Collectibles",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://dragonfirecollectibles.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "dragonfirecollectibles88@gmail.com",
+        "source": {
+          "url": "https://dragonfirecollectibles.com/refund_returns/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "6973862034",
+        "source": {
+          "url": "https://dragonfirecollectibles.com/refund_returns/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://dragonfirecollectibles.com/product-category/tcg/naruto-mythos-tcg/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Sells another Naruto game, Mythos. Bandai's Naruto game is not listed.",
+        "text_he": "מוכרת משחק נארוטו אחר, Mythos. המשחק של Bandai לא מופיע.",
+        "quote": null
+      },
+      {
+        "url": "https://dragonfirecollectibles.com/product/one-piece-tcg-heroines-edition-vol-2-eb-05-extra-booster-box-24-booster-packs/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Sells the One Piece EB-05 box at EUR 179.99.",
+        "text_he": "מוכרת בוקס One Piece EB-05 ב-179.99 אירו.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/place/DragonFire+Collectibles/@39.7180471,22.7540868,17z",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.5 from 18 reviews on Google Maps.",
+        "text_he": "דירוג 4.5 מ-18 ביקורות ב-Google Maps.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Agia",
+    "premises": [
+      {
+        "url": "https://www.google.com/maps/place/DragonFire+Collectibles/@39.7180471,22.7540868,17z",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Agia.",
+        "text_he": "יש לה חנות באגיה (ליד לריסה).",
+        "quote": null,
+        "use": "store",
+        "country": "GR",
+        "city": "Agia"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://dragonfirecollectibles.com/refund_returns/"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://dragonfirecollectibles.com/refund_returns/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Ships abroad by weight, after the buyer asks for a price. Israel is not named.",
+          "text_he": "שולחת לחו\"ל לפי משקל, אחרי שהקונה מבקש מחיר. ישראל לא מוזכרת בשם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://dragonfirecollectibles.com/refund_returns/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Takes a bank deposit of the full amount.",
+          "text_he": "מקבלת הפקדה בנקאית של הסכום המלא.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://dragonfirecollectibles.com/refund_returns/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Takes cash on delivery for a fee of EUR 4.",
+          "text_he": "מקבלת תשלום במזומן במסירה בעמלה של 4 אירו.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
+  },
+  {
+    "id": "epicpulls-gr",
+    "name": "EpicPulls",
+    "country": "GR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.epicpulls.gr/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@epicpulls.gr",
+        "source": {
+          "url": "https://www.epicpulls.gr/epikoinonia/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "694 2928233",
+        "source": {
+          "url": "https://www.epicpulls.gr/epikoinonia/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.epicpulls.gr/product-category/trading-card-games/one-piece/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Has no Naruto cards. Its One Piece boxes are Japanese or Chinese.",
+        "text_he": "אין בה קלפי נארוטו. בוקסי One Piece שלה ביפנית או בסינית.",
+        "quote": null
+      },
+      {
+        "url": "https://www.epicpulls.gr/epikoinonia/",
+        "checked_at": "2026-12-28T18:44:00Z",
+        "kind": "retailer_page",
+        "text": "Names its company registry number, 188831231000.",
+        "text_he": "מציינת מספר ברשם החברות, 188831231000.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": null,
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.epicpulls.gr/tropoi-apostolis/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.epicpulls.gr/tropoi-apostolis/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Gives prices for Greece and Cyprus, and asks buyers elsewhere to contact it. Israel is not mentioned.",
+          "text_he": "נותנת מחירים ליוון ולקפריסין, ומבקשת מקונים במקומות אחרים ליצור קשר. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.epicpulls.gr/tropoi-pliromis/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Takes bank cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.epicpulls.gr/tropoi-pliromis/",
+          "checked_at": "2026-12-28T18:44:00Z",
+          "kind": "retailer_page",
+          "text": "Takes a bank deposit.",
+          "text_he": "מקבלת הפקדה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-28T18:44:00Z",
+    "verified_at": "2026-12-28T18:44:00Z"
   }
 ]
