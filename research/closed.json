@@ -151,5 +151,7 @@
   {"host": "redriotgames.ca", "reason": "Its terms bar crawling and scraping."},
   {"host": "xraygamestcg.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "pvpshoppe.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "blackflamecollectibles.com", "reason": "Its terms bar crawling and scraping."}
+  {"host": "blackflamecollectibles.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "gxgamers.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "pegasuscollectables.gr", "reason": "Its robots.txt refuses AI programs, ClaudeBot among them."}
 ]
