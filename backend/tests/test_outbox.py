@@ -154,7 +154,7 @@ def test_a_box_or_case_at_a_credible_shop_is_told(days, data, shop, opened, chea
     days.data = sell(data, shop, 4000, "sold_out")
     assert shop_news(days) == []
     days.data = sell(data, shop, 4000)
-    assert shop_news(days) == ["Open for orders"]
+    assert shop_news(days) == ["Pre-order open again"]
     assert shop_news(days) == []
     days.data = sell(data, shop, 3990)  # no more than a rounding
     assert shop_news(days) == []
@@ -171,7 +171,7 @@ def test_a_box_or_case_at_a_credible_shop_is_told(days, data, shop, opened, chea
     days.data = sell(data, shop, 3900, "sold_out")
     assert shop_news(days, hours=4) == []
     days.data = sell(data, shop, 3900)
-    assert shop_news(days) == ["Open for orders"]
+    assert shop_news(days) == ["Pre-order open again"]
 
 
 @pytest.mark.parametrize("shop", ["brints", "skyfox"])
@@ -538,6 +538,7 @@ BOX = "shop-oupi"
 @pytest.mark.parametrize(("offset", "category"), [(30, "new_preorder"), (-30, "restock")])
 def test_reopening_reaches_the_phone_from_one_short_pass(days, data, offset, category):
     """From the shop's page to the message in Discord and the event that the bot sends."""
+    days.now += timedelta(hours=6)  # after a reader last saw the page
     watch = next(w for w in data.watch if w.id == BOX)
     product = next(p for p in data.products if p.id == watch.offer.product)
     release = days.now.date() + timedelta(days=offset)
@@ -574,7 +575,9 @@ def test_reopening_reaches_the_phone_from_one_short_pass(days, data, offset, cat
     assert go("OutOfStock") == ([], [])
     [message], [event] = go("InStock")
     assert event.category == category and event.card["supplier"]["credibility"] == 90
-    assert any(str(watch.url) in json.dumps(e) for e in message["embeds"])
+    [shown] = [e for e in message["embeds"] if str(watch.url) in json.dumps(e)]
+    said = discord.WORDS["he"]["reopened" if category == "new_preorder" else "restock"]
+    assert said in shown["title"] and shown["title"].count("/") == 0
 
 
 # ---------- Every channel ----------

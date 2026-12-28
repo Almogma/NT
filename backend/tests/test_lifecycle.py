@@ -117,6 +117,15 @@ def test_a_new_flag_on_the_reviews_is_logged_once(days, data):
 # ---------- The life of an opportunity ----------
 
 
+@pytest.mark.parametrize(("state", "again"), [("preorder", True), ("announced", False)])
+def test_only_what_can_be_ordered_is_flagged_as_open_again(data, state, again):
+    settings, before = make_settings(), None
+    for listing in (edit_offer(data, state="sold_out"), edit_offer(data, state=state)):
+        ranking = Ranking(listing, settings, NOW, rates=RATES, ratings=RATED, before=before)
+        before = ranking.rank()
+    assert ("restocked" in history.opportunities(before)[OFFER].flags) == again
+
+
 def test_an_offer_closes_is_archived_and_comes_back(data):
     settings, before, seen = make_settings(), None, []
     sold = edit_offer(data, state="sold_out")

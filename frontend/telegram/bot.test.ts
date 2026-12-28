@@ -139,6 +139,8 @@ test("an alert has the lines that the owner asked for, in their order, under a l
   expect(m.text).toMatch(/<a href="https:[^"]+">/);
   expect(m.buttons.map((r) => r.length)).toEqual([2]);
   expect(renderEvent(news("x", "new_preorder"), settings({ language: "en" })).text).toContain("<b>Pre-order opened</b>");
+  const again = news("x", "new_preorder", { changes: [{ field: "state", before: "sold_out", after: "preorder" }] });
+  expect(renderEvent(again, settings({ language: "en" })).text).toContain("<b>Pre-order open again</b>");
   const stock = offer("offer:y");
   expect(renderEvent(news("y", "restock", { card: { ...stock, purchase: { ...stock.purchase, state: "in_stock" } } }), settings({ language: "en" })).text).toContain("<b>Back in stock</b>");
   // What does not fit under a photo comes as text, with nothing left out.
@@ -678,4 +680,10 @@ test("a later observation cancels a pending opening in either queue", async () =
   await deliver(to, world({ now: NOW + 60_000, settings: settings({ categories: [] }) }), NOW);
   expect(calls).toHaveLength(0);
   expect(await store.due(NOW + 60_000)).toBe(false);
+});
+
+test("the list of what came back holds a pre-order that sold out and opened again", () => {
+  const listed = (before: string) => open(world({ recent: [news("a", "new_preorder", { changes: [{ field: "state", before, after: "preorder" }] })] }), "restocks")!.text;
+  expect(listed("sold_out")).toContain("Jerry");
+  expect(listed("announced")).not.toContain("Jerry");
 });
