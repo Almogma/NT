@@ -42241,5 +42241,114 @@
     "terms": [],
     "discovered_at": "2026-12-28T03:03:00Z",
     "verified_at": "2026-12-28T03:03:00Z"
+  },
+  {
+    "id": "rumble-store-it",
+    "name": "Rumble Store",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.rumble-store.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+39 333 484 6424",
+        "source": {
+          "url": "https://www.rumble-store.com/carte-collezionabili/naruto-tcg-bandai-card-game/box-24-bustine-naruto-card-game-enter%EF%BC%9A-nt-01-eng/",
+          "checked_at": "2026-12-28T04:30:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.rumble-store.com/carte-collezionabili/naruto-tcg-bandai-card-game/box-24-bustine-naruto-card-game-enter%EF%BC%9A-nt-01-eng/",
+        "checked_at": "2026-12-28T04:30:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at EUR 150.00, sold out.",
+        "text_he": "מציגה בוקס NT-01 באנגלית ב-150.00 אירו, אזל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.rumble-store.com/carte-collezionabili/naruto-tcg-bandai-card-game/box-24-bustine-naruto-card-game-enter%EF%BC%9A-nt-01-eng/",
+        "checked_at": "2026-12-28T04:30:00Z",
+        "kind": "retailer_page",
+        "text": "The page shows VAT number IT02867930998 and an address at Via Donghi 63r, Genoa.",
+        "text_he": "בעמוד מופיעים מספר מע\"מ IT02867930998 וכתובת ב-Via Donghi 63r, גנואה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Genoa",
+    "premises": [
+      {
+        "url": "https://www.rumble-store.com/",
+        "checked_at": "2026-12-28T04:30:00Z",
+        "kind": "retailer_page",
+        "text": "Orders can be picked up free at its shop in Genoa.",
+        "text_he": "אפשר לאסוף הזמנות בחינם בחנות שלה בגנואה.",
+        "quote": null,
+        "use": "store",
+        "country": "IT",
+        "city": "Genoa"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.rumble-store.com/carte-collezionabili/naruto-tcg-bandai-card-game/box-24-bustine-naruto-card-game-enter%EF%BC%9A-nt-01-eng/"
+      }
+    ],
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.rumble-store.com/carte-collezionabili/naruto-tcg-bandai-card-game/box-24-bustine-naruto-card-game-enter%EF%BC%9A-nt-01-eng/",
+          "checked_at": "2026-12-28T04:30:00Z",
+          "kind": "retailer_page",
+          "text": "An order paid by bank transfer is cancelled if the money is not sent within 48 hours.",
+          "text_he": "הזמנה בהעברה בנקאית מתבטלת אם הכסף לא נשלח בתוך 48 שעות.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [],
+    "discovered_at": "2026-12-28T04:30:00Z",
+    "verified_at": "2026-12-28T04:30:00Z",
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.rumble-store.com/",
+          "checked_at": "2026-12-28T04:30:00Z",
+          "kind": "retailer_page",
+          "text": "Shipping is free over EUR 99. The pages read name no countries.",
+          "text_he": "המשלוח חינם מעל 99 אירו. בעמודים שנקראו לא מצוינות מדינות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    }
   }
 ]

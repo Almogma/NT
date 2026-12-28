@@ -963,8 +963,8 @@
     "website": "https://industria61.com/",
     "reason": "Bandai names it in its shop list for the Gundam trial event. It has a page for the Naruto box NT-01, closed with a password.",
     "reason_he": "Bandai מציינת אותה ברשימת החנויות לאירוע ההתנסות של Gundam. יש לה עמוד לבוקס הנארוטו NT-01, והוא סגור בסיסמה.",
-    "next_step": "Check by hand when the page opens.",
-    "next_step_he": "לבדוק ידנית כשהעמוד ייפתח.",
+    "next_step": "Its terms of use bar extracting data with software, so only a person may read its pages.",
+    "next_step_he": "תנאי השימוש שלה אוסרים לאסוף נתונים בעזרת תוכנה, ולכן רק אדם יכול לקרוא את הדפים שלה.",
     "found_at": "2026-12-24T15:19:25Z"
   },
   {
@@ -1538,5 +1538,38 @@
     "next_step": "Check by hand whether the DP-01 set can be ordered, the countries it delivers to and its reviews.",
     "next_step_he": "לבדוק ידנית אם אפשר להזמין את סט DP-01, לאילו מדינות היא שולחת ומה הביקורות עליה.",
     "found_at": "2026-12-27T19:38:00Z"
+  },
+  {
+    "id": "comptoir-des-ecoliers-fr",
+    "name": "Comptoir des Ecoliers",
+    "country": "FR",
+    "website": "https://comptoirdesecoliers.com/",
+    "reason": "A comparison site links to its NT-01 box and starter decks, all sold out. Its own pages did not open.",
+    "reason_he": "אתר השוואה מקשר לבוקס NT-01 ולחפיסות ההתחלה שלה, והכול אזל. הדפים של החנות לא נפתחו.",
+    "next_step": "Try its product and delivery pages again.",
+    "next_step_he": "לנסות שוב את דפי המוצר והמשלוחים שלה.",
+    "found_at": "2026-12-28T04:30:00Z"
+  },
+  {
+    "id": "perk-tcg-au",
+    "name": "Perk TCG",
+    "country": "AU",
+    "website": "https://www.perktcg.com.au/",
+    "reason": "Its page lists the English NT-01 box as a pre-order, but shows no price, stock or company details.",
+    "reason_he": "בעמוד שלה מופיע בוקס NT-01 באנגלית בהזמנה מוקדמת, בלי מחיר, מלאי או פרטי חברה.",
+    "next_step": "Find its shipping page and who runs it.",
+    "next_step_he": "למצוא את עמוד המשלוחים שלה ומי מפעיל אותה.",
+    "found_at": "2026-12-28T04:30:00Z"
+  },
+  {
+    "id": "carretto-di-carta-it",
+    "name": "Carretto di Carta",
+    "country": "IT",
+    "website": "https://carrettodicarta.it/",
+    "reason": "A comparison site links to its NT-01 box, sold out. Its own page did not open.",
+    "reason_he": "אתר השוואה מקשר לבוקס NT-01 שלה, שאזל. הדף של החנות לא נפתח.",
+    "next_step": "Try its product and shipping pages again.",
+    "next_step_he": "לנסות שוב את דפי המוצר והמשלוחים שלה.",
+    "found_at": "2026-12-28T04:30:00Z"
   }
 ]
