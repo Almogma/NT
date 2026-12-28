@@ -2778,8 +2778,63 @@
  },
  {
   "supplier": "mypops-ca",
-  "checked_at": "2026-12-24T12:55:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-28T03:18:08Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.loc8nearme.com/ontario/pickering/mypops-ca-pickering-toys-and-funko/8262036/",
+    "rating": 4.2,
+    "scale": 5,
+    "count": 100,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the staff of the Pickering store and its choice of Pokémon cards.",
+      "text_he": "קונים משבחים את הצוות בחנות בפיקרינג ואת מבחר קלפי הפוקימון.",
+      "latest": "2026-11"
+     }
+    ],
+    "checked_at": "2026-12-28T03:18:08Z",
+    "as_of": "2026-12-28T03:18:08Z",
+    "caution": {
+     "en": "Rating shown by a shop directory that does not name its source. It is about the physical store, not online orders.",
+     "he": "דירוג שמציג מדריך חנויות שלא מציין את המקור. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://canada.chamberofcommerce.com/business-directory/ontario/markham/toy-store/744462-mypops-ca-markham-toys-and-funko",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 38,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the selection and the staff of the Markham store.",
+      "text_he": "קונים משבחים את המבחר ואת הצוות בחנות במרקהאם.",
+      "latest": "2023-05"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer complains of a low trade-in offer and slow answers.",
+      "text_he": "קונה אחד מתלונן על הצעת טרייד-אין נמוכה ועל תשובות איטיות.",
+      "latest": "2023-05"
+     }
+    ],
+    "checked_at": "2026-12-28T03:18:08Z",
+    "as_of": "2026-12-28T03:18:08Z",
+    "caution": {
+     "en": "Rating shown by a shop directory that does not name its source. It is about the physical store, not online orders.",
+     "he": "דירוג שמציג מדריך חנויות שלא מציין את המקור. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://rdap.ca.fury.ca/rdap/domain/mypops.ca",
@@ -2790,9 +2845,38 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2019-04-02"
+   },
+   {
+    "url": "https://www.bbb.org/ca/on/pickering/profile/toys/my-pops-0107-1414623",
+    "checked_at": "2026-12-28T03:18:08Z",
+    "kind": "third_party_report",
+    "text": "The Better Business Bureau lists the store at 1355 Kingston Road, unit 164, Pickering.",
+    "text_he": "ארגון הצרכנות BBB מציג את החנות ב-1355 Kingston Road, יחידה 164, פיקרינג.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://canada.chamberofcommerce.com/business-directory/ontario/markham/toy-store/744462-mypops-ca-markham-toys-and-funko",
+    "checked_at": "2026-12-28T03:18:08Z",
+    "kind": "third_party_report",
+    "text": "Buyers describe visits to the Markham store from March 2023.",
+    "text_he": "קונים מתארים ביקורים בחנות במרקהאם ממרץ 2023.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-03-29"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://www.bbb.org/ca/on/pickering/profile/toys/my-pops-0107-1414623",
+    "checked_at": "2026-12-28T03:18:08Z",
+    "kind": "third_party_report",
+    "text": "The BBB gives it a C-, because one complaint, from June 2025, was not answered. It was about a broken toy.",
+    "text_he": "BBB נותן לה ציון C-, כי תלונה אחת, מיוני 2025, נשארה בלי מענה. היא הייתה על צעצוע שבור.",
+    "rule": "complaints_unanswered",
+    "severity": 2
+   }
+  ],
   "searched": [
    {
     "place": "trustpilot",
@@ -12482,7 +12566,7 @@
  },
  {
   "supplier": "japandco",
-  "checked_at": "2026-12-25T08:10:51Z",
+  "checked_at": "2026-12-28T03:18:08Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -12502,6 +12586,14 @@
       "latest": "2026-12"
      },
      {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several buyers praise the service, and some have ordered many times.",
+      "text_he": "כמה קונים משבחים את השירות, וחלקם הזמינו פעמים רבות.",
+      "latest": "2026-10"
+     },
+     {
       "topic": "sealed",
       "direction": "negative",
       "reports": "one",
@@ -12514,18 +12606,36 @@
       "topic": "preorder",
       "direction": "negative",
       "reports": "several",
-      "text": "Two buyers say the shop cancelled their pre-order, one of them two days before shipping. The shop blamed a supplier shortage.",
-      "text_he": "שני קונים מספרים שהחנות ביטלה הזמנה מוקדמת, אחת מהן יומיים לפני המשלוח. החנות הסבירה זאת במחסור אצל הספק.",
+      "text": "One buyer's pre-order of two card boxes was cut to one two days before shipping, and another's was cancelled. The shop blamed a supplier shortage.",
+      "text_he": "לקונה אחד הזמנה מוקדמת של שני בוקסים צומצמה לאחד יומיים לפני המשלוח, ולאחר ההזמנה בוטלה. החנות הסבירה זאת במחסור אצל הספק.",
       "latest": "2026-03",
       "cards": true
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers in August and September 2026 got damaged parcels, and one in July says a parcel never came although the carrier marked it as delivered.",
+      "text_he": "שני קונים מאוגוסט ומספטמבר 2026 קיבלו חבילות פגומות, ואחד מיולי כותב שהחבילה לא הגיעה אף שחברת השילוח סימנה שנמסרה.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer ordered by mistake and was refused a cancellation. The shop says the order had already been sent.",
+      "text_he": "קונה אחד הזמין בטעות וסירבו לבטל לו. החנות אומרת שההזמנה כבר נשלחה.",
+      "latest": "2026-09"
      }
     ],
-    "checked_at": "2026-12-25T08:10:51Z",
-    "as_of": "2026-12-25T08:10:51Z",
+    "checked_at": "2026-12-28T03:18:08Z",
+    "as_of": "2026-12-28T03:18:08Z",
     "caution": {
-     "en": "Trustpilot shows only 11 of the 69 reviews, so most of the text could not be read.",
-     "he": "Trustpilot מציג רק 11 מתוך 69 הביקורות, ולכן את רוב הטקסט לא הצלחנו לקרוא."
-    }
+     "en": "We read about 45 reviews in English and French. Most are about figures, and the shop often answers bad ones only after a month or more.",
+     "he": "קראנו כ-45 ביקורות באנגלית ובצרפתית. רובן על פסלונים, והחנות עונה לשליליות לעיתים קרובות רק אחרי חודש ויותר."
+    },
+    "recent_count": 34,
+    "invited": false
    }
   ],
   "findings": [
