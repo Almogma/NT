@@ -18786,5 +18786,57 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "sharkard-it",
+  "checked_at": "2026-12-28T12:32:22Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/01493630451",
+    "checked_at": "2026-12-28T12:32:22Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for SGDR S.N.C. at Viale Malaspina 1/5, Fosdinovo, as the store states.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם SGDR S.N.C. ב-Viale Malaspina 1/5, Fosdinovo, כמו שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://sharkard.com/policies/terms-of-service",
+    "checked_at": "2026-12-28T12:32:22Z",
+    "kind": "supplier_document",
+    "text": "The terms name SGDR S.N.C. with an address and a VAT number.",
+    "text_he": "התקנון מציין את SGDR S.N.C. עם כתובת ומספר מע\"מ.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://binami.io/en/place/63b76b04-accd-4110-a483-4f4ea056dd9e",
+    "checked_at": "2026-12-28T12:32:22Z",
+    "kind": "third_party_report",
+    "text": "A map of card stores lists weekly store tournaments of Bandai's One Piece and Dragon Ball games there in December 2026.",
+    "text_he": "מפה של חנויות קלפים מציגה שם טורנירים שבועיים של משחקי One Piece ו-Dragon Ball של Bandai בדצמבר 2026.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/sharkard.com",
+    "checked_at": "2026-12-28T12:32:22Z",
+    "kind": "third_party_report",
+    "text": "The address sharkard.com was registered on 2025-09-26.",
+    "text_he": "הכתובת sharkard.com נרשמה בתאריך 2025-09-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-09-26"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-28T12:32:22Z"
+   }
+  ]
  }
 ]
