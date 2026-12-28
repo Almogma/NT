@@ -5,6 +5,7 @@ import "@fontsource-variable/rubik";
 import "./style.css";
 import { isDark, mountActions, otherLang, setTheme, switchLang } from "./actions";
 import { previousVisit, record } from "./activity";
+import { formatDate } from "./dates";
 import { dressFilters } from "./filters";
 import { finds } from "./finds";
 import { game, gameHref, games } from "./game";
@@ -17,11 +18,20 @@ import { connect } from "./live";
 import { keepFolds } from "./folds";
 import { CURRENCIES, rates, refreshRates } from "./money";
 import { displayCurrency } from "./offers";
-import { ON_BAR, pageAt, pages } from "./pages";
+import { MAIN, ON_BAR, pageAt, pages } from "./pages";
 import { mountPalette, openPalette } from "./palette";
 import { MY_ORDERS } from "./privatepage";
 import { load, save } from "./store";
 import { options, params, path, rerender, toast, waiting } from "./view";
+
+const currencySelect = () => html`<select data-currency>${options(CURRENCIES.map((c): [string, string] => [c, c]), displayCurrency())}</select>`;
+
+/** Keeps both choices of a currency alike, and says once, under every page, what the two amounts of a price are. */
+function showCurrency(): void {
+  for (const chooser of document.querySelectorAll<HTMLSelectElement>("[data-currency]")) chooser.value = displayCurrency();
+  const now = rates();
+  document.querySelector("[data-rates]")!.textContent = now?.date ? t("app.rates", { currency: displayCurrency(), date: formatDate(now.date) }) : "";
+}
 
 function shell(): void {
   applyLang();
@@ -38,10 +48,13 @@ function shell(): void {
         <button type="button" class="icon-only fold" data-fold aria-expanded="${String(!slim)}" aria-label="${t(slim ? "nav.unfold" : "nav.fold")}" title="${t(slim ? "nav.unfold" : "nav.fold")}">${icon("sidebar")}</button></div>
       ${orders}
       ${groups.map(
-        (group) => html`<div class="nav-group">
-          <h2>${t(group)}</h2>
-          ${pages.filter((p) => p.group === group).map(item)}
-        </div>`,
+        (group) => {
+          const links = pages.filter((p) => p.group === group).map(item);
+          // Icons alone have no headings to press, so a narrow menu shows them all.
+          return group === MAIN || slim
+            ? html`<div class="nav-group">${links}</div>`
+            : html`<details class="nav-group"><summary>${t(group)}${icon("chevron")}</summary>${links}</details>`;
+        },
       )}
     </nav>
     <div class="page">
@@ -54,22 +67,22 @@ function shell(): void {
             : g === game ? html`<a href="#/command" aria-current="true">${pick(g.name)}${icon("check")}</a>` : html`<a href="${gameHref(g, "command")}" data-game="${g.id}">${pick(g.name)}</a>`}</li>`)}</ul>
         </details>
         <button type="button" class="search-open" data-search aria-label="${t("bar.search")}">${icon("search")}<span>${t("bar.search")}</span><kbd>/</kbd></button>
-        <label class="currency"><span class="sr">${t("bar.currency")}</span><select id="currency">${options(CURRENCIES.map((c): [string, string] => [c, c]), displayCurrency())}</select></label>
+        <label class="currency"><span class="sr">${t("bar.currency")}</span>${currencySelect()}</label>
         <button type="button" id="language" lang="${otherLang()}">${LANGS[otherLang()]}</button>
         <button type="button" id="theme" class="icon-only" aria-label="${t("bar.theme")}" title="${t("bar.theme")}">${icon("sun")}${icon("moon")}</button>
         <a class="button icon-only bell" href="#/alerts?tab=history" aria-label="${t("nav.alerts")}" title="${t("nav.alerts")}">${icon("bell")}</a>
       </header>
       <main id="main"></main>
-      <footer>${t(logo ? (game.cover ? "app.footer" : "app.footer.logo") : "app.footer.drawn")}</footer>
+      <footer><p data-rates></p>${t(logo ? (game.cover ? "app.footer" : "app.footer.logo") : "app.footer.drawn")}</footer>
     </div>
     <nav class="bar" aria-label="${t("nav.main")}">
-      ${ON_BAR.map(pageAt).map((p) => html`<a href="#/${p.path}" data-path="${p.path}">${icon(p.icon)}<span>${t(p.short!)}</span></a>`)}
+      ${ON_BAR.map(pageAt).map((p) => html`<a href="#/${p.path}" data-path="${p.path}">${icon(p.icon)}<span>${t(p.short ?? p.title)}</span></a>`)}
       <button type="button" data-more>${icon("menu")}<span>${t("nav.more")}</span></button>
     </nav>
     <dialog id="more" class="sheet" aria-label="${t("nav.all")}">
       <div class="sheet-head"><h2>${t("nav.all")}</h2><button type="button" class="icon-only" data-close aria-label="${t("do.close")}">${icon("cross")}</button></div>
-      ${orders}
-      ${groups.map((group) => html`<div class="more-group"><h3>${t(group)}</h3><div class="more-grid">${pages.filter((p) => p.group === group).map(item)}</div></div>`)}
+      ${groups.map((group) => html`<div class="more-group">${group !== MAIN && html`<h3>${t(group)}</h3>`}<div class="more-grid">${pages.filter((p) => p.group === group).map(item)}</div></div>${group === MAIN && orders}`)}
+      <label class="more-currency">${t("bar.currency")} ${currencySelect()}</label>
     </dialog>
     <dialog id="palette" aria-label="${t("search.title")}"></dialog>
     <dialog id="sheet" class="sheet"></dialog>
@@ -102,8 +115,8 @@ function shell(): void {
   document.querySelector("[data-search]")!.addEventListener("click", openPalette);
   document.querySelector("#language")!.addEventListener("click", () => switchLang(otherLang()));
   document.querySelector("#theme")!.addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
-  document.querySelector<HTMLSelectElement>("#currency")!.addEventListener("change", (event) => {
-    save("currency", (event.target as HTMLSelectElement).value);
+  for (const chooser of document.querySelectorAll<HTMLSelectElement>("[data-currency]")) chooser.addEventListener("change", () => {
+    save("currency", chooser.value);
     rerender();
   });
   const main = document.querySelector<HTMLElement>("#main")!;
@@ -195,6 +208,9 @@ async function render(): Promise<void> {
     if (link.dataset.path === page.path) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  // The group of the open page is unfolded, so the menu always shows where the reader is.
+  document.querySelector(".rail details:has([aria-current])")?.setAttribute("open", "");
+  showCurrency();
   const place = `${page.path}#${params().get("id") ?? params().get("report") ?? ""}`;
   if (shown && shown !== place) {
     root.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });

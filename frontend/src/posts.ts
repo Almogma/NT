@@ -1,13 +1,11 @@
 import { productArt } from "./art";
-import type { Money } from "./data";
 import { productById } from "./data";
 import { formatDate, today } from "./dates";
 import { html, type Html } from "./html";
 import { formatNumber, pick, t, term } from "./i18n";
 import { icon, platformIcon } from "./icons";
 import { kindInText, language, seal } from "./labels";
-import { convert, formatAbout, formatPrice } from "./money";
-import { displayCurrency } from "./offers";
+import { priceText, showPrice } from "./money";
 import { postPremiums } from "./premiums";
 import { findOf } from "./finds";
 import { channels, type Post } from "./social";
@@ -15,12 +13,6 @@ import { sourceLink } from "./view";
 
 export const channelById = new Map(channels.map((c) => [c.id, c]));
 export const isClosed = (p: Post): boolean => p.deadline !== null && p.deadline < today();
-
-export function priceText(price: Money): string {
-  const currency = displayCurrency();
-  const converted = price.currency === currency ? null : convert(price, currency);
-  return `${formatPrice(price)}${converted === null ? "" : `, ${t("price.about", { price: formatAbout(converted, currency) })}`}`;
-}
 
 export function postCard(p: Post): Html {
   const channel = channelById.get(p.channel);
@@ -39,10 +31,10 @@ export function postCard(p: Post): Html {
       ${about[0] && html`<a class="post-art stage-${about[0].language}" href="#/products?id=${about[0].id}" tabindex="-1" aria-hidden="true">${productArt(about[0], p.unit ?? undefined)}</a>`}
     </div>
     ${(p.price || p.deposit || p.deadline || p.quantity !== null) && html`<div class="post-offer">
-      ${p.price && html`<strong>${p.unit && `${kindInText(p.unit)}: `}${priceText(p.price)}</strong>`}
+      ${p.price && html`<strong>${p.unit && `${kindInText(p.unit)}: `}${showPrice(p.price)}</strong>`}
       <p class="tags">${postPremiums(p, channel?.country ?? mine?.country ?? null)}
       ${p.quantity !== null && html`<span class="tag">${t("find.quantity", { n: formatNumber(p.quantity) })}</span>`}
-      ${p.deposit && html`<span class="tag">${t("post.deposit", { price: formatPrice(p.deposit) })}</span>`}
+      ${p.deposit && html`<span class="tag">${t("post.deposit", { price: priceText(p.deposit) })}</span>`}
       ${p.deadline && html`<span class="tag ${!isClosed(p) && "urgent"}">${icon("clock")}${t(isClosed(p) ? "post.closed" : "post.deadline", { date: formatDate(p.deadline) })}</span>`}</p>
     </div>`}
     ${p.original && html`<details class="original"><summary>${t("post.original")}</summary><blockquote lang="${p.language}" dir="auto">${p.original}</blockquote></details>`}

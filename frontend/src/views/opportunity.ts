@@ -13,7 +13,7 @@ import { icon } from "../icons";
 import { countryName, flag, kindName, language, languageName, seal, state } from "../labels";
 import { needFreshness, recordsOf } from "../lifecycle";
 import { live } from "../live";
-import { convert, formatPrice, rates } from "../money";
+import { convert, formatPrice, rates, showPrice } from "../money";
 import { byPrice, displayCurrency, isOpen, offerKey, toLead } from "../offers";
 import { officialPrice, premiumDetails } from "../premiums";
 import { stage } from "../signs";
@@ -60,7 +60,7 @@ function costs(i: Opportunity): Html {
   const shipping = known?.shipping_ils ?? null;
   const missing = cost.missing.filter((p) => p !== "shipping" || shipping === null);
   return html`<dl class="facts cost">
-      ${row(t("hot.cost.goods"), html`<b>${formatPrice(asked)}</b>${asked.currency !== "ILS" && html` <span class="muted">${ils(cost.goods)}</span>`}`)}
+      ${row(t("hot.cost.goods"), html`<b>${ils(cost.goods)}</b>${asked.currency !== "ILS" && html` <span class="muted">(${formatPrice(asked)})</span>`}`)}
       ${row(t("hot.cost.shipping"), shipping === null ? null : ils(shipping))}
       ${row(t("hot.cost.fees"), cost.fees === null ? null : ils(cost.fees))}
       ${row(t("hot.cost.duty"), cost.duty === null ? null : ils(cost.duty))}
@@ -81,8 +81,8 @@ function against(i: Opportunity): Html {
   const currency = asked?.currency ?? "ILS";
   return html`${result ? premiumDetails(result) : ""}<dl class="facts">
     ${i.premium !== null && row(t("msrp.filter"), gap(i.premium))}
-    ${row(t("card.previous"), previous ? html`${formatPrice(minorToMoney(previous.minor, currency)!)} ${gap(previous.percent)} <small class="muted">${formatStamp(previous.at)}</small>` : t("card.move.unknown"))}
-    ${row(t("hot.lowest"), lowest_minor === null ? t("unknown") : formatPrice(minorToMoney(lowest_minor, currency)!))}
+    ${row(t("card.previous"), previous ? html`${showPrice(minorToMoney(previous.minor, currency)!)} ${gap(previous.percent)} <small class="muted">${formatStamp(previous.at)}</small>` : t("card.move.unknown"))}
+    ${row(t("hot.lowest"), lowest_minor === null ? t("unknown") : showPrice(minorToMoney(lowest_minor, currency)!))}
     ${comparable
       ? html`${row(t("hot.comparable"), formatNumber(comparable.count))}${row(t("hot.comparable.lowest"), ils(comparable.lowest_ils))}${row(t("hot.comparable.median"), html`${ils(comparable.median_ils)} ${gap(comparable.gap)}`)}`
       : row(t("hot.comparable"), t("hot.comparable.none"))}

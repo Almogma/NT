@@ -55,6 +55,9 @@ export const market = {
   "post.also": ["Also posted at", "פורסם גם ב"],
   "post.original": ["Original wording", "הנוסח המקורי"],
 
+  "prices.rest.one": ["One more", "עוד אחת"],
+  "prices.rest.two": ["2 more", "עוד שתיים"],
+  "prices.rest.other": ["{n} more", "עוד {n}"],
   "prices.lead": ["What each store asked when it was checked. Boxes and cases are brought to the price of one box, only where the case size is documented.", "מה כל חנות ביקשה בזמן הבדיקה. בוקסים וקייסים מוצגים לפי מחיר לבוקס אחד, רק כשגודל הקייס מתועד."],
   "prices.tabs": ["Price views", "תצוגות מחיר"],
   "prices.tab.all": ["All listings", "כל המודעות"],

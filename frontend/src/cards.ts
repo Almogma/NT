@@ -11,10 +11,12 @@ import { icon } from "./icons";
 import { age, countryName, flag, kindInText, kindName, language, seal, state, yesNo } from "./labels";
 import { live } from "./live";
 import { followsOffer } from "./mine";
-import { formatAbout, formatMoney, formatPrice } from "./money";
+import { formatAbout, formatMoney, priceText, showPrice } from "./money";
+import { officialPrices } from "./msrp";
 import { displayCurrency, isOpen, offerKey, toLead, type Lead } from "./offers";
 import { bestPremium, known, offerPremium, officialPrice, premiumBadge, premiumDetails } from "./premiums";
 import { sign, stage, stars, toneOf, trustRing } from "./signs";
+import { stockOf } from "./stock";
 import { mainReview, outOfFive, shippingStatus, shippingTone, takesPaypal } from "./stores";
 import { followButton, outside } from "./view";
 import { allocationFor, allocationTag } from "./views/allocation";
@@ -40,7 +42,7 @@ export function moveBadge(o: Offer): Html | null {
   const move = priceMove(o);
   if (!move || move === "same") return null;
   const way = move.percent < 0 ? "down" : "up";
-  return html`<span class="move move-${way}">${icon(way)}${t(`card.move.${way}`, { n: formatNumber(Math.abs(move.percent)), price: formatMoney(move.before, o.price!.currency) })}</span>`;
+  return html`<span class="move move-${way}">${icon(way)}${t(`card.move.${way}`, { n: formatNumber(Math.abs(move.percent)), price: priceText({ amount: move.before, currency: o.price!.currency }) })}</span>`;
 }
 
 export const trustLink = (s: Supplier): Html => html`<a class="ring-link" href="#/suppliers?report=${s.id}">${trustRing(credibilityOf(s.id))}<span class="sr">${t("cred.report")}, ${s.name}</span></a>`;
@@ -55,7 +57,7 @@ export const storeSigns = (s: Supplier): Html => {
 };
 
 /** One offer. The same card on every page, with room for one more button. */
-export function leadCard({ offer: o, product, supplier, converted, perBox }: Lead, extra?: Html | null): Html {
+export function leadCard({ offer: o, product, supplier, perBox }: Lead, extra?: Html | null): Html {
   const currency = displayCurrency();
   const measured = offerPremium(o);
   const [ship, paypal] = [shippingStatus(supplier), takesPaypal(supplier)];
@@ -65,8 +67,7 @@ export function leadCard({ offer: o, product, supplier, converted, perBox }: Lea
       <p class="tags">${state(o.state)}${o.unit === "booster_case" && html`<span class="tag">${icon("box")}${t("card.sealed")}</span>`}${age(o.checked_at)}</p>
       <h3 class="card-title">${outside(o.url, offerTitle(product, o.unit), "lead-name")}</h3>
       <div class="card-store"><div><a href="#/suppliers?id=${supplier.id}">${supplier.name}</a><p class="muted">${flag(supplier.country)} ${place(supplier)}</p></div>${trustLink(supplier)}</div>
-      <div class="card-price"><strong>${o.price ? formatPrice(o.price) : t("price.none")}</strong>
-        ${converted !== null && o.price?.currency !== currency && html`<span>${t("price.about", { price: formatAbout(converted, currency) })}</span>`}</div>
+      <div class="card-price"><strong>${o.price ? showPrice(o.price) : t("price.none")}</strong></div>
       <p class="tags">${o.price && premiumBadge(measured)}${moveBadge(o)}
         ${perBox !== null && o.unit === "booster_case" && html`<span class="tag">${t("price.perbox", { price: formatAbout(perBox, currency) })}</span>`}
         ${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}${accountOf(supplier.id)?.to_buy === "required" && html`<a class="tag" href="#/suppliers?id=${supplier.id}">${icon("card")}${t("accounts.buy.required")}</a>`}</p>
@@ -86,9 +87,8 @@ export function leadCard({ offer: o, product, supplier, converted, perBox }: Lea
 }
 
 export function leadTable(leads: Lead[], extra?: (l: Lead) => Html): Html {
-  const currency = displayCurrency();
   return html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("prices.table")}"><table class="price-table">
-    <thead><tr><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("cred.title")}</th><th>${t("hunter.state")}</th><th class="num">${t("hunter.price")}</th><th class="num">${t("hunter.converted", { currency })}</th><th>${t("card.previous")}</th><th>${t("msrp.official")}</th><th>${t("card.israel")}</th><th>${t("hunter.checked")}</th>${extra && html`<th><span class="sr">${t("do.compare")}</span></th>`}</tr></thead>
+    <thead><tr><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("cred.title")}</th><th>${t("hunter.state")}</th><th class="num">${t("hunter.price")}</th><th>${t("card.previous")}</th><th>${t("msrp.official")}</th><th>${t("card.israel")}</th><th>${t("hunter.checked")}</th>${extra && html`<th><span class="sr">${t("do.compare")}</span></th>`}</tr></thead>
     <tbody>${leads.map((l) => {
       const { offer: o, product, supplier } = l;
       const move = priceMove(o);
@@ -97,8 +97,7 @@ export function leadTable(leads: Lead[], extra?: (l: Lead) => Html): Html {
         <td>${flag(supplier.country)} <a href="#/suppliers?id=${supplier.id}">${supplier.name}</a><small class="block muted">${place(supplier)}</small></td>
         <td>${trustLink(supplier)}</td>
         <td>${state(o.state)}</td>
-        <td class="num" data-label="${t("hunter.price")}">${o.price ? formatPrice(o.price) : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
-        <td class="num" data-label="${t("hunter.converted", { currency })}">${l.converted !== null && formatAbout(l.converted, currency)}</td>
+        <td class="num" data-label="${t("hunter.price")}">${o.price ? showPrice(o.price) : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
         <td data-label="${t("card.previous")}">${o.price && (move === "same" ? html`<span class="muted">${t("card.move.same", { date: formatDate(live.history.find((h) => h.supplier === o.supplier && h.product === o.product && h.unit === o.unit)!.points[0]!.at) })}</span>` : (moveBadge(o) ?? html`<span class="muted">${t("card.move.unknown")}</span>`))}</td>
         <td data-label="${t("msrp.official")}">${o.price && premiumBadge(offerPremium(o))}</td>
         <td data-label="${t("card.israel")}">${t(`ship.${shippingStatus(supplier)}`)}</td>
@@ -119,7 +118,10 @@ export function productCard(p: Product): Html {
   const listed = offers.filter((o) => o.product === p.id);
   const open = listed.filter(isOpen).length;
   const best = bestPremium(p.id);
-  const low = listed.map((o) => toLead(o)).filter((l) => l.converted !== null).toSorted((a, b) => a.converted! - b.converted!)[0];
+  const priced = listed.map((o) => toLead(o)).filter((l) => l.converted !== null).toSorted((a, b) => a.converted! - b.converted!);
+  // A price that nobody sells at any more says little, so one that can still be paid comes first.
+  const payable = priced.find((l) => stockOf(l.offer) === "open");
+  const low = payable ?? priced[0];
   const stores = new Set(listed.map((o) => o.supplier)).size;
   const closed = (["interest_list", "announced", "sold_out"] as const).find((value) => listed.some((o) => o.state === value));
   return html`<article class="product card product-${p.language}" id="${p.id}">
@@ -130,8 +132,8 @@ export function productCard(p: Product): Html {
       ${p.name_ja && html`<p class="ja" lang="ja"><bdi>${p.name_ja}</bdi></p>`}
       ${about && html`<p class="about-line">${pick(about)}</p>`}
       <dl class="figures">
-        <div><dt>${t("product.msrp")}</dt><dd>${officialPrice(p)}</dd></div>
-        <div><dt>${t("card.lowest")}</dt><dd>${low ? html`<b>${formatAbout(low.converted!, displayCurrency())}</b> <small>${kindInText(low.offer.unit)}</small>` : html`<span class="muted">${t("price.none")}</span>`}</dd></div>
+        <div class="${!officialPrices(p.id).some((r) => r.price) && "figure-missing"}"><dt>${t("product.msrp")}</dt><dd>${officialPrice(p)}</dd></div>
+        <div class="figure-price"><dt>${t(payable ? "card.lowest.open" : "card.lowest")}</dt><dd>${low ? html`<b>${showPrice(low.offer.price!)}</b> <small>${kindInText(low.offer.unit)}</small>` : html`<span class="muted">${t("price.none")}</span>`}</dd></div>
         <div><dt>${t("event.release")}</dt><dd>${p.release_date ? formatDate(p.release_date) : t("date.none")}</dd></div>
         <div><dt>${t("card.stores")}</dt><dd>${stores ? html`<a href="#/hunter?product=${p.id}&state=all">${tn("card.stores", stores)}</a>` : t("card.stores.none")}</dd></div>
       </dl>

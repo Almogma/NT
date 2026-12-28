@@ -13,9 +13,9 @@ import { formatNumber, own, t, tn } from "./i18n";
 import { money } from "./insights";
 import { countryName, countryWords, kindName, languageName, stateName } from "./labels";
 import { deals } from "./mine";
-import { formatAbout, formatMoney, formatPrice } from "./money";
+import { formatAbout, formatMoney, priceText } from "./money";
 import { newsSince } from "./news";
-import { byPrice, displayCurrency, openLeads, toLead, type Lead } from "./offers";
+import { byPrice, openLeads, toLead, type Lead } from "./offers";
 import { research } from "./research";
 import { shippingStatus } from "./stores";
 import { factsOf } from "./views/news";
@@ -87,8 +87,7 @@ const trust = (s: Supplier): string => {
   return score === null ? t("ask.score.none") : t("ask.score", { n: formatNumber(score) });
 };
 const priced = (l: Lead): string => {
-  const about = l.converted === null || l.offer.price?.currency === displayCurrency() ? "" : ` (${formatAbout(l.converted, displayCurrency())})`;
-  return l.offer.price ? `${formatPrice(l.offer.price)}${about}` : t("price.none");
+  return l.offer.price ? priceText(l.offer.price) : t("price.none");
 };
 const offerFact = (l: Lead, value = priced(l)): Fact => ({
   title: `${offerTitle(l.product, l.offer.unit)}, ${languageName(l.product.language)}, ${l.supplier.name}`, value,

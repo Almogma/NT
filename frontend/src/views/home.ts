@@ -12,11 +12,11 @@ import { flag, language, languageName, seal } from "../labels";
 import { live } from "../live";
 import { COMPARE, deals, nextSets, opened, quotes, reachOf, reliableStores, SEALED, within, type Deal, type NextSet, type Quote, type Sealed } from "../market";
 import { WINDOWS, type Move, type Trend, type Window } from "../marketfile";
-import { formatAbout, formatMoney, formatPrice } from "../money";
+import { formatAbout, priceText, shortPrice, showPrice } from "../money";
 import { displayCurrency } from "../offers";
 import { estimateOf, known, officialPrice, premiumBadge } from "../premiums";
 import { research } from "../research";
-import { trustRing } from "../signs";
+import { trustRing, trustWord } from "../signs";
 import { stockOf } from "../stock";
 import { channelById } from "../posts";
 import { empty, link, outside, section, segments } from "../view";
@@ -44,7 +44,7 @@ const moveRow = (m: Move): Html | null => {
   const [product, supplier] = [productById.get(m.product), supplierById.get(m.supplier)];
   const minor = m.currency === "JPY" || m.currency === "KRW" ? 1 : 100;
   return product && supplier ? html`<li>${change(m.percent)}<span>${outside(m.url, offerTitle(product, m.unit))} <small class="muted">${supplier.name}</small></span>
-    <span class="row-price"><s><span class="sr">${t("news.before")}: </span>${formatMoney(m.before_minor / minor, m.currency)}</s> <b><span class="sr">${t("news.after")}: </span>${formatPrice({ amount: m.after_minor / minor, currency: m.currency })}</b></span></li>` : null;
+    <span class="row-price"><s><span class="sr">${t("news.before")}: </span>${shortPrice({ amount: m.before_minor / minor, currency: m.currency })}</s> <b><span class="sr">${t("news.after")}: </span>${showPrice({ amount: m.after_minor / minor, currency: m.currency })}</b></span></li>` : null;
 };
 
 const gapTag = (percent: number, official: boolean): Html =>
@@ -56,7 +56,7 @@ function quoteTable(all: Quote[]): Html {
   const row = (q: Quote) => html`<tr>
     <td><a href="#/hunter?product=${q.product.id}&state=all">${offerTitle(q.product, q.unit)}</a> ${language(q.product.language)}</td>
     <td class="num" data-label="${t("market.col.middle")}">${q.middle !== null ? html`<b>${formatAbout(q.middle, currency)}</b>${q.priced < COMPARE && html` <small class="block muted">${tn("market.from", q.priced)}</small>`}` : "–"}</td>
-    <td class="num" data-label="${t("market.col.best")}">${q.best ? html`${outside(q.best.offer.url, formatAbout(q.best.converted!, currency))} <small class="block muted">${q.best.supplier.name}</small>` : html`<span class="muted">${t("market.best.none")}</span>`}</td>
+    <td class="num" data-label="${t("market.col.best")}">${q.best ? html`${outside(q.best.offer.url, showPrice(q.best.offer.price!))} <small class="block muted">${q.best.supplier.name}</small>` : html`<span class="muted">${t("market.best.none")}</span>`}</td>
     <td data-label="${t("market.col.gap")}">${q.over !== null ? gapTag(q.over, q.official) : html`<span class="muted">–</span>`}</td>
     <td data-label="${t("market.col.stock")}"><span class="stock-split">${q.open > 0 && html`<b class="good-text">${tn("market.open", q.open)}</b>`}${q.soon > 0 && html`<span>${tn("market.soon", q.soon)}</span>`}${q.out > 0 && html`<span class="bad-text">${tn("market.out", q.out)}</span>`}</span></td></tr>`;
   const table = (rows: Quote[]) => html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("market.table")}"><table class="price-table market-table">
@@ -89,15 +89,15 @@ export function marketToday(params: URLSearchParams): Html {
 /* Boxes and cases against the reference price. */
 
 function dealCard(d: Deal): Html {
-  const { offer: o, product, supplier, converted } = d.lead;
+  const { offer: o, product, supplier } = d.lead;
   const e = estimateOf(d.measured);
-  const reference = known(d.measured) ? t(`hot.msrp.${d.measured.reference.basis}`, { price: formatPrice(d.measured.reference) }) : e ? t("hot.msrp.estimate", { price: formatPrice(e.estimate) }) : t("deal.noreference");
+  const reference = known(d.measured) ? t(`hot.msrp.${d.measured.reference.basis}`, { price: priceText(d.measured.reference) }) : e ? t("hot.msrp.estimate", { price: priceText(e.estimate) }) : t("deal.noreference");
   return html`<li class="deal">
     <span class="deal-art">${productArt(product, o.unit)}</span>
     <div class="deal-what"><h4>${outside(o.url, offerTitle(product, o.unit))} ${language(product.language)}</h4>
-      <p><a href="#/suppliers?id=${supplier.id}">${flag(supplier.country)} ${supplier.name}</a> <span class="muted">${t("deal.trust", { n: n(d.facts.trust.score!) })}</span></p>
+      <p><a href="#/suppliers?id=${supplier.id}">${flag(supplier.country)} ${supplier.name}</a> <span class="muted">${t("deal.trust", { n: n(d.facts.trust.score!) })}</span> ${trustWord(d.facts.trust.band)}</p>
       <p class="tags">${reachPill(d.reach)}</p></div>
-    <div class="deal-price"><strong>${formatPrice(o.price!)}</strong>${converted !== null && o.price!.currency !== displayCurrency() && html`<small>${t("price.about", { price: formatAbout(converted, displayCurrency()) })}</small>`}
+    <div class="deal-price"><strong>${showPrice(o.price!)}</strong>
       ${d.gap !== null && premiumBadge(d.measured)}
       <small>${reference}</small>
       ${d.market !== null && Math.round(d.market) !== 0 && html`<small>${t(d.market < 0 ? "deal.market.below" : "deal.market.above", { n: n(Math.abs(Math.round(d.market))) })}</small>`}
@@ -148,7 +148,7 @@ function storeLine(f: Facts): Html {
   const open = f.open.slice(0, 2).map((l) => `${offerTitle(l.product, l.offer.unit)}, ${languageName(l.product.language)}`);
   return html`<li class="card home-store"><a class="home-store-id" href="#/suppliers?id=${f.s.id}">${monogram(f.s.name)}<span><b>${f.s.name}</b><small class="muted">${flag(f.s.country)} ${f.reviews ? tn("cred.reviews.count", f.reviews.count) : t("fact.reviews.none")}</small></span></a>
     <a href="#/suppliers?report=${f.s.id}" aria-label="${t("cred.report")}, ${f.s.name}, ${n(f.trust.score!)}">${trustRing(f.trust)}</a>
-    <p class="tags">${stockPill(f.stock)}${reachPill(reachOf(f))}</p>
+    <p class="tags">${trustWord(f.trust.band)}${stockPill(f.stock)}${reachPill(reachOf(f))}</p>
     ${open.length > 0 && html`<p class="fine">${open.join(". ")}</p>`}</li>`;
 }
 export function storesBlock(): Html {

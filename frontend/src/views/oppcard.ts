@@ -9,9 +9,8 @@ import { html, type Html } from "../html";
 import { formatNumber, t, term, tn } from "../i18n";
 import { icon } from "../icons";
 import { countryName, flag, language, state, yesNo } from "../labels";
-import { convert, formatAbout, formatMoney, formatPrice } from "../money";
+import { formatMoney, formatPrice, priceText, showPrice } from "../money";
 import { estimateOf, known, measure, premiumBadge, type Result } from "../premiums";
-import { displayCurrency } from "../offers";
 import { ring, sign, stage, stars, toneOf, type Tone } from "../signs";
 import { followButton, outside } from "../view";
 import { conflictBox } from "./fresh";
@@ -78,16 +77,14 @@ export const routeSign = (i: Opportunity): Html => sign("plane", t(i.route === "
 /** The asking price, what it was before, and how it stands against Bandai's. */
 export function priceBlock(i: Opportunity): Html {
   const asked = priceOf(i);
-  const currency = displayCurrency();
-  const about = asked && asked.currency !== currency ? convert(asked, currency) : null;
   const old = i.prices.previous;
   const before = old && asked && minorToMoney(old.minor, asked.currency);
   const against = measured(i);
   const estimate = against && estimateOf(against);
-  return html`<div class="card-price"><strong>${asked ? formatPrice(asked) : t("price.none")}</strong>${about !== null && html`<span>${t("price.about", { price: formatAbout(about, currency) })}</span>`}
-      ${before && html`<s><span class="sr">${t("card.previous")}: </span>${formatPrice(before)}</s>`}
+  return html`<div class="card-price"><strong>${asked ? showPrice(asked) : t("price.none")}</strong>
+      ${before && html`<s><span class="sr">${t("card.previous")}: </span>${showPrice(before)}</s>`}
       ${old && Math.round(old.percent) !== 0 && html`<span class="move move-${old.percent < 0 ? "down" : "up"}">${icon(old.percent < 0 ? "down" : "up")}${formatNumber(Math.abs(Math.round(old.percent)))}%</span>`}</div>
-    ${against && html`<p class="msrp-line">${premiumBadge(against)}${known(against) && html`<span class="muted">${t(`hot.msrp.${against.reference.basis}`, { price: formatPrice(against.reference) })}</span>`}${estimate && html`<span class="muted">${t("hot.msrp.estimate", { price: formatPrice(estimate.estimate) })}</span>`}</p>`}`;
+    ${against && html`<p class="msrp-line">${premiumBadge(against)}${known(against) && html`<span class="muted">${t(`hot.msrp.${against.reference.basis}`, { price: priceText(against.reference) })}</span>`}${estimate && html`<span class="muted">${t("hot.msrp.estimate", { price: priceText(estimate.estimate) })}</span>`}</p>`}`;
 }
 
 /** Hot by the evidence, but not by what this reader asked for. */
@@ -127,7 +124,7 @@ export function opportunityCard(item: Opportunity, now = today(), featured = fal
         ${item.unit === "booster_case" && html`<span class="tag">${icon("box")}${t("card.sealed")}</span>`}
         ${item.quantity !== null && html`<span class="tag">${tn("offer.listed", item.quantity)}</span>`}
         ${item.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: item.max_per_customer })}</span>`}
-        ${deposit && html`<span class="tag">${t("opp.deposit", { price: formatPrice(deposit) })}</span>`}</p>
+        ${deposit && html`<span class="tag">${t("opp.deposit", { price: priceText(deposit) })}</span>`}</p>
       ${evidenceStrip(item)}
       <ul class="signs">${routeSign(item)}${sign("card", t("card.paypal"), toneOf(item.paypal), `${t("supplier.paypal")}: ${yesNo(item.paypal)}`)}</ul>
       ${points("reason", reasons, most)}${points("limit", limits, 2)}
@@ -150,6 +147,6 @@ export function opportunityCard(item: Opportunity, now = today(), featured = fal
 export const opportunityRow = (i: Opportunity): Html => {
   const asked = priceOf(i);
   const old = i.prices.previous;
-  return html`<li><a href="${opportunityHash(i)}">${flag(i.country)}<span><b>${opportunityName(i)}</b><small>${i.supplier_name}</small></span><span class="row-price">${asked && formatPrice(asked)}${old && old.percent < 0 && html`<small class="good-text">−${formatNumber(Math.abs(Math.round(old.percent)))}%</small>`}</span></a></li>`;
+  return html`<li><a href="${opportunityHash(i)}">${flag(i.country)}<span><b>${opportunityName(i)}</b><small>${i.supplier_name}</small></span><span class="row-price">${asked && showPrice(asked)}${old && old.percent < 0 && html`<small class="good-text">−${formatNumber(Math.abs(Math.round(old.percent)))}%</small>`}</span></a></li>`;
 };
 export const ils = (amount: number): string => formatMoney(Math.round(amount), "ILS");

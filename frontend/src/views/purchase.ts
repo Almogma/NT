@@ -5,7 +5,7 @@ import { ago, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, own, t } from "../i18n";
 import { icon } from "../icons";
-import { formatPrice } from "../money";
+import { priceText } from "../money";
 import { section, sourceLink } from "../view";
 
 const steps = (stage: Purchase["stage"]): Html => html`<span class="ladder" aria-hidden="true">${STAGES.map((_, i) => html`<i class="${i <= STAGES.indexOf(stage) && "on"}"></i>`)}</span>`;
@@ -17,7 +17,7 @@ export function purchaseLine(offer: Offer): Html {
 
 function answer(f: FactView): Html | string {
   if (f.answer === null) return html`<span class="muted">${t(`co.reason.${f.reason ?? "never"}`)}</span>`;
-  const more = f.price ? formatPrice(f.price) : f.quantity !== null ? formatNumber(f.quantity) : null;
+  const more = f.price ? priceText(f.price) : f.quantity !== null ? formatNumber(f.quantity) : null;
   return html`<b>${more ?? t(f.answer)}</b>${f.old && html` <span class="tag">${t("co.old")}</span>`}`;
 }
 const factRow = (f: FactView): Html => html`<tr class="${(f.answer === null || f.old) && "unknown"}"><th scope="row">${t(`co.fact.${f.fact}`)}</th><td>${answer(f)}${f.source && f.source.text && html`<small class="block">${own(f.source)}</small>`}</td>

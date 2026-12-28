@@ -13,10 +13,10 @@ import { formatNumber, list, own, t, term, tn } from "../i18n";
 import { icon, type Icon } from "../icons";
 import { flag, kindName, language, stateName, supplierStatus, yesNo } from "../labels";
 import { reachOf, type Deal } from "../market";
-import { formatAbout, formatPrice } from "../money";
+import { formatAbout, priceText, showPrice } from "../money";
 import { offerPremium, premiumBadge } from "../premiums";
 import { research } from "../research";
-import { stars, trustRing } from "../signs";
+import { stars, trustRing, trustWord } from "../signs";
 import { isListed } from "../sites";
 import { takesPaypal } from "../stores";
 import { followButton, outside } from "../view";
@@ -49,7 +49,7 @@ export function stockBox(f: Facts, some = LINES): Html | null {
     const stock = stockOf(o);
     return html`<li><span>${outside(o.url, offerTitle(product, o.unit))} ${language(product.language)}</span>
       ${(f.leads.length > 1 || stock === "open" || o.state === "interest_list") && html`<span class="pill pill-${STOCK_TONE[stock]}">${icon(STOCK_ICON[stock])}${stock === "lapsed" ? t("stock.lapsed") : stateName(o.state)}</span>`}
-      <small>${o.price ? html`${stock === "out" ? t("stock.price.out") : t("stock.price")} ${formatPrice(o.price)}. ` : null}${t("date.checked", { when: formatStamp(o.checked_at) })}</small></li>`;
+      <small>${o.price ? html`${stock === "out" ? t("stock.price.out") : t("stock.price")} ${priceText(o.price)}. ` : null}${t("date.checked", { when: formatStamp(o.checked_at) })}</small></li>`;
   });
   return html`<div class="stock stock-${f.stock}"><p class="stock-head">${stockPill(f.stock)}</p>
     ${lines.length ? html`<ul>${lines.slice(0, some)}</ul>${lines.length > some && html`<details><summary>${tn("stock.more", lines.length - some)}</summary><ul>${lines.slice(some)}</ul></details>`}`
@@ -69,7 +69,7 @@ export function goods(f: Facts): Html {
 /** Only for something that may still be ordered. The price of a sold out listing stands beside its state instead. */
 export const lowPrice = (f: Facts): Html | false | null => f.low && stockOf(f.low.offer) !== "out" && html`<div class="low">
   <span class="muted">${t("fact.price")}: ${offerTitle(f.low.product, f.low.offer.unit)}${f.low.offer.quantity !== null && html`, ${tn("offer.listed", f.low.offer.quantity)}`}</span>
-  <b>${formatPrice(f.low.offer.price!)}</b><span class="tags">${premiumBadge(offerPremium(f.low.offer))}${moveBadge(f.low.offer)}</span>
+  <b>${showPrice(f.low.offer.price!)}</b><span class="tags">${premiumBadge(offerPremium(f.low.offer))}${moveBadge(f.low.offer)}</span>
   ${f.landed !== null && html`<small class="muted">${t("fact.landed")}: ${formatAbout(f.landed, "ILS")}</small>`}</div>`;
 
 /** Everything a card says below the name of the store. */
@@ -138,7 +138,7 @@ export function storeRow(f: Facts, extra: Html, choice: Choice, list: "ready" | 
   return html`<li class="supplier order card"><details>
     <summary>${trustRing(f.trust)}
       <span class="order-what"><b class="lead-name">${s.name}</b><small>${flag(s.country)} ${place(s)}${list === "reliable" && s.kind !== "retailer" && html`, ${kindName(s.kind)}`}</small></span>
-      <span class="tags">${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${list === "reliable" ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${openRisks(s, recordOf.get(s.id)).length > 0 && warningPill()}${icon("chevron")}</span>
+      <span class="tags">${trustWord(f.trust.band)}${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${list === "reliable" ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${openRisks(s, recordOf.get(s.id)).length > 0 && warningPill()}${icon("chevron")}</span>
     </summary>
     <div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>
   </details>${list === "reliable" && html`<div class="row-reviews">${reviewFigure(f)}<p>${(recordOf.get(s.id)?.reviews ?? []).map(reviewLink)}</p></div>`}</li>`;

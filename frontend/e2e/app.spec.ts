@@ -5,16 +5,16 @@ test("counts down to the launch and lists the cheapest open box first", async ({
   await page.goto("");
   await expect(page.locator(".count strong").first()).toHaveText("183");
   await expect(page.locator(".leads li").first()).toContainText("NoSoloMerch");
-  await expect(page.locator(".leads li").first()).toContainText("about ₪700");
+  await expect(page.locator(".leads li").first()).toContainText(/₪700\s*\(€/);
 });
 
 test("switches language and direction, and remembers both", async ({ page }) => {
   await page.goto("#/suppliers");
   await page.getByRole("button", { name: "עברית" }).click();
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.locator("h1")).toHaveText("חנויות וספקים");
+  await expect(page.locator("h1")).toHaveText("חנויות");
   await page.reload();
-  await expect(page.locator("h1")).toHaveText("חנויות וספקים");
+  await expect(page.locator("h1")).toHaveText("חנויות");
 });
 
 test("filters suppliers, keeps the filter in the address, and exports them", async ({ page }) => {
@@ -124,7 +124,7 @@ test("rates listings as soon as the monitoring reads an official price", async (
   await expect(row.locator(".premium")).toHaveText("+46% MSRP");
   await expect(row).toContainText("1.46x");
   await row.locator("summary").click();
-  await expect(row).toContainText("Calculated from $5 USD per booster pack");
+  await expect(row).toContainText("Calculated from ₪20 ($5 USD) per booster pack");
   await page.goto("#/hunter?product=nt-01-en&premium=50");
   await expect(page.locator(".leads-list")).toContainText("NoSoloMerch");
   await expect(page.locator(".leads-list")).not.toContainText("Universe TCG");
@@ -391,7 +391,7 @@ test("filters the map by layer and the hunter by price and by what is followed",
   await expect(page.locator(".lead").first()).toContainText("You follow this");
 });
 
-test("blocks of the Command Center can be switched off", async ({ page }) => {
+test("blocks of the home screen can be switched off", async ({ page }) => {
   await page.goto("");
   await expect(page.locator(".market-block")).toBeVisible();
   await expect(page.locator(".road-block")).toHaveCount(0);
@@ -426,7 +426,7 @@ test("the back button closes an open form", async ({ page }) => {
   await expect(page.locator("#sheet")).toBeVisible();
   await page.goBack();
   await expect(page.locator("#sheet")).toBeHidden();
-  await expect(page.locator("h1")).toHaveText("Pre-order Hunter");
+  await expect(page.locator("h1")).toHaveText("What can be ordered");
   await page.goto("#/crm?new=1");
   await page.goto("#/feed?add=1");
   await expect(page.locator("#sheet [name=url]")).toBeVisible();

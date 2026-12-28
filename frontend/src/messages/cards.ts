@@ -24,6 +24,7 @@ export const cards = {
   "card.prices": ["Compare prices", "השוואת מחירים"],
   "card.sealed": ["Sealed case", "קייס סגור"],
   "card.lowest": ["Lowest price seen", "המחיר הנמוך שנמצא"],
+  "card.lowest.open": ["Lowest price now", "הכי זול עכשיו"],
   "card.stores.one": ["{n} store", "חנות אחת"],
   "card.stores.two": ["{n} stores", "שתי חנויות"],
   "card.stores.other": ["{n} stores", "{n} חנויות"],

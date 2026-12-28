@@ -42,7 +42,7 @@ export const personal = {
   "find.share": ["With the app installed on your phone, you can also share a post here straight from another app.", "כשהאפליקציה מותקנת בטלפון, אפשר גם לשתף לכאן פוסט ישירות מאפליקציה אחרת."],
 
   "home.edit": ["Customise this page", "התאמת הדף"],
-  "home.edit.lead": ["Choose what the Command Center shows. Kept in this browser.", "בחירת מה שמוצג במרכז הפיקוד. נשמר בדפדפן הזה."],
+  "home.edit.lead": ["Choose what the home screen shows. Kept in this browser.", "בחירת מה שמוצג במסך הבית. נשמר בדפדפן הזה."],
   "home.edit.more": ["Can be added", "אפשר להוסיף"],
   "home.mine": ["Payments and reminders", "תשלומים ותזכורות"],
   "home.late": ["overdue", "באיחור"],

@@ -1,4 +1,5 @@
 import type { Money } from "./data";
+import { html, type Html } from "./html";
 import { lang, locale } from "./i18n";
 import { load, save } from "./store";
 
@@ -28,6 +29,9 @@ export function parseRates(rows: Row[]): Rates {
   if (!date || !ilsPer.USD) throw new Error("The rate feed returned no usable rates");
   return { ilsPer, date, source: "frankfurter.dev" };
 }
+
+/** The currency the reader sees prices in. */
+export const displayCurrency = (): string => load("currency", "ILS");
 
 let feed: Rates | null = load<Rates | null>("rates", null);
 export let overrides = load<Record<string, number>>("rateOverrides", {});
@@ -89,3 +93,24 @@ export function formatPrice({ amount, currency }: Money): string {
 
 /** Converted amounts are estimates, so they are shown without cents. */
 export const formatAbout = (amount: number, currency: string): string => formatMoney(Math.round(amount), currency);
+
+/** The reader's currency first, and beside it what the shop itself asks. Without a rate the shop's own price stands alone. */
+function twoPrices(price: Money): { main: string; own: string | null } {
+  const [currency, own] = [displayCurrency(), formatPrice(price)];
+  const mine = price.currency === currency ? null : convert(price, currency);
+  return mine === null ? { main: own, own: null } : { main: formatAbout(mine, currency), own };
+}
+
+/** Only the amount in the reader's currency, for an earlier price that stands beside the one of today. */
+export const shortPrice = (price: Money): string => twoPrices(price).main;
+
+export function showPrice(price: Money): Html {
+  const { main, own } = twoPrices(price);
+  return html`<span class="price"><span>${main}</span>${own !== null && html` <small>(${own})</small>`}</span>`;
+}
+
+/** The same in plain text, for a sentence, a menu or a title. */
+export function priceText(price: Money): string {
+  const { main, own } = twoPrices(price);
+  return own === null ? main : `${main} (${own})`;
+}

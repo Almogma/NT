@@ -150,6 +150,34 @@ function timeline(shown: Product[]): Html {
   })}</ol>`;
 }
 
+/** What can be ordered first, then what comes out soonest, then the newest. */
+function byUse(a: Product, b: Product): number {
+  const now = today();
+  const place = (p: Product) => (onSale(p.id) ? 0 : p.release_date === null ? 3 : p.release_date >= now ? 1 : 2);
+  const [x, y] = [a.release_date ?? "", b.release_date ?? ""];
+  return place(a) - place(b) || (place(a) === 2 || (place(a) === 0 && x < now && y < now) ? y.localeCompare(x) : x.localeCompare(y));
+}
+
+const FIRST = 12;
+const cardsOf = (some: Product[]): Html => html`<div class="products">${some.map(productCard)}</div>`;
+/** Every kind of product under its own name. A long kind shows its first cards, and the rest at a press. */
+const byKind = (shown: Product[]): Html => html`${[...Map.groupBy(shown, (p) => p.kind)].map(([kind, all]) => {
+  const some = all.toSorted(byUse);
+  return html`<section class="kind-group"><h2 class="group-title">${kindName(kind)} <span class="tab-count">${some.length}</span></h2>${cardsOf(some.slice(0, FIRST))}
+    ${some.length > FIRST && html`<details class="orders-rest"><summary>${tn("products.rest", some.length - FIRST)}</summary>${cardsOf(some.slice(FIRST))}</details>`}</section>`;
+})}`;
+
+/** The kinds as buttons. Each number is what a press shows. */
+function kindBar(params: URLSearchParams, kinds: string[]): Html {
+  const one = (kind: string, name: string) => {
+    const asked = new URLSearchParams(params);
+    if (kind) asked.set("kind", kind);
+    else asked.delete("kind");
+    return html`<a href="${link("products", params, { kind })}" ${(params.get("kind") ?? "") === kind && html`aria-current="true"`}><span>${name}</span><b>${matchProducts(asked).length}</b></a>`;
+  };
+  return html`<nav class="quick kinds" aria-label="${t("filter.type")}">${one("", t("products.every"))}${kinds.map((k) => one(k, kindName(k)))}</nav>`;
+}
+
 const table = (shown: Product[]): Html => html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("nav.products")}"><table class="price-table">
   <thead><tr><th>${t("product.name")}</th><th>${t("filter.language")}</th><th>${t("filter.type")}</th><th>${t("event.release")}</th><th>${t("product.msrp")}</th><th>${t("msrp.against")}</th><th>${t("product.listings.title")}</th></tr></thead>
   <tbody>${shown.map((p) => {
@@ -185,6 +213,7 @@ export const productsView: View = {
       ${header(t("nav.products"), t(products.some((p) => p.kind === "booster_pack" && p.msrp) ? "products.lead.priced" : "products.lead"))}
       ${tabs(t("products.view"), [tab("", t("products.gallery")), tab("upcoming", t("products.upcoming")), tab("timeline", t("products.timeline")), tab("compare", t("products.compare")), tab("identify", t("identity.tab"))])}
       ${mode === "identify" ? identifier(params) : html`
+      ${(mode === "" || mode === "upcoming") && kindBar(params, kinds)}
       <form class="filters" data-filters>
         <input type="hidden" name="view" value="${mode}" />
         ${mode !== "compare" && select(t("filter.language"), "language", [["", t("filter.all")], ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
@@ -205,7 +234,7 @@ export const productsView: View = {
           ? empty(t("products.none"), { text: t("do.clear.filters"), hash: "#/products" })
           : mode === "timeline"
             ? timeline(shown)
-            : layoutOf("products") === "table" ? table(ordered) : html`<div class="products">${ordered.map(productCard)}</div>`}
+            : layoutOf("products") === "table" ? table(ordered) : mode === "upcoming" ? cardsOf(ordered) : byKind(ordered)}
       <p class="fine">${t(hasPictures ? "art.note.mixed" : "art.note")}.</p>`}
     `;
   },
