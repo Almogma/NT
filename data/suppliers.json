@@ -43418,7 +43418,9 @@
     "risks": [],
     "city": "Thessaloniki",
     "premises": [],
-    "bandai_games": [],
+    "bandai_games": [
+      "one_piece"
+    ],
     "naruto_languages": [
       "en"
     ],
@@ -43502,6 +43504,15 @@
         "text_he": "אפשר לבטל הזמנה מוקדמת. עמלות הבנק מתחלקות אז בין החנות לקונה.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://animeworld.gr/oroi-kai-proypotheseis-chrisis-tou-animeworld-gr/",
+        "checked_at": "2026-12-28T09:32:58Z",
+        "kind": "retailer_page",
+        "text": "Unopened goods can be returned within 15 working days, at the buyer's cost for the return parcel.",
+        "text_he": "אפשר להחזיר מוצר סגור תוך 15 ימי עבודה, ודמי המשלוח חזרה על הקונה.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-28T09:24:00Z",
