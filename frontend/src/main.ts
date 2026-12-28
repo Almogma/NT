@@ -151,7 +151,7 @@ let led = "";
 let drawn = "";
 let turn = 0;
 /** Pages that would look broken rather than empty in a game that no monitoring reads yet. */
-const NEEDS_MONITORING = new Set(["command", "changes", "opportunities", "reports", "agents", "alerts"]);
+const NEEDS_MONITORING = new Set(["command", "radar", "changes", "opportunities", "reports", "agents", "alerts"]);
 
 async function render(): Promise<void> {
   const mine = ++turn;
@@ -273,7 +273,7 @@ connect((news) => {
     const text = news.length === 1 ? pick(news[0].title) : t("feed.news", { n: news.length });
     toast(text, { label: t("feed.open"), run: () => (location.hash = "#/feed") });
   }
-});
+}, () => path() === "radar");
 
 /** The agents publish on their own schedule, apart from the live readings. */
 const followAgents = () =>
