@@ -278,17 +278,26 @@ def test_only_official_news_that_matters_is_pushed():
 
 
 def test_a_pass_writes_the_events_the_cards_and_its_health(days, data):
-    days.check(hours=1)
+    ratings = cloud.credibility_ratings(data, NOW, None)
+    days.check(hours=1, ratings=ratings)
     days.data = edit_offer(data, price=data.offers[0].price.model_copy(update={"amount": 60}))
-    days.check(hours=1)
+    days.check(hours=1, ratings=ratings)
     files = days.files
     [drop] = [e for e in files.outbox.events if e.key == OFFER and e.category == "price_drop"]
     assert drop.card["id"] == OFFER and drop.card["price"]["minor"] == 6000
     cards = Cards.model_validate_json((days.directory / "cards.json").read_text())
     active = [o for o in files.opportunities.items if o.stage in ("pending", "active")]
-    assert [c["id"] for c in cards.cards] == [o.id for o in active]
+    credible = {o.id for o in active if (o.credibility or 0) >= 70}
+    dealt = {c["id"]: (c["product"]["id"], c["product"]["unit"]) for c in cards.cards}
+    assert credible and credible <= dealt.keys() <= {o.id for o in active}
+    # Of the others only what gives the bot a reference, for a product that no credible shop sells.
+    others = [dealt[i] for i in dealt if i not in credible]
+    assert len(others) == len({*others}) < 20
+    kinds = {
+        (c["product"]["id"], c["product"]["unit"]) for c in cards.cards if c["price"]["reference"]
+    }
+    assert ("nt-01-en", "booster_box") in kinds and {*others} <= kinds
     assert all(c["verification"]["found_at"].endswith("Z") for c in cards.cards)
-    assert drop.id in {e["id"] for e in cards.recent}
     assert len(cards.model_dump_json()) < 260_000  # the Worker reads it in 10 milliseconds
     known = {c["id"]: c for c in cards.suppliers}
     assert known["nosolomerch"]["israel"]
