@@ -19613,5 +19613,83 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "the-lab-gamestore-gr",
+  "checked_at": "2026-12-28T19:14:27Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/?api=1&query=The+Lab+GameStore+Skydra",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 31,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T19:12:00Z",
+    "as_of": "2026-12-28T19:12:00Z",
+    "caution": {
+     "en": "Google Maps rating of the physical store. We could not read the reviews themselves, and it does not say how online orders go.",
+     "he": "דירוג Google Maps של החנות הפיזית. לא יכולנו לקרוא את הביקורות עצמן, והוא לא אומר איך הולכות הזמנות באתר."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.bestprice.gr/m/14971/thelabgamestore.html",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 3,
+    "invited": null,
+    "themes": [],
+    "checked_at": "2026-12-28T19:14:27Z",
+    "as_of": "2026-12-28T19:14:27Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.xo.gr/profile/profile-911725754/en/",
+    "checked_at": "2026-12-28T19:14:27Z",
+    "kind": "third_party_report",
+    "text": "A Greek business directory lists the store at Ethnikis Antistasis 28, Skydra, the address on its own site.",
+    "text_he": "מדריך עסקים יווני מציג את החנות ב-Ethnikis Antistasis 28, סקידרה, הכתובת שבאתר שלה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/thelabgamestore.com",
+    "checked_at": "2026-12-28T19:14:27Z",
+    "kind": "third_party_report",
+    "text": "The address thelabgamestore.com was registered on 2024-01-15.",
+    "text_he": "הכתובת thelabgamestore.com נרשמה בתאריך 2024-01-15.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-01-15"
+   },
+   {
+    "url": "https://www.bestprice.gr/m/14971/thelabgamestore.html",
+    "checked_at": "2026-12-28T19:14:27Z",
+    "kind": "third_party_report",
+    "text": "A price comparison site gives its registry number, 179578147000, and the same address. Its own site shows no number, and we could not check the register itself.",
+    "text_he": "אתר השוואת מחירים מציין את מספר הרישום שלה, 179578147000, ואת אותה כתובת. באתר שלה לא מופיע מספר, ולא יכולנו לבדוק את המרשם עצמו.",
+    "topic": "legal_notice",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://www.bestprice.gr/m/14971/thelabgamestore.html",
+    "checked_at": "2026-12-28T19:14:27Z",
+    "kind": "third_party_report",
+    "text": "The price comparison site says the shop has been listed there since 2024.",
+    "text_he": "אתר השוואת המחירים כותב שהחנות מופיעה בו מאז 2024.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-12-31"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
