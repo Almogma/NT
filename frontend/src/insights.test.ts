@@ -20,6 +20,7 @@ it("keeps quiet days, and starts where the record starts", () => {
 
 it("calls a pre-order opening after an announcement new, not a restock", () => {
   expect(days([change({ field: "state", before: "announced", after: "preorder" })], "2026-12-22")[0]!.restocks).toBe(0);
+  expect(days([change({ field: "state", before: "sold_out", after: "preorder" })], "2026-12-22")[0]!.restocks).toBe(0);
   expect(days([change({ field: "state", before: "preorder", after: "announced" })], "2026-12-22")[0]!.closed).toBe(1);
 });
 

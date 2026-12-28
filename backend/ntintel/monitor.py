@@ -14,6 +14,8 @@ from ntintel.connectors import (
     ZERO_DECIMAL,
     Listing,
     Unreadable,
+    is_opening,
+    is_restock,
     read_lines,
     read_listing,
     read_product_links,
@@ -258,11 +260,11 @@ class Change:
 def describe_change(before: Listing, now: Listing) -> Change | None:
     """What a buyer would want to hear about. None when the change is only in our knowledge."""
     price = _price(now)
-    if now.state in OPEN and before.state not in OPEN:
+    if is_opening(before.state, now.state):
         if before.state == "unknown":
             return None
         suffix = f", {price}" if price else ""
-        if before.state == "sold_out":
+        if is_restock(before.state, now.state):
             return Change("restock", f"available again{suffix}", 1)
         return Change("preorder_open", f"orders are open{suffix}", 1)
     if now.state == "sold_out" and before.state in OPEN:

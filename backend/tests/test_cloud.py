@@ -103,7 +103,7 @@ def test_a_listing_through_its_changes(site):
     down = pass_with("145.50", "PreOrder")
     label = "NT-01 booster box at NoSoloMerch"
     assert news(sold)[0] == ("sold_out", f"{label}: sold out")
-    assert news(back)[0] == ("restock", f"{label}: available again, EUR 150.00")
+    assert news(back)[0] == ("preorder_open", f"{label}: orders are open, EUR 150.00")
     assert news(down)[0] == ("price_down", f"{label}: price down from EUR 150.00 to EUR 145.50")
 
     [item] = [i for i in down.found if i.kind == "price_down"]
@@ -130,9 +130,8 @@ def test_a_first_reading_does_not_reopen_what_a_reader_saw_closed(site):
 
     # Read as sold out once, an opening is believed.
     assert news(site.check({"shop-punkouter-games": shop_page("179.99", "OutOfStock")})) == []
-    assert ("restock", "NT-01 booster box at PunkOuter Games: available again, EUR 179.99") in news(
-        site.check(page)
-    )
+    title = "NT-01 booster box at PunkOuter Games: orders are open, EUR 179.99"
+    assert ("preorder_open", title) in news(site.check(page))
 
 
 def test_shops_are_read_a_few_at_a_time_and_left_alone_when_busy(site):

@@ -81,7 +81,7 @@ def test_a_shop_going_out_of_stock_and_back(site, client):
             "price_change",
             "NT-01 booster box at NoSoloMerch: price down from EUR 150.00 to EUR 145.50",
         ),
-        ("restock", "NT-01 booster box at NoSoloMerch: available again, EUR 150.00"),
+        ("preorder_open", "NT-01 booster box at NoSoloMerch: orders are open, EUR 150.00"),
         ("other", "NT-01 booster box at NoSoloMerch: sold out"),
     ]
     assert {(i["url"], i["status"], i["language"]) for i in items} == {(url, "unverified", "en")}
@@ -165,6 +165,9 @@ def test_refuses_other_host_names(client):
 @pytest.mark.parametrize(
     ("before", "now", "kind"),
     [
+        (Listing("sold_out", None, None), Listing("in_stock", 100, "EUR"), "restock"),
+        (Listing("sold_out", None, None), Listing("preorder", 100, "EUR"), "preorder_open"),
+        (Listing("preorder", 100, "EUR"), Listing("in_stock", 100, "EUR"), None),
         (Listing("announced", None, None), Listing("preorder", 100, "EUR"), "preorder_open"),
         (Listing("unknown", 100, "EUR"), Listing("preorder", 100, "EUR"), None),
         (Listing("preorder", 100, "EUR"), Listing("preorder", 120, "USD"), None),

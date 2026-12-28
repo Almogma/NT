@@ -15,7 +15,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
 from ntintel.cards import Cards
-from ntintel.connectors import OPEN
+from ntintel.connectors import OPEN, is_opening, is_restock
 from ntintel.dataset import Dataset, Topic
 from ntintel.evidence import Vault
 from ntintel.freshness import Count, Freshness
@@ -289,8 +289,8 @@ def build_report(
                     add("cases", change)
                 elif change.after in OPEN:
                     add("preorders", change)
-            case "opportunity", "state" if change.after in OPEN:
-                back = change.before == "sold_out" or change.after == "in_stock"
+            case "opportunity", "state" if is_opening(change.before, change.after):
+                back = is_restock(change.before, change.after)
                 add("restocks" if back else "preorders", change)
             case "opportunity", "tier":
                 if change.after == "expired":
@@ -493,8 +493,10 @@ def build_weekly(
         runs=_count_runs(runs, since),
         markets={language: _market(ranked, language) for language in ("en", "ja")},
         countries=sorted(countries.items(), key=lambda pair: (-pair[1], pair[0]))[:TOP],
-        opened=sum(c.after in OPEN and c.before != "sold_out" for c in states),
-        restocked=sum(c.after in OPEN and c.before == "sold_out" for c in states),
+        opened=sum(
+            is_opening(c.before, c.after) and not is_restock(c.before, c.after) for c in states
+        ),
+        restocked=sum(is_restock(c.before, c.after) for c in states),
         closed=sum(c.after == "sold_out" for c in states),
         price_moves=[_told(c, by_id.get(c.ref)) for c in moves[:TOP]],
         new_suppliers=told("supplier", "added"),
