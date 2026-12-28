@@ -37382,7 +37382,26 @@
         }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.najada.games/en/shopping/terms",
+        "checked_at": "2026-12-28T15:23:02Z",
+        "kind": "retailer_page",
+        "text": "Private buyers may withdraw within 14 days of getting the goods, which should come back undamaged and, if possible, sealed.",
+        "text_he": "לקוח פרטי יכול לחזור בו תוך 14 יום מקבלת המוצר, שאמור לחזור בלי נזק, ואם אפשר סגור.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.najada.games/en/shopping/terms",
+        "checked_at": "2026-12-28T15:23:02Z",
+        "kind": "retailer_page",
+        "text": "The terms have no rules for pre-orders: not when they are charged, nor what is refunded when supply is cut.",
+        "text_he": "בתקנון אין כללים להזמנות מוקדמות: לא מתי מחייבים, ולא מה מוחזר כשהאספקה מקוצצת.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
     "discovered_at": "2026-12-26T08:52:00Z",
     "verified_at": "2026-12-26T08:52:00Z"
   },
