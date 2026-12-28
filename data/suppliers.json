@@ -45240,5 +45240,111 @@
     ],
     "discovered_at": "2026-12-28T19:05:00Z",
     "verified_at": "2026-12-28T19:05:00Z"
+  },
+  {
+    "id": "gxgamers-la",
+    "name": "GXGamers",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.gxgamers.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "gxgamersla@gmail.com",
+        "source": {
+          "url": "https://www.gxgamers.com/terms-of-service",
+          "checked_at": "2026-12-28T20:20:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+1 323-230-0185",
+        "source": {
+          "url": "https://www.google.com/maps/search/GXGamers+1243+S+Alvarado+St+Los+Angeles",
+          "checked_at": "2026-12-28T20:20:00Z",
+          "kind": "third_party_report"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.instagram.com/gxgamersla/",
+        "checked_at": "2026-12-28T20:20:00Z",
+        "kind": "third_party_report",
+        "text": "Its Instagram post says Bandai's Naruto Card Game is coming soon. It gives no price or date.",
+        "text_he": "בפוסט באינסטגרם היא כותבת שמשחק הקלפים של נארוטו מבית Bandai יגיע בקרוב, בלי מחיר ובלי תאריך.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/search/GXGamers+1243+S+Alvarado+St+Los+Angeles",
+        "checked_at": "2026-12-28T20:20:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.5 from 88 reviews on Google Maps.",
+        "text_he": "דירוג 4.5 מ-88 ביקורות ב-Google Maps.",
+        "quote": null
+      },
+      {
+        "url": "https://www.gxgamers.com/terms-of-service",
+        "checked_at": "2026-12-28T20:20:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms bar automated reading, so only a person may check its pages.",
+        "text_he": "התנאים שלה אוסרים קריאה אוטומטית, ולכן רק אדם רשאי לבדוק את העמודים שלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Los Angeles",
+    "premises": [
+      {
+        "url": "https://www.google.com/maps/search/GXGamers+1243+S+Alvarado+St+Los+Angeles",
+        "checked_at": "2026-12-28T20:20:00Z",
+        "kind": "third_party_report",
+        "text": "Has a shop in Los Angeles.",
+        "text_he": "יש לה חנות בלוס אנג׳לס.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Los Angeles"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.gxgamers.com/terms-of-service",
+        "checked_at": "2026-12-28T20:20:00Z",
+        "kind": "retailer_page",
+        "text": "May cancel or cut the quantity of an order at its own decision.",
+        "text_he": "יכולה לבטל הזמנה או להקטין את הכמות לפי שיקול דעתה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-28T20:20:00Z",
+    "verified_at": "2026-12-28T20:20:00Z"
   }
 ]
