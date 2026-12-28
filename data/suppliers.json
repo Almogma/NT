@@ -45346,5 +45346,123 @@
     ],
     "discovered_at": "2026-12-28T20:20:00Z",
     "verified_at": "2026-12-28T20:20:00Z"
+  },
+  {
+    "id": "pokeninjapan",
+    "name": "PokeNinJapan",
+    "country": "JP",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.pokeninjapan.store/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.pokeninjapan.store/products/pre-order-one-piece-card-game-4th-anniversary-set",
+        "checked_at": "2026-12-28T20:27:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the Japanese One Piece 4th Anniversary Set. Orders ship when stock arrives, in May 2027 or later, and the date may change.",
+        "text_he": "מקבלת הזמנות מוקדמות לסט יום השנה הרביעי של One Piece ביפנית. ההזמנות יישלחו כשהמלאי יגיע, במאי 2027 או אחר כך, והתאריך יכול להשתנות.",
+        "quote": null
+      },
+      {
+        "url": "https://www.pokeninjapan.store/policies/terms-of-service",
+        "checked_at": "2026-12-28T20:27:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms bar automated reading, so only a person may check its pages.",
+        "text_he": "התנאים שלה אוסרים קריאה אוטומטית, ולכן רק אדם רשאי לבדוק את העמודים שלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Kobe",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.pokeninjapan.store/products/pre-order-one-piece-card-game-4th-anniversary-set",
+          "checked_at": "2026-12-28T20:27:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.pokeninjapan.store/products/pre-order-one-piece-card-game-4th-anniversary-set",
+          "checked_at": "2026-12-28T20:27:00Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.pokeninjapan.store/policies/refund-policy",
+        "checked_at": "2026-12-28T20:27:00Z",
+        "kind": "retailer_page",
+        "text": "A buyer who cancels a pre-order pays 20%, at least 1,000 yen.",
+        "text_he": "קונה שמבטל הזמנה מוקדמת משלם 20%, ולפחות 1,000 ין.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.pokeninjapan.store/policies/shipping-policy",
+        "checked_at": "2026-12-28T20:27:00Z",
+        "kind": "retailer_page",
+        "text": "Returning a pre-order costs 25%, plus return postage and customs, unless the shop is at fault.",
+        "text_he": "החזרה של הזמנה מוקדמת עולה 25%, ועוד משלוח חזרה ומכס, אלא אם החנות אשמה.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.pokeninjapan.store/products/pre-order-one-piece-card-game-4th-anniversary-set",
+        "checked_at": "2026-12-28T20:27:00Z",
+        "kind": "retailer_page",
+        "text": "If the price falls, the shop does not refund the difference.",
+        "text_he": "אם המחיר יורד, החנות לא מחזירה את ההפרש.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-28T20:28:07Z",
+    "verified_at": "2026-12-28T20:28:07Z",
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://www.pokeninjapan.store/meta.json",
+          "checked_at": "2026-12-28T20:27:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the list of countries the shop ships to.",
+          "text_he": "ישראל מופיעה ברשימת המדינות שהחנות שולחת אליהן.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "israel_rate": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    }
   }
 ]
