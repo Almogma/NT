@@ -382,7 +382,7 @@
     "max_per_customer": null,
     "note": "A free waiting list, not a sale. No price or quantity has been announced.",
     "url": "https://jctstore.jp/en/box/naruto-card-game-premium-card-collection-vol-00-chakra-set",
-    "checked_at": "2026-12-26T16:27:00Z",
+    "checked_at": "2026-12-28T07:48:00Z",
     "status": "unverified"
   },
   {
@@ -510,7 +510,7 @@
     "max_per_customer": null,
     "note": "Announced, not open for orders. Pre-orders depend on how many boxes the distributor supplies.",
     "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
-    "checked_at": "2026-12-27T22:28:00Z",
+    "checked_at": "2026-12-28T08:33:00Z",
     "status": "unverified"
   },
   {
@@ -1389,7 +1389,7 @@
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
     "url": "https://www.primegame.it/Product/149612/Naruto_Card_Game_Beginners_Deck_Naruto_Uzumaki_ST-01_ENG",
-    "checked_at": "2026-12-27T04:29:12Z",
+    "checked_at": "2026-12-28T10:29:39Z",
     "status": "unverified",
     "title": "Naruto Card Game Beginners Deck Naruto Uzumaki [ST-01] ENG"
   },
@@ -1406,7 +1406,7 @@
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
     "url": "https://www.primegame.it/Product/149614/Naruto_Card_Game_Beginners_Deck_Sasuke_Uchiha_ST-02_ENG",
-    "checked_at": "2026-12-27T04:29:12Z",
+    "checked_at": "2026-12-28T10:29:39Z",
     "status": "unverified",
     "title": "Naruto Card Game Beginners Deck Sasuke Uchiha [ST-02] ENG"
   },
@@ -1423,7 +1423,7 @@
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
     "url": "https://www.primegame.it/Product/149616/Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG",
-    "checked_at": "2026-12-27T04:29:12Z",
+    "checked_at": "2026-12-28T10:29:39Z",
     "status": "unverified",
     "title": "Naruto Card Game Beginners Deck Gaara [ST-03] ENG"
   },
@@ -3013,8 +3013,9 @@
     "unit": "booster_box",
     "quantity": null,
     "max_per_customer": null,
-    "checked_at": "2026-12-28T07:57:00Z",
-    "status": "unverified"
+    "checked_at": "2026-12-28T10:29:39Z",
+    "status": "unverified",
+    "title": "Naruto Card Game: Naruto Uzumaki! NT-01 Booster Display (24 Booster) EN - Preorder - ETA: 25.06.2027"
   },
   {
     "supplier": "so-geht-tcg",

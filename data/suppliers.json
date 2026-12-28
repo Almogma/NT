@@ -3812,7 +3812,7 @@
     "website": "https://bananagames.ca/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": true,
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -3876,35 +3876,31 @@
       },
       {
         "kind": "shipping_policy",
+        "url": "https://bananagames.ca/en-us/pages/international-shipping"
+      },
+      {
+        "kind": "shipping_policy",
         "url": "https://bananagames.ca/policies/shipping-policy"
       }
     ],
     "shipping": {
-      "status": "inquiry",
+      "status": "confirmed",
       "evidence": [
         {
+          "url": "https://bananagames.ca/en-us/pages/international-shipping",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page",
+          "text": "Its international shipping page names Israel among the countries it ships to.",
+          "text_he": "עמוד המשלוחים הבינלאומיים שלה מציין את ישראל בין המדינות שהיא שולחת אליהן.",
+          "quote": null
+        },
+        {
           "url": "https://bananagames.ca/meta.json",
-          "checked_at": "2026-12-25T22:27:49Z",
+          "checked_at": "2026-12-28T10:29:39Z",
           "kind": "retailer_page",
-          "text": "The checkout country list now includes Israel, unlike the collection page that only mentions shipping to the US.",
-          "text_he": "רשימת המדינות בקופה כוללת את ישראל, בניגוד לעמוד הקטגוריה שמזכיר רק משלוח לארה\"ב.",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
           "quote": null
-        },
-        {
-          "url": "https://bananagames.ca/en-us/collections/naruto-card-game",
-          "checked_at": "2026-12-23T02:52:00Z",
-          "kind": "retailer_page",
-          "text": "Ships from Toronto to the US. No other destinations are listed.",
-          "text_he": "שולחים מ-Toronto לארצות הברית. לא מפורטים יעדים אחרים.",
-          "quote": null
-        },
-        {
-          "url": "https://bananagames.ca/policies/shipping-policy",
-          "checked_at": "2026-12-25T22:27:49Z",
-          "kind": "retailer_page",
-          "text": "The shipping policy speaks of Canada and the USA only and does not mention Israel, while the checkout country list names it.",
-          "text_he": "מדיניות המשלוחים מדברת רק על קנדה וארה״ב ולא מזכירה את ישראל, אף שרשימת המדינות בקופה כוללת אותה.",
-          "quote": "across Canada & the USA"
         }
       ],
       "carriers": [],
@@ -3918,7 +3914,14 @@
         "quote": null
       },
       "minimum_order": null,
-      "restrictions": null,
+      "restrictions": {
+        "url": "https://bananagames.ca/en-us/pages/international-shipping",
+        "checked_at": "2026-12-28T10:29:39Z",
+        "kind": "retailer_page",
+        "text": "Outside the US, duties and taxes are included in the checkout price. Rates are calculated at checkout.",
+        "text_he": "מחוץ לארה״ב המכס והמיסים כלולים במחיר בקופה. מחיר המשלוח מחושב בקופה.",
+        "quote": null
+      },
       "insurance": {
         "url": "https://bananagames.ca/policies/shipping-policy",
         "checked_at": "2026-12-25T22:27:49Z",
@@ -3933,13 +3936,21 @@
         "evidence": [
           {
             "url": "https://bananagames.ca/meta.json",
-            "checked_at": "2026-12-25T22:27:49Z",
+            "checked_at": "2026-12-28T10:29:39Z",
             "kind": "retailer_page",
             "text": "The US is in the shop's checkout country list.",
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
           }
-        ]
+        ],
+        "cost": {
+          "url": "https://bananagames.ca/en-us/pages/international-shipping",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page",
+          "text": "CAD 19.99 up to 1 kg and CAD 29.99 above it, free from CAD 285. Duties and taxes are added at checkout.",
+          "text_he": "19.99 דולר קנדי עד 1 ק״ג ו-29.99 מעל זה, חינם מ-285 דולר קנדי. מכס ומיסים מתווספים בקופה.",
+          "quote": null
+        }
       },
       "origins": [
         {
@@ -6346,7 +6357,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "form",
+        "value": "https://cardotaku.com/pages/contact",
+        "source": {
+          "url": "https://cardotaku.com/pages/contact",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://cardotaku.com/en-us/products/op-13-one-piece-card-game-booster-pack-carrying-on-his-will-box",
@@ -30013,10 +30034,29 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": true,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@totalcards.net",
+        "source": {
+          "url": "https://totalcards.net/pages/contact",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+44 333 577 0094",
+        "source": {
+          "url": "https://totalcards.net/pages/contact",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://totalcards.net/collections/naruto",
@@ -30055,6 +30095,10 @@
       {
         "kind": "shipping_policy",
         "url": "https://totalcards.net/pages/shipping-policy"
+      },
+      {
+        "kind": "payment_policy",
+        "url": "https://totalcards.net/pages/payments"
       }
     ],
     "shipping": {
@@ -30111,7 +30155,63 @@
         ]
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://totalcards.net/pages/payments",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among its payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שלה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://totalcards.net/pages/payments",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa, Mastercard, American Express, Discover, Diners Club and Maestro.",
+          "text_he": "מקבלת Visa, ‏Mastercard, ‏American Express, ‏Discover, ‏Diners Club ו-Maestro.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://totalcards.net/pages/payments",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page",
+          "text": "Takes Apple Pay.",
+          "text_he": "מקבלת Apple Pay.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://totalcards.net/pages/payments",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page",
+          "text": "Takes Google Pay.",
+          "text_he": "מקבלת Google Pay.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://totalcards.net/pages/payments",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page",
+          "text": "Offers Klarna, subject to approval.",
+          "text_he": "מציעה Klarna, בכפוף לאישור.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://www.totalcards.net/terms-and-conditions",
@@ -30130,6 +30230,15 @@
         "text_he": "החזר לוקח בערך שבועיים אחרי שהמוצר המוחזר מתקבל.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://www.totalcards.net/terms-and-conditions",
+        "checked_at": "2026-12-28T10:29:39Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is charged in full when it is placed, except with Klarna's 30-day option, which is charged at dispatch.",
+        "text_he": "הזמנה מוקדמת מחויבת במלואה בעת ההזמנה, חוץ מתשלום בעוד 30 יום של Klarna, שמחויב במשלוח.",
+        "quote": null,
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-24T21:56:00Z",
@@ -37711,8 +37820,8 @@
         "channel": "email",
         "value": "padis@padisl5r.com",
         "source": {
-          "url": "https://www.padis-store.com/en/451-naruto-ninja-tcg",
-          "checked_at": "2026-12-26T08:52:00Z",
+          "url": "https://www.padis-store.com/en/",
+          "checked_at": "2026-12-28T10:29:39Z",
           "kind": "retailer_page"
         }
       },
@@ -37720,8 +37829,8 @@
         "channel": "phone",
         "value": "+34 914 46 76 60",
         "source": {
-          "url": "https://www.padis-store.com/en/451-naruto-ninja-tcg",
-          "checked_at": "2026-12-26T08:52:00Z",
+          "url": "https://www.padis-store.com/en/",
+          "checked_at": "2026-12-28T10:29:39Z",
           "kind": "retailer_page"
         }
       }
@@ -37777,7 +37886,17 @@
       "tracking": null
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.padis-store.com/en/content/3-terms-of-use",
+        "checked_at": "2026-12-28T10:29:39Z",
+        "kind": "retailer_page",
+        "text": "The buyer has 14 days to withdraw and 14 more to send the goods back in their packaging, and pays the return postage.",
+        "text_he": "לקונה יש 14 יום לביטול ועוד 14 יום להחזיר את המוצר באריזתו, והוא משלם על משלוח ההחזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-26T08:52:00Z",
     "verified_at": "2026-12-26T08:52:00Z"
   },
@@ -40608,7 +40727,7 @@
     "website": "https://titancards.co.uk/",
     "status": "needs_verification",
     "naruto_listed": false,
-    "ships_to_israel": null,
+    "ships_to_israel": true,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -40658,11 +40777,19 @@
       }
     ],
     "shipping": {
-      "status": "international_unconfirmed",
+      "status": "confirmed",
       "evidence": [
         {
+          "url": "https://titancards.co.uk/meta.json",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל מופיעה ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        },
+        {
           "url": "https://titancards.co.uk/pages/delivery-information",
-          "checked_at": "2026-12-20T09:52:00Z",
+          "checked_at": "2026-12-28T10:29:39Z",
           "kind": "retailer_page",
           "text": "Delivers to the UK, Europe and the rest of the world in 10 to 14 working days. Israel is not named.",
           "text_he": "שולחת לבריטניה, לאירופה ולשאר העולם תוך 10 עד 14 ימי עסקים. ישראל לא מוזכרת בשם.",
@@ -40670,14 +40797,53 @@
         }
       ],
       "carriers": [],
-      "cost": null,
-      "delivery_time": null,
+      "cost": {
+        "url": "https://titancards.co.uk/pages/delivery-information",
+        "checked_at": "2026-12-28T10:29:39Z",
+        "kind": "retailer_page",
+        "text": "Shown at checkout.",
+        "text_he": "מוצג בקופה.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://titancards.co.uk/pages/delivery-information",
+        "checked_at": "2026-12-28T10:29:39Z",
+        "kind": "retailer_page",
+        "text": "Usually 10 to 14 working days outside Europe. A parcel counts as late only after 28 working days.",
+        "text_he": "בדרך כלל 10 עד 14 ימי עסקים מחוץ לאירופה. חבילה נחשבת מאחרת רק אחרי 28 ימי עסקים.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://titancards.co.uk/meta.json",
+            "checked_at": "2026-12-28T10:29:39Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://titancards.co.uk/meta.json",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page",
+          "text": "Its store data lists Visa, Mastercard, Maestro and American Express.",
+          "text_he": "בנתוני החנות מופיעים Visa, ‏Mastercard, ‏Maestro ו-American Express.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://titancards.co.uk/policies/terms-of-service",
@@ -41326,9 +41492,18 @@
         "channel": "phone",
         "value": "+44 1386 718060",
         "source": {
-          "url": "https://www.trustpilot.com/review/bigorbitcards.co.uk",
-          "checked_at": "2026-10-28T18:15:00Z",
-          "kind": "third_party_report"
+          "url": "https://www.bigorbitcards.co.uk/contact-us",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "form",
+        "value": "https://www.bigorbitcards.co.uk/contact-us",
+        "source": {
+          "url": "https://www.bigorbitcards.co.uk/contact-us",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page"
         }
       }
     ],
@@ -41359,24 +41534,50 @@
     ],
     "naruto_languages": [],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html"
+      }
+    ],
     "shipping": {
       "status": "international_unconfirmed",
       "evidence": [
         {
-          "url": "https://www.bigorbitcards.co.uk/",
-          "checked_at": "2026-12-25T09:09:00Z",
+          "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+          "checked_at": "2026-12-28T10:29:39Z",
           "kind": "retailer_page",
-          "text": "Says it ships worldwide, tracked from GBP 10.95. Israel is not named.",
-          "text_he": "כותבת שהיא שולחת לכל העולם, עם מעקב מ-10.95 ליש\"ט. ישראל לא מוזכרת בשם.",
-          "quote": null
+          "text": "Says it ships worldwide. Israel is not named.",
+          "text_he": "כותבת שהיא שולחת לכל העולם. ישראל לא מוזכרת בשם.",
+          "quote": "We ship worldwide!"
         }
       ],
       "carriers": [],
-      "cost": null,
-      "delivery_time": null,
+      "cost": {
+        "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+        "checked_at": "2026-12-28T10:29:39Z",
+        "kind": "retailer_page",
+        "text": "Outside Europe from GBP 6.95 without tracking and from GBP 10.95 with it.",
+        "text_he": "מחוץ לאירופה מ-6.95 ליש\"ט בלי מעקב ומ-10.95 ליש\"ט עם מעקב.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+        "checked_at": "2026-12-28T10:29:39Z",
+        "kind": "retailer_page",
+        "text": "10 to 15 working days outside Europe.",
+        "text_he": "10 עד 15 ימי עסקים מחוץ לאירופה.",
+        "quote": null
+      },
       "minimum_order": null,
-      "restrictions": null,
+      "restrictions": {
+        "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+        "checked_at": "2026-12-28T10:29:39Z",
+        "kind": "retailer_page",
+        "text": "The buyer pays import tax and duty.",
+        "text_he": "הקונה משלם את מיסי היבוא והמכס.",
+        "quote": null
+      },
       "insurance": null,
       "tracking": null
     },
@@ -43127,7 +43328,26 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "whatsapp",
+        "value": "+65 9818 1880",
+        "source": {
+          "url": "https://avol.sg/pages/contact",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "form",
+        "value": "https://avol.sg/pages/contact",
+        "source": {
+          "url": "https://avol.sg/pages/contact",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://avol.sg/products/naruto-trading-card-game",
@@ -43143,6 +43363,14 @@
         "kind": "retailer_page",
         "text": "It mainly sells collectible statues.",
         "text_he": "היא מוכרת בעיקר פסלי אספנות.",
+        "quote": null
+      },
+      {
+        "url": "https://avol.sg/pages/contact",
+        "checked_at": "2026-12-28T10:29:39Z",
+        "kind": "retailer_page",
+        "text": "Gives its address as 7 Gambas Ave, Singapore 757087. A shop directory shows it at another address, 1 Sunview Road.",
+        "text_he": "נותנת כתובת ב-7 Gambas Ave, סינגפור 757087. מדריך חנויות מציג אותה בכתובת אחרת, 1 Sunview Road.",
         "quote": null
       }
     ],
@@ -43199,6 +43427,15 @@
         "text_he": "מקדמה מוחזרת או עוברת למוצר אחר רק אם Avolounge עצמה מבטלת.",
         "quote": null,
         "topic": "deposit"
+      },
+      {
+        "url": "https://avol.sg/pages/terms-condtions-singapore",
+        "checked_at": "2026-12-28T10:29:39Z",
+        "kind": "retailer_page",
+        "text": "Goods cannot be returned, refunded or exchanged.",
+        "text_he": "אין החזרה, החזר כספי או החלפה של מוצרים.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-28T08:54:00Z",

@@ -14982,7 +14982,7 @@
  },
  {
   "supplier": "padis-es",
-  "checked_at": "2026-12-26T08:59:04Z",
+  "checked_at": "2026-12-28T10:29:39Z",
   "reviews": [],
   "findings": [
    {
@@ -14993,6 +14993,16 @@
     "text_he": "מדריך עסקים ספרדי עם 54 חוות דעת מציג את החנות ב-Blasco de Garay 36 במדריד.",
     "topic": "premises",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.padis-store.com/en/content/15-about-us",
+    "checked_at": "2026-12-28T10:29:39Z",
+    "kind": "supplier_document",
+    "text": "The store says it opened in 2004 and has a games room in Madrid.",
+    "text_he": "החנות אומרת שנפתחה ב-2004 ושיש לה חדר משחקים במדריד.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2004-12-31"
    }
   ],
   "risks": [],

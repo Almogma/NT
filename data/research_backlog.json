@@ -103,10 +103,10 @@
     "name": "Cardstore.nl",
     "country": "NL",
     "website": "https://cardstore.nl/",
-    "reason": "Based in Belgium, company number BE0760476436. Sells One Piece, Dragon Ball, Digimon and Gundam and takes PayPal. Bandai's Naruto game was not on its home page. Its shipping page was not read yet.",
-    "reason_he": "יושבת בבלגיה, מספר חברה BE0760476436. מוכרת One Piece, ‏Dragon Ball, ‏Digimon ו-Gundam ומקבלת PayPal. המשחק של Bandai לנארוטו לא הופיע בעמוד הבית. עמוד המשלוחים עוד לא נקרא.",
-    "next_step": "Read https://cardstore.nl/pages/verzenden for Israel and the US.",
-    "next_step_he": "לקרוא את https://cardstore.nl/pages/verzenden לגבי ישראל וארה״ב.",
+    "reason": "Based in Belgium, company number BE0760476436. Sells One Piece, Dragon Ball, Digimon and Gundam and takes PayPal. It ships only to the Netherlands, Belgium, Germany, France, Denmark and Italy. Bandai's Naruto game was not on its home page.",
+    "reason_he": "יושבת בבלגיה, מספר חברה BE0760476436. מוכרת One Piece, ‏Dragon Ball, ‏Digimon ו-Gundam ומקבלת PayPal. היא שולחת רק להולנד, בלגיה, גרמניה, צרפת, דנמרק ואיטליה. המשחק של Bandai לנארוטו לא הופיע בעמוד הבית.",
+    "next_step": "Look again if it lists NT-01.",
+    "next_step_he": "לבדוק שוב אם תציג NT-01.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -224,10 +224,10 @@
     "name": "Gate to the Games",
     "country": "DE",
     "website": "https://www.gate-to-the-games.de/",
-    "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
-    "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "reason": "German shop that takes PayPal, cards and bank transfer. Its shipping page names only European countries, not Israel or the US. Its Naruto goods are Mythos, not Bandai's game.",
+    "reason_he": "חנות גרמנית שמקבלת PayPal, כרטיסים והעברה בנקאית. עמוד המשלוחים מציין רק מדינות באירופה, בלי ישראל וארה״ב. מוצרי נארוטו שלה הם Mythos ולא המשחק של Bandai.",
+    "next_step": "Look again if it lists NT-01.",
+    "next_step_he": "לבדוק שוב אם תציג NT-01.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -1626,5 +1626,16 @@
     "reason_he": "האתר לא גמור: המוצרים בו מסומנים כדוגמה וחלק מהטקסטים זמניים. בוקס נארוטו לדוגמה ב-90 אירו אינו הצעה אמיתית.",
     "next_step": "Look again when the site is finished. Do not order before that.",
     "next_step_he": "לבדוק שוב כשהאתר יהיה גמור. לא להזמין לפני כן."
+  },
+  {
+    "id": "card-binder-nl",
+    "name": "Card-Binder.com",
+    "country": "NL",
+    "website": "https://card-binder.com/",
+    "reason": "Dutch shop with a page for Bandai's Naruto game, but every product on it is another Naruto game. It writes that the English starter decks and boosters will be added later. It gives delivery times only for the EU.",
+    "reason_he": "חנות הולנדית עם עמוד למשחק של Bandai לנארוטו, אבל כל המוצרים בו הם של משחקי נארוטו אחרים. היא כותבת שחפיסות הפתיחה והבוסטרים באנגלית יתווספו בהמשך. זמני משלוח מופיעים רק לאיחוד האירופי.",
+    "next_step": "Read its terms, then look again if it lists NT-01.",
+    "next_step_he": "לקרוא את התנאים שלה, ואז לבדוק שוב אם תציג NT-01.",
+    "found_at": "2026-12-28T10:29:39Z"
   }
 ]
