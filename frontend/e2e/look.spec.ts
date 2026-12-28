@@ -50,3 +50,12 @@ test("a store's score is also said in a word, in Hebrew too", async ({ page }) =
   await expect(page.locator("#main .supplier .trust").first()).toHaveText(/^אמינה/);
   await expect(page.locator(".trust-legend li")).toHaveCount(6);
 });
+
+for (const query of ["", "?only=open", "?tab=countries", "?tab=editions"]) {
+  test(`both amounts of a price fit beside its bar: ${query || "all"}`, async ({ page }) => {
+    await page.goto(`#/prices${query}`);
+    await expect(page.locator(".price-bars .bar-value").first()).toContainText("(");
+    for (const fold of await page.locator("#main .orders-rest > summary").all()) await fold.click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - screen.width)).toBeLessThanOrEqual(0);
+  });
+}

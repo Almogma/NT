@@ -38,8 +38,8 @@ function chart(leads: Lead[], label: string): Html {
   // Both parts are drawn to one scale, so a bar behind the fold compares with those before it.
   const most = Math.max(...drawn.map((r) => r.value));
   return html`${mixed && html`<p class="legend"><span class="swatch">${t("prices.chart.open")}</span><span class="swatch quiet-swatch">${t("prices.chart.closed")}</span></p>`}
-    ${bars(drawn.slice(0, FIRST), label, most)}
-    ${drawn.length > FIRST && html`<details class="orders-rest"><summary>${tn("prices.rest", drawn.length - FIRST)}</summary>${bars(drawn.slice(FIRST), label, most)}</details>`}`;
+    <div class="price-bars">${bars(drawn.slice(0, FIRST), label, most)}
+    ${drawn.length > FIRST && html`<details class="orders-rest"><summary>${tn("prices.rest", drawn.length - FIRST)}</summary>${bars(drawn.slice(FIRST), label, most)}</details>`}</div>`;
 }
 
 function table(rows: Lead[]): Html {
@@ -70,13 +70,13 @@ function countries(rows: Lead[]): Html {
   const currency = displayCurrency();
   const groups = [...Map.groupBy(rows.filter((l) => l.perBox !== null && l.supplier.country), (l) => l.supplier.country!)].map(([code, group]) => ({ code, best: group[0]!, stores: new Set(group.map((l) => l.supplier.id)).size }));
   if (!groups.length) return empty(t("hunter.none"));
-  return html`${section(t("prices.cheapest"), bars(groups.map((g) => ({
+  return html`${section(t("prices.cheapest"), html`<div class="price-bars">${bars(groups.map((g) => ({
       label: html`${flag(g.code)} ${countryName(g.code)}`,
       value: g.best.perBox!,
       text: g.best.offer.unit === "booster_box" ? priceText(g.best.offer.price!) : formatAbout(g.best.perBox!, currency),
       quiet: !isOpen(g.best.offer),
       title: g.best.supplier.name,
-    })), t("prices.cheapest")))}
+    })), t("prices.cheapest"))}</div>`)}
     <div class="table-wrap"><table>
       <thead><tr><th>${t("filter.country")}</th><th>${t("hunter.shop")}</th><th class="num">${t("prices.cheapest")}</th><th>${t("hunter.state")}</th><th class="num">${t("prices.stores")}</th></tr></thead>
       <tbody>${groups.map((g) => html`<tr><td>${flag(g.code)} <a href="#/suppliers?country=${g.code}">${countryName(g.code)}</a></td><td><a href="#/suppliers?id=${g.best.supplier.id}">${g.best.supplier.name}</a></td><td class="num">${formatMoney(g.best.perBox!, currency)}</td><td>${state(g.best.offer.state)}</td><td class="num">${formatNumber(g.stores)}</td></tr>`)}</tbody>

@@ -1586,6 +1586,9 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 footer [data-rates] { margin: 0 0 6px; }
 
 /* How far a store can be trusted, in one word, and what the words stand for. */
+/* Room for both amounts beside the longest bar. */
+.price-bars .bar-track { padding-inline-end: 196px; }
+.price-bars .bar-value { margin-inline-end: -196px; }
 .trust { font-size: 0.88rem; }
 .trust-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 14px; font-size: 0.88rem; color: var(--ink-2); }
 .trust-legend p { margin: 0; }
