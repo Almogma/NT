@@ -27,7 +27,7 @@ export const CATEGORIES = {
   // A bargain or not.
   trusted_offer: ["🛡", "Box or case at a reliable shop", "בוקס או קייס בחנות אמינה"],
   news: ["🗞", "Naruto news", "חדשות נארוטו"],
-  one_piece: ["🏴‍☠️", "One Piece, blisters only", "וואן פיס, רק בליסטרים"],
+  one_piece: ["🏴‍☠️", "One Piece: blisters, anniversary set", "וואן פיס: בליסטרים וסט יום השנה"],
   roundup: ["🧭", "Round-up every 3 hours", "סיכום כל 3 שעות"],
 } as const satisfies Record<string, readonly [string, string, string]>;
 

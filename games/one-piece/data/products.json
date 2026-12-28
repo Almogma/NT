@@ -4784,5 +4784,79 @@
         "kind": "retailer_page"
       }
     ]
+  },
+  {
+    "id": "anniversary-4-en",
+    "code": null,
+    "language": "en",
+    "kind": "premium",
+    "name": "4th Anniversary Set",
+    "name_ja": null,
+    "release_date": "2027-07-02",
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [
+      {
+        "text": "9 promo cards, 70 card sleeves, a playmat and a card case",
+        "status": "unverified",
+        "source": {
+          "url": "https://tcgfactory.com/en/distribucion/japanese-4th-anniversary-set-ingles-one-piece-card-game.html",
+          "checked_at": "2026-12-28T20:22:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "units": [],
+    "note": "The distributor in the United Kingdom gives a retail price of £169.99. Shops call it the Japanese 4th Anniversary Set, English version. It is not the Chinese zodiac set.",
+    "sources": [
+      {
+        "url": "https://tcgfactory.com/en/distribucion/japanese-4th-anniversary-set-ingles-one-piece-card-game.html",
+        "checked_at": "2026-12-28T20:22:00Z",
+        "kind": "retailer_page"
+      },
+      {
+        "url": "https://www.asmodee.co.uk/products/bcl2873815-one-piece-card-game-japanese-4th-anniversary-set",
+        "checked_at": "2026-12-28T20:22:00Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "anniversary-4-ja",
+    "code": null,
+    "language": "ja",
+    "kind": "premium",
+    "name": "4th Anniversary Set",
+    "name_ja": null,
+    "release_date": null,
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [
+      {
+        "text": "9 promo cards, 70 card sleeves, a playmat and a card case",
+        "status": "unverified",
+        "source": {
+          "url": "https://www.inside-games.jp/article/2026/10/17/189418.html",
+          "checked_at": "2026-12-28T20:22:00Z",
+          "kind": "third_party_report"
+        }
+      }
+    ],
+    "units": [],
+    "note": "Sold in Japan by lottery for ¥18,700. The two lotteries are closed, and the second ships in May 2027. Shops outside Japan resell it for several times that price.",
+    "sources": [
+      {
+        "url": "https://www.inside-games.jp/article/2026/10/17/189418.html",
+        "checked_at": "2026-12-28T20:22:00Z",
+        "kind": "third_party_report"
+      },
+      {
+        "url": "https://www.nin-nin-game.com/en/one-piece-tcg/254213-one-piece-card-game-4th-anniversary-set-limited-edition-bandai-.html",
+        "checked_at": "2026-12-28T20:22:00Z",
+        "kind": "retailer_page"
+      }
+    ]
   }
 ]
