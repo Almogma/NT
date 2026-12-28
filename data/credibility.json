@@ -18667,5 +18667,66 @@
     "checked_at": "2026-12-28T09:03:35Z"
    }
   ]
+ },
+ {
+  "supplier": "anime-world-gr",
+  "checked_at": "2026-12-28T09:32:58Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/Anime+World/@40.6493599,22.9408694,17z",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 76,
+    "checked_at": "2026-12-28T09:17:00Z",
+    "as_of": "2026-12-28T09:17:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A buyer in Poland writes that parcels from Greece always arrive smoothly and that the shop keeps buyers informed about allocations.",
+      "text_he": "קונה מפולין כותב שהמשלוחים מיוון תמיד מגיעים חלק, ושהחנות מעדכנת את הקונים לגבי הקצאות.",
+      "latest": "2026-10"
+     }
+    ],
+    "caution": {
+     "en": "We could read only one of the Google reviews.",
+     "he": "יכולנו לקרוא רק אחת מביקורות Google."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/EL/vat/153134062",
+    "checked_at": "2026-12-28T09:32:58Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for a sole trader with the trade name ANIME WORLD at the address the store gives.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם עוסק יחיד עם השם המסחרי ANIME WORLD, בכתובת שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://animeworld.gr/oroi-kai-proypotheseis-chrisis-tou-animeworld-gr/",
+    "checked_at": "2026-12-28T09:32:58Z",
+    "kind": "supplier_document",
+    "text": "The terms give a tax number, a tax office and an address in Neapoli, Thessaloniki.",
+    "text_he": "התקנון מציין מספר מס, משרד מס וכתובת בנאפולי, סלוניקי.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.skroutz.gr/shop/27843/AnimeWorld",
+    "checked_at": "2026-12-28T09:32:58Z",
+    "kind": "third_party_report",
+    "text": "The shopping site Skroutz shows two buyers' reviews of the store from June 2025, both positive about the packing.",
+    "text_he": "אתר הקניות Skroutz מציג שתי ביקורות של קונים על החנות מיוני 2025, שתיהן חיוביות לגבי האריזה.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-06-19"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
