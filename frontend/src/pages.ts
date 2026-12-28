@@ -41,7 +41,10 @@ export const pages: Page[] = [
   { path: "settings", icon: "sliders", title: "nav.settings", group: "nav.group.system", load: () => import("./views/settings").then((m) => m.settingsView) },
 ];
 
+/** The owner's own page. It opens with a password, and stands apart from the rest of the menu. */
+export const ordersPage: Page = { path: "orders", icon: "lock", title: "nav.orders", group: "nav.group.main", load: () => import("./views/orders").then((m) => m.ordersView) };
+
 /** The pages used most. They stand first in the menu, and every other group is folded until it is needed. */
 export const MAIN: Key = "nav.group.main";
 export const ON_BAR = ["command", "products", "hunter", "suppliers"];
-export const pageAt = (path: string): Page => pages.find((p) => p.path === path) ?? pages[0]!;
+export const pageAt = (path: string): Page => [...pages, ordersPage].find((p) => p.path === path) ?? pages[0]!;

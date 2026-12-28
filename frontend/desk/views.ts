@@ -1,9 +1,9 @@
-import { productById, supplierById, type Money } from "../src/data";
+import { productById, supplierById } from "../src/data";
 import { relativeDays, formatMonth, today } from "../src/dates";
 import { href, html, type Html } from "../src/html";
 import { formatNumber, t } from "../src/i18n";
 import { balance } from "../src/mine";
-import { active, alerts, committed, delivered, dues, exposure, firmness, money, progress, purchases, timeline, unscheduled, type Alert, type Budget, type Exposure } from "./calc";
+import { active, alerts, committed, delivered, dues, exposure, firmness, logOf, money, progress, purchases, timeline, totals, unscheduled, type Alert, type Budget, type Exposure } from "./calc";
 import { CHANNELS, QUOTE_FIELDS, type Order, type Quote, type QuoteLine, type SavedScenario } from "./model";
 import { atLeast, missingText, outcomeCard, percent } from "./parts";
 import { findingText } from "../src/identity";
@@ -156,22 +156,13 @@ function purchaseCard(all: Order[]): Html {
   if (all.length === 1 && !all[0]!.number) return orderCard(all[0]!);
   const [o, live] = [all[0]!, all.filter(active)];
   const same = <T,>(of: (o: Order) => T): T | null => (new Set(all.map(of)).size === 1 ? of(o) : null);
-  const add = (of: (o: Order) => Money | null): Money | null | undefined => {
-    const list = live.map(of);
-    const currency = list.find((m) => m)?.currency;
-    return !currency || list.some((m) => m === null) ? null : list.some((m) => m!.currency !== currency) ? undefined : { currency, amount: list.reduce((n, m) => n + m!.amount, 0) };
-  };
-  const money = (m: Money | null | undefined): string => (m === undefined ? w("unknown") : cashOf(m));
-  const goods = add((x) => { const { total } = balance(x); return total === null ? null : { amount: total, currency: x.currency }; });
-  const postage = add((x) => x.shipping);
-  const total = goods && postage && goods.currency === postage.currency ? { currency: goods.currency, amount: goods.amount + postage.amount } : null;
-  const paid = add((x) => (x.shippingPaid && x.shipping && x.shipping.currency !== x.currency ? null : { currency: x.currency, amount: balance(x).paid + (x.shippingPaid ? (x.shipping?.amount ?? 0) : 0) }));
+  const sums = totals(all);
   const [stage, allocation, arrives, dispute] = [same((x) => x.stage), same((x) => x.allocation), same((x) => x.arrivesOn), same((x) => x.disputeBy)];
-  const log = [...new Map(all.flatMap((x) => x.log).map((l) => [l.text, l])).values()].toSorted((a, b) => b.at.localeCompare(a.at));
+  const log = logOf(all);
   return html`<article class="card k-purchase ${!live.length && "k-off"}"><div class="row between"><h3><bdi>${o.supplierName}</bdi></h3>${pill(live.length ? (stage ? stageName(stage) : w("o.title")) : w("o.cancelled"), stage && live.length ? "good" : "")}</div>
     <p class="muted">${w("o.number")}: <bdi>${o.number}</bdi></p>
     <ul class="k-list">${all.map((x) => html`<li><button type="button" class="k-row" data-do="order" data-value="${x.id}"><span><bdi>${productName(x.product)}</bdi><small class="muted">${x.quantity !== null && `${formatNumber(x.quantity)} × `}${unitName(x.unit)}${x.cancelled && `, ${w("o.cancelled")}`}${!stage && `, ${stageName(x.stage)}`}${productById.get(x.product)?.release_date && `, ${w("o.release", { on: day(productById.get(x.product)!.release_date!) })}`}</small></span><b>${cash(balance(x).total, x.currency)}</b></button></li>`)}</ul>
-    <dl class="f">${fact(w("o.goods"), money(goods))}${fact(w("o.postage"), money(postage))}${fact(w("o.total"), html`<b>${money(total)}</b>`)}${fact(w("pay.paid"), money(paid))}${arrives && fact(w("o.arrives"), day(arrives))}${dispute && fact(w("o.dispute"), day(dispute))}</dl>
+    <dl class="f">${fact(w("o.goods"), cashOf(sums.goods))}${fact(w("o.postage"), cashOf(sums.shipping))}${fact(w("o.total"), html`<b>${cashOf(sums.total)}</b>`)}${fact(w("pay.paid"), cashOf(sums.paid))}${arrives && fact(w("o.arrives"), day(arrives))}${dispute && fact(w("o.dispute"), day(dispute))}</dl>
     ${live.length > 0 && allocation !== null && html`<div class="row">${pill(`${w("o.allocation")}: ${w(`al.${allocation}` as Word)}`, firmness(allocation) === "firm" ? "good" : "warn")}</div>`}
     ${log.length > 0 && html`<details><summary>${w("o.log")}</summary><ul>${log.slice(0, 12).map((l) => html`<li><small class="muted">${l.at.slice(0, 10)}</small> <span dir="auto">${l.text}</span></li>`)}</ul></details>`}</article>`;
 }

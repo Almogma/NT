@@ -1,0 +1,7 @@
+{
+  "name": "tcg-ma-orders",
+  "compatibility_date": "2026-12-01",
+  // A Pages project, because its address does not hold the name of the account.
+  "pages_build_output_dir": ".",
+  "d1_databases": [{ "binding": "DB", "database_name": "tcg-ma-orders", "database_id": "2af80a49-e107-48ea-8da4-a22b7325e0b1" }]
+}

@@ -172,6 +172,15 @@ details.nav-group { margin-bottom: 2px; }
 .nav .icon { width: 21px; height: 21px; stroke-width: 1.7; color: var(--ink-3); transition: color 0.2s var(--ease); }
 .my-orders { margin-bottom: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 .my-orders small { display: block; color: var(--ink-3); font-size: 0.78rem; font-weight: 500; line-height: 1.3; }
+.empty.lock-box { max-width: 420px; justify-items: stretch; margin-inline: auto; text-align: start; }
+.lock-box > .icon, .lock-box > p { justify-self: center; text-align: center; }
+.purchases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); align-items: start; gap: 18px; margin-bottom: 18px; }
+.purchase h2 { font: 720 1.2rem/1.35 var(--display); }
+.purchase .goods { display: grid; list-style: none; margin: 0; padding: 0; }
+.purchase .goods li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+.purchase .goods small { display: block; color: var(--ink-3); }
+.purchase .goods b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.purchase .log { display: grid; gap: 10px; list-style: none; margin: 10px 0 0; padding: 0; font-size: 0.93rem; }
 .sheet .my-orders { margin: 14px 22px 4px; min-height: 52px; }
 .nav:hover { background: var(--raised); color: var(--ink); }
 .nav:hover .icon { color: var(--accent-text); }
