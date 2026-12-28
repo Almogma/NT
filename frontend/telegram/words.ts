@@ -42,6 +42,7 @@ export const words = {
   "paypal.yes": ["PayPal accepted", "אפשר לשלם ב-PayPal"],
   "now.restock": ["Back in stock", "חזר למלאי"],
   "now.preorder": ["Pre-order opened", "נפתחה הזמנה מוקדמת"],
+  "now.again": ["Pre-order open again", "שוב פתוח להזמנה מוקדמת"],
   "now.drop": ["Price drop", "ירידת מחיר"],
   "now.rise": ["Price rise", "עליית מחיר"],
   "now.hot": ["Hot deal", "הזדמנות חמה"],

@@ -251,12 +251,15 @@ const CLOSED = new Set(["sold_out"]);
 /** What the news already says of the order, so that it is not said twice. */
 const IMPLIED: Record<string, string> = { restock: "in_stock", new_preorder: "preorder" };
 
+/** Before the release nothing is in stock, so a pre-order that sold out and opened again is what coming back means. */
+export const reopened = (event: Event): boolean => event.changes?.some((c) => c.field === "state" && c.before === "sold_out" && c.after === "preorder") ?? false;
+
 /** News of an offer in four short lines: shop and status, product, price and code, credibility and shipping. */
 function alertLines(v: Voice, event: Event, card: Card, settings: Settings, ended: boolean): (string | null)[] {
   const { product, supplier: shop, price, purchase, shipping } = card;
   const open = !ended && OPEN.has(purchase.state);
   const closed = ended || CLOSED.has(purchase.state);
-  const says = v.t(NOW[event.category] ?? "now.update");
+  const says = v.t(event.category === "new_preorder" && reopened(event) ? "now.again" : NOW[event.category] ?? "now.update");
   const status = ended ? v.t("ended") : IMPLIED[event.category] === purchase.state ? says : `${says} / ${v.state(purchase.state)}`;
   const named = (v.he && product.name_he) || product.name;
   const title = joined([card.game === ONE_PIECE && v.keep("One Piece"), v.unit(product.unit), v.keep(escape(product.unit ? named.replace(/^(?:Booster Pack|Blister) /i, "") : named))]);

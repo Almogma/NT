@@ -637,7 +637,9 @@ class Ranking:
     def _flags(self, item: Opportunity) -> list[Flag]:
         looked = self.attempts.get(item.id)
         found: list[Flag] = []
-        if item.reopened_at and self.now - item.reopened_at <= RECENT and item.tier != "expired":
+        # What sold out and is only announced again cannot be ordered yet.
+        recent = item.reopened_at and self.now - item.reopened_at <= RECENT
+        if recent and item.tier != "expired" and item.state in OPEN:
             found.append("restocked")
         # A page that does not answer says nothing about the stock.
         if looked and looked.failures:

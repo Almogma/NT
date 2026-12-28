@@ -37,6 +37,11 @@ def is_restock(before: str | None, after: str | None) -> bool:
     return before == "sold_out" and after == "in_stock"
 
 
+def is_reopening(before: str | None, after: str | None) -> bool:
+    """A pre-order that sold out can be ordered again, which is news even before the release."""
+    return before == "sold_out" and after == "preorder"
+
+
 class Unreadable(Exception):
     """The page no longer states what the connector reads. Reported, never guessed."""
 
