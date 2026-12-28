@@ -104,7 +104,7 @@ test("before a password exists, and when the service cannot be reached, the page
   await page.goto("#/orders");
   await expect(page.getByRole("alert")).toContainText("No password was chosen yet");
   await expect(page.getByLabel("Password")).toBeDisabled();
-  await page.context().unroute("https://tcg-ma-orders.pages.dev/**");
+  // Laid over the first route, not put in its place: with no route for a moment, a late request would reach the real service.
   await page.context().route("https://tcg-ma-orders.pages.dev/**", (route) => route.abort());
   await page.goto(`#/orders?setup=${CODE}`);
   await choose(page, PASSWORD);
