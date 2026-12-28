@@ -43,7 +43,7 @@ export function diff(before: Snapshot, after: Snapshot, seenAt: string): Change[
       continue;
     }
     const [oldState, oldPrice, oldCurrency] = old;
-    if (open(state) && !open(oldState)) add(oldState === "sold_out" ? "restock" : "offer_opened", id);
+    if (open(state) && !open(oldState)) add(oldState === "sold_out" && state === "in_stock" ? "restock" : "offer_opened", id);
     if (!open(state) && open(oldState)) add("offer_closed", id);
     // An amount in another currency is not a price change that can be measured.
     if (price !== null && oldPrice !== null && currency !== null && currency === oldCurrency && price !== oldPrice)

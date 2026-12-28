@@ -10,7 +10,7 @@ from typing import Any
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
-from ntintel.connectors import OPEN
+from ntintel.connectors import OPEN, is_reopening
 from ntintel.games import HOME, ROOT
 from ntintel.items import UNITS, Item, money
 from ntintel.outbox import SITE, Event
@@ -49,6 +49,7 @@ WORDS = {
         "deposit": "deposit only",
         "restock": "Back in stock",
         "new_preorder": "Pre-order opened",
+        "reopened": "Pre-order open again",
         "price_drop": "Price drop",
         "price_rise": "Price rise",
         "good_price": "Good price",
@@ -104,6 +105,7 @@ WORDS = {
         "deposit": "מקדמה בלבד",
         "restock": "חזר למלאי",
         "new_preorder": "נפתחה הזמנה מוקדמת",
+        "reopened": "שוב פתוח להזמנה מוקדמת",
         "price_drop": "ירידת מחיר",
         "price_rise": "עליית מחיר",
         "good_price": "מחיר טוב",
@@ -237,6 +239,10 @@ def event(news: Event, language: str, large: bool = True) -> Embed:
     if news.card:
         before = next((c.before for c in news.changes if c.field == "price"), None)
         said = words[HAPPENED[news.category]] if news.category in HAPPENED else plain(title)
+        if news.category == "new_preorder" and any(
+            c.field == "state" and is_reopening(c.before, c.after) for c in news.changes
+        ):
+            said = words["reopened"]
         shown = offer(news.card, language, said, before, large)
     else:
         shown = {
@@ -269,8 +275,11 @@ def offer(
     state = bought["state"]
     mark = "🟢" if state in OPEN else "🔴" if state == "sold_out" else "🟡"
     # What happened often tells the state already.
-    same = {"in_stock": words["restock"], "preorder": words["new_preorder"]}.get(state)
-    status = [said, words.get(state, words["unknown"]) if said != same else ""]
+    same = {
+        "in_stock": (words["restock"],),
+        "preorder": (words["new_preorder"], words["reopened"]),
+    }.get(state, ())
+    status = [said, words.get(state, words["unknown"]) if said not in same else ""]
     name = (language == "he" and product.get("name_he")) or product["name"]
     # The name of a pack says its kind, which stands before it already.
     name = re.sub("^(Booster Pack|Blister) ", "", name) if unit else name

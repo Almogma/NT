@@ -81,7 +81,7 @@ export function days(changes: Change[], today: string, most = 14): Day[] {
     const added = (record: Change["record"]) => here.filter((c) => c.record === record && c.field === "added").length;
     return {
       on, stores: added("supplier"), opportunities: added("opportunity"),
-      restocks: states.filter((c) => c.before === "sold_out" && OPEN.includes(c.after ?? "")).length,
+      restocks: states.filter((c) => c.before === "sold_out" && c.after === "in_stock").length,
       closed: states.filter((c) => OPEN.includes(c.before ?? "") && !OPEN.includes(c.after ?? "")).length,
       drops: here.filter((c) => c.price && c.price.percent < 0).length, rises: here.filter((c) => c.price && c.price.percent > 0).length,
     };

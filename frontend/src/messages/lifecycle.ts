@@ -99,7 +99,7 @@ export const lifecycle = {
   "fresh.reason.barred": ["The site does not allow automatic reading", "האתר לא מתיר קריאה אוטומטית"],
   "fresh.reason.unclear": ["The page does not say it clearly", "העמוד לא אומר את זה בבירור"],
 
-  "opp.flag.restocked": ["Back in stock", "חזרה למלאי"],
+  "opp.flag.restocked": ["Open again", "שוב ניתן להזמין"],
   "opp.flag.updated": ["Changed lately", "התעדכנה לאחרונה"],
   "opp.flag.unreachable": ["The page did not answer", "העמוד לא ענה"],
   "opp.flag.stale": ["Needs another check", "צריכה בדיקה חוזרת"],

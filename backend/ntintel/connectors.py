@@ -27,6 +27,21 @@ ZERO_DECIMAL = {"JPY", "KRW"}
 PRODUCT_TYPES = {"Product", "ProductGroup"}
 
 
+def is_opening(before: str | None, after: str | None) -> bool:
+    """Switching between two orderable states does not open orders again."""
+    return after in OPEN and before not in OPEN
+
+
+def is_restock(before: str | None, after: str | None) -> bool:
+    """Preorders can reopen, and release day alone can change preorder to in_stock."""
+    return before == "sold_out" and after == "in_stock"
+
+
+def is_reopening(before: str | None, after: str | None) -> bool:
+    """A pre-order that sold out can be ordered again, which is news even before the release."""
+    return before == "sold_out" and after == "preorder"
+
+
 class Unreadable(Exception):
     """The page no longer states what the connector reads. Reported, never guessed."""
 

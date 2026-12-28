@@ -12,7 +12,7 @@ from typing import Any, Literal, get_args
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
-from ntintel.connectors import OPEN
+from ntintel.connectors import OPEN, is_opening, is_restock
 from ntintel.games import GAME, HOME
 from ntintel.history import Change, digest
 from ntintel.hot import CREDIBLE_SHOP, FAR_BELOW, UNITS, premium_of
@@ -522,8 +522,8 @@ def _of_change(changes: list[Change]) -> Category:
         if change.field == "price" and change.price:
             return "price_drop" if change.price.percent < 0 else "price_rise"
         if change.field == "state":
-            if change.after in OPEN:
-                return "restock" if change.before == "sold_out" else "new_preorder"
+            if is_opening(change.before, change.after):
+                return "restock" if is_restock(change.before, change.after) else "new_preorder"
             if change.after == "sold_out":
                 return "sold_out"
     return "update"

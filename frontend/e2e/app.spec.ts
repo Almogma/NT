@@ -180,7 +180,8 @@ test("reports what changed since the last visit", async ({ page }) => {
     localStorage.setItem("nt.visits", JSON.stringify({ previous: null, start: "2026-12-20T09:00:00Z", last: "2026-12-20T09:05:00Z" }));
   });
   await page.reload();
-  await expect(page.locator(".since .change-restock")).toContainText("NoSoloMerch");
+  await expect(page.locator(".since .change-offer_opened")).toContainText("NoSoloMerch");
+  await expect(page.locator(".since .change-restock")).toHaveCount(0);
   await expect(page.locator(".since .change-price_down")).toContainText("€140");
 });
 

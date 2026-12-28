@@ -20,7 +20,7 @@ from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
 from ntintel.cloud import BULK, FEED_SIZE, PROBLEM_AFTER, GoodPrice, Pass, Shown, Told, _hebrew
-from ntintel.connectors import OPEN
+from ntintel.connectors import OPEN, is_opening, is_reopening, is_restock
 from ntintel.dataset import Dataset, Watch
 from ntintel.games import GAME
 from ntintel.hot import CREDIBLE_SHOP, UNITS, Reviews, good_price, premium_of, read_reviews, refused
@@ -570,8 +570,10 @@ class Review:
             last = self.state.shown.get(item.id)
             if last and self.now - last.at < outbox.FLAPS and not _cheaper(last, item):
                 return None  # Stock that comes and goes.
-            if old and old.state == "sold_out":
+            if old and is_restock(old.state, item.state):
                 return Text(en="Back in stock", he="חזר למלאי")
+            if old and is_reopening(old.state, item.state):
+                return Text(en="Pre-order open again", he="שוב פתוח להזמנה מוקדמת")
             return Text(en="Open for orders", he="נפתח להזמנה")
         if _cheaper(old, item):
             return Text(en="Got cheaper", he="המחיר ירד")
@@ -1120,8 +1122,8 @@ def _listing_kind(change: history.Change) -> str | None:
         if change.price is None:
             return None
         return "price_down" if change.price.percent < 0 else "price_up"
-    if change.after in OPEN:
-        return "restock" if change.before in ("sold_out", *OPEN) else "preorder_open"
+    if is_opening(change.before, change.after):
+        return "restock" if is_restock(change.before, change.after) else "preorder_open"
     return "sold_out" if change.after == "sold_out" else None
 
 

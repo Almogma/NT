@@ -58,6 +58,25 @@ Bandai pages and shops are connected. The rest are not. Details and terms links 
 - Facebook and Instagram bar automated reading in robots.txt, so their pages were not opened. Reddit could not be reached. Only the addresses were checked, through the owner's site or search.
 - Private sellers are not named. Members-only groups were not entered.
 
+## Audit direct inventory coverage
+
+From `backend`, run `uv run python -m ntintel.watch_coverage` for Naruto or
+`NT_GAME=one-piece uv run python -m ntintel.watch_coverage` for One Piece.
+The local JSON report includes every supplier, including those with no offers.
+It reads the dataset offline. Check the latest job log separately for actual page health.
+
+Each offer matches a product page by supplier, product, unit and URL. A shared box and case
+page needs a watch for each unit. The public scheduled job can check stock for offers marked
+`stock`. This says nothing about whether the item is currently available.
+The `gaps` list gives the last recorded state, date and URL for the remaining offers.
+
+| Coverage | Follow-up |
+|---|---|
+| `unmapped` | Review the page and its terms before adding a direct watch. |
+| `blocked` | Automated checks are disallowed. Keep the page out of the job. |
+| `private_only` | Keep the reading private. |
+| `price_only` | Verify availability manually because the page's stock signal is unreliable. |
+
 ## Shops reviewed for monitoring
 
 Read on 23 December 2026. The full notes and links are in `data/watch.json`.

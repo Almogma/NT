@@ -148,13 +148,13 @@ def shop_news(days, hours=1, ratings=GOOD) -> list[str]:
 
 @pytest.mark.parametrize(
     ("shop", "opened", "cheaper"),
-    [("brints", "sealed_case", "sealed_case"), ("skyfox", "restock", "price_drop")],
+    [("brints", "sealed_case", "sealed_case"), ("skyfox", "new_preorder", "price_drop")],
 )
 def test_a_box_or_case_at_a_credible_shop_is_told(days, data, shop, opened, cheaper):
     days.data = sell(data, shop, 4000, "sold_out")
     assert shop_news(days) == []
     days.data = sell(data, shop, 4000)
-    assert shop_news(days) == ["Back in stock"]
+    assert shop_news(days) == ["Pre-order open again"]
     assert shop_news(days) == []
     days.data = sell(data, shop, 3990)  # no more than a rounding
     assert shop_news(days) == []
@@ -171,7 +171,7 @@ def test_a_box_or_case_at_a_credible_shop_is_told(days, data, shop, opened, chea
     days.data = sell(data, shop, 3900, "sold_out")
     assert shop_news(days, hours=4) == []
     days.data = sell(data, shop, 3900)
-    assert shop_news(days) == ["Back in stock"]
+    assert shop_news(days) == ["Pre-order open again"]
 
 
 @pytest.mark.parametrize("shop", ["brints", "skyfox"])
@@ -535,9 +535,15 @@ def test_slow_shops_cannot_cost_a_short_pass_its_news(days, data, monkeypatch):
 BOX = "shop-oupi"
 
 
-def test_a_box_that_comes_back_reaches_the_phone_from_one_short_pass(days, data):
+@pytest.mark.parametrize(("offset", "category"), [(30, "new_preorder"), (-30, "restock")])
+def test_reopening_reaches_the_phone_from_one_short_pass(days, data, offset, category):
     """From the shop's page to the message in Discord and the event that the bot sends."""
+    days.now += timedelta(hours=6)  # after a reader last saw the page
     watch = next(w for w in data.watch if w.id == BOX)
+    product = next(p for p in data.products if p.id == watch.offer.product)
+    release = days.now.date() + timedelta(days=offset)
+    index = data.products.index(product)
+    data.products[index] = product.model_copy(update={"release_date": release})
     ratings = {"oupi": Rating(90, "excellent", identity=1.0, researched=True)}
 
     def go(availability):
@@ -568,8 +574,10 @@ def test_a_box_that_comes_back_reaches_the_phone_from_one_short_pass(days, data)
     go("OutOfStock")
     assert go("OutOfStock") == ([], [])
     [message], [event] = go("InStock")
-    assert event.category == "restock" and event.card["supplier"]["credibility"] == 90
-    assert any(str(watch.url) in json.dumps(e) for e in message["embeds"])
+    assert event.category == category and event.card["supplier"]["credibility"] == 90
+    [shown] = [e for e in message["embeds"] if str(watch.url) in json.dumps(e)]
+    said = discord.WORDS["he"]["reopened" if category == "new_preorder" else "restock"]
+    assert said in shown["title"] and shown["title"].count("/") == 0
 
 
 # ---------- Every channel ----------

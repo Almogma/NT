@@ -1,6 +1,6 @@
 /** The bot's own pages: menu, lists, a shop, prices, settings, status and the daily briefing. Pure, like the messages. */
 import { CATEGORIES, CATEGORY_IDS, MODES, about, isCategory, type Category, type Mode } from "./categories";
-import { SITE, assemble, bold, chunk, hash, joined, line, links, picture, premium, renderCard, renderPage, shippingLine, shopLines, shopName, web, type Button, type Message } from "./render";
+import { SITE, assemble, bold, chunk, hash, joined, line, links, picture, premium, renderCard, renderPage, reopened, shippingLine, shopLines, shopName, web, type Button, type Message } from "./render";
 import { MISSING, VERDICTS, WARNINGS, measured, readPost } from "./post";
 import { CURRENCIES, DESTINATIONS, DETAILS, FREQUENCIES, dayIn, encode, modeOf, type Marks, type Settings } from "./settings";
 import { ships } from "./shipping";
@@ -199,7 +199,7 @@ export function help(w: World): Message {
 // ---------- Offers ----------
 
 const cardsOf = (w: World, ids: string[]): Card[] => ids.map((id) => w.data.cards.find((c) => c.id === id)).filter((c) => c !== undefined);
-const newsCards = (w: World, categories: string[]): Card[] => cardsOf(w, [...new Set(w.recent.filter((e) => categories.includes(e.category) && e.card).map((e) => e.card!.id))]);
+const newsCards = (w: World, wanted: (e: Event) => boolean): Card[] => cardsOf(w, [...new Set(w.recent.filter((e) => wanted(e) && e.card).map((e) => e.card!.id))]);
 
 function offers(w: World, list: string): Card[] | null {
   const cards = w.data.cards.filter((c) => reliable(c.supplier) || w.marks.saved.has(c.id));
@@ -213,7 +213,7 @@ function offers(w: World, list: string): Card[] | null {
     case "japanese": return open.filter((c) => c.product.language === "ja").toSorted(best);
     case "cases": return open.filter((c) => isCase(c) && OPEN.has(c.purchase.state)).toSorted(best);
     case "drops": return open.filter((c) => (c.price.change ?? 0) < 0).toSorted((a, b) => Number(trusted(b)) - Number(trusted(a)) || a.price.change! - b.price.change!);
-    case "restocks": return newsCards(w, ["restock"]).filter((c) => OPEN.has(c.purchase.state));
+    case "restocks": return newsCards(w, (e) => e.category === "restock" || reopened(e)).filter((c) => OPEN.has(c.purchase.state));
     case "watchlist": return cards.filter((c) => w.marks.saved.has(c.id)).toSorted(best);
     default: return null;
   }
