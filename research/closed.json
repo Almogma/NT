@@ -133,5 +133,6 @@
   {"host": "rappcollect.com", "reason": "Its terms bar spidering, crawling and scraping."},
   {"host": "topcutcomics.com", "reason": "Its terms bar spidering, crawling and scraping."},
   {"host": "toysplanets.be", "reason": "Its robots.txt bars ClaudeBot by name."},
-  {"host": "exburst.dev", "reason": "Its robots.txt bars ClaudeBot by name."}
+  {"host": "exburst.dev", "reason": "Its robots.txt bars ClaudeBot by name."},
+  {"host": "doescards.ca", "reason": "Its terms bar robots, scraping and data gathering tools."}
 ]
