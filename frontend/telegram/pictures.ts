@@ -1,5 +1,7 @@
 /** Made by draw-pictures.mjs: the files in public/bot. */
 export const PICTURES: readonly string[] = [
+  "anniversary-4-en",
+  "anniversary-4-ja",
   "dp-01-en",
   "dp-01-en-display",
   "dp-01-en-double_case",
