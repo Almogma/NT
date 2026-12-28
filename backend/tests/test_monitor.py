@@ -136,8 +136,8 @@ def test_only_reviewed_pages_are_watched(site, client):
     data = read_dataset()
     watched = {s["watch"] for s in client.get("/api/status").json()["sources"]}
     # The scheduled job reads these.
-    elsewhere = ("news_feed", "shipping_countries", "shipping_page")
-    here = [w for w in data.watch if w.allowed and w.connector not in elsewhere]
+    scheduled = ("product_sitemap", "shop_page", "news_feed", "shipping_countries", "shipping_page")
+    here = [w for w in data.watch if w.allowed and w.connector not in scheduled]
     # A box and its case on one page are one source.
     first = {str(w.url): w.id for w in reversed(here)}
     assert watched == set(first.values())
