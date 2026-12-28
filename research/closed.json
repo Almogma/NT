@@ -147,5 +147,8 @@
   {"host": "kollectkorner.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "gamekastle.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "deckoutgaming.ca", "reason": "Its terms bar crawling and scraping."},
-  {"host": "tcgsealedalerts.com", "reason": "Its terms bar crawling and scraping."}
+  {"host": "tcgsealedalerts.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "redriotgames.ca", "reason": "Its terms bar crawling and scraping."},
+  {"host": "xraygamestcg.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "pvpshoppe.com", "reason": "Its terms bar crawling and scraping."}
 ]
