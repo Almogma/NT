@@ -818,11 +818,7 @@ class Review:
         )
         cooldown = timedelta(hours=self.settings.alerts.cooldown_hours)
         self.repeated = files.outbox.add(events, cooldown, self.now)
-        recent = [
-            e.model_dump(mode="json", exclude={"card", "supplier", "details", "counts"})
-            for e in reversed(files.outbox.events)
-        ]
-        files.cards = deck.deal(ranked.items, recent)
+        files.cards = deck.deal(ranked.items)
 
     # ---------- Freshness and pace ----------
 

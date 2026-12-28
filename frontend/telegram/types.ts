@@ -131,7 +131,6 @@ export interface Cards {
   suppliers: ListedShop[];
   products: ListedProduct[];
   releases: { title: Words; date: string; url: string }[];
-  recent?: Event[];
 }
 export interface Outbox {
   version: number;
