@@ -2970,5 +2970,34 @@
     "checked_at": "2026-12-28T04:30:00Z",
     "status": "unverified",
     "title": "Box 24 Bustine Naruto Card Game ENTER： [NT-01] ENG"
+  },
+  {
+    "supplier": "does-cards",
+    "unit": "booster_box",
+    "price": null,
+    "state": "sold_out",
+    "note": null,
+    "url": "https://doescards.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box",
+    "product": "nt-01-en",
+    "quantity": null,
+    "max_per_customer": null,
+    "checked_at": "2026-12-28T06:05:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "champion-games-pe",
+    "unit": "booster_case",
+    "price": {
+      "amount": 6000,
+      "currency": "PEN"
+    },
+    "state": "unknown",
+    "note": "The page says sold out, while its product data says available.",
+    "url": "https://championgamestcg.com/products/booster-box-case-enter-naruto-uzumaki-nt-01",
+    "product": "nt-01-en",
+    "quantity": null,
+    "max_per_customer": null,
+    "checked_at": "2026-12-28T06:05:00Z",
+    "status": "unverified"
   }
 ]
