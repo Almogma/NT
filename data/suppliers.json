@@ -38416,6 +38416,15 @@
         "text_he": "לקוח פרטי יכול להחזיר הזמנה תוך 14 יום מקבלתה. אי אפשר להחזיר מוצר סגור שהאריזה שלו נפתחה.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://www.bescards.com/policies/terms-of-service",
+        "checked_at": "2026-12-28T11:15:00Z",
+        "kind": "retailer_page",
+        "text": "Orders are paid at checkout unless agreed otherwise. The terms do not say what is refunded when a pre-order is cut.",
+        "text_he": "הזמנות משולמות בקופה, אלא אם סוכם אחרת. התקנון לא מציין מה מוחזר כשהזמנה מוקדמת מקוצצת.",
+        "quote": null,
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-26T09:23:00Z",
