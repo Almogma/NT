@@ -161,7 +161,13 @@ textarea:placeholder-shown { direction: inherit; unicode-bidi: normal; }
 .fold { border: 0; background: none; color: var(--ink-3); width: 36px; min-height: 36px; }
 [dir="rtl"] .fold .icon { scale: -1 1; }
 .nav-group { margin-bottom: 12px; }
-.nav-group h2 { font: 600 0.8rem var(--text); letter-spacing: 0; color: var(--ink-3); padding: 0 12px 6px; }
+details.nav-group { margin-bottom: 2px; }
+.nav-group > summary { display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 6px 12px; border-radius: 12px; color: var(--ink-2); font-size: 0.92rem; font-weight: 650; cursor: pointer; list-style: none; }
+.nav-group > summary::-webkit-details-marker { display: none; }
+.nav-group > summary:hover { background: var(--raised); color: var(--ink); }
+.nav-group > summary .icon { width: 16px; color: var(--ink-3); transition: rotate 0.2s var(--ease); }
+.nav-group[open] > summary .icon { rotate: 180deg; }
+.nav-group[open] { margin-bottom: 10px; }
 .nav { position: relative; display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 6px 12px; border-radius: 12px; color: var(--ink-2); text-decoration: none; font-weight: 550; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
 .nav .icon { width: 21px; height: 21px; stroke-width: 1.7; color: var(--ink-3); transition: color 0.2s var(--ease); }
 .my-orders { margin-bottom: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
@@ -181,8 +187,7 @@ textarea:placeholder-shown { direction: inherit; unicode-bidi: normal; }
   .slim .brand .logo { width: 52px; height: auto; border-radius: 6px; }
   .slim .brand span, .slim .rail .nav span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .slim .nav { justify-content: center; padding: 7px; }
-  .slim .nav-group h2 { height: 1px; padding: 0; margin: 0 10px 10px; background: var(--line); overflow: hidden; color: transparent; }
-  .slim .nav-group:first-of-type h2 { background: none; }
+  .slim .nav-group + .nav-group { padding-top: 10px; border-top: 1px solid var(--line); }
 }
 .page { display: flex; flex-direction: column; min-width: 0; }
 .topbar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 12px clamp(16px, 3vw, 40px); background: color-mix(in oklab, var(--ground) 88%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
@@ -736,6 +741,8 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 .sticky { position: sticky; bottom: 0; margin: 0; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
 .more-group { padding: 10px 14px 4px; }
 .more-group h3 { color: var(--ink-3); font-size: 0.86rem; padding-inline: 12px; }
+.more-currency { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 26px 18px; color: var(--ink-2); font-weight: 600; }
+.more-currency select { width: auto; margin: 0; }
 .more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; padding: 4px 0; }
 #palette { width: min(680px, calc(100vw - 24px)); max-height: 76dvh; margin: 9dvh auto auto; padding: 14px; border-radius: 22px; overflow: hidden; }
 #palette[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 10px; }
@@ -1569,4 +1576,79 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 @media (max-width: 900px) {
   .tg { grid-template-columns: minmax(0, 1fr); }
   .tg-side { position: static; }
+}
+
+/* A price: the reader's own currency, and beside it, smaller, what the store itself asks. */
+.price { color: inherit !important; }
+.price > span { color: inherit; white-space: nowrap; }
+.price > small { display: inline !important; color: var(--ink-2); font: 550 0.86rem/1.4 var(--text) !important; letter-spacing: 0; white-space: nowrap; }
+.order-price .price, .deal-price .price { display: grid; justify-items: end; }
+footer [data-rates] { margin: 0 0 6px; }
+
+/* How far a store can be trusted, in one word, and what the words stand for. */
+/* Room for both amounts beside the longest bar. */
+.price-bars .bar-track { padding-inline-end: 196px; }
+.price-bars .bar-value { margin-inline-end: -196px; }
+.trust { font-size: 0.88rem; }
+.trust-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 14px; font-size: 0.88rem; color: var(--ink-2); }
+.trust-legend p { margin: 0; }
+.trust-legend ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.trust-legend .cred { font-size: 0.84rem; }
+.trust-legend .cred b { font-size: inherit; }
+
+/* Home: the four places most visits are for. */
+.doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-block: 16px; }
+.doors a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
+.doors a:hover { border-color: var(--accent); }
+.doors .icon { grid-row: span 2; width: 26px; height: 26px; color: var(--accent-text); }
+.doors b { line-height: 1.3; }
+.doors small { color: var(--ink-2); line-height: 1.35; }
+
+/* Products by kind. */
+
+.figure-price b { font: 740 1.15rem/1.3 var(--display); font-variant-numeric: tabular-nums; }
+.order-price strong { color: var(--ink); }
+.radar-price .price > span { font: 740 1.15rem/1.3 var(--display); color: var(--ink); }
+.kinds a { min-height: 42px; }
+.kind-group + .kind-group { margin-top: 30px; }
+.kind-group > .orders-rest[open] > summary { margin-bottom: 6px; }
+@media (max-width: 960px) { .doors { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) {
+  .doors { gap: 10px; }
+  .doors a { padding: 12px; gap: 0 10px; }
+  .kinds { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -14px; padding-inline: 14px; }
+  .kinds a { flex: none; }
+  /* One product, one short row: the picture stands beside the words, and the long texts wait on its page. */
+  .products:not(.row-scroll) { gap: 10px; }
+  .products:not(.row-scroll) > .product { display: grid; grid-template-columns: 104px minmax(0, 1fr); }
+  .products:not(.row-scroll) .card-stage { aspect-ratio: auto; height: 100%; }
+  .products:not(.row-scroll) .card-stage .art:not(.picture) { max-width: 88%; max-height: 150px; }
+  .products:not(.row-scroll) .card-stage .picture-full { max-height: none; }
+  .products:not(.row-scroll) .card-stage .picture-cut { width: 100%; height: auto; max-width: none; }
+  .products:not(.row-scroll) .card-stage .picture > .art { width: 48%; }
+  .products:not(.row-scroll) .figures .source { display: none; }
+  .products:not(.row-scroll) .corner-end, .products:not(.row-scroll) :is(.ja, .about-line, .card-foot) { display: none; }
+  .products:not(.row-scroll) .corner { top: 6px; }
+  .products:not(.row-scroll) .corner-start { inset-inline-start: 6px; }
+  .products:not(.row-scroll) .card-body { gap: 7px; padding: 12px 14px; }
+  .products:not(.row-scroll) .figures { gap: 6px 10px; font-size: 0.92rem; }
+  .products:not(.row-scroll) .figure-price { order: -1; grid-column: 1 / -1; }
+  .products:not(.row-scroll) .figure-missing { display: none; }
+  /* The poster stays whole, beside the days left, so what follows is near. */
+  .hero.has-cover { grid-template-columns: minmax(0, 1fr) 42%; gap: 0 14px; padding-inline-start: 16px; }
+  .hero:not(.has-cover) .counts { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .hero:not(.has-cover) .count { gap: 8px; font-size: 0.88rem; }
+  .hero:not(.has-cover) .count strong { font-size: 2rem; }
+  .hero-picture .art.picture { aspect-ratio: 16 / 9; }
+  .has-cover .cover { order: 0; grid-column: 2; grid-row: 1 / 3; width: 100%; }
+  .has-cover :is(.hero-text, .hero-body) { display: contents; }
+  .has-cover .hero-head { align-self: end; padding-top: 14px; }
+  .has-cover .hero-head h1 { font-size: 1.45rem; }
+  .has-cover .eyebrow { font-size: 0.86rem; margin-bottom: 4px; }
+  .has-cover .counts { align-self: start; gap: 8px; margin-top: 10px; }
+  .has-cover .count { gap: 8px; font-size: 0.84rem; }
+  .has-cover .count strong, .has-cover .count-ja strong { font-size: 1.7rem; }
+  .has-cover .hero-actions { grid-column: 1 / -1; margin: 12px 0 14px; padding-inline-end: 16px; gap: 8px; }
+  .has-cover .hero-actions .button { padding-inline: 11px; font-size: 0.9rem; }
+  .cover-credit { margin-top: 8px; font-size: 0.72rem; }
 }

@@ -6,7 +6,7 @@ import { html, type Html } from "../html";
 import { t } from "../i18n";
 import { flag, language, state } from "../labels";
 import { live, type History } from "../live";
-import { formatMoney, formatPrice } from "../money";
+import { formatMoney, showPrice } from "../money";
 import { homeRegion, msrpSteps, officialSince, premiumHistory, regionOf } from "../msrp";
 import { known, measure, premiumBadge } from "../premiums";
 import { empty, section } from "../view";
@@ -48,6 +48,6 @@ export function historyOf(fits: (h: History) => boolean): Html {
         : html`<p class="quiet">${t("prices.history.one", { price: show(readings[0]!.value), date: formatDate(readings[0]!.at) })}</p>`}
       ${over.msrp !== null && since && Date.parse(points[0]!.at) < Date.parse(since) && html`<p class="fine">${t("msrp.history.before", { date: formatDate(since) })}</p>`}
       ${over.msrp === null && html`<p class="fine">${t("msrp.history.none")}</p>`}
-      <details><summary>${t("prices.history.table")}</summary><table><tbody>${points.toReversed().map((x) => html`<tr><td>${formatStamp(x.at)}</td><td class="num">${formatPrice(x.price!)}</td><td>${state(x.state)}</td></tr>`)}</tbody></table></details>`, null, "history");
+      <details><summary>${t("prices.history.table")}</summary><table><tbody>${points.toReversed().map((x) => html`<tr><td>${formatStamp(x.at)}</td><td class="num">${showPrice(x.price!)}</td><td>${state(x.state)}</td></tr>`)}</tbody></table></details>`, null, "history");
   })}`;
 }

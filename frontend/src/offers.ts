@@ -1,6 +1,5 @@
 import { boxesIn, productById, supplierById, type Offer, type Product, type Supplier } from "./data";
-import { convert } from "./money";
-import { load } from "./store";
+import { convert, displayCurrency } from "./money";
 
 export interface Lead {
   offer: Offer;
@@ -12,7 +11,7 @@ export interface Lead {
   converted: number | null;
 }
 
-export const displayCurrency = (): string => load("currency", "ILS");
+export { displayCurrency };
 
 /** Stable across releases of the data, unlike a position in the list. */
 export const offerKey = (o: Pick<Offer, "supplier" | "product" | "unit">): string => `${o.supplier}~${o.product}~${o.unit}`;

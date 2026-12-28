@@ -10,7 +10,7 @@ import { html, type Html } from "../html";
 import { formatNumber, t, type Key } from "../i18n";
 import { icon } from "../icons";
 import { countryName, flag, language, languageName, state } from "../labels";
-import { convert, formatPrice } from "../money";
+import { convert, showPrice } from "../money";
 import { withinPremium } from "../msrp";
 import { premiumBadge } from "../premiums";
 import { research } from "../research";
@@ -32,7 +32,7 @@ const table = (items: Opportunity[]): Html => html`<div class="table-wrap" tabin
       <td><a href="${opportunityHash(i)}">${opportunityName(i)}</a> ${language(i.language)}</td>
       <td>${flag(i.country)} ${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${i.supplier_name}</bdi>`}</td>
       <td data-label="${t("cred.title")}">${supplier ? trustLink(supplier) : t("unknown")}</td>
-      <td class="num" data-label="${t("hunter.price")}">${asked ? formatPrice(asked) : "–"}</td>
+      <td class="num" data-label="${t("hunter.price")}">${asked ? showPrice(asked) : "–"}</td>
       <td data-label="${t("msrp.against")}">${against && premiumBadge(against)}</td>
       <td>${state(i.state)}</td><td data-label="${t("card.israel")}">${t(`hot.route.${i.route}`)}</td><td data-label="${t("event.deadline")}">${i.deadline ? formatDate(i.deadline) : "–"}</td><td class="checked">${formatStamp(i.verified_at)}</td></tr>`;
   })}</tbody></table></div>`;

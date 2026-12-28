@@ -6,9 +6,10 @@ import { formatNumber, lang, t, term } from "../i18n";
 import { icon, type Icon } from "../icons";
 import { countryName, kindName, languageName } from "../labels";
 import { live, liveSummary } from "../live";
-import { convert, formatPrice } from "../money";
+import { convert, shortPrice, showPrice } from "../money";
 import { displayCurrency, offerKey } from "../offers";
 import { EVENT_HOURS, MAX_AGE_MINUTES, issue, movements, pageKey, productPages, sections, type Section } from "../radar";
+import { trustWord } from "../signs";
 import { stockWindows } from "../stockWindows";
 import { shippingStatus } from "../stores";
 import { empty, header, link, outside, select, type View } from "../view";
@@ -70,7 +71,7 @@ function row(r: Row) {
     <div class="radar-identity">
       <div class="radar-meta"><bdi>${shop.name}</bdi> · ${countryName(shop.country)}</div>
       <h2><bdi>${product.code ?? product.name}</bdi> · ${kindName(offer.unit)} · ${languageName(product.language)}</h2>
-      <a href="#/suppliers?report=${shop.id}">${words("Credibility", "אמינות")} ${score === null ? "—" : html`<bdi>${score}/100</bdi>`}</a>
+      <a href="#/suppliers?report=${shop.id}">${words("Credibility", "אמינות")} ${score === null ? "—" : html`<bdi>${score}/100</bdi>`}</a> ${trustWord(credibilityOf(shop.id).band)}
       · ${term("ship", shippingStatus(shop))}
     </div>
     <div>
@@ -81,9 +82,8 @@ function row(r: Row) {
       ${!problem && offer.max_per_customer !== null && html`<p>${words("Listed limit per buyer", "מגבלה רשומה ללקוח")} ${offer.max_per_customer}</p>`}
     </div>
     <div class="radar-price">
-      ${!problem && offer.price && html`${offer.price_kind === "deposit" && words("Deposit ", "מקדמה ")}<bdi>${formatPrice(offer.price)}</bdi>
-        ${r.fullPrice !== null && r.currency !== offer.price.currency && html`<small>≈ <bdi>${formatPrice({ amount: r.fullPrice, currency: r.currency })}</bdi></small>`}
-        ${drop && html`<p><s><bdi>${formatPrice(drop.previous)}</bdi></s> · ${ago(drop.at)}</p>`}`}
+      ${!problem && offer.price && html`${offer.price_kind === "deposit" && words("Deposit ", "מקדמה ")}${showPrice(offer.price)}
+        ${drop && html`<p><s><bdi>${shortPrice(drop.previous)}</bdi></s> · ${ago(drop.at)}</p>`}`}
       ${outside(offer.url, words("View listing", "לדף המוצר"), "button")}
     </div>
     ${points.length > 1 && html`<details data-offer="${offerKey(offer)}"><summary>${words("Recent changes", "שינויים אחרונים")}</summary>
@@ -91,7 +91,7 @@ function row(r: Row) {
         "Minutes between observed restock and sellout, latest first",
         "דקות בין זיהוי חזרה למלאי לזיהוי שאזל, מהאחרון לראשון"
       )} · <bdi>${windows.join(" · ")}</bdi></p>`}
-      <ol>${points.slice(-5).reverse().map((p) => html`<li>${formatStamp(p.at)} · ${term("state", p.state)} ${p.price && html`· <bdi>${formatPrice(p.price)}</bdi>`}</li>`)}</ol>
+      <ol>${points.slice(-5).reverse().map((p) => html`<li>${formatStamp(p.at)} · ${term("state", p.state)} ${p.price && html`· ${showPrice(p.price)}`}</li>`)}</ol>
     </details>`}
   </li>`;
 }

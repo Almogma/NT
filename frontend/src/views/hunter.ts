@@ -10,7 +10,7 @@ import { formatNumber, list, own, t, tn, tr } from "../i18n";
 import { icon } from "../icons";
 import { age, countryName, flag, kindName, language, languageName, state, yesNo } from "../labels";
 import { isCredible, reachOf } from "../market";
-import { formatAbout, formatPrice } from "../money";
+import { formatAbout, showPrice } from "../money";
 import { byPrice, comparable, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
 import { withinPremium } from "../msrp";
 import { known, offerPremium, premiumBadge, premiumDetails } from "../premiums";
@@ -19,7 +19,7 @@ import { allPosts } from "../finds";
 import { followsOffer } from "../mine";
 import { empty, header, layoutOf, layoutSwitch, link, outside, params as current, saveListButton, section, segments, select, stockToggle, toast, type View } from "../view";
 import { reasonNote } from "./against";
-import { trustRing } from "../signs";
+import { trustLegend, trustRing, trustWord } from "../signs";
 import { byStock, inStock, stockOf } from "../stock";
 import { leadTyped, typedWords } from "../typed";
 import { reachesIsrael, shippingStatus, takesPaypal } from "../stores";
@@ -53,7 +53,6 @@ const chosen = (params: URLSearchParams): Offer[] => {
 };
 
 function compareTable(leads: Lead[], params: URLSearchParams): Html {
-  const currency = displayCurrency();
   const best = Math.min(...leads.map((l) => l.converted ?? Infinity));
   const row = (label: string, cell: (l: Lead) => Html | string) => html`<tr><th scope="row">${label}</th>${leads.map((l) => html`<td>${cell(l)}</td>`)}</tr>`;
   const landed = leads.map((l) => l.offer.price && landedUnit(l.offer.price));
@@ -65,8 +64,7 @@ function compareTable(leads: Lead[], params: URLSearchParams): Html {
       <thead><tr><td></td>${leads.map((l) => html`<th scope="col"><a href="#/suppliers?id=${l.supplier.id}">${l.supplier.name}</a> <a class="muted small-text" href="${link("hunter", params, { compare: leads.filter((x) => x !== l).map((x) => offerKey(x.offer)).join(",") })}">${t("do.remove")}</a></th>`)}</tr></thead>
       <tbody>
         ${row(t("filter.country"), (l) => html`${flag(l.supplier.country)} ${place(l.supplier)}`)}
-        ${row(t("hunter.price"), (l) => (l.offer.price ? formatPrice(l.offer.price) : t("price.none")))}
-        ${row(t("hunter.converted", { currency }), (l) => (l.converted === null ? "–" : html`<b class="${l.converted === best && "best"}">${formatAbout(l.converted, currency)}</b>`))}
+        ${row(t("hunter.price"), (l) => (l.offer.price ? html`<b class="${l.converted === best && "best"}">${showPrice(l.offer.price)}</b>` : t("price.none")))}
         ${row(t("msrp.against"), (l) => premiumBadge(offerPremium(l.offer)))}
         <tr><th scope="row">${t("hunter.landed")}</th>${landed.map((c) => html`<td>${c ? formatAbout(c.total, "ILS") : "–"}</td>`)}</tr>
         ${row(t("hunter.state"), (l) => state(l.offer.state))}
@@ -127,7 +125,7 @@ const scoreOf = (l: Lead): number | null => credibilityOf(l.supplier.id).score;
 export const byTrust = (a: Lead, b: Lead): number => (scoreOf(b) ?? -1) - (scoreOf(a) ?? -1) || byStock(a, b) || byPrice(a, b);
 
 /** One line for each offer: who sells, how credible the store is, the price and whether it reaches the owner. A press opens the rest. */
-function orderRow({ offer: o, product, supplier, converted, perBox }: Lead, extra: Html): Html {
+function orderRow({ offer: o, product, supplier, perBox }: Lead, extra: Html): Html {
   const currency = displayCurrency();
   const measured = offerPremium(o);
   const trust = credibilityOf(supplier.id);
@@ -136,8 +134,8 @@ function orderRow({ offer: o, product, supplier, converted, perBox }: Lead, extr
   return html`<li class="lead order card"><details>
     <summary>${trustRing(trust)}
       <span class="order-what"><b class="lead-name">${offerTitle(product, o.unit)}</b> ${language(product.language)}<small>${flag(supplier.country)} <bdi>${supplier.name}</bdi></small></span>
-      <span class="order-price"><strong>${o.price ? formatPrice(o.price) : t("price.none")}</strong>${converted !== null && o.price?.currency !== currency && html`<small>${t("price.about", { price: formatAbout(converted, currency) })}</small>`}</span>
-      <span class="tags">${stockPill(stockOf(o))}${reachPill(reachOf(factsOf(supplier)))}${o.price && known(measured) && premiumBadge(measured)}${risks.length > 0 && warningPill()}${followsOffer(o, supplier.country) && html`<span class="tag strong">${icon("star")}${t("offer.followed")}</span>`}${icon("chevron")}</span>
+      <span class="order-price"><strong>${o.price ? showPrice(o.price) : t("price.none")}</strong></span>
+      <span class="tags">${trustWord(trust.band)}${stockPill(stockOf(o))}${reachPill(reachOf(factsOf(supplier)))}${o.price && known(measured) && premiumBadge(measured)}${risks.length > 0 && warningPill()}${followsOffer(o, supplier.country) && html`<span class="tag strong">${icon("star")}${t("offer.followed")}</span>`}${icon("chevron")}</span>
     </summary>
     <div class="order-more">
       <p class="tags">${state(o.state)}${o.price && !known(measured) && premiumBadge(measured)}${moveBadge(o)}${perBox !== null && o.unit === "booster_case" && html`<span class="tag">${t("price.perbox", { price: formatAbout(perBox, currency) })}</span>`}${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}${accountOf(supplier.id)?.to_buy === "required" && html`<span class="tag">${icon("card")}${t("accounts.buy.required")}</span>`}</p>
@@ -230,6 +228,7 @@ export const hunterView: View = {
       </div>
       <h2 class="sr">${t("supplier.listings")}</h2>
       <div class="result-bar"><output>${tn(tab === "open" ? "order.count.open" : "order.count", shown.length)}${tab === "open" && stale > 0 && html`<small class="block muted">${tn("order.count.stale", stale)}</small>`}</output><div class="chosen" data-chosen></div></div>
+      ${shown.length > 0 && trustLegend()}
       ${picked.length > 0 && compareTable(picked.map((o) => toLead(o)), params)}
       ${shown.length
         ? layoutOf("hunter") === "table" ? leadTable(shown, compareButton) : html`<div class="leads-list">${byPriceFirst ? rows(shown, compareButton) : groups(shown, compareButton)}</div>`

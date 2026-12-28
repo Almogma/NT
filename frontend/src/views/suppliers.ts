@@ -14,7 +14,7 @@ import { formatNumber, list, own, t, term, tn } from "../i18n";
 import { icon } from "../icons";
 import { languageName, countryName, flag, kindName, language, supplierStatusName, yesNo } from "../labels";
 import type { SavedList } from "../lists";
-import { formatPrice } from "../money";
+import { priceText } from "../money";
 import { displayCurrency } from "../offers";
 import { offerPremium, premiumBadge } from "../premiums";
 import { blocked, load, save } from "../store";
@@ -23,6 +23,7 @@ import { download, empty, header, kept, layoutOf, link, options, params as curre
 import { originLine, SIGN, statusText, TONE } from "./delivery";
 import { profile } from "./profile";
 import { bandOptions, credibilityBadge, report } from "./report";
+import { trustLegend } from "../signs";
 import { byStockGroup, editionsOf, reviewFigure, stockPill, storeRow } from "./storecard";
 import { askedSet, SETS, STOCKS, stockOf } from "../stock";
 import { MOST, picked, tray, versus } from "./versus";
@@ -202,7 +203,7 @@ const table = (shown: Facts[], chosen: string[]): Html => html`<div class="table
       <td data-label="${t("cred.title")}"><a class="cred-link" href="#/suppliers?report=${s.id}">${credibilityBadge(f.trust)}</a></td>
       <td data-label="${t("filter.rating")}">${reviewFigure(f)}</td>
       <td data-label="${t("col.languages")}">${editionsOf(f).map((l) => language(l))}${!editionsOf(f).length && html`<span class="muted">${t("unknown")}</span>`}</td>
-      <td data-label="${t("col.premium")}">${low ? html`${stockOf(low.offer) !== "out" && premiumBadge(offerPremium(low.offer))}<small class="block muted">${offerTitle(low.product, low.offer.unit)}, ${formatPrice(low.offer.price!)}${stockOf(low.offer) === "out" && html`, ${t("stock.out")}`}</small>` : html`<span class="muted">${t("price.none")}</span>`}</td>
+      <td data-label="${t("col.premium")}">${low ? html`${stockOf(low.offer) !== "out" && premiumBadge(offerPremium(low.offer))}<small class="block muted">${offerTitle(low.product, low.offer.unit)}, ${priceText(low.offer.price!)}${stockOf(low.offer) === "out" && html`, ${t("stock.out")}`}</small>` : html`<span class="muted">${t("price.none")}</span>`}</td>
       <td class="checked">${f.checked && formatStamp(f.checked)}</td>
       <td>${compareButton(s, chosen)}</td></tr>`;
   })}</tbody>
@@ -264,6 +265,7 @@ export const suppliersView: View = {
       ${header(t("nav.suppliers"), t("explore.lead"))}
       ${quick(params)}
       ${isReliable(params) && reliableHead(params)}
+      ${trustLegend()}
       <div class="explorer">
         ${facets(params, shown.length)}
         <div class="explorer-main">

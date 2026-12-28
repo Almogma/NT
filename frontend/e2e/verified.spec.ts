@@ -40,5 +40,5 @@ test("the logo stands beside the name TCG MA, and every page says the site is un
   await expect(brand).toContainText("TCG MA");
   expect(await brand.locator("img").evaluate((x: HTMLImageElement) => x.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator("footer")).toContainText("unofficial fan site");
-  await expect(page).toHaveTitle("Stores and suppliers · TCG MA");
+  await expect(page).toHaveTitle("Stores · TCG MA");
 });

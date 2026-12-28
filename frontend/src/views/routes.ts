@@ -5,7 +5,7 @@ import { forwarders, importRules, offers, productById, supplierById, type Money,
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t } from "../i18n";
 import { icon } from "../icons";
-import { CURRENCIES, formatMoney, formatPrice, rates } from "../money";
+import { CURRENCIES, formatMoney, priceText, rates, showPrice } from "../money";
 import { offerKey } from "../offers";
 import { compareRoutes, COST_PARTS, plansOf, warehousesOf, type CostPart, type CostPartKey, type ForwarderChoice, type Purchase, type Route, type RouteCost, type RouteOptions } from "../routes";
 import { load, save } from "../store";
@@ -116,13 +116,13 @@ function items(s: Setup): Html {
     return html`<fieldset class="shop-order"><legend>${store ? html`<a href="#/suppliers?id=${store.id}">${store.name}</a>` : t("routes.own.shop")}</legend>
       <ul class="plain">${p.lines.map((l, j) => {
         const i = places[j]!;
-        return html`<li><span>${l.label} <small class="muted">${formatPrice(l.price)}</small></span><input type="number" min="1" step="1" inputmode="numeric" data-count="${i}" value="${l.quantity}" aria-label="${t("routes.quantity", { item: l.label })}" /><button type="button" class="icon-only small" data-off="${i}" aria-label="${t("calc.remove", { name: l.label })}" title="${t("calc.remove", { name: l.label })}">${icon("cross")}</button></li>`;
+        return html`<li><span>${l.label} <small class="muted">${showPrice(l.price)}</small></span><input type="number" min="1" step="1" inputmode="numeric" data-count="${i}" value="${l.quantity}" aria-label="${t("routes.quantity", { item: l.label })}" /><button type="button" class="icon-only small" data-off="${i}" aria-label="${t("calc.remove", { name: l.label })}" title="${t("calc.remove", { name: l.label })}">${icon("cross")}</button></li>`;
       })}</ul>
       <div class="fields"><label>${t("routes.parcels")}<input type="number" min="1" step="1" inputmode="numeric" data-shop="${p.id}:parcels" value="${shop.parcels}" placeholder="${t("unknown")}" /></label>
-        ${money(t("routes.direct"), `${p.id}:direct`, shop.direct, fallback, rate ? `${t("routes.rate")}: ${formatPrice(rate.price)}` : undefined)}
+        ${money(t("routes.direct"), `${p.id}:direct`, shop.direct, fallback, rate ? `${t("routes.rate")}: ${priceText(rate.price)}` : undefined)}
         ${money(t("routes.domestic"), `${p.id}:domestic`, shop.domestic, fallback)}</div></fieldset>`;
   })}
-  <div class="add"><label>${t("calc.add")}<select data-route-offer>${options([["", t("calc.add.choose")], ...listed.map((o): [string, string] => [offerKey(o), `${offerTitle(productById.get(o.product)!, o.unit)}, ${supplierById.get(o.supplier)!.name}, ${formatPrice(o.price!)}`])], "")}</select></label></div>
+  <div class="add"><label>${t("calc.add")}<select data-route-offer>${options([["", t("calc.add.choose")], ...listed.map((o): [string, string] => [offerKey(o), `${offerTitle(productById.get(o.product)!, o.unit)}, ${supplierById.get(o.supplier)!.name}, ${priceText(o.price!)}`])], "")}</select></label></div>
   <p class="fine">${t("routes.private")}</p>`;
 }
 

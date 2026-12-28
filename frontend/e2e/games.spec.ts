@@ -180,3 +180,14 @@ test("my orders are in the menu of One Piece too", async ({ page }) => {
   await page.goto("one-piece/#/command");
   await expect(page.locator(".my-orders")).toHaveCount(2);
 });
+
+test("products stand under their kind, and each number is true in One Piece too", async ({ page }) => {
+  await page.goto("one-piece/#/products");
+  const all = Number(await page.locator(".kinds a").first().locator("b").innerText());
+  await expect(page.locator("#main .product")).toHaveCount(all);
+  const kind = page.locator(".kinds a").nth(1);
+  const n = Number(await kind.locator("b").innerText());
+  await kind.click();
+  await expect(page.locator("#main .kind-group")).toHaveCount(1);
+  await expect(page.locator("#main .product")).toHaveCount(n);
+});

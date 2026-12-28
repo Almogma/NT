@@ -1,5 +1,5 @@
 import { AGENTS, REPORT_SECTIONS, agentHealth } from "../agent";
-import { factsOf, goesTo } from "../explorer";
+import { factsOf, goesTo, matches } from "../explorer";
 import { officialPrices } from "../msrp";
 import { heroScene, productArt } from "../art";
 import { cover } from "../cover";
@@ -10,12 +10,12 @@ import { events, hasPictures, lastChecked, mainProduct, offers, productById, pro
 import { game } from "../game";
 import { addDays, daysBetween, formatDate, formatMonth, formatRange, formatShortDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
-import { formatNumber, pick, t, tr, type Key } from "../i18n";
+import { formatNumber, pick, t, tn, tr, type Key } from "../i18n";
 import { flag, kindInText, language, languageName, seal } from "../labels";
 import { live, liveSummary } from "../live";
 import { deals, followed } from "../mine";
 import { formatAbout, rates } from "../money";
-import { displayCurrency, openLeads } from "../offers";
+import { displayCurrency, isOpen, openLeads } from "../offers";
 import { agenda } from "../agenda";
 import { allPosts } from "../finds";
 import { icon, type Icon } from "../icons";
@@ -119,6 +119,14 @@ const radar = (): Html[] => shownSuppliers
   .slice(0, 8)
   .map(({ s }) => storeCard(s));
 
+/** The four places most visits are for. Each number is what its page shows. */
+const doors = (): Html => html`<nav class="doors" aria-label="${t("home.doors")}">
+  <a href="#/products">${icon("cards")}<b>${t("nav.products")}</b><small>${tn("home.doors.products", products.length)}</small></a>
+  <a href="#/hunter?state=open">${icon("target")}<b>${t("nav.hunter")}</b><small>${tn("home.doors.open", offers.filter(isOpen).length)}</small></a>
+  <a href="#/suppliers?reliable=1&sort=trust">${icon("shield")}<b>${t("home.reliable")}</b><small>${tn("home.doors.stores", matches(new URLSearchParams({ reliable: "1" })).length)}</small></a>
+  <a href="#/radar">${icon("radar")}<b>${t("nav.radar")}</b><small>${t("home.doors.radar")}</small></a>
+</nav>`;
+
 const tile = (name: Icon, label: string, value: number, hash: string): Html =>
   html`<a class="tile ${value > 0 && "tile-on"}" href="${hash}">${icon(name)}<strong>${formatNumber(value)}</strong><span>${label}</span></a>`;
 
@@ -192,6 +200,7 @@ export const command: View = {
           : html`<div class="hero-art ${pictured && "hero-picture"}" aria-hidden="true">${!pictured && productArt(main, "booster_box")}${productArt(main)}</div>`}
       </section>
       ${cover && html`<p class="cover-credit">${t("home.cover.credit")} <bdi lang="ja" dir="ltr">${cover.credit}</bdi></p>`}
+      ${doors()}
       ${nextStep(now, shows("next"))}
       ${shows("market") && marketToday(params)}
       ${shows("top") && hotZone(dealBoard(params))}

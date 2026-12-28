@@ -73,7 +73,6 @@ export const settingsView: View = {
       if (field.name === "theme") setTheme((field.value || null) as "dark" | "light" | null);
       if (field.name === "currency") {
         kept(save("currency", field.value));
-        document.querySelector<HTMLSelectElement>("#currency")!.value = field.value;
       }
       if (!("restore" in field.dataset) || !field.files?.[0]) return;
       const text = await field.files[0].text();
