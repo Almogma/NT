@@ -14,6 +14,7 @@ import { openProof } from "./views/glance";
 import { applyLang, LANGS, pick, t } from "./i18n";
 import { icon } from "./icons";
 import { connect } from "./live";
+import { keepFolds } from "./folds";
 import { CURRENCIES, rates, refreshRates } from "./money";
 import { displayCurrency } from "./offers";
 import { ON_BAR, pageAt, pages } from "./pages";
@@ -146,6 +147,8 @@ async function ring(): Promise<void> {
 let shown = "";
 /** The address whose proof was already brought into view, so that a redraw does not pull the reader back to it. */
 let led = "";
+/** The address that stands on the page now. */
+let drawn = "";
 let turn = 0;
 /** Pages that would look broken rather than empty in a game that no monitoring reads yet. */
 const NEEDS_MONITORING = new Set(["command", "changes", "opportunities", "reports", "agents", "alerts"]);
@@ -167,6 +170,9 @@ async function render(): Promise<void> {
     root.innerHTML = String(view.render(params()));
     if (game.live === null && NEEDS_MONITORING.has(page.path)) (root.querySelector(".next-step") ?? root.querySelector(".page-head"))?.insertAdjacentHTML("afterend", String(html`<p class="quiet unwatched">${t("game.unwatched")}</p>`));
     dressFilters(root);
+    const before = main.querySelector(`:scope > .view-${page.path}`);
+    if (before && drawn === location.hash) keepFolds(before, root);
+    drawn = location.hash;
     main.replaceChildren(root);
     // A table wider than the screen has to scroll from the keyboard too.
     for (const box of root.querySelectorAll<HTMLElement>(".table-wrap:not([tabindex])")) if (box.scrollWidth > box.clientWidth) box.tabIndex = 0;
