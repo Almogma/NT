@@ -1765,9 +1765,20 @@
     "name": "Boogooland",
     "country": "GR",
     "website": "https://boogooland.com/",
-    "reason": "A shop in Volos with a One Piece Card Game category. No reviews were found and its terms were not found.",
-    "reason_he": "חנות בוולוס עם קטגוריה של One Piece Card Game. לא נמצאו עליה ביקורות וגם לא תנאי שימוש.",
-    "next_step": "Find its terms and reviews.",
-    "next_step_he": "למצוא את התנאים והביקורות שלה."
+    "reason": "A shop in Volos with a One Piece Card Game category, rated 4.9 from 119 reviews on Google. Its site could not be read, so its terms are unknown.",
+    "reason_he": "חנות בוולוס עם קטגוריה של One Piece Card Game ו-4.9 מ-119 ביקורות בגוגל. אי אפשר היה לקרוא את האתר שלה, ולכן התנאים לא ידועים.",
+    "next_step": "A person can check its terms and ask if it takes Naruto pre-orders, phone +30 2421 314163.",
+    "next_step_he": "אדם יכול לבדוק את התנאים ולשאול אם היא לוקחת הזמנות מוקדמות לנארוטו, טלפון ‎+30 2421 314163."
+  },
+  {
+    "found_at": "2026-12-28T19:05:00Z",
+    "id": "pegasus-collectables-gr",
+    "name": "Pegasus Collectables",
+    "country": "GR",
+    "website": "https://pegasuscollectables.gr/",
+    "reason": "A Thessaloniki shop rated 5.0 from 85 reviews on Google that sells Bandai cards. Its site asks AI programs not to read it, so its terms were not read.",
+    "reason_he": "חנות בסלוניקי עם 5.0 מ-85 ביקורות בגוגל שמוכרת קלפים של Bandai. האתר שלה מבקש מתוכנות AI לא לקרוא אותו, ולכן התנאים לא נקראו.",
+    "next_step": "A person can ask if it takes Naruto pre-orders, phone +30 231 700 3384.",
+    "next_step_he": "אדם יכול לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו, טלפון ‎+30 231 700 3384."
   }
 ]
