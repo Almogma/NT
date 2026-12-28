@@ -1681,5 +1681,27 @@
     "reason_he": "Trustpilot מציע אותה לצד Nin-Nin Game, בדירוג 4.4 מכ-900 ביקורות. האתר שלה לא נפתח, ולכן לא ידוע אם היא מוכרת משחקי קלפים.",
     "next_step": "Check on its own site whether it sells Bandai cards and ships to Israel.",
     "next_step_he": "לבדוק באתר שלה אם היא מוכרת קלפים של Bandai ושולחת לישראל."
+  },
+  {
+    "found_at": "2026-12-28T18:04:00Z",
+    "id": "gameware-at",
+    "name": "Gameware",
+    "country": "AT",
+    "website": "https://shop.gameware.at/",
+    "reason": "A game shop in Innsbruck that sells Bandai's One Piece, Digimon and Gundam cards. Its delivery page names only Austria and Germany. No Naruto cards were found, and its ratings could not be read.",
+    "reason_he": "חנות משחקים באינסברוק שמוכרת קלפי One Piece, Digimon ו-Gundam של Bandai. בדף המשלוחים שלה מוזכרות רק אוסטריה וגרמניה. לא נמצאו בה קלפי נארוטו, ואי אפשר היה לקרוא את הדירוגים שלה.",
+    "next_step": "Look again in January for a Naruto page, and find its ratings.",
+    "next_step_he": "לבדוק שוב בינואר אם יש לה דף נארוטו, ולמצוא את הדירוגים שלה."
+  },
+  {
+    "found_at": "2026-12-28T18:04:00Z",
+    "id": "forge-and-fire-gaming",
+    "name": "Forge and Fire Gaming",
+    "country": "US",
+    "website": "https://forgeandfiregaming.com/",
+    "reason": "A shop and warehouse in Maryland Heights, Missouri, with One Piece and Union Arena. It delivers only inside the US and does not refund pre-orders. No Naruto cards were found, and its terms could not be read.",
+    "reason_he": "חנות ומחסן במרילנד הייטס, מיזורי, עם One Piece ו-Union Arena. היא שולחת רק בתוך ארה\"ב ולא מחזירה כסף על הזמנות מוקדמות. לא נמצאו בה קלפי נארוטו, ואי אפשר היה לקרוא את התנאים שלה.",
+    "next_step": "Read its terms and its buyer reviews before anything else.",
+    "next_step_he": "לקרוא קודם כל את התנאים שלה ואת ביקורות הקונים."
   }
 ]
