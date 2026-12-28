@@ -17648,7 +17648,7 @@
  },
  {
   "supplier": "gethemall-hk",
-  "checked_at": "2026-12-27T22:28:00Z",
+  "checked_at": "2026-12-28T00:12:36Z",
   "reviews": [],
   "findings": [
    {
@@ -17659,9 +17659,243 @@
     "text_he": "בתנאי החנות מופיעה החברה Gethemall (HK) Ltd. החברה לא נבדקה במרשם.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://www.hktmerchantservices.com/home/tc/story-gethemall.html",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "third_party_report",
+    "text": "The payment company HKT writes that the online shop opened in 2012 and its first store in 2017. The shop is its customer.",
+    "text_he": "חברת התשלומים HKT כותבת שהחנות באתר נפתחה ב-2012 והסניף הראשון ב-2017. החנות היא לקוחה שלה.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2012-12-31"
+   },
+   {
+    "url": "https://www.gtm.hk/about/terms",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "retailer_page",
+    "text": "Its terms name the company Gethemall (HK) Ltd.",
+    "text_he": "התנאים שלה מציינים את החברה Gethemall (HK) Ltd.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://programmes.hkrma.org/zh-hant/membership-directory",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "third_party_report",
+    "text": "The Hong Kong Retail Management Association lists Gethemall (HK) Ltd. and its website in its directory of members.",
+    "text_he": "איגוד הקמעונאים של הונג קונג מציג את Gethemall (HK) Ltd. ואת האתר שלה ברשימת החברים שלו.",
+    "topic": "premises",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://www.gtm.hk/pages/fake-page-not-good",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "retailer_page",
+    "text": "The shop warned in June 2024 of fake Facebook pages in its name that took money and sent nothing. Its real orders go only through its website.",
+    "text_he": "החנות הזהירה ביוני 2024 מעמודי פייסבוק מזויפים בשמה, שגבו כסף ולא שלחו דבר. ההזמנות האמיתיות הן רק דרך האתר שלה.",
+    "topic": "fraud_report",
+    "direction": "neutral"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://www.gtm.hk/about/terms",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "retailer_page",
+    "text": "The buyer cannot cancel an order, while the shop may ask for more money if the price rises. A delay does not guarantee a refund.",
+    "text_he": "הקונה לא יכול לבטל הזמנה, והחנות רשאית לבקש תוספת אם המחיר עולה. עיכוב לא מבטיח החזר.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-28T00:12:36Z"
+   }
+  ]
+ },
+ {
+  "supplier": "knight-and-day-games",
+  "checked_at": "2026-12-28T00:12:36Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.cardsnearby.com/card-shops/nevada/las-vegas/knight-day-games",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 506,
+    "as_of": "2026-08-31T00:00:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers in the store praise the staff and the selection.",
+      "text_he": "קונים בחנות משבחים את הצוות ואת המבחר."
+     }
+    ],
+    "checked_at": "2026-12-28T00:12:36Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/knightanddaygames.com",
+    "rating": 2.3,
+    "scale": 5,
+    "count": 9,
+    "recent_count": 2,
+    "one_star_percent": 78,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "One buyer in July 2026 and one in October 2023 say a paid order never arrived.",
+      "text_he": "קונה אחד מיולי 2026 ואחד מאוקטובר 2023 כותבים שהזמנה ששולמה לא הגיעה.",
+      "latest": "2026-07"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers, in October 2023 and December 2024, say they did not get their money back.",
+      "text_he": "שני קונים, מאוקטובר 2023 ומדצמבר 2024, כותבים שלא קיבלו את הכסף בחזרה.",
+      "latest": "2024-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says a pre-order held up the whole order for months and was then out of stock.",
+      "text_he": "קונה אחד כותב שהזמנה מוקדמת עיכבה את כל ההזמנה במשך חודשים, ואז התברר שהמוצר אזל.",
+      "latest": "2025-01"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "One buyer praises prompt delivery and good communication.",
+      "text_he": "קונה אחד משבח משלוח מהיר ותקשורת טובה.",
+      "latest": "2025-03"
+     }
+    ],
+    "checked_at": "2026-12-28T00:12:36Z",
+    "as_of": "2026-12-28T00:12:36Z",
+    "caution": {
+     "en": "Only nine reviews, but most are about online orders.",
+     "he": "רק תשע ביקורות, אבל רובן על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.bbb.org/us/nv/las-vegas/profile/games/knight-day-games-1086-90091229/customer-reviews",
+    "rating": 1.0,
+    "scale": 5,
+    "count": 2,
+    "recent_count": 1,
+    "one_star_percent": 100,
+    "replies_percent": 0,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer got the wrong product for a December order, and a refund only after threatening to dispute the card charge.",
+      "text_he": "קונה אחד קיבל מוצר לא נכון בהזמנה מדצמבר, והחזר רק אחרי שאיים לבטל את החיוב בכרטיס.",
+      "latest": "2026-01"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says several pre-orders made under the shop's earlier name were never supplied.",
+      "text_he": "קונה אחד כותב שכמה הזמנות מוקדמות שביצע כשלחנות היה שם קודם לא סופקו.",
+      "latest": "2024-01"
+     }
+    ],
+    "checked_at": "2026-12-28T00:12:36Z",
+    "as_of": "2026-12-28T00:12:36Z",
+    "caution": {
+     "en": "Only two reviews, on the site of the consumer body BBB, where people mostly write to complain.",
+     "he": "רק שתי ביקורות, באתר של ארגון הצרכנות BBB, שבו כותבים בעיקר כדי להתלונן."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.bbb.org/us/nv/las-vegas/profile/games/knight-day-games-1086-90091229",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "third_party_report",
+    "text": "The US Better Business Bureau lists it as Excited People LLC, formed on 1 May 2023. The BBB does not rate it, for lack of information.",
+    "text_he": "ארגון הצרכנות האמריקאי BBB מציג אותה כ-Excited People LLC, שהוקמה ב-1 במאי 2023. אין לה ציון ב-BBB, כי חסר לו מידע.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bbb.org/us/nv/las-vegas/profile/games/knight-day-games-1086-90091229",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "third_party_report",
+    "text": "The BBB dates the business to 1 May 2023.",
+    "text_he": "לפי BBB העסק פועל מ-1 במאי 2023.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2023-05-01"
+   },
+   {
+    "url": "https://www.bbb.org/us/nv/las-vegas/profile/games/knight-day-games-1086-90091229/customer-reviews",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "third_party_report",
+    "text": "Buyers write that the shop was called The Gaming Goat (TGG) before, and one that the owners changed too. We could not confirm it.",
+    "text_he": "קונים כותבים שהחנות נקראה קודם The Gaming Goat (TGG), ואחד מהם כותב שגם הבעלים התחלפו. לא הצלחנו לאמת את זה.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://www.cardsnearby.com/card-shops/nevada/las-vegas/knight-day-games",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "third_party_report",
+    "text": "A shop directory lists its store at 6521 South Las Vegas Boulevard, and visitors describe it.",
+    "text_he": "מדריך חנויות מציג את החנות ב-6521 South Las Vegas Boulevard, ומבקרים מתארים אותה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/knightanddaygames.com",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "third_party_report",
+    "text": "The address knightanddaygames.com was registered on 2023-09-15.",
+    "text_he": "הכתובת knightanddaygames.com נרשמה בתאריך 2023-09-15.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-09-15"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/knightanddaygames.com",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "third_party_report",
+    "text": "Three reviews from 2023 to 2026 say that a paid order did not arrive or that money was not returned. The claims are unconfirmed.",
+    "text_he": "שלוש ביקורות מ-2023 עד 2026 אומרות שהזמנה ששולמה לא הגיעה או שהכסף לא הוחזר. הטענות לא אומתו.",
+    "rule": "undelivered_orders",
+    "severity": 3
+   },
+   {
+    "url": "https://knightanddaygames.com/pages/backorders-and-pre-orders",
+    "checked_at": "2026-12-28T00:12:36Z",
+    "kind": "retailer_page",
+    "text": "A cancelled pre-order costs a 5% fee, and after 90 days the refund is store credit or a check.",
+    "text_he": "ביטול הזמנה מוקדמת עולה עמלה של 5%, ואחרי 90 יום ההחזר הוא בזיכוי לחנות או בצ'ק.",
+    "rule": "cancellation_fee",
+    "severity": 1
+   }
+  ],
   "searched": []
  }
 ]
