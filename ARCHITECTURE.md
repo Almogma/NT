@@ -34,7 +34,7 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 | `freshness.json` | `freshness.py` | For each record: last attempt, last good reading, next check, failures in a row, status. And what was checked, failed, waiting or manual on each day |
 | `trust.json` | `trust.py` | Each supplier's score over time, with the reasons |
 | `reports/` | `daily.py` | One report a day for a year, one a week for two years, and an index |
-| `outbox.json` | `outbox.py` | One event for each thing that happened, for seven days. The bot sends from it |
+| `outbox.json` | `outbox.py` | One event for each thing that happened, for three days, or seven when it is about a new shop or was told. The bot sends from it |
 | `cards.json` | `cards.py` | The open offers of shops scored 70 or more, as the bot shows them. For a product that none of them sells, one other offer gives its reference price |
 | `health.json` | `health.py` | When the last pass ran, when the next is due, and what failed. Also in live.json |
 | `runs.json` | `runs.py` | Real runs of both agents, failures too |

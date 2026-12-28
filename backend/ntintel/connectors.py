@@ -252,8 +252,9 @@ def read_lines(html: str) -> list[str]:
     return found
 
 
-PRODUCT_PATH = re.compile(r"/products/[^/]+$|/(?![a-z]{2}/)[^/]+/\d+-[^/]+$")
-PRODUCT_LIST = re.compile(r"/sitemap_products_(\d+)\.xml")
+PRODUCT_PATH = re.compile(r"/products/[^/]+$|/product/[^/]+/?$|/(?![a-z]{2}/)[^/]+/\d+-[^/]+$")
+# As Shopify names them, and as WooCommerce does, where the first has no number.
+PRODUCT_LIST = re.compile(r"/sitemap_products_(\d+)\.xml|/product-sitemap(\d*)\.xml")
 LOCATION = re.compile(r"<loc>([^<]+)</loc>")
 SEARCH_PATH = re.compile(r"/(search|blogs?|news)\b", re.IGNORECASE)
 CODE = re.compile(r"(?<![A-Z0-9])([A-Z]{2,3})[- ]?(\d{2})(?![0-9])", re.IGNORECASE)
@@ -272,7 +273,7 @@ def read_product_links(html: str, base_url: str) -> dict[str, str]:
         if not PRODUCT_PATH.search(parts.path):
             continue
         products += 1
-        slug = parts.path.rsplit("/", 1)[-1].removesuffix(".html").lower()
+        slug = parts.path.rstrip("/").rsplit("/", 1)[-1].removesuffix(".html").lower()
         if GAME.shop_word not in slug or OTHER_GAMES.search(slug):
             continue
         if re.search(r"card-game|tcg", slug) or read_codes(slug.replace("-", " ")):
@@ -283,7 +284,7 @@ def read_product_links(html: str, base_url: str) -> dict[str, str]:
 
 
 def read_newest_products(index: str, base_url: str) -> str:
-    """The newest of the product lists that a Shopify shop's sitemap names.
+    """The newest of the product lists that a shop's sitemap names.
 
     Shopify numbers products as they are made and lists them in that order, so what a shop adds
     is on the last list, before it is in any category of the shop.
@@ -292,7 +293,7 @@ def read_newest_products(index: str, base_url: str) -> str:
     for address in _locations(index):
         parts = urlsplit(address)
         if parts.hostname == host and (n := PRODUCT_LIST.fullmatch(parts.path)):
-            lists[int(n[1])] = address
+            lists[int(n[1] or n[2] or 1)] = address
     if not lists:
         raise Unreadable("the sitemap names no list of products")
     return lists[max(lists)]

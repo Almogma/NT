@@ -213,6 +213,19 @@ def test_a_shops_sitemap_leads_to_its_newest_products():
     assert read_sitemap_products(listed, base) == {box.rsplit("/", 1)[-1]: box}
 
 
+def test_a_woocommerce_shops_sitemap_is_read_too():
+    base = "https://shop.example/sitemap.xml"
+    lists = [f"https://shop.example/{n}" for n in ("product-sitemap.xml", "product-sitemap7.xml")]
+    others = (
+        "https://shop.example/product_cat-sitemap.xml",
+        "https://shop.example/post-sitemap9.xml",
+    )
+    assert read_newest_products(sitemap(*lists, *others), base) == lists[1]
+    assert read_newest_products(sitemap(lists[0], *others), base) == lists[0]
+    box = "https://shop.example/product/naruto-card-game-nt-01-booster-box/"
+    assert read_sitemap_products(sitemap(box), base) == {"naruto-card-game-nt-01-booster-box": box}
+
+
 def test_a_shops_menu_and_lists_show_where_the_game_appears():
     html = """
       <a href="http://shop.example/detail.asp?itemid=nar01">Naruto Card Game: NT-01 Booster Case</a>

@@ -230,6 +230,19 @@ test("an event is sent once, whatever happens", async () => {
   expect(await statuses()).toEqual({ x: "sent" });
 });
 
+test("only news the bot does not have yet is written", async () => {
+  const written: unknown[][] = [];
+  const db = database();
+  const watched = new Store({ ...db, prepare: (sql: string) => {
+    const statement = db.prepare(sql);
+    return { ...statement, bind: (...v: SQLInputValue[]) => { if (sql.startsWith("INSERT")) written.push(JSON.parse(String(v[1]))); return statement.bind(...v); } };
+  } } as D1Database);
+  await watched.add([news("x", "good_price"), news("y", "good_price")], "2026");
+  await watched.add([news("x", "good_price"), news("y", "good_price")], "2026");
+  await watched.add([news("x", "good_price"), news("z", "good_price")], "2026");
+  expect(written.map((rows) => rows.map((r) => (r as { id: string }).id))).toEqual([["x", "y"], ["z"]]);
+});
+
 test("a failure keeps the news and tries again later", async () => {
   await store.add([news("x", "good_price"), news("y", "good_price")], "2026");
   fail = new TelegramError("sendMessage: 429", 429, 30);
