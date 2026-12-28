@@ -1056,17 +1056,6 @@
     "found_at": "2026-12-24T21:35:00Z"
   },
   {
-    "id": "coolstuffinc",
-    "name": "CoolStuffInc",
-    "country": "US",
-    "website": "https://www.coolstuffinc.com/",
-    "reason": "A US shop that sells One Piece boxes and has written about the 2027 Naruto game. Its pages came back empty to programs.",
-    "reason_he": "חנות אמריקאית שמוכרת בוקסים של One Piece וכתבה על משחק נארוטו של 2027. העמודים שלה חזרו ריקים לתוכנות.",
-    "next_step": "Check by hand whether it lists Naruto and ships to Israel.",
-    "next_step_he": "לבדוק ידנית אם היא מציגה נארוטו ושולחת לישראל.",
-    "found_at": "2026-12-24T21:35:00Z"
-  },
-  {
     "id": "herotcg-eu",
     "name": "HeroTCG",
     "country": "CH",
@@ -1637,5 +1626,38 @@
     "next_step": "Read its terms, then look again if it lists NT-01.",
     "next_step_he": "לקרוא את התנאים שלה, ואז לבדוק שוב אם תציג NT-01.",
     "found_at": "2026-12-28T10:29:39Z"
+  },
+  {
+    "found_at": "2026-12-28T12:03:00Z",
+    "id": "gameway-it",
+    "name": "Gameway",
+    "country": "IT",
+    "website": "https://www.gameway.it/",
+    "reason": "Search results show an NT-01 box on a copy of its site, but its own home page does not mention Naruto. The site names the company Pagine 12 Srl.",
+    "reason_he": "בתוצאות חיפוש מופיע בוקס NT-01 בעותק של האתר שלה, אבל עמוד הבית שלה לא מזכיר נארוטו. האתר מציין את החברה Pagine 12 Srl.",
+    "next_step": "Look for the box on its own site, with price and delivery countries.",
+    "next_step_he": "לחפש את הבוקס באתר שלה עצמה, עם מחיר ומדינות משלוח."
+  },
+  {
+    "found_at": "2026-12-28T12:33:00Z",
+    "id": "alpha-omega-hobby",
+    "name": "Alpha Omega Hobby",
+    "country": "US",
+    "website": "https://www.alphaomegahobby.com/",
+    "reason": "A shop in Quincy, Massachusetts, that sells Gundam cards and is rated 4.9 from 361 reviews on Google. Its terms bar crawling and scraping.",
+    "reason_he": "חנות בקווינסי, מסצ'וסטס, שמוכרת קלפי Gundam ומדורגת 4.9 מ-361 ביקורות בגוגל. התנאים שלה אוסרים קריאה אוטומטית.",
+    "next_step": "A person can check if it lists Naruto and where it ships.",
+    "next_step_he": "אדם יכול לבדוק אם היא מציגה נארוטו ולאן היא שולחת."
+  },
+  {
+    "found_at": "2026-12-28T12:33:00Z",
+    "id": "cardhaus",
+    "name": "Cardhaus Games",
+    "country": "US",
+    "website": "https://www.cardhaus.com/",
+    "reason": "A board game shop since 2001 that ships to most of the world. Israel is not named, and no Bandai cards were seen among its pre-orders.",
+    "reason_he": "חנות משחקי קופסה מ-2001 ששולחת לרוב העולם. ישראל לא מוזכרת בשם, ובהזמנות המוקדמות שלה לא נראו קלפים של Bandai.",
+    "next_step": "Look at its pre-orders again in January.",
+    "next_step_he": "לבדוק שוב את ההזמנות המוקדמות שלה בינואר."
   }
 ]

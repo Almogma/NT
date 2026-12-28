@@ -3218,5 +3218,21 @@
     "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-gaara-st-03-eng/",
     "checked_at": "2026-12-28T09:24:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "sharkard-it",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 200,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+    "checked_at": "2026-12-28T12:03:00Z",
+    "status": "unverified"
   }
 ]
