@@ -42814,7 +42814,7 @@
     "website": "https://championgamestcg.com/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -42834,6 +42834,14 @@
         "kind": "retailer_page",
         "text": "Its product page links to a privacy policy only. No terms, shipping or refund page was found.",
         "text_he": "בעמוד המוצר יש קישור למדיניות פרטיות בלבד. לא נמצא עמוד תנאים, משלוחים או החזרים.",
+        "quote": null
+      },
+      {
+        "url": "https://championgamestcg.com/pages/contact",
+        "checked_at": "2026-12-28T22:26:00Z",
+        "kind": "retailer_page",
+        "text": "Its contact page has only a form. No email, phone or address is given.",
+        "text_he": "בעמוד יצירת הקשר יש רק טופס. לא מופיעים דוא״ל, טלפון או כתובת.",
         "quote": null
       }
     ],
@@ -42864,20 +42872,42 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://championgamestcg.com/meta.json",
+          "checked_at": "2026-12-28T22:25:30Z",
+          "kind": "retailer_page",
+          "text": "The shop's checkout country list has only Peru, so not Israel or the US.",
+          "text_he": "רשימת המדינות בקופה של החנות כוללת רק את פרו, בלי ישראל ובלי ארה״ב.",
+          "quote": "[\"PE\"]"
+        }
+      ],
       "carriers": [],
       "cost": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://championgamestcg.com/meta.json",
+            "checked_at": "2026-12-28T22:25:30Z",
+            "kind": "retailer_page",
+            "text": "The shop's checkout country list has only Peru, so not Israel or the US.",
+            "text_he": "רשימת המדינות בקופה של החנות כוללת רק את פרו, בלי ישראל ובלי ארה״ב.",
+            "quote": "[\"PE\"]"
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [],
     "discovered_at": "2026-12-28T06:05:00Z",
-    "verified_at": "2026-12-28T06:05:00Z"
+    "verified_at": "2026-12-28T22:26:00Z"
   },
   {
     "id": "cardlantis",

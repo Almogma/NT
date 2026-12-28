@@ -1716,11 +1716,7 @@
    {
     "platform": "productreview",
     "url": "https://www.productreview.com.au/listings/gameology",
-    "rating": 4.7,
     "scale": 5,
-    "count": 636,
-    "as_of": "2026-12-23T11:47:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -1754,7 +1750,11 @@
       "text": "An order was cancelled as a stock mistake, with a full refund.",
       "text_he": "הזמנה בוטלה בגלל טעות במלאי, עם החזר מלא."
      }
-    ]
+    ],
+    "as_of": "2026-12-28T22:28:12Z",
+    "checked_at": "2026-12-28T22:28:12Z",
+    "rating": 4.7,
+    "count": 636
    }
   ],
   "findings": [],
@@ -3105,13 +3105,7 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/nosolomerch.com",
-    "rating": 4.0,
     "scale": 5,
-    "count": 4,
-    "recent_count": 2,
-    "one_star_percent": 0,
-    "as_of": "2026-12-23T20:32:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "preorder",
@@ -3133,7 +3127,13 @@
     "caution": {
      "en": "Very few reviews, so the rating says little.",
      "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
-    }
+    },
+    "as_of": "2026-12-28T22:28:12Z",
+    "checked_at": "2026-12-28T22:28:12Z",
+    "rating": 4.0,
+    "count": 4,
+    "recent_count": 2,
+    "one_star_percent": 0
    },
    {
     "platform": "other",
