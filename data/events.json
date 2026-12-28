@@ -214,7 +214,7 @@
     "note": "Hong Kong shop, Japanese edition. Closed at 20:00 Hong Kong time, and no longer takes orders.",
     "source": {
       "url": "https://www.pochacards.com/shop/box-nt-01",
-      "checked_at": "2026-12-27T16:29:03Z",
+      "checked_at": "2026-12-28T16:28:00Z",
       "kind": "retailer_page"
     },
     "closes_at": "2026-12-26T20:00:00+08:00",
@@ -231,7 +231,7 @@
     "note": "Naruto tutorial session. Pre-registration is required.",
     "source": {
       "url": "https://www.naruto-cardgame.com/en/news/bcgfes26-27-orlando.php",
-      "checked_at": "2026-12-25T13:00:00Z",
+      "checked_at": "2026-12-28T16:28:00Z",
       "kind": "official_statement"
     }
   },
@@ -247,6 +247,36 @@
     "source": {
       "url": "https://www.naruto-cardgame.com/en/news/bcgfes26-27-london.php",
       "checked_at": "2026-12-25T22:27:49Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "jp-attendees-toc",
+    "title": "Premium Bandai sale for attendees of the TOC venue, Tokyo",
+    "start": "2027-02-20",
+    "end": "2027-02-24",
+    "kind": "sale",
+    "language": "ja",
+    "status": "verified",
+    "note": "Only for people who attended that venue. The Naruto items are among those on sale. Closes 23:00 Japan time.",
+    "source": {
+      "url": "https://bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+      "checked_at": "2026-12-28T16:28:00Z",
+      "kind": "official_statement"
+    }
+  },
+  {
+    "id": "jp-attendees-ikebukuro",
+    "title": "Premium Bandai sale for attendees of the Ikebukuro venue, Tokyo",
+    "start": "2027-03-06",
+    "end": "2027-03-10",
+    "kind": "sale",
+    "language": "ja",
+    "status": "verified",
+    "note": "Only for people who attended that venue. The Naruto items are among those on sale. Closes 23:00 Japan time.",
+    "source": {
+      "url": "https://bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+      "checked_at": "2026-12-28T16:28:00Z",
       "kind": "official_statement"
     }
   }

@@ -27316,7 +27316,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "form",
+        "value": "https://bartostore.es/contacto/",
+        "source": {
+          "url": "https://bartostore.es/contacto/",
+          "checked_at": "2026-12-28T16:28:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://bartostore.es/producto/naruto-card-game-nt-01-enter-naruto-uzumaki-%C2%B7-caja-de-24-sobres-ingles/",
@@ -35433,7 +35443,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "form",
+        "value": "https://www.fpvfaster.com.au/pages/contact-us",
+        "source": {
+          "url": "https://www.fpvfaster.com.au/pages/contact-us",
+          "checked_at": "2026-12-28T16:28:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.fpvfaster.com.au/products/naruto-card-game-booster-box-nt-01-enter-naruto-uzumaki",
@@ -35442,11 +35462,31 @@
         "text": "Lists the English NT-01 box at AUD 214.99, sold out.",
         "text_he": "מציגה בוקס NT-01 באנגלית ב-214.99 דולר אוסטרלי, אזל.",
         "quote": null
+      },
+      {
+        "url": "https://www.fpvfaster.com.au/pages/about-us",
+        "checked_at": "2026-12-28T16:28:00Z",
+        "kind": "retailer_page",
+        "text": "It began as a shop for drone hobbyists in Sydney. The page names no company behind it.",
+        "text_he": "התחילה כחנות לחובבי רחפנים בסידני. העמוד לא מציין חברה שעומדת מאחוריה.",
+        "quote": null
       }
     ],
     "risks": [],
     "city": "Lidcombe",
-    "premises": [],
+    "premises": [
+      {
+        "url": "https://www.fpvfaster.com.au/pages/about-us",
+        "checked_at": "2026-12-28T16:28:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop at Unit 5, 33 Nyrang St, Lidcombe, open on weekdays.",
+        "text_he": "יש לה חנות ב-Unit 5, 33 Nyrang St, לידקום, פתוחה בימי חול.",
+        "quote": null,
+        "use": "store",
+        "country": "AU",
+        "city": "Lidcombe"
+      }
+    ],
     "bandai_games": [],
     "naruto_languages": [
       "en"
@@ -43422,18 +43462,69 @@
       {
         "kind": "products",
         "url": "https://avol.sg/products/naruto-trading-card-game"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://avol.sg/policies/shipping-policy"
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
-      "carriers": [],
-      "cost": null,
-      "delivery_time": null,
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://avol.sg/policies/shipping-policy",
+          "checked_at": "2026-12-28T16:28:00Z",
+          "kind": "retailer_page",
+          "text": "Ships abroad and gives an estimate for the Middle East, with details by email. The page gives no terms for Israel.",
+          "text_he": "שולחת לחו\"ל ונותנת הערכת מחיר למזרח התיכון, עם פרטים במייל. אין בעמוד תנאים לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "DHL",
+        "Speedpost"
+      ],
+      "cost": {
+        "url": "https://avol.sg/policies/shipping-policy",
+        "checked_at": "2026-12-28T16:28:00Z",
+        "kind": "retailer_page",
+        "text": "About SGD 900 to the Middle East, an estimate for a 20 kg parcel, before duties and taxes.",
+        "text_he": "בערך 900 דולר סינגפורי למזרח התיכון, הערכה לחבילה של 20 ק\"ג, לפני מכס ומסים.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://avol.sg/policies/shipping-policy",
+        "checked_at": "2026-12-28T16:28:00Z",
+        "kind": "retailer_page",
+        "text": "7 to 14 days by air with DHL.",
+        "text_he": "7 עד 14 יום במשלוח אווירי ב-DHL.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://avol.sg/policies/shipping-policy",
+            "checked_at": "2026-12-28T16:28:00Z",
+            "kind": "retailer_page",
+            "text": "The shipping policy gives rates for the USA.",
+            "text_he": "מדיניות המשלוחים נותנת תעריפים לארה\"ב.",
+            "quote": null
+          }
+        ],
+        "cost": {
+          "url": "https://avol.sg/policies/shipping-policy",
+          "checked_at": "2026-12-28T16:28:00Z",
+          "kind": "retailer_page",
+          "text": "About SGD 250 for a 20 kg parcel, an estimate before duties and taxes.",
+          "text_he": "בערך 250 דולר סינגפורי לחבילה של 20 ק\"ג, הערכה לפני מכס ומסים.",
+          "quote": null
+        }
+      }
     },
     "payments": [],
     "terms": [
@@ -43740,7 +43831,7 @@
         "method": "card",
         "evidence": {
           "url": "https://animeworld.gr/methodoi-pliromis/",
-          "checked_at": "2026-12-14T22:19:00Z",
+          "checked_at": "2026-12-28T16:28:00Z",
           "kind": "retailer_page",
           "text": "Accepts cards.",
           "text_he": "מקבלת כרטיסי אשראי.",
@@ -43751,10 +43842,21 @@
         "method": "cash_on_delivery",
         "evidence": {
           "url": "https://animeworld.gr/methodoi-pliromis/",
-          "checked_at": "2026-12-14T22:19:00Z",
+          "checked_at": "2026-12-28T16:28:00Z",
           "kind": "retailer_page",
           "text": "Accepts cash on delivery, but not for pre-orders.",
           "text_he": "מקבלת תשלום במזומן במסירה, אבל לא בהזמנה מוקדמת.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://animeworld.gr/methodoi-pliromis/",
+          "checked_at": "2026-12-28T16:28:00Z",
+          "kind": "retailer_page",
+          "text": "IRIS, a Greek instant payment service, is accepted.",
+          "text_he": "מתקבל גם IRIS, שירות תשלום מיידי יווני.",
           "quote": null
         }
       }

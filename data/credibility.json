@@ -2941,14 +2941,8 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/nin-nin-game.com",
-    "rating": 4.7,
     "scale": 5,
-    "count": 3347,
-    "recent_count": 589,
-    "one_star_percent": 12,
     "replies_percent": 56,
-    "as_of": "2026-12-23T20:32:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "preorder",
@@ -2987,6 +2981,22 @@
       "latest": "2026-11",
       "text": "Helpful support, though slow and hard to find.",
       "text_he": "תמיכה עוזרת, אך איטית וקשה לאיתור."
+     }
+    ],
+    "as_of": "2026-12-28T16:28:46Z",
+    "checked_at": "2026-12-28T16:28:46Z",
+    "rating": 4.7,
+    "count": 3349,
+    "recent_count": 592,
+    "one_star_percent": 12,
+    "history": [
+     {
+      "as_of": "2026-12-23T20:32:00Z",
+      "checked_at": "2026-12-23T20:32:00Z",
+      "rating": 4.7,
+      "count": 3347,
+      "recent_count": 589,
+      "one_star_percent": 12
      }
     ]
    }
@@ -4260,8 +4270,42 @@
  },
  {
   "supplier": "tcg-factory",
-  "checked_at": "2026-12-23T20:32:00Z",
-  "reviews": [],
+  "checked_at": "2026-12-28T16:28:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://ca.trustpilot.com/review/tcgfactory.com",
+    "rating": 3.3,
+    "scale": 5,
+    "count": 3,
+    "recent_count": 2,
+    "one_star_percent": 67,
+    "as_of": "2026-12-28T16:28:00Z",
+    "checked_at": "2026-12-28T16:28:00Z",
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2025-05",
+      "text": "One review says orders were cancelled at the last minute, often without a reason.",
+      "text_he": "בביקורת אחת כתוב שהזמנות בוטלו ברגע האחרון, לעתים קרובות בלי הסבר."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "latest": "2025-05",
+      "text": "The same review calls the customer service poor.",
+      "text_he": "אותה ביקורת מתארת שירות לקוחות גרוע."
+     }
+    ],
+    "caution": {
+     "en": "Only three reviews, so the rating says little.",
+     "he": "רק שלוש ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
   "findings": [
    {
     "url": "https://en.onepiece-cardgame.com/forstore",
@@ -4271,6 +4315,25 @@
     "text_he": "בנדאי מציינת אותה גם כמפיצה רשמית של משחק הקלפים One Piece.",
     "topic": "bandai_history",
     "direction": "supports"
+   },
+   {
+    "url": "https://tcgfactory.com/en/",
+    "checked_at": "2026-12-27T22:25:00Z",
+    "kind": "supplier_document",
+    "text": "The site names TCGFACTORY OCIO S.L.U. with a tax number and an address in Zaragoza.",
+    "text_he": "האתר מציין את TCGFACTORY OCIO S.L.U. עם מספר עוסק וכתובת בסרגוסה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tcgfactory.com",
+    "checked_at": "2026-12-28T16:28:00Z",
+    "kind": "third_party_report",
+    "text": "The address tcgfactory.com was registered on 2013-05-20.",
+    "text_he": "הכתובת tcgfactory.com נרשמה בתאריך 2013-05-20.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2013-05-20"
    }
   ],
   "risks": [],
