@@ -10780,7 +10780,7 @@
  },
  {
   "supplier": "steel-city-collectibles",
-  "checked_at": "2026-12-24T20:03:00Z",
+  "checked_at": "2026-12-29T03:25:27Z",
   "reviews": [
    {
     "platform": "google",
@@ -10878,6 +10878,31 @@
     "caution": {
      "en": "A site for complaints only, with entries from June 2023.",
      "he": "אתר שמיועד לתלונות בלבד, עם פניות מיוני 2023."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.bbb.org/us/pa/mckeesport/profile/sports-memorabilia/steel-city-collectibles-0141-71008782/customer-reviews",
+    "rating": 1.0,
+    "scale": 5,
+    "count": 2,
+    "invited": null,
+    "themes": [
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers say packs came loose or without the good cards. The shop says all goods are factory sealed, and found no order for one of them.",
+      "text_he": "שני קונים אומרים שחבילות הגיעו מפוזרות או בלי הקלפים הטובים. החנות אומרת שכל המוצרים סגורים מהמפעל, ולאחד מהם לא מצאה הזמנה.",
+      "latest": "2026-06",
+      "cards": true
+     }
+    ],
+    "checked_at": "2026-12-29T03:25:27Z",
+    "as_of": "2026-12-29T03:25:27Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
     }
    }
   ],
