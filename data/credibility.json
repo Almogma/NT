@@ -20824,5 +20824,246 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "imaginaire-ca",
+  "checked_at": "2026-12-29T22:09:18Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/Imaginaire+Place+Laurier+Quebec",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 2489,
+    "as_of": "2026-12-29T22:01:00Z",
+    "checked_at": "2026-12-29T22:01:00Z",
+    "themes": [],
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/imaginaire.com",
+    "rating": 2.6,
+    "scale": 5,
+    "count": 4,
+    "one_star_percent": 50,
+    "themes": [
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer says that orders were cancelled after the price of silver rose.",
+      "text_he": "קונה כותב שהזמנות בוטלו אחרי שמחיר הכסף עלה.",
+      "latest": "2025-12"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Two coins arrived with flaws. The refund was quick, but phone support was poor.",
+      "text_he": "שני מטבעות הגיעו פגומים. ההחזר היה מהיר, אבל השירות בטלפון היה חלש.",
+      "latest": "2023-09"
+     }
+    ],
+    "checked_at": "2026-12-29T22:09:18Z",
+    "as_of": "2026-12-29T22:09:18Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://voilaquebec.com/listing/boutique-imaginaire/",
+    "checked_at": "2026-12-29T22:09:18Z",
+    "kind": "third_party_report",
+    "text": "A guide to Quebec City describes its store of about 3,900 square metres at 2740 Boulevard Laurier, and a chain of eight stores in Quebec and Ontario.",
+    "text_he": "מדריך של קוויבק סיטי מתאר את החנות שלה, כ-3,900 מטר רבוע ב-2740 Boulevard Laurier, ורשת של שמונה חנויות בקוויבק ובאונטריו.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://voilaquebec.com/listing/boutique-imaginaire/",
+    "checked_at": "2026-12-29T22:09:18Z",
+    "kind": "third_party_report",
+    "text": "The city guide says that the business was founded in 1986, as a stamp and coin shop.",
+    "text_he": "מדריך העיר כותב שהעסק נוסד ב-1986, כחנות לבולים ולמטבעות.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "1986-01-01"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/imaginaire.com",
+    "checked_at": "2026-12-29T22:09:18Z",
+    "kind": "third_party_report",
+    "text": "The address imaginaire.com was registered on 1997-03-26.",
+    "text_he": "הכתובת imaginaire.com נרשמה בתאריך 1997-03-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "1997-03-26"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "endo-collects-uk",
+  "checked_at": "2026-12-29T22:09:18Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://uk.trustpilot.com/review/endocollects.co.uk",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 341,
+    "recent_count": 40,
+    "one_star_percent": 0,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery, with careful packing.",
+      "text_he": "משלוח מהיר ואריזה קפדנית.",
+      "latest": "2026-04"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Good communication, and problems solved quickly.",
+      "text_he": "תקשורת טובה, ובעיות נפתרו מהר.",
+      "latest": "2026-03"
+     },
+     {
+      "topic": "price",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fair prices.",
+      "text_he": "מחירים הוגנים.",
+      "latest": "2026-03"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A pre-order arrived on release day.",
+      "text_he": "הזמנה מוקדמת הגיעה ביום ההשקה."
+     },
+     {
+      "topic": "sealed",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Products came with their original seals.",
+      "text_he": "המוצרים הגיעו עם האטימה המקורית.",
+      "latest": "2025-10"
+     }
+    ],
+    "checked_at": "2026-12-29T22:09:18Z",
+    "as_of": "2026-12-29T22:09:18Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/13557120",
+    "checked_at": "2026-12-29T22:09:18Z",
+    "kind": "official_statement",
+    "text": "UK Companies House lists ENDO COLLECTS LTD, 13557120, as active since 9 August 2021, with no overdue accounts.",
+    "text_he": "מרשם החברות הבריטי מציג את ENDO COLLECTS LTD, מספר 13557120, כפעילה מאז 9 באוגוסט 2021, בלי דוחות באיחור.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/13557120",
+    "checked_at": "2026-12-29T22:09:18Z",
+    "kind": "official_statement",
+    "text": "The company was registered in August 2021.",
+    "text_he": "החברה נרשמה באוגוסט 2021.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2021-08-09"
+   },
+   {
+    "url": "https://endocollects.co.uk/pages/terms-of-service",
+    "checked_at": "2026-12-29T22:01:00Z",
+    "kind": "supplier_document",
+    "text": "The terms name the company and its number.",
+    "text_he": "התקנון מציין את החברה ואת המספר שלה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "knightly-gaming-za",
+  "checked_at": "2026-12-29T22:09:18Z",
+  "reviews": [],
+  "findings": [],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-29T22:09:18Z"
+   }
+  ]
+ },
+ {
+  "supplier": "pelikrypta-fi",
+  "checked_at": "2026-12-29T22:09:18Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FI/vat/33965319",
+    "checked_at": "2026-12-29T22:09:18Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for Ikamaa Oy in Ikaalinen, the company in the store's terms.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם Ikamaa Oy באיקאלינן, החברה שמופיעה בתנאים של החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://pelikrypta.fi/policies/terms-of-service",
+    "checked_at": "2026-12-29T22:01:00Z",
+    "kind": "supplier_document",
+    "text": "The terms name the company Ikamaa Oy.",
+    "text_he": "התנאים מציינים את החברה Ikamaa Oy.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.pelitoimintaasuomessa.fi/pelikrypta/",
+    "checked_at": "2026-12-29T22:09:18Z",
+    "kind": "third_party_report",
+    "text": "A Finnish guide to gaming places lists its shop at Sammontie 14, Pori, with tournaments and rooms for play.",
+    "text_he": "מדריך פיני למקומות משחק מציג את החנות שלה ב-Sammontie 14, פורי, עם טורנירים וחדרי משחק.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://roolipelitiedotus.fi/juoruilu/pelikrypta-on-porin-uusin-pelikauppa/",
+    "checked_at": "2026-12-29T22:09:18Z",
+    "kind": "third_party_report",
+    "text": "A Finnish role playing site reported in September 2017 that the Pelikrypta shop had opened in Pori. The company behind it today is another one.",
+    "text_he": "אתר פיני של משחקי תפקידים דיווח בספטמבר 2017 שחנות Pelikrypta נפתחה בפורי. החברה שמפעילה אותה היום היא אחרת.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2017-09-14"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-29T22:09:18Z"
+   }
+  ]
  }
 ]
