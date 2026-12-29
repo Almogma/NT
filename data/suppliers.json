@@ -46220,6 +46220,14 @@
           "text": "Says it ships from Sweden across Europe, without a list of countries. Israel is not mentioned.",
           "text_he": "כותבת שהיא שולחת משוודיה ברחבי אירופה, בלי רשימת מדינות. ישראל לא מוזכרת.",
           "quote": null
+        },
+        {
+          "url": "https://bangerpack.se/sidor/vanliga-fragor",
+          "checked_at": "2026-12-29T06:55:05Z",
+          "kind": "retailer_page",
+          "text": "Its questions page says it delivers only to certain EU countries, Germany among them, and not outside the EU.",
+          "text_he": "בעמוד השאלות כתוב שהיא שולחת רק לחלק ממדינות האיחוד האירופי, ובהן גרמניה, ולא מחוץ לאיחוד.",
+          "quote": null
         }
       ],
       "carriers": [],
@@ -46261,6 +46269,15 @@
         "text_he": "יכולה להגביל, לפצל או לבטל הזמנות למוצרים מבוקשים, גם כשהן נראות מיועדות למכירה חוזרת.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://bangerpack.com/sidor/terms-and-conditions",
+        "checked_at": "2026-12-29T06:55:05Z",
+        "kind": "retailer_page",
+        "text": "If an item is delayed or sold out, the buyer can wait or cancel for a full refund.",
+        "text_he": "אם מוצר מתעכב או אוזל, הקונה יכול להמתין או לבטל ולקבל החזר מלא.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-29T06:46:00Z",
@@ -46398,6 +46415,15 @@
         "text_he": "אם ההקצאה קטנה, ההזמנות מסופקות לפי סדר הקנייה, ובמטרה לתת לפחות יחידה אחת לכל לקוח.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://www.elduelista.com/pages/politica-de-reservas",
+        "checked_at": "2026-12-29T06:55:05Z",
+        "kind": "retailer_page",
+        "text": "If fewer units arrive than were ordered, pre-orders that cannot be filled are refunded.",
+        "text_he": "אם מגיעות פחות יחידות משהוזמנו, הזמנות מוקדמות שאי אפשר לספק מקבלות החזר.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-29T06:46:00Z",
