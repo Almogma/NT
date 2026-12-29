@@ -19998,5 +19998,86 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "lazarus-games",
+  "checked_at": "2026-12-29T03:10:49Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.keepupcards.com/shop/lazarus-games-harrisburg-pa",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 227,
+    "invited": null,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Two visitors praise a wide selection, game rooms and friendly staff.",
+      "text_he": "שני מבקרים משבחים מבחר רחב, חדרי משחק וצוות נחמד.",
+      "latest": "2025-10"
+     }
+    ],
+    "checked_at": "2026-12-29T03:10:49Z",
+    "as_of": "2026-12-29T03:10:49Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://opencorporates.com/companies/us_pa/6711788",
+    "checked_at": "2026-12-29T03:10:49Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Pennsylvania company register lists Lazarus Games LLC, number 6711788, as active at 1707 S Cameron St, Harrisburg, the store's address.",
+    "text_he": "עותק של רשם החברות של פנסילבניה מציג את Lazarus Games LLC, מספר 6711788, כפעילה ב-1707 S Cameron St, האריסבורג, הכתובת של החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://thecardshopfinder.com/pa/harrisburg/lazarus-games/",
+    "checked_at": "2026-12-29T03:10:49Z",
+    "kind": "third_party_report",
+    "text": "A card shop directory lists the store at the same address.",
+    "text_he": "מדריך חנויות קלפים מציג את החנות באותה כתובת.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://gamingwiththegnomies.blogspot.com/2025/02/review-lazarus-games-harrisburg.html",
+    "checked_at": "2026-12-29T03:10:49Z",
+    "kind": "third_party_report",
+    "text": "A blogger visited the store in February 2025. They were not greeted, and the shop answered that its staff should greet customers.",
+    "text_he": "בלוגר ביקר בחנות בפברואר 2025. לא קיבלו את פניו, והחנות ענתה שהצוות אמור לברך לקוחות.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-02-24"
+   },
+   {
+    "url": "https://pennsylvaniadb.com/company/3941192/lazarus-games",
+    "checked_at": "2026-12-29T03:10:49Z",
+    "kind": "third_party_report",
+    "text": "A business site lists the trade name Lazarus Games in Harrisburg since March 2010, at another address. We do not know whether it is the same business.",
+    "text_he": "אתר עסקים מציג את השם המסחרי Lazarus Games בהאריסבורג מאז מרץ 2010, בכתובת אחרת. לא ידוע אם זה אותו עסק.",
+    "topic": "community",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/lazarus-games.com",
+    "checked_at": "2026-12-29T03:10:49Z",
+    "kind": "third_party_report",
+    "text": "The address lazarus-games.com was registered on 2021-03-18.",
+    "text_he": "הכתובת lazarus-games.com נרשמה בתאריך 2021-03-18.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-03-18"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
