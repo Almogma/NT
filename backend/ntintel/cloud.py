@@ -744,12 +744,22 @@ class Pass:
         assert ref is not None
         product = self.products[ref.product]
         released = bool(product.release_date and product.release_date <= self.now.date())
-        now = read_listing(page, released=released, shared=self._shared(watch))
-        if watch.sold_out_words and says_sold_out(page, watch.sold_out_words):
-            now = replace(now, state="sold_out")
+        closed = bool(watch.sold_out_words) and says_sold_out(page, watch.sold_out_words)
+        try:
+            now = read_listing(page, released=released, shared=self._shared(watch))
+        except Unreadable:
+            # Before orders open some pages have no data, only the words.
+            if not closed:
+                raise
+            now = None
         history = self._history(watch)
         last = history.points[-1]
         before = Listing(last.state, last.price_minor, last.currency)
+        now = now or before
+        if not watch.status_reliable:  # To compare with the page before it is trusted.
+            log.info("%s: words say closed: %s, data says: %s", watch.id, closed, now.state)
+        if closed:
+            now = replace(now, state="sold_out")
         now = settle(before, now, watch.status_reliable)
         if source.last_checked_at is None and now.state in OPEN and before.state in CLOSED:
             # Some shops' data always says "in stock". Someone read this page and saw otherwise,

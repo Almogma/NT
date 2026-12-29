@@ -718,5 +718,9 @@
   {
     "host": "japantcgdirect.com",
     "reason": "Its terms bar robots, scraping and AI tools."
+  },
+  {
+    "host": "magicomens.com",
+    "reason": "Its terms bar spidering, crawling and scraping (section 12)."
   }
 ]
