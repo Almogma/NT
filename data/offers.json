@@ -3252,11 +3252,8 @@
     "supplier": "lazarus-games",
     "product": "nt-01-en",
     "unit": "booster_box",
-    "price": {
-      "amount": 249.95,
-      "currency": "USD"
-    },
-    "state": "preorder",
+    "price": null,
+    "state": "unknown",
     "quantity": null,
     "max_per_customer": null,
     "note": "Seen on a price tracker, not on the shop's own page. A person has to check it.",
