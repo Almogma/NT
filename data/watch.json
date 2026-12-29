@@ -2649,5 +2649,23 @@
     "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
     "allowed": true,
     "status_reliable": true
+  },
+  {
+    "id": "shop-kingdom-of-the-titans-case",
+    "name": "Kingdom of the Titans (NT-01 case)",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://www.kingdomtitans.ca/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-case",
+    "every_minutes": 90,
+    "offer": {
+      "supplier": "kingdom-of-the-titans",
+      "product": "nt-01-en",
+      "unit": "booster_case"
+    },
+    "terms_url": "https://www.kingdomtitans.ca/policies/terms-of-service",
+    "terms_checked_at": "2026-12-29T13:15:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": false
   }
 ]
