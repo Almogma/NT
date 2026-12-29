@@ -22,7 +22,7 @@ from ntintel.games import GAME
 from ntintel.history import Change
 from ntintel.items import Item, Text
 from ntintel.opportunities import Rating
-from ntintel.outbox import MOST_AT_ONCE, Event, Outbox, _never_told, build
+from ntintel.outbox import MOST_AT_ONCE, OF_A_SHOP, Event, Outbox, _never_told, build
 from ntintel.review import Review
 
 HOUR = timedelta(hours=1)
@@ -321,8 +321,8 @@ def test_what_is_too_much_at_once_becomes_one_list(days, data):
     assert len(told) == MOST_AT_ONCE + 1
     [rest] = [e for e in told if e.key == "rest"]
     assert rest.title.en == f"{len(rest.also)} more updates"
-    senders = [e.card["supplier"]["id"] for e in told if e.card]
-    assert len(senders) == len({*senders})  # one message for each shop
+    senders = Counter(e.card["supplier"]["id"] for e in told if e.card)
+    assert max(senders.values()) <= OF_A_SHOP
     assert shop_news(days, ratings=everyone) == []
 
 

@@ -37,7 +37,9 @@ class Site:
 
     def __init__(self) -> None:
         full = pinned(read_dataset())
-        self.data = full.model_copy(update={"events": [], "posts": []})
+        # The research may have noted a check of an event or a post, which must go with it.
+        checks = [c for c in full.checks if c.topic != "event" and not c.ref.startswith("post:")]
+        self.data = full.model_copy(update={"events": [], "posts": [], "checks": checks})
         self.urls = {w.id: str(w.url) for w in full.watch}
         self.live: Live | None = None
         self.state = State()
