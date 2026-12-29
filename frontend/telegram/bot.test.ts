@@ -12,7 +12,7 @@ import { Store } from "./store";
 import type { Card, Cards, Event } from "./types";
 import schema from "./schema.sql?raw";
 import { mailMessage, shopOf } from "./mail";
-import worker, { onMail, onMessage, onPress, sha256, tick, webhookSecret, type Env } from "./worker";
+import worker, { onEvents, onMail, onMessage, onPress, sha256, tick, webhookSecret, type Env } from "./worker";
 
 /** D1 is SQLite, so the real statements run here. */
 function database(): D1Database {
@@ -710,4 +710,49 @@ test("the list of what came back holds a pre-order that sold out and opened agai
   const listed = (before: string) => open(world({ recent: [news("a", "new_preorder", { changes: [{ field: "state", before, after: "preorder" }] })] }), "restocks")!.text;
   expect(listed("sold_out")).toContain("Jerry");
   expect(listed("announced")).not.toContain("Jerry");
+});
+
+/** As backend/ntintel/direct.py sends it. */
+async function bring(sent: object, signature?: string, now = NOW): Promise<number> {
+  const body = JSON.stringify({ sent_at: new Date(NOW).toISOString(), events: [], radar: [], ...sent });
+  const sign = async (key: BufferSource, text: string): Promise<ArrayBuffer> => crypto.subtle.sign("HMAC", await crypto.subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]), new TextEncoder().encode(text));
+  const right = Array.from(new Uint8Array(await sign(await sign(new TextEncoder().encode("1:secret"), "tcg-ma event"), body)), (b) => b.toString(16).padStart(2, "0")).join("");
+  return onEvents(env, { call, store }, "1:secret", new Request("https://bot.example/event", { method: "POST", body, headers: { "x-signature": signature ?? right } }), now);
+}
+test("news that the monitoring brings is told at once, and only once", async () => {
+  await store.put("from", new Date(NOW - 3600_000).toISOString());
+  const restock = news("direct", "restock", { tags: ["push"] });
+  expect(await bring({ events: [restock] })).toBe(200);
+  expect(calls).toHaveLength(1);
+  expect(await bring({ events: [restock] })).toBe(200);
+  files.outbox = { events: [restock] };
+  await tick(env, env.ADDRESS, NOW + 60_000, call);
+  expect(calls.filter((c) => c.body.text?.includes("Jerry") || c.body.caption?.includes("Jerry"))).toHaveLength(1);
+});
+test("only the monitoring may bring news, and an old message is not played again", async () => {
+  await store.put("from", new Date(NOW - 3600_000).toISOString());
+  const events = [news("direct", "restock", { tags: ["push"] })];
+  expect(await bring({ events }, "0".repeat(64))).toBe(403);
+  expect(await bring({ events }, "")).toBe(403);
+  expect(await bring({ events }, undefined, NOW + 6 * 60_000)).toBe(403);
+  expect(calls).toHaveLength(0);
+});
+test("the signature is the one the monitoring makes", async () => {
+  await store.put("from", new Date(NOW - 3600_000).toISOString());
+  // The same words and value as in backend/tests/test_direct.py.
+  const body = '{"sent_at": "2026-12-24T15:00:00Z", "events": [], "radar": []}';
+  const headers = { "x-signature": "c0f2f9b878fdc30841cdea241e3a802ac4ebb15bcf8dbf46c5f98e2cdf7a7900" };
+  const come = (token: string): Promise<number> => onEvents(env, { call, store }, token, new Request("https://bot.example/event", { method: "POST", body, headers }), NOW);
+  expect(await come("1:secret")).toBe(200);
+  expect(await come("2:other")).toBe(403);
+});
+test("another game's stock news arrives only while the radar is on", async () => {
+  await store.put("from", new Date(NOW - 3600_000).toISOString());
+  const fresh = exampleEvent("restock", new Date(NOW));
+  const box = { ...fresh, game: "one-piece", card: { ...fresh.card!, game: "one-piece" } };
+  expect(await bring({ radar: [box] })).toBe(200);
+  expect(calls).toHaveLength(0);
+  await store.put("radar_since", String(NOW - 1000));
+  expect(await bring({ radar: [box] })).toBe(200);
+  expect(calls).toHaveLength(1);
 });

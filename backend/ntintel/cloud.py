@@ -85,6 +85,9 @@ QUICK_OF_A_SHOP = 3
 # Then it stops reading: quick.yml ends a pass at 150, before it is published. The other games have
 # less, because Naruto's next short pass waits for them.
 QUICK_SECONDS = 75 if GAME.id == "naruto" else 45
+QUICK_AFTER_NEWS = (
+    15  # seconds a short pass still reads once a sale opened, so its news leaves soon
+)
 QUICK_EARLY = timedelta(minutes=2)  # a whole pass in between must not cost a page its turn
 SHARED_MINUTES = 5  # Shopify counts all requests from GitHub together, so its shops are asked less
 QUICK_LASTS = timedelta(hours=1)  # without a short pass for so long, none is counted on
@@ -100,6 +103,7 @@ SITEMAPS = 4  # in one pass, after everything else: Shopify must not refuse the 
 SITEMAP_AFTER = 2  # pages of Shopify in a short pass, which show that it answers this machine
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
 SHOPIFY = re.compile(r"/(products|collections|policies|pages)/|/meta\.json$")  # its addresses
+SALE_OPENED = ("preorder_open", "restock")
 CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
 READ_WHOLE = timedelta(hours=24)
 PROBLEM_AFTER = 5  # failures in a row
@@ -375,9 +379,9 @@ class Pass:
         ]
 
     def run(self) -> None:
-        started, silent = time.monotonic(), set()
+        until, silent = time.monotonic() + QUICK_SECONDS, set()
         for watch in self._due_quickly() if self.quick else self._due():
-            if self.quick and time.monotonic() - started > QUICK_SECONDS:
+            if self.quick and time.monotonic() > until:
                 log.info("out of time: the rest is left for the next short pass")
                 break
             if self.quick and watch.url.host in silent:
@@ -385,8 +389,10 @@ class Pass:
             if self.quick and watch.connector == "product_sitemap" and not self._shopify_answers():
                 continue  # Read only on a machine that Shopify answers.
             if not (_shares_a_limit(watch) and self.told_to_slow_down()):
-                source = self.state.sources[watch.id]
+                source, known = self.state.sources[watch.id], len(self.found)
                 self._check(watch, source)
+                if any(i.kind in SALE_OPENED for i in self.found[known:]):
+                    until = min(until, time.monotonic() + QUICK_AFTER_NEWS)
                 if source.last_error and source.last_status is None:
                     silent.add(watch.url.host)
         self._lay_shipping()

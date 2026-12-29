@@ -61,7 +61,7 @@
     "note": "CHAKRA set and playmat on sale at participating TCG+ stores. Applications open in the TCG+ app on 8 January 2027.",
     "source": {
       "url": "https://www.naruto-cardgame.com/en/news/premier-demo-deck-event.php",
-      "checked_at": "2026-12-27T06:29:00Z",
+      "checked_at": "2026-12-28T06:22:00Z",
       "kind": "official_statement"
     }
   },
@@ -76,7 +76,7 @@
     "note": "CHAKRA set on sale.",
     "source": {
       "url": "https://www.naruto-cardgame.com/en/news/premier-demo-deck-event.php",
-      "checked_at": "2026-12-27T06:29:00Z",
+      "checked_at": "2026-12-28T06:22:00Z",
       "kind": "official_statement"
     }
   },
@@ -109,7 +109,7 @@
     "note": null,
     "source": {
       "url": "https://www.naruto-cardgame.com/en/products/",
-      "checked_at": "2026-12-25T22:34:00Z",
+      "checked_at": "2026-12-28T05:57:00Z",
       "kind": "official_statement"
     }
   },
@@ -139,7 +139,7 @@
     "note": null,
     "source": {
       "url": "https://www.naruto-cardgame.com/en/products/",
-      "checked_at": "2026-12-25T22:34:00Z",
+      "checked_at": "2026-12-28T05:57:00Z",
       "kind": "official_statement"
     }
   },
@@ -169,7 +169,7 @@
     "note": "Reported by shops, not announced by Bandai.",
     "source": {
       "url": "https://www.universetcg.com/blogs/news/naruto-card-game-pre-orders-open-release-dates-products-prices",
-      "checked_at": "2026-12-26T07:49:00Z",
+      "checked_at": "2026-12-28T21:50:00Z",
       "kind": "retailer_page"
     }
   },
@@ -184,7 +184,7 @@
     "note": "Shops and distributors only.",
     "source": {
       "url": "https://tcgfactory.com/es/distribucion/booster-box-display-naruto-uzumaki-24-sobres-ingles-nt-01-naruto-card-game.html",
-      "checked_at": "2026-12-26T16:27:00Z",
+      "checked_at": "2026-12-29T04:25:00Z",
       "kind": "supplier_document"
     }
   },
@@ -196,10 +196,10 @@
     "kind": "deadline",
     "language": "en",
     "status": "unverified",
-    "note": "Singapore shop. Its checkout ships only within Singapore.",
+    "note": "Singapore shop. Its checkout ships only within Singapore. The page still showed the pre-order a day later.",
     "source": {
       "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-      "checked_at": "2026-12-27T16:44:00Z",
+      "checked_at": "2026-12-29T10:26:00Z",
       "kind": "retailer_page"
     }
   },
@@ -246,7 +246,7 @@
     "note": "Naruto tutorial session. Pre-registration is required.",
     "source": {
       "url": "https://www.naruto-cardgame.com/en/news/bcgfes26-27-london.php",
-      "checked_at": "2026-12-25T22:27:49Z",
+      "checked_at": "2026-12-28T15:45:00Z",
       "kind": "official_statement"
     }
   },
@@ -278,6 +278,21 @@
       "url": "https://bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
       "checked_at": "2026-12-28T16:28:00Z",
       "kind": "official_statement"
+    }
+  },
+  {
+    "id": "darkwing-deadline",
+    "title": "Darkwing Boardgames pre-order deadline for NT-01",
+    "start": "2027-01-03",
+    "end": null,
+    "kind": "deadline",
+    "language": "en",
+    "status": "unverified",
+    "note": "Mexican shop. Orders only by message or in the shop, with a deposit of MXN 100 a unit.",
+    "source": {
+      "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
+      "checked_at": "2026-12-29T04:25:00Z",
+      "kind": "retailer_page"
     }
   }
 ]

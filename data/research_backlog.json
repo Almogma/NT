@@ -356,10 +356,10 @@
     "name": "The Kartoues Co.",
     "country": "CY",
     "website": "https://www.thekartoues.co/",
-    "reason": "A Limassol shop with One Piece. It mentions delivery only in Cyprus and Greece.",
-    "reason_he": "חנות בלימסול עם One Piece. היא מזכירה משלוח רק בקפריסין וביוון.",
-    "next_step": "Ask whether it ships to Israel, once the owner approves.",
-    "next_step_he": "לשאול אם היא שולחת לישראל, אחרי אישור.",
+    "reason": "A card shop in Limassol, Cyprus, rated 4.8 from 168 reviews on Google. Its terms bar crawling and scraping, so it was not checked for Naruto.",
+    "reason_he": "חנות קלפים בלימסול, קפריסין, עם 4.8 מ-168 ביקורות בגוגל. התנאים שלה אוסרים קריאה אוטומטית, ולכן לא נבדק אם יש בה נארוטו.",
+    "next_step": "A person can ask if it takes Naruto pre-orders and ships to Israel.",
+    "next_step_he": "אדם יכול לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת לישראל.",
     "found_at": "2026-12-24T06:33:00Z"
   },
   {
@@ -862,10 +862,10 @@
     "name": "Gamers World",
     "country": "IE",
     "website": "https://gamersworld.ie/",
-    "reason": "Bandai lists it as an organiser of official events. Its delivery page covers only Ireland and Northern Ireland.",
-    "reason_he": "Bandai מציינת אותה כמארגנת אירועים רשמיים. עמוד המשלוחים שלה עוסק רק באירלנד ובצפון אירלנד.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "reason": "Bandai lists it as an organiser of official events. Its home page lists One Piece but no Naruto cards. Its delivery page covers only Ireland and Northern Ireland.",
+    "reason_he": "Bandai מציינת אותה כמארגנת אירועים רשמיים. בעמוד הבית שלה יש One Piece אבל אין קלפי נארוטו. עמוד המשלוחים שלה עוסק רק באירלנד ובצפון אירלנד.",
+    "next_step": "Look again when Naruto pre-orders open.",
+    "next_step_he": "לבדוק שוב כשתיפתח הזמנה מוקדמת לנארוטו.",
     "found_at": "2026-12-24T12:57:25Z"
   },
   {
@@ -886,8 +886,8 @@
     "website": "https://www.micromania.fr/",
     "reason": "Bandai France names it as a place to buy the One Piece card game.",
     "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "next_step": "Its site answers programs only with a protection page. A person has to look for Bandai products there.",
+    "next_step_he": "האתר שלה עונה לתוכנות רק בעמוד הגנה. אדם צריך לבדוק שם אם יש מוצרי Bandai.",
     "found_at": "2026-12-24T12:57:25Z"
   },
   {
@@ -895,10 +895,10 @@
     "name": "Cultura",
     "country": "FR",
     "website": "https://www.cultura.com/",
-    "reason": "Bandai France names it as a place to buy the One Piece card game.",
-    "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "reason": "Bandai France names it as a place to buy the One Piece card game. Its home page has a One Piece card section and no Naruto card game.",
+    "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece. בעמוד הבית שלה יש מדור קלפי One Piece, ואין משחק קלפים של נארוטו.",
+    "next_step": "Read its terms and shipping page once it lists Naruto.",
+    "next_step_he": "לקרוא את התקנון ואת עמוד המשלוחים כשיופיע אצלה נארוטו.",
     "found_at": "2026-12-24T12:57:25Z"
   },
   {
@@ -987,17 +987,6 @@
     "reason_he": "חנות בוויטלי ביי, אנגליה. אתר ההשוואה cardwatch.eu הציג אצלה ב-25 בדצמבר קייס NT-01 של 12 בוקסים ב-3,000 ליש״ט. בעמוד המשלוחים כתוב שהיא לא שולחת מחוץ לבריטניה.",
     "next_step": "None unless it starts shipping abroad.",
     "next_step_he": "אין, אלא אם תתחיל לשלוח לחו״ל.",
-    "found_at": "2026-12-24T16:27:22Z"
-  },
-  {
-    "id": "master-of-games-es",
-    "name": "Master of Games",
-    "country": null,
-    "website": null,
-    "reason": "A price comparison site, cardwatch.eu, shows a pre-order of 12 English NT-01 boxes there at €3,499.95. Its own site was not found by search.",
-    "reason_he": "אתר השוואת המחירים cardwatch.eu מציג אצלה הזמנה מוקדמת של 12 בוקסים NT-01 באנגלית ב-3,499.95 אירו. האתר שלה לא נמצא בחיפוש.",
-    "next_step": "Find its own site and read the listing.",
-    "next_step_he": "למצוא את האתר שלה ולקרוא את דף המוצר.",
     "found_at": "2026-12-24T16:27:22Z"
   },
   {
@@ -1602,8 +1591,8 @@
     "website": "https://squarecorner.com.my/",
     "reason": "Search results show its social posts offering the English NT-01 box at RM 550, until 25 December 2026. Allocation was not guaranteed.",
     "reason_he": "בתוצאות חיפוש מופיעים פוסטים שלה עם בוקס NT-01 באנגלית ב-550 רינגיט, עד 25 בדצמבר 2026. ההקצאה לא הובטחה.",
-    "next_step": "Read its terms and look for a Naruto page and shipping abroad.",
-    "next_step_he": "לקרוא את התנאים שלה ולחפש עמוד נארוטו ומשלוח לחו״ל."
+    "next_step": "Its home page does not mention Naruto and its links to the terms lead nowhere. Look again only if a Naruto page turns up.",
+    "next_step_he": "עמוד הבית שלה לא מזכיר נארוטו והקישורים לתנאים לא מובילים לשום מקום. לבדוק שוב רק אם יופיע עמוד נארוטו."
   },
   {
     "found_at": "2026-12-28T09:24:00Z",
@@ -1623,8 +1612,8 @@
     "website": "https://card-binder.com/",
     "reason": "Dutch shop with a page for Bandai's Naruto game, but every product on it is another Naruto game. It writes that the English starter decks and boosters will be added later. It gives delivery times only for the EU.",
     "reason_he": "חנות הולנדית עם עמוד למשחק של Bandai לנארוטו, אבל כל המוצרים בו הם של משחקי נארוטו אחרים. היא כותבת שחפיסות הפתיחה והבוסטרים באנגלית יתווספו בהמשך. זמני משלוח מופיעים רק לאיחוד האירופי.",
-    "next_step": "Read its terms, then look again if it lists NT-01.",
-    "next_step_he": "לקרוא את התנאים שלה, ואז לבדוק שוב אם תציג NT-01.",
+    "next_step": "Its terms bar programs. A person has to look at its Naruto page.",
+    "next_step_he": "התנאים שלה אוסרים על תוכנות. אדם צריך להסתכל בעמוד הנארוטו שלה.",
     "found_at": "2026-12-28T10:29:39Z"
   },
   {
@@ -1668,8 +1657,8 @@
     "website": "https://www.meeplescorner.co.uk/",
     "reason": "A British board game shop rated 4.4 from 801 reviews on Trustpilot, 96% of them five stars. No Bandai cards were found in it, and its terms could not be read.",
     "reason_he": "חנות משחקי קופסה בריטית שמדורגת 4.4 מ-801 ביקורות ב-Trustpilot, 96% מהן חמישה כוכבים. לא נמצאו בה קלפים של Bandai, ואי אפשר היה לקרוא את התנאים שלה.",
-    "next_step": "Read its terms, then see if it sells Bandai cards and ships to Israel.",
-    "next_step_he": "לקרוא את התנאים שלה, ואז לבדוק אם היא מוכרת קלפים של Bandai ושולחת לישראל."
+    "next_step": "Its terms bar programs, and no Bandai cards were seen on its home page. A person has to look.",
+    "next_step_he": "התנאים שלה אוסרים על תוכנות, ובעמוד הבית שלה לא נראו קלפים של Bandai. אדם צריך לבדוק."
   },
   {
     "found_at": "2026-12-28T16:28:00Z",
@@ -1780,5 +1769,71 @@
     "reason_he": "חנות בסלוניקי עם 5.0 מ-85 ביקורות בגוגל שמוכרת קלפים של Bandai. האתר שלה מבקש מתוכנות AI לא לקרוא אותו, ולכן התנאים לא נקראו.",
     "next_step": "A person can ask if it takes Naruto pre-orders, phone +30 231 700 3384.",
     "next_step_he": "אדם יכול לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו, טלפון ‎+30 231 700 3384."
+  },
+  {
+    "id": "game-shack-ca",
+    "name": "Game Shack",
+    "country": "CA",
+    "website": "https://www.gameshack.ca/",
+    "reason": "A Toronto shop. The comparison site hokagetcg.com lists an NT-01 page there without a price. Its terms forbid any use of the site other than shopping, copying information included, so its product page was not opened. Card game pre-orders there are final.",
+    "reason_he": "חנות בטורונטו. אתר ההשוואה hokagetcg.com מציג אצלה עמוד NT-01 בלי מחיר. התנאים שלה אוסרים כל שימוש באתר חוץ מקנייה, כולל העתקת מידע, ולכן עמוד המוצר לא נפתח. הזמנה מוקדמת של משחקי קלפים שם היא סופית.",
+    "next_step": "A person has to check the price, the order button and shipping.",
+    "next_step_he": "אדם צריך לבדוק את המחיר, את כפתור ההזמנה ואת המשלוח.",
+    "found_at": "2026-12-28T22:26:30Z"
+  },
+  {
+    "id": "colecciona-mx",
+    "name": "Colecciona MX",
+    "country": "MX",
+    "website": "https://colecciona.mx/",
+    "reason": "A Mexican shop. The comparison site hokagetcg.com lists an English NT-01 box there without a price. Its terms bar bots and scraping, so its product page was not opened.",
+    "reason_he": "חנות ממקסיקו. אתר ההשוואה hokagetcg.com מציג אצלה בוקס NT-01 באנגלית בלי מחיר. התנאים שלה אוסרים בוטים וקריאה אוטומטית, ולכן עמוד המוצר לא נפתח.",
+    "next_step": "A person has to check whether it can be ordered and where it ships.",
+    "next_step_he": "אדם צריך לבדוק אם אפשר להזמין ולאן היא שולחת.",
+    "found_at": "2026-12-28T22:26:30Z"
+  },
+  {
+    "id": "the-card-shop-ayia-napa",
+    "name": "The Card Shop Ayia Napa",
+    "country": "CY",
+    "website": "https://www.thecardshop.cy/",
+    "reason": "A card shop in Cyprus rated 5.0 from 631 reviews on Google, which names One Piece among its games. No Bandai Naruto was found, and no email or shipping details.",
+    "reason_he": "חנות קלפים בקפריסין עם 5.0 מ-631 ביקורות בגוגל, שמציינת את One Piece בין המשחקים שלה. לא נמצאו בה נארוטו של Bandai, אימייל או פרטי משלוח.",
+    "next_step": "A person can ask if it takes Naruto pre-orders and ships to Israel.",
+    "next_step_he": "אדם יכול לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת לישראל.",
+    "found_at": "2026-12-29T06:05:00Z"
+  },
+  {
+    "id": "chill-n-battle",
+    "name": "Chill & Battle",
+    "country": "PE",
+    "website": "https://chillnbattle.com/",
+    "reason": "A card shop in Lima with a Naruto category. Its terms describe delivery inside Peru and local payment, and bar automated copying.",
+    "reason_he": "חנות קלפים בלימה עם קטגוריה של נארוטו. התנאים שלה מתארים משלוח בתוך פרו ותשלום מקומי, ואוסרים העתקה אוטומטית.",
+    "next_step": "A person can look at the Naruto category to see which game it is.",
+    "next_step_he": "אדם יכול להסתכל בקטגוריית נארוטו ולראות באיזה משחק מדובר.",
+    "found_at": "2026-12-29T06:46:00Z"
+  },
+  {
+    "id": "kame-haus",
+    "name": "Kame Haus",
+    "country": "DE",
+    "website": "https://www.kame-haus.de/",
+    "reason": "A manga and card shop in Lüdenscheid that came up in a search for the Bandai Naruto game. No Naruto page, shipping page or terms were found.",
+    "reason_he": "חנות מנגה וקלפים בלידנשייד שעלתה בחיפוש אחרי נארוטו של Bandai. לא נמצאו עמוד נארוטו, עמוד משלוחים או תנאים.",
+    "next_step": "Ask if it takes Naruto pre-orders and ships.",
+    "next_step_he": "לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת.",
+    "found_at": "2026-12-29T06:46:00Z"
+  },
+  {
+    "id": "yuranka-games",
+    "name": "Yuranka Games",
+    "country": "LV",
+    "website": "https://www.yuranka.com/",
+    "reason": "A card shop and game club in Riga, rated 4.6 from 26 reviews on Google. Its terms bar automated reading.",
+    "reason_he": "חנות קלפים ומועדון משחקים בריגה, עם 4.6 מ-26 ביקורות בגוגל. התנאים שלה אוסרים קריאה אוטומטית.",
+    "next_step": "A person can look for Bandai's Naruto in its store and ask if it ships to Israel.",
+    "next_step_he": "אדם יכול לחפש בחנות את נארוטו של Bandai ולשאול אם היא שולחת לישראל.",
+    "found_at": "2026-12-29T10:19:00Z"
   }
 ]
