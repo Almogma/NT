@@ -1,5 +1,6 @@
 /** Every minute: read the news, send what the owner asked for, and notice when the monitoring stops. */
 import { TelegramError, body, outgoing, type Call } from "./api";
+import { matchesTracking } from "./tracking";
 import { EXTRA, opening } from "./radar";
 import { renderBundle, renderEvent, type Message } from "./render";
 import { briefing, roundup, type World } from "./screens";
@@ -48,7 +49,7 @@ export async function edit({ call, chat }: Sender, message_id: number, message: 
 }
 
 /** Nothing leaves the queue before Telegram confirmed it. */
-export async function deliver(to: Sender, world: World, radarSince = NaN): Promise<void> {
+export async function deliver(to: Sender, world: World, radarSince = NaN, meta: ReadonlyMap<string, string> = new Map()): Promise<void> {
   const { store } = to;
   const { settings, marks, now } = world;
   const context = { rates: world.data.rates, marks };
@@ -63,7 +64,7 @@ export async function deliver(to: Sender, world: World, radarSince = NaN): Promi
       settled.push({ id: row.id, status: "skipped", note: "said by the bot itself" });
       continue;
     }
-    const kind = Number.isFinite(radarSince) && opening(event, radarSince, now);
+    const kind = Number.isFinite(radarSince) && matchesTracking(event, meta) && opening(event, radarSince, now);
     const extra = event.tags?.includes(EXTRA);
     if (kind && await store.superseded(event)) {
       settled.push({ id: row.id, status: "skipped", note: "superseded" });
@@ -115,8 +116,12 @@ export async function deliver(to: Sender, world: World, radarSince = NaN): Promi
   for (const [i, one] of single.entries()) {
     const before = await store.earlier(one.event.key);
     try {
-      const id = await send(to, renderEvent(one.event, settings, context), before?.message_id);
-      await store.settle([{ id: one.row.id, status: "sent", message_id: id, alone: true }], now);
+      const message = renderEvent(one.event, settings, context);
+      const remind = one.event.tags?.includes("radar") && meta.has("reminders_since");
+      if (remind) message.buttons.push([{ text: settings.language === "he" ? "✅ ראיתי" : "✅ Seen", callback_data: "ack" }]);
+      const id = await send(to, message, before?.message_id);
+      await store.settle([{ id: one.row.id, status: "sent", message_id: id, alone: true,
+        note: remind ? "pending-ack" : null }], now);
     } catch (error) {
       // When Telegram asks for a pause, or does not answer, the others would fail as well.
       const rest = retry(error) ? [...single.slice(i), ...together] : [one];

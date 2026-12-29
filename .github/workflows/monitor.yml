@@ -58,6 +58,7 @@ jobs:
           OPEN_NOW: ${{ inputs.open_now }}
           PLANNED: ${{ inputs.planned }}
           SHOPS_BUSY: ${{ runner.temp }}/shops-busy
+          NT_STOCK_SENTINEL: ${{ vars.NT_STOCK_SENTINEL }}
           REPORT_NOW: ${{ inputs.report_now }}
           RESEARCH_RUN: ${{ inputs.research_run }}
           NOTIFY_RULES: ${{ secrets.NOTIFY_RULES }}
@@ -81,6 +82,7 @@ jobs:
         env:
           PLANNED: ${{ inputs.planned }}
           SHOPS_BUSY: ${{ runner.temp }}/shops-busy
+          NT_STOCK_SENTINEL: ${{ vars.NT_STOCK_SENTINEL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           failed=0

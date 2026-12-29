@@ -140,6 +140,15 @@ const texts = {
   "post.shop": ["Links to the site of {name}", "מקשר לאתר של {name}"],
   "post.named": ["Mentions {name}, which proves nothing", "מזכיר את {name}, וזה לא מוכיח כלום"],
   "post.kept": ["Fixed rules read the text. It was not saved.", "הטקסט נקרא לפי כללים קבועים ולא נשמר."],
+  "stock": ["📦 Recent in-stock listings", "📦 מוצרים שנבדקו ונמצאו במלאי"],
+  "urgent": ["⚡ Recent openings", "⚡ מוצרים שנפתחו להזמנה לאחרונה"],
+  "monitorhealth": ["🩺 Stock check health", "🩺 מצב בדיקות המלאי"],
+  "radar": ["📡 Stock alerts", "📡 התראות מלאי"],
+  "reminders": ["⏱ Stock reminders", "⏱ תזכורות מלאי"],
+  "ack": ["✅ Dismiss a reminder by reply", "✅ ביטול תזכורת בתגובה להודעה"],
+  "track": ["🎯 Add a radar filter", "🎯 הוספת מסנן מלאי"],
+  "tracking": ["📋 My radar filters", "📋 מסנני המלאי שלי"],
+  "untrack": ["➖ Remove a radar filter", "➖ הסרת מסנן מלאי"],
   "mail": ["📬 Shops' mails", "📬 מיילים מחנויות"],
   "mail.none": ["Not connected yet. /mail new makes a key for the script in your Google account.", "עוד לא מחובר. הפקודה /mail new יוצרת מפתח לתוכנית שבחשבון Google שלך."],
   "mail.ready": ["A key exists. Last mail: {when}. /mail new makes another key, and the old one stops working.", "יש מפתח. מייל אחרון: {when}. הפקודה /mail new יוצרת מפתח אחר, והקודם מפסיק לעבוד."],
@@ -171,7 +180,7 @@ const plain = (text: string, buttons: Button[][]): Message => ({ text, photo: nu
 export const COMMANDS = ["hot", "latest", "english", "japanese", "israel", "usa", "shipmycards", "cases", "onepiece", "prices", "drops", "restocks", "suppliers", "releases", "watchlist", "status", "daily", "settings", "help"] as const satisfies readonly Text[];
 export type Command = (typeof COMMANDS)[number];
 /** With the one that is no page: it makes a key. */
-export const ALL_COMMANDS = [...COMMANDS, "mail"] as const satisfies readonly Text[];
+export const ALL_COMMANDS = [...COMMANDS, "mail", "stock", "urgent", "monitorhealth", "radar", "reminders", "ack", "track", "tracking", "untrack"] as const satisfies readonly Text[];
 
 export function menu(w: World): Message {
   const v = voice(w);

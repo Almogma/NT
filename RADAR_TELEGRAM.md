@@ -29,3 +29,5 @@ and followed-item rules still apply. An expired event can still qualify independ
 subscriptions. The radar reads One Piece's separate outbox while enabled, since the main bot otherwise
 receives only selected One Piece news. Both use the producer's original event IDs for deduplication.
 Delivery retries follow the existing bot policy.
+
+See [Stock Sentinel](STOCK_SENTINEL.md) for tracking rules, reminders and rollout.

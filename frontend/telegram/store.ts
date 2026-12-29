@@ -78,6 +78,33 @@ export class Store {
       )`).bind(JSON.stringify(readings)).run();
   }
 
+  // Only acknowledged Telegram deliveries can carry a pending reminder.
+  async reminders(now: number) {
+    const { results } = await this.db.prepare(`SELECT id, message_id, sent_at, json FROM events
+      WHERE status = 'sent' AND alone = 1 AND note = 'pending-ack'
+      AND sent_at BETWEEN ? AND ? ORDER BY sent_at DESC LIMIT 10`)
+      .bind(now - 900_000, now - 120_000)
+      .all<{ id: string; message_id: number; sent_at: number; json: string }>();
+    return results;
+  }
+
+  async acknowledge(messageId: number): Promise<boolean> {
+    const change = await this.db.prepare(`UPDATE events SET note = 'acknowledged'
+      WHERE status = 'sent' AND message_id = ? AND note = 'pending-ack'`).bind(messageId).run();
+    return change.meta.changes > 0;
+  }
+
+  // Claim before sending. A concurrent tick, ACK or opt-out must win at most once.
+  async claimReminder(id: string, since: number, owner: number): Promise<boolean> {
+    const change = await this.db.prepare(`UPDATE events SET note = 'reminder-claimed'
+      WHERE id = ? AND status = 'sent' AND note = 'pending-ack'
+      AND (SELECT value FROM meta WHERE key = 'owner') = ?
+      AND (SELECT value FROM meta WHERE key = 'reminders_since') = ?
+      AND EXISTS (SELECT 1 FROM meta WHERE key = 'radar_since')`)
+      .bind(id, String(owner), String(since)).run();
+    return change.meta.changes === 1;
+  }
+
   async due(now: number): Promise<boolean> {
     return (await this.db.prepare(`SELECT 1 AS yes FROM events WHERE status IN ${WAITING} AND next_at <= ? LIMIT 1`).bind(now).first()) !== null;
   }
