@@ -158,5 +158,7 @@
   {"host": "lazarus-games.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "thekartoues.co", "reason": "Its terms bar crawling and scraping."},
   {"host": "lafortalezadelahermandad.com", "reason": "Its robots.txt refuses AI programs, ClaudeBot among them."},
-  {"host": "chillnbattle.com", "reason": "Its terms bar automated copying."}
+  {"host": "chillnbattle.com", "reason": "Its terms bar automated copying."},
+  {"host": "yuranka.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "beyondverse.it", "reason": "Its full terms are on a site that refuses programs, so they could not be read. Treated as closed to be safe."}
 ]
