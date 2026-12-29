@@ -20657,5 +20657,117 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "saga-concepts",
+  "checked_at": "2026-12-29T12:13:53Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/Saga+Concepts+Englewood+NJ",
+    "rating": 4.4,
+    "scale": 5,
+    "count": 283,
+    "as_of": "2026-12-29T12:06:00Z",
+    "checked_at": "2026-12-29T12:06:00Z",
+    "themes": [],
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/sagaconcepts.com",
+    "rating": 2.9,
+    "scale": 5,
+    "count": 3,
+    "recent_count": 3,
+    "one_star_percent": 67,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "An order had not shipped after weeks, with little explanation.",
+      "text_he": "הזמנה לא נשלחה גם אחרי שבועות, כמעט בלי הסבר.",
+      "latest": "2026-02"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One of two starter decks was missing, and messages about a refund went unanswered.",
+      "text_he": "אחת משתי חפיסות התחלה הייתה חסרה, והפניות על החזר לא נענו.",
+      "latest": "2025-12"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "text": "Items are called overpriced.",
+      "text_he": "מוצרים מתוארים כיקרים מדי.",
+      "latest": "2026-05"
+     }
+    ],
+    "checked_at": "2026-12-29T12:13:53Z",
+    "as_of": "2026-12-29T12:13:53Z",
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://locator.riftbound.uvsgames.com/stores/32aecfcf-e524-4770-a6f6-d99411265415",
+    "checked_at": "2026-12-29T12:13:53Z",
+    "kind": "third_party_report",
+    "text": "The store list of the card game Riftbound names it as a physical and online store at 35 South Van Brunt Street, Englewood, New Jersey.",
+    "text_he": "רשימת החנויות של משחק הקלפים Riftbound מציגה אותה כחנות פיזית ומקוונת ב-35 South Van Brunt Street, אנגלווד, ניו ג'רזי.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://sagaconcepts.com/pages/terms-and-conditions",
+    "checked_at": "2026-12-29T12:06:00Z",
+    "kind": "supplier_document",
+    "text": "Its terms name the company Saga Concepts Store Corp.",
+    "text_he": "התנאים שלה מציינים את החברה Saga Concepts Store Corp.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/sagaconcepts.com",
+    "checked_at": "2026-12-29T12:13:53Z",
+    "kind": "third_party_report",
+    "text": "The address sagaconcepts.com was registered on 2013-04-10.",
+    "text_he": "הכתובת sagaconcepts.com נרשמה בתאריך 2013-04-10.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2013-04-10"
+   },
+   {
+    "url": "https://reviews.birdeye.com/saga-concepts-165561772713956",
+    "checked_at": "2026-12-08T17:59:00Z",
+    "kind": "third_party_report",
+    "text": "Recent Google reviews, as another site shows them, praise the staff and the card events. One from December 2026 says that emails and calls went unanswered.",
+    "text_he": "ביקורות אחרונות בגוגל, כפי שאתר אחר מציג אותן, משבחות את הצוות ואת אירועי הקלפים. אחת מדצמבר 2026 כותבת שמיילים ושיחות לא נענו.",
+    "topic": "community",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/sagaconcepts.com",
+    "checked_at": "2026-12-29T12:13:53Z",
+    "kind": "third_party_report",
+    "text": "The only two reviews found of its online orders, from December 2025 and February 2026, tell of a missing item and of an order that had not shipped for weeks, with poor answers. The claims are unconfirmed.",
+    "text_he": "שתי הביקורות היחידות שנמצאו על הזמנות באתר, מדצמבר 2025 ומפברואר 2026, מספרות על פריט חסר ועל הזמנה שלא נשלחה במשך שבועות, עם מענה חלש. הטענות לא אומתו.",
+    "rule": "undelivered_orders",
+    "severity": 3
+   }
+  ],
+  "searched": []
  }
 ]
