@@ -1220,5 +1220,45 @@
    }
   },
   "deposit": null
+ },
+ {
+  "supplier": "hobbydigi",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": {
+   "value": "yes",
+   "source": {
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-extra-3-cashback-when-fully-refunded",
+    "checked_at": "2026-12-29T16:29:00Z",
+    "kind": "retailer_page",
+    "text": "If supply falls short, orders are filled in the order they came, one per person, and the rest are refunded in full.",
+    "text_he": "אם המלאי לא מספיק, ההזמנות מסופקות לפי הסדר, אחת לאדם, והשאר מקבלים החזר מלא.",
+    "quote": "每人一隻"
+   }
+  },
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-extra-3-cashback-when-fully-refunded",
+    "checked_at": "2026-12-29T16:29:00Z",
+    "kind": "retailer_page",
+    "text": "If supply falls short, orders are filled in the order they came, one per person, and the rest are refunded in full.",
+    "text_he": "אם המלאי לא מספיק, ההזמנות מסופקות לפי הסדר, אחת לאדם, והשאר מקבלים החזר מלא.",
+    "quote": "每人一隻"
+   }
+  },
+  "cancellation": {
+   "value": "fee",
+   "source": {
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-extra-3-cashback-when-fully-refunded",
+    "checked_at": "2026-12-29T16:29:00Z",
+    "kind": "retailer_page",
+    "text": "Cancelling a pre-order costs 30% of the price plus HK$5.",
+    "text_he": "ביטול הזמנה מוקדמת עולה 30% מהמחיר ועוד 5 דולר הונג קונגי.",
+    "quote": "產品售價的30%+HK$5"
+   }
+  },
+  "deposit": null
  }
 ]
