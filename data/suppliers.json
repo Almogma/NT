@@ -47300,5 +47300,351 @@
     "terms": [],
     "discovered_at": "2026-12-29T12:06:00Z",
     "verified_at": "2026-12-29T12:06:00Z"
+  },
+  {
+    "id": "imaginaire-ca",
+    "name": "Imaginaire",
+    "country": "CA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://imaginaire.com/en/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@imaginaire.com",
+        "source": {
+          "url": "https://imaginaire.com/en/blog/post/80",
+          "checked_at": "2026-12-29T22:01:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+1 418-658-5639",
+        "source": {
+          "url": "https://imaginaire.com/en/blog/post/80",
+          "checked_at": "2026-12-29T22:01:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://imaginaire.com/en/games-and-puzzles/trading-card-games/naruto-card-game.html",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "retailer_page",
+        "text": "Has a category for Bandai's Naruto Card Game, with the DP-01 double pack and the ST-01 starter deck. The pages did not open for a program, so price and stock are unknown.",
+        "text_he": "יש לה קטגוריה למשחק הקלפים נארוטו של Bandai, עם המארז הכפול DP-01 וחפיסת ההתחלה ST-01. העמודים לא נפתחו לתוכנה, ולכן המחיר והמלאי לא ידועים.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/search/Imaginaire+Place+Laurier+Quebec",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.7 from 2,489 reviews on Google.",
+        "text_he": "דירוג 4.7 מ-2,489 ביקורות בגוגל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.trustpilot.com/review/imaginaire.com",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 2.6 on Trustpilot from only 4 reviews. One buyer reports that orders for silver were cancelled after prices rose.",
+        "text_he": "דירוג 2.6 ב-Trustpilot מ-4 ביקורות בלבד. קונה אחד מדווח שהזמנות של כסף בוטלו אחרי שהמחירים עלו.",
+        "quote": null
+      },
+      {
+        "url": "https://imaginaire.com/en/about-us",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "retailer_page",
+        "text": "Says the shop in Place Laurier dates from 1986 and has stayed in one family.",
+        "text_he": "לדבריה החנות ב-Place Laurier פועלת מ-1986 ונשארה באותה משפחה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Quebec City",
+    "premises": [
+      {
+        "url": "https://www.google.com/maps/search/Imaginaire+Place+Laurier+Quebec",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Quebec City.",
+        "text_he": "יש לה חנות בקוויבק סיטי.",
+        "quote": null,
+        "use": "store",
+        "country": "CA",
+        "city": "Quebec City"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://imaginaire.com/en/faq",
+          "checked_at": "2026-12-29T22:01:00Z",
+          "kind": "retailer_page",
+          "text": "Ships with Canada Post, and checks the fee for each order outside Canada. No destination countries are named.",
+          "text_he": "שולחת בדואר הקנדי, ובודקת את דמי המשלוח לכל הזמנה מחוץ לקנדה. לא מצוינות מדינות יעד.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://imaginaire.com/en/faq",
+          "checked_at": "2026-12-29T22:01:00Z",
+          "kind": "retailer_page",
+          "text": "Outside Canada it takes PayPal, only from a confirmed account.",
+          "text_he": "מחוץ לקנדה היא מקבלת PayPal, רק מחשבון מאומת.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://imaginaire.com/en/faq",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "retailer_page",
+        "text": "Charges the customer only when the order ships.",
+        "text_he": "מחייבת את הלקוח רק כשההזמנה נשלחת.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-29T22:01:00Z",
+    "verified_at": "2026-12-29T22:01:00Z"
+  },
+  {
+    "id": "knightly-gaming-za",
+    "name": "Knightly Gaming",
+    "country": "ZA",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.knightlygaming.co.za/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@knightlygaming.co.za",
+        "source": {
+          "url": "https://www.knightlygaming.co.za/",
+          "checked_at": "2026-12-29T22:01:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.knightlygaming.co.za/collections/naruto-card-game",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "retailer_page",
+        "text": "Lists Bandai's NT-01 box of 24 packs, the double pack and three starter decks in English. All were sold out, with no price shown.",
+        "text_he": "מציגה את בוקס NT-01 של Bandai, 24 חבילות, את המארז הכפול ושלוש חפיסות התחלה באנגלית. הכול אזל, ולא הוצג מחיר.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": null,
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-29T22:01:00Z",
+    "verified_at": "2026-12-29T22:01:00Z"
+  },
+  {
+    "id": "pelikrypta-fi",
+    "name": "Pelikrypta",
+    "country": "FI",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://pelikrypta.fi/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "tilaukset@pelikrypta.fi",
+        "source": {
+          "url": "https://pelikrypta.fi/policies/terms-of-service",
+          "checked_at": "2026-12-29T22:01:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://pelikrypta.fi/collections/naruto-tcg",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the ST-01, ST-02 and ST-03 starter decks of Bandai's Naruto Card Game.",
+        "text_he": "מציגה את חפיסות ההתחלה ST-01, ST-02 ו-ST-03 של משחק הקלפים נארוטו של Bandai.",
+        "quote": null
+      },
+      {
+        "url": "https://pelikrypta.fi/policies/terms-of-service",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Ikamaa Oy.",
+        "text_he": "מציינת את החברה Ikamaa Oy.",
+        "quote": null
+      },
+      {
+        "url": "https://pelikrypta.fi/policies/terms-of-service",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms bar crawling and scraping, so only a person may check its pages.",
+        "text_he": "התנאים שלה אוסרים סריקה אוטומטית, ולכן רק אדם רשאי לבדוק את העמודים שלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Pori",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-29T22:01:00Z",
+    "verified_at": "2026-12-29T22:01:00Z"
+  },
+  {
+    "id": "endo-collects-uk",
+    "name": "Endo Collects",
+    "country": "GB",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://endocollects.co.uk/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://hokagetcg.com/shop",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "third_party_report",
+        "text": "A tracking site lists its English NT-01 booster box as sold out.",
+        "text_he": "אתר מעקב מציג אצלה בוקס NT-01 באנגלית שאזל.",
+        "quote": null
+      },
+      {
+        "url": "https://uk.trustpilot.com/review/endocollects.co.uk",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 5.0 from 341 reviews on Trustpilot.",
+        "text_he": "דירוג 5.0 מ-341 ביקורות ב-Trustpilot.",
+        "quote": null
+      },
+      {
+        "url": "https://endocollects.co.uk/pages/terms-of-service",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Endo Collects Ltd, number 13557120 in England and Wales.",
+        "text_he": "מציינת את החברה Endo Collects Ltd, מספר 13557120 באנגליה ובוויילס.",
+        "quote": null
+      },
+      {
+        "url": "https://endocollects.co.uk/pages/terms-of-service",
+        "checked_at": "2026-12-29T22:01:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms bar crawling and scraping, so only a person may check its pages.",
+        "text_he": "התנאים שלה אוסרים סריקה אוטומטית, ולכן רק אדם רשאי לבדוק את העמודים שלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Skegness",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-29T22:01:00Z",
+    "verified_at": "2026-12-29T22:01:00Z"
   }
 ]

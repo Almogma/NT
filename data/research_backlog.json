@@ -1879,5 +1879,27 @@
     "next_step": "Read its terms, then look for Bandai's Naruto and shipping to Israel.",
     "next_step_he": "לקרוא את התנאים שלה, ואז לחפש את נארוטו של Bandai ומשלוח לישראל.",
     "found_at": "2026-12-29T16:30:13Z"
+  },
+  {
+    "id": "kojacards-at",
+    "name": "KojaCards",
+    "country": "AT",
+    "website": "https://www.kojacards.at/",
+    "reason": "Has a Naruto category that is still empty. Its terms name delivery only to Austria, Germany, France, Italy and Croatia.",
+    "reason_he": "יש לה קטגוריית נארוטו שעדיין ריקה. לפי התנאים היא שולחת רק לאוסטריה, לגרמניה, לצרפת, לאיטליה ולקרואטיה.",
+    "next_step": "Look at the category again in January.",
+    "next_step_he": "לבדוק את הקטגוריה שוב בינואר.",
+    "found_at": "2026-12-29T22:01:00Z"
+  },
+  {
+    "id": "reymond-tcg-ch",
+    "name": "Reymond TCG",
+    "country": "CH",
+    "website": "https://reymond-tcg.ch/",
+    "reason": "Has a page named Naruto, but it showed only other games. Delivers in Switzerland and Liechtenstein, and abroad on request.",
+    "reason_he": "יש לה עמוד בשם נארוטו, אבל הופיעו בו רק משחקים אחרים. שולחת בשווייץ ובליכטנשטיין, ולחו\"ל לפי בקשה.",
+    "next_step": "Look at the page again in January.",
+    "next_step_he": "לבדוק את העמוד שוב בינואר.",
+    "found_at": "2026-12-29T22:01:00Z"
   }
 ]
