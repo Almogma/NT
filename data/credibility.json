@@ -1716,11 +1716,7 @@
    {
     "platform": "productreview",
     "url": "https://www.productreview.com.au/listings/gameology",
-    "rating": 4.7,
     "scale": 5,
-    "count": 636,
-    "as_of": "2026-12-23T11:47:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -1754,7 +1750,11 @@
       "text": "An order was cancelled as a stock mistake, with a full refund.",
       "text_he": "הזמנה בוטלה בגלל טעות במלאי, עם החזר מלא."
      }
-    ]
+    ],
+    "as_of": "2026-12-28T22:28:12Z",
+    "checked_at": "2026-12-28T22:28:12Z",
+    "rating": 4.7,
+    "count": 636
    }
   ],
   "findings": [],
@@ -3105,13 +3105,7 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/nosolomerch.com",
-    "rating": 4.0,
     "scale": 5,
-    "count": 4,
-    "recent_count": 2,
-    "one_star_percent": 0,
-    "as_of": "2026-12-23T20:32:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
     "themes": [
      {
       "topic": "preorder",
@@ -3133,7 +3127,13 @@
     "caution": {
      "en": "Very few reviews, so the rating says little.",
      "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
-    }
+    },
+    "as_of": "2026-12-28T22:28:12Z",
+    "checked_at": "2026-12-28T22:28:12Z",
+    "rating": 4.0,
+    "count": 4,
+    "recent_count": 2,
+    "one_star_percent": 0
    },
    {
     "platform": "other",
@@ -19873,6 +19873,130 @@
     "severity": 3
    }
   ],
+  "searched": []
+ },
+ {
+  "supplier": "pixelheart-fr",
+  "checked_at": "2026-12-28T21:12:24Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/pixelheart.eu",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 85,
+    "recent_count": 85,
+    "one_star_percent": 8,
+    "replies_percent": 71,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Many buyers praise fast delivery, on the promised day.",
+      "text_he": "קונים רבים משבחים משלוח מהיר, ביום שהובטח.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Orders are packed well.",
+      "text_he": "ההזמנות ארוזות היטב.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Several buyers write that card pre-orders came on time or early, and one that the shop does not oversell them.",
+      "text_he": "כמה קונים כותבים שהזמנות מוקדמות של קלפים הגיעו בזמן או לפני, ואחד כותב שהחנות לא מוכרת יותר ממה שיש לה.",
+      "latest": "2026-12",
+      "cards": true
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says three emails asking to cancel a pre-order from August went unanswered.",
+      "text_he": "קונה אחד אומר ששלושה מיילים עם בקשה לבטל הזמנה מוקדמת מאוגוסט נשארו בלי מענה.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers call its card prices far too high. The shop answers that it is not an official distributor for one publisher and buys some products above the recommended price.",
+      "text_he": "קונים כותבים שמחירי הקלפים שלה גבוהים בהרבה. החנות עונה שהיא לא מפיצה רשמית של אחת החברות, ושהיא קונה חלק מהמוצרים מעל המחיר המומלץ.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer suspects that opened cases are resold after boxes without good cards. The shop found no matching order and denies it.",
+      "text_he": "קונה אחד חושד שמוכרים מחדש בוקסים מקייסים שנפתחו. החנות לא מצאה הזמנה מתאימה ומכחישה.",
+      "latest": "2026-09",
+      "cards": true
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "A few buyers waited long for an answer or an update.",
+      "text_he": "קונים בודדים חיכו הרבה זמן לתשובה או לעדכון.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-28T21:12:24Z",
+    "as_of": "2026-12-28T21:12:24Z",
+    "caution": {
+     "en": "Trustpilot shows no total, only the last 12 months. A second profile, for www.pixelheart.eu, repeats many of the same reviews and is not counted.",
+     "he": "ב-Trustpilot לא מופיע סך הכול, רק 12 החודשים האחרונים. פרופיל נוסף, של www.pixelheart.eu, חוזר על הרבה מאותן ביקורות ולא נספר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/04844350918",
+    "checked_at": "2026-12-28T21:12:24Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for SASU PIXEL HEART at 33 rue Fongate, Marseille.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם SASU PIXEL HEART ב-33 rue Fongate, מרסיי.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rubypayeur.com/societe/pixel-heart-844350918",
+    "checked_at": "2026-12-28T21:12:24Z",
+    "kind": "third_party_report",
+    "text": "A French business site shows the company as active since September 2018, with no insolvency proceedings.",
+    "text_he": "אתר עסקים צרפתי מציג את החברה כפעילה מאז ספטמבר 2018, בלי הליכי חדלות פירעון.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2018-09-24"
+   },
+   {
+    "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+    "checked_at": "2026-12-28T21:12:24Z",
+    "kind": "retailer_page",
+    "text": "Its terms name Pixel Heart SAS, its registry number and its address in Marseille.",
+    "text_he": "בתנאים שלה מופיעים Pixel Heart SAS, מספר הרישום והכתובת במרסיי.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.gamopat-forum.com/t118630-pixelheart-games",
+    "checked_at": "2026-12-28T21:12:24Z",
+    "kind": "third_party_report",
+    "text": "A forum member wrote in March 2023 that a video game pre-ordered in March 2021 never came, and was refunded on request two years later. It was a game the company published itself, not cards.",
+    "text_he": "חבר בפורום כתב במרץ 2023 שמשחק וידאו שהזמין מראש במרץ 2021 לא הגיע, ושהכסף הוחזר לבקשתו אחרי שנתיים. זה היה משחק שהחברה הוציאה בעצמה, לא קלפים.",
+    "topic": "fulfilment",
+    "direction": "against"
+   }
+  ],
+  "risks": [],
   "searched": []
  }
 ]

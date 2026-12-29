@@ -24,11 +24,11 @@
       "currency": "EUR"
     },
     "state": "preorder",
-    "quantity": 56,
+    "quantity": 50,
     "max_per_customer": null,
     "note": "The page gives a release date of 2 July 2027 and delivery 4 to 12 weeks after release. The shop may cut quantities or cancel.",
     "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-28T15:11:00Z",
     "status": "unverified"
   },
   {
@@ -395,7 +395,7 @@
     "max_per_customer": null,
     "note": "The button says sold out, but pre-orders have not opened yet: the shop will start them only once it has an allocation.",
     "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
-    "checked_at": "2026-12-25T18:24:00Z",
+    "checked_at": "2026-12-28T22:26:30Z",
     "status": "unverified",
     "title": "Naruto Card Game - Naruto Uzumaki - NT-01 - Display [ENG] (Pre-order - Release: 25.06.27)"
   },
@@ -461,7 +461,7 @@
     "max_per_customer": null,
     "note": "Marked \"Bientôt disponible\"; online sale not open yet.",
     "url": "https://chococards.be/products/naruto-card-game-booster-box-nt-01-anglais",
-    "checked_at": "2026-12-27T22:28:00Z",
+    "checked_at": "2026-12-28T07:45:00Z",
     "status": "unverified",
     "title": "Naruto Card Game – Display 24 boosters NT-01 ENTER: Naruto Uzumaki (EN)"
   },
@@ -652,7 +652,7 @@
     "max_per_customer": null,
     "note": "Pre-orders close on 28 December 2026. Allocation is not guaranteed.",
     "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-    "checked_at": "2026-12-27T16:44:00Z",
+    "checked_at": "2026-12-28T22:28:00Z",
     "status": "unverified"
   },
   {
@@ -668,7 +668,7 @@
     "max_per_customer": null,
     "note": "Pre-orders close on 28 December 2026. Allocation is not guaranteed.",
     "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-    "checked_at": "2026-12-24T13:35:48Z",
+    "checked_at": "2026-12-28T22:28:00Z",
     "status": "unverified"
   },
   {
@@ -727,12 +727,12 @@
       "amount": 4500,
       "currency": "MXN"
     },
-    "state": "preorder",
-    "quantity": 5,
+    "state": "sold_out",
+    "quantity": null,
     "max_per_customer": 1,
     "note": "Ships in August 2027, by the page.",
     "url": "https://decksymazos.com/products/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display",
-    "checked_at": "2026-12-26T04:27:50Z",
+    "checked_at": "2026-12-28T22:28:00Z",
     "status": "unverified"
   },
   {
@@ -748,7 +748,7 @@
     "max_per_customer": null,
     "note": "The page contradicts itself: the price shown is €550 while its pre-order text says €350. It shows 72 available out of 1,500 it says are reserved.",
     "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
-    "checked_at": "2026-12-27T12:24:00Z",
+    "checked_at": "2026-12-28T14:29:00Z",
     "status": "unverified",
     "title": "NT01 ENTER Naruto Uzumaki Booster Box Naruto Card Game"
   },
@@ -1308,7 +1308,7 @@
     "max_per_customer": null,
     "note": "The page does not name the language, read here as English.",
     "url": "https://toywiz.com/enter-naruto-uzumaki-booster-box-nt-01-24-packs/",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-28T22:25:30Z",
     "status": "unverified"
   },
   {
@@ -1912,7 +1912,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
-    "checked_at": "2026-12-27T22:07:00Z",
+    "checked_at": "2026-12-28T22:26:30Z",
     "status": "unverified",
     "title": "Naruto Card Game: Enter Naruto Uzumaki [NT-01] Booster Box"
   },
@@ -2780,7 +2780,7 @@
     "max_per_customer": null,
     "note": "Marked as a pre-order with an add to cart button, and also with a form for a stock notice. The shop warns of a possible allocation.",
     "url": "https://www.stalozaidimai.eu/en/naruto-card-game-naruto-uzumaki-st-01-beginners-deck",
-    "checked_at": "2026-12-27T19:39:00Z",
+    "checked_at": "2026-12-28T22:25:00Z",
     "status": "unverified",
     "title": "Naruto Card Game Naruto Uzumaki ST-01 Beginners Deck"
   },
@@ -3013,7 +3013,7 @@
     "unit": "booster_box",
     "quantity": null,
     "max_per_customer": null,
-    "checked_at": "2026-12-28T10:29:39Z",
+    "checked_at": "2026-12-28T22:28:00Z",
     "status": "unverified",
     "title": "Naruto Card Game: Naruto Uzumaki! NT-01 Booster Display (24 Booster) EN - Preorder - ETA: 25.06.2027"
   },
