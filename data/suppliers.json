@@ -4206,6 +4206,24 @@
         "text_he": "משחקי קלפים לא נכללים באפשרות ההחזרה בתוך 30 יום.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://www.gameology.com.au/pages/pre-order-policy",
+        "checked_at": "2026-12-29T03:22:26Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid before the release. It cannot be cancelled in the last three days before the release of a card game.",
+        "text_he": "הזמנה מוקדמת משולמת לפני ההשקה. במשחקי קלפים אי אפשר לבטל אותה בשלושת הימים שלפני ההשקה.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.gameology.com.au/pages/pre-order-policy",
+        "checked_at": "2026-12-29T03:22:26Z",
+        "kind": "retailer_page",
+        "text": "If it gets less stock, a pre-order may be cut or cancelled. The buyer is told by email and gets a full refund for the item.",
+        "text_he": "אם היא מקבלת פחות מלאי, היא רשאית לצמצם או לבטל הזמנה מוקדמת. הקונה מקבל מייל והחזר מלא על המוצר.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-23T05:19:00Z",

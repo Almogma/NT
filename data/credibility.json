@@ -1652,19 +1652,19 @@
  },
  {
   "supplier": "gameology",
-  "checked_at": "2026-12-23T20:32:00Z",
+  "checked_at": "2026-12-29T03:22:26Z",
   "reviews": [
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/gameology.com.au",
-    "rating": 2.4,
+    "rating": 2.6,
     "scale": 5,
-    "count": 22,
+    "count": 23,
     "recent_count": 12,
-    "one_star_percent": 73,
+    "one_star_percent": 70,
     "replies_percent": 12,
-    "as_of": "2026-10-18T10:02:00Z",
-    "checked_at": "2026-12-23T20:32:00Z",
+    "as_of": "2026-12-29T03:22:26Z",
+    "checked_at": "2026-12-29T03:22:26Z",
     "themes": [
      {
       "topic": "preorder",
@@ -1706,6 +1706,14 @@
       "latest": "2026-04",
       "text": "An order to the UK shipped in 5 days and arrived in perfect condition.",
       "text_he": "הזמנה לבריטניה נשלחה תוך 5 ימים והגיעה במצב מושלם."
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A long-time customer praises its updates on pre-orders.",
+      "text_he": "לקוח ותיק משבח את העדכונים שלה על הזמנות מוקדמות.",
+      "latest": "2026-11"
      }
     ],
     "caution": {
@@ -1757,7 +1765,54 @@
     "count": 636
    }
   ],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://abr.business.gov.au/ABN/View/87607217461",
+    "checked_at": "2026-12-29T03:22:26Z",
+    "kind": "official_statement",
+    "text": "The Australian Business Register lists GAMEOLOGY PTY LTD, ABN 87 607 217 461, as active since 22 July 2015, in the postcode of its Clayton South store.",
+    "text_he": "מרשם העסקים של אוסטרליה מציג את GAMEOLOGY PTY LTD, מספר 87 607 217 461, כפעילה מאז 22 ביולי 2015, במיקוד של החנות ב-Clayton South.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://abr.business.gov.au/ABN/View/87607217461",
+    "checked_at": "2026-12-29T03:22:26Z",
+    "kind": "official_statement",
+    "text": "The company's business number has been active since July 2015.",
+    "text_he": "מספר העסק של החברה פעיל מאז יולי 2015.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2015-07-22"
+   },
+   {
+    "url": "https://www.gameology.com.au/pages/terms-of-use",
+    "checked_at": "2026-12-29T03:22:26Z",
+    "kind": "retailer_page",
+    "text": "Its terms name Gameology Pty Ltd and three stores in Victoria.",
+    "text_he": "בתנאים שלה מופיעים Gameology Pty Ltd ושלוש חנויות בוויקטוריה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.locally.com/store/160070/gameology-clayton-south-vic-3169",
+    "checked_at": "2026-12-29T03:22:26Z",
+    "kind": "third_party_report",
+    "text": "A store directory lists it at 12 Eileen Rd, Clayton South, Victoria.",
+    "text_he": "מדריך חנויות מציג אותה ב-12 Eileen Rd, Clayton South, ויקטוריה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.ozbargain.com.au/node/900878",
+    "checked_at": "2026-12-29T03:22:26Z",
+    "kind": "third_party_report",
+    "text": "In April 2025 its eBay store sold Pokémon boxes that it did not have, because of a stock error. It cancelled the orders and promised refunds within days.",
+    "text_he": "באפריל 2025 החנות שלה ב-eBay מכרה בוקסים של Pokémon שלא היו לה, בגלל טעות במלאי. היא ביטלה את ההזמנות והבטיחה החזרים תוך כמה ימים.",
+    "topic": "fulfilment",
+    "direction": "against"
+   }
+  ],
   "risks": [
    {
     "url": "https://www.trustpilot.com/review/gameology.com.au",
