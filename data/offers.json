@@ -3573,5 +3573,18 @@
     "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified",
     "title": "Naruto Card Game DP-01 Double Pack Set Vol.1 EN"
+  },
+  {
+    "supplier": "saga-concepts",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": null,
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Seen on a price tracker, not on the shop's own page. A person has to check it.",
+    "url": "https://lgsdrops.com/price/bandai-naruto-nt01-box",
+    "checked_at": "2026-12-29T12:06:00Z",
+    "status": "unverified"
   }
 ]
