@@ -65,8 +65,9 @@ beforeEach(async () => {
   await store.put("owner", String(OWNER));
   await store.put("round", `2026-12-24 17 ${NOW}`);
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
-    const name = /\/(\w+)\.json$/.exec(url)?.[1] ?? "";
-    return files[name] ? Response.json(files[name], { headers: { etag: '"1"' } }) : new Response(null, { status: 404 });
+    const [, whole = "", name = ""] = /\/((?:one-piece\/)?(\w+))\.json$/.exec(url) ?? [];
+    const file = files[whole] ?? files[name];
+    return file ? Response.json(file, { headers: { etag: '"1"' } }) : new Response(null, { status: 404 });
   }));
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -755,6 +756,154 @@ test("another game's stock news arrives only while the radar is on", async () =>
   await store.put("radar_since", String(NOW - 1000));
   expect(await bring({ radar: [box] })).toBe(200);
   expect(calls).toHaveLength(1);
+});
+
+async function pendingAlert() {
+  await store.put("settings", JSON.stringify(settings({ images: false, language: "en", categories: [] })));
+  await write("/radar on");
+  await write("/reminders on");
+  await write("/track NT-01 box @example");
+  const event = exampleEvent("restock", new Date(NOW));
+  const card = event.card!;
+  files.outbox = { events: [event] };
+  calls = [];
+  await tick(env, env.ADDRESS, NOW, call);
+  const pending = await store.reminders(NOW + 120_000);
+  expect(pending).toHaveLength(1);
+  expect(calls.some((c) => JSON.stringify(c.body).includes('"callback_data":"ack"'))).toBe(true);
+  const checked = new Date(NOW + 90_000).toISOString();
+  const ref = { supplier: card.supplier!.id, unit: card.product.unit, product: card.product.id };
+  files.cards = { ...data, cards: [{ ...card, verification: { ...card.verification, verified_at: checked } }] };
+  files.live = {
+    sources: [{ offer: ref, health: "ok", status_reliable: true, url: card.url, last_checked_at: checked }],
+    offers: [{ ...ref, checked_at: checked, state: card.purchase.state, currency: card.price.currency, price_minor: card.price.minor }],
+    history: [],
+  };
+  calls = [];
+  return pending[0]!.message_id;
+}
+
+test("one reminder follows a newer check, even when two timer calls overlap", async () => {
+  const original = await pendingAlert();
+  await tick(env, env.ADDRESS, NOW + 119_000, call);
+  expect(calls.filter((c) => c.method === "sendMessage")).toHaveLength(0);
+  await Promise.all([0, 1].map(() => tick(env, env.ADDRESS, NOW + 120_000, call)));
+  await tick(env, env.ADDRESS, NOW + 180_000, call);
+  const messages = calls.filter((c) => c.method === "sendMessage");
+  expect(messages).toHaveLength(1);
+  expect(messages[0]!.body.reply_parameters.message_id).toBe(original);
+  expect(messages[0]!.body.text).toContain("Stock reminder");
+});
+
+test.each(["ack", "reply", "missing", "mute", "off", "tracking"])("no reminder after %s", async (reason) => {
+  const message_id = await pendingAlert();
+  if (reason === "ack") {
+    const press = (id: number) => onPress(env, { call, store }, {
+      id: "q", from: { id }, data: "ack", message: { message_id, chat: { id, type: "private" } },
+    }, NOW);
+    await press(OWNER + 1);
+    expect(await store.reminders(NOW + 120_000)).toHaveLength(1);
+    await press(OWNER);
+  }
+  if (reason === "reply") await onMessage(env, { call, store }, {
+    message_id: 55, reply_to_message: { message_id }, text: "/ack", chat: { id: OWNER, type: "private" },
+  }, NOW);
+  if (reason === "missing") delete files.live;
+  if (reason === "mute") await store.toggle("muted", "example", NOW);
+  if (reason === "off") await write("/reminders off");
+  if (reason === "tracking") {
+    await write("/untrack all");
+    await write("/track OP-19 case");
+  }
+  calls = [];
+  await tick(env, env.ADDRESS, NOW + 120_000, call);
+  expect(calls.filter((c) => c.method === "sendMessage")).toHaveLength(0);
+});
+
+test("stock commands are restricted to the paired owner", async () => {
+  for (const command of ["/stock", "/urgent", "/monitorhealth", "/tracking", "/track NT-01", "/reminders on"]) {
+    await write(command, OWNER + 1);
+    expect(calls).toHaveLength(0);
+  }
+  await write("/monitorhealth");
+  expect(calls[0]!.body.text).toMatch(/נארוטו|Naruto/);
+});
+
+test("acknowledging one opening leaves the next cycle eligible", async () => {
+  const id = await pendingAlert();
+  expect(await store.acknowledge(id)).toBe(true);
+  const next = NOW + 300_000;
+  files.outbox = { events: [{ ...exampleEvent("restock", new Date(next)), id: "new-cycle" }] };
+  await tick(env, env.ADDRESS, next, call);
+  expect((await store.reminders(next + 120_000)).map(r => r.id)).toEqual(["new-cycle"]);
+  expect(await store.reminders(next + 901_000)).toHaveLength(0);
+});
+
+test("stock commands require matching readings and a recorded transition for urgent results", async () => {
+  await pendingAlert();
+  const live = files.live as { offers: Record<string, unknown>[]; sources: { failures?: number }[]; history: unknown[] };
+  const query = async (command: string) => {
+    calls = [];
+    await onMessage(env, { call, store }, {
+      message_id: 56, text: command, chat: { id: OWNER, type: "private" },
+    }, NOW + 120_000);
+    return calls[0]!.body.text;
+  };
+  expect(await query("/stock")).toContain("NT-01");
+  expect(await query("/urgent")).not.toContain("NT-01");
+  live.history = [{ ...live.offers[0], points: [
+    { at: new Date(NOW).toISOString(), state: "sold_out" },
+    { at: new Date(NOW + 90_000).toISOString(), state: "in_stock" },
+  ] }];
+  expect(await query("/urgent")).toContain("NT-01");
+  live.sources[0]!.failures = 1;
+  expect(await query("/stock")).not.toContain("NT-01");
+  expect(await query("/monitorhealth")).toContain("Failed: 1");
+});
+
+test("direct delivery applies tracking rules and offers ACK for a matching alert", async () => {
+  await store.put("from", new Date(NOW - 3600_000).toISOString());
+  await store.put("settings", JSON.stringify(settings({ images: false, categories: [] })));
+  await write("/radar on");
+  await write("/reminders on");
+  await write("/track NT-01");
+  calls = [];
+  const event = exampleEvent("restock", new Date(NOW));
+  const card = event.card!;
+  const other = { ...event, id: "skip", card: { ...card, product: { ...card.product, code: "NT-02" } } };
+  expect(await bring({ events: [other] })).toBe(200);
+  expect(calls).toHaveLength(0);
+  expect(await bring({ events: [event] })).toBe(200);
+  expect(await store.reminders(NOW + 120_000)).toHaveLength(1);
+});
+
+test("/stock lists open pre-orders after what is in stock, and no One Piece decks", async () => {
+  await store.put("settings", JSON.stringify(settings({ language: "en" })));
+  const checked = new Date(NOW - 60_000).toISOString();
+  const base = exampleEvent("restock", new Date(NOW)).card!;
+  const publish = (folder: string, rows: [string, string, string][]) => {
+    const cards = rows.map(([code, unit, state]) => ({
+      ...base, id: `offer:${code}`, url: `https://example.com/${code}`, game: folder ? "one-piece" as const : base.game,
+      product: { ...base.product, id: code.toLowerCase(), code, unit }, purchase: { ...base.purchase, state },
+      verification: { ...base.verification, verified_at: checked },
+    }));
+    const ref = (c: (typeof cards)[number]) => ({ supplier: c.supplier!.id, product: c.product.id, unit: c.product.unit });
+    files[`${folder}cards`] = { ...data, cards };
+    files[`${folder}live`] = {
+      sources: cards.map((c) => ({ offer: ref(c), health: "ok", status_reliable: true, url: c.url, last_checked_at: checked })),
+      offers: cards.map((c) => ({ ...ref(c), checked_at: checked, state: c.purchase.state, currency: c.price.currency, price_minor: c.price.minor })),
+      history: [],
+    };
+  };
+  publish("", [["NT-01", "booster_box", "preorder"], ["NT-02", "booster_box", "in_stock"], ["NT-03", "booster_box", "sold_out"], ["NT-04", "booster_box", "announced"]]);
+  publish("one-piece/", [["OP-19", "booster_case", "in_stock"], ["ST-37", "starter_deck", "in_stock"]]);
+  calls = [];
+  await write("/stock");
+  const text: string = calls[0]!.body.text;
+  expect(text.indexOf("NT-02")).toBeGreaterThan(-1);
+  expect(text.indexOf("NT-01")).toBeGreaterThan(text.indexOf("NT-02"));
+  expect(text).toContain("OP-19");
+  for (const absent of ["NT-03", "NT-04", "ST-37"]) expect(text).not.toContain(absent);
 });
 
 test("only what can be ordered now reaches the owner, by push, list or round-up", async () => {
