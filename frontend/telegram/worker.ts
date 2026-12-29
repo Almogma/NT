@@ -12,11 +12,11 @@ import { RADAR, extraOffers, radarCommand } from "./radar";
 import { mailMessage, readMail } from "./mail";
 import { exampleDay, exampleEvent } from "./examples";
 import { hash, links, renderEvent, type Button, type Message } from "./render";
-import { ALL_COMMANDS, briefing, card, categoriesPage, mailPage, menu, open, postAnswer, press, prices, proposal, say, settingsPage, shop, type World } from "./screens";
+import { ALL_COMMANDS, FRIEND_COMMANDS, OWNER_ONLY, briefing, card, categoriesPage, friendsPage, invitePage, mailPage, menu, open, postAnswer, press, prices, proposal, say, settingsPage, shop, type World } from "./screens";
 import { DEFAULTS, decode, type Settings } from "./settings";
-import { Store, type MarkKind } from "./store";
+import { FriendStore, Store, shared, type Friend, type MarkKind, type Memory } from "./store";
 import type { Cards, Event, Health, Outbox } from "./types";
-import { Voice, type Word } from "./words";
+import { Voice, escape, type Word } from "./words";
 
 export interface Env {
   DB: D1Database;
@@ -44,7 +44,6 @@ async function published<T>(env: Env, name: string): Promise<T | null> {
   return answer?.ok ? ((await answer.json().catch(() => null)) as T | null) : null;
 }
 
-type Memory = Awaited<ReturnType<Store["memory"]>>;
 /** `needs` keeps the work small: the free plan gives 10 ms of computing for each call. */
 async function worldOf(env: Env, store: Store, memory: Memory, now: number, needs: { news?: boolean; health?: boolean }): Promise<World & { found: boolean }> {
   const [data, health, recent, delivery] = await Promise.all([
@@ -53,11 +52,80 @@ async function worldOf(env: Env, store: Store, memory: Memory, now: number, need
     needs.news ? store.since(new Date(now - 86_400_000).toISOString()) : [],
     needs.health ? store.delivery(now) : { sent: 0, waiting: 0, failed: 0 },
   ]);
-  return { data: data ?? NO_DATA, found: data !== null, health, recent, delivery, settings: memory.settings, marks: memory.marks, now };
+  return { data: data ?? NO_DATA, found: data !== null, health, recent, delivery, settings: memory.settings, marks: memory.marks, now, friend: store instanceof FriendStore };
 }
 const NEWS = new Set(["restocks", "daily"]);
 const HEALTH = new Set(["status", "daily"]);
 const WITHOUT_DATA = new Set(["settings", "help", "status", "start", "menu"]);
+
+// ---------- Friends ----------
+
+const BOT = "https://t.me/tcg_ma_bot";
+const INVITED_FOR = 24 * 3_600_000;
+/** Each friend's messages cost computing, of which the free plan gives little. */
+export const MOST_FRIENDS = 10;
+
+async function invite(store: Store, settings: Settings, now: number): Promise<Message> {
+  if ((await store.friends()).length >= MOST_FRIENDS) return { text: say(settings, "invite.full", { n: MOST_FRIENDS }), photo: null, buttons: [] };
+  const code = hex(crypto.getRandomValues(new Uint8Array(16)).buffer);
+  await store.invite(await sha256(code), now + INVITED_FOR, now);
+  return invitePage(settings, `${BOT}?start=join_${code}`);
+}
+
+/** Says whether the chat was let in. The link is used up only then. */
+async function join(to: Omit<Sender, "chat">, owner: Memory, message: NonNullable<Update["message"]>, code: string, now: number): Promise<boolean> {
+  const { store } = to;
+  if ((await store.friends()).length >= MOST_FRIENDS || !(await store.takeInvite(await sha256(code), now))) return false;
+  const { first_name = "", last_name = "" } = message.from ?? {};
+  const name = [first_name, last_name].join(" ").replace(/[\p{C}\s]+/gu, " ").trim().slice(0, 40) || "Telegram";
+  await store.admit(message.chat.id, name, now);
+  const { settings, meta } = owner;
+  // The friend is in, also when the owner cannot be told.
+  await send({ ...to, chat: Number(meta.get("owner")) }, { text: say(settings, "friends.joined", { name: new Voice(settings).keep(escape(name)) }), photo: null, buttons: [] }).catch(() => null);
+  return true;
+}
+
+/** After the owner: every friend's news by their own settings. `clock` also brings the round-up, the briefing and the reminders: one long message in a run, so that a run stays short. */
+async function serve(env: Env, call: Call, owner: Store, friends: Friend[], now: number, clock = false): Promise<void> {
+  if (!friends.length) return;
+  const waiting = await owner.waiting(now);
+  let common: Promise<World & { found: boolean }> | undefined;
+  let long = false;
+  for (const { chat, store, memory, blocked } of friends) {
+    if (blocked) continue;
+    const { settings, marks, meta } = memory;
+    const slot = long || !clock ? null : roundDue(settings, meta.get("round"), now);
+    const digest = !long && !slot && clock && briefingDue(settings, meta.get("digest_day"), now);
+    if (slot || digest) long = true;
+    let refused = false;
+    const to: Sender = {
+      chat, store,
+      call: (method, body) => call<never>(method, body).catch((error: unknown) => {
+        refused ||= error instanceof TelegramError && error.code === 403;
+        throw error;
+      }),
+    };
+    try {
+      if (waiting.has(chat) || slot || digest) {
+        common ??= worldOf(env, owner, memory, now, { news: clock, health: clock });
+        const base = await common;
+        const world: World = { ...base, recent: base.recent.filter(shared), settings, marks, friend: true };
+        if (waiting.has(chat)) await deliver(to, world, Number(meta.get(RADAR)), meta);
+        if (digest) await daily(to, world);
+        if (slot && world.data.generated_at) await round(to, world, slot, meta.get("round"));
+      }
+      if (clock) await remind(to, memory, now, (path) => published(env, path));
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : "error");
+    }
+    if (refused) await owner.block(chat);
+  }
+}
+/** Since when anybody wants the additional stock alerts. */
+function radarFrom(people: Memory[]): number {
+  const since = people.map((m) => Number(m.meta.get(RADAR))).filter(Number.isFinite);
+  return since.length ? Math.min(...since) : NaN;
+}
 
 // ---------- What the owner writes and presses ----------
 
@@ -66,7 +134,7 @@ interface Entity {
   url?: string;
 }
 interface Update {
-  message?: { message_id: number; reply_to_message?: { message_id: number }; text?: string; caption?: string; entities?: Entity[]; caption_entities?: Entity[]; chat: { id: number; type: string }; from?: { id: number } };
+  message?: { message_id: number; reply_to_message?: { message_id: number }; text?: string; caption?: string; entities?: Entity[]; caption_entities?: Entity[]; chat: { id: number; type: string }; from?: { id: number; first_name?: string; last_name?: string } };
   callback_query?: { id: string; data?: string; from: { id: number }; message?: { message_id: number; photo?: unknown[]; chat: { id: number; type: string }; reply_markup?: { inline_keyboard: Button[][] } } };
 }
 
@@ -77,15 +145,16 @@ async function page(env: Env, store: Store, memory: Memory, name: string, at: nu
 }
 
 export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: NonNullable<Update["message"]>, now: number): Promise<void> {
-  const { store } = to;
+  let { store } = to;
   if (message.chat.type !== "private") return;
   const chat = message.chat.id;
-  const memory = await store.memory();
+  let memory = await store.memory();
+  const isOwner = String(chat) === memory.meta.get("owner");
   const [, command = "", argument = ""] = /^\/([a-z]+)(?:@\w+)?(?:\s+([\w-]+))?/i.exec(message.text ?? "") ?? [];
   const reply = (m: Message): Promise<unknown> => send({ ...to, chat }, m);
   const text = (key: Parameters<typeof say>[1]): Message => ({ text: say(memory.settings, key), photo: null, buttons: [] });
 
-  if (String(chat) !== memory.meta.get("owner")) {
+  if (!isOwner) {
     // The link that makes a chat the owner's works once, and for a short time.
     const pair = JSON.parse(memory.meta.get("pair") ?? "null") as { hash: string; until: number } | null;
     if (command === "start" && argument.startsWith("pair_") && pair && now < pair.until && (await sha256(argument.slice(5))) === pair.hash) {
@@ -93,9 +162,24 @@ export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: Non
       await store.drop("pair");
       await reply(text("paired"));
       await reply((await page(env, store, memory, "menu", 0, now))!);
-    } else if (command === "start") await reply(text("private"));
-    return;
+      return;
+    }
+    let friend = await store.friend(chat);
+    if (!friend && command === "start" && argument.startsWith("join_")) {
+      if (!(await join(to, memory, message, argument.slice(5), now))) return void (await reply(text("invite.bad")));
+      friend = await store.friend(chat);
+    }
+    if (!friend) return void (command === "start" && (await reply(text("private"))));
+    if (friend.blocked) await store.unblock(chat);
+    // From here on all that is read and written is the friend's own.
+    ({ store, memory } = friend);
+    if (command === "start" && argument.startsWith("join_")) {
+      await reply(text("welcome"));
+      return void (await reply((await page(env, store, memory, "menu", 0, now))!));
+    }
+    if (OWNER_ONLY.has(command.toLowerCase())) return void (await reply(text("unknown")));
   }
+  if (command === "start" && argument.startsWith("join_")) return void (await reply(text("invite.own")));
   if (command === "start" && argument.startsWith("pair_")) return void (await reply(text("paired")));
   if (command === "start" && argument.startsWith("set_")) {
     const proposed = decode(argument.slice(4));
@@ -125,7 +209,9 @@ export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: Non
   if (name === "radar" || (command === "start" && argument === "radar")) {
     return void (await reply(await radarCommand(store, memory.meta.has(RADAR), argument.toLowerCase(), now, memory.settings.language)));
   }
-  if (command.toLowerCase() === "mail") {
+  if (name === "invite") return void (await reply(await invite(store, memory.settings, now)));
+  if (name === "friends") return void (await reply(friendsPage(memory.settings, await store.friends())));
+  if (name === "mail") {
     if (argument.toLowerCase() !== "new") return void (await reply(mailPage(memory.settings, { ready: memory.meta.has("mail_key"), last: await store.lastMail() })));
     const key = hex(crypto.getRandomValues(new Uint8Array(32)).buffer);
     await store.put("mail_key", await sha256(key));
@@ -146,11 +232,15 @@ const MARKS: Record<string, { kind: MarkKind; on: Word; off: Word; said: [Parame
 };
 
 export async function onPress(env: Env, to: Omit<Sender, "chat">, query: NonNullable<Update["callback_query"]>, now: number): Promise<void> {
-  const { store, call } = to;
-  const memory = await store.memory();
+  let { store } = to;
+  const { call } = to;
+  let memory = await store.memory();
   const { message } = query;
   const answer = (text?: string): Promise<unknown> => call("answerCallbackQuery", { callback_query_id: query.id, ...(text && { text }) }).catch(() => null); // too old to answer
-  if (!message || message.chat.type !== "private" || String(message.chat.id) !== memory.meta.get("owner")) return void (await answer(say(memory.settings, "private")));
+  const isOwner = message?.chat.type === "private" && String(message.chat.id) === memory.meta.get("owner");
+  const friend = message?.chat.type === "private" && !isOwner ? await store.friend(message.chat.id) : null;
+  if (!message || !(isOwner || friend)) return void (await answer(say(memory.settings, "private")));
+  if (friend) ({ store, memory } = friend);
   const here: Sender = { ...to, chat: message.chat.id };
   const [what = "", id = "", list, at] = (query.data ?? "").split(":");
   // A photo stays as it is, and the screen that was asked for comes below it.
@@ -162,6 +252,13 @@ export async function onPress(env: Env, to: Omit<Sender, "chat">, query: NonNull
     const he = memory.settings.language === "he";
     return void (await answer(ok ? (he ? "התזכורת בוטלה" : "Reminder dismissed") :
       (he ? "אין תזכורת פעילה" : "No pending reminder")));
+  }
+  if (what === "fr") {
+    if (!isOwner) return void (await answer());
+    if (id === "new") return void (await Promise.all([answer(), send(here, await invite(store, memory.settings, now))]));
+    if (id === "del") await store.dismiss(Number(list));
+    const shown = friendsPage(memory.settings, await store.friends(), id === "ask" ? Number(list) : undefined);
+    return void (await (id === "del" ? Promise.all([answer(say(memory.settings, "friends.removed")), edit(here, message.message_id, shown)]) : show(shown)));
   }
   const mark = MARKS[what];
   if (mark) {
@@ -176,7 +273,7 @@ export async function onPress(env: Env, to: Omit<Sender, "chat">, query: NonNull
   }
   const save = async (settings: Settings): Promise<World> => {
     await store.put("settings", JSON.stringify(settings));
-    return { ...blank(memory, now), settings };
+    return { ...blank(memory, now), settings, friend: friend !== null };
   };
   switch (what) {
     case "m": return void (await show(menu(await world())));
@@ -203,15 +300,21 @@ const blank = (memory: Memory, now: number): World => ({ data: NO_DATA, settings
 
 // ---------- The clock ----------
 
-const describe = (language: "en" | "he"): { command: string; description: string }[] => ALL_COMMANDS.map((c) => ({ command: c, description: say({ language }, c) }));
+const describe = (language: "en" | "he", all: readonly (typeof ALL_COMMANDS)[number][]): { command: string; description: string }[] => all.map((c) => ({ command: c, description: say({ language }, c) }));
 
 /** Tells Telegram where the bot lives and what it can do. Once for each address, token and list of commands. */
 async function register(call: Call, token: string, address: string, meta: Map<string, string>, store: Store): Promise<void> {
-  const commands = describe("he");
-  const done = await sha256([address, await sha256(token), JSON.stringify(commands), links.app(DEFAULTS, "cases")].join());
+  const commands = describe("he", ALL_COMMANDS);
+  const owner = meta.get("owner");
+  const done = await sha256([address, await sha256(token), JSON.stringify(commands), owner, links.app(DEFAULTS, "cases")].join());
   if (meta.get("registered") === done) return;
-  await call("setMyCommands", { commands });
-  await call("setMyCommands", { commands: describe("en"), language_code: "en" });
+  await call("setMyCommands", { commands: describe("he", FRIEND_COMMANDS) });
+  await call("setMyCommands", { commands: describe("en", FRIEND_COMMANDS), language_code: "en" });
+  if (owner) {
+    const scope = { type: "chat", chat_id: Number(owner) };
+    await call("setMyCommands", { commands, scope });
+    await call("setMyCommands", { commands: describe("en", ALL_COMMANDS), language_code: "en", scope });
+  }
   await call("setWebhook", { url: address, secret_token: await webhookSecret(token), allowed_updates: ["message", "callback_query"], max_connections: 5 });
   // The button beside the text field opens the designed list.
   await call("setChatMenuButton", { menu_button: { type: "web_app", text: "TCG MA", web_app: { url: links.app(DEFAULTS, "cases") } } });
@@ -245,12 +348,14 @@ export async function onEvents(env: Env, to: Omit<Sender, "chat">, token: string
   if (!chat || !from) return 503;
   const since = from > newsSince(now) ? from : newsSince(now);
   await store.add(events, since);
-  const radarSince = Number(memory.meta.get(RADAR));
-  if (Number.isFinite(radarSince) && radar.length) {
+  const friends = await store.friends();
+  const wanted = radarFrom([memory, ...friends.map((f) => f.memory)]);
+  if (Number.isFinite(wanted) && radar.length) {
     await store.cancelOldRadar(radar);
-    await store.add(extraOffers(radar, radarSince, now), newsSince(now));
+    await store.add(extraOffers(radar, wanted, now), newsSince(now));
   }
-  if (await store.due(now)) await deliver({ ...to, chat }, await worldOf(env, store, memory, now, {}), radarSince, memory.meta);
+  if (await store.due(now)) await deliver({ ...to, chat }, await worldOf(env, store, memory, now, {}), Number(memory.meta.get(RADAR)), memory.meta);
+  await serve(env, to.call, store, friends, now);
   return 200;
 }
 
@@ -307,15 +412,17 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   const chat = Number(memory.meta.get("owner"));
   if (!chat) return;
   const to: Sender = { call, chat, store };
+  const friends = await store.friends();
   const radarSince = Number(memory.meta.get(RADAR));
-  if (Number.isFinite(radarSince)) {
+  const wanted = radarFrom([memory, ...friends.map((f) => f.memory)]);
+  if (Number.isFinite(wanted)) {
     // Only blisters normally reach the main outbox. A secondary outage must not stop delivery.
     try {
       const extra = await news(env, memory.meta.get("radar_tag"), "one-piece/");
       if (extra) {
         const { events } = (await extra.json()) as Outbox;
         await store.cancelOldRadar(events);
-        await store.add(extraOffers(events, radarSince, now), newsSince(now));
+        await store.add(extraOffers(events, wanted, now), newsSince(now));
         await store.put("radar_tag", extra.headers.get("etag") ?? "");
       }
     } catch {
@@ -337,6 +444,7 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
     async () => { if (slot && world.data.generated_at) await round(to, world, slot, memory.meta.get("round")); },
   ]) await step().catch((error: unknown) => problems.push(error));
   await store.put("ticked_at", String(now));
+  await serve(env, call, store, friends, now, true).catch((error: unknown) => problems.push(error));
   for (const p of problems) console.error(p instanceof Error ? p.message : "error");
 }
 

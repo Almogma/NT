@@ -42,7 +42,8 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 
 ## Security
 
-- **Who may use it:** one chat. It becomes the owner's with a link that works once and for a short time. The database holds only the hash of that link.
+- **Who may use it:** the owner's chat, and friends whom the owner let in. The chat becomes the owner's with a link that works once and for a short time. The database holds only the hash of that link.
+- **Friends:** `/invite` makes a link that lets in one friend, once, within 24 hours; the database holds only its hash. The owner is told who came, and `/friends` lists and removes them, with all that is kept of them. A friend gets the same news, lists and commands, with settings, marks, queue and stock alerts of their own (`FriendStore` in `store.ts`). `/mail`, `/invite` and `/friends` stay with the owner (`OWNER_ONLY` in `screens.ts`), and news with the tag `owner-only` is never passed on. At most ten friends (`MOST_FRIENDS`). The owner is served first in every run. Who blocks the bot gets nothing until they write to it again.
 - **Who may call it:** Telegram, apart from the two signed ways below. Each of its calls carries a secret that follows from the token.
 - **Secrets:** `TELEGRAM_BOT_TOKEN`, `ADDRESS` (where Telegram finds the Worker; it names its owner's Cloudflare account), and `GITHUB_TOKEN` if wanted, are secrets of the Worker. They are never in this repository, in a log or in an error.
 - **Shops' mails:** `POST /mail` takes them from a script in the owner's own Google account ([MAIL.md](MAIL.md)), with a key that `/mail new` shows once. The database holds the key's hash, and of each mail its id and time. The sender and the subject are strangers' text: escaped, cut to 200 signs, and never a link. The button leads to the shop's address from our own data.

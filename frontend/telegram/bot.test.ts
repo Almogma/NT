@@ -236,7 +236,7 @@ test("only news the bot does not have yet is written", async () => {
   const db = database();
   const watched = new Store({ ...db, prepare: (sql: string) => {
     const statement = db.prepare(sql);
-    return { ...statement, bind: (...v: SQLInputValue[]) => { if (sql.startsWith("INSERT")) written.push(JSON.parse(String(v[1]))); return statement.bind(...v); } };
+    return { ...statement, bind: (...v: SQLInputValue[]) => { if (sql.startsWith("INSERT OR IGNORE INTO events")) written.push(JSON.parse(String(v[1]))); return statement.bind(...v); } };
   } } as D1Database);
   await watched.add([news("x", "good_price"), news("y", "good_price")], "2026");
   await watched.add([news("x", "good_price"), news("y", "good_price")], "2026");
@@ -386,7 +386,7 @@ test("nobody but the owner gets anything", async () => {
   expect(calls.map((c) => c.method)).toEqual(["answerCallbackQuery", "answerCallbackQuery"]);
   expect((await store.memory()).marks.muted.size).toBe(0);
   await write("/start", 7);
-  expect(calls.at(-1)!.body.text).toBe("זה בוט פרטי.");
+  expect(calls.at(-1)!.body.text).toContain("זה בוט פרטי.");
 });
 
 test("the pairing link works once, and not after its time", async () => {
