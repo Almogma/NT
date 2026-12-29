@@ -505,6 +505,7 @@ class Watch(Model):
         "product_page",
         "collection_page",
         "product_sitemap",  # of a Shopify shop: its newest products, whatever they are
+        "stock_list",  # a category page read only for what it marks as sold out
         "shop_page",  # its menu and what it lists, where the game may appear
         "news_feed",
         "shipping_countries",
@@ -515,7 +516,8 @@ class Watch(Model):
     offer: WatchedOffer | None
     supplier: Slug | None = None  # whose shipping the page is about
     status_reliable: bool  # false where the structured data contradicts the page
-    # What the page shows while it is sold out, where its data always says "in stock".
+    # What the page shows while it is sold out, where its data always says "in stock". On a list,
+    # what stands beside a product that is sold out.
     sold_out_words: list[str] = []
     terms_url: HttpUrl
     terms_checked_at: AwareDatetime
