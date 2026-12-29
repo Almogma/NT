@@ -20638,5 +20638,24 @@
     "checked_at": "2026-12-29T10:27:50Z"
    }
   ]
+ },
+ {
+  "supplier": "tc-sundries-hk",
+  "checked_at": "2026-12-29T10:27:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/tcsundries.com",
+    "checked_at": "2026-12-29T10:27:00Z",
+    "kind": "third_party_report",
+    "text": "The address tcsundries.com was registered on 2021-02-08.",
+    "text_he": "הכתובת tcsundries.com נרשמה בתאריך 2021-02-08.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-02-08"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]

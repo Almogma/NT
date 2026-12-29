@@ -11082,6 +11082,14 @@
         "text": "The page shows VAT number 01560090118 and an address at Piazza Domenico Chiodo 5, La Spezia.",
         "text_he": "בעמוד מופיעים מספר מע\"מ 01560090118 וכתובת ב-Piazza Domenico Chiodo 5, La Spezia.",
         "quote": null
+      },
+      {
+        "url": "https://www.onytcg.it/en/categoria/preordini-naruto",
+        "checked_at": "2026-12-29T10:26:00Z",
+        "kind": "retailer_page",
+        "text": "Its pre-order page lists the NT-01 box, three starter decks and the double pack in English. All were sold out.",
+        "text_he": "בעמוד ההזמנות המוקדמות שלה יש בוקס NT-01, שלוש חפיסות התחלה והחבילה הכפולה באנגלית. הכול אזל.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -11121,6 +11129,14 @@
           "kind": "retailer_page",
           "text": "Says it ships worldwide, but gives prices only for Italy, the EU, five other European countries, the USA, Canada, Australia and New Zealand. Israel is not named.",
           "text_he": "כותבת שהיא שולחת לכל העולם, אבל נותנת מחירים רק לאיטליה, לאיחוד האירופי, לחמש מדינות נוספות באירופה, לארה״ב, לקנדה, לאוסטרליה ולניו זילנד. ישראל לא מוזכרת.",
+          "quote": null
+        },
+        {
+          "url": "https://www.onytcg.it/en/pages/informativa-spedizioni",
+          "checked_at": "2026-12-29T10:26:00Z",
+          "kind": "retailer_page",
+          "text": "Another shipping page of the shop, last updated in November 2025, says it ships only to Italy and 23 other EU countries. The two pages disagree.",
+          "text_he": "עמוד משלוחים אחר של החנות, שעודכן בנובמבר 2025, אומר שהיא שולחת רק לאיטליה ול-23 מדינות נוספות באיחוד האירופי. שני העמודים סותרים זה את זה.",
           "quote": null
         }
       ],
@@ -23896,7 +23912,7 @@
       },
       {
         "url": "https://www.gamenerdz.com/naruto-tcg-enter-naruto-uzumaki-booster-box-nt-01-preorders-open-may-28th",
-        "checked_at": "2026-12-29T00:04:00Z",
+        "checked_at": "2026-12-29T10:26:00Z",
         "kind": "third_party_report",
         "text": "A web search shows pages here for Bandai's NT-01 booster box and the three starter decks. Their titles say pre-orders open on May 28th.",
         "text_he": "חיפוש ברשת מציג אצלה עמודים לבוקס NT-01 של Bandai ולשלושת חפיסות הפתיחה. בכותרות כתוב שההזמנה המוקדמת תיפתח ב-28 במאי.",

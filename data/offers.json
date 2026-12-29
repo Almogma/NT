@@ -356,7 +356,7 @@
     "max_per_customer": null,
     "note": "The shop's terms bar republishing its price. See its page.",
     "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-28T22:06:00Z",
     "status": "unverified"
   },
   {
@@ -461,7 +461,7 @@
     "max_per_customer": null,
     "note": "Marked \"Bientôt disponible\"; online sale not open yet.",
     "url": "https://chococards.be/products/naruto-card-game-booster-box-nt-01-anglais",
-    "checked_at": "2026-12-28T07:45:00Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified",
     "title": "Naruto Card Game – Display 24 boosters NT-01 ENTER: Naruto Uzumaki (EN)"
   },
@@ -556,10 +556,11 @@
     "state": "sold_out",
     "quantity": null,
     "max_per_customer": 2,
-    "note": "Preorder page also shows out of stock.",
+    "note": "Sold out. Read on the shop's pre-order page, because the product page did not open.",
     "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-box-eng-24-buste",
-    "checked_at": "2026-12-28T08:54:00Z",
-    "status": "unverified"
+    "checked_at": "2026-12-29T10:26:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game NT-01 Enter Naruto Uzumaki Box ENG 24 Packs"
   },
   {
     "supplier": "mypops-ca",
@@ -652,7 +653,7 @@
     "max_per_customer": null,
     "note": "The page still shows a pre-order, but its own closing date, 28 December 2026, has passed. Allocation is not guaranteed.",
     "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-    "checked_at": "2026-12-29T04:27:00Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified"
   },
   {
@@ -668,7 +669,7 @@
     "max_per_customer": null,
     "note": "The page still shows a pre-order, but its own closing date, 28 December 2026, has passed. Allocation is not guaranteed.",
     "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-    "checked_at": "2026-12-29T04:27:00Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified"
   },
   {
@@ -1455,7 +1456,7 @@
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
     "url": "https://www.mangacomicsmarket.it/catalogo/prodotti/naruto-card-game-nt-01-enter-naruto-uzumaki-box-24-buste-eng",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified",
     "title": "Naruto Card Game – NT-01 Enter: Naruto Uzumaki Box 24 Buste (ENG)"
   },
@@ -1483,7 +1484,7 @@
     "max_per_customer": null,
     "note": "By invitation only, first to loyal customers.",
     "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-28T12:22:00Z",
     "status": "unverified",
     "title": "Box Naruto Card Game NT-01 Enter: Naruto Uzumaki ENG"
   },
@@ -2130,7 +2131,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://lootable.com.au/products/naruto-card-game-nt-01-booster-box-english",
-    "checked_at": "2026-12-27T21:59:00Z",
+    "checked_at": "2026-12-29T05:43:00Z",
     "status": "unverified",
     "title": "Naruto Card Game: NT-01 Booster Box (English)"
   },
@@ -2426,7 +2427,7 @@
     "max_per_customer": null,
     "note": "Marked as a pre-order with an add to cart button, and also as sold out. Ask before relying on it.",
     "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-33606",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified"
   },
   {
@@ -2442,7 +2443,7 @@
     "max_per_customer": null,
     "note": "Marked as a pre-order with an add to cart button, and also as sold out. Ask before relying on it.",
     "url": "https://gameroom.ee/en/collectible-card-games/products/naruto-card-game-naruto-uzumaki-st-01-beginners-deck-33609",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified"
   },
   {
@@ -2834,7 +2835,7 @@
     "max_per_customer": null,
     "note": "Marked as a pre-order, and also with a form for a stock notice.",
     "url": "https://www.stalozaidimai.eu/en/naruto-card-game-double-pack-set-vol1-dp-01",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified",
     "title": "Naruto Card Game Double Pack Set vol.1 DP-01"
   },
@@ -2847,11 +2848,11 @@
       "currency": "EUR"
     },
     "state": "preorder",
-    "quantity": null,
+    "quantity": 2,
     "max_per_customer": null,
     "note": "Paid in advance. A pre-order cannot be cancelled or changed after payment.",
     "url": "https://tcgeurope.it/products/naruto-card-game-st-01-naruto-uzumaki-starter-deck-en",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified",
     "title": "Naruto Card Game ST-01 Naruto Uzumaki Starter Deck (EN)"
   },
@@ -2864,11 +2865,11 @@
       "currency": "EUR"
     },
     "state": "preorder",
-    "quantity": null,
+    "quantity": 5,
     "max_per_customer": null,
     "note": "Paid in advance. A pre-order cannot be cancelled or changed after payment.",
     "url": "https://tcgeurope.it/products/naruto-card-game-st-02-sasuke-uchiha-starter-deck-en",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified",
     "title": "Naruto Card Game ST-02 Sasuke Uchiha Starter Deck (EN)"
   },
@@ -2881,11 +2882,11 @@
       "currency": "EUR"
     },
     "state": "preorder",
-    "quantity": null,
+    "quantity": 6,
     "max_per_customer": null,
     "note": "Paid in advance. A pre-order cannot be cancelled or changed after payment.",
     "url": "https://tcgeurope.it/products/naruto-card-game-st-03-gaara-starter-deck-en",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified",
     "title": "Naruto Card Game ST-03 Gaara Starter Deck (EN)"
   },
@@ -2898,11 +2899,11 @@
       "currency": "EUR"
     },
     "state": "preorder",
-    "quantity": null,
+    "quantity": 32,
     "max_per_customer": null,
     "note": "Pre-orders are not guaranteed. The shop may cut quantities or cancel.",
     "url": "https://tcghaven.nl/products/naruto-card-game-naruto-uzumaki-st-01-beginners-deck-eng-pre-order",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified",
     "title": "Naruto Card Game: Naruto Uzumaki ST-01 Beginners Deck (ENG) – Pre-Order"
   },
@@ -2915,11 +2916,11 @@
       "currency": "EUR"
     },
     "state": "preorder",
-    "quantity": null,
+    "quantity": 33,
     "max_per_customer": null,
     "note": "Pre-orders are not guaranteed. The shop may cut quantities or cancel.",
     "url": "https://tcghaven.nl/products/naruto-card-game-sasuke-uchiha-st-02-beginners-deck-eng-pre-order",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified",
     "title": "Naruto Card Game: Sasuke Uchiha ST-02 Beginners Deck (ENG) – Pre-Order"
   },
@@ -2932,11 +2933,11 @@
       "currency": "EUR"
     },
     "state": "preorder",
-    "quantity": null,
+    "quantity": 33,
     "max_per_customer": null,
     "note": "Pre-orders are not guaranteed. The shop may cut quantities or cancel.",
     "url": "https://tcghaven.nl/products/naruto-card-game-gaara-st-03-beginners-deck-eng-pre-order",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified",
     "title": "Naruto Card Game: Gaara ST-03 Beginners Deck (ENG) – Pre-Order"
   },
@@ -2949,11 +2950,11 @@
       "currency": "EUR"
     },
     "state": "preorder",
-    "quantity": null,
+    "quantity": 87,
     "max_per_customer": null,
     "note": "Pre-orders are not guaranteed. The shop may cut quantities or cancel.",
     "url": "https://tcghaven.nl/products/naruto-card-game-double-pack-set-vol-1-dp-01-eng-pre-order",
-    "checked_at": "2026-12-28T04:28:30Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified",
     "title": "Naruto Card Game: Double Pack Set Vol.1 DP-01 (ENG) – Pre-Order"
   },
@@ -3000,7 +3001,7 @@
     "product": "nt-01-en",
     "quantity": null,
     "max_per_customer": null,
-    "checked_at": "2026-12-28T06:05:00Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified"
   },
   {
@@ -3033,7 +3034,7 @@
     "unit": "booster_box",
     "quantity": null,
     "max_per_customer": null,
-    "checked_at": "2026-12-28T07:57:00Z",
+    "checked_at": "2026-12-29T10:26:00Z",
     "status": "unverified"
   },
   {
@@ -3137,7 +3138,7 @@
     "state": "preorder",
     "quantity": null,
     "max_per_customer": null,
-    "note": "Seen as a pre-order in the shop's own search page. The product page was not opened.",
+    "note": "On 29 December 2026 the page said sold out, and also that one case is left on backorder. Ask before relying on it.",
     "url": "https://www.kingdomtitans.ca/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-case",
     "checked_at": "2026-12-28T08:54:00Z",
     "status": "unverified"
@@ -3504,5 +3505,73 @@
     "url": "https://mysticcardvault.com/products/naruto-card-game-set-02-booster-box-1st-edition-en-pre-order",
     "checked_at": "2026-12-29T10:19:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "onytcg",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 19.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 2,
+    "note": "Sold out. Read on the shop's pre-order page, because the product page did not open.",
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-st-01-starter-deck-naruto-uzumaki-eng",
+    "checked_at": "2026-12-29T10:26:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game ST-01 Starter Deck Naruto Uzumaki EN"
+  },
+  {
+    "supplier": "onytcg",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 19.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 2,
+    "note": "Sold out. Read on the shop's pre-order page, because the product page did not open.",
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-st-02-starter-deck-sasuke-uchiha-eng",
+    "checked_at": "2026-12-29T10:26:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game ST-02 Starter Deck Sasuke Uchiha EN"
+  },
+  {
+    "supplier": "onytcg",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 19.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 2,
+    "note": "Sold out. Read on the shop's pre-order page, because the product page did not open.",
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-st-03-starter-deck-gaara-eng",
+    "checked_at": "2026-12-29T10:26:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game ST-03 Starter Deck Gaara EN"
+  },
+  {
+    "supplier": "onytcg",
+    "product": "dp-01-en",
+    "unit": "double_pack",
+    "price": {
+      "amount": 18.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": "Sold out. Read on the shop's pre-order page, because the product page did not open.",
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-dp-01-double-pack-set-vol1-eng",
+    "checked_at": "2026-12-29T10:26:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game DP-01 Double Pack Set Vol.1 EN"
   }
 ]
