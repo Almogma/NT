@@ -718,5 +718,17 @@
   {
     "host": "japantcgdirect.com",
     "reason": "Its terms bar robots, scraping and AI tools."
+  },
+  {
+    "host": "pelikrypta.fi",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "endocollects.co.uk",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "imaginaire.com",
+    "reason": "The site refuses programs at its category and product pages."
   }
 ]
